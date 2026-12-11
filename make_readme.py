@@ -32,15 +32,29 @@ def status(r):
         return f"**VerifyHash**: cost {cb:.1f} → {ca:.1f}: {(cb - ca) / cb * 100:.2f}% lower, {ratio(cb, ca)}, same length (vs {vs}){gp}"
     if s == "other-public":
         b = r["better"]
+        if r.get("kind") == "circuit":
+            src = f" ([source]({b['url']}))" if b.get("url") else ""
+            pr = f" · [Proof: {b['name']}]({b['file']})" if b.get("file") else ""
+            return f"**{b['name']}**: {cell(b.get('summary') or b.get('where') or 'verified better circuit')}{src}{pr}"
         return f"**{b['name']}**: {r['ours']['length']} → {b['length']} steps: {(r['ours']['length'] - b['length']) / r['ours']['length'] * 100:.2f}% fewer, {ratio(r['ours']['length'], b['length'])} (vs VerifyHash; [open pull request]({b['url']}), not listed at additionchains.com) · [Proof: {b["name"]}]({b["file"]})"
     if s in ("listed-other", "others-only"):
+        if r.get("kind") == "circuit":
+            b = r.get("better") or {}
+            name = b.get("name") or r.get("holder") or "External"
+            src = f" ([source]({b['url']}))" if b.get("url") else ""
+            pr = f" · [Proof: {name}]({b['file']})" if b.get("file") else ""
+            return f"**{name}**: {cell(b.get('summary') or b.get('where') or 'published best')}{src}{pr}"
         l = r["listed"]; pr = f" · [Proof: {l["name"].split(" (")[0]}](https://additionchains.com/{l["file"]})" if l.get("file") else ""
         return f"**{l['name']}**: {l['length']} = {l['S']}S + {l['M']}M" + "" + pr
     if s == "ahead":
         h = r["headline"]; unit = "levels" if h["metric"] == "depth" else h["metric"]
         gp = f" · [Proof: VerifyHash](https://github.com/verifyhash/{r['release']}/tree/{r['commit']})" if r.get("commit") else ""
-        return f"**VerifyHash**: {gain(h['before'], h['after'], unit)} (vs [{h['by']}]({h['src']}){', ' + h['note'] if h['note'] else ''}){gp}"
-    if s == "first-published": return "**VerifyHash**, first published (no comparable circuit found)"
+        dp = f" · [DOI](https://doi.org/{r['doi']})" if r.get("doi") else ""
+        return f"**VerifyHash**: {gain(h['before'], h['after'], unit)} (vs [{h['by']}]({h['src']}){', ' + h['note'] if h['note'] else ''}){gp}{dp}"
+    if s == "first-published":
+        gp = f" · [Proof: VerifyHash](https://github.com/verifyhash/{r['release']}/tree/{r['commit']})" if r.get("commit") else ""
+        dp = f" · [DOI](https://doi.org/{r['doi']})" if r.get("doi") else ""
+        return f"**VerifyHash**, first published (no comparable circuit found){gp}{dp}"
     return "listed, not a record"
 
 def cmp_(r):
@@ -106,7 +120,7 @@ for f in F:
         for r in rows:
             t = cell(r["target"])
             if r.get("commit"): t = f"[{t}](https://github.com/verifyhash/{r['release']}/tree/{r['commit']})"
-            pts = "<br>".join(cell(p) for p in r.get("points") or []) or cell(r["ours"])
+            pts = "<br>".join(cell(p) for p in r.get("points") or []) or (cell(r["ours"]) if r.get("ours") else "—")
             out.append(f"| {t} | {pts} | {cmp_(r)} | {status(r)} |")
 
 out.append("\n## License\n\nMIT (see LICENSE). The chains and circuits themselves are in their own repositories, each with its own license and verifier.\n")

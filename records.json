@@ -2092,7 +2092,8 @@
     "by": "NIST sha256-input512",
     "note": "",
     "src": "https://github.com/usnistgov/Circuits"
-   }
+   },
+   "doi": "10.5281/zenodo.25098484"
   },
   {
    "id": "sha256-var-iv",
@@ -2141,7 +2142,8 @@
     "by": "Goldfeder et al.",
     "note": "",
     "src": "https://eprint.iacr.org/2017/566"
-   }
+   },
+   "doi": "10.5281/zenodo.25098484"
   },
   {
    "id": "sha1-fixed-iv",
@@ -2183,7 +2185,8 @@
     "by": "ZKBoo",
     "note": "",
     "src": "https://eprint.iacr.org/2016/163"
-   }
+   },
+   "doi": "10.5281/zenodo.25098629"
   },
   {
    "id": "sha1-var-iv",
@@ -2219,7 +2222,8 @@
     "by": "ZKBoo",
     "note": "",
     "src": "https://eprint.iacr.org/2016/163"
-   }
+   },
+   "doi": "10.5281/zenodo.25098629"
   },
   {
    "id": "sha512-var-iv",
@@ -2256,7 +2260,8 @@
     "by": "Bristol Fashion",
     "note": "",
     "src": "https://nigelsmart.github.io/MPC-Circuits/"
-   }
+   },
+   "doi": "10.5281/zenodo.25098552"
   },
   {
    "id": "sha512-fixed-iv",
@@ -2277,7 +2282,8 @@
    "verified": {
     "date": "2026-12-11",
     "how": "independent evaluator + references anchored to hashlib / cryptography / RFC tables; counts and depths recomputed"
-   }
+   },
+   "doi": "10.5281/zenodo.25098552"
   },
   {
    "id": "blake3",
@@ -2299,7 +2305,8 @@
    "verified": {
     "date": "2026-12-11",
     "how": "independent evaluator + references anchored to hashlib / cryptography / RFC tables; counts and depths recomputed"
-   }
+   },
+   "doi": "10.5281/zenodo.25097979"
   },
   {
    "id": "blake2s",
@@ -2321,7 +2328,8 @@
    "verified": {
     "date": "2026-12-11",
     "how": "independent evaluator + references anchored to hashlib / cryptography / RFC tables; counts and depths recomputed"
-   }
+   },
+   "doi": "10.5281/zenodo.25097979"
   },
   {
    "id": "chacha20",
@@ -2350,7 +2358,8 @@
    "verified": {
     "date": "2026-12-11",
     "how": "independent evaluator + references anchored to hashlib / cryptography / RFC tables; counts and depths recomputed"
-   }
+   },
+   "doi": "10.5281/zenodo.25099259"
   },
   {
    "id": "aes-sbox-sel",
@@ -2392,7 +2401,8 @@
     "by": "Joe-b-20",
     "note": "at AND-depth 6",
     "src": "https://github.com/Joe-b-20/xor-circuit-research"
-   }
+   },
+   "doi": "10.5281/zenodo.25093723"
   },
   {
    "id": "sm4-sbox",
@@ -2429,7 +2439,8 @@
     "by": "Wei et al.",
     "note": "",
     "src": "https://eprint.iacr.org/2019/738"
-   }
+   },
+   "doi": "10.5281/zenodo.25095484"
   },
   {
    "id": "aria-s2",
@@ -2451,7 +2462,8 @@
    "verified": {
     "date": "2026-12-11",
     "how": "independent evaluator + references anchored to hashlib / cryptography / RFC tables; counts and depths recomputed"
-   }
+   },
+   "doi": "10.5281/zenodo.25097538"
   },
   {
    "id": "clefia-s1",
@@ -2473,7 +2485,8 @@
    "verified": {
     "date": "2026-12-11",
     "how": "independent evaluator + references anchored to hashlib / cryptography / RFC tables; counts and depths recomputed"
-   }
+   },
+   "doi": "10.5281/zenodo.25097451"
   },
   {
    "id": "camellia-s1-s4",
@@ -2495,7 +2508,8 @@
    "verified": {
     "date": "2026-12-11",
     "how": "independent evaluator + references anchored to hashlib / cryptography / RFC tables; counts and depths recomputed"
-   }
+   },
+   "doi": "10.5281/zenodo.25095209"
   },
   {
    "id": "skinny8-ad3",
@@ -2522,7 +2536,8 @@
    "verified": {
     "date": "2026-12-11",
     "how": "independent evaluator + references anchored to hashlib / cryptography / RFC tables; counts and depths recomputed"
-   }
+   },
+   "doi": "10.5281/zenodo.25086750"
   },
   {
    "id": "anubis-clefia-m0",
@@ -2563,7 +2578,8 @@
     "by": "Lin et al.",
     "note": "",
     "src": "https://doi.org/10.1007/978-3-030-75539-3_25"
-   }
+   },
+   "doi": "10.5281/zenodo.25088654"
   },
   {
    "id": "clefia-m1",
@@ -2598,7 +2614,8 @@
     "by": "NIST / Xiang et al.",
     "note": "",
     "src": "https://github.com/usnistgov/Circuits"
-   }
+   },
+   "doi": "10.5281/zenodo.25088654"
   },
   {
    "id": "aria-diffusion",
@@ -2633,7 +2650,8 @@
     "by": "NIST",
     "note": "",
     "src": "https://github.com/usnistgov/Circuits"
-   }
+   },
+   "doi": "10.5281/zenodo.25088654"
   },
   {
    "id": "gf256-aes",
