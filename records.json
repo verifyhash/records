@@ -217,7 +217,8 @@
     "length": 419,
     "by": "Brian Smith",
     "S": 377,
-    "M": 42
+    "M": 42,
+    "src": "https://additionchains.com/LargeChains.html"
    }
   },
   {
@@ -258,7 +259,8 @@
     "length": 281,
     "by": "Brian Smith",
     "S": 252,
-    "M": 29
+    "M": 29,
+    "src": "https://additionchains.com/LargeChains.html"
    }
   },
   {
@@ -299,7 +301,8 @@
     "length": 282,
     "by": "Brian Smith",
     "S": 251,
-    "M": 31
+    "M": 31,
+    "src": "https://additionchains.com/LargeChains.html"
    }
   },
   {
@@ -340,7 +343,8 @@
     "length": 275,
     "by": "Brian Smith",
     "S": 243,
-    "M": 32
+    "M": 32,
+    "src": "https://additionchains.com/LargeChains.html"
    }
   },
   {
@@ -381,7 +385,8 @@
     "length": 504,
     "by": "addchain",
     "S": 442,
-    "M": 62
+    "M": 62,
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -420,7 +425,8 @@
    },
    "previous_best": {
     "length": 455,
-    "by": "zkcrypto"
+    "by": "zkcrypto",
+    "src": "https://github.com/zkcrypto/bls12_381"
    }
   },
   {
@@ -459,7 +465,8 @@
    },
    "previous_best": {
     "length": 449,
-    "by": "gnark"
+    "by": "gnark",
+    "src": "https://github.com/Consensys/gnark-crypto"
    }
   },
   {
@@ -498,7 +505,8 @@
    },
    "previous_best": {
     "length": 449,
-    "by": "gnark"
+    "by": "gnark",
+    "src": "https://github.com/Consensys/gnark-crypto"
    }
   },
   {
@@ -537,7 +545,8 @@
    },
    "previous_best": {
     "length": 300,
-    "by": "zkcrypto"
+    "by": "zkcrypto",
+    "src": "https://github.com/zkcrypto/bls12_381"
    }
   },
   {
@@ -576,7 +585,8 @@
    },
    "previous_best": {
     "length": 263,
-    "by": "zkcrypto"
+    "by": "zkcrypto",
+    "src": "https://github.com/zkcrypto/bls12_381"
    }
   },
   {
@@ -615,7 +625,8 @@
    },
    "previous_best": {
     "length": 386,
-    "by": "gnark"
+    "by": "gnark",
+    "src": "https://github.com/Consensys/gnark-crypto"
    }
   },
   {
@@ -654,7 +665,8 @@
    },
    "previous_best": {
     "length": 443,
-    "by": "gnark"
+    "by": "gnark",
+    "src": "https://github.com/Consensys/gnark-crypto"
    }
   },
   {
@@ -693,7 +705,8 @@
    },
    "previous_best": {
     "length": 443,
-    "by": "gnark"
+    "by": "gnark",
+    "src": "https://github.com/Consensys/gnark-crypto"
    }
   },
   {
@@ -732,7 +745,8 @@
    },
    "previous_best": {
     "length": 554,
-    "by": "plain binary"
+    "by": "plain binary",
+    "src": null
    }
   },
   {
@@ -771,7 +785,8 @@
    },
    "previous_best": {
     "length": 242,
-    "by": "gnark"
+    "by": "gnark",
+    "src": "https://github.com/Consensys/gnark-crypto"
    }
   },
   {
@@ -810,7 +825,8 @@
    },
    "previous_best": {
     "length": 291,
-    "by": "gnark"
+    "by": "gnark",
+    "src": "https://github.com/Consensys/gnark-crypto"
    }
   },
   {
@@ -849,7 +865,8 @@
    },
    "previous_best": {
     "length": 384,
-    "by": "plain binary"
+    "by": "plain binary",
+    "src": null
    }
   },
   {
@@ -888,7 +905,8 @@
    },
    "previous_best": {
     "length": 300,
-    "by": "gnark"
+    "by": "gnark",
+    "src": "https://github.com/Consensys/gnark-crypto"
    }
   },
   {
@@ -927,7 +945,8 @@
    },
    "previous_best": {
     "length": 301,
-    "by": "gnark"
+    "by": "gnark",
+    "src": "https://github.com/Consensys/gnark-crypto"
    }
   },
   {
@@ -966,7 +985,8 @@
    },
    "previous_best": {
     "length": 303,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -1005,7 +1025,8 @@
    },
    "previous_best": {
     "length": 270,
-    "by": "gnark"
+    "by": "gnark",
+    "src": "https://github.com/Consensys/gnark-crypto"
    }
   },
   {
@@ -1044,7 +1065,8 @@
    },
    "previous_best": {
     "length": 305,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -1083,7 +1105,8 @@
    },
    "previous_best": {
     "length": 883,
-    "by": "gnark"
+    "by": "gnark",
+    "src": "https://github.com/Consensys/gnark-crypto"
    }
   },
   {
@@ -1122,7 +1145,8 @@
    },
    "previous_best": {
     "length": 883,
-    "by": "gnark"
+    "by": "gnark",
+    "src": "https://github.com/Consensys/gnark-crypto"
    }
   },
   {
@@ -1161,7 +1185,8 @@
    },
    "previous_best": {
     "length": 885,
-    "by": "gnark"
+    "by": "gnark",
+    "src": "https://github.com/Consensys/gnark-crypto"
    }
   },
   {
@@ -1200,7 +1225,8 @@
    },
    "previous_best": {
     "length": 884,
-    "by": "gnark"
+    "by": "gnark",
+    "src": "https://github.com/Consensys/gnark-crypto"
    }
   },
   {
@@ -1239,7 +1265,8 @@
    },
    "previous_best": {
     "length": 1104,
-    "by": "plain binary"
+    "by": "plain binary",
+    "src": null
    }
   },
   {
@@ -1278,7 +1305,8 @@
    },
    "previous_best": {
     "length": 244,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -1317,7 +1345,8 @@
    },
    "previous_best": {
     "length": 243,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -1356,7 +1385,8 @@
    },
    "previous_best": {
     "length": 283,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -1395,7 +1425,8 @@
    },
    "previous_best": {
     "length": 282,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -1434,7 +1465,8 @@
    },
    "previous_best": {
     "length": 302,
-    "by": "zkcrypto"
+    "by": "zkcrypto",
+    "src": "https://github.com/zkcrypto/jubjub"
    }
   },
   {
@@ -1473,7 +1505,8 @@
    },
    "previous_best": {
     "length": 371,
-    "by": "zkcrypto"
+    "by": "zkcrypto",
+    "src": "https://github.com/zkcrypto/jubjub"
    }
   },
   {
@@ -1512,7 +1545,8 @@
    },
    "previous_best": {
     "length": 302,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -1551,7 +1585,8 @@
    },
    "previous_best": {
     "length": 296,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -1590,7 +1625,8 @@
    },
    "previous_best": {
     "length": 301,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -1629,7 +1665,8 @@
    },
    "previous_best": {
     "length": 295,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -1668,7 +1705,8 @@
    },
    "previous_best": {
     "length": 307,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -1707,7 +1745,8 @@
    },
    "previous_best": {
     "length": 301,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -1746,7 +1785,8 @@
    },
    "previous_best": {
     "length": 305,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -1785,7 +1825,8 @@
    },
    "previous_best": {
     "length": 305,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -1824,7 +1865,8 @@
    },
    "previous_best": {
     "length": 290,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -1863,7 +1905,8 @@
    },
    "previous_best": {
     "length": 290,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -1902,7 +1945,8 @@
    },
    "previous_best": {
     "length": 266,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -1941,7 +1985,8 @@
    },
    "previous_best": {
     "length": 269,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -1980,7 +2025,8 @@
    },
    "previous_best": {
     "length": 285,
-    "by": "addchain"
+    "by": "addchain",
+    "src": "https://github.com/mmcloughlin/addchain"
    }
   },
   {
@@ -2016,7 +2062,8 @@
     "before": 115882,
     "after": 109078,
     "by": "NIST sha256-input512",
-    "note": ""
+    "note": "",
+    "src": "https://github.com/usnistgov/Circuits"
    }
   },
   {
@@ -2064,7 +2111,8 @@
     "before": 116246,
     "after": 111985,
     "by": "Goldfeder et al.",
-    "note": ""
+    "note": "",
+    "src": "https://eprint.iacr.org/2017/566"
    }
   },
   {
@@ -2105,7 +2153,8 @@
     "before": 11355,
     "after": 10552,
     "by": "ZKBoo",
-    "note": ""
+    "note": "",
+    "src": "https://eprint.iacr.org/2016/163"
    }
   },
   {
@@ -2140,7 +2189,8 @@
     "before": 11355,
     "after": 10953,
     "by": "ZKBoo",
-    "note": ""
+    "note": "",
+    "src": "https://eprint.iacr.org/2016/163"
    }
   },
   {
@@ -2176,7 +2226,8 @@
     "before": 349617,
     "after": 289811,
     "by": "Bristol Fashion",
-    "note": ""
+    "note": "",
+    "src": "https://nigelsmart.github.io/MPC-Circuits/"
    }
   },
   {
@@ -2311,7 +2362,8 @@
     "before": 150,
     "after": 148,
     "by": "Joe-b-20",
-    "note": "at AND-depth 6"
+    "note": "at AND-depth 6",
+    "src": "https://github.com/Joe-b-20/xor-circuit-research"
    }
   },
   {
@@ -2347,7 +2399,8 @@
     "before": 108,
     "after": 106,
     "by": "Wei et al.",
-    "note": ""
+    "note": "",
+    "src": "https://eprint.iacr.org/2019/738"
    }
   },
   {
@@ -2480,7 +2533,8 @@
     "before": 96,
     "after": 91,
     "by": "Lin et al.",
-    "note": ""
+    "note": "",
+    "src": "https://doi.org/10.1007/978-3-030-75539-3_25"
    }
   },
   {
@@ -2514,7 +2568,8 @@
     "before": 103,
     "after": 101,
     "by": "NIST / Xiang et al.",
-    "note": ""
+    "note": "",
+    "src": "https://github.com/usnistgov/Circuits"
    }
   },
   {
@@ -2548,7 +2603,8 @@
     "before": 387,
     "after": 384,
     "by": "NIST",
-    "note": ""
+    "note": "",
+    "src": "https://github.com/usnistgov/Circuits"
    }
   },
   {
@@ -2585,7 +2641,8 @@
     "before": 110,
     "after": 109,
     "by": "Jain",
-    "note": "at depth 7"
+    "note": "at depth 7",
+    "src": "https://github.com/Swapnil-jain/gf2m-circuits"
    }
   },
   {
@@ -2619,7 +2676,8 @@
     "before": 144,
     "after": 140,
     "by": "ahrazzle",
-    "note": "at depth 6"
+    "note": "at depth 6",
+    "src": "https://github.com/Swapnil-jain/gf2m-circuits"
    }
   },
   {
@@ -2654,7 +2712,8 @@
     "before": 172,
     "after": 165,
     "by": "ahrazzle",
-    "note": "at depth 8"
+    "note": "at depth 8",
+    "src": "https://github.com/Swapnil-jain/gf2m-circuits"
    }
   },
   {
@@ -2689,7 +2748,8 @@
     "before": 199,
     "after": 198,
     "by": "ahrazzle",
-    "note": "at depth 8"
+    "note": "at depth 8",
+    "src": "https://github.com/Swapnil-jain/gf2m-circuits"
    }
   },
   {
@@ -2723,7 +2783,8 @@
     "before": 210,
     "after": 207,
     "by": "Jain",
-    "note": "and depth 17 → 7"
+    "note": "and depth 17 → 7",
+    "src": "https://github.com/Swapnil-jain/gf2m-circuits"
    }
   },
   {
@@ -2759,7 +2820,8 @@
     "before": 11972,
     "after": 11719,
     "by": "ahrazzle",
-    "note": "at depth 20"
+    "note": "at depth 20",
+    "src": "https://github.com/Swapnil-jain/gf2m-circuits"
    }
   },
   {
@@ -2793,7 +2855,8 @@
     "before": 8,
     "after": 7,
     "by": "NIST",
-    "note": "same 349 gates"
+    "note": "same 349 gates",
+    "src": "https://github.com/usnistgov/Circuits"
    }
   },
   {
@@ -2828,7 +2891,8 @@
     "before": 454,
     "after": 441,
     "by": "NIST",
-    "note": "at depth 8"
+    "note": "at depth 8",
+    "src": "https://github.com/usnistgov/Circuits"
    }
   },
   {
@@ -2869,7 +2933,8 @@
     "before": 11464,
     "after": 11430,
     "by": "Jain",
-    "note": "at depth 17 (theirs 16)"
+    "note": "at depth 17 (theirs 16)",
+    "src": "https://github.com/Swapnil-jain/gf2m-circuits"
    }
   },
   {
