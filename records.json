@@ -12,7 +12,8 @@
   "First published: no comparable published circuit found; shown, not counted as held.",
   "The daily check covers additionchains.com. A change is shown as 'being verified' until we re-run the verifier; only then is this file updated.",
   "We can be wrong: a better result may exist that we did not find, and our own counts can contain mistakes. Held means best we know of on the date shown. Corrections: https://github.com/verifyhash/records/issues or research@verifyhash.com.",
-  "Others only: rows listed at additionchains.com that we track but have no chain for. Not counted as ours; they are open targets."
+  "Others only: rows listed at additionchains.com that we track but have no chain for. Not counted as ours; they are open targets.",
+  "Public elsewhere: a shorter chain we found published outside additionchains.com (e.g. an open pull request). Our chain may still be the listed one there; the row names the holder of the shorter chain and is not counted as ours."
  ],
  "families": [
   {
@@ -329,8 +330,8 @@
     "verified": "2026-12-11",
     "listed_since": "2026-12-10"
    },
-   "holder": "VerifyHash",
-   "standing": "listed-best",
+   "holder": "Brian Smith",
+   "standing": "other-public",
    "proof": {
     "repo": "curve25519-scalar-inv-275",
     "commit": "dec733e748ce17ca1a49fc82d2380478b0d94c02",
@@ -345,6 +346,18 @@
     "S": 243,
     "M": 32,
     "src": "https://additionchains.com/LargeChains.html"
+   },
+   "better": {
+    "name": "Brian Smith",
+    "length": 274,
+    "S": 248,
+    "M": 26,
+    "where": "curve25519-dalek pull request #930 (open, not merged; not listed at additionchains.com)",
+    "url": "https://github.com/dalek-cryptography/curve25519-dalek/pull/930",
+    "file": "https://github.com/dalek-cryptography/curve25519-dalek/blob/3d56dc68d389aee67241077213c66c9439dcb30b/curve25519-dalek/src/scalar.rs#L1186",
+    "commit": "3d56dc68d389aee67241077213c66c9439dcb30b",
+    "verified": "2026-12-11",
+    "how": "replayed montgomery_invert at the PR head commit as exponents: final value = L - 2, 248 squarings + 26 multiplications"
    }
   },
   {

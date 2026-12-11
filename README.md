@@ -2,9 +2,9 @@
 
 Everything [VerifyHash](https://verifyhash.com/research/) has published (addition chains and Boolean circuits), with who holds the best result we know of for each one.
 
-- **50 held by VerifyHash**: 31 addition chains whose entry at [additionchains.com](https://additionchains.com/LargeChains.html) is ours, and 19 circuit targets where no published circuit we found is better on gates and depth together.
+- **49 held by VerifyHash**: 30 addition chains whose entry at [additionchains.com](https://additionchains.com/LargeChains.html) is ours, and 19 circuit targets where no published circuit we found is better on gates and depth together.
 - **8 first published**: circuits with no comparable published circuit we could find. Shown, not counted as held.
-- **27 held by others**: Neill Clift (26), Brian Smith (1). That is 15 rows where a shorter chain was listed after ours, and 12 rows at additionchains.com we have no chain for yet (open targets).
+- **28 held by others**: Neill Clift (26), Brian Smith (2). That is 15 rows where a shorter chain was listed after ours, 1 where a shorter chain is public elsewhere (an open pull request), and 12 rows at additionchains.com we have no chain for yet (open targets).
 - 46 addition chains and 27 circuit targets in total. Records last updated 2026-12-11.
 
 The same data drives https://verifyhash.com/research/ (also served as [records.json](https://verifyhash.com/research/records.json)). The result of the daily check is at https://verifyhash.com/research/status.json.
@@ -42,6 +42,7 @@ Try the check on a saved copy of the page: `VH_AC_FILE=page.html python3 check.p
 - The daily check covers additionchains.com. A change is shown as 'being verified' until we re-run the verifier; only then is this file updated.
 - We can be wrong: a better result may exist that we did not find, and our own counts can contain mistakes. Held means best we know of on the date shown. Corrections: https://github.com/verifyhash/records/issues or research@verifyhash.com.
 - Others only: rows listed at additionchains.com that we track but have no chain for. Not counted as ours; they are open targets.
+- Public elsewhere: a shorter chain we found published outside additionchains.com (e.g. an open pull request). Our chain may still be the listed one there; the row names the holder of the shorter chain and is not counted as ours.
 
 
 ## NIST P-384
@@ -74,7 +75,7 @@ Scalar inversion modulo the group order L. [GitHub](https://github.com/verifyhas
 
 | Field | Computes | Our chain | Compared with | Holder |
 |---|---|---|---|---|
-| Curve25519 scalar | inversion L − 2 | 275 = 249S + 26M | 275 = 243S + 32M (Brian Smith) | **VerifyHash**: cost 226.4 → 225.2: 0.53% lower, 1.01×, same length (vs [Brian Smith](https://additionchains.com/LargeChains.html)) · [GitHub proof](https://github.com/verifyhash/curve25519-scalar-inv-275/blob/dec733e748ce17ca1a49fc82d2380478b0d94c02/chain_steps.txt) |
+| Curve25519 scalar | inversion L − 2 | 275 = 249S + 26M | 275 = 243S + 32M (Brian Smith) | **Brian Smith**: 275 → 274 steps: 0.36% fewer, 1.004× (vs VerifyHash; [open pull request](https://github.com/dalek-cryptography/curve25519-dalek/pull/930), not listed at additionchains.com) · [proof: their chain](https://github.com/dalek-cryptography/curve25519-dalek/blob/3d56dc68d389aee67241077213c66c9439dcb30b/curve25519-dalek/src/scalar.rs#L1186) |
 
 ## Ed448
 

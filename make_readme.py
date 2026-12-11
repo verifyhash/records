@@ -7,7 +7,7 @@ R, F = db["records"], db["families"]
 st = collections.Counter(r["standing"] for r in R)
 held = st["listed-best"] + st["ahead"]
 first = st["first-published"]
-others = collections.Counter(r["holder"].split(" (")[0] for r in R if r["standing"] in ("listed-other", "others-only"))
+others = collections.Counter(r["holder"].split(" (")[0] for r in R if r["standing"] in ("listed-other", "others-only", "other-public"))
 n_ch = sum(r["kind"] == "addition-chain" and r["ours"] is not None for r in R)
 n_ci = sum(r["kind"] == "circuit" for r in R)
 AC = db["sources"]["additionchains"]["url"]
@@ -30,6 +30,9 @@ def status(r):
         if d < 0: return f"**VerifyHash**: {gain(p['length'], r['ours']['length'], 'steps')} (vs {vs}){gp}"
         cb, ca = 0.8 * p["S"] + p["M"], 0.8 * r["ours"]["S"] + r["ours"]["M"]
         return f"**VerifyHash**: cost {cb:.1f} → {ca:.1f}: {(cb - ca) / cb * 100:.2f}% lower, {ratio(cb, ca)}, same length (vs {vs}){gp}"
+    if s == "other-public":
+        b = r["better"]
+        return f"**{b['name']}**: {r['ours']['length']} → {b['length']} steps: {(r['ours']['length'] - b['length']) / r['ours']['length'] * 100:.2f}% fewer, {ratio(r['ours']['length'], b['length'])} (vs VerifyHash; [open pull request]({b['url']}), not listed at additionchains.com) · [proof: their chain]({b['file']})"
     if s in ("listed-other", "others-only"):
         l = r["listed"]; pr = f" · [proof: their chain](https://additionchains.com/{l['file']})" if l.get("file") else ""
         return f"**{l['name']}**: {l['length']} = {l['S']}S + {l['M']}M" + (" (open target)" if s == "others-only" else "") + pr
@@ -51,7 +54,7 @@ Everything [VerifyHash](https://verifyhash.com/research/) has published (additio
 
 - **{held} held by VerifyHash**: {st['listed-best']} addition chains whose entry at [additionchains.com]({AC}) is ours, and {st['ahead']} circuit targets where no published circuit we found is better on gates and depth together.
 - **{first} first published**: circuits with no comparable published circuit we could find. Shown, not counted as held.
-- **{sum(others.values())} held by others**: {', '.join(f'{n} ({c})' for n, c in others.most_common())}. That is {st['listed-other']} rows where a shorter chain was listed after ours, and {st['others-only']} rows at additionchains.com we have no chain for yet (open targets).
+- **{sum(others.values())} held by others**: {', '.join(f'{n} ({c})' for n, c in others.most_common())}. That is {st['listed-other']} rows where a shorter chain was listed after ours, {st['other-public']} where a shorter chain is public elsewhere (an open pull request), and {st['others-only']} rows at additionchains.com we have no chain for yet (open targets).
 - {n_ch} addition chains and {n_ci} circuit targets in total. Records last updated {db['updated']}.
 
 The same data drives https://verifyhash.com/research/ (also served as [records.json](https://verifyhash.com/research/records.json)). The result of the daily check is at https://verifyhash.com/research/status.json.
