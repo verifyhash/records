@@ -1,0 +1,235 @@
+# VerifyHash records
+
+Everything [VerifyHash](https://verifyhash.com/research/) has published (addition chains and Boolean circuits), with who holds the best result we know of for each one.
+
+- **50 held by VerifyHash**: 31 addition chains whose entry at [additionchains.com](https://additionchains.com/LargeChains.html) is ours, and 19 circuit targets where no published circuit we found is better on gates and depth together.
+- **8 first published**: circuits with no comparable published circuit we could find. Shown, not counted as held.
+- **15 shorter since, by others**: Neill Clift (Crouton) (8), Neill Clift (Crouton + Codex) (6), Neill Clift (our prefix + Codex) (1).
+- 46 addition chains and 27 circuit targets in total. Records last updated 2026-12-11.
+
+The same data drives https://verifyhash.com/research/ (also served as [records.json](https://verifyhash.com/research/records.json)). The result of the daily check is at https://verifyhash.com/research/status.json.
+
+## We can be wrong
+
+These standings are only as good as our search and our counting.
+
+- A shorter chain or a smaller circuit may already exist in a paper, a library or a list we did not find.
+- Circuit comparisons marked *as published* quote the number from the source; we did not count those circuits ourselves.
+- Our own counts can contain mistakes, even though every result was re-checked with a separate evaluator before it was listed here.
+- "Held" means "best we know of on the date shown", not a proof that nothing better exists.
+
+Every result comes with a standalone verifier in its own repository, so you do not have to trust this list: run it. If you know a better result, or find an error here, please [open an issue](https://github.com/verifyhash/records/issues) or write to research@verifyhash.com. We will check it, correct the record and name you as the holder.
+
+## How it is kept up to date
+
+- `check.py` fetches additionchains.com/LargeChains.html **once a day** (a conditional GET; nothing else is fetched and visitors cannot trigger fetches), compares every row that carries a VerifyHash chain with `records.json` and writes `out/status.json`. `parse_ac.py` reads the rows.
+- The check **never edits `records.json`**. A change is shown as "being verified" until we have re-run the verifier on the new chain; only then is `records.json` updated here and on the site.
+- Circuit standings have no public list to watch. They are as checked on the date in each record and are re-checked by hand when we publish something new or learn of a better circuit.
+- `make_readme.py` rebuilds this README from `records.json`.
+
+Try the check on a saved copy of the page: `VH_AC_FILE=page.html python3 check.py`.
+
+## Counting rules
+
+- Held by VerifyHash: chains whose listed entry at additionchains.com is ours; circuits with at least one point (gates and depth together) that no published circuit we found beats.
+- First published: no comparable published circuit found; shown, not counted as held.
+- The daily check covers additionchains.com. A change is shown as 'being verified' until we re-run the verifier; only then is this file updated.
+- We can be wrong: a better result may exist that we did not find, and our own counts can contain mistakes. Held means best we know of on the date shown. Corrections: https://github.com/verifyhash/records/issues or research@verifyhash.com.
+
+
+## NIST P-384
+
+Scalar inversion modulo the group order. [GitHub](https://github.com/verifyhash/p384-scalar-inv-418) · [doi:10.5281/zenodo.25073707](https://doi.org/10.5281/zenodo.25073707) · [release page](https://verifyhash.com/research/p384-scalar-inv-418/)
+
+| Field | Computes | Our chain | Compared with | Holder |
+|---|---|---|---|---|
+| P-384 scalar | inversion n − 2 | 418 = 379S + 39M | 419 = 377S + 42M (Smith 2026, previous best listed) | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+
+## NIST P-256
+
+Scalar inversion modulo the group order. [GitHub](https://github.com/verifyhash/p256-scalar-inv-281) · [doi:10.5281/zenodo.25049167](https://doi.org/10.5281/zenodo.25049167) · [release page](https://verifyhash.com/research/p256-scalar-inv-281/)
+
+| Field | Computes | Our chain | Compared with | Holder |
+|---|---|---|---|---|
+| P-256 scalar | inversion n − 2 | 281 = 253S + 28M | 281 = 252S + 29M (Smith 2026) | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+
+## secp256k1
+
+Scalar inversion modulo the group order. [GitHub](https://github.com/verifyhash/secp256k1-scalar-inv-282) · [doi:10.5281/zenodo.25049165](https://doi.org/10.5281/zenodo.25049165) · [release page](https://verifyhash.com/research/secp256k1-scalar-inv-282/)
+
+| Field | Computes | Our chain | Compared with | Holder |
+|---|---|---|---|---|
+| secp256k1 scalar | inversion n − 2 | 282 = 252S + 30M | 282 = 251S + 31M (Smith 2026) | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+
+## Curve25519
+
+Scalar inversion modulo the group order L. [GitHub](https://github.com/verifyhash/curve25519-scalar-inv-275) · [doi:10.5281/zenodo.25033597](https://doi.org/10.5281/zenodo.25033597) · [release page](https://verifyhash.com/research/curve25519-scalar-inv-275/)
+
+| Field | Computes | Our chain | Compared with | Holder |
+|---|---|---|---|---|
+| Curve25519 scalar | inversion L − 2 | 275 = 249S + 26M | 275 = 243S + 32M (Smith 2026) | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+
+## Ed448
+
+Scalar inversion modulo the group order L. [GitHub](https://github.com/verifyhash/ed448-scalar-inv-485) · [doi:10.5281/zenodo.25074433](https://doi.org/10.5281/zenodo.25074433) · [release page](https://verifyhash.com/research/ed448-scalar-inv-485/)
+
+| Field | Computes | Our chain | Compared with | Holder |
+|---|---|---|---|---|
+| Ed448 scalar | inversion L − 2 | 485 = 439S + 46M | addchain 504 = 442S + 62M | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+
+## BLS12-381
+
+Base field Fp and scalar field Fr. [GitHub](https://github.com/verifyhash/bls12-381-addition-chains) · [doi:10.5281/zenodo.25039706](https://doi.org/10.5281/zenodo.25039706) · [release page](https://verifyhash.com/research/bls12-381-addition-chains/)
+
+| Field | Computes | Our chain | Compared with | Holder |
+|---|---|---|---|---|
+| Fp | inversion p − 2 | 440 = 378S + 62M | zkcrypto 455 · blst 460 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Fp | inverse square root (p − 3)/4 | 437 = 375S + 62M | gnark 449 · zkcrypto 453 · blst 457 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Fp | square root (p + 1)/4 | 437 = 375S + 62M | gnark 449 · zkcrypto 452 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Fr | inversion r − 2 | 292 = 253S + 39M | zkcrypto 300 | **Neill Clift (Crouton)**: shorter, 281 = 251S + 30M (additionchains.com) |
+| Fr | square-root helper (t − 1)/2 | 255 = 220S + 35M | zkcrypto 263 · gnark 264 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+
+## BLS12-377
+
+Base field Fp and scalar field Fr. [GitHub](https://github.com/verifyhash/bls12-377-addition-chains) · [doi:10.5281/zenodo.25050178](https://doi.org/10.5281/zenodo.25050178) · [release page](https://verifyhash.com/research/bls12-377-addition-chains/)
+
+| Field | Computes | Our chain | Compared with | Holder |
+|---|---|---|---|---|
+| Fp | square-root helper (t − 1)/2 | 377 = 328S + 49M | gnark 386 | **Neill Clift (Crouton)**: shorter, 359 = 329S + 30M (additionchains.com) |
+| Fp | cube root (p + 2)/9 | 428 = 372S + 56M | gnark 443 | **Neill Clift (Crouton)**: shorter, 412 = 370S + 42M (additionchains.com) |
+| Fp | cube-root helper (p − 7)/9 | 428 = 370S + 58M | gnark 443 | **Neill Clift (Crouton)**: shorter, 412 = 370S + 42M (additionchains.com) |
+| Fp | inversion p − 2 | 432 = 375S + 57M | binary 554 | **Neill Clift (Crouton)**: shorter, 417 = 375S + 42M (additionchains.com) |
+| Fr | square-root helper (t − 1)/2 | 234 = 203S + 31M | gnark 242 | **Neill Clift (Crouton)**: shorter, 224 = 204S + 20M (additionchains.com) |
+| Fr | cube root (r + 2)/9 | 285 = 248S + 37M | gnark 291 | **Neill Clift (Crouton)**: shorter, 278 = 246S + 32M (additionchains.com) |
+| Fr | inversion r − 2 | 290 = 251S + 39M | binary 384 | **Neill Clift (Crouton)**: shorter, 284 = 251S + 33M (additionchains.com) |
+
+## BN254 / Grumpkin
+
+BN254 Fp = Grumpkin Fr; BN254 Fr = Grumpkin Fp. [GitHub](https://github.com/verifyhash/bn254-addition-chains) · [doi:10.5281/zenodo.25039920](https://doi.org/10.5281/zenodo.25039920) · [release page](https://verifyhash.com/research/bn254-addition-chains/)
+
+| Field | Computes | Our chain | Compared with | Holder |
+|---|---|---|---|---|
+| BN254 Fp | square root (p + 1)/4 | 291 = 250S + 41M | gnark 300 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| BN254 Fp | inverse square root (p − 3)/4 | 291 = 250S + 41M | gnark 301 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| BN254 Fp | inversion p − 2 | 294 = 252S + 42M | addchain 303 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| BN254 Fr | square-root helper (t − 1)/2 | 260 = 221S + 39M | gnark 270 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| BN254 Fr | inversion r − 2 | 293 = 250S + 43M | addchain 305 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+
+## BW6-761
+
+Base field Fp (761 bits). [GitHub](https://github.com/verifyhash/bw6-761-addition-chains) · [doi:10.5281/zenodo.25050180](https://doi.org/10.5281/zenodo.25050180) · [release page](https://verifyhash.com/research/bw6-761-addition-chains/)
+
+| Field | Computes | Our chain | Compared with | Holder |
+|---|---|---|---|---|
+| Fp | square root (p + 1)/4 | 864 = 752S + 112M | gnark 883 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Fp | inverse square root (p − 3)/4 | 865 = 756S + 109M | gnark 883 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Fp | cube root (2p + 1)/9 | 860 = 754S + 106M | gnark 885 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Fp | cube-root helper (p − 4)/9 | 858 = 753S + 105M | gnark 884 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Fp | inversion p − 2 | 865 = 758S + 107M | binary 1104 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+
+## Pasta (Pallas / Vesta)
+
+Pallas Fp = Vesta Fq; Vesta Fp = Pallas Fq. [GitHub](https://github.com/verifyhash/pasta-addition-chains) · [doi:10.5281/zenodo.25037410](https://doi.org/10.5281/zenodo.25037410) · [release page](https://verifyhash.com/research/pasta-addition-chains/)
+
+| Field | Computes | Our chain | Compared with | Holder |
+|---|---|---|---|---|
+| Pallas Fp | square-root helper (T − 1)/2 | 239 = 218S + 21M | pasta_curves 246 · addchain 244 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Vesta Fp | square-root helper (T − 1)/2 | 238 = 218S + 20M | pasta_curves 247 · addchain 243 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Pallas Fp | inversion p − 2 | 276 = 253S + 23M | addchain 283 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Vesta Fp | inversion q − 2 | 275 = 253S + 22M | addchain 282 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+
+## Jubjub, Bandersnatch, BabyJubjub
+
+Scalar fields Fr. [GitHub](https://github.com/verifyhash/jubjub-bandersnatch-addition-chains) · [doi:10.5281/zenodo.25050189](https://doi.org/10.5281/zenodo.25050189) · [release page](https://verifyhash.com/research/jubjub-bandersnatch-addition-chains/)
+
+| Field | Computes | Our chain | Compared with | Holder |
+|---|---|---|---|---|
+| Jubjub Fr | inversion r − 2 | 291 = 250S + 41M | zkcrypto 302 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Jubjub Fr | square root (r + 1)/4 | 289 = 247S + 42M | zkcrypto 371 (pow_vartime) | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Bandersnatch Fr | inversion r − 2 | 293 = 251S + 42M | addchain 302 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Bandersnatch Fr | square-root helper (t − 1)/2 | 285 = 245S + 40M | addchain 296 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| BabyJubjub Fr | inversion r − 2 | 291 = 246S + 45M | addchain 301 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| BabyJubjub Fr | square-root helper (t − 1)/2 | 284 = 242S + 42M | addchain 295 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+
+## ZK hash S-boxes and more
+
+Inverse S-boxes x^(1/α) for Poseidon-style hashes, plus Stark252 and secq256k1. [GitHub](https://github.com/verifyhash/zk-sbox-addition-chains) · [doi:10.5281/zenodo.25074435](https://doi.org/10.5281/zenodo.25074435) · [release page](https://verifyhash.com/research/zk-sbox-addition-chains/)
+
+| Field | Computes | Our chain | Compared with | Holder |
+|---|---|---|---|---|
+| BN254 Fr | x^(1/5) | 295 = 251S + 44M | addchain 307 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| BN254 Fr | x^(1/7) | 292 = 250S + 42M | addchain 301 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| BLS12-381 Fr | x^(1/5) | 291 = 251S + 40M | addchain 305 | **Neill Clift (Crouton + Codex)**: shorter, 277 = 245S + 32M (additionchains.com) |
+| BLS12-381 Fr | x^(1/7) | 294 = 249S + 45M | addchain 305 | **Neill Clift (Crouton + Codex)**: shorter, 282 = 247S + 35M (additionchains.com) |
+| Pallas Fp | x^(1/5) | 279 = 253S + 26M | addchain 290 | **Neill Clift (Crouton + Codex)**: shorter, 276 = 250S + 26M (additionchains.com) |
+| Vesta Fp | x^(1/5) | 280 = 254S + 26M | addchain 290 | **Neill Clift (Crouton + Codex)**: shorter, 276 = 251S + 25M (additionchains.com) |
+| Stark252 Fp | x^(1/3) | 264 = 250S + 14M | addchain 266 | **Neill Clift (Crouton + Codex)**: shorter, 261 = 250S + 11M (additionchains.com) |
+| Stark252 Fp | inversion p − 2 | 262 = 250S + 12M | addchain 269 | **Neill Clift (Crouton + Codex)**: shorter, 261 = 250S + 11M (additionchains.com) |
+| secq256k1 Fp | square-root helper (t − 1)/2 | 280 = 248S + 32M | addchain 285 | **Neill Clift (our prefix + Codex)**: shorter, 275 = 245S + 30M (additionchains.com) |
+
+## Hash-function and ChaCha20 circuits
+
+Boolean circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates. Gates · AND gates · gate depth · AND-depth.
+
+| Target | Our circuits | Compared with | Holder |
+|---|---|---|---|
+| [SHA-256 compression, fixed IV (512 in)](https://github.com/verifyhash/sha256-boolean-circuits/tree/7cc1cfb46e3e440e87b6b02d5ea4251854def97a) | 109,078 g · 21,827 AND · d 5,159 · AD 1,604<br>109,900 g · 22,355 AND · d 5,036 · AD 1,560 (better on all five NIST metrics)<br>177,893 g · AD 448 | NIST sha256-input512: 115,882 g · 22,385 AND · d 5,403 · AD 1,604 *(counted by us)* | **VerifyHash**, ahead of all published circuits we found |
+| [SHA-256 compression, variable IV (768 in)](https://github.com/verifyhash/sha256-boolean-circuits/tree/7cc1cfb46e3e440e87b6b02d5ea4251854def97a) | 111,985 g · 22,266 AND · d 5,236 · AD 1,607<br>112,441 g · 22,596 AND · d 5,188 · AD 1,596<br>181,843 g · AD 455 | NIST sha256-iv256+input512: 118,287 g · 22,632 AND · d 5,458 · AD 1,607 *(counted by us)*<br>Goldfeder et al. (2015/CGGN17): 116,246 g · 22,272 AND *(as published)*<br>Bristol Fashion sha256: 135,073 g · 22,573 AND *(as published)* | **VerifyHash**, ahead of all published circuits we found |
+| [SHA-1 compression, fixed IV (512 in)](https://github.com/verifyhash/sha1-boolean-circuits/tree/894ea0f52536c7d650cce1586cf63fd5d02430f1) | 53,309 g · 10,552 AND · d 6,670 · AD 2,163<br>90,143 g · AD 504 | ZKBoo (USENIX Security 2016): ~11,355 AND (count only, no gate list) *(as published)*<br>Bristol sha-1: 106,601 g · 37,300 AND *(as published)* | **VerifyHash**, ahead of all published circuits we found |
+| [SHA-1 compression, variable IV (672 in)](https://github.com/verifyhash/sha1-boolean-circuits/tree/894ea0f52536c7d650cce1586cf63fd5d02430f1) | 55,384 g · 10,953 AND · d 6,711 · AD 2,165<br>91,892 g · AD 509 | ZKBoo (USENIX Security 2016): ~11,355 AND (count only) *(as published)* | **VerifyHash**, ahead of all published circuits we found |
+| [SHA-512 compression, variable IV (1,536 in)](https://github.com/verifyhash/sha512-boolean-circuits/tree/d396b726327d43071a174df910f41a732db298c3) | 289,811 g · 57,566 AND · AD 3,303<br>290,341 g · 57,971 AND · AD 3,286<br>502,086 g · AD 685 | Bristol Fashion sha512: 349,617 g · 57,947 AND · AD 3,303 *(as published)* | **VerifyHash**, ahead of all published circuits we found |
+| [SHA-512 compression, fixed IV (1,024 in)](https://github.com/verifyhash/sha512-boolean-circuits/tree/d396b726327d43071a174df910f41a732db298c3) | 283,973 g · 56,697 AND · AD 3,301<br>494,032 g · AD 677 | — | **VerifyHash**, first published (no comparable circuit found) |
+| [BLAKE3 compression (64-byte root block / full 896 in)](https://github.com/verifyhash/blake3-blake2s-boolean-circuits/tree/970bbca80a848cb16b5439c48e99245e9ed6ee7a) | 57,571 g · 10,173 AND · AD 625 (64-byte block)<br>116,384 g · AD 285<br>58,724 g · 10,298 AND (full compression) | — | **VerifyHash**, first published (no comparable circuit found) |
+| [BLAKE2s-256 (64-byte message / full 833 in)](https://github.com/verifyhash/blake3-blake2s-boolean-circuits/tree/970bbca80a848cb16b5439c48e99245e9ed6ee7a) | 82,747 g · 14,589 AND · AD 883 (64-byte message)<br>167,131 g · AD 405<br>84,173 g · 14,714 AND (full compression) | — | **VerifyHash**, first published (no comparable circuit found) |
+| [ChaCha20 block function (384 in / 512-bit state)](https://github.com/verifyhash/chacha20-boolean-circuits/tree/03969b467f1e3e450217f22a82a32706fe55b13f) | 61,444 g · 10,400 AND · AD 1,730 (key, counter, nonce)<br>106,669 g · AD 465<br>61,984 g · 10,416 AND (general state) | Textbook ripple-carry count: 10,416 AND (no published gate list found) *(counted by us)* | **VerifyHash**, first published (no comparable circuit found) |
+
+## S-box circuits
+
+8-bit S-boxes over {AND, XOR, XNOR} (SKINNY: NOR/OR/XOR/XNOR). Checked on all inputs against the tables in the standards.
+
+| Target | Our circuits | Compared with | Holder |
+|---|---|---|---|
+| [AES S-box + inverse S-box with select bit, AND-depth ≤ 6](https://github.com/verifyhash/aes-sbox-sel-circuits/tree/f70114d9ee004abaee87e3264beae95561ab9138) | 148 g · 41 AND · d 28 · AD 6<br>149 g · 41 AND · d 27 · AD 6 | Joe-b-20/xor-circuit-research: 150 g @ d 23, AD 6 (146 g needs AD 7) *(counted by us)*<br>NIST aes-sbox-sel: 151 g @ d 24, AD 6 *(counted by us)* | **VerifyHash**, ahead of all published circuits we found |
+| [SM4 S-box](https://github.com/verifyhash/sm4-sbox-circuits/tree/32c96927c901df8e917d8e7ae5f6bf198f0fe0cb) | 106 g · 32 AND · d 30 · AD 7<br>108 g · 33 AND · d 21 · AD 4<br>112 g · d 17 · AD 4 | Wei, Sun, Hu, Wei, Boyar, Peralta (ePrint 2019/738): 108 g *(as published)* | **VerifyHash**, ahead of all published circuits we found |
+| [ARIA S2 S-box](https://github.com/verifyhash/aria-s2-sbox-circuits/tree/4092688eb993375b8c4f3a565c0f379c5dce3345) | 107 g · 32 AND · AD 7<br>107 g · 33 AND · d 22 · AD 4<br>120 g · d 15 · AD 4 | — | **VerifyHash**, first published (no comparable circuit found) |
+| [CLEFIA S1 S-box](https://github.com/verifyhash/clefia-s1-sbox-circuits/tree/b2266bcea7be2a425d0b782a39ef06c370fb4796) | 106 g · 32 AND · d 23 · AD 7<br>108 g · d 19 · AD 4<br>125 g · d 14 · AD 4 | — | **VerifyHash**, first published (no comparable circuit found) |
+| [Camellia S1–S4 S-boxes](https://github.com/verifyhash/camellia-sbox-circuits/tree/4dc33cd02f1e32c149acd1470292b6038de8b64c) | 106 g · 32 AND · d 25 · AD 7<br>108 g · d 20 · AD 4<br>120 g · d 15 · AD 4 | — | **VerifyHash**, first published (no comparable circuit found) |
+| [SKINNY-8 S-box at AND-depth 3](https://github.com/verifyhash/skinny8-sbox-and-depth3/tree/f367d16f1ee29c1355b60d1daa5e432e28e2a822) | 20 g · 10 nonlinear · d 6 · AD 3 | Caforio et al. (INDOCRYPT 2021): AND-depth 3 as formulas only; 23 g when translated gate by gate *(as published)* | **VerifyHash**, first published (no comparable circuit found) |
+
+## Cipher linear layers (XOR circuits)
+
+Two-input XOR straight-line programs, checked exactly on all unit vectors.
+
+| Target | Our circuits | Compared with | Holder |
+|---|---|---|---|
+| [Anubis / CLEFIA M0 (32×32)](https://github.com/verifyhash/cipher-linear-xor-circuits/tree/f26a500bc7378fe628bbea549b24830385c55ef8) | 91 XOR · d 6 | NIST / Xiang et al. (ToSC 2020): 98 XOR @ d 9 *(counted by us)*<br>Lin et al. (CT-RSA 2021): 96 XOR *(as published)* | **VerifyHash**, ahead of all published circuits we found |
+| [CLEFIA M1 (32×32)](https://github.com/verifyhash/cipher-linear-xor-circuits/tree/f26a500bc7378fe628bbea549b24830385c55ef8) | 101 XOR · d 7 | NIST / Xiang et al. (ToSC 2020): 103 XOR @ d 10 *(counted by us)* | **VerifyHash**, ahead of all published circuits we found |
+| [ARIA diffusion layer A (128×128)](https://github.com/verifyhash/cipher-linear-xor-circuits/tree/f26a500bc7378fe628bbea549b24830385c55ef8) | 384 XOR · d 4 | NIST Aria circuit: 387 XOR @ d 7 *(counted by us)* | **VerifyHash**, ahead of all published circuits we found |
+
+## Binary-field multipliers (circuits)
+
+AND/XOR circuits, AND-depth 1. Fields up to GF(2^12) checked on every input pair. [GitHub](https://github.com/verifyhash/gf2m-multipliers) · [doi:10.5281/zenodo.25080639](https://doi.org/10.5281/zenodo.25080639) · [release page](https://verifyhash.com/research/gf2m-multipliers/)
+
+| Target | Our circuits | Compared with | Holder |
+|---|---|---|---|
+| [GF(2^8) AES (0x11B)](https://github.com/verifyhash/gf2m-multipliers/tree/1738f2edd09c2ac775fc4ff870dc6d0b53969d37) | 109 g @ d 7<br>108 g @ d 8<br>107 g @ d 9<br>112 g @ d 6 (equal) | Jain: 110 g @ d 7, 108 g @ d 12, 107 g @ d 13, 112 g @ d 6 *(counted by us)* | **VerifyHash**, ahead of all published circuits we found |
+| [GF(2^9) (0x211)](https://github.com/verifyhash/gf2m-multipliers/tree/1738f2edd09c2ac775fc4ff870dc6d0b53969d37) | 140 g @ d 6 | ahrazzle (in Jain's repo): 144 g @ d 6; 136 g @ d 7 is smaller overall *(counted by us)* | **VerifyHash**, ahead of all published circuits we found |
+| [GF(2^10) (0x409)](https://github.com/verifyhash/gf2m-multipliers/tree/1738f2edd09c2ac775fc4ff870dc6d0b53969d37) | 165 g @ d 8<br>169 g @ d 7 | ahrazzle: 172 g @ d 8 *(counted by us)* | **VerifyHash**, ahead of all published circuits we found |
+| [GF(2^11) (0x805)](https://github.com/verifyhash/gf2m-multipliers/tree/1738f2edd09c2ac775fc4ff870dc6d0b53969d37) | 198 g @ d 8<br>197 g @ d 9 | ahrazzle: 199 g @ d 8 *(counted by us)* | **VerifyHash**, ahead of all published circuits we found |
+| [GF(2^12) McEliece (0x1009)](https://github.com/verifyhash/gf2m-multipliers/tree/1738f2edd09c2ac775fc4ff870dc6d0b53969d37) | 207 g @ d 7 | Jain: 210 g @ d 17 *(counted by us)* | **VerifyHash**, ahead of all published circuits we found |
+| [GF(2^128) GHASH](https://github.com/verifyhash/gf2m-multipliers/tree/1738f2edd09c2ac775fc4ff870dc6d0b53969d37) | 11,755 g @ d 19<br>11,719 g @ d 20<br>11,666 g · 3,744 AND @ d 28 | ahrazzle ghash_base: 11,972 g @ d 20 *(as published)* | **VerifyHash**, ahead of all published circuits we found |
+| [NIST Bin-poly-mult-16](https://github.com/verifyhash/gf2m-multipliers/tree/1738f2edd09c2ac775fc4ff870dc6d0b53969d37) | 349 g @ d 7 | NIST Bin-poly-mult-16: 349 g @ d 8 *(counted by us)* | **VerifyHash**, ahead of all published circuits we found |
+| [NIST Bin-poly-mult-18](https://github.com/verifyhash/gf2m-multipliers/tree/1738f2edd09c2ac775fc4ff870dc6d0b53969d37) | 441 g · 162 AND @ d 8<br>454 g @ d 7 | NIST Bin-poly-mult-18: 454 g · 195 AND @ d 8 *(counted by us)* | **VerifyHash**, ahead of all published circuits we found |
+| [Binary polynomial multiply 128×128](https://github.com/verifyhash/gf2m-multipliers/tree/1738f2edd09c2ac775fc4ff870dc6d0b53969d37) | 11,430 g @ d 17<br>11,271 g · 2,808 AND @ d 28 | Jain: 11,464 g @ d 16 *(as published)*<br>Bernstein (2009): 11,486 g *(as published)* | **VerifyHash**, ahead of all published circuits we found |
+
+## Other releases (not counted as records)
+
+Published work that is not a record: shown for completeness.
+
+| Target | Our circuits | Compared with | Holder |
+|---|---|---|---|
+| [KoalaBear^5 FRI dot-product kernel (AVX2)](https://github.com/verifyhash/koalabear5-rank9-fri/tree/6fd4e2d06042da3eba0d8356d5b8e719e4e36fd9) | rank-9 bilinear schedule | — | listed, not a record |
+
+## License
+
+MIT (see LICENSE). The chains and circuits themselves are in their own repositories, each with its own license and verifier.
