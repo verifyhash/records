@@ -14,14 +14,25 @@ AC = db["sources"]["additionchains"]["url"]
 
 def cell(s): return str(s).replace("|", "\\|").replace("\n", " ")
 
+def ratio(b, a):
+    x = b / a
+    return f"{x:.2f}×" if round(x, 2) != 1.0 else f"{x:.3f}×"
+def gain(b, a, unit):
+    pct = (b - a) / b * 100
+    return f"{b:,} → {a:,} {unit}: " + (f"{pct:.1f}" if pct >= 1 else f"{pct:.2f}") + f"% fewer, {ratio(b, a)}"
+
 def status(r):
     s = r["standing"]
     if s == "listed-best":
         p = r["previous_best"]; d = r["ours"]["length"] - p["length"]
-        return f"**VerifyHash** ({-d} shorter than {p['by']})" if d < 0 else f"**VerifyHash** (same length as {p['by']}, cheaper mix)"
+        if d < 0: return f"**VerifyHash**: {gain(p['length'], r['ours']['length'], 'steps')} (vs {p['by']})"
+        cb, ca = 0.8 * p["S"] + p["M"], 0.8 * r["ours"]["S"] + r["ours"]["M"]
+        return f"**VerifyHash**: cost {cb:.1f} → {ca:.1f}: {(cb - ca) / cb * 100:.2f}% lower, {ratio(cb, ca)}, same length (vs {p['by']})"
     if s in ("listed-other", "others-only"):
         l = r["listed"]; return f"**{l['name']}**: {l['length']} = {l['S']}S + {l['M']}M" + (" (open target)" if s == "others-only" else "")
-    if s == "ahead": return "**VerifyHash**, ahead of all published circuits we found"
+    if s == "ahead":
+        h = r["headline"]; unit = "levels" if h["metric"] == "depth" else h["metric"]
+        return f"**VerifyHash**: {gain(h['before'], h['after'], unit)} (vs {h['by']}{', ' + h['note'] if h['note'] else ''})"
     if s == "first-published": return "**VerifyHash**, first published (no comparable circuit found)"
     return "listed, not a record"
 
@@ -50,7 +61,7 @@ These standings are only as good as our search and our counting.
 - Our own counts can contain mistakes, even though every result was re-checked with a separate evaluator before it was listed here.
 - "Held" means "best we know of on the date shown", not a proof that nothing better exists.
 
-Every result comes with a standalone verifier in its own repository, so you do not have to trust this list: run it. If you know a better result, or find an error here, please [open an issue](https://github.com/verifyhash/records/issues) or write to research@verifyhash.com. We will check it, correct the record and name you as the holder.
+Each row reads before → after, then how much smaller ours is in percent and as a ratio. These are operation counts (steps or gates), not measured run times.\n\nEvery result comes with a standalone verifier in its own repository, so you do not have to trust this list: run it. If you know a better result, or find an error here, please [open an issue](https://github.com/verifyhash/records/issues) or write to research@verifyhash.com. We will check it, correct the record and name you as the holder.
 
 ## Check a chain yourself
 
