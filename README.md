@@ -3,9 +3,9 @@
 Everything [VerifyHash](https://verifyhash.com/research/) has published (addition chains and Boolean circuits), with who holds the best result we know of for each one.
 
 - **49 held by VerifyHash**: 30 addition chains where ours is the entry listed at [additionchains.com](https://additionchains.com/LargeChains.html) and we know of nothing shorter, and 19 circuit targets where no published circuit we found is better on gates and depth together.
-- **8 first published**: circuits with no comparable published circuit we could find. Shown, not counted as held.
+- **11 first published**: circuits with no comparable published circuit we could find. Shown, not counted as held.
 - **28 held by others**: Neill Clift (26), Brian Smith (2). That is 15 rows where a shorter chain was listed after ours, 1 where a shorter chain is public elsewhere (an open pull request), and 12 rows at additionchains.com we have no chain for.
-- 46 addition chains and 27 circuit targets in total. Records last updated 2026-12-11.
+- 46 addition chains and 30 circuit targets in total. Records last updated 2026-12-11.
 
 The same data drives https://verifyhash.com/research/ (also served as [records.json](https://verifyhash.com/research/records.json)). The result of the daily check is at https://verifyhash.com/research/status.json.
 
@@ -209,6 +209,16 @@ Boolean circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates. Gates · AN
 | [BLAKE3 compression (64-byte root block / full 896 in)](https://github.com/verifyhash/blake3-blake2s-boolean-circuits/tree/970bbca80a848cb16b5439c48e99245e9ed6ee7a) | 57,571 g · 10,173 AND · AD 625 (64-byte block)<br>116,384 g · AD 285<br>58,724 g · 10,298 AND (full compression) | — | **VerifyHash**, first published (no comparable circuit found) · [Proof: VerifyHash](https://github.com/verifyhash/blake3-blake2s-boolean-circuits/tree/970bbca80a848cb16b5439c48e99245e9ed6ee7a) · [DOI](https://doi.org/10.5281/zenodo.25097979) |
 | [BLAKE2s-256 (64-byte message / full 833 in)](https://github.com/verifyhash/blake3-blake2s-boolean-circuits/tree/970bbca80a848cb16b5439c48e99245e9ed6ee7a) | 82,747 g · 14,589 AND · AD 883 (64-byte message)<br>167,131 g · AD 405<br>84,173 g · 14,714 AND (full compression) | — | **VerifyHash**, first published (no comparable circuit found) · [Proof: VerifyHash](https://github.com/verifyhash/blake3-blake2s-boolean-circuits/tree/970bbca80a848cb16b5439c48e99245e9ed6ee7a) · [DOI](https://doi.org/10.5281/zenodo.25097979) |
 | [ChaCha20 block function (384 in / 512-bit state)](https://github.com/verifyhash/chacha20-boolean-circuits/tree/03969b467f1e3e450217f22a82a32706fe55b13f) | 61,444 g · 10,400 AND · AD 1,730 (key, counter, nonce)<br>106,669 g · AD 465<br>61,984 g · 10,416 AND (general state) | Textbook ripple-carry count: 10,416 AND (no published gate list found) *(counted by us)* | **VerifyHash**, first published (no comparable circuit found) · [Proof: VerifyHash](https://github.com/verifyhash/chacha20-boolean-circuits/tree/03969b467f1e3e450217f22a82a32706fe55b13f) · [DOI](https://doi.org/10.5281/zenodo.25099259) |
+
+## Poly1305 circuits (mod 2^130-5)
+
+RFC 8439 Poly1305 over {AND, XOR, XNOR}, no NOT gates, no dead gates. Clamped key r (106 active bits). Gates · AND gates · gate depth · AND-depth. [GitHub](https://github.com/verifyhash/poly1305-boolean-circuits) · [doi:10.5281/zenodo.25106946](https://doi.org/10.5281/zenodo.25106946)
+
+| Target | Our circuits | Compared with | Holder |
+|---|---|---|---|
+| [Poly1305 clamped multiply (a·r) mod 2^130-5 (236 in)](https://github.com/verifyhash/poly1305-boolean-circuits/tree/f8e9b972425ca973abca763f68ff7825fe932528) | 56,179 g · 16,221 AND · AD 196<br>114,463 g · 34,730 AND · GD 79 · AD 31<br>115,045 g · 35,119 AND · GD 72 · AD 27 | — | **VerifyHash**, first published (no comparable circuit found) · [Proof: VerifyHash](https://github.com/verifyhash/poly1305-boolean-circuits/tree/f8e9b972425ca973abca763f68ff7825fe932528) · [DOI](https://doi.org/10.5281/zenodo.25106946) |
+| [Poly1305 16-byte block step ((acc+m+2^128)·r) mod 2^130-5 (364 in)](https://github.com/verifyhash/poly1305-boolean-circuits/tree/f8e9b972425ca973abca763f68ff7825fe932528) | 57,394 g · 16,480 AND · AD 392<br>117,631 g · 35,555 AND · GD 94 · AD 40<br>117,953 g · 36,351 AND · GD 80 · AD 33 | — | **VerifyHash**, first published (no comparable circuit found) · [Proof: VerifyHash](https://github.com/verifyhash/poly1305-boolean-circuits/tree/f8e9b972425ca973abca763f68ff7825fe932528) · [DOI](https://doi.org/10.5281/zenodo.25106946) |
+| [Poly1305 one-block MAC, RFC 8439 (362 in)](https://github.com/verifyhash/poly1305-boolean-circuits/tree/f8e9b972425ca973abca763f68ff7825fe932528) | 56,934 g · 16,324 AND · AD 322<br>115,458 g · 35,565 AND · GD 79 · AD 33 | — | **VerifyHash**, first published (no comparable circuit found) · [Proof: VerifyHash](https://github.com/verifyhash/poly1305-boolean-circuits/tree/f8e9b972425ca973abca763f68ff7825fe932528) · [DOI](https://doi.org/10.5281/zenodo.25106946) |
 
 ## S-box circuits
 

@@ -143,6 +143,15 @@
    "page": null
   },
   {
+   "id": "poly1305",
+   "title": "Poly1305 circuits (mod 2^130-5)",
+   "kind": "circuit",
+   "intro": "RFC 8439 Poly1305 over {AND, XOR, XNOR}, no NOT gates, no dead gates. Clamped key r (106 active bits). Gates · AND gates · gate depth · AND-depth.",
+   "release": "poly1305-boolean-circuits",
+   "doi": "10.5281/zenodo.25106946",
+   "page": null
+  },
+  {
    "id": "sbox",
    "title": "S-box circuits",
    "kind": "circuit",
@@ -2362,6 +2371,74 @@
    "doi": "10.5281/zenodo.25099259"
   },
   {
+   "id": "poly1305-mul",
+   "kind": "circuit",
+   "family": "poly1305",
+   "release": "poly1305-boolean-circuits",
+   "commit": "f8e9b972425ca973abca763f68ff7825fe932528",
+   "target": "Poly1305 clamped multiply (a·r) mod 2^130-5 (236 in)",
+   "ours": "56,179 gates · 16,221 AND",
+   "points": [
+    "56,179 g · 16,221 AND · AD 196",
+    "114,463 g · 34,730 AND · GD 79 · AD 31",
+    "115,045 g · 35,119 AND · GD 72 · AD 27"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-11",
+    "how": "independent evaluator + references anchored to hashlib / cryptography / RFC tables; counts and depths recomputed"
+   },
+   "doi": "10.5281/zenodo.25106946"
+  },
+  {
+   "id": "poly1305-step",
+   "kind": "circuit",
+   "family": "poly1305",
+   "release": "poly1305-boolean-circuits",
+   "commit": "f8e9b972425ca973abca763f68ff7825fe932528",
+   "target": "Poly1305 16-byte block step ((acc+m+2^128)·r) mod 2^130-5 (364 in)",
+   "ours": "57,394 gates · 16,480 AND",
+   "points": [
+    "57,394 g · 16,480 AND · AD 392",
+    "117,631 g · 35,555 AND · GD 94 · AD 40",
+    "117,953 g · 36,351 AND · GD 80 · AD 33"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-11",
+    "how": "independent evaluator + references anchored to hashlib / cryptography / RFC tables; counts and depths recomputed"
+   },
+   "doi": "10.5281/zenodo.25106946"
+  },
+  {
+   "id": "poly1305-mac1",
+   "kind": "circuit",
+   "family": "poly1305",
+   "release": "poly1305-boolean-circuits",
+   "commit": "f8e9b972425ca973abca763f68ff7825fe932528",
+   "target": "Poly1305 one-block MAC, RFC 8439 (362 in)",
+   "ours": "56,934 gates · 16,324 AND",
+   "points": [
+    "56,934 g · 16,324 AND · AD 322",
+    "115,458 g · 35,565 AND · GD 79 · AD 33"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-11",
+    "how": "independent evaluator + references anchored to hashlib / cryptography / RFC tables; counts and depths recomputed"
+   },
+   "doi": "10.5281/zenodo.25106946"
+  },
+  {
    "id": "aes-sbox-sel",
    "kind": "circuit",
    "family": "sbox",
@@ -3348,6 +3425,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-11",
+   "kind": "published",
+   "text": "Poly1305 (mod 2^130-5): first published Boolean circuits for the clamped multiply (16,221 AND, or AND-depth 27), the block step and the one-block MAC.",
+   "link": "/research/#poly1305"
+  },
   {
    "date": "2026-12-11",
    "kind": "lost",
