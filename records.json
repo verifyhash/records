@@ -3346,5 +3346,43 @@
    }
   }
  ],
- "repository": "https://github.com/verifyhash/records"
+ "repository": "https://github.com/verifyhash/records",
+ "changes": [
+  {
+   "date": "2026-12-11",
+   "kind": "lost",
+   "text": "Curve25519 scalar inversion: Brian Smith's 274-step chain in curve25519-dalek pull request #930 is one squaring shorter than ours (275). We checked it.",
+   "link": "/research/#curve25519"
+  },
+  {
+   "date": "2026-12-11",
+   "kind": "lost",
+   "text": "Neill Clift listed shorter chains for 7 of our ZK S-box, Stark252 and secq256k1 chains (Crouton and Codex). We checked all 7.",
+   "link": "/research/#zk-sbox"
+  },
+  {
+   "date": "2026-12-11",
+   "kind": "listed",
+   "text": "Ed448 scalar inversion (485) and our ZK S-box chains were listed at additionchains.com.",
+   "link": "/research/#ed448"
+  },
+  {
+   "date": "2026-12-11",
+   "kind": "published",
+   "text": "Binary-field multipliers: smaller circuits for GF(2^8) to GF(2^12) and GHASH.",
+   "link": "/research/#gf2m"
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "lost",
+   "text": "Neill Clift listed shorter chains for 8 of our BLS12-377 and BLS12-381 chains (Crouton). We checked all 8.",
+   "link": "/research/#bls12-377"
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "listed",
+   "text": "NIST P-384 scalar inversion: our 418-step chain was listed at additionchains.com, one step shorter than the previous best (419, Brian Smith).",
+   "link": "/research/#p384"
+  }
+ ]
 }
