@@ -2,9 +2,9 @@
 
 Everything [VerifyHash](https://verifyhash.com/research/) has published (addition chains and Boolean circuits), with who holds the best result we know of for each one.
 
-- **49 held by VerifyHash**: 30 addition chains whose entry at [additionchains.com](https://additionchains.com/LargeChains.html) is ours, and 19 circuit targets where no published circuit we found is better on gates and depth together.
+- **49 held by VerifyHash**: 30 addition chains where ours is the entry listed at [additionchains.com](https://additionchains.com/LargeChains.html) and we know of nothing shorter, and 19 circuit targets where no published circuit we found is better on gates and depth together.
 - **8 first published**: circuits with no comparable published circuit we could find. Shown, not counted as held.
-- **28 held by others**: Neill Clift (26), Brian Smith (2). That is 15 rows where a shorter chain was listed after ours, 1 where a shorter chain is public elsewhere (an open pull request), and 12 rows at additionchains.com we have no chain for yet (open targets).
+- **28 held by others**: Neill Clift (26), Brian Smith (2). That is 15 rows where a shorter chain was listed after ours, 1 where a shorter chain is public elsewhere (an open pull request), and 12 rows at additionchains.com we have no chain for.
 - 46 addition chains and 27 circuit targets in total. Records last updated 2026-12-11.
 
 The same data drives https://verifyhash.com/research/ (also served as [records.json](https://verifyhash.com/research/records.json)). The result of the daily check is at https://verifyhash.com/research/status.json.
@@ -41,7 +41,7 @@ Try the check on a saved copy of the page: `VH_AC_FILE=page.html python3 check.p
 - First published: no comparable published circuit found; shown, not counted as held.
 - The daily check covers additionchains.com. A change is shown as 'being verified' until we re-run the verifier; only then is this file updated.
 - We can be wrong: a better result may exist that we did not find, and our own counts can contain mistakes. Held means best we know of on the date shown. Corrections: https://github.com/verifyhash/records/issues or research@verifyhash.com.
-- Others only: rows listed at additionchains.com that we track but have no chain for. Not counted as ours; they are open targets.
+- Others only: rows listed at additionchains.com that we track but have no chain for. Shown for completeness, not counted as ours.
 - Public elsewhere: a shorter chain we found published outside additionchains.com (e.g. an open pull request). Our chain may still be the listed one there; the row names the holder of the shorter chain and is not counted as ours.
 
 
@@ -175,24 +175,24 @@ Inverse S-boxes x^(1/α) for Poseidon-style hashes, plus Stark252 and secq256k1.
 | Stark252 Fp | inversion p − 2 | 262 = 250S + 12M | addchain 269 | **Neill Clift (Crouton + Codex)**: 261 = 250S + 11M · [proof: their chain](https://additionchains.com/LargeChains/ParameterChains/stark252-fp-inv-261.txt) |
 | secq256k1 Fp | square-root helper (t − 1)/2 | 280 = 248S + 32M | addchain 285 | **Neill Clift (our prefix + Codex)**: 275 = 245S + 30M · [proof: their chain](https://additionchains.com/LargeChains/ParameterChains/secq256k1-fp-sqrt-275.txt) |
 
-## Held by others, no chain from us yet
+## Held by others, no chain from us
 
-Rows at additionchains.com where we have not published a chain. These are the next targets.
+Rows at additionchains.com where we have not published a chain. Shown so the list of who holds what is complete.
 
 | Field | Computes | Our chain | Compared with | Holder |
 |---|---|---|---|---|
-| NIST P-521 scalar | inversion n − 2 | — | — | **Brian Smith**: 563 = 516S + 47M (open target) · [proof: their chain](https://additionchains.com/p521-scalar-inverse-563.txt) |
-| secp256k1 field | p − 3 = 2^256 − 2^32 − 980 | — | — | **Neill Clift**: 268 = 255S + 13M (open target) · [proof: their chain](https://additionchains.com/LargeChains/secp256k1_field_inverse_268.txt) |
-| NIST P-192 field | inversion p − 2 | — | — | **Neill Clift**: 202 = 191S + 11M (open target) · [proof: their chain](https://additionchains.com/LargeChains/P-192_field_inverse_202.txt) |
-| M-221 field | inversion p − 2 (230 is optimal) | — | — | **Neill Clift**: 230 = 220S + 10M (open target) · [proof: their chain](https://additionchains.com/LargeChains/M-221_field_inverse_230.txt) |
-| E-222 field | inversion p − 2 | — | — | **Neill Clift**: 232 = 220S + 12M (open target) · [proof: their chain](https://additionchains.com/LargeChains/E-222_field_inverse_232.txt) |
-| Curve1174 field | inversion p − 2 | — | — | **Neill Clift**: 261 = 250S + 11M (open target) · [proof: their chain](https://additionchains.com/LargeChains/Curve1174_field_inverse_261.txt) |
-| E-382 field | inversion p − 2 | — | — | **Neill Clift**: 393 = 381S + 12M (open target) · [proof: their chain](https://additionchains.com/LargeChains/E-382_field_inverse_393.txt) |
-| M-383 / Curve383187 field | inversion p − 2 | — | — | **Neill Clift**: 395 = 382S + 13M (open target) · [proof: their chain](https://additionchains.com/LargeChains/M-383_Curve383187_field_inverse_395.txt) |
-| Curve41417 field | inversion p − 2 | — | — | **Neill Clift**: 424 = 413S + 11M (open target) · [proof: their chain](https://additionchains.com/LargeChains/Curve41417_field_inverse_424.txt) |
-| M-511 field | inversion p − 2 | — | — | **Neill Clift**: 524 = 510S + 14M (open target) · [proof: their chain](https://additionchains.com/LargeChains/M-511_field_inverse_524.txt) |
-| NIST P-521 field | inversion p − 2 | — | — | **Neill Clift**: 532 = 520S + 12M (open target) · [proof: their chain](https://additionchains.com/LargeChains/P-521_field_inverse_532.txt) |
-| NIST P-384 field | square root (p + 1)/4 | — | — | **Neill Clift**: 394 = 381S + 13M (open target) · [proof: their chain](https://additionchains.com/LargeChains/P-384_sqrt_394.txt) |
+| NIST P-521 scalar | inversion n − 2 | — | — | **Brian Smith**: 563 = 516S + 47M · [proof: their chain](https://additionchains.com/p521-scalar-inverse-563.txt) |
+| secp256k1 field | p − 3 = 2^256 − 2^32 − 980 | — | — | **Neill Clift**: 268 = 255S + 13M · [proof: their chain](https://additionchains.com/LargeChains/secp256k1_field_inverse_268.txt) |
+| NIST P-192 field | inversion p − 2 | — | — | **Neill Clift**: 202 = 191S + 11M · [proof: their chain](https://additionchains.com/LargeChains/P-192_field_inverse_202.txt) |
+| M-221 field | inversion p − 2 (230 is optimal) | — | — | **Neill Clift**: 230 = 220S + 10M · [proof: their chain](https://additionchains.com/LargeChains/M-221_field_inverse_230.txt) |
+| E-222 field | inversion p − 2 | — | — | **Neill Clift**: 232 = 220S + 12M · [proof: their chain](https://additionchains.com/LargeChains/E-222_field_inverse_232.txt) |
+| Curve1174 field | inversion p − 2 | — | — | **Neill Clift**: 261 = 250S + 11M · [proof: their chain](https://additionchains.com/LargeChains/Curve1174_field_inverse_261.txt) |
+| E-382 field | inversion p − 2 | — | — | **Neill Clift**: 393 = 381S + 12M · [proof: their chain](https://additionchains.com/LargeChains/E-382_field_inverse_393.txt) |
+| M-383 / Curve383187 field | inversion p − 2 | — | — | **Neill Clift**: 395 = 382S + 13M · [proof: their chain](https://additionchains.com/LargeChains/M-383_Curve383187_field_inverse_395.txt) |
+| Curve41417 field | inversion p − 2 | — | — | **Neill Clift**: 424 = 413S + 11M · [proof: their chain](https://additionchains.com/LargeChains/Curve41417_field_inverse_424.txt) |
+| M-511 field | inversion p − 2 | — | — | **Neill Clift**: 524 = 510S + 14M · [proof: their chain](https://additionchains.com/LargeChains/M-511_field_inverse_524.txt) |
+| NIST P-521 field | inversion p − 2 | — | — | **Neill Clift**: 532 = 520S + 12M · [proof: their chain](https://additionchains.com/LargeChains/P-521_field_inverse_532.txt) |
+| NIST P-384 field | square root (p + 1)/4 | — | — | **Neill Clift**: 394 = 381S + 13M · [proof: their chain](https://additionchains.com/LargeChains/P-384_sqrt_394.txt) |
 
 ## Hash-function and ChaCha20 circuits
 

@@ -12,7 +12,7 @@
   "First published: no comparable published circuit found; shown, not counted as held.",
   "The daily check covers additionchains.com. A change is shown as 'being verified' until we re-run the verifier; only then is this file updated.",
   "We can be wrong: a better result may exist that we did not find, and our own counts can contain mistakes. Held means best we know of on the date shown. Corrections: https://github.com/verifyhash/records/issues or research@verifyhash.com.",
-  "Others only: rows listed at additionchains.com that we track but have no chain for. Not counted as ours; they are open targets.",
+  "Others only: rows listed at additionchains.com that we track but have no chain for. Shown for completeness, not counted as ours.",
   "Public elsewhere: a shorter chain we found published outside additionchains.com (e.g. an open pull request). Our chain may still be the listed one there; the row names the holder of the shorter chain and is not counted as ours."
  ],
  "families": [
@@ -126,9 +126,9 @@
   },
   {
    "id": "open",
-   "title": "Held by others, no chain from us yet",
+   "title": "Held by others, no chain from us",
    "kind": "chain",
-   "intro": "Rows at additionchains.com where we have not published a chain. These are the next targets.",
+   "intro": "Rows at additionchains.com where we have not published a chain. Shown so the list of who holds what is complete.",
    "release": null,
    "doi": null,
    "page": null
