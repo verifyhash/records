@@ -12,7 +12,7 @@ verifier and updates records.json by hand.
 import json, os, sys, time, urllib.request, urllib.error, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from parse_ac import parse
+from parse_ac import parse, parse_others
 OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
 URL = "https://additionchains.com/LargeChains.html"
 UA = "verifyhash-records-check/1.0 (+https://verifyhash.com/research/)"
@@ -37,7 +37,9 @@ def fetch():
 def main():
     db = json.load(open(os.path.join(HERE, "records.json"), encoding="utf-8"))
     recs = db["records"]
-    chains = [r for r in recs if r["kind"] == "addition-chain"]
+    allch = [r for r in recs if r["kind"] == "addition-chain"]
+    chains = [r for r in allch if r.get("standing") != "others-only"]
+    open_rows = [r for r in allch if r.get("standing") == "others-only"]
     prev_p = os.path.join(OUT, "status.json")
     prev = json.load(open(prev_p)) if os.path.exists(prev_p) else {}
     st = dict(schema=1, checked_at=now, source=URL, records_updated=db["updated"])
@@ -65,6 +67,16 @@ def main():
             elif L["length"] != want["length"]:
                 changes.append(dict(id=r["id"], kind="holder-changed", was=f"{want['name']} {want['length']}",
                                     now=f"{L['holder']} {L['length']} ({L['sm']})"))
+        oth = parse_others(page)
+        for r in open_rows:
+            L, want = oth.get(r["source_key"]), r["listed"]
+            if L is None:
+                if r["source_key"] not in {x["label"].split(" | ")[0] for x in live.values()}:
+                    changes.append(dict(id=r["id"], kind="missing", was=f"{want['name']} {want['length']}"))
+                continue
+            if L["length"] != want["length"] or want["name"] not in L["holder"]:
+                changes.append(dict(id=r["id"], kind="holder-changed", was=f"{want['name']} {want['length']}",
+                                    now=f"{L['holder']} {L['length']} ({L['sm']})"))
     except Exception as e:
         error = f"{type(e).__name__}: {e}"
     # keep the first-seen date of a change across days
@@ -74,11 +86,11 @@ def main():
         k = (c["id"], c["kind"], c.get("now"))
         c["first_seen"] = seen.get(k) or now
         if k not in seen: fresh.append(c)
-    holders = collections.Counter(r["listed"]["name"] for r in chains)
+    holders = collections.Counter(r["listed"]["name"] for r in allch)
     stand = collections.Counter(r.get("standing") for r in recs)
     st.update(ok=error is None, error=error,
         counts=dict(held=stand["listed-best"] + stand["ahead"], chains=len(chains), chains_ours_listed=holders["VerifyHash"],
-                    chains_others_listed=len(chains) - holders["VerifyHash"], circuits_ahead=stand["ahead"],
+                    chains_others_listed=len(chains) - holders["VerifyHash"], others_only=len(open_rows), circuits_ahead=stand["ahead"],
                     first_published=stand["first-published"], not_a_record=stand["not-a-record"]),
         holders=dict(holders.most_common()),
         changes=changes if error is None else prev.get("changes", []))
@@ -91,6 +103,9 @@ def main():
     others = sorted((r for r in chains if r["listed"]["name"] != "VerifyHash"), key=lambda r: r["ours"]["length"] - r["listed"]["length"])
     for r in others:
         lines.append(f"| {r['id']} | {r['ours']['length']} | {r['listed']['length']} ({r['listed']['name']}) | {r['ours']['length'] - r['listed']['length']} |")
+    lines += ["", "## Listed by others, no chain from us yet", "", "| record | listed |", "|---|---|"]
+    lines += [f"| {r['id']} ({r['computes']}) | {r['listed']['length']} = {r['listed']['S']}S + {r['listed']['M']}M ({r['listed']['name']}) |"
+              for r in sorted(open_rows, key=lambda r: r["listed"]["length"])]
     lines += ["", "## Unverified changes from the daily check", ""]
     lines += [f"- {c['kind']}: {c['id']} was {c.get('was','-')} now {c.get('now','-')} (seen {c['first_seen']})" for c in st["changes"]] or ["- none"]
     if error: lines += ["", f"**Check failed:** {error}"]

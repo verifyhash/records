@@ -7,8 +7,8 @@ R, F = db["records"], db["families"]
 st = collections.Counter(r["standing"] for r in R)
 held = st["listed-best"] + st["ahead"]
 first = st["first-published"]
-others = collections.Counter(r["holder"] for r in R if r["standing"] == "listed-other")
-n_ch = sum(r["kind"] == "addition-chain" for r in R)
+others = collections.Counter(r["holder"].split(" (")[0] for r in R if r["standing"] in ("listed-other", "others-only"))
+n_ch = sum(r["kind"] == "addition-chain" and r["ours"] is not None for r in R)
 n_ci = sum(r["kind"] == "circuit" for r in R)
 AC = db["sources"]["additionchains"]["url"]
 
@@ -16,9 +16,11 @@ def cell(s): return str(s).replace("|", "\\|").replace("\n", " ")
 
 def status(r):
     s = r["standing"]
-    if s == "listed-best": return f"**VerifyHash**, listed at additionchains.com since {r['listed']['listed_since']}"
-    if s == "listed-other":
-        l = r["listed"]; return f"**{l['name']}**: shorter, {l['length']} = {l['S']}S + {l['M']}M (additionchains.com)"
+    if s == "listed-best":
+        p = r["previous_best"]; d = r["ours"]["length"] - p["length"]
+        return f"**VerifyHash** ({-d} shorter than {p['by']})" if d < 0 else f"**VerifyHash** (same length as {p['by']}, cheaper mix)"
+    if s in ("listed-other", "others-only"):
+        l = r["listed"]; return f"**{l['name']}**: {l['length']} = {l['S']}S + {l['M']}M" + (" (open target)" if s == "others-only" else "")
     if s == "ahead": return "**VerifyHash**, ahead of all published circuits we found"
     if s == "first-published": return "**VerifyHash**, first published (no comparable circuit found)"
     return "listed, not a record"
@@ -34,7 +36,7 @@ Everything [VerifyHash](https://verifyhash.com/research/) has published (additio
 
 - **{held} held by VerifyHash**: {st['listed-best']} addition chains whose entry at [additionchains.com]({AC}) is ours, and {st['ahead']} circuit targets where no published circuit we found is better on gates and depth together.
 - **{first} first published**: circuits with no comparable published circuit we could find. Shown, not counted as held.
-- **{st['listed-other']} shorter since, by others**: {', '.join(f'{n} ({c})' for n, c in others.most_common())}.
+- **{sum(others.values())} held by others**: {', '.join(f'{n} ({c})' for n, c in others.most_common())}. That is {st['listed-other']} rows where a shorter chain was listed after ours, and {st['others-only']} rows at additionchains.com we have no chain for yet (open targets).
 - {n_ch} addition chains and {n_ci} circuit targets in total. Records last updated {db['updated']}.
 
 The same data drives https://verifyhash.com/research/ (also served as [records.json](https://verifyhash.com/research/records.json)). The result of the daily check is at https://verifyhash.com/research/status.json.
@@ -49,6 +51,10 @@ These standings are only as good as our search and our counting.
 - "Held" means "best we know of on the date shown", not a proof that nothing better exists.
 
 Every result comes with a standalone verifier in its own repository, so you do not have to trust this list: run it. If you know a better result, or find an error here, please [open an issue](https://github.com/verifyhash/records/issues) or write to research@verifyhash.com. We will check it, correct the record and name you as the holder.
+
+## Check a chain yourself
+
+Each chain record has a `proof` entry: the repository, the pinned commit, the steps file (`k i j` per line, meaning a[k] = a[i] + a[j], starting from a[0] = 1), the modulus `m` and a `formula` for the exponent: `m-2`, `m-3`, `(m+1)/4`, `(m-3)/4`, `(m+2)/9`, `(m-7)/9`, `(2m+1)/9`, `(m-4)/9`, `t` = (T - 1)/2 where m - 1 = 2^s * T with T odd, or `invK` = K^-1 mod (m - 1). Replay the steps, count i = j as a squaring and anything else as a multiplication, and compare the last value with the formula. The [results page](https://verifyhash.com/research/) does exactly this in your browser, and also accepts a pasted chain (for example the one listed at additionchains.com) to compare it with ours.
 
 ## How it is kept up to date
 
@@ -75,7 +81,8 @@ for f in F:
         out.append("| Field | Computes | Our chain | Compared with | Holder |\n|---|---|---|---|---|")
         for r in rows:
             o = r["ours"]
-            out.append(f"| {cell(r['field'])} | {cell(r['computes'])} | {o['length']} = {o['S']}S + {o['M']}M | {cell(r['compared_with'])} | {status(r)} |")
+            ours = f"{o['length']} = {o['S']}S + {o['M']}M" if o else "—"
+            out.append(f"| {cell(r['field'])} | {cell(r['computes'])} | {ours} | {cell(r.get('compared_with') or '—')} | {status(r)} |")
     else:
         out.append("| Target | Our circuits | Compared with | Holder |\n|---|---|---|---|")
         for r in rows:

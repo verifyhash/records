@@ -4,7 +4,7 @@ Everything [VerifyHash](https://verifyhash.com/research/) has published (additio
 
 - **50 held by VerifyHash**: 31 addition chains whose entry at [additionchains.com](https://additionchains.com/LargeChains.html) is ours, and 19 circuit targets where no published circuit we found is better on gates and depth together.
 - **8 first published**: circuits with no comparable published circuit we could find. Shown, not counted as held.
-- **15 shorter since, by others**: Neill Clift (Crouton) (8), Neill Clift (Crouton + Codex) (6), Neill Clift (our prefix + Codex) (1).
+- **27 held by others**: Neill Clift (26), Brian Smith (1). That is 15 rows where a shorter chain was listed after ours, and 12 rows at additionchains.com we have no chain for yet (open targets).
 - 46 addition chains and 27 circuit targets in total. Records last updated 2026-12-11.
 
 The same data drives https://verifyhash.com/research/ (also served as [records.json](https://verifyhash.com/research/records.json)). The result of the daily check is at https://verifyhash.com/research/status.json.
@@ -19,6 +19,10 @@ These standings are only as good as our search and our counting.
 - "Held" means "best we know of on the date shown", not a proof that nothing better exists.
 
 Every result comes with a standalone verifier in its own repository, so you do not have to trust this list: run it. If you know a better result, or find an error here, please [open an issue](https://github.com/verifyhash/records/issues) or write to research@verifyhash.com. We will check it, correct the record and name you as the holder.
+
+## Check a chain yourself
+
+Each chain record has a `proof` entry: the repository, the pinned commit, the steps file (`k i j` per line, meaning a[k] = a[i] + a[j], starting from a[0] = 1), the modulus `m` and a `formula` for the exponent: `m-2`, `m-3`, `(m+1)/4`, `(m-3)/4`, `(m+2)/9`, `(m-7)/9`, `(2m+1)/9`, `(m-4)/9`, `t` = (T - 1)/2 where m - 1 = 2^s * T with T odd, or `invK` = K^-1 mod (m - 1). Replay the steps, count i = j as a squaring and anything else as a multiplication, and compare the last value with the formula. The [results page](https://verifyhash.com/research/) does exactly this in your browser, and also accepts a pasted chain (for example the one listed at additionchains.com) to compare it with ours.
 
 ## How it is kept up to date
 
@@ -35,6 +39,7 @@ Try the check on a saved copy of the page: `VH_AC_FILE=page.html python3 check.p
 - First published: no comparable published circuit found; shown, not counted as held.
 - The daily check covers additionchains.com. A change is shown as 'being verified' until we re-run the verifier; only then is this file updated.
 - We can be wrong: a better result may exist that we did not find, and our own counts can contain mistakes. Held means best we know of on the date shown. Corrections: https://github.com/verifyhash/records/issues or research@verifyhash.com.
+- Others only: rows listed at additionchains.com that we track but have no chain for. Not counted as ours; they are open targets.
 
 
 ## NIST P-384
@@ -43,7 +48,7 @@ Scalar inversion modulo the group order. [GitHub](https://github.com/verifyhash/
 
 | Field | Computes | Our chain | Compared with | Holder |
 |---|---|---|---|---|
-| P-384 scalar | inversion n − 2 | 418 = 379S + 39M | 419 = 377S + 42M (Smith 2026, previous best listed) | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| P-384 scalar | inversion n − 2 | 418 = 379S + 39M | 419 = 377S + 42M (Brian Smith, listed before ours) | **VerifyHash** (1 shorter than Brian Smith) |
 
 ## NIST P-256
 
@@ -51,7 +56,7 @@ Scalar inversion modulo the group order. [GitHub](https://github.com/verifyhash/
 
 | Field | Computes | Our chain | Compared with | Holder |
 |---|---|---|---|---|
-| P-256 scalar | inversion n − 2 | 281 = 253S + 28M | 281 = 252S + 29M (Smith 2026) | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| P-256 scalar | inversion n − 2 | 281 = 253S + 28M | 281 = 252S + 29M (Brian Smith) | **VerifyHash** (same length as Brian Smith, cheaper mix) |
 
 ## secp256k1
 
@@ -59,7 +64,7 @@ Scalar inversion modulo the group order. [GitHub](https://github.com/verifyhash/
 
 | Field | Computes | Our chain | Compared with | Holder |
 |---|---|---|---|---|
-| secp256k1 scalar | inversion n − 2 | 282 = 252S + 30M | 282 = 251S + 31M (Smith 2026) | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| secp256k1 scalar | inversion n − 2 | 282 = 252S + 30M | 282 = 251S + 31M (Brian Smith) | **VerifyHash** (same length as Brian Smith, cheaper mix) |
 
 ## Curve25519
 
@@ -67,7 +72,7 @@ Scalar inversion modulo the group order L. [GitHub](https://github.com/verifyhas
 
 | Field | Computes | Our chain | Compared with | Holder |
 |---|---|---|---|---|
-| Curve25519 scalar | inversion L − 2 | 275 = 249S + 26M | 275 = 243S + 32M (Smith 2026) | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Curve25519 scalar | inversion L − 2 | 275 = 249S + 26M | 275 = 243S + 32M (Brian Smith) | **VerifyHash** (same length as Brian Smith, cheaper mix) |
 
 ## Ed448
 
@@ -75,7 +80,7 @@ Scalar inversion modulo the group order L. [GitHub](https://github.com/verifyhas
 
 | Field | Computes | Our chain | Compared with | Holder |
 |---|---|---|---|---|
-| Ed448 scalar | inversion L − 2 | 485 = 439S + 46M | addchain 504 = 442S + 62M | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Ed448 scalar | inversion L − 2 | 485 = 439S + 46M | addchain 504 = 442S + 62M | **VerifyHash** (19 shorter than addchain) |
 
 ## BLS12-381
 
@@ -83,11 +88,11 @@ Base field Fp and scalar field Fr. [GitHub](https://github.com/verifyhash/bls12-
 
 | Field | Computes | Our chain | Compared with | Holder |
 |---|---|---|---|---|
-| Fp | inversion p − 2 | 440 = 378S + 62M | zkcrypto 455 · blst 460 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| Fp | inverse square root (p − 3)/4 | 437 = 375S + 62M | gnark 449 · zkcrypto 453 · blst 457 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| Fp | square root (p + 1)/4 | 437 = 375S + 62M | gnark 449 · zkcrypto 452 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| Fr | inversion r − 2 | 292 = 253S + 39M | zkcrypto 300 | **Neill Clift (Crouton)**: shorter, 281 = 251S + 30M (additionchains.com) |
-| Fr | square-root helper (t − 1)/2 | 255 = 220S + 35M | zkcrypto 263 · gnark 264 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Fp | inversion p − 2 | 440 = 378S + 62M | zkcrypto 455 · blst 460 | **VerifyHash** (15 shorter than zkcrypto) |
+| Fp | inverse square root (p − 3)/4 | 437 = 375S + 62M | gnark 449 · zkcrypto 453 · blst 457 | **VerifyHash** (12 shorter than gnark) |
+| Fp | square root (p + 1)/4 | 437 = 375S + 62M | gnark 449 · zkcrypto 452 | **VerifyHash** (12 shorter than gnark) |
+| Fr | inversion r − 2 | 292 = 253S + 39M | zkcrypto 300 | **Neill Clift (Crouton)**: 281 = 251S + 30M |
+| Fr | square-root helper (t − 1)/2 | 255 = 220S + 35M | zkcrypto 263 · gnark 264 | **VerifyHash** (8 shorter than zkcrypto) |
 
 ## BLS12-377
 
@@ -95,13 +100,13 @@ Base field Fp and scalar field Fr. [GitHub](https://github.com/verifyhash/bls12-
 
 | Field | Computes | Our chain | Compared with | Holder |
 |---|---|---|---|---|
-| Fp | square-root helper (t − 1)/2 | 377 = 328S + 49M | gnark 386 | **Neill Clift (Crouton)**: shorter, 359 = 329S + 30M (additionchains.com) |
-| Fp | cube root (p + 2)/9 | 428 = 372S + 56M | gnark 443 | **Neill Clift (Crouton)**: shorter, 412 = 370S + 42M (additionchains.com) |
-| Fp | cube-root helper (p − 7)/9 | 428 = 370S + 58M | gnark 443 | **Neill Clift (Crouton)**: shorter, 412 = 370S + 42M (additionchains.com) |
-| Fp | inversion p − 2 | 432 = 375S + 57M | binary 554 | **Neill Clift (Crouton)**: shorter, 417 = 375S + 42M (additionchains.com) |
-| Fr | square-root helper (t − 1)/2 | 234 = 203S + 31M | gnark 242 | **Neill Clift (Crouton)**: shorter, 224 = 204S + 20M (additionchains.com) |
-| Fr | cube root (r + 2)/9 | 285 = 248S + 37M | gnark 291 | **Neill Clift (Crouton)**: shorter, 278 = 246S + 32M (additionchains.com) |
-| Fr | inversion r − 2 | 290 = 251S + 39M | binary 384 | **Neill Clift (Crouton)**: shorter, 284 = 251S + 33M (additionchains.com) |
+| Fp | square-root helper (t − 1)/2 | 377 = 328S + 49M | gnark 386 | **Neill Clift (Crouton)**: 359 = 329S + 30M |
+| Fp | cube root (p + 2)/9 | 428 = 372S + 56M | gnark 443 | **Neill Clift (Crouton)**: 412 = 370S + 42M |
+| Fp | cube-root helper (p − 7)/9 | 428 = 370S + 58M | gnark 443 | **Neill Clift (Crouton)**: 412 = 370S + 42M |
+| Fp | inversion p − 2 | 432 = 375S + 57M | binary 554 | **Neill Clift (Crouton)**: 417 = 375S + 42M |
+| Fr | square-root helper (t − 1)/2 | 234 = 203S + 31M | gnark 242 | **Neill Clift (Crouton)**: 224 = 204S + 20M |
+| Fr | cube root (r + 2)/9 | 285 = 248S + 37M | gnark 291 | **Neill Clift (Crouton)**: 278 = 246S + 32M |
+| Fr | inversion r − 2 | 290 = 251S + 39M | binary 384 | **Neill Clift (Crouton)**: 284 = 251S + 33M |
 
 ## BN254 / Grumpkin
 
@@ -109,11 +114,11 @@ BN254 Fp = Grumpkin Fr; BN254 Fr = Grumpkin Fp. [GitHub](https://github.com/veri
 
 | Field | Computes | Our chain | Compared with | Holder |
 |---|---|---|---|---|
-| BN254 Fp | square root (p + 1)/4 | 291 = 250S + 41M | gnark 300 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| BN254 Fp | inverse square root (p − 3)/4 | 291 = 250S + 41M | gnark 301 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| BN254 Fp | inversion p − 2 | 294 = 252S + 42M | addchain 303 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| BN254 Fr | square-root helper (t − 1)/2 | 260 = 221S + 39M | gnark 270 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| BN254 Fr | inversion r − 2 | 293 = 250S + 43M | addchain 305 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| BN254 Fp | square root (p + 1)/4 | 291 = 250S + 41M | gnark 300 | **VerifyHash** (9 shorter than gnark) |
+| BN254 Fp | inverse square root (p − 3)/4 | 291 = 250S + 41M | gnark 301 | **VerifyHash** (10 shorter than gnark) |
+| BN254 Fp | inversion p − 2 | 294 = 252S + 42M | addchain 303 | **VerifyHash** (9 shorter than addchain) |
+| BN254 Fr | square-root helper (t − 1)/2 | 260 = 221S + 39M | gnark 270 | **VerifyHash** (10 shorter than gnark) |
+| BN254 Fr | inversion r − 2 | 293 = 250S + 43M | addchain 305 | **VerifyHash** (12 shorter than addchain) |
 
 ## BW6-761
 
@@ -121,11 +126,11 @@ Base field Fp (761 bits). [GitHub](https://github.com/verifyhash/bw6-761-additio
 
 | Field | Computes | Our chain | Compared with | Holder |
 |---|---|---|---|---|
-| Fp | square root (p + 1)/4 | 864 = 752S + 112M | gnark 883 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| Fp | inverse square root (p − 3)/4 | 865 = 756S + 109M | gnark 883 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| Fp | cube root (2p + 1)/9 | 860 = 754S + 106M | gnark 885 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| Fp | cube-root helper (p − 4)/9 | 858 = 753S + 105M | gnark 884 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| Fp | inversion p − 2 | 865 = 758S + 107M | binary 1104 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Fp | square root (p + 1)/4 | 864 = 752S + 112M | gnark 883 | **VerifyHash** (19 shorter than gnark) |
+| Fp | inverse square root (p − 3)/4 | 865 = 756S + 109M | gnark 883 | **VerifyHash** (18 shorter than gnark) |
+| Fp | cube root (2p + 1)/9 | 860 = 754S + 106M | gnark 885 | **VerifyHash** (25 shorter than gnark) |
+| Fp | cube-root helper (p − 4)/9 | 858 = 753S + 105M | gnark 884 | **VerifyHash** (26 shorter than gnark) |
+| Fp | inversion p − 2 | 865 = 758S + 107M | binary 1104 | **VerifyHash** (239 shorter than plain binary) |
 
 ## Pasta (Pallas / Vesta)
 
@@ -133,10 +138,10 @@ Pallas Fp = Vesta Fq; Vesta Fp = Pallas Fq. [GitHub](https://github.com/verifyha
 
 | Field | Computes | Our chain | Compared with | Holder |
 |---|---|---|---|---|
-| Pallas Fp | square-root helper (T − 1)/2 | 239 = 218S + 21M | pasta_curves 246 · addchain 244 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| Vesta Fp | square-root helper (T − 1)/2 | 238 = 218S + 20M | pasta_curves 247 · addchain 243 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| Pallas Fp | inversion p − 2 | 276 = 253S + 23M | addchain 283 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| Vesta Fp | inversion q − 2 | 275 = 253S + 22M | addchain 282 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Pallas Fp | square-root helper (T − 1)/2 | 239 = 218S + 21M | pasta_curves 246 · addchain 244 | **VerifyHash** (5 shorter than addchain) |
+| Vesta Fp | square-root helper (T − 1)/2 | 238 = 218S + 20M | pasta_curves 247 · addchain 243 | **VerifyHash** (5 shorter than addchain) |
+| Pallas Fp | inversion p − 2 | 276 = 253S + 23M | addchain 283 | **VerifyHash** (7 shorter than addchain) |
+| Vesta Fp | inversion q − 2 | 275 = 253S + 22M | addchain 282 | **VerifyHash** (7 shorter than addchain) |
 
 ## Jubjub, Bandersnatch, BabyJubjub
 
@@ -144,12 +149,12 @@ Scalar fields Fr. [GitHub](https://github.com/verifyhash/jubjub-bandersnatch-add
 
 | Field | Computes | Our chain | Compared with | Holder |
 |---|---|---|---|---|
-| Jubjub Fr | inversion r − 2 | 291 = 250S + 41M | zkcrypto 302 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| Jubjub Fr | square root (r + 1)/4 | 289 = 247S + 42M | zkcrypto 371 (pow_vartime) | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| Bandersnatch Fr | inversion r − 2 | 293 = 251S + 42M | addchain 302 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| Bandersnatch Fr | square-root helper (t − 1)/2 | 285 = 245S + 40M | addchain 296 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| BabyJubjub Fr | inversion r − 2 | 291 = 246S + 45M | addchain 301 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| BabyJubjub Fr | square-root helper (t − 1)/2 | 284 = 242S + 42M | addchain 295 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
+| Jubjub Fr | inversion r − 2 | 291 = 250S + 41M | zkcrypto 302 | **VerifyHash** (11 shorter than zkcrypto) |
+| Jubjub Fr | square root (r + 1)/4 | 289 = 247S + 42M | zkcrypto 371 (pow_vartime) | **VerifyHash** (82 shorter than zkcrypto) |
+| Bandersnatch Fr | inversion r − 2 | 293 = 251S + 42M | addchain 302 | **VerifyHash** (9 shorter than addchain) |
+| Bandersnatch Fr | square-root helper (t − 1)/2 | 285 = 245S + 40M | addchain 296 | **VerifyHash** (11 shorter than addchain) |
+| BabyJubjub Fr | inversion r − 2 | 291 = 246S + 45M | addchain 301 | **VerifyHash** (10 shorter than addchain) |
+| BabyJubjub Fr | square-root helper (t − 1)/2 | 284 = 242S + 42M | addchain 295 | **VerifyHash** (11 shorter than addchain) |
 
 ## ZK hash S-boxes and more
 
@@ -157,15 +162,34 @@ Inverse S-boxes x^(1/α) for Poseidon-style hashes, plus Stark252 and secq256k1.
 
 | Field | Computes | Our chain | Compared with | Holder |
 |---|---|---|---|---|
-| BN254 Fr | x^(1/5) | 295 = 251S + 44M | addchain 307 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| BN254 Fr | x^(1/7) | 292 = 250S + 42M | addchain 301 | **VerifyHash**, listed at additionchains.com since 2026-12-10 |
-| BLS12-381 Fr | x^(1/5) | 291 = 251S + 40M | addchain 305 | **Neill Clift (Crouton + Codex)**: shorter, 277 = 245S + 32M (additionchains.com) |
-| BLS12-381 Fr | x^(1/7) | 294 = 249S + 45M | addchain 305 | **Neill Clift (Crouton + Codex)**: shorter, 282 = 247S + 35M (additionchains.com) |
-| Pallas Fp | x^(1/5) | 279 = 253S + 26M | addchain 290 | **Neill Clift (Crouton + Codex)**: shorter, 276 = 250S + 26M (additionchains.com) |
-| Vesta Fp | x^(1/5) | 280 = 254S + 26M | addchain 290 | **Neill Clift (Crouton + Codex)**: shorter, 276 = 251S + 25M (additionchains.com) |
-| Stark252 Fp | x^(1/3) | 264 = 250S + 14M | addchain 266 | **Neill Clift (Crouton + Codex)**: shorter, 261 = 250S + 11M (additionchains.com) |
-| Stark252 Fp | inversion p − 2 | 262 = 250S + 12M | addchain 269 | **Neill Clift (Crouton + Codex)**: shorter, 261 = 250S + 11M (additionchains.com) |
-| secq256k1 Fp | square-root helper (t − 1)/2 | 280 = 248S + 32M | addchain 285 | **Neill Clift (our prefix + Codex)**: shorter, 275 = 245S + 30M (additionchains.com) |
+| BN254 Fr | x^(1/5) | 295 = 251S + 44M | addchain 307 | **VerifyHash** (12 shorter than addchain) |
+| BN254 Fr | x^(1/7) | 292 = 250S + 42M | addchain 301 | **VerifyHash** (9 shorter than addchain) |
+| BLS12-381 Fr | x^(1/5) | 291 = 251S + 40M | addchain 305 | **Neill Clift (Crouton + Codex)**: 277 = 245S + 32M |
+| BLS12-381 Fr | x^(1/7) | 294 = 249S + 45M | addchain 305 | **Neill Clift (Crouton + Codex)**: 282 = 247S + 35M |
+| Pallas Fp | x^(1/5) | 279 = 253S + 26M | addchain 290 | **Neill Clift (Crouton + Codex)**: 276 = 250S + 26M |
+| Vesta Fp | x^(1/5) | 280 = 254S + 26M | addchain 290 | **Neill Clift (Crouton + Codex)**: 276 = 251S + 25M |
+| Stark252 Fp | x^(1/3) | 264 = 250S + 14M | addchain 266 | **Neill Clift (Crouton + Codex)**: 261 = 250S + 11M |
+| Stark252 Fp | inversion p − 2 | 262 = 250S + 12M | addchain 269 | **Neill Clift (Crouton + Codex)**: 261 = 250S + 11M |
+| secq256k1 Fp | square-root helper (t − 1)/2 | 280 = 248S + 32M | addchain 285 | **Neill Clift (our prefix + Codex)**: 275 = 245S + 30M |
+
+## Held by others, no chain from us yet
+
+Rows at additionchains.com where we have not published a chain. These are the next targets.
+
+| Field | Computes | Our chain | Compared with | Holder |
+|---|---|---|---|---|
+| NIST P-521 scalar | inversion n − 2 | — | — | **Brian Smith**: 563 = 516S + 47M (open target) |
+| secp256k1 field | p − 3 = 2^256 − 2^32 − 980 | — | — | **Neill Clift**: 268 = 255S + 13M (open target) |
+| NIST P-192 field | inversion p − 2 | — | — | **Neill Clift**: 202 = 191S + 11M (open target) |
+| M-221 field | inversion p − 2 (230 is optimal) | — | — | **Neill Clift**: 230 = 220S + 10M (open target) |
+| E-222 field | inversion p − 2 | — | — | **Neill Clift**: 232 = 220S + 12M (open target) |
+| Curve1174 field | inversion p − 2 | — | — | **Neill Clift**: 261 = 250S + 11M (open target) |
+| E-382 field | inversion p − 2 | — | — | **Neill Clift**: 393 = 381S + 12M (open target) |
+| M-383 / Curve383187 field | inversion p − 2 | — | — | **Neill Clift**: 395 = 382S + 13M (open target) |
+| Curve41417 field | inversion p − 2 | — | — | **Neill Clift**: 424 = 413S + 11M (open target) |
+| M-511 field | inversion p − 2 | — | — | **Neill Clift**: 524 = 510S + 14M (open target) |
+| NIST P-521 field | inversion p − 2 | — | — | **Neill Clift**: 532 = 520S + 12M (open target) |
+| NIST P-384 field | square root (p + 1)/4 | — | — | **Neill Clift**: 394 = 381S + 13M (open target) |
 
 ## Hash-function and ChaCha20 circuits
 

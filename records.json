@@ -1,5 +1,5 @@
 {
- "schema": 2,
+ "schema": 3,
  "updated": "2026-12-11",
  "sources": {
   "additionchains": {
@@ -11,7 +11,8 @@
   "Held by VerifyHash: chains whose listed entry at additionchains.com is ours; circuits with at least one point (gates and depth together) that no published circuit we found beats.",
   "First published: no comparable published circuit found; shown, not counted as held.",
   "The daily check covers additionchains.com. A change is shown as 'being verified' until we re-run the verifier; only then is this file updated.",
-  "We can be wrong: a better result may exist that we did not find, and our own counts can contain mistakes. Held means best we know of on the date shown. Corrections: https://github.com/verifyhash/records/issues or research@verifyhash.com."
+  "We can be wrong: a better result may exist that we did not find, and our own counts can contain mistakes. Held means best we know of on the date shown. Corrections: https://github.com/verifyhash/records/issues or research@verifyhash.com.",
+  "Others only: rows listed at additionchains.com that we track but have no chain for. Not counted as ours; they are open targets."
  ],
  "families": [
   {
@@ -123,6 +124,15 @@
    "page": "/research/zk-sbox-addition-chains/"
   },
   {
+   "id": "open",
+   "title": "Held by others, no chain from us yet",
+   "kind": "chain",
+   "intro": "Rows at additionchains.com where we have not published a chain. These are the next targets.",
+   "release": null,
+   "doi": null,
+   "page": null
+  },
+  {
    "id": "hash",
    "title": "Hash-function and ChaCha20 circuits",
    "kind": "circuit",
@@ -182,7 +192,7 @@
     "S": 379,
     "M": 39
    },
-   "compared_with": "419 = 377S + 42M (Smith 2026, previous best listed)",
+   "compared_with": "419 = 377S + 42M (Brian Smith, listed before ours)",
    "source": "additionchains",
    "source_key": "p384-scalar-inverse-418.txt",
    "listed": {
@@ -194,7 +204,21 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "p384-scalar-inv-418",
+    "commit": "2ab3aff025fe8fd18a5c8643567330e8915c9fdf",
+    "file": "chain_steps.txt",
+    "modulus": "0xffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52973",
+    "modulus_name": "P-384 group order",
+    "formula": "m-2"
+   },
+   "previous_best": {
+    "length": 419,
+    "by": "Brian Smith",
+    "S": 377,
+    "M": 42
+   }
   },
   {
    "id": "p256-scalar-inverse-281",
@@ -209,7 +233,7 @@
     "S": 253,
     "M": 28
    },
-   "compared_with": "281 = 252S + 29M (Smith 2026)",
+   "compared_with": "281 = 252S + 29M (Brian Smith)",
    "source": "additionchains",
    "source_key": "p256-scalar-inverse-281.txt",
    "listed": {
@@ -221,7 +245,21 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "p256-scalar-inv-281",
+    "commit": "e6d5e801ce081f81a3581bdf15345a633b57cb26",
+    "file": "chain_steps.txt",
+    "modulus": "0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551",
+    "modulus_name": "P-256 group order",
+    "formula": "m-2"
+   },
+   "previous_best": {
+    "length": 281,
+    "by": "Brian Smith",
+    "S": 252,
+    "M": 29
+   }
   },
   {
    "id": "secp256k1-scalar-inverse-282",
@@ -236,7 +274,7 @@
     "S": 252,
     "M": 30
    },
-   "compared_with": "282 = 251S + 31M (Smith 2026)",
+   "compared_with": "282 = 251S + 31M (Brian Smith)",
    "source": "additionchains",
    "source_key": "secp256k1-scalar-inverse-282.txt",
    "listed": {
@@ -248,7 +286,21 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "secp256k1-scalar-inv-282",
+    "commit": "729f9ca5f9402f9366b4beb118cf28e03de1fde9",
+    "file": "chain_steps.txt",
+    "modulus": "0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141",
+    "modulus_name": "secp256k1 group order",
+    "formula": "m-2"
+   },
+   "previous_best": {
+    "length": 282,
+    "by": "Brian Smith",
+    "S": 251,
+    "M": 31
+   }
   },
   {
    "id": "curve25519-scalar-inverse-275",
@@ -263,7 +315,7 @@
     "S": 249,
     "M": 26
    },
-   "compared_with": "275 = 243S + 32M (Smith 2026)",
+   "compared_with": "275 = 243S + 32M (Brian Smith)",
    "source": "additionchains",
    "source_key": "curve25519-scalar-inverse-275.txt",
    "listed": {
@@ -275,7 +327,21 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "curve25519-scalar-inv-275",
+    "commit": "dec733e748ce17ca1a49fc82d2380478b0d94c02",
+    "file": "chain_steps.txt",
+    "modulus": "0x1000000000000000000000000000000014def9dea2f79cd65812631a5cf5d3ed",
+    "modulus_name": "Curve25519 group order",
+    "formula": "m-2"
+   },
+   "previous_best": {
+    "length": 275,
+    "by": "Brian Smith",
+    "S": 243,
+    "M": 32
+   }
   },
   {
    "id": "ed448-scalar-inverse-485",
@@ -302,7 +368,21 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "ed448-scalar-inv-485",
+    "commit": "957faafd8fc0107ca0de16ce5aa065969295bd20",
+    "file": "chain_steps.txt",
+    "modulus": "0x3fffffffffffffffffffffffffffffffffffffffffffffffffffffff7cca23e9c44edb49aed63690216cc2728dc58f552378c292ab5844f3",
+    "modulus_name": "Ed448 group order",
+    "formula": "m-2"
+   },
+   "previous_best": {
+    "length": 504,
+    "by": "addchain",
+    "S": 442,
+    "M": 62
+   }
   },
   {
    "id": "bls12-381-fp-inv",
@@ -329,7 +409,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "bls12-381-addition-chains",
+    "commit": "e2f82261cdad49974500b80d85f025721d58c73b",
+    "file": "bls12_381_fp_inv_steps.txt",
+    "modulus": "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab",
+    "modulus_name": "BLS12-381 Fp prime",
+    "formula": "m-2"
+   },
+   "previous_best": {
+    "length": 455,
+    "by": "zkcrypto"
+   }
   },
   {
    "id": "bls12-381-fp-invsqrt",
@@ -356,7 +448,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "bls12-381-addition-chains",
+    "commit": "e2f82261cdad49974500b80d85f025721d58c73b",
+    "file": "bls12_381_fp_invsqrt_steps.txt",
+    "modulus": "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab",
+    "modulus_name": "BLS12-381 Fp prime",
+    "formula": "(m-3)/4"
+   },
+   "previous_best": {
+    "length": 449,
+    "by": "gnark"
+   }
   },
   {
    "id": "bls12-381-fp-sqrt",
@@ -383,7 +487,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "bls12-381-addition-chains",
+    "commit": "e2f82261cdad49974500b80d85f025721d58c73b",
+    "file": "bls12_381_fp_sqrt_steps.txt",
+    "modulus": "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab",
+    "modulus_name": "BLS12-381 Fp prime",
+    "formula": "(m+1)/4"
+   },
+   "previous_best": {
+    "length": 449,
+    "by": "gnark"
+   }
   },
   {
    "id": "bls12-381-fr-inv",
@@ -410,7 +526,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "Neill Clift (Crouton)",
-   "standing": "listed-other"
+   "standing": "listed-other",
+   "proof": {
+    "repo": "bls12-381-addition-chains",
+    "commit": "e2f82261cdad49974500b80d85f025721d58c73b",
+    "file": "bls12_381_fr_inv_steps.txt",
+    "modulus": "0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001",
+    "modulus_name": "BLS12-381 Fr prime",
+    "formula": "m-2"
+   },
+   "previous_best": {
+    "length": 300,
+    "by": "zkcrypto"
+   }
   },
   {
    "id": "bls12-381-fr-sqrt",
@@ -437,7 +565,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "bls12-381-addition-chains",
+    "commit": "e2f82261cdad49974500b80d85f025721d58c73b",
+    "file": "bls12_381_fr_sqrt_steps.txt",
+    "modulus": "0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001",
+    "modulus_name": "BLS12-381 Fr prime",
+    "formula": "t"
+   },
+   "previous_best": {
+    "length": 263,
+    "by": "zkcrypto"
+   }
   },
   {
    "id": "bls12-377-fp-sqrt",
@@ -464,7 +604,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "Neill Clift (Crouton)",
-   "standing": "listed-other"
+   "standing": "listed-other",
+   "proof": {
+    "repo": "bls12-377-addition-chains",
+    "commit": "3ee096d8f2d02433340d5badefb0e278d1830891",
+    "file": "bls12_377_fp_sqrt_steps.txt",
+    "modulus": "0x1ae3a4617c510eac63b05c06ca1493b1a22d9f300f5138f1ef3622fba094800170b5d44300000008508c00000000001",
+    "modulus_name": "BLS12-377 Fp prime",
+    "formula": "t"
+   },
+   "previous_best": {
+    "length": 386,
+    "by": "gnark"
+   }
   },
   {
    "id": "bls12-377-fp-cbrt1",
@@ -491,7 +643,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "Neill Clift (Crouton)",
-   "standing": "listed-other"
+   "standing": "listed-other",
+   "proof": {
+    "repo": "bls12-377-addition-chains",
+    "commit": "3ee096d8f2d02433340d5badefb0e278d1830891",
+    "file": "bls12_377_fp_cbrt1_steps.txt",
+    "modulus": "0x1ae3a4617c510eac63b05c06ca1493b1a22d9f300f5138f1ef3622fba094800170b5d44300000008508c00000000001",
+    "modulus_name": "BLS12-377 Fp prime",
+    "formula": "(m+2)/9"
+   },
+   "previous_best": {
+    "length": 443,
+    "by": "gnark"
+   }
   },
   {
    "id": "bls12-377-fp-cbrt2",
@@ -518,7 +682,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "Neill Clift (Crouton)",
-   "standing": "listed-other"
+   "standing": "listed-other",
+   "proof": {
+    "repo": "bls12-377-addition-chains",
+    "commit": "3ee096d8f2d02433340d5badefb0e278d1830891",
+    "file": "bls12_377_fp_cbrt2_steps.txt",
+    "modulus": "0x1ae3a4617c510eac63b05c06ca1493b1a22d9f300f5138f1ef3622fba094800170b5d44300000008508c00000000001",
+    "modulus_name": "BLS12-377 Fp prime",
+    "formula": "(m-7)/9"
+   },
+   "previous_best": {
+    "length": 443,
+    "by": "gnark"
+   }
   },
   {
    "id": "bls12-377-fp-inv",
@@ -545,7 +721,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "Neill Clift (Crouton)",
-   "standing": "listed-other"
+   "standing": "listed-other",
+   "proof": {
+    "repo": "bls12-377-addition-chains",
+    "commit": "3ee096d8f2d02433340d5badefb0e278d1830891",
+    "file": "bls12_377_fp_inv_steps.txt",
+    "modulus": "0x1ae3a4617c510eac63b05c06ca1493b1a22d9f300f5138f1ef3622fba094800170b5d44300000008508c00000000001",
+    "modulus_name": "BLS12-377 Fp prime",
+    "formula": "m-2"
+   },
+   "previous_best": {
+    "length": 554,
+    "by": "plain binary"
+   }
   },
   {
    "id": "bls12-377-fr-sqrt",
@@ -572,7 +760,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "Neill Clift (Crouton)",
-   "standing": "listed-other"
+   "standing": "listed-other",
+   "proof": {
+    "repo": "bls12-377-addition-chains",
+    "commit": "3ee096d8f2d02433340d5badefb0e278d1830891",
+    "file": "bls12_377_fr_sqrt_steps.txt",
+    "modulus": "0x12ab655e9a2ca55660b44d1e5c37b00159aa76fed00000010a11800000000001",
+    "modulus_name": "BLS12-377 Fr prime",
+    "formula": "t"
+   },
+   "previous_best": {
+    "length": 242,
+    "by": "gnark"
+   }
   },
   {
    "id": "bls12-377-fr-cbrt",
@@ -599,7 +799,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "Neill Clift (Crouton)",
-   "standing": "listed-other"
+   "standing": "listed-other",
+   "proof": {
+    "repo": "bls12-377-addition-chains",
+    "commit": "3ee096d8f2d02433340d5badefb0e278d1830891",
+    "file": "bls12_377_fr_cbrt_steps.txt",
+    "modulus": "0x12ab655e9a2ca55660b44d1e5c37b00159aa76fed00000010a11800000000001",
+    "modulus_name": "BLS12-377 Fr prime",
+    "formula": "(m+2)/9"
+   },
+   "previous_best": {
+    "length": 291,
+    "by": "gnark"
+   }
   },
   {
    "id": "bls12-377-fr-inv",
@@ -626,7 +838,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "Neill Clift (Crouton)",
-   "standing": "listed-other"
+   "standing": "listed-other",
+   "proof": {
+    "repo": "bls12-377-addition-chains",
+    "commit": "3ee096d8f2d02433340d5badefb0e278d1830891",
+    "file": "bls12_377_fr_inv_steps.txt",
+    "modulus": "0x12ab655e9a2ca55660b44d1e5c37b00159aa76fed00000010a11800000000001",
+    "modulus_name": "BLS12-377 Fr prime",
+    "formula": "m-2"
+   },
+   "previous_best": {
+    "length": 384,
+    "by": "plain binary"
+   }
   },
   {
    "id": "bn254-fp-sqrt",
@@ -653,7 +877,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "bn254-addition-chains",
+    "commit": "5c44dd6b90e676f9e63b42f9b7cab2b10da650e7",
+    "file": "bn254_fp_sqrt_steps.txt",
+    "modulus": "0x30644e72e131a029b85045b68181585d97816a916871ca8d3c208c16d87cfd47",
+    "modulus_name": "BN254 Fp prime",
+    "formula": "(m+1)/4"
+   },
+   "previous_best": {
+    "length": 300,
+    "by": "gnark"
+   }
   },
   {
    "id": "bn254-fp-invsqrt",
@@ -680,7 +916,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "bn254-addition-chains",
+    "commit": "5c44dd6b90e676f9e63b42f9b7cab2b10da650e7",
+    "file": "bn254_fp_invsqrt_steps.txt",
+    "modulus": "0x30644e72e131a029b85045b68181585d97816a916871ca8d3c208c16d87cfd47",
+    "modulus_name": "BN254 Fp prime",
+    "formula": "(m-3)/4"
+   },
+   "previous_best": {
+    "length": 301,
+    "by": "gnark"
+   }
   },
   {
    "id": "bn254-fp-inv",
@@ -707,7 +955,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "bn254-addition-chains",
+    "commit": "5c44dd6b90e676f9e63b42f9b7cab2b10da650e7",
+    "file": "bn254_fp_inv_steps.txt",
+    "modulus": "0x30644e72e131a029b85045b68181585d97816a916871ca8d3c208c16d87cfd47",
+    "modulus_name": "BN254 Fp prime",
+    "formula": "m-2"
+   },
+   "previous_best": {
+    "length": 303,
+    "by": "addchain"
+   }
   },
   {
    "id": "bn254-fr-sqrt",
@@ -734,7 +994,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "bn254-addition-chains",
+    "commit": "5c44dd6b90e676f9e63b42f9b7cab2b10da650e7",
+    "file": "bn254_fr_sqrt_steps.txt",
+    "modulus": "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001",
+    "modulus_name": "BN254 Fr prime",
+    "formula": "t"
+   },
+   "previous_best": {
+    "length": 270,
+    "by": "gnark"
+   }
   },
   {
    "id": "bn254-fr-inv",
@@ -761,7 +1033,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "bn254-addition-chains",
+    "commit": "5c44dd6b90e676f9e63b42f9b7cab2b10da650e7",
+    "file": "bn254_fr_inv_steps.txt",
+    "modulus": "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001",
+    "modulus_name": "BN254 Fr prime",
+    "formula": "m-2"
+   },
+   "previous_best": {
+    "length": 305,
+    "by": "addchain"
+   }
   },
   {
    "id": "bw6-761-fp-sqrt",
@@ -788,7 +1072,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "bw6-761-addition-chains",
+    "commit": "f6d632ce548dc8d5bb70f7c09b17bf5191f3af03",
+    "file": "bw6_761_fp_sqrt_steps.txt",
+    "modulus": "0x122e824fb83ce0ad187c94004faff3eb926186a81d14688528275ef8087be41707ba638e584e91903cebaff25b423048689c8ed12f9fd9071dcd3dc73ebff2e98a116c25667a8f8160cf8aeeaf0a437e6913e6870000082f49d00000000008b",
+    "modulus_name": "BW6-761 Fp prime",
+    "formula": "(m+1)/4"
+   },
+   "previous_best": {
+    "length": 883,
+    "by": "gnark"
+   }
   },
   {
    "id": "bw6-761-fp-invsqrt",
@@ -815,7 +1111,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "bw6-761-addition-chains",
+    "commit": "f6d632ce548dc8d5bb70f7c09b17bf5191f3af03",
+    "file": "bw6_761_fp_invsqrt_steps.txt",
+    "modulus": "0x122e824fb83ce0ad187c94004faff3eb926186a81d14688528275ef8087be41707ba638e584e91903cebaff25b423048689c8ed12f9fd9071dcd3dc73ebff2e98a116c25667a8f8160cf8aeeaf0a437e6913e6870000082f49d00000000008b",
+    "modulus_name": "BW6-761 Fp prime",
+    "formula": "(m-3)/4"
+   },
+   "previous_best": {
+    "length": 883,
+    "by": "gnark"
+   }
   },
   {
    "id": "bw6-761-fp-cbrt1",
@@ -842,7 +1150,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "bw6-761-addition-chains",
+    "commit": "f6d632ce548dc8d5bb70f7c09b17bf5191f3af03",
+    "file": "bw6_761_fp_cbrt1_steps.txt",
+    "modulus": "0x122e824fb83ce0ad187c94004faff3eb926186a81d14688528275ef8087be41707ba638e584e91903cebaff25b423048689c8ed12f9fd9071dcd3dc73ebff2e98a116c25667a8f8160cf8aeeaf0a437e6913e6870000082f49d00000000008b",
+    "modulus_name": "BW6-761 Fp prime",
+    "formula": "(2m+1)/9"
+   },
+   "previous_best": {
+    "length": 885,
+    "by": "gnark"
+   }
   },
   {
    "id": "bw6-761-fp-cbrt2",
@@ -869,7 +1189,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "bw6-761-addition-chains",
+    "commit": "f6d632ce548dc8d5bb70f7c09b17bf5191f3af03",
+    "file": "bw6_761_fp_cbrt2_steps.txt",
+    "modulus": "0x122e824fb83ce0ad187c94004faff3eb926186a81d14688528275ef8087be41707ba638e584e91903cebaff25b423048689c8ed12f9fd9071dcd3dc73ebff2e98a116c25667a8f8160cf8aeeaf0a437e6913e6870000082f49d00000000008b",
+    "modulus_name": "BW6-761 Fp prime",
+    "formula": "(m-4)/9"
+   },
+   "previous_best": {
+    "length": 884,
+    "by": "gnark"
+   }
   },
   {
    "id": "bw6-761-fp-inv",
@@ -896,7 +1228,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "bw6-761-addition-chains",
+    "commit": "f6d632ce548dc8d5bb70f7c09b17bf5191f3af03",
+    "file": "bw6_761_fp_inv_steps.txt",
+    "modulus": "0x122e824fb83ce0ad187c94004faff3eb926186a81d14688528275ef8087be41707ba638e584e91903cebaff25b423048689c8ed12f9fd9071dcd3dc73ebff2e98a116c25667a8f8160cf8aeeaf0a437e6913e6870000082f49d00000000008b",
+    "modulus_name": "BW6-761 Fp prime",
+    "formula": "m-2"
+   },
+   "previous_best": {
+    "length": 1104,
+    "by": "plain binary"
+   }
   },
   {
    "id": "pallas-sqrt",
@@ -923,7 +1267,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "pasta-addition-chains",
+    "commit": "c2d4871aee6988d73071ad019482884ea837b1a9",
+    "file": "pallas_sqrt_steps.txt",
+    "modulus": "0x40000000000000000000000000000000224698fc094cf91b992d30ed00000001",
+    "modulus_name": "Pallas Fp prime",
+    "formula": "t"
+   },
+   "previous_best": {
+    "length": 244,
+    "by": "addchain"
+   }
   },
   {
    "id": "vesta-sqrt",
@@ -950,7 +1306,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "pasta-addition-chains",
+    "commit": "c2d4871aee6988d73071ad019482884ea837b1a9",
+    "file": "vesta_sqrt_steps.txt",
+    "modulus": "0x40000000000000000000000000000000224698fc0994a8dd8c46eb2100000001",
+    "modulus_name": "Vesta Fp prime",
+    "formula": "t"
+   },
+   "previous_best": {
+    "length": 243,
+    "by": "addchain"
+   }
   },
   {
    "id": "pallas-inv",
@@ -977,7 +1345,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "pasta-addition-chains",
+    "commit": "c2d4871aee6988d73071ad019482884ea837b1a9",
+    "file": "pallas_inv_steps.txt",
+    "modulus": "0x40000000000000000000000000000000224698fc094cf91b992d30ed00000001",
+    "modulus_name": "Pallas Fp prime",
+    "formula": "m-2"
+   },
+   "previous_best": {
+    "length": 283,
+    "by": "addchain"
+   }
   },
   {
    "id": "vesta-inv",
@@ -1004,7 +1384,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "pasta-addition-chains",
+    "commit": "c2d4871aee6988d73071ad019482884ea837b1a9",
+    "file": "vesta_inv_steps.txt",
+    "modulus": "0x40000000000000000000000000000000224698fc0994a8dd8c46eb2100000001",
+    "modulus_name": "Vesta Fp prime",
+    "formula": "m-2"
+   },
+   "previous_best": {
+    "length": 282,
+    "by": "addchain"
+   }
   },
   {
    "id": "jubjub-fr-inv",
@@ -1031,7 +1423,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "jubjub-bandersnatch-addition-chains",
+    "commit": "97915bf506e2db9acc7c396d18ff1b98096451d4",
+    "file": "jubjub_fr_inv_steps.txt",
+    "modulus": "0xe7db4ea6533afa906673b0101343b00a6682093ccc81082d0970e5ed6f72cb7",
+    "modulus_name": "Jubjub Fr prime",
+    "formula": "m-2"
+   },
+   "previous_best": {
+    "length": 302,
+    "by": "zkcrypto"
+   }
   },
   {
    "id": "jubjub-fr-sqrt",
@@ -1058,7 +1462,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "jubjub-bandersnatch-addition-chains",
+    "commit": "97915bf506e2db9acc7c396d18ff1b98096451d4",
+    "file": "jubjub_fr_sqrt_steps.txt",
+    "modulus": "0xe7db4ea6533afa906673b0101343b00a6682093ccc81082d0970e5ed6f72cb7",
+    "modulus_name": "Jubjub Fr prime",
+    "formula": "(m+1)/4"
+   },
+   "previous_best": {
+    "length": 371,
+    "by": "zkcrypto"
+   }
   },
   {
    "id": "bandersnatch-fr-inv",
@@ -1085,7 +1501,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "jubjub-bandersnatch-addition-chains",
+    "commit": "97915bf506e2db9acc7c396d18ff1b98096451d4",
+    "file": "bandersnatch_fr_inv_steps.txt",
+    "modulus": "0x1cfb69d4ca675f520cce760202687600ff8f87007419047174fd06b52876e7e1",
+    "modulus_name": "Bandersnatch Fr prime",
+    "formula": "m-2"
+   },
+   "previous_best": {
+    "length": 302,
+    "by": "addchain"
+   }
   },
   {
    "id": "bandersnatch-fr-sqrt",
@@ -1112,7 +1540,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "jubjub-bandersnatch-addition-chains",
+    "commit": "97915bf506e2db9acc7c396d18ff1b98096451d4",
+    "file": "bandersnatch_fr_sqrt_steps.txt",
+    "modulus": "0x1cfb69d4ca675f520cce760202687600ff8f87007419047174fd06b52876e7e1",
+    "modulus_name": "Bandersnatch Fr prime",
+    "formula": "t"
+   },
+   "previous_best": {
+    "length": 296,
+    "by": "addchain"
+   }
   },
   {
    "id": "babyjubjub-fr-inv",
@@ -1139,7 +1579,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "jubjub-bandersnatch-addition-chains",
+    "commit": "97915bf506e2db9acc7c396d18ff1b98096451d4",
+    "file": "babyjubjub_fr_inv_steps.txt",
+    "modulus": "0x60c89ce5c263405370a08b6d0302b0bab3eedb83920ee0a677297dc392126f1",
+    "modulus_name": "BabyJubjub Fr prime",
+    "formula": "m-2"
+   },
+   "previous_best": {
+    "length": 301,
+    "by": "addchain"
+   }
   },
   {
    "id": "babyjubjub-fr-sqrt",
@@ -1166,7 +1618,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "jubjub-bandersnatch-addition-chains",
+    "commit": "97915bf506e2db9acc7c396d18ff1b98096451d4",
+    "file": "babyjubjub_fr_sqrt_steps.txt",
+    "modulus": "0x60c89ce5c263405370a08b6d0302b0bab3eedb83920ee0a677297dc392126f1",
+    "modulus_name": "BabyJubjub Fr prime",
+    "formula": "t"
+   },
+   "previous_best": {
+    "length": 295,
+    "by": "addchain"
+   }
   },
   {
    "id": "bn254-fr-inv5",
@@ -1193,7 +1657,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "zk-sbox-addition-chains",
+    "commit": "49a60fa47d7f0867986371c9631ddb115ab00895",
+    "file": "bn254_fr_inv5_steps.txt",
+    "modulus": "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001",
+    "modulus_name": "BN254 Fr prime",
+    "formula": "inv5"
+   },
+   "previous_best": {
+    "length": 307,
+    "by": "addchain"
+   }
   },
   {
    "id": "bn254-fr-inv7",
@@ -1220,7 +1696,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "VerifyHash",
-   "standing": "listed-best"
+   "standing": "listed-best",
+   "proof": {
+    "repo": "zk-sbox-addition-chains",
+    "commit": "49a60fa47d7f0867986371c9631ddb115ab00895",
+    "file": "bn254_fr_inv7_steps.txt",
+    "modulus": "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001",
+    "modulus_name": "BN254 Fr prime",
+    "formula": "inv7"
+   },
+   "previous_best": {
+    "length": 301,
+    "by": "addchain"
+   }
   },
   {
    "id": "bls12-381-fr-inv5",
@@ -1247,7 +1735,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "Neill Clift (Crouton + Codex)",
-   "standing": "listed-other"
+   "standing": "listed-other",
+   "proof": {
+    "repo": "zk-sbox-addition-chains",
+    "commit": "49a60fa47d7f0867986371c9631ddb115ab00895",
+    "file": "bls381_fr_inv5_steps.txt",
+    "modulus": "0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001",
+    "modulus_name": "BLS12-381 Fr prime",
+    "formula": "inv5"
+   },
+   "previous_best": {
+    "length": 305,
+    "by": "addchain"
+   }
   },
   {
    "id": "bls12-381-fr-inv7",
@@ -1274,7 +1774,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "Neill Clift (Crouton + Codex)",
-   "standing": "listed-other"
+   "standing": "listed-other",
+   "proof": {
+    "repo": "zk-sbox-addition-chains",
+    "commit": "49a60fa47d7f0867986371c9631ddb115ab00895",
+    "file": "bls381_fr_inv7_steps.txt",
+    "modulus": "0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001",
+    "modulus_name": "BLS12-381 Fr prime",
+    "formula": "inv7"
+   },
+   "previous_best": {
+    "length": 305,
+    "by": "addchain"
+   }
   },
   {
    "id": "pallas-fp-inv5",
@@ -1301,7 +1813,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "Neill Clift (Crouton + Codex)",
-   "standing": "listed-other"
+   "standing": "listed-other",
+   "proof": {
+    "repo": "zk-sbox-addition-chains",
+    "commit": "49a60fa47d7f0867986371c9631ddb115ab00895",
+    "file": "pallas_fr_inv5_steps.txt",
+    "modulus": "0x40000000000000000000000000000000224698fc094cf91b992d30ed00000001",
+    "modulus_name": "Pallas Fp prime",
+    "formula": "inv5"
+   },
+   "previous_best": {
+    "length": 290,
+    "by": "addchain"
+   }
   },
   {
    "id": "vesta-fp-inv5",
@@ -1328,7 +1852,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "Neill Clift (Crouton + Codex)",
-   "standing": "listed-other"
+   "standing": "listed-other",
+   "proof": {
+    "repo": "zk-sbox-addition-chains",
+    "commit": "49a60fa47d7f0867986371c9631ddb115ab00895",
+    "file": "vesta_fr_inv5_steps.txt",
+    "modulus": "0x40000000000000000000000000000000224698fc0994a8dd8c46eb2100000001",
+    "modulus_name": "Vesta Fp prime",
+    "formula": "inv5"
+   },
+   "previous_best": {
+    "length": 290,
+    "by": "addchain"
+   }
   },
   {
    "id": "stark252-fp-inv3",
@@ -1355,7 +1891,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "Neill Clift (Crouton + Codex)",
-   "standing": "listed-other"
+   "standing": "listed-other",
+   "proof": {
+    "repo": "zk-sbox-addition-chains",
+    "commit": "49a60fa47d7f0867986371c9631ddb115ab00895",
+    "file": "stark252_inv3_steps.txt",
+    "modulus": "0x800000000000011000000000000000000000000000000000000000000000001",
+    "modulus_name": "Stark252 Fp prime",
+    "formula": "inv3"
+   },
+   "previous_best": {
+    "length": 266,
+    "by": "addchain"
+   }
   },
   {
    "id": "stark252-fp-inv",
@@ -1382,7 +1930,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "Neill Clift (Crouton + Codex)",
-   "standing": "listed-other"
+   "standing": "listed-other",
+   "proof": {
+    "repo": "zk-sbox-addition-chains",
+    "commit": "49a60fa47d7f0867986371c9631ddb115ab00895",
+    "file": "stark252_inv_steps.txt",
+    "modulus": "0x800000000000011000000000000000000000000000000000000000000000001",
+    "modulus_name": "Stark252 Fp prime",
+    "formula": "m-2"
+   },
+   "previous_best": {
+    "length": 269,
+    "by": "addchain"
+   }
   },
   {
    "id": "secq256k1-fp-sqrt",
@@ -1409,7 +1969,19 @@
     "listed_since": "2026-12-10"
    },
    "holder": "Neill Clift (our prefix + Codex)",
-   "standing": "listed-other"
+   "standing": "listed-other",
+   "proof": {
+    "repo": "zk-sbox-addition-chains",
+    "commit": "49a60fa47d7f0867986371c9631ddb115ab00895",
+    "file": "secq256k1_sqrt_steps.txt",
+    "modulus": "0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141",
+    "modulus_name": "secq256k1 Fp prime",
+    "formula": "t"
+   },
+   "previous_best": {
+    "length": 285,
+    "by": "addchain"
+   }
   },
   {
    "id": "sha256-fixed-iv",
@@ -2180,6 +2752,354 @@
    "note": "Rank 9 = 2d − 1 is the classical minimum; the gain is measured speed, which is not counted here.",
    "compared_with": [],
    "points": []
+  },
+  {
+   "id": "p521-scalar-inverse",
+   "kind": "addition-chain",
+   "family": "open",
+   "field": "NIST P-521 scalar",
+   "computes": "inversion n − 2",
+   "ours": null,
+   "source": "additionchains",
+   "source_key": "NIST P-521 scalar inversion",
+   "listed": {
+    "name": "Brian Smith",
+    "length": 563,
+    "S": 516,
+    "M": 47,
+    "file": "p521-scalar-inverse-563.txt",
+    "verified": null,
+    "listed_since": null
+   },
+   "holder": "Brian Smith",
+   "standing": "others-only",
+   "proof": {
+    "repo": null,
+    "commit": null,
+    "file": null,
+    "modulus": "0x1fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa51868783bf2f966b7fcc0148f709a5d03bb5c9b8899c47aebb6fb71e91386409",
+    "modulus_name": "NIST P-521 group order",
+    "formula": "m-2"
+   }
+  },
+  {
+   "id": "secp256k1-field-inverse",
+   "kind": "addition-chain",
+   "family": "open",
+   "field": "secp256k1 field",
+   "computes": "p − 3 = 2^256 − 2^32 − 980",
+   "ours": null,
+   "source": "additionchains",
+   "source_key": "secp256k1 field inversion",
+   "listed": {
+    "name": "Neill Clift",
+    "length": 268,
+    "S": 255,
+    "M": 13,
+    "file": "LargeChains/secp256k1_field_inverse_268.txt",
+    "verified": null,
+    "listed_since": null
+   },
+   "holder": "Neill Clift",
+   "standing": "others-only",
+   "proof": {
+    "repo": null,
+    "commit": null,
+    "file": null,
+    "modulus": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+    "modulus_name": "secp256k1 field prime",
+    "formula": "m-3"
+   }
+  },
+  {
+   "id": "p192-field-inverse",
+   "kind": "addition-chain",
+   "family": "open",
+   "field": "NIST P-192 field",
+   "computes": "inversion p − 2",
+   "ours": null,
+   "source": "additionchains",
+   "source_key": "NIST P-192 field inversion",
+   "listed": {
+    "name": "Neill Clift",
+    "length": 202,
+    "S": 191,
+    "M": 11,
+    "file": "LargeChains/P-192_field_inverse_202.txt",
+    "verified": null,
+    "listed_since": null
+   },
+   "holder": "Neill Clift",
+   "standing": "others-only",
+   "proof": {
+    "repo": null,
+    "commit": null,
+    "file": null,
+    "modulus": "0xfffffffffffffffffffffffffffffffeffffffffffffffff",
+    "modulus_name": "NIST P-192 field prime",
+    "formula": "m-2"
+   }
+  },
+  {
+   "id": "m221-field-inverse",
+   "kind": "addition-chain",
+   "family": "open",
+   "field": "M-221 field",
+   "computes": "inversion p − 2 (230 is optimal)",
+   "ours": null,
+   "source": "additionchains",
+   "source_key": "M-221 field inversion",
+   "listed": {
+    "name": "Neill Clift",
+    "length": 230,
+    "S": 220,
+    "M": 10,
+    "file": "LargeChains/M-221_field_inverse_230.txt",
+    "verified": null,
+    "listed_since": null
+   },
+   "holder": "Neill Clift",
+   "standing": "others-only",
+   "proof": {
+    "repo": null,
+    "commit": null,
+    "file": null,
+    "modulus": "0x1ffffffffffffffffffffffffffffffffffffffffffffffffffffffd",
+    "modulus_name": "M-221 field prime",
+    "formula": "m-2"
+   }
+  },
+  {
+   "id": "e222-field-inverse",
+   "kind": "addition-chain",
+   "family": "open",
+   "field": "E-222 field",
+   "computes": "inversion p − 2",
+   "ours": null,
+   "source": "additionchains",
+   "source_key": "E-222 field inversion",
+   "listed": {
+    "name": "Neill Clift",
+    "length": 232,
+    "S": 220,
+    "M": 12,
+    "file": "LargeChains/E-222_field_inverse_232.txt",
+    "verified": null,
+    "listed_since": null
+   },
+   "holder": "Neill Clift",
+   "standing": "others-only",
+   "proof": {
+    "repo": null,
+    "commit": null,
+    "file": null,
+    "modulus": "0x3fffffffffffffffffffffffffffffffffffffffffffffffffffff8b",
+    "modulus_name": "E-222 field prime",
+    "formula": "m-2"
+   }
+  },
+  {
+   "id": "curve1174-field-inverse",
+   "kind": "addition-chain",
+   "family": "open",
+   "field": "Curve1174 field",
+   "computes": "inversion p − 2",
+   "ours": null,
+   "source": "additionchains",
+   "source_key": "Curve1174 field inversion",
+   "listed": {
+    "name": "Neill Clift",
+    "length": 261,
+    "S": 250,
+    "M": 11,
+    "file": "LargeChains/Curve1174_field_inverse_261.txt",
+    "verified": null,
+    "listed_since": null
+   },
+   "holder": "Neill Clift",
+   "standing": "others-only",
+   "proof": {
+    "repo": null,
+    "commit": null,
+    "file": null,
+    "modulus": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7",
+    "modulus_name": "Curve1174 field prime",
+    "formula": "m-2"
+   }
+  },
+  {
+   "id": "e382-field-inverse",
+   "kind": "addition-chain",
+   "family": "open",
+   "field": "E-382 field",
+   "computes": "inversion p − 2",
+   "ours": null,
+   "source": "additionchains",
+   "source_key": "E-382 field inversion",
+   "listed": {
+    "name": "Neill Clift",
+    "length": 393,
+    "S": 381,
+    "M": 12,
+    "file": "LargeChains/E-382_field_inverse_393.txt",
+    "verified": null,
+    "listed_since": null
+   },
+   "holder": "Neill Clift",
+   "standing": "others-only",
+   "proof": {
+    "repo": null,
+    "commit": null,
+    "file": null,
+    "modulus": "0x3fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff97",
+    "modulus_name": "E-382 field prime",
+    "formula": "m-2"
+   }
+  },
+  {
+   "id": "m383-field-inverse",
+   "kind": "addition-chain",
+   "family": "open",
+   "field": "M-383 / Curve383187 field",
+   "computes": "inversion p − 2",
+   "ours": null,
+   "source": "additionchains",
+   "source_key": "M-383 / Curve383187 field inversion",
+   "listed": {
+    "name": "Neill Clift",
+    "length": 395,
+    "S": 382,
+    "M": 13,
+    "file": "LargeChains/M-383_Curve383187_field_inverse_395.txt",
+    "verified": null,
+    "listed_since": null
+   },
+   "holder": "Neill Clift",
+   "standing": "others-only",
+   "proof": {
+    "repo": null,
+    "commit": null,
+    "file": null,
+    "modulus": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff45",
+    "modulus_name": "M-383 / Curve383187 field prime",
+    "formula": "m-2"
+   }
+  },
+  {
+   "id": "curve41417-field-inverse",
+   "kind": "addition-chain",
+   "family": "open",
+   "field": "Curve41417 field",
+   "computes": "inversion p − 2",
+   "ours": null,
+   "source": "additionchains",
+   "source_key": "Curve41417 field inversion",
+   "listed": {
+    "name": "Neill Clift",
+    "length": 424,
+    "S": 413,
+    "M": 11,
+    "file": "LargeChains/Curve41417_field_inverse_424.txt",
+    "verified": null,
+    "listed_since": null
+   },
+   "holder": "Neill Clift",
+   "standing": "others-only",
+   "proof": {
+    "repo": null,
+    "commit": null,
+    "file": null,
+    "modulus": "0x3fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffef",
+    "modulus_name": "Curve41417 field prime",
+    "formula": "m-2"
+   }
+  },
+  {
+   "id": "m511-field-inverse",
+   "kind": "addition-chain",
+   "family": "open",
+   "field": "M-511 field",
+   "computes": "inversion p − 2",
+   "ours": null,
+   "source": "additionchains",
+   "source_key": "M-511 field inversion",
+   "listed": {
+    "name": "Neill Clift",
+    "length": 524,
+    "S": 510,
+    "M": 14,
+    "file": "LargeChains/M-511_field_inverse_524.txt",
+    "verified": null,
+    "listed_since": null
+   },
+   "holder": "Neill Clift",
+   "standing": "others-only",
+   "proof": {
+    "repo": null,
+    "commit": null,
+    "file": null,
+    "modulus": "0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff45",
+    "modulus_name": "M-511 field prime",
+    "formula": "m-2"
+   }
+  },
+  {
+   "id": "p521-field-inverse",
+   "kind": "addition-chain",
+   "family": "open",
+   "field": "NIST P-521 field",
+   "computes": "inversion p − 2",
+   "ours": null,
+   "source": "additionchains",
+   "source_key": "NIST P-521 field inversion",
+   "listed": {
+    "name": "Neill Clift",
+    "length": 532,
+    "S": 520,
+    "M": 12,
+    "file": "LargeChains/P-521_field_inverse_532.txt",
+    "verified": null,
+    "listed_since": null
+   },
+   "holder": "Neill Clift",
+   "standing": "others-only",
+   "proof": {
+    "repo": null,
+    "commit": null,
+    "file": null,
+    "modulus": "0x1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "modulus_name": "NIST P-521 field prime",
+    "formula": "m-2"
+   }
+  },
+  {
+   "id": "p384-sqrt",
+   "kind": "addition-chain",
+   "family": "open",
+   "field": "NIST P-384 field",
+   "computes": "square root (p + 1)/4",
+   "ours": null,
+   "source": "additionchains",
+   "source_key": "NIST P-384 square root",
+   "listed": {
+    "name": "Neill Clift",
+    "length": 394,
+    "S": 381,
+    "M": 13,
+    "file": "LargeChains/P-384_sqrt_394.txt",
+    "verified": null,
+    "listed_since": null
+   },
+   "holder": "Neill Clift",
+   "standing": "others-only",
+   "proof": {
+    "repo": null,
+    "commit": null,
+    "file": null,
+    "modulus": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffeffffffff0000000000000000ffffffff",
+    "modulus_name": "NIST P-384 field prime",
+    "formula": "(m+1)/4"
+   }
   }
  ],
  "repository": "https://github.com/verifyhash/records"
