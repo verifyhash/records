@@ -531,7 +531,8 @@
     "S": 251,
     "M": 30,
     "verified": "2026-12-11",
-    "listed_since": "2026-12-10"
+    "listed_since": "2026-12-10",
+    "file": "LargeChains/ParameterChains/bls12-381-fr-inv-281.txt"
    },
    "holder": "Neill Clift (Crouton)",
    "standing": "listed-other",
@@ -611,7 +612,8 @@
     "S": 329,
     "M": 30,
     "verified": "2026-12-11",
-    "listed_since": "2026-12-10"
+    "listed_since": "2026-12-10",
+    "file": "LargeChains/ParameterChains/bls12-377-fp-sqrt-359.txt"
    },
    "holder": "Neill Clift (Crouton)",
    "standing": "listed-other",
@@ -651,7 +653,8 @@
     "S": 370,
     "M": 42,
     "verified": "2026-12-11",
-    "listed_since": "2026-12-10"
+    "listed_since": "2026-12-10",
+    "file": "LargeChains/ParameterChains/bls12-377-fp-cbrt1-412.txt"
    },
    "holder": "Neill Clift (Crouton)",
    "standing": "listed-other",
@@ -691,7 +694,8 @@
     "S": 370,
     "M": 42,
     "verified": "2026-12-11",
-    "listed_since": "2026-12-10"
+    "listed_since": "2026-12-10",
+    "file": "LargeChains/ParameterChains/bls12-377-fp-cbrt2-412.txt"
    },
    "holder": "Neill Clift (Crouton)",
    "standing": "listed-other",
@@ -731,7 +735,8 @@
     "S": 375,
     "M": 42,
     "verified": "2026-12-11",
-    "listed_since": "2026-12-10"
+    "listed_since": "2026-12-10",
+    "file": "LargeChains/ParameterChains/bls12-377-fp-inv-417.txt"
    },
    "holder": "Neill Clift (Crouton)",
    "standing": "listed-other",
@@ -771,7 +776,8 @@
     "S": 204,
     "M": 20,
     "verified": "2026-12-11",
-    "listed_since": "2026-12-10"
+    "listed_since": "2026-12-10",
+    "file": "LargeChains/ParameterChains/bls12-377-fr-sqrt-224.txt"
    },
    "holder": "Neill Clift (Crouton)",
    "standing": "listed-other",
@@ -811,7 +817,8 @@
     "S": 246,
     "M": 32,
     "verified": "2026-12-11",
-    "listed_since": "2026-12-10"
+    "listed_since": "2026-12-10",
+    "file": "LargeChains/ParameterChains/bls12-377-fr-cbrt-278.txt"
    },
    "holder": "Neill Clift (Crouton)",
    "standing": "listed-other",
@@ -851,7 +858,8 @@
     "S": 251,
     "M": 33,
     "verified": "2026-12-11",
-    "listed_since": "2026-12-10"
+    "listed_since": "2026-12-10",
+    "file": "LargeChains/ParameterChains/bls12-377-fr-inv-284.txt"
    },
    "holder": "Neill Clift (Crouton)",
    "standing": "listed-other",
@@ -1771,7 +1779,8 @@
     "S": 245,
     "M": 32,
     "verified": "2026-12-11",
-    "listed_since": "2026-12-10"
+    "listed_since": "2026-12-10",
+    "file": "LargeChains/ParameterChains/bls12-381-fr-inv5-277.txt"
    },
    "holder": "Neill Clift (Crouton + Codex)",
    "standing": "listed-other",
@@ -1811,7 +1820,8 @@
     "S": 247,
     "M": 35,
     "verified": "2026-12-11",
-    "listed_since": "2026-12-10"
+    "listed_since": "2026-12-10",
+    "file": "LargeChains/ParameterChains/bls12-381-fr-inv7-282.txt"
    },
    "holder": "Neill Clift (Crouton + Codex)",
    "standing": "listed-other",
@@ -1851,7 +1861,8 @@
     "S": 250,
     "M": 26,
     "verified": "2026-12-11",
-    "listed_since": "2026-12-10"
+    "listed_since": "2026-12-10",
+    "file": "LargeChains/ParameterChains/pallas-fp-inv5-276.txt"
    },
    "holder": "Neill Clift (Crouton + Codex)",
    "standing": "listed-other",
@@ -1891,7 +1902,8 @@
     "S": 251,
     "M": 25,
     "verified": "2026-12-11",
-    "listed_since": "2026-12-10"
+    "listed_since": "2026-12-10",
+    "file": "LargeChains/ParameterChains/vesta-fp-inv5-276.txt"
    },
    "holder": "Neill Clift (Crouton + Codex)",
    "standing": "listed-other",
@@ -1931,7 +1943,8 @@
     "S": 250,
     "M": 11,
     "verified": "2026-12-11",
-    "listed_since": "2026-12-10"
+    "listed_since": "2026-12-10",
+    "file": "LargeChains/ParameterChains/stark252-fp-inv3-261.txt"
    },
    "holder": "Neill Clift (Crouton + Codex)",
    "standing": "listed-other",
@@ -1971,7 +1984,8 @@
     "S": 250,
     "M": 11,
     "verified": "2026-12-11",
-    "listed_since": "2026-12-10"
+    "listed_since": "2026-12-10",
+    "file": "LargeChains/ParameterChains/stark252-fp-inv-261.txt"
    },
    "holder": "Neill Clift (Crouton + Codex)",
    "standing": "listed-other",
@@ -2011,7 +2025,8 @@
     "S": 245,
     "M": 30,
     "verified": "2026-12-11",
-    "listed_since": "2026-12-10"
+    "listed_since": "2026-12-10",
+    "file": "LargeChains/ParameterChains/secq256k1-fp-sqrt-275.txt"
    },
    "holder": "Neill Clift (our prefix + Codex)",
    "standing": "listed-other",

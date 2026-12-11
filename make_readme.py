@@ -31,7 +31,8 @@ def status(r):
         cb, ca = 0.8 * p["S"] + p["M"], 0.8 * r["ours"]["S"] + r["ours"]["M"]
         return f"**VerifyHash**: cost {cb:.1f} → {ca:.1f}: {(cb - ca) / cb * 100:.2f}% lower, {ratio(cb, ca)}, same length (vs {vs}){gp}"
     if s in ("listed-other", "others-only"):
-        l = r["listed"]; return f"**{l['name']}**: {l['length']} = {l['S']}S + {l['M']}M" + (" (open target)" if s == "others-only" else "")
+        l = r["listed"]; pr = f" · [proof: their chain](https://additionchains.com/{l['file']})" if l.get("file") else ""
+        return f"**{l['name']}**: {l['length']} = {l['S']}S + {l['M']}M" + (" (open target)" if s == "others-only" else "") + pr
     if s == "ahead":
         h = r["headline"]; unit = "levels" if h["metric"] == "depth" else h["metric"]
         gp = f" · [GitHub proof](https://github.com/verifyhash/{r['release']}/tree/{r['commit']})" if r.get("commit") else ""

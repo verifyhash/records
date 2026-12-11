@@ -93,7 +93,7 @@ Base field Fp and scalar field Fr. [GitHub](https://github.com/verifyhash/bls12-
 | Fp | inversion p − 2 | 440 = 378S + 62M | zkcrypto 455 · blst 460 | **VerifyHash**: 455 → 440 steps: 3.3% fewer, 1.03× (vs [zkcrypto](https://github.com/zkcrypto/bls12_381)) · [GitHub proof](https://github.com/verifyhash/bls12-381-addition-chains/blob/e2f82261cdad49974500b80d85f025721d58c73b/bls12_381_fp_inv_steps.txt) |
 | Fp | inverse square root (p − 3)/4 | 437 = 375S + 62M | gnark 449 · zkcrypto 453 · blst 457 | **VerifyHash**: 449 → 437 steps: 2.7% fewer, 1.03× (vs [gnark](https://github.com/Consensys/gnark-crypto)) · [GitHub proof](https://github.com/verifyhash/bls12-381-addition-chains/blob/e2f82261cdad49974500b80d85f025721d58c73b/bls12_381_fp_invsqrt_steps.txt) |
 | Fp | square root (p + 1)/4 | 437 = 375S + 62M | gnark 449 · zkcrypto 452 | **VerifyHash**: 449 → 437 steps: 2.7% fewer, 1.03× (vs [gnark](https://github.com/Consensys/gnark-crypto)) · [GitHub proof](https://github.com/verifyhash/bls12-381-addition-chains/blob/e2f82261cdad49974500b80d85f025721d58c73b/bls12_381_fp_sqrt_steps.txt) |
-| Fr | inversion r − 2 | 292 = 253S + 39M | zkcrypto 300 | **Neill Clift (Crouton)**: 281 = 251S + 30M |
+| Fr | inversion r − 2 | 292 = 253S + 39M | zkcrypto 300 | **Neill Clift (Crouton)**: 281 = 251S + 30M · [proof: their chain](https://additionchains.com/LargeChains/ParameterChains/bls12-381-fr-inv-281.txt) |
 | Fr | square-root helper (t − 1)/2 | 255 = 220S + 35M | zkcrypto 263 · gnark 264 | **VerifyHash**: 263 → 255 steps: 3.0% fewer, 1.03× (vs [zkcrypto](https://github.com/zkcrypto/bls12_381)) · [GitHub proof](https://github.com/verifyhash/bls12-381-addition-chains/blob/e2f82261cdad49974500b80d85f025721d58c73b/bls12_381_fr_sqrt_steps.txt) |
 
 ## BLS12-377
@@ -102,13 +102,13 @@ Base field Fp and scalar field Fr. [GitHub](https://github.com/verifyhash/bls12-
 
 | Field | Computes | Our chain | Compared with | Holder |
 |---|---|---|---|---|
-| Fp | square-root helper (t − 1)/2 | 377 = 328S + 49M | gnark 386 | **Neill Clift (Crouton)**: 359 = 329S + 30M |
-| Fp | cube root (p + 2)/9 | 428 = 372S + 56M | gnark 443 | **Neill Clift (Crouton)**: 412 = 370S + 42M |
-| Fp | cube-root helper (p − 7)/9 | 428 = 370S + 58M | gnark 443 | **Neill Clift (Crouton)**: 412 = 370S + 42M |
-| Fp | inversion p − 2 | 432 = 375S + 57M | binary 554 | **Neill Clift (Crouton)**: 417 = 375S + 42M |
-| Fr | square-root helper (t − 1)/2 | 234 = 203S + 31M | gnark 242 | **Neill Clift (Crouton)**: 224 = 204S + 20M |
-| Fr | cube root (r + 2)/9 | 285 = 248S + 37M | gnark 291 | **Neill Clift (Crouton)**: 278 = 246S + 32M |
-| Fr | inversion r − 2 | 290 = 251S + 39M | binary 384 | **Neill Clift (Crouton)**: 284 = 251S + 33M |
+| Fp | square-root helper (t − 1)/2 | 377 = 328S + 49M | gnark 386 | **Neill Clift (Crouton)**: 359 = 329S + 30M · [proof: their chain](https://additionchains.com/LargeChains/ParameterChains/bls12-377-fp-sqrt-359.txt) |
+| Fp | cube root (p + 2)/9 | 428 = 372S + 56M | gnark 443 | **Neill Clift (Crouton)**: 412 = 370S + 42M · [proof: their chain](https://additionchains.com/LargeChains/ParameterChains/bls12-377-fp-cbrt1-412.txt) |
+| Fp | cube-root helper (p − 7)/9 | 428 = 370S + 58M | gnark 443 | **Neill Clift (Crouton)**: 412 = 370S + 42M · [proof: their chain](https://additionchains.com/LargeChains/ParameterChains/bls12-377-fp-cbrt2-412.txt) |
+| Fp | inversion p − 2 | 432 = 375S + 57M | binary 554 | **Neill Clift (Crouton)**: 417 = 375S + 42M · [proof: their chain](https://additionchains.com/LargeChains/ParameterChains/bls12-377-fp-inv-417.txt) |
+| Fr | square-root helper (t − 1)/2 | 234 = 203S + 31M | gnark 242 | **Neill Clift (Crouton)**: 224 = 204S + 20M · [proof: their chain](https://additionchains.com/LargeChains/ParameterChains/bls12-377-fr-sqrt-224.txt) |
+| Fr | cube root (r + 2)/9 | 285 = 248S + 37M | gnark 291 | **Neill Clift (Crouton)**: 278 = 246S + 32M · [proof: their chain](https://additionchains.com/LargeChains/ParameterChains/bls12-377-fr-cbrt-278.txt) |
+| Fr | inversion r − 2 | 290 = 251S + 39M | binary 384 | **Neill Clift (Crouton)**: 284 = 251S + 33M · [proof: their chain](https://additionchains.com/LargeChains/ParameterChains/bls12-377-fr-inv-284.txt) |
 
 ## BN254 / Grumpkin
 
@@ -166,13 +166,13 @@ Inverse S-boxes x^(1/α) for Poseidon-style hashes, plus Stark252 and secq256k1.
 |---|---|---|---|---|
 | BN254 Fr | x^(1/5) | 295 = 251S + 44M | addchain 307 | **VerifyHash**: 307 → 295 steps: 3.9% fewer, 1.04× (vs [addchain](https://github.com/mmcloughlin/addchain)) · [GitHub proof](https://github.com/verifyhash/zk-sbox-addition-chains/blob/49a60fa47d7f0867986371c9631ddb115ab00895/bn254_fr_inv5_steps.txt) |
 | BN254 Fr | x^(1/7) | 292 = 250S + 42M | addchain 301 | **VerifyHash**: 301 → 292 steps: 3.0% fewer, 1.03× (vs [addchain](https://github.com/mmcloughlin/addchain)) · [GitHub proof](https://github.com/verifyhash/zk-sbox-addition-chains/blob/49a60fa47d7f0867986371c9631ddb115ab00895/bn254_fr_inv7_steps.txt) |
-| BLS12-381 Fr | x^(1/5) | 291 = 251S + 40M | addchain 305 | **Neill Clift (Crouton + Codex)**: 277 = 245S + 32M |
-| BLS12-381 Fr | x^(1/7) | 294 = 249S + 45M | addchain 305 | **Neill Clift (Crouton + Codex)**: 282 = 247S + 35M |
-| Pallas Fp | x^(1/5) | 279 = 253S + 26M | addchain 290 | **Neill Clift (Crouton + Codex)**: 276 = 250S + 26M |
-| Vesta Fp | x^(1/5) | 280 = 254S + 26M | addchain 290 | **Neill Clift (Crouton + Codex)**: 276 = 251S + 25M |
-| Stark252 Fp | x^(1/3) | 264 = 250S + 14M | addchain 266 | **Neill Clift (Crouton + Codex)**: 261 = 250S + 11M |
-| Stark252 Fp | inversion p − 2 | 262 = 250S + 12M | addchain 269 | **Neill Clift (Crouton + Codex)**: 261 = 250S + 11M |
-| secq256k1 Fp | square-root helper (t − 1)/2 | 280 = 248S + 32M | addchain 285 | **Neill Clift (our prefix + Codex)**: 275 = 245S + 30M |
+| BLS12-381 Fr | x^(1/5) | 291 = 251S + 40M | addchain 305 | **Neill Clift (Crouton + Codex)**: 277 = 245S + 32M · [proof: their chain](https://additionchains.com/LargeChains/ParameterChains/bls12-381-fr-inv5-277.txt) |
+| BLS12-381 Fr | x^(1/7) | 294 = 249S + 45M | addchain 305 | **Neill Clift (Crouton + Codex)**: 282 = 247S + 35M · [proof: their chain](https://additionchains.com/LargeChains/ParameterChains/bls12-381-fr-inv7-282.txt) |
+| Pallas Fp | x^(1/5) | 279 = 253S + 26M | addchain 290 | **Neill Clift (Crouton + Codex)**: 276 = 250S + 26M · [proof: their chain](https://additionchains.com/LargeChains/ParameterChains/pallas-fp-inv5-276.txt) |
+| Vesta Fp | x^(1/5) | 280 = 254S + 26M | addchain 290 | **Neill Clift (Crouton + Codex)**: 276 = 251S + 25M · [proof: their chain](https://additionchains.com/LargeChains/ParameterChains/vesta-fp-inv5-276.txt) |
+| Stark252 Fp | x^(1/3) | 264 = 250S + 14M | addchain 266 | **Neill Clift (Crouton + Codex)**: 261 = 250S + 11M · [proof: their chain](https://additionchains.com/LargeChains/ParameterChains/stark252-fp-inv3-261.txt) |
+| Stark252 Fp | inversion p − 2 | 262 = 250S + 12M | addchain 269 | **Neill Clift (Crouton + Codex)**: 261 = 250S + 11M · [proof: their chain](https://additionchains.com/LargeChains/ParameterChains/stark252-fp-inv-261.txt) |
+| secq256k1 Fp | square-root helper (t − 1)/2 | 280 = 248S + 32M | addchain 285 | **Neill Clift (our prefix + Codex)**: 275 = 245S + 30M · [proof: their chain](https://additionchains.com/LargeChains/ParameterChains/secq256k1-fp-sqrt-275.txt) |
 
 ## Held by others, no chain from us yet
 
@@ -180,18 +180,18 @@ Rows at additionchains.com where we have not published a chain. These are the ne
 
 | Field | Computes | Our chain | Compared with | Holder |
 |---|---|---|---|---|
-| NIST P-521 scalar | inversion n − 2 | — | — | **Brian Smith**: 563 = 516S + 47M (open target) |
-| secp256k1 field | p − 3 = 2^256 − 2^32 − 980 | — | — | **Neill Clift**: 268 = 255S + 13M (open target) |
-| NIST P-192 field | inversion p − 2 | — | — | **Neill Clift**: 202 = 191S + 11M (open target) |
-| M-221 field | inversion p − 2 (230 is optimal) | — | — | **Neill Clift**: 230 = 220S + 10M (open target) |
-| E-222 field | inversion p − 2 | — | — | **Neill Clift**: 232 = 220S + 12M (open target) |
-| Curve1174 field | inversion p − 2 | — | — | **Neill Clift**: 261 = 250S + 11M (open target) |
-| E-382 field | inversion p − 2 | — | — | **Neill Clift**: 393 = 381S + 12M (open target) |
-| M-383 / Curve383187 field | inversion p − 2 | — | — | **Neill Clift**: 395 = 382S + 13M (open target) |
-| Curve41417 field | inversion p − 2 | — | — | **Neill Clift**: 424 = 413S + 11M (open target) |
-| M-511 field | inversion p − 2 | — | — | **Neill Clift**: 524 = 510S + 14M (open target) |
-| NIST P-521 field | inversion p − 2 | — | — | **Neill Clift**: 532 = 520S + 12M (open target) |
-| NIST P-384 field | square root (p + 1)/4 | — | — | **Neill Clift**: 394 = 381S + 13M (open target) |
+| NIST P-521 scalar | inversion n − 2 | — | — | **Brian Smith**: 563 = 516S + 47M (open target) · [proof: their chain](https://additionchains.com/p521-scalar-inverse-563.txt) |
+| secp256k1 field | p − 3 = 2^256 − 2^32 − 980 | — | — | **Neill Clift**: 268 = 255S + 13M (open target) · [proof: their chain](https://additionchains.com/LargeChains/secp256k1_field_inverse_268.txt) |
+| NIST P-192 field | inversion p − 2 | — | — | **Neill Clift**: 202 = 191S + 11M (open target) · [proof: their chain](https://additionchains.com/LargeChains/P-192_field_inverse_202.txt) |
+| M-221 field | inversion p − 2 (230 is optimal) | — | — | **Neill Clift**: 230 = 220S + 10M (open target) · [proof: their chain](https://additionchains.com/LargeChains/M-221_field_inverse_230.txt) |
+| E-222 field | inversion p − 2 | — | — | **Neill Clift**: 232 = 220S + 12M (open target) · [proof: their chain](https://additionchains.com/LargeChains/E-222_field_inverse_232.txt) |
+| Curve1174 field | inversion p − 2 | — | — | **Neill Clift**: 261 = 250S + 11M (open target) · [proof: their chain](https://additionchains.com/LargeChains/Curve1174_field_inverse_261.txt) |
+| E-382 field | inversion p − 2 | — | — | **Neill Clift**: 393 = 381S + 12M (open target) · [proof: their chain](https://additionchains.com/LargeChains/E-382_field_inverse_393.txt) |
+| M-383 / Curve383187 field | inversion p − 2 | — | — | **Neill Clift**: 395 = 382S + 13M (open target) · [proof: their chain](https://additionchains.com/LargeChains/M-383_Curve383187_field_inverse_395.txt) |
+| Curve41417 field | inversion p − 2 | — | — | **Neill Clift**: 424 = 413S + 11M (open target) · [proof: their chain](https://additionchains.com/LargeChains/Curve41417_field_inverse_424.txt) |
+| M-511 field | inversion p − 2 | — | — | **Neill Clift**: 524 = 510S + 14M (open target) · [proof: their chain](https://additionchains.com/LargeChains/M-511_field_inverse_524.txt) |
+| NIST P-521 field | inversion p − 2 | — | — | **Neill Clift**: 532 = 520S + 12M (open target) · [proof: their chain](https://additionchains.com/LargeChains/P-521_field_inverse_532.txt) |
+| NIST P-384 field | square root (p + 1)/4 | — | — | **Neill Clift**: 394 = 381S + 13M (open target) · [proof: their chain](https://additionchains.com/LargeChains/P-384_sqrt_394.txt) |
 
 ## Hash-function and ChaCha20 circuits
 
