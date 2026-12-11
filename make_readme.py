@@ -26,19 +26,19 @@ def status(r):
     if s == "listed-best":
         p = r["previous_best"]; d = r["ours"]["length"] - p["length"]
         vs = f"[{p['by']}]({p['src']})" if p.get("src") else p["by"]
-        pr = r["proof"]; gp = f" · [GitHub proof](https://github.com/verifyhash/{pr['repo']}/blob/{pr['commit']}/{pr['file']})"
+        pr = r["proof"]; gp = f" · [Proof: VerifyHash](https://github.com/verifyhash/{pr['repo']}/blob/{pr['commit']}/{pr['file']})"
         if d < 0: return f"**VerifyHash**: {gain(p['length'], r['ours']['length'], 'steps')} (vs {vs}){gp}"
         cb, ca = 0.8 * p["S"] + p["M"], 0.8 * r["ours"]["S"] + r["ours"]["M"]
         return f"**VerifyHash**: cost {cb:.1f} → {ca:.1f}: {(cb - ca) / cb * 100:.2f}% lower, {ratio(cb, ca)}, same length (vs {vs}){gp}"
     if s == "other-public":
         b = r["better"]
-        return f"**{b['name']}**: {r['ours']['length']} → {b['length']} steps: {(r['ours']['length'] - b['length']) / r['ours']['length'] * 100:.2f}% fewer, {ratio(r['ours']['length'], b['length'])} (vs VerifyHash; [open pull request]({b['url']}), not listed at additionchains.com) · [proof: their chain]({b['file']})"
+        return f"**{b['name']}**: {r['ours']['length']} → {b['length']} steps: {(r['ours']['length'] - b['length']) / r['ours']['length'] * 100:.2f}% fewer, {ratio(r['ours']['length'], b['length'])} (vs VerifyHash; [open pull request]({b['url']}), not listed at additionchains.com) · [Proof: {b["name"]}]({b["file"]})"
     if s in ("listed-other", "others-only"):
-        l = r["listed"]; pr = f" · [proof: their chain](https://additionchains.com/{l['file']})" if l.get("file") else ""
+        l = r["listed"]; pr = f" · [Proof: {l["name"].split(" (")[0]}](https://additionchains.com/{l["file"]})" if l.get("file") else ""
         return f"**{l['name']}**: {l['length']} = {l['S']}S + {l['M']}M" + "" + pr
     if s == "ahead":
         h = r["headline"]; unit = "levels" if h["metric"] == "depth" else h["metric"]
-        gp = f" · [GitHub proof](https://github.com/verifyhash/{r['release']}/tree/{r['commit']})" if r.get("commit") else ""
+        gp = f" · [Proof: VerifyHash](https://github.com/verifyhash/{r['release']}/tree/{r['commit']})" if r.get("commit") else ""
         return f"**VerifyHash**: {gain(h['before'], h['after'], unit)} (vs [{h['by']}]({h['src']}){', ' + h['note'] if h['note'] else ''}){gp}"
     if s == "first-published": return "**VerifyHash**, first published (no comparable circuit found)"
     return "listed, not a record"
