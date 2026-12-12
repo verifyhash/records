@@ -242,6 +242,15 @@
    "page": null
   },
   {
+   "id": "fp64",
+   "title": "IEEE-754 binary64 (FP64) floating-point circuits",
+   "kind": "circuit",
+   "intro": "IEEE-754 double-precision float equality, less-than, floor, ceil, add and mul as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates, with roundTiesToEven, subnormals, ±0, ±Inf and canonical quiet NaN; where the trade-off exists, two profiles per target (fewest AND gates, lowest AND-depth). LSB-first bit order. Compared with the Bristol Fashion MPC-Circuits FP-*.txt netlists (Smart et al.) and the ABY binary64 floating-point circuits (Demmler et al., CCS 2015), counting each ABY AND and MUX as one non-linear gate. Gates · AND gates · gate depth · AND-depth.",
+   "release": "ieee754-fp64-boolean-circuits",
+   "doi": "10.5281/zenodo.25110070",
+   "page": null
+  },
+  {
    "id": "sbox",
    "title": "S-box circuits",
    "kind": "circuit",
@@ -4857,6 +4866,256 @@
    "doi": "10.5281/zenodo.25109765"
   },
   {
+   "id": "fp64-eq",
+   "kind": "circuit",
+   "family": "fp64",
+   "release": "ieee754-fp64-boolean-circuits",
+   "commit": "423d8b8e93c74dd48c42d2f13f99671a2a7128cf",
+   "target": "FP64 equality a == b (128 in → 1)",
+   "ours": "391 gates · 198 AND · GD 11",
+   "points": [
+    "391 g · 198 AND · GD 11 · AD 8"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion FP-eq.txt (Smart et al.; 64-bit output, only bit 0 used): 315 AND · 1,217 g (incl. 837 INV) · GD 26 · AD 9",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 10 gate lists: 8,284 vectors per binary op (the full 28 x 28 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-underflow, mid-range and near-cancellation values) and 6,028 per unary op, against IEEE-754 binary64 roundTiesToEven reference results from Python float / numpy float64 (canonical quiet NaN 0x7FF8000000000000); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Bristol Fashion FP-*.txt and ABY .aby baselines downloaded and recounted (AND, or ABY A and M, as non-linear gates and AND-depth levels)"
+   },
+   "headline": {
+    "metric": "AND gates",
+    "before": 315,
+    "after": 198,
+    "by": "Bristol Fashion FP-eq.txt",
+    "note": "AND-depth 9 → 8, gate depth 26 → 11, gates 1,217 → 391",
+    "src": "https://nigelsmart.github.io/MPC-Circuits/"
+   },
+   "doi": "10.5281/zenodo.25110070"
+  },
+  {
+   "id": "fp64-lt",
+   "kind": "circuit",
+   "family": "fp64",
+   "release": "ieee754-fp64-boolean-circuits",
+   "commit": "423d8b8e93c74dd48c42d2f13f99671a2a7128cf",
+   "target": "FP64 less-than a < b (128 in → 1)",
+   "ours": "654 gates · 330 AND · GD 22",
+   "points": [
+    "654 g · 330 AND · GD 22 · AD 10"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion FP-lt.txt (Smart et al.; 64-bit output, only bit 0 used): 381 AND · 1,536 g (incl. 898 INV) · GD 261 · AD 67",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "ABY fp_nostatus_cmp_64: 427 non-linear (AND + MUX) · 769 g · GD 30 · AD 15",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 10 gate lists: 8,284 vectors per binary op (the full 28 x 28 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-underflow, mid-range and near-cancellation values) and 6,028 per unary op, against IEEE-754 binary64 roundTiesToEven reference results from Python float / numpy float64 (canonical quiet NaN 0x7FF8000000000000); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Bristol Fashion FP-*.txt and ABY .aby baselines downloaded and recounted (AND, or ABY A and M, as non-linear gates and AND-depth levels)"
+   },
+   "headline": {
+    "metric": "AND gates",
+    "before": 381,
+    "after": 330,
+    "by": "Bristol Fashion FP-lt.txt",
+    "note": "AND-depth 67 → 10, gate depth 261 → 22; also below ABY fp_nostatus_cmp_64 (427 non-linear, AD 15, GD 30, 769 g) on every count",
+    "src": "https://nigelsmart.github.io/MPC-Circuits/"
+   },
+   "doi": "10.5281/zenodo.25110070"
+  },
+  {
+   "id": "fp64-floor",
+   "kind": "circuit",
+   "family": "fp64",
+   "release": "ieee754-fp64-boolean-circuits",
+   "commit": "423d8b8e93c74dd48c42d2f13f99671a2a7128cf",
+   "target": "FP64 floor (64 in → 64)",
+   "ours": "1,426 gates · 567 AND · AD 23",
+   "points": [
+    "1,426 g · 567 AND · GD 221 · AD 79 (fewest AND)",
+    "1,718 g · 835 AND · GD 44 · AD 23 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion FP-floor.txt (Smart et al.): 651 AND · 1,613 g (incl. 367 INV) · GD 264 · AD 71",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 10 gate lists: 8,284 vectors per binary op (the full 28 x 28 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-underflow, mid-range and near-cancellation values) and 6,028 per unary op, against IEEE-754 binary64 roundTiesToEven reference results from Python float / numpy float64 (canonical quiet NaN 0x7FF8000000000000); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Bristol Fashion FP-*.txt and ABY .aby baselines downloaded and recounted (AND, or ABY A and M, as non-linear gates and AND-depth levels)"
+   },
+   "headline": {
+    "metric": "AND gates",
+    "before": 651,
+    "after": 567,
+    "by": "Bristol Fashion FP-floor.txt",
+    "note": "or AND-depth 71 → 23 at 835 AND",
+    "src": "https://nigelsmart.github.io/MPC-Circuits/"
+   },
+   "doi": "10.5281/zenodo.25110070"
+  },
+  {
+   "id": "fp64-ceil",
+   "kind": "circuit",
+   "family": "fp64",
+   "release": "ieee754-fp64-boolean-circuits",
+   "commit": "423d8b8e93c74dd48c42d2f13f99671a2a7128cf",
+   "target": "FP64 ceil (64 in → 64)",
+   "ours": "1,427 gates · 567 AND · AD 23",
+   "points": [
+    "1,427 g · 567 AND · GD 221 · AD 79 (fewest AND)",
+    "1,719 g · 835 AND · GD 44 · AD 23 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion FP-ceil.txt (Smart et al.): 650 AND · 1,618 g (incl. 371 INV) · GD 270 · AD 71",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 10 gate lists: 8,284 vectors per binary op (the full 28 x 28 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-underflow, mid-range and near-cancellation values) and 6,028 per unary op, against IEEE-754 binary64 roundTiesToEven reference results from Python float / numpy float64 (canonical quiet NaN 0x7FF8000000000000); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Bristol Fashion FP-*.txt and ABY .aby baselines downloaded and recounted (AND, or ABY A and M, as non-linear gates and AND-depth levels)"
+   },
+   "headline": {
+    "metric": "AND gates",
+    "before": 650,
+    "after": 567,
+    "by": "Bristol Fashion FP-ceil.txt",
+    "note": "or AND-depth 71 → 23 at 835 AND",
+    "src": "https://nigelsmart.github.io/MPC-Circuits/"
+   },
+   "doi": "10.5281/zenodo.25110070"
+  },
+  {
+   "id": "fp64-add",
+   "kind": "circuit",
+   "family": "fp64",
+   "release": "ieee754-fp64-boolean-circuits",
+   "commit": "423d8b8e93c74dd48c42d2f13f99671a2a7128cf",
+   "target": "FP64 addition (128 in → 64)",
+   "ours": "4,817 gates · 1,809 AND · AD 72",
+   "points": [
+    "4,817 g · 1,809 AND · GD 497 · AD 179 (fewest AND)",
+    "5,229 g · 2,233 AND · GD 130 · AD 72 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "ABY fp_nostatus_add_64: 4,363 non-linear (AND + MUX) · 7,207 g · GD 124 · AD 72",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "ABY fp_ieee_add_64: 4,664 non-linear (AND + MUX) · 7,669 g · GD 167 · AD 100",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Bristol Fashion FP-add.txt (Smart et al.): 5,385 AND · 15,637 g (incl. 2,062 INV) · GD 800 · AD 235",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 10 gate lists: 8,284 vectors per binary op (the full 28 x 28 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-underflow, mid-range and near-cancellation values) and 6,028 per unary op, against IEEE-754 binary64 roundTiesToEven reference results from Python float / numpy float64 (canonical quiet NaN 0x7FF8000000000000); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Bristol Fashion FP-*.txt and ABY .aby baselines downloaded and recounted (AND, or ABY A and M, as non-linear gates and AND-depth levels)"
+   },
+   "headline": {
+    "metric": "non-linear gates",
+    "before": 4363,
+    "after": 1809,
+    "by": "ABY fp_nostatus_add_64",
+    "note": "or 2,233 AND at the same AND-depth 72 (ABY gate depth 124 vs ours 130); vs Bristol Fashion FP-add.txt 5,385 AND, AD 235",
+    "src": "https://github.com/encryptogroup/ABY/tree/public/bin/circ"
+   },
+   "doi": "10.5281/zenodo.25110070"
+  },
+  {
+   "id": "fp64-mul",
+   "kind": "circuit",
+   "family": "fp64",
+   "release": "ieee754-fp64-boolean-circuits",
+   "commit": "423d8b8e93c74dd48c42d2f13f99671a2a7128cf",
+   "target": "FP64 multiplication (128 in → 64)",
+   "ours": "18,975 gates · 6,302 AND · AD 83",
+   "points": [
+    "18,975 g · 6,302 AND · GD 632 · AD 228 (fewest AND)",
+    "22,763 g · 8,537 AND · GD 151 · AD 83 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "ABY fp_nostatus_mult_64: 11,068 non-linear (AND + MUX) · 22,898 g · GD 227 · AD 111",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "ABY fp_ieee_mult_64: 15,255 non-linear (AND + MUX) · 30,141 g · GD 230 · AD 117",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Bristol Fashion FP-mul.txt (Smart et al.): 19,626 AND · 44,899 g (incl. 3,326 INV) · GD 334 · AD 129",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 10 gate lists: 8,284 vectors per binary op (the full 28 x 28 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-underflow, mid-range and near-cancellation values) and 6,028 per unary op, against IEEE-754 binary64 roundTiesToEven reference results from Python float / numpy float64 (canonical quiet NaN 0x7FF8000000000000); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Bristol Fashion FP-*.txt and ABY .aby baselines downloaded and recounted (AND, or ABY A and M, as non-linear gates and AND-depth levels)"
+   },
+   "headline": {
+    "metric": "non-linear gates",
+    "before": 11068,
+    "after": 6302,
+    "by": "ABY fp_nostatus_mult_64",
+    "note": "or AND-depth 111 → 83 at 8,537 AND (also fewer gates and lower gate depth); vs Bristol Fashion FP-mul.txt 19,626 AND, AD 129",
+    "src": "https://github.com/encryptogroup/ABY/tree/public/bin/circ"
+   },
+   "doi": "10.5281/zenodo.25110070"
+  },
+  {
    "id": "aes-sbox-sel",
    "kind": "circuit",
    "family": "sbox",
@@ -5843,6 +6102,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "IEEE-754 binary64 (FP64): 10 zero-NOT {AND, XOR, XNOR} circuits for 6 targets, ahead of Bristol Fashion and ABY. Multiplication in 6,302 AND (1.76× fewer than ABY fp_nostatus_mult_64, 11,068; 3.11× fewer than Bristol Fashion FP-mul, 19,626) or AND-depth 83 at 8,537 AND; addition in 1,809 AND (2.41× fewer than ABY fp_nostatus_add_64, 4,363) or AND-depth 72 at 2,233 AND; less-than in 330 AND at AND-depth 10; equality in 198 AND; floor / ceil in 567 AND or AND-depth 23.",
+   "link": "/research/#fp64"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
