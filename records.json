@@ -359,6 +359,15 @@
    "page": null
   },
   {
+   "id": "salsa20",
+   "title": "Salsa20 family circuits (Salsa20/20, Salsa20/12, HSalsa20)",
+   "kind": "circuit",
+   "intro": "Bernstein's Salsa20 stream cipher block function (20 rounds, and the 12-round eSTREAM Portfolio Profile 1 Salsa20/12) and the HSalsa20 subkey core of NaCl / XSalsa20 (20 rounds, no feedforward) as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates. Block384 circuits take the 256-bit key and 128-bit nonce/counter (HSalsa20: 128-bit input) with the \"expand 32-byte k\" constants folded in; State512 takes a general 16-word state over {AND, XOR} only. Profiles from fewest gates and AND gates (ripple-carry adders) to lowest AND-depth (parallel-prefix adders). Word-by-word LSB-first, little-endian 32-bit words. No gate-level Salsa20-family circuit was found, so all are first published; compared against the textbook count of 31 AND gates per 32-bit addition. Gates · AND gates · gate depth · AND-depth.",
+   "release": "salsa20-boolean-circuits",
+   "doi": "10.5281/zenodo.25113589",
+   "page": null
+  },
+  {
    "id": "sbox",
    "title": "S-box circuits",
    "kind": "circuit",
@@ -8498,6 +8507,152 @@
    "doi": "10.5281/zenodo.25113421"
   },
   {
+   "id": "salsa20-20-block",
+   "kind": "circuit",
+   "family": "salsa20",
+   "release": "salsa20-boolean-circuits",
+   "commit": "caa5877fa60903cfc62ddb0c5111cc253f838b7a",
+   "target": "Salsa20/20 block function (256-bit key, 64-bit nonce, 64-bit counter; 384 in → 512)",
+   "ours": "61,097 gates · 10,392 AND",
+   "points": [
+    "61,097 g · 10,392 AND · GD 5,017 · AD 1,650",
+    "83,150 g · 34,751 AND · GD 1,374 · AD 628",
+    "110,143 g · 52,773 AND · GD 970 · AD 405",
+    "177,994 g · 98,898 AND · GD 848 · AD 384"
+   ],
+   "compared_with": [
+    {
+     "text": "Textbook ripple-carry count: 336 additions × 31 = 10,416 AND (no published gate list found); ours is 24 AND fewer by folding the \"expand 32-byte k\" constants",
+     "source": "count",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "No published gate-level Salsa20, Salsa20/12 or HSalsa20 circuit with AND count or AND-depth found (NIST Circuit Complexity collection, Bristol Fashion MPC circuits, ePrint, masked-ARX literature); generic results on n-bit addition (n − 1 AND gates, Boyar–Peralta–Pochuev, TCS 2000) give only the per-adder baseline. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 14 gate lists at commit caa5877 (= tag v1.0.0), one circuit at a time: reference Salsa20 core written from the specification and anchored to the Salsa20 specification expansion example (k = 1..16, 201..216; n = 101..116) and the NaCl HSalsa20 'firstkey' vector; each circuit evaluated bitsliced on 256 vectors (spec example key/nonce, all-zero, all-one and random inputs; random 16-word states for State512) against Salsa20/20, Salsa20/12 or HSalsa20 (outputs z0, z5, z10, z15, z6, z7, z8, z9): 256/256 matched for every circuit. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release)"
+   },
+   "doi": "10.5281/zenodo.25113589"
+  },
+  {
+   "id": "salsa20-20-state",
+   "kind": "circuit",
+   "family": "salsa20",
+   "release": "salsa20-boolean-circuits",
+   "commit": "caa5877fa60903cfc62ddb0c5111cc253f838b7a",
+   "target": "Salsa20/20 core on a general 16-word state, {AND, XOR} only (512 in → 512)",
+   "ours": "61,984 gates · 10,416 AND",
+   "points": [
+    "61,984 g · 10,416 AND · GD 5,112 · AD 1,651",
+    "84,160 g · 35,280 AND · GD 1,378 · AD 629",
+    "111,376 g · 53,424 AND · GD 971 · AD 405",
+    "180,204 g · 100,128 AND · GD 850 · AD 385"
+   ],
+   "compared_with": [
+    {
+     "text": "Textbook ripple-carry count: 336 additions × 31 = 10,416 AND, matched (no published gate list found)",
+     "source": "count",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "No published gate-level Salsa20, Salsa20/12 or HSalsa20 circuit with AND count or AND-depth found (NIST Circuit Complexity collection, Bristol Fashion MPC circuits, ePrint, masked-ARX literature); generic results on n-bit addition (n − 1 AND gates, Boyar–Peralta–Pochuev, TCS 2000) give only the per-adder baseline. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 14 gate lists at commit caa5877 (= tag v1.0.0), one circuit at a time: reference Salsa20 core written from the specification and anchored to the Salsa20 specification expansion example (k = 1..16, 201..216; n = 101..116) and the NaCl HSalsa20 'firstkey' vector; each circuit evaluated bitsliced on 256 vectors (spec example key/nonce, all-zero, all-one and random inputs; random 16-word states for State512) against Salsa20/20, Salsa20/12 or HSalsa20 (outputs z0, z5, z10, z15, z6, z7, z8, z9): 256/256 matched for every circuit. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release)"
+   },
+   "doi": "10.5281/zenodo.25113589"
+  },
+  {
+   "id": "salsa20-12-block",
+   "kind": "circuit",
+   "family": "salsa20",
+   "release": "salsa20-boolean-circuits",
+   "commit": "caa5877fa60903cfc62ddb0c5111cc253f838b7a",
+   "target": "Salsa20/12 block function, eSTREAM Profile 1 (384 in → 512)",
+   "ours": "37,289 gates · 6,424 AND",
+   "points": [
+    "37,289 g · 6,424 AND · GD 3,009 · AD 1,002",
+    "67,519 g · 32,421 AND · GD 586 · AD 245",
+    "109,098 g · 60,722 AND · GD 512 · AD 232"
+   ],
+   "compared_with": [
+    {
+     "text": "Textbook ripple-carry count: 208 additions × 31 = 6,448 AND (no published gate list found); ours is 24 AND fewer by constant folding",
+     "source": "count",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "No published gate-level Salsa20, Salsa20/12 or HSalsa20 circuit with AND count or AND-depth found (NIST Circuit Complexity collection, Bristol Fashion MPC circuits, ePrint, masked-ARX literature); generic results on n-bit addition (n − 1 AND gates, Boyar–Peralta–Pochuev, TCS 2000) give only the per-adder baseline. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 14 gate lists at commit caa5877 (= tag v1.0.0), one circuit at a time: reference Salsa20 core written from the specification and anchored to the Salsa20 specification expansion example (k = 1..16, 201..216; n = 101..116) and the NaCl HSalsa20 'firstkey' vector; each circuit evaluated bitsliced on 256 vectors (spec example key/nonce, all-zero, all-one and random inputs; random 16-word states for State512) against Salsa20/20, Salsa20/12 or HSalsa20 (outputs z0, z5, z10, z15, z6, z7, z8, z9): 256/256 matched for every circuit. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release)"
+   },
+   "doi": "10.5281/zenodo.25113589"
+  },
+  {
+   "id": "hsalsa20",
+   "kind": "circuit",
+   "family": "salsa20",
+   "release": "salsa20-boolean-circuits",
+   "commit": "caa5877fa60903cfc62ddb0c5111cc253f838b7a",
+   "target": "HSalsa20 subkey core, NaCl / XSalsa20 (256-bit key, 128-bit input; 384 in → 256)",
+   "ours": "58,905 gates · 9,904 AND",
+   "points": [
+    "58,905 g · 9,904 AND · GD 4,995 · AD 1,636",
+    "105,758 g · 50,438 AND · GD 960 · AD 400",
+    "170,683 g · 94,536 AND · GD 840 · AD 379"
+   ],
+   "compared_with": [
+    {
+     "text": "Textbook ripple-carry count: 320 additions × 31 = 9,920 AND (no published gate list found); ours is 16 AND fewer by constant folding",
+     "source": "count",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "No published gate-level Salsa20, Salsa20/12 or HSalsa20 circuit with AND count or AND-depth found (NIST Circuit Complexity collection, Bristol Fashion MPC circuits, ePrint, masked-ARX literature); generic results on n-bit addition (n − 1 AND gates, Boyar–Peralta–Pochuev, TCS 2000) give only the per-adder baseline. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 14 gate lists at commit caa5877 (= tag v1.0.0), one circuit at a time: reference Salsa20 core written from the specification and anchored to the Salsa20 specification expansion example (k = 1..16, 201..216; n = 101..116) and the NaCl HSalsa20 'firstkey' vector; each circuit evaluated bitsliced on 256 vectors (spec example key/nonce, all-zero, all-one and random inputs; random 16-word states for State512) against Salsa20/20, Salsa20/12 or HSalsa20 (outputs z0, z5, z10, z15, z6, z7, z8, z9): 256/256 matched for every circuit. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release)"
+   },
+   "doi": "10.5281/zenodo.25113589"
+  },
+  {
    "id": "aes-sbox-sel",
    "kind": "circuit",
    "family": "sbox",
@@ -9484,6 +9639,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "Salsa20 family: 14 zero-NOT {AND, XOR, XNOR} circuits for 4 targets, first published (no gate-level Salsa20 circuit found). Salsa20/20 block function in 61,097 gates and 10,392 AND (24 fewer than the 10,416-AND ripple-carry count), or AND-depth 384 at 177,994 gates; general-state Salsa20/20 over {AND, XOR} in 61,984 gates and 10,416 AND, or AND-depth 385; Salsa20/12 in 37,289 gates and 6,424 AND, or AND-depth 232; HSalsa20 in 58,905 gates and 9,904 AND, or AND-depth 379.",
+   "link": "/research/#salsa20"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
