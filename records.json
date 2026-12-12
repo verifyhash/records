@@ -323,6 +323,15 @@
    "page": null
   },
   {
+   "id": "int64",
+   "title": "64-bit integer arithmetic circuits",
+   "kind": "circuit",
+   "intro": "64-bit integer addition, subtraction, negation, multiplication (low 64 bits and full 128-bit product), unsigned division and signed division as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates; the seven Bristol Fashion 64-bit integer circuits. Up to three profiles per target (fewest AND gates, balanced, lowest AND-depth). LSB-first bit order, a in x0..x63, b in x64..x127. Division by zero returns all ones for unsigned division; signed division returns -1 (a ≥ 0) or +1 (a < 0) for b = 0 and INT64_MIN for INT64_MIN / -1. Compared with the Bristol Fashion MPC-Circuits 64-bit netlists (Smart et al.) and, for addition and subtraction, the ShallowCC two-input-AND circuits listed in SynCirc (Patra et al., IEEE TC 2026). Gates · AND gates · gate depth · AND-depth.",
+   "release": "int64-arithmetic-boolean-circuits",
+   "doi": "10.5281/zenodo.25112951",
+   "page": null
+  },
+  {
    "id": "sbox",
    "title": "S-box circuits",
    "kind": "circuit",
@@ -7057,6 +7066,289 @@
    "doi": "10.5281/zenodo.25112823"
   },
   {
+   "id": "int64-add",
+   "kind": "circuit",
+   "family": "int64",
+   "release": "int64-arithmetic-boolean-circuits",
+   "commit": "958d950120bfbd0d4985874b827776790e4ea9cd",
+   "target": "64-bit integer addition a + b mod 2^64 (128 in → 64)",
+   "ours": "686 gates · 373 AND · AD 7",
+   "points": [
+    "470 g · 229 AND · GD 22 · AD 11 (Brent-Kung)",
+    "686 g · 373 AND · GD 14 · AD 7 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion adder64.txt (Smart et al.): 63 AND · 376 g · GD 188 · AD 63",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "ShallowCC 64-bit carry-lookahead adder (Büscher et al., ESORICS 2016), as listed in SynCirc Table V (Patra et al., IEEE TC 2026): 384 two-input AND · AND-depth 7 (SynCirc's own depth-4 adder uses multi-input AND gates, not comparable)",
+     "source": "https://eprint.iacr.org/2026/561",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 14 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors: 3,961 vectors per two-input circuit (the full 19 x 19 grid of edge values incl. 0, 1, 2^31, 2^32 + 1, 2^63 - 1, INT64_MIN, -1 and alternating bit patterns, plus 3,600 random pairs with divisors of 1 to 64 bits, both signs for signed division) and 4,019 for negation, all bit-exact against Python big-integer reference results (product mod 2^64 and full 128-bit product; division truncating toward zero, divide-by-zero and INT64_MIN / -1 as documented in the release); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; Bristol Fashion adder64/sub64/neg64/mult64/mult2_64/udivide64/divide64.txt downloaded, recounted and evaluated on 400 random vectors each to confirm the same functions (mult2_64.txt is unsigned 64 x 64 → 128 with the high word as its first output); SynCirc (IEEE TC 2026) Table V ShallowCC 64-bit adder and subtractor AND2 counts read from the paper"
+   },
+   "headline": {
+    "metric": "AND gates",
+    "before": 384,
+    "after": 373,
+    "by": "ShallowCC 64-bit adder (SynCirc Table V)",
+    "note": "at equal AND-depth 7; vs Bristol Fashion adder64.txt AND-depth 63 → 7 (at 373 vs 63 AND), or AND-depth 11 at 229 AND",
+    "src": "https://eprint.iacr.org/2026/561"
+   },
+   "doi": "10.5281/zenodo.25112951"
+  },
+  {
+   "id": "int64-sub",
+   "kind": "circuit",
+   "family": "int64",
+   "release": "int64-arithmetic-boolean-circuits",
+   "commit": "958d950120bfbd0d4985874b827776790e4ea9cd",
+   "target": "64-bit integer subtraction a − b mod 2^64 (128 in → 64)",
+   "ours": "377 gates · 63 AND · AD 63",
+   "points": [
+    "377 g · 63 AND · GD 190 · AD 63 (fewest AND)",
+    "814 g · 373 AND · GD 16 · AD 7 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion sub64.txt (Smart et al.): 63 AND · 439 g (incl. 63 INV) · GD 189 · AD 63",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "ShallowCC 64-bit carry-lookahead subtractor (Büscher et al., ESORICS 2016), as listed in SynCirc Table V (Patra et al., IEEE TC 2026): 705 two-input AND · AND-depth 8",
+     "source": "https://eprint.iacr.org/2026/561",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 14 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors: 3,961 vectors per two-input circuit (the full 19 x 19 grid of edge values incl. 0, 1, 2^31, 2^32 + 1, 2^63 - 1, INT64_MIN, -1 and alternating bit patterns, plus 3,600 random pairs with divisors of 1 to 64 bits, both signs for signed division) and 4,019 for negation, all bit-exact against Python big-integer reference results (product mod 2^64 and full 128-bit product; division truncating toward zero, divide-by-zero and INT64_MIN / -1 as documented in the release); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; Bristol Fashion adder64/sub64/neg64/mult64/mult2_64/udivide64/divide64.txt downloaded, recounted and evaluated on 400 random vectors each to confirm the same functions (mult2_64.txt is unsigned 64 x 64 → 128 with the high word as its first output); SynCirc (IEEE TC 2026) Table V ShallowCC 64-bit adder and subtractor AND2 counts read from the paper"
+   },
+   "headline": {
+    "metric": "AND gates",
+    "before": 705,
+    "after": 373,
+    "by": "ShallowCC 64-bit subtractor (SynCirc Table V)",
+    "note": "and AND-depth 8 → 7; vs Bristol Fashion sub64.txt 439 → 377 gates at equal 63 AND and AND-depth 63, zero NOT (63 INV)",
+    "src": "https://eprint.iacr.org/2026/561"
+   },
+   "doi": "10.5281/zenodo.25112951"
+  },
+  {
+   "id": "int64-neg",
+   "kind": "circuit",
+   "family": "int64",
+   "release": "int64-arithmetic-boolean-circuits",
+   "commit": "958d950120bfbd0d4985874b827776790e4ea9cd",
+   "target": "64-bit integer negation −a mod 2^64 (64 in → 64)",
+   "ours": "345 gates · 186 AND · AD 6",
+   "points": [
+    "345 g · 186 AND · GD 9 · AD 6 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion neg64.txt (Smart et al.): 62 AND · 190 g (incl. 64 INV, 1 EQW) · GD 65 · AD 62",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 14 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors: 3,961 vectors per two-input circuit (the full 19 x 19 grid of edge values incl. 0, 1, 2^31, 2^32 + 1, 2^63 - 1, INT64_MIN, -1 and alternating bit patterns, plus 3,600 random pairs with divisors of 1 to 64 bits, both signs for signed division) and 4,019 for negation, all bit-exact against Python big-integer reference results (product mod 2^64 and full 128-bit product; division truncating toward zero, divide-by-zero and INT64_MIN / -1 as documented in the release); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; Bristol Fashion adder64/sub64/neg64/mult64/mult2_64/udivide64/divide64.txt downloaded, recounted and evaluated on 400 random vectors each to confirm the same functions (mult2_64.txt is unsigned 64 x 64 → 128 with the high word as its first output); SynCirc (IEEE TC 2026) Table V ShallowCC 64-bit adder and subtractor AND2 counts read from the paper"
+   },
+   "headline": {
+    "metric": "depth",
+    "before": 62,
+    "after": 6,
+    "by": "Bristol Fashion neg64.txt",
+    "note": "AND-depth, at 186 vs 62 AND; gate depth 65 → 9, zero NOT (64 INV)",
+    "src": "https://nigelsmart.github.io/MPC-Circuits/"
+   },
+   "doi": "10.5281/zenodo.25112951"
+  },
+  {
+   "id": "int64-mul",
+   "kind": "circuit",
+   "family": "int64",
+   "release": "int64-arithmetic-boolean-circuits",
+   "commit": "958d950120bfbd0d4985874b827776790e4ea9cd",
+   "target": "64-bit integer multiplication a × b mod 2^64 (128 in → 64)",
+   "ours": "11,477 gates · 3,798 AND · AD 63",
+   "points": [
+    "11,477 g · 3,798 AND · GD 196 · AD 63 (fewest AND)",
+    "12,048 g · 4,243 AND · GD 43 · AD 18 (balanced)",
+    "12,264 g · 4,387 AND · GD 38 · AD 15 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion mult64.txt (Smart et al.): 4,033 AND · 13,675 g · GD 309 · AD 63",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "SynCirc (Patra et al., IEEE TC 2026) gives the ShallowCC multiplier depth 2 log2(ℓ) + 3 (= 15 at 64 bits) but no 64-bit AND count (Table V: 32-bit 2,208 two-input AND at depth 13). Context only.",
+     "source": "https://eprint.iacr.org/2026/561",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 14 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors: 3,961 vectors per two-input circuit (the full 19 x 19 grid of edge values incl. 0, 1, 2^31, 2^32 + 1, 2^63 - 1, INT64_MIN, -1 and alternating bit patterns, plus 3,600 random pairs with divisors of 1 to 64 bits, both signs for signed division) and 4,019 for negation, all bit-exact against Python big-integer reference results (product mod 2^64 and full 128-bit product; division truncating toward zero, divide-by-zero and INT64_MIN / -1 as documented in the release); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; Bristol Fashion adder64/sub64/neg64/mult64/mult2_64/udivide64/divide64.txt downloaded, recounted and evaluated on 400 random vectors each to confirm the same functions (mult2_64.txt is unsigned 64 x 64 → 128 with the high word as its first output); SynCirc (IEEE TC 2026) Table V ShallowCC 64-bit adder and subtractor AND2 counts read from the paper"
+   },
+   "headline": {
+    "metric": "AND gates",
+    "before": 4033,
+    "after": 3798,
+    "by": "Bristol Fashion mult64.txt",
+    "note": "at equal AND-depth 63; gates 13,675 → 11,477, gate depth 309 → 196; or AND-depth 15 at 4,387 AND (4.20× shallower)",
+    "src": "https://nigelsmart.github.io/MPC-Circuits/"
+   },
+   "doi": "10.5281/zenodo.25112951"
+  },
+  {
+   "id": "int64-mul-wide",
+   "kind": "circuit",
+   "family": "int64",
+   "release": "int64-arithmetic-boolean-circuits",
+   "commit": "958d950120bfbd0d4985874b827776790e4ea9cd",
+   "target": "64-bit unsigned full multiplication a × b (128 in → 128)",
+   "ours": "17,973 gates · 5,584 AND · AD 127",
+   "points": [
+    "17,973 g · 5,584 AND · GD 385 · AD 127 (fewest AND)",
+    "25,639 g · 9,197 AND · GD 43 · AD 17 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion mult2_64.txt (Smart et al.): 8,128 AND · 28,032 g · GD 500 · AD 127",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Testa et al. (DATE 2020): 32 x 32-bit multiplier reduced from 4,107 to 1,689 AND; no 64-bit multiplier. Context only.",
+     "source": "https://eprint.iacr.org/2020/706",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 14 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors: 3,961 vectors per two-input circuit (the full 19 x 19 grid of edge values incl. 0, 1, 2^31, 2^32 + 1, 2^63 - 1, INT64_MIN, -1 and alternating bit patterns, plus 3,600 random pairs with divisors of 1 to 64 bits, both signs for signed division) and 4,019 for negation, all bit-exact against Python big-integer reference results (product mod 2^64 and full 128-bit product; division truncating toward zero, divide-by-zero and INT64_MIN / -1 as documented in the release); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; Bristol Fashion adder64/sub64/neg64/mult64/mult2_64/udivide64/divide64.txt downloaded, recounted and evaluated on 400 random vectors each to confirm the same functions (mult2_64.txt is unsigned 64 x 64 → 128 with the high word as its first output); SynCirc (IEEE TC 2026) Table V ShallowCC 64-bit adder and subtractor AND2 counts read from the paper"
+   },
+   "headline": {
+    "metric": "AND gates",
+    "before": 8128,
+    "after": 5584,
+    "by": "Bristol Fashion mult2_64.txt",
+    "note": "at equal AND-depth 127; gates 28,032 → 17,973, gate depth 500 → 385; or AND-depth 17 at 9,197 AND (7.47× shallower)",
+    "src": "https://nigelsmart.github.io/MPC-Circuits/"
+   },
+   "doi": "10.5281/zenodo.25112951"
+  },
+  {
+   "id": "int64-udiv",
+   "kind": "circuit",
+   "family": "int64",
+   "release": "int64-arithmetic-boolean-circuits",
+   "commit": "958d950120bfbd0d4985874b827776790e4ea9cd",
+   "target": "64-bit unsigned division a / b (128 in → 64)",
+   "ours": "18,462 gates · 4,221 AND · AD 2,204",
+   "points": [
+    "18,462 g · 4,221 AND · GD 6,362 · AD 2,204 (fewest AND)",
+    "30,077 g · 12,592 AND · GD 903 · AD 453 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion udivide64.txt (Smart et al.): 4,285 AND · 16,952 g (incl. 64 INV) · GD 6,426 · AD 2,204",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 14 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors: 3,961 vectors per two-input circuit (the full 19 x 19 grid of edge values incl. 0, 1, 2^31, 2^32 + 1, 2^63 - 1, INT64_MIN, -1 and alternating bit patterns, plus 3,600 random pairs with divisors of 1 to 64 bits, both signs for signed division) and 4,019 for negation, all bit-exact against Python big-integer reference results (product mod 2^64 and full 128-bit product; division truncating toward zero, divide-by-zero and INT64_MIN / -1 as documented in the release); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; Bristol Fashion adder64/sub64/neg64/mult64/mult2_64/udivide64/divide64.txt downloaded, recounted and evaluated on 400 random vectors each to confirm the same functions (mult2_64.txt is unsigned 64 x 64 → 128 with the high word as its first output); SynCirc (IEEE TC 2026) Table V ShallowCC 64-bit adder and subtractor AND2 counts read from the paper"
+   },
+   "headline": {
+    "metric": "AND gates",
+    "before": 4285,
+    "after": 4221,
+    "by": "Bristol Fashion udivide64.txt",
+    "note": "at equal AND-depth 2,204 (18,462 vs 16,952 gates); or AND-depth 453 at 12,592 AND (4.87× shallower)",
+    "src": "https://nigelsmart.github.io/MPC-Circuits/"
+   },
+   "doi": "10.5281/zenodo.25112951"
+  },
+  {
+   "id": "int64-sdiv",
+   "kind": "circuit",
+   "family": "int64",
+   "release": "int64-arithmetic-boolean-circuits",
+   "commit": "958d950120bfbd0d4985874b827776790e4ea9cd",
+   "target": "64-bit signed division a / b, truncating (128 in → 64)",
+   "ours": "19,220 gates · 4,410 AND · AD 2,330",
+   "points": [
+    "19,220 g · 4,410 AND · GD 6,681 · AD 2,330 (fewest AND)",
+    "28,847 g · 13,153 AND · GD 920 · AD 467 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion divide64.txt (Smart et al.): 4,664 AND · 29,926 g (incl. 445 INV) · GD 12,542 · AD 4,158",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 14 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors: 3,961 vectors per two-input circuit (the full 19 x 19 grid of edge values incl. 0, 1, 2^31, 2^32 + 1, 2^63 - 1, INT64_MIN, -1 and alternating bit patterns, plus 3,600 random pairs with divisors of 1 to 64 bits, both signs for signed division) and 4,019 for negation, all bit-exact against Python big-integer reference results (product mod 2^64 and full 128-bit product; division truncating toward zero, divide-by-zero and INT64_MIN / -1 as documented in the release); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; Bristol Fashion adder64/sub64/neg64/mult64/mult2_64/udivide64/divide64.txt downloaded, recounted and evaluated on 400 random vectors each to confirm the same functions (mult2_64.txt is unsigned 64 x 64 → 128 with the high word as its first output); SynCirc (IEEE TC 2026) Table V ShallowCC 64-bit adder and subtractor AND2 counts read from the paper"
+   },
+   "headline": {
+    "metric": "AND gates",
+    "before": 4664,
+    "after": 4410,
+    "by": "Bristol Fashion divide64.txt",
+    "note": "AND-depth 4,158 → 2,330, gates 29,926 → 19,220, gate depth 12,542 → 6,681; or AND-depth 467 at 13,153 AND (8.90× shallower)",
+    "src": "https://nigelsmart.github.io/MPC-Circuits/"
+   },
+   "doi": "10.5281/zenodo.25112951"
+  },
+  {
    "id": "aes-sbox-sel",
    "kind": "circuit",
    "family": "sbox",
@@ -8043,6 +8335,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "64-bit integer arithmetic: 14 zero-NOT {AND, XOR, XNOR} circuits for the 7 Bristol Fashion 64-bit integer targets (addition, subtraction, negation, multiplication, full 128-bit multiplication, unsigned and signed division), ahead of Bristol Fashion. Full 64 x 64 → 128 multiplication in 5,584 AND and 17,973 gates (8,128 and 28,032 in Bristol Fashion mult2_64) or AND-depth 17 (127); 64-bit multiplication in 3,798 AND (4,033) or AND-depth 15 (63); signed division in 4,410 AND at AND-depth 2,330 (4,664 at 4,158) or AND-depth 467; unsigned division in 4,221 AND (4,285) or AND-depth 453 (2,204); addition and subtraction at AND-depth 7 in 373 AND (ShallowCC: 384 at depth 7 and 705 at depth 8).",
+   "link": "/research/#int64"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
