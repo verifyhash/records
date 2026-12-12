@@ -504,6 +504,15 @@
    "page": null
   },
   {
+   "id": "linear-codes-gf7",
+   "title": "Linear error-correcting codes over GF(7) of dimension 7",
+   "kind": "code",
+   "intro": "Linear [n, 7, d]_7 codes over GF(7) = Z/7Z, given as explicit 7 × n generator matrices. The parent [87, 7, 65]_7 is a pure 3-block projective irreducible quasi-twisted code (block length 29, built from a primitive linear recurrence of projective period (7^7 − 1)/6 = 137,257 = 29 · 4,733); it ties Axel Kohnert's codetables.de entry and is not claimed. [91, 7, 68]_7 adds 4 projective columns to it. The minimum distance d and the number A_d of nonzero minimum-weight codewords were checked exhaustively over all 7^7 − 1 = 823,542 nonzero codewords. Compared with the lower bounds in Markus Grassl's codetables.de and with S. Cochinescu, arXiv:2611.14433v2 (Nov 2026). The code is not claimed optimal; it stays below the codetables.de upper bound 73. Length n · dimension k · minimum distance d (higher d is better).",
+   "release": "record-linear-code-gf7-k7",
+   "doi": "10.5281/zenodo.25134362",
+   "page": null
+  },
+  {
    "id": "gf2m-rs",
    "title": "Polynomial-basis binary-field multipliers: GF(2^8)/0x11D (Reed–Solomon), GF(2^14), GF(2^15), GF(2^16)",
    "kind": "circuit",
@@ -12689,6 +12698,49 @@
    }
   },
   {
+   "id": "gf7-n91-k7",
+   "kind": "linear-code",
+   "family": "linear-codes-gf7",
+   "release": "record-linear-code-gf7-k7",
+   "commit": "81cc298c7cd1927342fbc9c06b8d2b3986b194c2",
+   "target": "[91, 7]_7 linear code over GF(7)",
+   "ours": "[91, 7, 68]_7",
+   "points": [
+    "[91, 7, 68]_7 · A_68 = 1,332 · all 823,542 nonzero codewords checked · [87, 7, 65]_7 parent (3-block quasi-twisted, m = 29) plus 4 columns"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [91, 7]_7 bounds 67..73 (best known code [91, 7, 67]_7, quasi-cyclic of degree 13, last modified 2007-02-05)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=7&n=91&k=7",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "S. Cochinescu, arXiv:2611.14433v2 (Nov 2026): no [91, 7]_7 code; its GF(7) records all have k = 8 ([88, 8, 64]_7, [90, 8, 65]_7, ...), and its derived k = 7 codes over GF(7) ([77, 7, 56]_7, [87, 7, 64]_7, [89, 7, 65]_7, [96, 7, 71]_7) have other lengths and do not exceed the codetables.de bounds",
+     "source": "https://arxiv.org/abs/2611.14433",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 68 is one above the codetables.de lower bound 67 and below its upper bound 73",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent exhaustive evaluator (written from the GF(7) definition, sharing no code with the release) run on the two generator-matrix files at commit 81cc298 (= tag v1.0.0), one code at a time: all (7^7 − 1)/6 = 137,257 projective messages (823,542 nonzero codewords) multiplied by G; no zero-weight codeword (rank 7), all columns pairwise projectively distinct, and d, A_d and the six-term low-weight spectrum matched the release README and codes/index.json for both codes ([91, 7, 68]_7 A_68..A_73 = 1,332, 4,668, 8,934, 12,234, 20,748, 31,290; [87, 7, 65]_7 parent A_65 = 1,392); the [87, 7]_7 matrix equals the first 87 columns of the [91, 7]_7 matrix. SHA256SUMS matched (all 13 files OK); Zenodo DOI 10.5281/zenodo.25134362 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds fetched live for n = 87, 90, 91, 92, k = 7, q = 7; arXiv:2611.14433v2 read. The bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25134362",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 67,
+    "after": 68,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 73",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=7&n=91&k=7"
+   }
+  },
+  {
    "id": "gf2m-rs-gf256-11d-mul",
    "kind": "circuit",
    "family": "gf2m-rs",
@@ -14001,6 +14053,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "Linear codes over GF(7), dimension 7: a new [91, 7, 68]_7 code with minimum distance one above the best known lower bound 67 in Grassl's codetables.de (a quasi-cyclic code from 2007; upper bound 73), checked over all 823,542 nonzero codewords. It adds 4 columns to a 3-block quasi-twisted [87, 7, 65]_7 parent, which ties Axel Kohnert's listed code and is not counted.",
+   "link": "/research/#linear-codes-gf7"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
