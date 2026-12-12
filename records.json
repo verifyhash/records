@@ -269,6 +269,15 @@
    "page": null
   },
   {
+   "id": "fp32trig",
+   "title": "IEEE-754 binary32 (FP32) trigonometric circuits",
+   "kind": "circuit",
+   "intro": "IEEE-754 single-precision half-turn sinPi(x) = sin(πx) and cosPi(x) = cos(πx), and full-range radian sin and cos with Payne–Hanek 1/π reduction over every finite float32 (32 in → 32), as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates, with subnormals, ±0, ±Inf and canonical quiet NaN; results within 1 ULP of the correctly rounded value; two profiles per target (fewest AND gates, lowest AND-depth). LSB-first bit order. sinPi and cosPi are compared with the ABY fp_ieee_sin_32 and fp_ieee_cos_32 circuits (Demmler et al., CCS 2015; DesignWare DW_fp_sincos, which compute sin(πx) and cos(πx)), counting each ABY AND and MUX as one non-linear gate and measuring depth over the 32 result bits. No published gate-level circuit for full-range radian FP32 sin or cos was found: ABY's other sin_32 / cos_32 circuits are 32-bit fixed-point half-turn functions, not IEEE floats, and SecFloat computes sinpi / cospi with interactive 2PC protocols, not Boolean netlists. Gates · AND gates · gate depth · AND-depth.",
+   "release": "ieee754-fp32-trig-boolean-circuits",
+   "doi": "10.5281/zenodo.25111104",
+   "page": null
+  },
+  {
    "id": "fp64",
    "title": "IEEE-754 binary64 (FP64) floating-point circuits",
    "kind": "circuit",
@@ -5432,6 +5441,138 @@
    "doi": "10.5281/zenodo.25111313"
   },
   {
+   "id": "fp32-sinpi",
+   "kind": "circuit",
+   "family": "fp32trig",
+   "release": "ieee754-fp32-trig-boolean-circuits",
+   "commit": "94f78abd9456ddbcdf28a359cf5f923de12adea1",
+   "target": "FP32 sinPi sin(πx) (32 in → 32, ≤ 1 ULP)",
+   "ours": "11,139 gates · 3,334 AND · AD 66",
+   "points": [
+    "11,139 g · 3,334 AND · GD 404 · AD 129 (fewest AND)",
+    "11,737 g · 3,879 AND · GD 154 · AD 66 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "ABY fp_ieee_sin_32 (DesignWare DW_fp_sincos, computes sin(πx)): 5,215 non-linear (AND + MUX) · 9,190 g · GD 180 · AD 93 (over the 32 result bits); flushes small results such as sinPi(-1.11e-7) to -0",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "ABY has fewer total gates; ours has fewer AND gates, lower AND-depth and gate depth (lowest-AND-depth profile) and is within 1 ULP including subnormal results",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit (SHA256SUMS checked): 61,473 inputs per circuit (±0, ±Inf, NaN, subnormals, MIN/MAX normals, exact integers and half-integers and their neighbours, 24,576 random bit patterns, 4,096 random values per exponent band, values in [-4, 4] and [-200, 200]), all within 1 ULP of numpy float64 results rounded to float32 (sinPi / cosPi with exact half-turn reduction; canonical quiet NaN 0x7FC00000; signed zeros matched); the release reports an exhaustive check over all 2^32 inputs (not re-run here); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY fp_ieee_sin_32 / fp_ieee_cos_32 downloaded, recounted (A and M as non-linear gates; depth over the 32 result bits) and evaluated to confirm they compute sin(πx) / cos(πx); ABY sin_32 / cos_32 evaluated and found to be fixed-point (Q1.31) half-turn functions"
+   },
+   "headline": {
+    "metric": "non-linear gates",
+    "before": 5215,
+    "after": 3334,
+    "by": "ABY fp_ieee_sin_32",
+    "note": "or AND-depth 93 → 66 at 3,879 AND with lower gate depth (154 vs 180); ABY has fewer total gates (9,190 vs 11,139–11,737)",
+    "src": "https://github.com/encryptogroup/ABY/tree/public/bin/circ"
+   },
+   "doi": "10.5281/zenodo.25111104"
+  },
+  {
+   "id": "fp32-cospi",
+   "kind": "circuit",
+   "family": "fp32trig",
+   "release": "ieee754-fp32-trig-boolean-circuits",
+   "commit": "94f78abd9456ddbcdf28a359cf5f923de12adea1",
+   "target": "FP32 cosPi cos(πx) (32 in → 32, ≤ 1 ULP)",
+   "ours": "9,732 gates · 2,804 AND · AD 60",
+   "points": [
+    "9,732 g · 2,804 AND · GD 398 · AD 127 (fewest AND)",
+    "10,284 g · 3,272 AND · GD 136 · AD 60 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "ABY fp_ieee_cos_32 (DesignWare DW_fp_sincos, computes cos(πx)): 5,227 non-linear (AND + MUX) · 9,232 g · GD 178 · AD 96 (over the 32 result bits)",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "ABY has fewer total gates; ours has fewer AND gates, lower AND-depth and gate depth (lowest-AND-depth profile)",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit (SHA256SUMS checked): 61,473 inputs per circuit (±0, ±Inf, NaN, subnormals, MIN/MAX normals, exact integers and half-integers and their neighbours, 24,576 random bit patterns, 4,096 random values per exponent band, values in [-4, 4] and [-200, 200]), all within 1 ULP of numpy float64 results rounded to float32 (sinPi / cosPi with exact half-turn reduction; canonical quiet NaN 0x7FC00000; signed zeros matched); the release reports an exhaustive check over all 2^32 inputs (not re-run here); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY fp_ieee_sin_32 / fp_ieee_cos_32 downloaded, recounted (A and M as non-linear gates; depth over the 32 result bits) and evaluated to confirm they compute sin(πx) / cos(πx); ABY sin_32 / cos_32 evaluated and found to be fixed-point (Q1.31) half-turn functions"
+   },
+   "headline": {
+    "metric": "non-linear gates",
+    "before": 5227,
+    "after": 2804,
+    "by": "ABY fp_ieee_cos_32",
+    "note": "or AND-depth 96 → 60 at 3,272 AND with lower gate depth (136 vs 178); ABY has fewer total gates (9,232 vs 9,732–10,284)",
+    "src": "https://github.com/encryptogroup/ABY/tree/public/bin/circ"
+   },
+   "doi": "10.5281/zenodo.25111104"
+  },
+  {
+   "id": "fp32-sin",
+   "kind": "circuit",
+   "family": "fp32trig",
+   "release": "ieee754-fp32-trig-boolean-circuits",
+   "commit": "94f78abd9456ddbcdf28a359cf5f923de12adea1",
+   "target": "FP32 sin(x), radians, full range with Payne–Hanek reduction (32 in → 32, ≤ 1 ULP)",
+   "ours": "22,469 gates · 6,258 AND · AD 75",
+   "points": [
+    "22,469 g · 6,258 AND · GD 586 · AD 185 (fewest AND)",
+    "23,310 g · 7,097 AND · GD 175 · AD 75 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "Not comparable: ABY sin_32 is a 32-bit fixed-point (Q1.31) half-turn sin, not an IEEE-754 float circuit",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit (SHA256SUMS checked): 61,473 inputs per circuit (±0, ±Inf, NaN, subnormals, MIN/MAX normals, exact integers and half-integers and their neighbours, 24,576 random bit patterns, 4,096 random values per exponent band, values in [-4, 4] and [-200, 200]), all within 1 ULP of numpy float64 results rounded to float32 (sinPi / cosPi with exact half-turn reduction; canonical quiet NaN 0x7FC00000; signed zeros matched); the release reports an exhaustive check over all 2^32 inputs (not re-run here); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY fp_ieee_sin_32 / fp_ieee_cos_32 downloaded, recounted (A and M as non-linear gates; depth over the 32 result bits) and evaluated to confirm they compute sin(πx) / cos(πx); ABY sin_32 / cos_32 evaluated and found to be fixed-point (Q1.31) half-turn functions"
+   },
+   "doi": "10.5281/zenodo.25111104"
+  },
+  {
+   "id": "fp32-cos",
+   "kind": "circuit",
+   "family": "fp32trig",
+   "release": "ieee754-fp32-trig-boolean-circuits",
+   "commit": "94f78abd9456ddbcdf28a359cf5f923de12adea1",
+   "target": "FP32 cos(x), radians, full range with Payne–Hanek reduction (32 in → 32, ≤ 1 ULP)",
+   "ours": "22,375 gates · 6,228 AND · AD 74",
+   "points": [
+    "22,375 g · 6,228 AND · GD 583 · AD 184 (fewest AND)",
+    "23,252 g · 7,067 AND · GD 172 · AD 74 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "Not comparable: ABY cos_32 is a 32-bit fixed-point (Q1.31) half-turn cos, not an IEEE-754 float circuit",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit (SHA256SUMS checked): 61,473 inputs per circuit (±0, ±Inf, NaN, subnormals, MIN/MAX normals, exact integers and half-integers and their neighbours, 24,576 random bit patterns, 4,096 random values per exponent band, values in [-4, 4] and [-200, 200]), all within 1 ULP of numpy float64 results rounded to float32 (sinPi / cosPi with exact half-turn reduction; canonical quiet NaN 0x7FC00000; signed zeros matched); the release reports an exhaustive check over all 2^32 inputs (not re-run here); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY fp_ieee_sin_32 / fp_ieee_cos_32 downloaded, recounted (A and M as non-linear gates; depth over the 32 result bits) and evaluated to confirm they compute sin(πx) / cos(πx); ABY sin_32 / cos_32 evaluated and found to be fixed-point (Q1.31) half-turn functions"
+   },
+   "doi": "10.5281/zenodo.25111104"
+  },
+  {
    "id": "fp64-eq",
    "kind": "circuit",
    "family": "fp64",
@@ -6668,6 +6809,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "IEEE-754 binary32 (FP32) sinPi, cosPi, sin and cos: 8 zero-NOT {AND, XOR, XNOR} circuits for 4 targets, within 1 ULP (the release reports an exhaustive check over all 2^32 inputs). sinPi in 3,334 AND (1.56× fewer than ABY fp_ieee_sin_32, 5,215) or AND-depth 66 (ABY 93) at 3,879 AND; cosPi in 2,804 AND (1.86× fewer than ABY fp_ieee_cos_32, 5,227) or AND-depth 60 (ABY 96) at 3,272 AND; ABY still has fewer total gates. Full-range radian sin and cos with Payne–Hanek reduction, first published: sin in 6,258 AND or AND-depth 75 at 7,097 AND; cos in 6,228 AND or AND-depth 74 at 7,067 AND.",
+   "link": "/research/#fp32trig"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
