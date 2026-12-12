@@ -305,6 +305,15 @@
    "page": null
   },
   {
+   "id": "fp16bf",
+   "title": "IEEE-754 binary16 (FP16), bfloat16 (BF16) and fused multiply-add circuits",
+   "kind": "circuit",
+   "intro": "IEEE-754 half-precision (FP16) add, mul, div and sqrt, bfloat16 (BF16) add, mul and sqrt, FP16 ↔ FP32 and FP32 → BF16 conversions, and exactly single-rounded fused multiply-add (FP16 × FP16 + FP16 → FP16, and BF16 × BF16 + FP32 → FP32) as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates, with exact roundTiesToEven, subnormals, ±0, ±Inf and canonical quiet NaN. Two profiles per target where applicable (fewest AND gates, lowest AND-depth). LSB-first bit order. No published FP16, BF16 or FMA gate-level circuit was found (ABY and Bristol Fashion publish only 32/42/64-bit and 64-bit floating-point circuits), so all are first published; the ABY binary32 circuits (Demmler et al., CCS 2015) are shown for reference only, counting each ABY AND and MUX as one non-linear gate. Gates · AND gates · gate depth · AND-depth.",
+   "release": "ieee754-fp16-bf16-fma-boolean-circuits",
+   "doi": "10.5281/zenodo.25111613",
+   "page": null
+  },
+  {
    "id": "sbox",
    "title": "S-box circuits",
    "kind": "circuit",
@@ -6122,6 +6131,344 @@
    "doi": "10.5281/zenodo.25111496"
   },
   {
+   "id": "fp16-add",
+   "kind": "circuit",
+   "family": "fp16bf",
+   "release": "ieee754-fp16-bf16-fma-boolean-circuits",
+   "commit": "ac80ea1a81e2f94100f0b591a657dce4e7f0c9cd",
+   "target": "FP16 addition a + b (32 in → 16)",
+   "ours": "1,038 gates · 402 AND · AD 52",
+   "points": [
+    "1,038 g · 402 AND · GD 175 · AD 70 (fewest AND)",
+    "1,129 g · 509 AND · GD 94 · AD 52 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "No dedicated circuit found. Reference only (binary32, not comparable): ABY fp_nostatus_add_32: 1,857 non-linear (AND + MUX) · 3,109 g · GD 100 · AD 59",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 23 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors, against an exact rational (Fraction) IEEE-754 roundTiesToEven reference written for this check (canonical quiet NaN 0x7E00 / 0x7FC0 / 0x7FC00000): all 2^16 inputs for the 5 16-bit-input circuits (FP16 and BF16 square root, FP16 → FP32); 31,024 vectors per binary FP16/BF16 add, mul and div circuit (the full 32 x 32 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-1 and subnormal values); 40,032 per FP32 → FP16/BF16 conversion circuit; 14,048 per FMA circuit (special-value triples, random triples and near-cancellation c ≈ -(a × b)); 0 mismatches; gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY fp_nostatus add/mult/div/sqrt_32 .aby reference counts recounted (A + M). The release reports exhaustive 2^32 checks of the 14 32-bit-input circuits and 4 Kissat SAT miters for the FMA circuits (not re-run here)"
+   },
+   "headline": null,
+   "doi": "10.5281/zenodo.25111613"
+  },
+  {
+   "id": "fp16-mul",
+   "kind": "circuit",
+   "family": "fp16bf",
+   "release": "ieee754-fp16-bf16-fma-boolean-circuits",
+   "commit": "ac80ea1a81e2f94100f0b591a657dce4e7f0c9cd",
+   "target": "FP16 multiplication a × b (32 in → 16)",
+   "ours": "1,637 gates · 650 AND · AD 52",
+   "points": [
+    "1,637 g · 650 AND · GD 192 · AD 79 (fewest AND)",
+    "1,776 g · 786 AND · GD 95 · AD 52 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "No dedicated circuit found. Reference only (binary32, not comparable): ABY fp_nostatus_mult_32: 3,016 non-linear (AND + MUX) · 5,996 g · GD 91 · AD 47",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 23 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors, against an exact rational (Fraction) IEEE-754 roundTiesToEven reference written for this check (canonical quiet NaN 0x7E00 / 0x7FC0 / 0x7FC00000): all 2^16 inputs for the 5 16-bit-input circuits (FP16 and BF16 square root, FP16 → FP32); 31,024 vectors per binary FP16/BF16 add, mul and div circuit (the full 32 x 32 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-1 and subnormal values); 40,032 per FP32 → FP16/BF16 conversion circuit; 14,048 per FMA circuit (special-value triples, random triples and near-cancellation c ≈ -(a × b)); 0 mismatches; gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY fp_nostatus add/mult/div/sqrt_32 .aby reference counts recounted (A + M). The release reports exhaustive 2^32 checks of the 14 32-bit-input circuits and 4 Kissat SAT miters for the FMA circuits (not re-run here)"
+   },
+   "headline": null,
+   "doi": "10.5281/zenodo.25111613"
+  },
+  {
+   "id": "fp16-div",
+   "kind": "circuit",
+   "family": "fp16bf",
+   "release": "ieee754-fp16-bf16-fma-boolean-circuits",
+   "commit": "ac80ea1a81e2f94100f0b591a657dce4e7f0c9cd",
+   "target": "FP16 division a / b (32 in → 16)",
+   "ours": "2,189 gates · 697 AND · AD 99",
+   "points": [
+    "2,189 g · 697 AND · GD 525 · AD 196 (fewest AND)",
+    "2,594 g · 1,093 AND · GD 195 · AD 99 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "No dedicated circuit found. Reference only (binary32, not comparable): ABY fp_nostatus_div_32: 5,395 non-linear (AND + MUX) · 10,217 g · GD 528 · AD 296",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 23 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors, against an exact rational (Fraction) IEEE-754 roundTiesToEven reference written for this check (canonical quiet NaN 0x7E00 / 0x7FC0 / 0x7FC00000): all 2^16 inputs for the 5 16-bit-input circuits (FP16 and BF16 square root, FP16 → FP32); 31,024 vectors per binary FP16/BF16 add, mul and div circuit (the full 32 x 32 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-1 and subnormal values); 40,032 per FP32 → FP16/BF16 conversion circuit; 14,048 per FMA circuit (special-value triples, random triples and near-cancellation c ≈ -(a × b)); 0 mismatches; gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY fp_nostatus add/mult/div/sqrt_32 .aby reference counts recounted (A + M). The release reports exhaustive 2^32 checks of the 14 32-bit-input circuits and 4 Kissat SAT miters for the FMA circuits (not re-run here)"
+   },
+   "headline": null,
+   "doi": "10.5281/zenodo.25111613"
+  },
+  {
+   "id": "fp16-sqrt",
+   "kind": "circuit",
+   "family": "fp16bf",
+   "release": "ieee754-fp16-bf16-fma-boolean-circuits",
+   "commit": "ac80ea1a81e2f94100f0b591a657dce4e7f0c9cd",
+   "target": "FP16 square root (16 in → 16)",
+   "ours": "838 gates · 272 AND · AD 63",
+   "points": [
+    "838 g · 272 AND · GD 276 · AD 95 (fewest AND)",
+    "983 g · 414 AND · GD 130 · AD 63 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "No dedicated circuit found. Reference only (binary32, not comparable): ABY fp_nostatus_sqrt_32: 2,455 non-linear (AND + MUX) · 4,581 g · GD 378 · AD 197",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 23 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors, against an exact rational (Fraction) IEEE-754 roundTiesToEven reference written for this check (canonical quiet NaN 0x7E00 / 0x7FC0 / 0x7FC00000): all 2^16 inputs for the 5 16-bit-input circuits (FP16 and BF16 square root, FP16 → FP32); 31,024 vectors per binary FP16/BF16 add, mul and div circuit (the full 32 x 32 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-1 and subnormal values); 40,032 per FP32 → FP16/BF16 conversion circuit; 14,048 per FMA circuit (special-value triples, random triples and near-cancellation c ≈ -(a × b)); 0 mismatches; gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY fp_nostatus add/mult/div/sqrt_32 .aby reference counts recounted (A + M). The release reports exhaustive 2^32 checks of the 14 32-bit-input circuits and 4 Kissat SAT miters for the FMA circuits (not re-run here)"
+   },
+   "headline": null,
+   "doi": "10.5281/zenodo.25111613"
+  },
+  {
+   "id": "fp16-to-fp32",
+   "kind": "circuit",
+   "family": "fp16bf",
+   "release": "ieee754-fp16-bf16-fma-boolean-circuits",
+   "commit": "ac80ea1a81e2f94100f0b591a657dce4e7f0c9cd",
+   "target": "FP16 → FP32 conversion (16 in → 32, exact)",
+   "ours": "258 gates · 106 AND · AD 10",
+   "points": [
+    "258 g · 106 AND · GD 26 · AD 10"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 23 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors, against an exact rational (Fraction) IEEE-754 roundTiesToEven reference written for this check (canonical quiet NaN 0x7E00 / 0x7FC0 / 0x7FC00000): all 2^16 inputs for the 5 16-bit-input circuits (FP16 and BF16 square root, FP16 → FP32); 31,024 vectors per binary FP16/BF16 add, mul and div circuit (the full 32 x 32 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-1 and subnormal values); 40,032 per FP32 → FP16/BF16 conversion circuit; 14,048 per FMA circuit (special-value triples, random triples and near-cancellation c ≈ -(a × b)); 0 mismatches; gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY fp_nostatus add/mult/div/sqrt_32 .aby reference counts recounted (A + M). The release reports exhaustive 2^32 checks of the 14 32-bit-input circuits and 4 Kissat SAT miters for the FMA circuits (not re-run here)"
+   },
+   "headline": null,
+   "doi": "10.5281/zenodo.25111613"
+  },
+  {
+   "id": "fp32-to-fp16",
+   "kind": "circuit",
+   "family": "fp16bf",
+   "release": "ieee754-fp16-bf16-fma-boolean-circuits",
+   "commit": "ac80ea1a81e2f94100f0b591a657dce4e7f0c9cd",
+   "target": "FP32 → FP16 conversion, roundTiesToEven (32 in → 16)",
+   "ours": "496 gates · 228 AND · AD 34",
+   "points": [
+    "496 g · 228 AND · GD 109 · AD 49 (fewest AND)",
+    "550 g · 286 AND · GD 51 · AD 34 (lowest AND-depth)"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 23 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors, against an exact rational (Fraction) IEEE-754 roundTiesToEven reference written for this check (canonical quiet NaN 0x7E00 / 0x7FC0 / 0x7FC00000): all 2^16 inputs for the 5 16-bit-input circuits (FP16 and BF16 square root, FP16 → FP32); 31,024 vectors per binary FP16/BF16 add, mul and div circuit (the full 32 x 32 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-1 and subnormal values); 40,032 per FP32 → FP16/BF16 conversion circuit; 14,048 per FMA circuit (special-value triples, random triples and near-cancellation c ≈ -(a × b)); 0 mismatches; gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY fp_nostatus add/mult/div/sqrt_32 .aby reference counts recounted (A + M). The release reports exhaustive 2^32 checks of the 14 32-bit-input circuits and 4 Kissat SAT miters for the FMA circuits (not re-run here)"
+   },
+   "headline": null,
+   "doi": "10.5281/zenodo.25111613"
+  },
+  {
+   "id": "bf16-add",
+   "kind": "circuit",
+   "family": "fp16bf",
+   "release": "ieee754-fp16-bf16-fma-boolean-circuits",
+   "commit": "ac80ea1a81e2f94100f0b591a657dce4e7f0c9cd",
+   "target": "BF16 addition a + b (32 in → 16)",
+   "ours": "1,009 gates · 397 AND · AD 54",
+   "points": [
+    "1,009 g · 397 AND · GD 186 · AD 74 (fewest AND)",
+    "1,113 g · 513 AND · GD 98 · AD 54 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "No dedicated circuit found. Reference only (binary32, not comparable): ABY fp_nostatus_add_32: 1,857 non-linear (AND + MUX) · 3,109 g · GD 100 · AD 59",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 23 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors, against an exact rational (Fraction) IEEE-754 roundTiesToEven reference written for this check (canonical quiet NaN 0x7E00 / 0x7FC0 / 0x7FC00000): all 2^16 inputs for the 5 16-bit-input circuits (FP16 and BF16 square root, FP16 → FP32); 31,024 vectors per binary FP16/BF16 add, mul and div circuit (the full 32 x 32 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-1 and subnormal values); 40,032 per FP32 → FP16/BF16 conversion circuit; 14,048 per FMA circuit (special-value triples, random triples and near-cancellation c ≈ -(a × b)); 0 mismatches; gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY fp_nostatus add/mult/div/sqrt_32 .aby reference counts recounted (A + M). The release reports exhaustive 2^32 checks of the 14 32-bit-input circuits and 4 Kissat SAT miters for the FMA circuits (not re-run here)"
+   },
+   "headline": null,
+   "doi": "10.5281/zenodo.25111613"
+  },
+  {
+   "id": "bf16-mul",
+   "kind": "circuit",
+   "family": "fp16bf",
+   "release": "ieee754-fp16-bf16-fma-boolean-circuits",
+   "commit": "ac80ea1a81e2f94100f0b591a657dce4e7f0c9cd",
+   "target": "BF16 multiplication a × b (32 in → 16)",
+   "ours": "1,204 gates · 485 AND · AD 50",
+   "points": [
+    "1,204 g · 485 AND · GD 177 · AD 75 (fewest AND)",
+    "1,338 g · 626 AND · GD 85 · AD 50 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "No dedicated circuit found. Reference only (binary32, not comparable): ABY fp_nostatus_mult_32: 3,016 non-linear (AND + MUX) · 5,996 g · GD 91 · AD 47",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 23 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors, against an exact rational (Fraction) IEEE-754 roundTiesToEven reference written for this check (canonical quiet NaN 0x7E00 / 0x7FC0 / 0x7FC00000): all 2^16 inputs for the 5 16-bit-input circuits (FP16 and BF16 square root, FP16 → FP32); 31,024 vectors per binary FP16/BF16 add, mul and div circuit (the full 32 x 32 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-1 and subnormal values); 40,032 per FP32 → FP16/BF16 conversion circuit; 14,048 per FMA circuit (special-value triples, random triples and near-cancellation c ≈ -(a × b)); 0 mismatches; gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY fp_nostatus add/mult/div/sqrt_32 .aby reference counts recounted (A + M). The release reports exhaustive 2^32 checks of the 14 32-bit-input circuits and 4 Kissat SAT miters for the FMA circuits (not re-run here)"
+   },
+   "headline": null,
+   "doi": "10.5281/zenodo.25111613"
+  },
+  {
+   "id": "bf16-sqrt",
+   "kind": "circuit",
+   "family": "fp16bf",
+   "release": "ieee754-fp16-bf16-fma-boolean-circuits",
+   "commit": "ac80ea1a81e2f94100f0b591a657dce4e7f0c9cd",
+   "target": "BF16 square root (16 in → 16)",
+   "ours": "546 gates · 181 AND · AD 46",
+   "points": [
+    "546 g · 181 AND · GD 165 · AD 58 (fewest AND)",
+    "624 g · 264 AND · GD 92 · AD 46 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "No dedicated circuit found. Reference only (binary32, not comparable): ABY fp_nostatus_sqrt_32: 2,455 non-linear (AND + MUX) · 4,581 g · GD 378 · AD 197",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 23 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors, against an exact rational (Fraction) IEEE-754 roundTiesToEven reference written for this check (canonical quiet NaN 0x7E00 / 0x7FC0 / 0x7FC00000): all 2^16 inputs for the 5 16-bit-input circuits (FP16 and BF16 square root, FP16 → FP32); 31,024 vectors per binary FP16/BF16 add, mul and div circuit (the full 32 x 32 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-1 and subnormal values); 40,032 per FP32 → FP16/BF16 conversion circuit; 14,048 per FMA circuit (special-value triples, random triples and near-cancellation c ≈ -(a × b)); 0 mismatches; gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY fp_nostatus add/mult/div/sqrt_32 .aby reference counts recounted (A + M). The release reports exhaustive 2^32 checks of the 14 32-bit-input circuits and 4 Kissat SAT miters for the FMA circuits (not re-run here)"
+   },
+   "headline": null,
+   "doi": "10.5281/zenodo.25111613"
+  },
+  {
+   "id": "fp32-to-bf16",
+   "kind": "circuit",
+   "family": "fp16bf",
+   "release": "ieee754-fp16-bf16-fma-boolean-circuits",
+   "commit": "ac80ea1a81e2f94100f0b591a657dce4e7f0c9cd",
+   "target": "FP32 → BF16 conversion, roundTiesToEven (32 in → 16)",
+   "ours": "148 gates · 72 AND · AD 9",
+   "points": [
+    "148 g · 72 AND · GD 54 · AD 21 (fewest AND)",
+    "156 g · 94 AND · GD 13 · AD 9 (lowest AND-depth)"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 23 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors, against an exact rational (Fraction) IEEE-754 roundTiesToEven reference written for this check (canonical quiet NaN 0x7E00 / 0x7FC0 / 0x7FC00000): all 2^16 inputs for the 5 16-bit-input circuits (FP16 and BF16 square root, FP16 → FP32); 31,024 vectors per binary FP16/BF16 add, mul and div circuit (the full 32 x 32 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-1 and subnormal values); 40,032 per FP32 → FP16/BF16 conversion circuit; 14,048 per FMA circuit (special-value triples, random triples and near-cancellation c ≈ -(a × b)); 0 mismatches; gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY fp_nostatus add/mult/div/sqrt_32 .aby reference counts recounted (A + M). The release reports exhaustive 2^32 checks of the 14 32-bit-input circuits and 4 Kissat SAT miters for the FMA circuits (not re-run here)"
+   },
+   "headline": null,
+   "doi": "10.5281/zenodo.25111613"
+  },
+  {
+   "id": "fp16-fma",
+   "kind": "circuit",
+   "family": "fp16bf",
+   "release": "ieee754-fp16-bf16-fma-boolean-circuits",
+   "commit": "ac80ea1a81e2f94100f0b591a657dce4e7f0c9cd",
+   "target": "FP16 fused multiply-add a × b + c, single rounding (48 in → 16)",
+   "ours": "3,494 gates · 1,370 AND · AD 95",
+   "points": [
+    "3,494 g · 1,370 AND · GD 356 · AD 144 (fewest AND)",
+    "3,817 g · 1,686 AND · GD 176 · AD 95 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "No dedicated FMA circuit found. Reference only (binary32, unfused, two roundings): ABY fp_nostatus_mult_32 + fp_nostatus_add_32: 3,016 + 1,857 = 4,873 non-linear (AND + MUX), AND-depth 47 + 59 = 106 in series",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 23 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors, against an exact rational (Fraction) IEEE-754 roundTiesToEven reference written for this check (canonical quiet NaN 0x7E00 / 0x7FC0 / 0x7FC00000): all 2^16 inputs for the 5 16-bit-input circuits (FP16 and BF16 square root, FP16 → FP32); 31,024 vectors per binary FP16/BF16 add, mul and div circuit (the full 32 x 32 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-1 and subnormal values); 40,032 per FP32 → FP16/BF16 conversion circuit; 14,048 per FMA circuit (special-value triples, random triples and near-cancellation c ≈ -(a × b)); 0 mismatches; gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY fp_nostatus add/mult/div/sqrt_32 .aby reference counts recounted (A + M). The release reports exhaustive 2^32 checks of the 14 32-bit-input circuits and 4 Kissat SAT miters for the FMA circuits (not re-run here)"
+   },
+   "headline": null,
+   "doi": "10.5281/zenodo.25111613"
+  },
+  {
+   "id": "bf16-fma-fp32",
+   "kind": "circuit",
+   "family": "fp16bf",
+   "release": "ieee754-fp16-bf16-fma-boolean-circuits",
+   "commit": "ac80ea1a81e2f94100f0b591a657dce4e7f0c9cd",
+   "target": "BF16 × BF16 + FP32 → FP32 fused multiply-add, single rounding (64 in → 32)",
+   "ours": "4,051 gates · 1,586 AND · AD 97",
+   "points": [
+    "4,051 g · 1,586 AND · GD 422 · AD 167 (fewest AND)",
+    "4,519 g · 2,033 AND · GD 175 · AD 97 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "No dedicated FMA circuit found. Reference only (binary32, unfused, two roundings): ABY fp_nostatus_mult_32 + fp_nostatus_add_32: 3,016 + 1,857 = 4,873 non-linear (AND + MUX), AND-depth 47 + 59 = 106 in series",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 23 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors, against an exact rational (Fraction) IEEE-754 roundTiesToEven reference written for this check (canonical quiet NaN 0x7E00 / 0x7FC0 / 0x7FC00000): all 2^16 inputs for the 5 16-bit-input circuits (FP16 and BF16 square root, FP16 → FP32); 31,024 vectors per binary FP16/BF16 add, mul and div circuit (the full 32 x 32 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-1 and subnormal values); 40,032 per FP32 → FP16/BF16 conversion circuit; 14,048 per FMA circuit (special-value triples, random triples and near-cancellation c ≈ -(a × b)); 0 mismatches; gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY fp_nostatus add/mult/div/sqrt_32 .aby reference counts recounted (A + M). The release reports exhaustive 2^32 checks of the 14 32-bit-input circuits and 4 Kissat SAT miters for the FMA circuits (not re-run here)"
+   },
+   "headline": null,
+   "doi": "10.5281/zenodo.25111613"
+  },
+  {
    "id": "aes-sbox-sel",
    "kind": "circuit",
    "family": "sbox",
@@ -7108,6 +7455,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "IEEE-754 binary16 (FP16), bfloat16 (BF16) and fused multiply-add: 23 zero-NOT {AND, XOR, XNOR} circuits for 12 targets, first published (no FP16, BF16 or FMA gate-level circuit found). FP16 add 402 AND, mul 650 AND, div 697 AND, sqrt 272 AND; BF16 add 397 AND, mul 485 AND, sqrt 181 AND; FP32 → BF16 in 72 AND or AND-depth 9 at 94 AND; FP16 FMA in 1,370 AND or AND-depth 95; BF16 × BF16 + FP32 FMA in 1,586 AND or AND-depth 97. For reference, the ABY binary32 circuits use 1,857 (add), 3,016 (mul), 5,395 (div) and 2,455 (sqrt) non-linear gates.",
+   "link": "/research/#fp16bf"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
