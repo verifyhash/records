@@ -251,6 +251,15 @@
    "page": null
   },
   {
+   "id": "fp32t",
+   "title": "IEEE-754 binary32 (FP32) transcendental circuits",
+   "kind": "circuit",
+   "intro": "IEEE-754 single-precision exp2, exp, log2 and ln (32 in → 32) as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates, with subnormals, ±0, ±Inf and canonical quiet NaN; results within 1 ULP of the correctly rounded value; two profiles per target (fewest AND gates, lowest AND-depth). LSB-first bit order. Compared with the ABY status-free floating-point circuits fp_nostatus_*_32 (Demmler et al., CCS 2015), counting each ABY AND and MUX as one non-linear gate and measuring depth over the 32 result bits. Gates · AND gates · gate depth · AND-depth.",
+   "release": "ieee754-fp32-transcendental-boolean-circuits",
+   "doi": "10.5281/zenodo.25111071",
+   "page": null
+  },
+  {
    "id": "fp64",
    "title": "IEEE-754 binary64 (FP64) floating-point circuits",
    "kind": "circuit",
@@ -5164,6 +5173,154 @@
    "doi": "10.5281/zenodo.25109765"
   },
   {
+   "id": "fp32-exp2",
+   "kind": "circuit",
+   "family": "fp32t",
+   "release": "ieee754-fp32-transcendental-boolean-circuits",
+   "commit": "60124c2e71c03644c1794ad41219431af3a57b08",
+   "target": "FP32 exp2 2^x (32 in → 32, ≤ 1 ULP)",
+   "ours": "6,986 gates · 2,160 AND · AD 53",
+   "points": [
+    "6,986 g · 2,160 AND · GD 363 · AD 122 (fewest AND)",
+    "7,832 g · 3,023 AND · GD 110 · AD 53 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "ABY fp_nostatus_exp2_32: 9,740 non-linear (AND + MUX) · 15,567 g · GD 185 · AD 100 (over the 32 result bits)",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit: 82,406 inputs per circuit (±0, ±Inf, NaN, subnormals, MIN/MAX normals, overflow/underflow thresholds, 64 random values per exponent, 20,000 random bit patterns, 20,000 values in [-160, 130], 26,000 values near 1.0), all within 1 ULP of numpy float64 results rounded to float32 (canonical quiet NaN 0x7FC00000); the release reports an exhaustive check over all 2^32 inputs (not re-run here); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; ABY fp_nostatus_*_32.aby baselines downloaded and recounted (A and M as non-linear gates; AND-depth and gate depth over the 32 result bits)"
+   },
+   "headline": {
+    "metric": "non-linear gates",
+    "before": 9740,
+    "after": 2160,
+    "by": "ABY fp_nostatus_exp2_32",
+    "note": "or AND-depth 100 → 53 at 3,023 AND (also fewer gates and lower gate depth)",
+    "src": "https://github.com/encryptogroup/ABY/tree/public/bin/circ"
+   },
+   "doi": "10.5281/zenodo.25111071"
+  },
+  {
+   "id": "fp32-exp",
+   "kind": "circuit",
+   "family": "fp32t",
+   "release": "ieee754-fp32-transcendental-boolean-circuits",
+   "commit": "60124c2e71c03644c1794ad41219431af3a57b08",
+   "target": "FP32 exp e^x (32 in → 32, ≤ 1 ULP)",
+   "ours": "8,638 gates · 2,525 AND · AD 64",
+   "points": [
+    "8,638 g · 2,525 AND · GD 525 · AD 177 (fewest AND)",
+    "9,746 g · 3,599 AND · GD 137 · AD 64 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "ABY fp_nostatus_exp_32: 11,409 non-linear (AND + MUX) · 19,594 g · GD 251 · AD 128 (over the 32 result bits)",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit: 82,406 inputs per circuit (±0, ±Inf, NaN, subnormals, MIN/MAX normals, overflow/underflow thresholds, 64 random values per exponent, 20,000 random bit patterns, 20,000 values in [-160, 130], 26,000 values near 1.0), all within 1 ULP of numpy float64 results rounded to float32 (canonical quiet NaN 0x7FC00000); the release reports an exhaustive check over all 2^32 inputs (not re-run here); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; ABY fp_nostatus_*_32.aby baselines downloaded and recounted (A and M as non-linear gates; AND-depth and gate depth over the 32 result bits)"
+   },
+   "headline": {
+    "metric": "non-linear gates",
+    "before": 11409,
+    "after": 2525,
+    "by": "ABY fp_nostatus_exp_32",
+    "note": "or AND-depth 128 → 64 at 3,599 AND (also fewer gates and lower gate depth)",
+    "src": "https://github.com/encryptogroup/ABY/tree/public/bin/circ"
+   },
+   "doi": "10.5281/zenodo.25111071"
+  },
+  {
+   "id": "fp32-log2",
+   "kind": "circuit",
+   "family": "fp32t",
+   "release": "ieee754-fp32-transcendental-boolean-circuits",
+   "commit": "60124c2e71c03644c1794ad41219431af3a57b08",
+   "target": "FP32 log2 log2(x) (32 in → 32, ≤ 1 ULP)",
+   "ours": "11,091 gates · 3,405 AND · AD 71",
+   "points": [
+    "11,091 g · 3,405 AND · GD 433 · AD 138 (fewest AND)",
+    "11,667 g · 4,139 AND · GD 170 · AD 71 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "ABY fp_nostatus_log2_32: 10,568 non-linear (AND + MUX) · 17,641 g · GD 292 · AD 157 (over the 32 result bits)",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit: 82,406 inputs per circuit (±0, ±Inf, NaN, subnormals, MIN/MAX normals, overflow/underflow thresholds, 64 random values per exponent, 20,000 random bit patterns, 20,000 values in [-160, 130], 26,000 values near 1.0), all within 1 ULP of numpy float64 results rounded to float32 (canonical quiet NaN 0x7FC00000); the release reports an exhaustive check over all 2^32 inputs (not re-run here); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; ABY fp_nostatus_*_32.aby baselines downloaded and recounted (A and M as non-linear gates; AND-depth and gate depth over the 32 result bits)"
+   },
+   "headline": {
+    "metric": "non-linear gates",
+    "before": 10568,
+    "after": 3405,
+    "by": "ABY fp_nostatus_log2_32",
+    "note": "or AND-depth 157 → 71 at 4,139 AND (also fewer gates and lower gate depth)",
+    "src": "https://github.com/encryptogroup/ABY/tree/public/bin/circ"
+   },
+   "doi": "10.5281/zenodo.25111071"
+  },
+  {
+   "id": "fp32-ln",
+   "kind": "circuit",
+   "family": "fp32t",
+   "release": "ieee754-fp32-transcendental-boolean-circuits",
+   "commit": "60124c2e71c03644c1794ad41219431af3a57b08",
+   "target": "FP32 ln ln(x) (32 in → 32, ≤ 1 ULP)",
+   "ours": "11,396 gates · 3,450 AND · AD 71",
+   "points": [
+    "11,396 g · 3,450 AND · GD 433 · AD 138 (fewest AND)",
+    "12,125 g · 4,300 AND · GD 172 · AD 71 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "ABY fp_nostatus_ln_32: 8,878 non-linear (AND + MUX) · 14,394 g · GD 233 · AD 127 (over the 32 result bits)",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit: 82,406 inputs per circuit (±0, ±Inf, NaN, subnormals, MIN/MAX normals, overflow/underflow thresholds, 64 random values per exponent, 20,000 random bit patterns, 20,000 values in [-160, 130], 26,000 values near 1.0), all within 1 ULP of numpy float64 results rounded to float32 (canonical quiet NaN 0x7FC00000); the release reports an exhaustive check over all 2^32 inputs (not re-run here); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; ABY fp_nostatus_*_32.aby baselines downloaded and recounted (A and M as non-linear gates; AND-depth and gate depth over the 32 result bits)"
+   },
+   "headline": {
+    "metric": "non-linear gates",
+    "before": 8878,
+    "after": 3450,
+    "by": "ABY fp_nostatus_ln_32",
+    "note": "or AND-depth 127 → 71 at 4,300 AND (also fewer gates and lower gate depth)",
+    "src": "https://github.com/encryptogroup/ABY/tree/public/bin/circ"
+   },
+   "doi": "10.5281/zenodo.25111071"
+  },
+  {
    "id": "fp64-eq",
    "kind": "circuit",
    "family": "fp64",
@@ -6400,6 +6557,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "IEEE-754 binary32 (FP32) exp2, exp, log2 and ln: 8 zero-NOT {AND, XOR, XNOR} circuits for 4 targets, within 1 ULP, ahead of ABY on every target. exp2 in 2,160 AND (4.51× fewer than ABY fp_nostatus_exp2_32, 9,740) or AND-depth 53 (ABY 100); exp in 2,525 AND (4.52× fewer than 11,409) or AND-depth 64 (ABY 128); log2 in 3,405 AND (3.10× fewer than 10,568) or AND-depth 71 (ABY 157); ln in 3,450 AND (2.57× fewer than 8,878) or AND-depth 71 (ABY 127).",
+   "link": "/research/#fp32t"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
