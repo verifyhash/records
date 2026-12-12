@@ -197,6 +197,15 @@
    "page": null
   },
   {
+   "id": "fp32",
+   "title": "IEEE-754 binary32 (FP32) floating-point circuits",
+   "kind": "circuit",
+   "intro": "IEEE-754 single-precision float comparison, add, mul, square, div, sqrt and float/int conversion as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates, with roundTiesToEven, subnormals, ±0, ±Inf and canonical quiet NaN; where the trade-off exists, two profiles per target (fewest AND gates, lowest AND-depth). LSB-first bit order. Compared with the ABY floating-point circuits (Demmler et al., CCS 2015), counting each ABY AND and MUX as one non-linear gate. Gates · AND gates · gate depth · AND-depth.",
+   "release": "ieee754-fp32-boolean-circuits",
+   "doi": "10.5281/zenodo.25109765",
+   "page": null
+  },
+  {
    "id": "sbox",
    "title": "S-box circuits",
    "kind": "circuit",
@@ -3416,6 +3425,322 @@
    "doi": "10.5281/zenodo.25109096"
   },
   {
+   "id": "fp32-eq",
+   "kind": "circuit",
+   "family": "fp32",
+   "release": "ieee754-fp32-boolean-circuits",
+   "commit": "0f7e5eec44e516df65c9e54cc1bf04c4eec708ba",
+   "target": "FP32 equality a == b (64 in → 1)",
+   "ours": "201 gates · 103 AND · GD 11",
+   "points": [
+    "201 g · 103 AND · GD 11 · AD 9"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 16 gate lists: 6,812 vectors per binary op (the full 28 x 28 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-underflow and mid-range values) and 8,028 per unary op, against IEEE-754 binary32 roundTiesToEven reference results from numpy float32 (canonical quiet NaN 0x7FC00000); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; ABY .aby baselines downloaded and recounted (A and M as non-linear gates and AND-depth levels)"
+   },
+   "doi": "10.5281/zenodo.25109765"
+  },
+  {
+   "id": "fp32-lt",
+   "kind": "circuit",
+   "family": "fp32",
+   "release": "ieee754-fp32-boolean-circuits",
+   "commit": "0f7e5eec44e516df65c9e54cc1bf04c4eec708ba",
+   "target": "FP32 less-than a < b (64 in → 1)",
+   "ours": "334 gates · 169 AND · GD 19",
+   "points": [
+    "334 g · 169 AND · GD 19 · AD 10"
+   ],
+   "compared_with": [
+    {
+     "text": "ABY fp_nostatus_cmp_32 (computes a > b; a < b is the same circuit with inputs swapped): 218 non-linear (AND + MUX) · 384 g · GD 23 · AD 12",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 16 gate lists: 6,812 vectors per binary op (the full 28 x 28 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-underflow and mid-range values) and 8,028 per unary op, against IEEE-754 binary32 roundTiesToEven reference results from numpy float32 (canonical quiet NaN 0x7FC00000); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; ABY .aby baselines downloaded and recounted (A and M as non-linear gates and AND-depth levels)"
+   },
+   "headline": {
+    "metric": "non-linear gates",
+    "before": 218,
+    "after": 169,
+    "by": "ABY fp_nostatus_cmp_32",
+    "note": "AND-depth 12 → 10, gate depth 23 → 19, gates 384 → 334",
+    "src": "https://github.com/encryptogroup/ABY/tree/public/bin/circ"
+   },
+   "doi": "10.5281/zenodo.25109765"
+  },
+  {
+   "id": "fp32-add",
+   "kind": "circuit",
+   "family": "fp32",
+   "release": "ieee754-fp32-boolean-circuits",
+   "commit": "0f7e5eec44e516df65c9e54cc1bf04c4eec708ba",
+   "target": "FP32 addition (64 in → 32)",
+   "ours": "2,269 gates · 856 AND · AD 58",
+   "points": [
+    "2,269 g · 856 AND · GD 287 · AD 109 (fewest AND)",
+    "2,537 g · 1,137 AND · GD 107 · AD 58 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "ABY fp_nostatus_add_32: 1,857 non-linear (AND + MUX) · 3,109 g · GD 100 · AD 59",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "ABY fp_ieee_add_32: 2,180 non-linear (AND + MUX) · 3,547 g · GD 119 · AD 70",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 16 gate lists: 6,812 vectors per binary op (the full 28 x 28 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-underflow and mid-range values) and 8,028 per unary op, against IEEE-754 binary32 roundTiesToEven reference results from numpy float32 (canonical quiet NaN 0x7FC00000); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; ABY .aby baselines downloaded and recounted (A and M as non-linear gates and AND-depth levels)"
+   },
+   "headline": {
+    "metric": "non-linear gates",
+    "before": 1857,
+    "after": 856,
+    "by": "ABY fp_nostatus_add_32",
+    "note": "or AND-depth 59 → 58 at 1,137 AND",
+    "src": "https://github.com/encryptogroup/ABY/tree/public/bin/circ"
+   },
+   "doi": "10.5281/zenodo.25109765"
+  },
+  {
+   "id": "fp32-mul",
+   "kind": "circuit",
+   "family": "fp32",
+   "release": "ieee754-fp32-boolean-circuits",
+   "commit": "0f7e5eec44e516df65c9e54cc1bf04c4eec708ba",
+   "target": "FP32 multiplication (64 in → 32)",
+   "ours": "5,388 gates · 1,876 AND · AD 45",
+   "points": [
+    "5,388 g · 1,876 AND · GD 337 · AD 129 (fewest AND)",
+    "6,058 g · 2,509 AND · GD 97 · AD 45 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "ABY fp_nostatus_mult_32: 3,016 non-linear (AND + MUX) · 5,996 g · GD 91 · AD 47",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "ABY fp_ieee_mult_32: 4,523 non-linear (AND + MUX) · 8,651 g · GD 121 · AD 60",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 16 gate lists: 6,812 vectors per binary op (the full 28 x 28 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-underflow and mid-range values) and 8,028 per unary op, against IEEE-754 binary32 roundTiesToEven reference results from numpy float32 (canonical quiet NaN 0x7FC00000); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; ABY .aby baselines downloaded and recounted (A and M as non-linear gates and AND-depth levels)"
+   },
+   "headline": {
+    "metric": "non-linear gates",
+    "before": 3016,
+    "after": 1876,
+    "by": "ABY fp_nostatus_mult_32",
+    "note": "or AND-depth 47 → 45 at 2,509 AND",
+    "src": "https://github.com/encryptogroup/ABY/tree/public/bin/circ"
+   },
+   "doi": "10.5281/zenodo.25109765"
+  },
+  {
+   "id": "fp32-sqr",
+   "kind": "circuit",
+   "family": "fp32",
+   "release": "ieee754-fp32-boolean-circuits",
+   "commit": "0f7e5eec44e516df65c9e54cc1bf04c4eec708ba",
+   "target": "FP32 squaring (32 in → 32)",
+   "ours": "2,638 gates · 991 AND · AD 28",
+   "points": [
+    "2,638 g · 991 AND · GD 300 · AD 114 (fewest AND)",
+    "3,134 g · 1,391 AND · GD 58 · AD 28 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "ABY fp_nostatus_sqr_32: 1,550 non-linear (AND + MUX) · 3,424 g · GD 63 · AD 28",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "ABY fp_ieee_sqr_32: 2,092 non-linear (AND + MUX) · 4,310 g · GD 77 · AD 37",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 16 gate lists: 6,812 vectors per binary op (the full 28 x 28 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-underflow and mid-range values) and 8,028 per unary op, against IEEE-754 binary32 roundTiesToEven reference results from numpy float32 (canonical quiet NaN 0x7FC00000); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; ABY .aby baselines downloaded and recounted (A and M as non-linear gates and AND-depth levels)"
+   },
+   "headline": {
+    "metric": "non-linear gates",
+    "before": 1550,
+    "after": 991,
+    "by": "ABY fp_nostatus_sqr_32",
+    "note": "or 1,391 AND and 3,134 g (vs 3,424) at the same AND-depth 28, gate depth 63 → 58",
+    "src": "https://github.com/encryptogroup/ABY/tree/public/bin/circ"
+   },
+   "doi": "10.5281/zenodo.25109765"
+  },
+  {
+   "id": "fp32-div",
+   "kind": "circuit",
+   "family": "fp32",
+   "release": "ieee754-fp32-boolean-circuits",
+   "commit": "0f7e5eec44e516df65c9e54cc1bf04c4eec708ba",
+   "target": "FP32 division (64 in → 32)",
+   "ours": "7,754 gates · 2,157 AND · AD 195",
+   "points": [
+    "7,754 g · 2,157 AND · GD 2,004 · AD 700 (fewest AND)",
+    "10,337 g · 4,476 AND · GD 402 · AD 195 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "ABY fp_nostatus_div_32: 5,395 non-linear (AND + MUX) · 10,217 g · GD 528 · AD 296",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "ABY fp_ieee_div_32: 5,468 non-linear (AND + MUX) · 10,353 g · GD 540 · AD 306",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 16 gate lists: 6,812 vectors per binary op (the full 28 x 28 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-underflow and mid-range values) and 8,028 per unary op, against IEEE-754 binary32 roundTiesToEven reference results from numpy float32 (canonical quiet NaN 0x7FC00000); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; ABY .aby baselines downloaded and recounted (A and M as non-linear gates and AND-depth levels)"
+   },
+   "headline": {
+    "metric": "non-linear gates",
+    "before": 5395,
+    "after": 2157,
+    "by": "ABY fp_nostatus_div_32",
+    "note": "or AND-depth 296 → 195 at 4,476 AND",
+    "src": "https://github.com/encryptogroup/ABY/tree/public/bin/circ"
+   },
+   "doi": "10.5281/zenodo.25109765"
+  },
+  {
+   "id": "fp32-sqrt",
+   "kind": "circuit",
+   "family": "fp32",
+   "release": "ieee754-fp32-boolean-circuits",
+   "commit": "0f7e5eec44e516df65c9e54cc1bf04c4eec708ba",
+   "target": "FP32 square root (32 in → 32)",
+   "ours": "3,284 gates · 948 AND · AD 143",
+   "points": [
+    "3,284 g · 948 AND · GD 1,047 · AD 352 (fewest AND)",
+    "4,425 g · 1,871 AND · GD 296 · AD 143 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "ABY fp_nostatus_sqrt_32: 2,455 non-linear (AND + MUX) · 4,581 g · GD 378 · AD 197",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "ABY fp_ieee_sqrt_32: 3,025 non-linear (AND + MUX) · 5,495 g · GD 409 · AD 215",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 16 gate lists: 6,812 vectors per binary op (the full 28 x 28 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-underflow and mid-range values) and 8,028 per unary op, against IEEE-754 binary32 roundTiesToEven reference results from numpy float32 (canonical quiet NaN 0x7FC00000); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; ABY .aby baselines downloaded and recounted (A and M as non-linear gates and AND-depth levels)"
+   },
+   "headline": {
+    "metric": "non-linear gates",
+    "before": 2455,
+    "after": 948,
+    "by": "ABY fp_nostatus_sqrt_32",
+    "note": "or AND-depth 197 → 143 at 1,871 AND",
+    "src": "https://github.com/encryptogroup/ABY/tree/public/bin/circ"
+   },
+   "doi": "10.5281/zenodo.25109765"
+  },
+  {
+   "id": "fp32-f2i",
+   "kind": "circuit",
+   "family": "fp32",
+   "release": "ieee754-fp32-boolean-circuits",
+   "commit": "0f7e5eec44e516df65c9e54cc1bf04c4eec708ba",
+   "target": "FP32 → int32, roundTiesToEven (32 in → 32)",
+   "ours": "904 gates · 351 AND · AD 25",
+   "points": [
+    "904 g · 351 AND · GD 133 · AD 52 (fewest AND)",
+    "1,055 g · 560 AND · GD 37 · AD 25 (lowest AND-depth)"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 16 gate lists: 6,812 vectors per binary op (the full 28 x 28 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-underflow and mid-range values) and 8,028 per unary op, against IEEE-754 binary32 roundTiesToEven reference results from numpy float32 (canonical quiet NaN 0x7FC00000); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; ABY .aby baselines downloaded and recounted (A and M as non-linear gates and AND-depth levels)"
+   },
+   "doi": "10.5281/zenodo.25109765"
+  },
+  {
+   "id": "fp32-i2f",
+   "kind": "circuit",
+   "family": "fp32",
+   "release": "ieee754-fp32-boolean-circuits",
+   "commit": "0f7e5eec44e516df65c9e54cc1bf04c4eec708ba",
+   "target": "int32 → FP32, roundTiesToEven (32 in → 32)",
+   "ours": "887 gates · 317 AND · AD 25",
+   "points": [
+    "887 g · 317 AND · GD 217 · AD 78 (fewest AND)",
+    "962 g · 451 AND · GD 45 · AD 25 (lowest AND-depth)"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 16 gate lists: 6,812 vectors per binary op (the full 28 x 28 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, near-underflow and mid-range values) and 8,028 per unary op, against IEEE-754 binary32 roundTiesToEven reference results from numpy float32 (canonical quiet NaN 0x7FC00000); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; ABY .aby baselines downloaded and recounted (A and M as non-linear gates and AND-depth levels)"
+   },
+   "doi": "10.5281/zenodo.25109765"
+  },
+  {
    "id": "aes-sbox-sel",
    "kind": "circuit",
    "family": "sbox",
@@ -4402,6 +4727,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "IEEE-754 binary32 (FP32): 16 zero-NOT circuits for 9 targets, with fewer non-linear gates than every comparable ABY circuit (Demmler et al., CCS 2015): sqrt 2,455 → 948, div 5,395 → 2,157, add 1,857 → 856, mul 3,016 → 1,876, square 1,550 → 991 and less-than 218 → 169; lower AND-depth variants for sqrt (197 → 143), div (296 → 195), add (59 → 58), mul (47 → 45) and less-than (12 → 10). Equality and float/int conversions are first published.",
+   "link": "/research/#fp32"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
