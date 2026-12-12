@@ -350,6 +350,15 @@
    "page": null
   },
   {
+   "id": "hqc",
+   "title": "NIST HQC post-quantum KEM circuits (GF(2^8)/0x11D Reed–Solomon arithmetic and duplicated RM(1, 7) decoders)",
+   "kind": "circuit",
+   "intro": "Building blocks of HQC (Hamming Quasi-Cyclic; Aguilar Melchor et al., selected by NIST in March 2025) for HQC-128, HQC-192 and HQC-256 as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates: outer Reed–Solomon arithmetic in GF(2^8) modulo x^8 + x^4 + x^3 + x^2 + 1 (0x11D, LSB-first polynomial basis, 0^−1 = 0), the RM(1, 7) encoder, and constant-time fast-Hadamard-transform soft decoders for the duplicated RM(1, 7) inner code with m = 1, 3 and 5 copies (argmax |T[k]| with ties to the smaller k, as in the HQC reference find_peaks). Two profiles where given (fewest AND gates, lowest AND-depth). Prior HQC decoder work (ePrint 2025/1344, 2026/2509, 2026/946, 2026/764) is masked-hardware, architecture or MPC-protocol level with no gate-level AND/XOR netlist, so these are first published. The GF(2^8) multiplier and inversion reuse known constructions (bilinear 24-multiplication formulae; Boyar–Peralta inversion through the 0x11D ↔ 0x11B isomorphism), credited in the release. Gates · AND gates · gate depth · AND-depth.",
+   "release": "hqc-pqc-boolean-circuits",
+   "doi": "10.5281/zenodo.25113421",
+   "page": null
+  },
+  {
    "id": "sbox",
    "title": "S-box circuits",
    "kind": "circuit",
@@ -7721,6 +7730,371 @@
     "how": "independent evaluator run on all 22 gate lists at commit 91e991b (= tag v1.0.0), one circuit at a time in batches of 4,096 vectors: bitsliced evaluation of 65,536 vectors per 31-bit S-box circuit and 4,096 per M_4, external-round and Goldilocks S-box circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋, in each word position for the 4-word circuits, plus random canonical vectors; 458,752 vectors in total), 0 mismatches against exact x^d mod p and M_4 = circ(2, 3, 1, 1) mod p; AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked. The release reports exhaustive evaluation of the six 31-bit S-box circuits over every field element (12,582,912,002 evaluations; not re-run here)"
    },
    "doi": "10.5281/zenodo.25113353"
+  },
+  {
+   "id": "hqc-gf256-mul",
+   "kind": "circuit",
+   "family": "hqc",
+   "release": "hqc-pqc-boolean-circuits",
+   "commit": "554fbc8b0bfa7ef22498e2dbc09925e1654cf6cb",
+   "target": "HQC GF(2^8)/0x11D multiplication a·b (16 in → 8)",
+   "ours": "177 gates · 24 AND · GD 8",
+   "points": [
+    "177 g · 24 AND · GD 8 · AD 1"
+   ],
+   "compared_with": [
+    {
+     "text": "The 24-AND, AND-depth-1 multiplier is a bilinear formula with 24 multiplications in the line of Bărbulescu, Detrey, Estibals and Zimmermann (ePrint 2012/110) and the Ballet / Cenk–Özbudak bounds on multiplication in extensions of F_2; credited in the release, which claims neither novelty nor optimality of the multiplicative complexity. No gate-level 0x11D netlist to compare gate count or depth found.",
+     "source": "https://eprint.iacr.org/2012/110",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "No published gate-level AND/XOR netlist with AND count and AND-depth for HQC's GF(2^8)/0x11D Reed–Solomon arithmetic found; HQC masking, hardware and MPC work (ePrint 2025/1344, 2026/2509, 2026/946, 2026/764) is not at gate level. Context only.",
+     "source": "https://eprint.iacr.org/2025/1344",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 17 gate lists at commit 554fbc8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: GF(2^8)/0x11D multiply, inverse, divide (b = 0 → 0), x^3, x^5 and zero test checked on every input (65,536 or 256 vectors); multiply-accumulate on 65,536 (a, b) pairs with random c; Estrin evaluation c0 + c1·x + c2·x^2 + c3·x^3 on 4,096 random vectors; RM(1, 7) encoder on all 256 messages; each RM(1, 7) decoder on 576 to 1,152 vectors (codewords with 15%, 35% and 45% bit noise per copy, random words, and exact two-codeword ties) against a reference fast Hadamard transform with T[0] −= 64m and smaller-k tie-break; 0 mismatches. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked"
+   },
+   "doi": "10.5281/zenodo.25113421"
+  },
+  {
+   "id": "hqc-gf256-mac",
+   "kind": "circuit",
+   "family": "hqc",
+   "release": "hqc-pqc-boolean-circuits",
+   "commit": "554fbc8b0bfa7ef22498e2dbc09925e1654cf6cb",
+   "target": "HQC GF(2^8)/0x11D multiply-accumulate a·b + c (24 in → 8)",
+   "ours": "185 gates · 24 AND · GD 9",
+   "points": [
+    "185 g · 24 AND · GD 9 · AD 1"
+   ],
+   "compared_with": [
+    {
+     "text": "The 24-AND, AND-depth-1 multiplier is a bilinear formula with 24 multiplications in the line of Bărbulescu, Detrey, Estibals and Zimmermann (ePrint 2012/110) and the Ballet / Cenk–Özbudak bounds on multiplication in extensions of F_2; credited in the release, which claims neither novelty nor optimality of the multiplicative complexity. No gate-level 0x11D netlist to compare gate count or depth found.",
+     "source": "https://eprint.iacr.org/2012/110",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "No published gate-level AND/XOR netlist with AND count and AND-depth for HQC's GF(2^8)/0x11D Reed–Solomon arithmetic found; HQC masking, hardware and MPC work (ePrint 2025/1344, 2026/2509, 2026/946, 2026/764) is not at gate level. Context only.",
+     "source": "https://eprint.iacr.org/2025/1344",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 17 gate lists at commit 554fbc8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: GF(2^8)/0x11D multiply, inverse, divide (b = 0 → 0), x^3, x^5 and zero test checked on every input (65,536 or 256 vectors); multiply-accumulate on 65,536 (a, b) pairs with random c; Estrin evaluation c0 + c1·x + c2·x^2 + c3·x^3 on 4,096 random vectors; RM(1, 7) encoder on all 256 messages; each RM(1, 7) decoder on 576 to 1,152 vectors (codewords with 15%, 35% and 45% bit noise per copy, random words, and exact two-codeword ties) against a reference fast Hadamard transform with T[0] −= 64m and smaller-k tie-break; 0 mismatches. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked"
+   },
+   "doi": "10.5281/zenodo.25113421"
+  },
+  {
+   "id": "hqc-gf256-inv",
+   "kind": "circuit",
+   "family": "hqc",
+   "release": "hqc-pqc-boolean-circuits",
+   "commit": "554fbc8b0bfa7ef22498e2dbc09925e1654cf6cb",
+   "target": "HQC GF(2^8)/0x11D inversion, 0 → 0 (8 in → 8)",
+   "ours": "143 gates · 32 AND · GD 31",
+   "points": [
+    "143 g · 32 AND · GD 31 · AD 7",
+    "149 g · 33 AND · GD 22 · AD 4"
+   ],
+   "compared_with": [
+    {
+     "text": "Boyar and Peralta (SEA 2010) give a 32-AND inversion in the AES field GF(2^8)/0x11B; through the 0x11D ↔ 0x11B isomorphism our 32-AND point equals that count and is not claimed as an improvement (credited in the release). Their low-depth AES S-box (IFIP SEC 2012) uses 34 AND gates. We did not establish whether a published AES-field inversion reaches AND-depth 4 with 33 or fewer AND gates, so no lead is claimed for the 33-AND, AND-depth-4 point.",
+     "source": "https://www.cs.yale.edu/homes/peralta/CircuitStuff/CMT.html",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "No published gate-level AND/XOR netlist with AND count and AND-depth for HQC's GF(2^8)/0x11D Reed–Solomon arithmetic found; HQC masking, hardware and MPC work (ePrint 2025/1344, 2026/2509, 2026/946, 2026/764) is not at gate level. Context only.",
+     "source": "https://eprint.iacr.org/2025/1344",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 17 gate lists at commit 554fbc8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: GF(2^8)/0x11D multiply, inverse, divide (b = 0 → 0), x^3, x^5 and zero test checked on every input (65,536 or 256 vectors); multiply-accumulate on 65,536 (a, b) pairs with random c; Estrin evaluation c0 + c1·x + c2·x^2 + c3·x^3 on 4,096 random vectors; RM(1, 7) encoder on all 256 messages; each RM(1, 7) decoder on 576 to 1,152 vectors (codewords with 15%, 35% and 45% bit noise per copy, random words, and exact two-codeword ties) against a reference fast Hadamard transform with T[0] −= 64m and smaller-k tie-break; 0 mismatches. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked"
+   },
+   "doi": "10.5281/zenodo.25113421"
+  },
+  {
+   "id": "hqc-gf256-div",
+   "kind": "circuit",
+   "family": "hqc",
+   "release": "hqc-pqc-boolean-circuits",
+   "commit": "554fbc8b0bfa7ef22498e2dbc09925e1654cf6cb",
+   "target": "HQC GF(2^8)/0x11D division a·b^−1, b = 0 → 0 (16 in → 8)",
+   "ours": "318 gates · 56 AND · GD 39",
+   "points": [
+    "318 g · 56 AND · GD 39 · AD 8",
+    "324 g · 57 AND · GD 30 · AD 5"
+   ],
+   "compared_with": [
+    {
+     "text": "Boyar and Peralta (SEA 2010) give a 32-AND inversion in the AES field GF(2^8)/0x11B; through the 0x11D ↔ 0x11B isomorphism our 32-AND point equals that count and is not claimed as an improvement (credited in the release). Their low-depth AES S-box (IFIP SEC 2012) uses 34 AND gates. We did not establish whether a published AES-field inversion reaches AND-depth 4 with 33 or fewer AND gates, so no lead is claimed for the 33-AND, AND-depth-4 point.",
+     "source": "https://www.cs.yale.edu/homes/peralta/CircuitStuff/CMT.html",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "No published gate-level AND/XOR netlist with AND count and AND-depth for HQC's GF(2^8)/0x11D Reed–Solomon arithmetic found; HQC masking, hardware and MPC work (ePrint 2025/1344, 2026/2509, 2026/946, 2026/764) is not at gate level. Context only.",
+     "source": "https://eprint.iacr.org/2025/1344",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 17 gate lists at commit 554fbc8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: GF(2^8)/0x11D multiply, inverse, divide (b = 0 → 0), x^3, x^5 and zero test checked on every input (65,536 or 256 vectors); multiply-accumulate on 65,536 (a, b) pairs with random c; Estrin evaluation c0 + c1·x + c2·x^2 + c3·x^3 on 4,096 random vectors; RM(1, 7) encoder on all 256 messages; each RM(1, 7) decoder on 576 to 1,152 vectors (codewords with 15%, 35% and 45% bit noise per copy, random words, and exact two-codeword ties) against a reference fast Hadamard transform with T[0] −= 64m and smaller-k tie-break; 0 mismatches. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked"
+   },
+   "doi": "10.5281/zenodo.25113421"
+  },
+  {
+   "id": "hqc-gf256-pow3",
+   "kind": "circuit",
+   "family": "hqc",
+   "release": "hqc-pqc-boolean-circuits",
+   "commit": "554fbc8b0bfa7ef22498e2dbc09925e1654cf6cb",
+   "target": "HQC GF(2^8)/0x11D cube x³ (8 in → 8)",
+   "ours": "180 gates · 24 AND · GD 10",
+   "points": [
+    "180 g · 24 AND · GD 10 · AD 1"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level AND/XOR netlist with AND count and AND-depth for HQC's GF(2^8)/0x11D Reed–Solomon arithmetic found; HQC masking, hardware and MPC work (ePrint 2025/1344, 2026/2509, 2026/946, 2026/764) is not at gate level. Context only.",
+     "source": "https://eprint.iacr.org/2025/1344",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 17 gate lists at commit 554fbc8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: GF(2^8)/0x11D multiply, inverse, divide (b = 0 → 0), x^3, x^5 and zero test checked on every input (65,536 or 256 vectors); multiply-accumulate on 65,536 (a, b) pairs with random c; Estrin evaluation c0 + c1·x + c2·x^2 + c3·x^3 on 4,096 random vectors; RM(1, 7) encoder on all 256 messages; each RM(1, 7) decoder on 576 to 1,152 vectors (codewords with 15%, 35% and 45% bit noise per copy, random words, and exact two-codeword ties) against a reference fast Hadamard transform with T[0] −= 64m and smaller-k tie-break; 0 mismatches. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked"
+   },
+   "doi": "10.5281/zenodo.25113421"
+  },
+  {
+   "id": "hqc-gf256-pow5",
+   "kind": "circuit",
+   "family": "hqc",
+   "release": "hqc-pqc-boolean-circuits",
+   "commit": "554fbc8b0bfa7ef22498e2dbc09925e1654cf6cb",
+   "target": "HQC GF(2^8)/0x11D fifth power x⁵ (8 in → 8)",
+   "ours": "183 gates · 24 AND · GD 11",
+   "points": [
+    "183 g · 24 AND · GD 11 · AD 1"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level AND/XOR netlist with AND count and AND-depth for HQC's GF(2^8)/0x11D Reed–Solomon arithmetic found; HQC masking, hardware and MPC work (ePrint 2025/1344, 2026/2509, 2026/946, 2026/764) is not at gate level. Context only.",
+     "source": "https://eprint.iacr.org/2025/1344",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 17 gate lists at commit 554fbc8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: GF(2^8)/0x11D multiply, inverse, divide (b = 0 → 0), x^3, x^5 and zero test checked on every input (65,536 or 256 vectors); multiply-accumulate on 65,536 (a, b) pairs with random c; Estrin evaluation c0 + c1·x + c2·x^2 + c3·x^3 on 4,096 random vectors; RM(1, 7) encoder on all 256 messages; each RM(1, 7) decoder on 576 to 1,152 vectors (codewords with 15%, 35% and 45% bit noise per copy, random words, and exact two-codeword ties) against a reference fast Hadamard transform with T[0] −= 64m and smaller-k tie-break; 0 mismatches. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked"
+   },
+   "doi": "10.5281/zenodo.25113421"
+  },
+  {
+   "id": "hqc-gf256-iszero",
+   "kind": "circuit",
+   "family": "hqc",
+   "release": "hqc-pqc-boolean-circuits",
+   "commit": "554fbc8b0bfa7ef22498e2dbc09925e1654cf6cb",
+   "target": "HQC GF(2^8) zero test (Chien root check) (8 in → 1)",
+   "ours": "15 gates · 7 AND · GD 4",
+   "points": [
+    "15 g · 7 AND · GD 4 · AD 3"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level AND/XOR netlist with AND count and AND-depth for HQC's GF(2^8)/0x11D Reed–Solomon arithmetic found; HQC masking, hardware and MPC work (ePrint 2025/1344, 2026/2509, 2026/946, 2026/764) is not at gate level. Context only.",
+     "source": "https://eprint.iacr.org/2025/1344",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 17 gate lists at commit 554fbc8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: GF(2^8)/0x11D multiply, inverse, divide (b = 0 → 0), x^3, x^5 and zero test checked on every input (65,536 or 256 vectors); multiply-accumulate on 65,536 (a, b) pairs with random c; Estrin evaluation c0 + c1·x + c2·x^2 + c3·x^3 on 4,096 random vectors; RM(1, 7) encoder on all 256 messages; each RM(1, 7) decoder on 576 to 1,152 vectors (codewords with 15%, 35% and 45% bit noise per copy, random words, and exact two-codeword ties) against a reference fast Hadamard transform with T[0] −= 64m and smaller-k tie-break; 0 mismatches. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked"
+   },
+   "doi": "10.5281/zenodo.25113421"
+  },
+  {
+   "id": "hqc-rs-estrin4",
+   "kind": "circuit",
+   "family": "hqc",
+   "release": "hqc-pqc-boolean-circuits",
+   "commit": "554fbc8b0bfa7ef22498e2dbc09925e1654cf6cb",
+   "target": "HQC GF(2^8)/0x11D Estrin evaluation c0 + c1·x + c2·x² + c3·x³ (40 in → 8)",
+   "ours": "510 gates · 72 AND · GD 18",
+   "points": [
+    "510 g · 72 AND · GD 18 · AD 2"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level AND/XOR netlist with AND count and AND-depth for HQC's GF(2^8)/0x11D Reed–Solomon arithmetic found; HQC masking, hardware and MPC work (ePrint 2025/1344, 2026/2509, 2026/946, 2026/764) is not at gate level. Context only.",
+     "source": "https://eprint.iacr.org/2025/1344",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 17 gate lists at commit 554fbc8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: GF(2^8)/0x11D multiply, inverse, divide (b = 0 → 0), x^3, x^5 and zero test checked on every input (65,536 or 256 vectors); multiply-accumulate on 65,536 (a, b) pairs with random c; Estrin evaluation c0 + c1·x + c2·x^2 + c3·x^3 on 4,096 random vectors; RM(1, 7) encoder on all 256 messages; each RM(1, 7) decoder on 576 to 1,152 vectors (codewords with 15%, 35% and 45% bit noise per copy, random words, and exact two-codeword ties) against a reference fast Hadamard transform with T[0] −= 64m and smaller-k tie-break; 0 mismatches. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked"
+   },
+   "doi": "10.5281/zenodo.25113421"
+  },
+  {
+   "id": "hqc-rm17-encode",
+   "kind": "circuit",
+   "family": "hqc",
+   "release": "hqc-pqc-boolean-circuits",
+   "commit": "554fbc8b0bfa7ef22498e2dbc09925e1654cf6cb",
+   "target": "HQC RM(1, 7) [128, 8, 64] encoder (8 in → 128)",
+   "ours": "192 gates · 0 AND · GD 7",
+   "points": [
+    "192 g · 0 AND · GD 7 · AD 0"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: fully masked HQC including the decoder (Goy et al., ePrint 2025/1344), masked hardware HQC (Buschkowski, Höher and Güneysu, ePrint 2026/2509), constant-round MPC decoding for threshold HQC (Giorgi, Laguillaumie, Ottow and Vergnaud, ePrint 2026/946) and the CEDAR RS-RM hardware decoder (ePrint 2026/764) work at the algorithm, masked-hardware or protocol level; none publishes a gate-level AND/XOR netlist with AND count and AND-depth for the duplicated RM(1, 7) decoder or encoder. The Bristol Fashion, ABY and NIST circuit sets have no HQC circuits. Context only.",
+     "source": "https://eprint.iacr.org/2026/946",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 17 gate lists at commit 554fbc8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: GF(2^8)/0x11D multiply, inverse, divide (b = 0 → 0), x^3, x^5 and zero test checked on every input (65,536 or 256 vectors); multiply-accumulate on 65,536 (a, b) pairs with random c; Estrin evaluation c0 + c1·x + c2·x^2 + c3·x^3 on 4,096 random vectors; RM(1, 7) encoder on all 256 messages; each RM(1, 7) decoder on 576 to 1,152 vectors (codewords with 15%, 35% and 45% bit noise per copy, random words, and exact two-codeword ties) against a reference fast Hadamard transform with T[0] −= 64m and smaller-k tie-break; 0 mismatches. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked"
+   },
+   "doi": "10.5281/zenodo.25113421"
+  },
+  {
+   "id": "hqc-rm17-decode-m1",
+   "kind": "circuit",
+   "family": "hqc",
+   "release": "hqc-pqc-boolean-circuits",
+   "commit": "554fbc8b0bfa7ef22498e2dbc09925e1654cf6cb",
+   "target": "RM(1, 7) fast-Hadamard soft decoder, single copy (128 in → 8)",
+   "ours": "31,356 gates · 7,076 AND · GD 183",
+   "points": [
+    "31,356 g · 7,076 AND · GD 183 · AD 63",
+    "36,113 g · 14,564 AND · GD 104 · AD 48"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: fully masked HQC including the decoder (Goy et al., ePrint 2025/1344), masked hardware HQC (Buschkowski, Höher and Güneysu, ePrint 2026/2509), constant-round MPC decoding for threshold HQC (Giorgi, Laguillaumie, Ottow and Vergnaud, ePrint 2026/946) and the CEDAR RS-RM hardware decoder (ePrint 2026/764) work at the algorithm, masked-hardware or protocol level; none publishes a gate-level AND/XOR netlist with AND count and AND-depth for the duplicated RM(1, 7) decoder or encoder. The Bristol Fashion, ABY and NIST circuit sets have no HQC circuits. Context only.",
+     "source": "https://eprint.iacr.org/2026/946",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 17 gate lists at commit 554fbc8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: GF(2^8)/0x11D multiply, inverse, divide (b = 0 → 0), x^3, x^5 and zero test checked on every input (65,536 or 256 vectors); multiply-accumulate on 65,536 (a, b) pairs with random c; Estrin evaluation c0 + c1·x + c2·x^2 + c3·x^3 on 4,096 random vectors; RM(1, 7) encoder on all 256 messages; each RM(1, 7) decoder on 576 to 1,152 vectors (codewords with 15%, 35% and 45% bit noise per copy, random words, and exact two-codeword ties) against a reference fast Hadamard transform with T[0] −= 64m and smaller-k tie-break; 0 mismatches. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked"
+   },
+   "doi": "10.5281/zenodo.25113421"
+  },
+  {
+   "id": "hqc-rm17-decode-m3",
+   "kind": "circuit",
+   "family": "hqc",
+   "release": "hqc-pqc-boolean-circuits",
+   "commit": "554fbc8b0bfa7ef22498e2dbc09925e1654cf6cb",
+   "target": "HQC-128 duplicated RM(1, 7) decoder [384, 8, 192], m = 3 (384 in → 8)",
+   "ours": "38,647 gates · 8,674 AND · GD 211",
+   "points": [
+    "38,647 g · 8,674 AND · GD 211 · AD 71",
+    "46,454 g · 19,195 AND · GD 111 · AD 51"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: fully masked HQC including the decoder (Goy et al., ePrint 2025/1344), masked hardware HQC (Buschkowski, Höher and Güneysu, ePrint 2026/2509), constant-round MPC decoding for threshold HQC (Giorgi, Laguillaumie, Ottow and Vergnaud, ePrint 2026/946) and the CEDAR RS-RM hardware decoder (ePrint 2026/764) work at the algorithm, masked-hardware or protocol level; none publishes a gate-level AND/XOR netlist with AND count and AND-depth for the duplicated RM(1, 7) decoder or encoder. The Bristol Fashion, ABY and NIST circuit sets have no HQC circuits. Context only.",
+     "source": "https://eprint.iacr.org/2026/946",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 17 gate lists at commit 554fbc8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: GF(2^8)/0x11D multiply, inverse, divide (b = 0 → 0), x^3, x^5 and zero test checked on every input (65,536 or 256 vectors); multiply-accumulate on 65,536 (a, b) pairs with random c; Estrin evaluation c0 + c1·x + c2·x^2 + c3·x^3 on 4,096 random vectors; RM(1, 7) encoder on all 256 messages; each RM(1, 7) decoder on 576 to 1,152 vectors (codewords with 15%, 35% and 45% bit noise per copy, random words, and exact two-codeword ties) against a reference fast Hadamard transform with T[0] −= 64m and smaller-k tie-break; 0 mismatches. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked"
+   },
+   "doi": "10.5281/zenodo.25113421"
+  },
+  {
+   "id": "hqc-rm17-decode-m5",
+   "kind": "circuit",
+   "family": "hqc",
+   "release": "hqc-pqc-boolean-circuits",
+   "commit": "554fbc8b0bfa7ef22498e2dbc09925e1654cf6cb",
+   "target": "HQC-192 / HQC-256 duplicated RM(1, 7) decoder [640, 8, 320], m = 5 (640 in → 8)",
+   "ours": "46,386 gates · 10,464 AND · GD 237",
+   "points": [
+    "46,386 g · 10,464 AND · GD 237 · AD 79",
+    "56,415 g · 23,560 AND · GD 128 · AD 59"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: fully masked HQC including the decoder (Goy et al., ePrint 2025/1344), masked hardware HQC (Buschkowski, Höher and Güneysu, ePrint 2026/2509), constant-round MPC decoding for threshold HQC (Giorgi, Laguillaumie, Ottow and Vergnaud, ePrint 2026/946) and the CEDAR RS-RM hardware decoder (ePrint 2026/764) work at the algorithm, masked-hardware or protocol level; none publishes a gate-level AND/XOR netlist with AND count and AND-depth for the duplicated RM(1, 7) decoder or encoder. The Bristol Fashion, ABY and NIST circuit sets have no HQC circuits. Context only.",
+     "source": "https://eprint.iacr.org/2026/946",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 17 gate lists at commit 554fbc8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: GF(2^8)/0x11D multiply, inverse, divide (b = 0 → 0), x^3, x^5 and zero test checked on every input (65,536 or 256 vectors); multiply-accumulate on 65,536 (a, b) pairs with random c; Estrin evaluation c0 + c1·x + c2·x^2 + c3·x^3 on 4,096 random vectors; RM(1, 7) encoder on all 256 messages; each RM(1, 7) decoder on 576 to 1,152 vectors (codewords with 15%, 35% and 45% bit noise per copy, random words, and exact two-codeword ties) against a reference fast Hadamard transform with T[0] −= 64m and smaller-k tie-break; 0 mismatches. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked"
+   },
+   "doi": "10.5281/zenodo.25113421"
   },
   {
    "id": "aes-sbox-sel",
