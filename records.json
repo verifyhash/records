@@ -197,6 +197,15 @@
    "page": null
   },
   {
+   "id": "fndsa",
+   "title": "FN-DSA / FALCON (FIPS 206) arithmetic circuits (mod q = 12289)",
+   "kind": "circuit",
+   "intro": "FALCON / NIST FIPS 206 FN-DSA halving, centering, squared-norm, modular-arithmetic and NTT / inverse-NTT butterfly primitives for q = 12289 = 3 · 2^12 + 1 as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates, two profiles per target (fewest AND gates, lowest AND-depth). LSB-first bit order, centered output in two's complement. Gates · AND gates · gate depth · AND-depth.",
+   "release": "fn-dsa-arithmetic-boolean-circuits",
+   "doi": "10.5281/zenodo.25109976",
+   "page": null
+  },
+  {
    "id": "fp32",
    "title": "IEEE-754 binary32 (FP32) floating-point circuits",
    "kind": "circuit",
@@ -3425,6 +3434,246 @@
    "doi": "10.5281/zenodo.25109096"
   },
   {
+   "id": "fndsa-half-modq",
+   "kind": "circuit",
+   "family": "fndsa",
+   "release": "fn-dsa-arithmetic-boolean-circuits",
+   "commit": "ba301b87dbe543882b59ba6d57a39c42d92eaee1",
+   "target": "FN-DSA halving (x / 2) mod 12289 (14 in → 14 bits)",
+   "ours": "52 gates · 13 AND · GD 37",
+   "points": [
+    "52 g · 13 AND · GD 37 · AD 13",
+    "44 g · 26 AND · GD 7 · AD 5"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 18 gate lists: exhaustive over all 12,289 elements of Z_q for HalfModQ, CenteredModQ, SignNormSq and ModSqr, boundary grid plus 30,000 random vectors in [0, 12288] for modular add / sub / mul and the Cooley-Tukey / Gentleman-Sande butterflies; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109976"
+  },
+  {
+   "id": "fndsa-centered-modq",
+   "kind": "circuit",
+   "family": "fndsa",
+   "release": "fn-dsa-arithmetic-boolean-circuits",
+   "commit": "ba301b87dbe543882b59ba6d57a39c42d92eaee1",
+   "target": "FN-DSA centered reduction x mod± 12289 into [−6144, 6144] (14 in → 14 bits)",
+   "ours": "98 gates · 28 AND · GD 42",
+   "points": [
+    "98 g · 28 AND · GD 42 · AD 14",
+    "136 g · 46 AND · GD 14 · AD 5"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 18 gate lists: exhaustive over all 12,289 elements of Z_q for HalfModQ, CenteredModQ, SignNormSq and ModSqr, boundary grid plus 30,000 random vectors in [0, 12288] for modular add / sub / mul and the Cooley-Tukey / Gentleman-Sande butterflies; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109976"
+  },
+  {
+   "id": "fndsa-sign-norm-sq",
+   "kind": "circuit",
+   "family": "fndsa",
+   "release": "fn-dsa-arithmetic-boolean-circuits",
+   "commit": "ba301b87dbe543882b59ba6d57a39c42d92eaee1",
+   "target": "FN-DSA squared centered norm (x mod± 12289)^2 (14 in → 26 bits)",
+   "ours": "611 gates · 212 AND · GD 111",
+   "points": [
+    "611 g · 212 AND · GD 111 · AD 37",
+    "710 g · 291 AND · GD 35 · AD 15"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 18 gate lists: exhaustive over all 12,289 elements of Z_q for HalfModQ, CenteredModQ, SignNormSq and ModSqr, boundary grid plus 30,000 random vectors in [0, 12288] for modular add / sub / mul and the Cooley-Tukey / Gentleman-Sande butterflies; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109976"
+  },
+  {
+   "id": "fndsa-modsqr",
+   "kind": "circuit",
+   "family": "fndsa",
+   "release": "fn-dsa-arithmetic-boolean-circuits",
+   "commit": "ba301b87dbe543882b59ba6d57a39c42d92eaee1",
+   "target": "Modular squaring x^2 mod 12289 (14 in)",
+   "ours": "1,217 gates · 362 AND · GD 215",
+   "points": [
+    "1,217 g · 362 AND · GD 215 · AD 72",
+    "2,333 g · 701 AND · GD 54 · AD 22"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: masked FALCON floor and floating-point gadgets (Berthet, Paillet, Tavernier, Bossuet, Colombier, IACR CiC 1(4) 2024, ePrint 2024/709) and generic bitsliced / Boolean-masked modular-addition gadgets (Bronchain & Cassiers, TCHES 2022, ePrint 2022/158); gadget algorithms with cost in the masking order, no AND count or AND-depth for mod-12289 primitives given. Context only.",
+     "source": "https://eprint.iacr.org/2024/709",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 18 gate lists: exhaustive over all 12,289 elements of Z_q for HalfModQ, CenteredModQ, SignNormSq and ModSqr, boundary grid plus 30,000 random vectors in [0, 12288] for modular add / sub / mul and the Cooley-Tukey / Gentleman-Sande butterflies; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109976"
+  },
+  {
+   "id": "fndsa-modadd",
+   "kind": "circuit",
+   "family": "fndsa",
+   "release": "fn-dsa-arithmetic-boolean-circuits",
+   "commit": "ba301b87dbe543882b59ba6d57a39c42d92eaee1",
+   "target": "Modular addition (a + b) mod 12289 (28 in)",
+   "ours": "162 gates · 41 AND · GD 47",
+   "points": [
+    "162 g · 41 AND · GD 47 · AD 16",
+    "271 g · 110 AND · GD 14 · AD 6"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: masked FALCON floor and floating-point gadgets (Berthet, Paillet, Tavernier, Bossuet, Colombier, IACR CiC 1(4) 2024, ePrint 2024/709) and generic bitsliced / Boolean-masked modular-addition gadgets (Bronchain & Cassiers, TCHES 2022, ePrint 2022/158); gadget algorithms with cost in the masking order, no AND count or AND-depth for mod-12289 primitives given. Context only.",
+     "source": "https://eprint.iacr.org/2024/709",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 18 gate lists: exhaustive over all 12,289 elements of Z_q for HalfModQ, CenteredModQ, SignNormSq and ModSqr, boundary grid plus 30,000 random vectors in [0, 12288] for modular add / sub / mul and the Cooley-Tukey / Gentleman-Sande butterflies; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109976"
+  },
+  {
+   "id": "fndsa-modsub",
+   "kind": "circuit",
+   "family": "fndsa",
+   "release": "fn-dsa-arithmetic-boolean-circuits",
+   "commit": "ba301b87dbe543882b59ba6d57a39c42d92eaee1",
+   "target": "Modular subtraction (a − b) mod 12289 (28 in)",
+   "ours": "159 gates · 39 AND · GD 44",
+   "points": [
+    "159 g · 39 AND · GD 44 · AD 15",
+    "269 g · 102 AND · GD 15 · AD 6"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: masked FALCON floor and floating-point gadgets (Berthet, Paillet, Tavernier, Bossuet, Colombier, IACR CiC 1(4) 2024, ePrint 2024/709) and generic bitsliced / Boolean-masked modular-addition gadgets (Bronchain & Cassiers, TCHES 2022, ePrint 2022/158); gadget algorithms with cost in the masking order, no AND count or AND-depth for mod-12289 primitives given. Context only.",
+     "source": "https://eprint.iacr.org/2024/709",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 18 gate lists: exhaustive over all 12,289 elements of Z_q for HalfModQ, CenteredModQ, SignNormSq and ModSqr, boundary grid plus 30,000 random vectors in [0, 12288] for modular add / sub / mul and the Cooley-Tukey / Gentleman-Sande butterflies; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109976"
+  },
+  {
+   "id": "fndsa-modmul",
+   "kind": "circuit",
+   "family": "fndsa",
+   "release": "fn-dsa-arithmetic-boolean-circuits",
+   "commit": "ba301b87dbe543882b59ba6d57a39c42d92eaee1",
+   "target": "Modular multiplication (a · b) mod 12289 (28 in)",
+   "ours": "1,824 gates · 548 AND · GD 221",
+   "points": [
+    "1,824 g · 548 AND · GD 221 · AD 73",
+    "3,514 g · 1,035 AND · GD 61 · AD 26"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: masked FALCON floor and floating-point gadgets (Berthet, Paillet, Tavernier, Bossuet, Colombier, IACR CiC 1(4) 2024, ePrint 2024/709) and generic bitsliced / Boolean-masked modular-addition gadgets (Bronchain & Cassiers, TCHES 2022, ePrint 2022/158); gadget algorithms with cost in the masking order, no AND count or AND-depth for mod-12289 primitives given. Context only.",
+     "source": "https://eprint.iacr.org/2024/709",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 18 gate lists: exhaustive over all 12,289 elements of Z_q for HalfModQ, CenteredModQ, SignNormSq and ModSqr, boundary grid plus 30,000 random vectors in [0, 12288] for modular add / sub / mul and the Cooley-Tukey / Gentleman-Sande butterflies; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109976"
+  },
+  {
+   "id": "fndsa-ntt-ct",
+   "kind": "circuit",
+   "family": "fndsa",
+   "release": "fn-dsa-arithmetic-boolean-circuits",
+   "commit": "ba301b87dbe543882b59ba6d57a39c42d92eaee1",
+   "target": "Cooley–Tukey NTT butterfly (a ± z·b) mod 12289 (42 in)",
+   "ours": "2,156 gates · 627 AND · GD 267",
+   "points": [
+    "2,156 g · 627 AND · GD 267 · AD 88",
+    "4,044 g · 1,261 AND · GD 76 · AD 32"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: masked FALCON floor and floating-point gadgets (Berthet, Paillet, Tavernier, Bossuet, Colombier, IACR CiC 1(4) 2024, ePrint 2024/709) and generic bitsliced / Boolean-masked modular-addition gadgets (Bronchain & Cassiers, TCHES 2022, ePrint 2022/158); gadget algorithms with cost in the masking order, no AND count or AND-depth for mod-12289 primitives given. Context only.",
+     "source": "https://eprint.iacr.org/2024/709",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 18 gate lists: exhaustive over all 12,289 elements of Z_q for HalfModQ, CenteredModQ, SignNormSq and ModSqr, boundary grid plus 30,000 random vectors in [0, 12288] for modular add / sub / mul and the Cooley-Tukey / Gentleman-Sande butterflies; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109976"
+  },
+  {
+   "id": "fndsa-ntt-gs",
+   "kind": "circuit",
+   "family": "fndsa",
+   "release": "fn-dsa-arithmetic-boolean-circuits",
+   "commit": "ba301b87dbe543882b59ba6d57a39c42d92eaee1",
+   "target": "Gentleman–Sande inverse NTT butterfly ((a + b)/2, ((a − b)/2)·z) mod 12289 (42 in)",
+   "ours": "2,238 gates · 653 AND · GD 276",
+   "points": [
+    "2,238 g · 653 AND · GD 276 · AD 89",
+    "4,106 g · 1,286 AND · GD 82 · AD 37"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: masked FALCON floor and floating-point gadgets (Berthet, Paillet, Tavernier, Bossuet, Colombier, IACR CiC 1(4) 2024, ePrint 2024/709) and generic bitsliced / Boolean-masked modular-addition gadgets (Bronchain & Cassiers, TCHES 2022, ePrint 2022/158); gadget algorithms with cost in the masking order, no AND count or AND-depth for mod-12289 primitives given. Context only.",
+     "source": "https://eprint.iacr.org/2024/709",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 18 gate lists: exhaustive over all 12,289 elements of Z_q for HalfModQ, CenteredModQ, SignNormSq and ModSqr, boundary grid plus 30,000 random vectors in [0, 12288] for modular add / sub / mul and the Cooley-Tukey / Gentleman-Sande butterflies; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109976"
+  },
+  {
    "id": "fp32-eq",
    "kind": "circuit",
    "family": "fp32",
@@ -4727,6 +4976,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "FN-DSA / FALCON (FIPS 206, q = 12289): first published zero-NOT Boolean circuits, 18 circuits for 9 targets: halving mod q in 13 AND (or AND-depth 5), centered reduction in 28 AND (or AND-depth 5), squared centered norm in 212 AND (or AND-depth 15), modular squaring in 362 AND (or AND-depth 22), modular add / sub in 41 / 39 AND (AND-depth 6), modular multiplication in 548 AND (or AND-depth 26 at 1,035 AND) and the Cooley–Tukey / Gentleman–Sande butterflies in 627 / 653 AND (or AND-depth 32 / 37).",
+   "link": "/research/#fndsa"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
