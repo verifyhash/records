@@ -459,6 +459,15 @@
    "page": null
   },
   {
+   "id": "linear-codes-gf4",
+   "title": "Linear error-correcting codes over GF(4) of dimension 10",
+   "kind": "code",
+   "intro": "Linear [n, 10, d]_4 codes over GF(4) = GF(2)[w]/(w^2 + w + 1), given as explicit 10 × n generator matrices. The parent [205, 10, 136]_4 is a 5-block projective irreducible quasi-twisted code (block length 41, built from a primitive linear recurrence of projective period (4^10 − 1)/3 = 349,525) that is Hermitian self-orthogonal and 4-divisible (A_137 = A_138 = A_139 = 0); it ties the codetables.de entry and is not claimed. [211, 10, 140]_4 adds 6 columns to it, and [210, 10, 139]_4 is [211, 10, 140]_4 punctured in its last coordinate. The minimum distance d and the number A_d of nonzero minimum-weight codewords were checked exhaustively over all 4^10 − 1 = 1,048,575 nonzero codewords. Compared with the lower bounds in Markus Grassl's codetables.de. Neither code is claimed optimal; both stay below the codetables.de upper bound 150. Length n · dimension k · minimum distance d (higher d is better).",
+   "release": "record-linear-codes-gf4-k10",
+   "doi": "10.5281/zenodo.25129895",
+   "page": null
+  },
+  {
    "id": "gf2m-rs",
    "title": "Polynomial-basis binary-field multipliers: GF(2^8)/0x11D (Reed–Solomon), GF(2^14), GF(2^15), GF(2^16)",
    "kind": "circuit",
@@ -10868,6 +10877,80 @@
     "by": "Grassl, codetables.de",
     "note": "upper bound 37",
     "src": "https://www.codetables.de/BKLC/BKLC.php?q=5&n=54&k=9"
+   }
+  },
+  {
+   "id": "gf4-n211-k10",
+   "kind": "linear-code",
+   "family": "linear-codes-gf4",
+   "release": "record-linear-codes-gf4-k10",
+   "commit": "872417dc5c5096192ae6d3b4444be0e03481d414",
+   "target": "[211, 10]_4 linear code over GF(4)",
+   "ours": "[211, 10, 140]_4",
+   "points": [
+    "[211, 10, 140]_4 · A_140 = 2,352 · all 1,048,575 nonzero codewords checked · [205, 10, 136]_4 parent (5-block quasi-twisted, m = 41) plus 6 columns"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [211, 10]_4 bounds 139..150 (best known code [211, 10, 139]_4, punctured [255, 10, 176]_4 BCH code)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=211&k=10",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 140 is one above the codetables.de lower bound 139 and below its upper bound 150",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent exhaustive evaluator (written from the GF(4) definition, sharing no code with the release) run on the three generator-matrix files at commit 872417d (= tag v1.0.0), one code at a time: all 4^10 − 1 = 1,048,575 nonzero codewords enumerated; no zero-weight codeword (rank 10), and d and A_d matched the release README and codes/index.json for all three codes ([205, 10, 136]_4 A_136 = 2,706 with A_137..A_139 = 0; [210, 10, 139]_4 A_139 = 1,140; [211, 10, 140]_4 A_140 = 2,352); the [210, 10]_4 matrix equals the first 210 columns of the [211, 10]_4 matrix. SHA256SUMS matched (all 15 files OK); Zenodo DOI 10.5281/zenodo.25129895 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds fetched live for n = 205, 210, 211, k = 10, q = 4. The bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25129895",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 139,
+    "after": 140,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 150",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=211&k=10"
+   }
+  },
+  {
+   "id": "gf4-n210-k10",
+   "kind": "linear-code",
+   "family": "linear-codes-gf4",
+   "release": "record-linear-codes-gf4-k10",
+   "commit": "872417dc5c5096192ae6d3b4444be0e03481d414",
+   "target": "[210, 10]_4 linear code over GF(4)",
+   "ours": "[210, 10, 139]_4",
+   "points": [
+    "[210, 10, 139]_4 · A_139 = 1,140 · all 1,048,575 nonzero codewords checked · [211, 10, 140]_4 punctured in 1 coordinate"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [210, 10]_4 bounds 138..150 (best known code [210, 10, 138]_4, punctured [255, 10, 176]_4 BCH code)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=210&k=10",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 139 is one above the codetables.de lower bound 138 and below its upper bound 150",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent exhaustive evaluator (written from the GF(4) definition, sharing no code with the release) run on the three generator-matrix files at commit 872417d (= tag v1.0.0), one code at a time: all 4^10 − 1 = 1,048,575 nonzero codewords enumerated; no zero-weight codeword (rank 10), and d and A_d matched the release README and codes/index.json for all three codes ([205, 10, 136]_4 A_136 = 2,706 with A_137..A_139 = 0; [210, 10, 139]_4 A_139 = 1,140; [211, 10, 140]_4 A_140 = 2,352); the [210, 10]_4 matrix equals the first 210 columns of the [211, 10]_4 matrix. SHA256SUMS matched (all 15 files OK); Zenodo DOI 10.5281/zenodo.25129895 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds fetched live for n = 205, 210, 211, k = 10, q = 4. The bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25129895",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 138,
+    "after": 139,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 150",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=210&k=10"
    }
   },
   {
