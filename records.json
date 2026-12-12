@@ -206,6 +206,15 @@
    "page": null
   },
   {
+   "id": "zkstark",
+   "title": "ZK-STARK prime-field arithmetic circuits (Mersenne-31, BabyBear, KoalaBear, Goldilocks)",
+   "kind": "circuit",
+   "intro": "Canonical modular addition, subtraction, squaring and multiplication over the ZK-STARK / zkVM prime fields Mersenne-31 (2^31 − 1), BabyBear (2^31 − 2^27 + 1), KoalaBear (2^31 − 2^24 + 1) and Goldilocks (2^64 − 2^32 + 1) as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates, two profiles per target (fewest AND gates, lowest AND-depth). LSB-first bit order, canonical inputs and outputs in [0, p − 1]. Gates · AND gates · gate depth · AND-depth.",
+   "release": "zk-stark-field-boolean-circuits",
+   "doi": "10.5281/zenodo.25109988",
+   "page": null
+  },
+  {
    "id": "fp32",
    "title": "IEEE-754 binary32 (FP32) floating-point circuits",
    "kind": "circuit",
@@ -3674,6 +3683,296 @@
    "doi": "10.5281/zenodo.25109976"
   },
   {
+   "id": "zkstark-m31-modadd",
+   "kind": "circuit",
+   "family": "zkstark",
+   "release": "zk-stark-field-boolean-circuits",
+   "commit": "b20d8f1b67040cf566fe62f5df5f883d7c695680",
+   "target": "Mersenne-31 modular addition a + b mod 2^31 − 1 (62 in → 31 bits)",
+   "ours": "304 gates · 91 AND · GD 187",
+   "points": [
+    "304 g · 91 AND · GD 187 · AD 65",
+    "536 g · 246 AND · GD 17 · AD 7"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: Koppermann, De Santis, Heyszl, Sigl, HOST 2017 (FPGA / VHDL multipliers for arbitrary Mersenne primes, DSP-based, no AND / XOR gate counts); generic Boolean mod-p cost estimates (ePrint 2019/1098, ~10^5 AND per multiplication for p ≈ 2^128) and XAG AND-minimisation of generic 32×32 multipliers (Testa et al., DATE 2020). No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these four fields found. Context only.",
+     "source": "https://github.com/Koppermann/mod-mul-mersenne",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists at commit b20d8f1: bitsliced evaluation of 24,900 vectors per binary 31-bit circuit, 20,070 per M31 squaring circuit and 38,496 per Goldilocks circuit (all pairs of boundary values 0, 1, 2, p − 1, p − 2, (p ± 1)/2, 2^k mod p and p − 2^k, plus 20,000 random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25109988"
+  },
+  {
+   "id": "zkstark-m31-modsub",
+   "kind": "circuit",
+   "family": "zkstark",
+   "release": "zk-stark-field-boolean-circuits",
+   "commit": "b20d8f1b67040cf566fe62f5df5f883d7c695680",
+   "target": "Mersenne-31 modular subtraction a − b mod 2^31 − 1 (62 in → 31 bits)",
+   "ours": "336 gates · 91 AND · GD 188",
+   "points": [
+    "336 g · 91 AND · GD 188 · AD 65",
+    "599 g · 246 AND · GD 18 · AD 7"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: Koppermann, De Santis, Heyszl, Sigl, HOST 2017 (FPGA / VHDL multipliers for arbitrary Mersenne primes, DSP-based, no AND / XOR gate counts); generic Boolean mod-p cost estimates (ePrint 2019/1098, ~10^5 AND per multiplication for p ≈ 2^128) and XAG AND-minimisation of generic 32×32 multipliers (Testa et al., DATE 2020). No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these four fields found. Context only.",
+     "source": "https://github.com/Koppermann/mod-mul-mersenne",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists at commit b20d8f1: bitsliced evaluation of 24,900 vectors per binary 31-bit circuit, 20,070 per M31 squaring circuit and 38,496 per Goldilocks circuit (all pairs of boundary values 0, 1, 2, p − 1, p − 2, (p ± 1)/2, 2^k mod p and p − 2^k, plus 20,000 random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25109988"
+  },
+  {
+   "id": "zkstark-m31-modsqr",
+   "kind": "circuit",
+   "family": "zkstark",
+   "release": "zk-stark-field-boolean-circuits",
+   "commit": "b20d8f1b67040cf566fe62f5df5f883d7c695680",
+   "target": "Mersenne-31 modular squaring a^2 mod 2^31 − 1 (31 in → 31 bits)",
+   "ours": "3,165 gates · 1,104 AND · GD 277",
+   "points": [
+    "3,165 g · 1,104 AND · GD 277 · AD 95",
+    "3,295 g · 1,207 AND · GD 34 · AD 13"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: Koppermann, De Santis, Heyszl, Sigl, HOST 2017 (FPGA / VHDL multipliers for arbitrary Mersenne primes, DSP-based, no AND / XOR gate counts); generic Boolean mod-p cost estimates (ePrint 2019/1098, ~10^5 AND per multiplication for p ≈ 2^128) and XAG AND-minimisation of generic 32×32 multipliers (Testa et al., DATE 2020). No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these four fields found. Context only.",
+     "source": "https://github.com/Koppermann/mod-mul-mersenne",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists at commit b20d8f1: bitsliced evaluation of 24,900 vectors per binary 31-bit circuit, 20,070 per M31 squaring circuit and 38,496 per Goldilocks circuit (all pairs of boundary values 0, 1, 2, p − 1, p − 2, (p ± 1)/2, 2^k mod p and p − 2^k, plus 20,000 random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25109988"
+  },
+  {
+   "id": "zkstark-m31-modmul",
+   "kind": "circuit",
+   "family": "zkstark",
+   "release": "zk-stark-field-boolean-circuits",
+   "commit": "b20d8f1b67040cf566fe62f5df5f883d7c695680",
+   "target": "Mersenne-31 modular multiplication a · b mod 2^31 − 1 (62 in → 31 bits)",
+   "ours": "5,504 gates · 1,825 AND · GD 283",
+   "points": [
+    "5,504 g · 1,825 AND · GD 283 · AD 96",
+    "6,116 g · 2,168 AND · GD 40 · AD 14"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: Koppermann, De Santis, Heyszl, Sigl, HOST 2017 (FPGA / VHDL multipliers for arbitrary Mersenne primes, DSP-based, no AND / XOR gate counts); generic Boolean mod-p cost estimates (ePrint 2019/1098, ~10^5 AND per multiplication for p ≈ 2^128) and XAG AND-minimisation of generic 32×32 multipliers (Testa et al., DATE 2020). No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these four fields found. Context only.",
+     "source": "https://github.com/Koppermann/mod-mul-mersenne",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists at commit b20d8f1: bitsliced evaluation of 24,900 vectors per binary 31-bit circuit, 20,070 per M31 squaring circuit and 38,496 per Goldilocks circuit (all pairs of boundary values 0, 1, 2, p − 1, p − 2, (p ± 1)/2, 2^k mod p and p − 2^k, plus 20,000 random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25109988"
+  },
+  {
+   "id": "zkstark-babybear-modadd",
+   "kind": "circuit",
+   "family": "zkstark",
+   "release": "zk-stark-field-boolean-circuits",
+   "commit": "b20d8f1b67040cf566fe62f5df5f883d7c695680",
+   "target": "BabyBear modular addition a + b mod 2^31 − 2^27 + 1 (62 in → 31 bits)",
+   "ours": "364 gates · 92 AND · GD 98",
+   "points": [
+    "364 g · 92 AND · GD 98 · AD 33",
+    "731 g · 324 AND · GD 16 · AD 7"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: Koppermann, De Santis, Heyszl, Sigl, HOST 2017 (FPGA / VHDL multipliers for arbitrary Mersenne primes, DSP-based, no AND / XOR gate counts); generic Boolean mod-p cost estimates (ePrint 2019/1098, ~10^5 AND per multiplication for p ≈ 2^128) and XAG AND-minimisation of generic 32×32 multipliers (Testa et al., DATE 2020). No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these four fields found. Context only.",
+     "source": "https://github.com/Koppermann/mod-mul-mersenne",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists at commit b20d8f1: bitsliced evaluation of 24,900 vectors per binary 31-bit circuit, 20,070 per M31 squaring circuit and 38,496 per Goldilocks circuit (all pairs of boundary values 0, 1, 2, p − 1, p − 2, (p ± 1)/2, 2^k mod p and p − 2^k, plus 20,000 random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25109988"
+  },
+  {
+   "id": "zkstark-babybear-modmul",
+   "kind": "circuit",
+   "family": "zkstark",
+   "release": "zk-stark-field-boolean-circuits",
+   "commit": "b20d8f1b67040cf566fe62f5df5f883d7c695680",
+   "target": "BabyBear modular multiplication a · b mod 2^31 − 2^27 + 1 (62 in → 31 bits)",
+   "ours": "6,813 gates · 2,097 AND · GD 476",
+   "points": [
+    "6,813 g · 2,097 AND · GD 476 · AD 155",
+    "14,915 g · 4,139 AND · GD 72 · AD 29"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: Koppermann, De Santis, Heyszl, Sigl, HOST 2017 (FPGA / VHDL multipliers for arbitrary Mersenne primes, DSP-based, no AND / XOR gate counts); generic Boolean mod-p cost estimates (ePrint 2019/1098, ~10^5 AND per multiplication for p ≈ 2^128) and XAG AND-minimisation of generic 32×32 multipliers (Testa et al., DATE 2020). No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these four fields found. Context only.",
+     "source": "https://github.com/Koppermann/mod-mul-mersenne",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists at commit b20d8f1: bitsliced evaluation of 24,900 vectors per binary 31-bit circuit, 20,070 per M31 squaring circuit and 38,496 per Goldilocks circuit (all pairs of boundary values 0, 1, 2, p − 1, p − 2, (p ± 1)/2, 2^k mod p and p − 2^k, plus 20,000 random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25109988"
+  },
+  {
+   "id": "zkstark-koalabear-modadd",
+   "kind": "circuit",
+   "family": "zkstark",
+   "release": "zk-stark-field-boolean-circuits",
+   "commit": "b20d8f1b67040cf566fe62f5df5f883d7c695680",
+   "target": "KoalaBear modular addition a + b mod 2^31 − 2^24 + 1 (62 in → 31 bits)",
+   "ours": "361 gates · 92 AND · GD 98",
+   "points": [
+    "361 g · 92 AND · GD 98 · AD 33",
+    "720 g · 322 AND · GD 16 · AD 7"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: Koppermann, De Santis, Heyszl, Sigl, HOST 2017 (FPGA / VHDL multipliers for arbitrary Mersenne primes, DSP-based, no AND / XOR gate counts); generic Boolean mod-p cost estimates (ePrint 2019/1098, ~10^5 AND per multiplication for p ≈ 2^128) and XAG AND-minimisation of generic 32×32 multipliers (Testa et al., DATE 2020). No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these four fields found. Context only.",
+     "source": "https://github.com/Koppermann/mod-mul-mersenne",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists at commit b20d8f1: bitsliced evaluation of 24,900 vectors per binary 31-bit circuit, 20,070 per M31 squaring circuit and 38,496 per Goldilocks circuit (all pairs of boundary values 0, 1, 2, p − 1, p − 2, (p ± 1)/2, 2^k mod p and p − 2^k, plus 20,000 random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25109988"
+  },
+  {
+   "id": "zkstark-koalabear-modmul",
+   "kind": "circuit",
+   "family": "zkstark",
+   "release": "zk-stark-field-boolean-circuits",
+   "commit": "b20d8f1b67040cf566fe62f5df5f883d7c695680",
+   "target": "KoalaBear modular multiplication a · b mod 2^31 − 2^24 + 1 (62 in → 31 bits)",
+   "ours": "6,603 gates · 2,052 AND · GD 474",
+   "points": [
+    "6,603 g · 2,052 AND · GD 474 · AD 155",
+    "12,444 g · 3,612 AND · GD 69 · AD 28"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: Koppermann, De Santis, Heyszl, Sigl, HOST 2017 (FPGA / VHDL multipliers for arbitrary Mersenne primes, DSP-based, no AND / XOR gate counts); generic Boolean mod-p cost estimates (ePrint 2019/1098, ~10^5 AND per multiplication for p ≈ 2^128) and XAG AND-minimisation of generic 32×32 multipliers (Testa et al., DATE 2020). No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these four fields found. Context only.",
+     "source": "https://github.com/Koppermann/mod-mul-mersenne",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists at commit b20d8f1: bitsliced evaluation of 24,900 vectors per binary 31-bit circuit, 20,070 per M31 squaring circuit and 38,496 per Goldilocks circuit (all pairs of boundary values 0, 1, 2, p − 1, p − 2, (p ± 1)/2, 2^k mod p and p − 2^k, plus 20,000 random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25109988"
+  },
+  {
+   "id": "zkstark-goldilocks-modadd",
+   "kind": "circuit",
+   "family": "zkstark",
+   "release": "zk-stark-field-boolean-circuits",
+   "commit": "b20d8f1b67040cf566fe62f5df5f883d7c695680",
+   "target": "Goldilocks modular addition a + b mod 2^64 − 2^32 + 1 (128 in → 64 bits)",
+   "ours": "732 gates · 191 AND · GD 197",
+   "points": [
+    "732 g · 191 AND · GD 197 · AD 66",
+    "1,657 g · 806 AND · GD 19 · AD 9"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: Koppermann, De Santis, Heyszl, Sigl, HOST 2017 (FPGA / VHDL multipliers for arbitrary Mersenne primes, DSP-based, no AND / XOR gate counts); generic Boolean mod-p cost estimates (ePrint 2019/1098, ~10^5 AND per multiplication for p ≈ 2^128) and XAG AND-minimisation of generic 32×32 multipliers (Testa et al., DATE 2020). No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these four fields found. Context only.",
+     "source": "https://github.com/Koppermann/mod-mul-mersenne",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists at commit b20d8f1: bitsliced evaluation of 24,900 vectors per binary 31-bit circuit, 20,070 per M31 squaring circuit and 38,496 per Goldilocks circuit (all pairs of boundary values 0, 1, 2, p − 1, p − 2, (p ± 1)/2, 2^k mod p and p − 2^k, plus 20,000 random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25109988"
+  },
+  {
+   "id": "zkstark-goldilocks-modmul",
+   "kind": "circuit",
+   "family": "zkstark",
+   "release": "zk-stark-field-boolean-circuits",
+   "commit": "b20d8f1b67040cf566fe62f5df5f883d7c695680",
+   "target": "Goldilocks modular multiplication a · b mod 2^64 − 2^32 + 1 (128 in → 64 bits)",
+   "ours": "19,737 gates · 6,220 AND · GD 688",
+   "points": [
+    "19,737 g · 6,220 AND · GD 688 · AD 227",
+    "35,646 g · 11,058 AND · GD 65 · AD 28"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: Koppermann, De Santis, Heyszl, Sigl, HOST 2017 (FPGA / VHDL multipliers for arbitrary Mersenne primes, DSP-based, no AND / XOR gate counts); generic Boolean mod-p cost estimates (ePrint 2019/1098, ~10^5 AND per multiplication for p ≈ 2^128) and XAG AND-minimisation of generic 32×32 multipliers (Testa et al., DATE 2020). No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these four fields found. Context only.",
+     "source": "https://github.com/Koppermann/mod-mul-mersenne",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists at commit b20d8f1: bitsliced evaluation of 24,900 vectors per binary 31-bit circuit, 20,070 per M31 squaring circuit and 38,496 per Goldilocks circuit (all pairs of boundary values 0, 1, 2, p − 1, p − 2, (p ± 1)/2, 2^k mod p and p − 2^k, plus 20,000 random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25109988"
+  },
+  {
    "id": "fp32-eq",
    "kind": "circuit",
    "family": "fp32",
@@ -4976,6 +5275,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "ZK-STARK prime fields (Mersenne-31, BabyBear, KoalaBear, Goldilocks): first published zero-NOT Boolean circuits, 20 circuits for 10 targets: M31 modular add / sub in 91 AND (or AND-depth 7), squaring in 1,104 AND (or AND-depth 13) and multiplication in 1,825 AND (or AND-depth 14); BabyBear / KoalaBear add in 92 AND (AND-depth 7) and multiplication in 2,097 / 2,052 AND (or AND-depth 29 / 28); Goldilocks add in 191 AND (or AND-depth 9) and multiplication in 6,220 AND (or AND-depth 28, gate depth 65).",
+   "link": "/research/#zkstark"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
