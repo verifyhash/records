@@ -13,7 +13,8 @@
   "The daily check covers additionchains.com. A change is shown as 'being verified' until we re-run the verifier; only then is this file updated.",
   "We can be wrong: a better result may exist that we did not find, and our own counts can contain mistakes. Held means best we know of on the date shown. Corrections: https://github.com/verifyhash/records/issues or research@verifyhash.com.",
   "Others only: rows listed at additionchains.com that we track but have no chain for. Shown for completeness, not counted as ours.",
-  "Public elsewhere: a shorter chain we found published outside additionchains.com (e.g. an open pull request). Our chain may still be the listed one there; the row names the holder of the shorter chain and is not counted as ours."
+  "Public elsewhere: a shorter chain we found published outside additionchains.com (e.g. an open pull request). Our chain may still be the listed one there; the row names the holder of the shorter chain and is not counted as ours.",
+  "Linear codes: held by VerifyHash when our minimum distance d is higher than the lower bound listed at codetables.de (Markus Grassl) and than every other published code with the same length, dimension and field that we found. Codes that only match a published code are not counted."
  ],
  "families": [
   {
@@ -401,6 +402,15 @@
    "intro": "Daemen, Hoffert, Van Assche and Van Keer's Xoodoo 384-bit permutation (ToSC 2018; the core of the NIST lightweight-cryptography finalist Xoodyak and of Xoofff) as flat circuits over {AND, XOR, XNOR}, no NOT gates, no constant-1 wire, no dead gates. Xoodoo[12] and Xoodoo[6] take the 384-bit state with the round constants folded into XOR/XNOR polarities at no gate cost; every circuit keeps the 3 AND per χ column (4,608 AND for 12 rounds, 2,304 for 6). Profiles from fewest gates (a 7-gate χ with complemented inputs, AND-depth 2 per round) through fewest gates at AND-depth 1 per round to lowest gate depth (a depth-3 θ). Little-endian, LSB-first byte order, as in XKCP. Xoodoo[12] is compared against Mandal's published CBMC-GC circuit; no gate-level Xoodoo[6] circuit was found, so it is first published. Gates · AND gates · gate depth · AND-depth.",
    "release": "xoodoo-boolean-circuits",
    "doi": "10.5281/zenodo.25116430",
+   "page": null
+  },
+  {
+   "id": "linear-codes",
+   "title": "Linear error-correcting codes over GF(8) and GF(9)",
+   "kind": "code",
+   "intro": "Linear [n, k, d]_q codes with k = 8 over GF(8) = GF(2)[w]/(w^3 + w + 1) and GF(9) = GF(3)[t]/(t^2 + 1), given as explicit 8 × n generator matrices built from a projective irreducible quasi-twisted base of length 17p plus extra projective columns. The minimum distance d and the number A_d of nonzero minimum-weight codewords were checked exhaustively over all q^8 − 1 nonzero codewords. Compared with the lower bounds in Markus Grassl's codetables.de and with S. Cochinescu, arXiv:2611.14433v2 (Nov 2026). None of the codes is claimed optimal; each stays below the codetables.de upper bound. Length n · dimension k · minimum distance d (higher d is better).",
+   "release": "record-linear-codes-gf8-gf9",
+   "doi": "10.5281/zenodo.25116500",
    "page": null
   },
   {
@@ -9375,6 +9385,172 @@
    "doi": "10.5281/zenodo.25116430"
   },
   {
+   "id": "gf8-n86-k8",
+   "kind": "linear-code",
+   "family": "linear-codes",
+   "release": "record-linear-codes-gf8-gf9",
+   "commit": "fd83d6e9fabd00128f3c3b65c7b4726f64393749",
+   "target": "[86, 8]_8 linear code over GF(8)",
+   "ours": "[86, 8, 63]_8",
+   "points": [
+    "[86, 8, 63]_8 · A_63 = 1,785 · all 16,777,215 nonzero codewords checked"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [86, 8]_8 bounds 62..69 (best known code [86, 8, 62]_8)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=8&n=86&k=8",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "S. Cochinescu, arXiv:2611.14433v2 (Nov 2026): Table 1, Corollary 2 and the list of derived codes give no [86, 8]_8 code above the codetables.de bound (its GF(8) k = 8 codes are [94..97, 8, 69..72]_8; puncturing [97, 8, 72]_8 to n = 86 gives only d = 61)",
+     "source": "https://arxiv.org/abs/2611.14433",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 63 is one above the codetables.de lower bound 62 and below its upper bound 69",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent exhaustive evaluator (written from the field definitions, sharing no code with the release) run on the generator-matrix files at commit fd83d6e (= tag v1.0.0), one code at a time: every projective codeword enumerated (2,396,745 over GF(8), 5,380,840 over GF(9)); no zero-weight codeword (rank 8), and d and A_d matched codes/index.json for all six codes. SHA256SUMS matched; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds fetched live; arXiv:2611.14433v2 Table 1 and Corollary 2 read"
+   },
+   "doi": "10.5281/zenodo.25116500",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 62,
+    "after": 63,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 69",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=8&n=86&k=8"
+   }
+  },
+  {
+   "id": "gf8-n107-k8",
+   "kind": "linear-code",
+   "family": "linear-codes",
+   "release": "record-linear-codes-gf8-gf9",
+   "commit": "fd83d6e9fabd00128f3c3b65c7b4726f64393749",
+   "target": "[107, 8]_8 linear code over GF(8)",
+   "ours": "[107, 8, 80]_8",
+   "points": [
+    "[107, 8, 80]_8 · A_80 = 1,344 · all 16,777,215 nonzero codewords checked"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [107, 8]_8 bounds 79..88 (best known code [107, 8, 79]_8)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=8&n=107&k=8",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "S. Cochinescu, arXiv:2611.14433v2 (Nov 2026): Table 1, Corollary 2 and the list of derived codes give no [107, 8]_8 code above the codetables.de bound (its GF(8) k = 8 codes are [94..97, 8, 69..72]_8; puncturing [97, 8, 72]_8 to n = 86 gives only d = 61)",
+     "source": "https://arxiv.org/abs/2611.14433",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 80 is one above the codetables.de lower bound 79 and below its upper bound 88",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent exhaustive evaluator (written from the field definitions, sharing no code with the release) run on the generator-matrix files at commit fd83d6e (= tag v1.0.0), one code at a time: every projective codeword enumerated (2,396,745 over GF(8), 5,380,840 over GF(9)); no zero-weight codeword (rank 8), and d and A_d matched codes/index.json for all six codes. SHA256SUMS matched; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds fetched live; arXiv:2611.14433v2 Table 1 and Corollary 2 read"
+   },
+   "doi": "10.5281/zenodo.25116500",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 79,
+    "after": 80,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 88",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=8&n=107&k=8"
+   }
+  },
+  {
+   "id": "gf9-n110-k8",
+   "kind": "linear-code",
+   "family": "linear-codes",
+   "release": "record-linear-codes-gf8-gf9",
+   "commit": "fd83d6e9fabd00128f3c3b65c7b4726f64393749",
+   "target": "[110, 8]_9 linear code over GF(9)",
+   "ours": "[110, 8, 84]_9",
+   "points": [
+    "[110, 8, 84]_9 · A_84 = 1,984 · all 43,046,720 nonzero codewords checked"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [110, 8]_9 bounds 83..91 (best known code [110, 8, 83]_9)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=9&n=110&k=8",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "S. Cochinescu, arXiv:2611.14433v2 (Nov 2026): no k = 8 code over GF(9) (its GF(9) codes are [44, 7, 31]_9 and derived k = 6, 7 codes)",
+     "source": "https://arxiv.org/abs/2611.14433",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 84 is one above the codetables.de lower bound 83 and below its upper bound 91",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent exhaustive evaluator (written from the field definitions, sharing no code with the release) run on the generator-matrix files at commit fd83d6e (= tag v1.0.0), one code at a time: every projective codeword enumerated (2,396,745 over GF(8), 5,380,840 over GF(9)); no zero-weight codeword (rank 8), and d and A_d matched codes/index.json for all six codes. SHA256SUMS matched; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds fetched live; arXiv:2611.14433v2 Table 1 and Corollary 2 read"
+   },
+   "doi": "10.5281/zenodo.25116500",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 83,
+    "after": 84,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 91",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=9&n=110&k=8"
+   }
+  },
+  {
+   "id": "gf8-n94-96-k8",
+   "kind": "linear-code",
+   "family": "linear-codes",
+   "release": "record-linear-codes-gf8-gf9",
+   "commit": "fd83d6e9fabd00128f3c3b65c7b4726f64393749",
+   "target": "[94, 8]_8, [95, 8]_8 and [96, 8]_8 linear codes over GF(8)",
+   "ours": "[94, 8, 69]_8, [95, 8, 70]_8, [96, 8, 71]_8",
+   "points": [
+    "[94, 8, 69]_8 · A_69 = 490",
+    "[95, 8, 70]_8 · A_70 = 945",
+    "[96, 8, 71]_8 · A_71 = 1,442"
+   ],
+   "compared_with": [
+    {
+     "text": "S. Cochinescu, arXiv:2611.14433v2 (Nov 2026), Corollary 2 and Table 1: [96, 8, 71]_8, [95, 8, 70]_8 and [94, 8, 69]_8, from puncturing his [97, 8, 72]_8; published one month before ours",
+     "source": "https://arxiv.org/abs/2611.14433",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Grassl, codetables.de (2026-12-12): lower bounds 68, 69 and 70; not yet updated with Cochinescu's codes",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=8&n=96&k=8",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "not-a-record",
+   "holder": "S. Cochinescu (arXiv:2611.14433v2)",
+   "note": "Independent constructions with the same parameters as codes first published by S. Cochinescu; they are his records, not ours, and are not counted.",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent exhaustive evaluator (written from the field definitions, sharing no code with the release) run on the generator-matrix files at commit fd83d6e (= tag v1.0.0), one code at a time: every projective codeword enumerated (2,396,745 over GF(8), 5,380,840 over GF(9)); no zero-weight codeword (rank 8), and d and A_d matched codes/index.json for all six codes. SHA256SUMS matched; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds fetched live; arXiv:2611.14433v2 Table 1 and Corollary 2 read"
+   },
+   "doi": "10.5281/zenodo.25116500",
+   "headline": null
+  },
+  {
    "id": "aes-sbox-sel",
    "kind": "circuit",
    "family": "sbox",
@@ -10361,6 +10537,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "Linear codes over GF(8) and GF(9): three new codes with minimum distance one above the best known lower bound in Grassl's codetables.de, [86, 8, 63]_8 (was 62), [107, 8, 80]_8 (was 79) and [110, 8, 84]_9 (was 83), each checked over all q^8 − 1 nonzero codewords. The release also has independent constructions of [94, 8, 69]_8, [95, 8, 70]_8 and [96, 8, 71]_8; those parameters were first published by S. Cochinescu (arXiv:2611.14433, Nov 2026), so they are not counted as ours.",
+   "link": "/research/#linear-codes"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
