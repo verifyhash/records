@@ -170,6 +170,15 @@
    "page": null
   },
   {
+   "id": "sha3",
+   "title": "SHA3 and SHAKE single-block circuits",
+   "kind": "circuit",
+   "intro": "FIPS 202 SHA3-256, SHA3-512, SHAKE128 and SHAKE256 for one fixed-length, single-block message (padding folded in, only the output lanes of the last round kept) as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates. Canonical FIPS 202 bit order. Gates · AND gates · gate depth · AND-depth.",
+   "release": "sha3-shake-boolean-circuits",
+   "doi": "10.5281/zenodo.25108570",
+   "page": null
+  },
+  {
    "id": "sbox",
    "title": "S-box circuits",
    "kind": "circuit",
@@ -2737,6 +2746,151 @@
    "doi": "10.5281/zenodo.25108395"
   },
   {
+   "id": "sha3-256-in256",
+   "kind": "circuit",
+   "family": "sha3",
+   "release": "sha3-shake-boolean-circuits",
+   "commit": "f7c0e6cef4de49bd934c5adae25292f57d89502c",
+   "target": "SHA3-256, 256-bit message → 256-bit digest (single block)",
+   "ours": "169,728 gates · 37,056 AND · GD 165",
+   "points": [
+    "169,728 g · 37,056 AND · GD 165 · AD 24",
+    "212,352 g · 37,056 AND · GD 142 · AD 24"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion Keccak_f.txt (Smart et al.): unspecialized Keccak-f[1600] permutation, not a padded single-block hash; 192,086 g (38,400 AND + 115,200 XOR + 38,486 INV) · GD 193 · AD 24. Shown for scale only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/Keccak_f.txt",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 10 gate lists against hashlib (sha3_256 / sha3_512 / shake_128 / shake_256) on random messages; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25108570"
+  },
+  {
+   "id": "sha3-256-in512",
+   "kind": "circuit",
+   "family": "sha3",
+   "release": "sha3-shake-boolean-circuits",
+   "commit": "f7c0e6cef4de49bd934c5adae25292f57d89502c",
+   "target": "SHA3-256, 512-bit message → 256-bit digest (single block, 2-to-1 Merkle compression)",
+   "ours": "170,304 gates · 37,056 AND · GD 167",
+   "points": [
+    "170,304 g · 37,056 AND · GD 167 · AD 24",
+    "212,928 g · 37,056 AND · GD 143 · AD 24"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion Keccak_f.txt (Smart et al.): unspecialized Keccak-f[1600] permutation, not a padded single-block hash; 192,086 g (38,400 AND + 115,200 XOR + 38,486 INV) · GD 193 · AD 24. Shown for scale only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/Keccak_f.txt",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 10 gate lists against hashlib (sha3_256 / sha3_512 / shake_128 / shake_256) on random messages; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25108570"
+  },
+  {
+   "id": "sha3-512-in512",
+   "kind": "circuit",
+   "family": "sha3",
+   "release": "sha3-shake-boolean-circuits",
+   "commit": "f7c0e6cef4de49bd934c5adae25292f57d89502c",
+   "target": "SHA3-512, 512-bit message → 512-bit digest (single block)",
+   "ours": "171,328 gates · 37,312 AND · GD 167",
+   "points": [
+    "171,328 g · 37,312 AND · GD 167 · AD 24",
+    "214,336 g · 37,312 AND · GD 143 · AD 24"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion Keccak_f.txt (Smart et al.): unspecialized Keccak-f[1600] permutation, not a padded single-block hash; 192,086 g (38,400 AND + 115,200 XOR + 38,486 INV) · GD 193 · AD 24. Shown for scale only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/Keccak_f.txt",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 10 gate lists against hashlib (sha3_256 / sha3_512 / shake_128 / shake_256) on random messages; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25108570"
+  },
+  {
+   "id": "shake128-in256-out256",
+   "kind": "circuit",
+   "family": "sha3",
+   "release": "sha3-shake-boolean-circuits",
+   "commit": "f7c0e6cef4de49bd934c5adae25292f57d89502c",
+   "target": "SHAKE128, 256-bit message → 256-bit output (single block)",
+   "ours": "169,728 gates · 37,056 AND · GD 165",
+   "points": [
+    "169,728 g · 37,056 AND · GD 165 · AD 24",
+    "212,352 g · 37,056 AND · GD 142 · AD 24"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion Keccak_f.txt (Smart et al.): unspecialized Keccak-f[1600] permutation, not a padded single-block hash; 192,086 g (38,400 AND + 115,200 XOR + 38,486 INV) · GD 193 · AD 24. Shown for scale only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/Keccak_f.txt",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 10 gate lists against hashlib (sha3_256 / sha3_512 / shake_128 / shake_256) on random messages; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25108570"
+  },
+  {
+   "id": "shake256-in256-out512",
+   "kind": "circuit",
+   "family": "sha3",
+   "release": "sha3-shake-boolean-circuits",
+   "commit": "f7c0e6cef4de49bd934c5adae25292f57d89502c",
+   "target": "SHAKE256, 256-bit message → 512-bit output (single block)",
+   "ours": "170,752 gates · 37,312 AND · GD 165",
+   "points": [
+    "170,752 g · 37,312 AND · GD 165 · AD 24",
+    "213,760 g · 37,312 AND · GD 142 · AD 24"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion Keccak_f.txt (Smart et al.): unspecialized Keccak-f[1600] permutation, not a padded single-block hash; 192,086 g (38,400 AND + 115,200 XOR + 38,486 INV) · GD 193 · AD 24. Shown for scale only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/Keccak_f.txt",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 10 gate lists against hashlib (sha3_256 / sha3_512 / shake_128 / shake_256) on random messages; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25108570"
+  },
+  {
    "id": "aes-sbox-sel",
    "kind": "circuit",
    "family": "sbox",
@@ -3723,6 +3877,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "SHA3-256, SHA3-512, SHAKE128 and SHAKE256 (single block, fixed length): first published zero-NOT Boolean circuits, 10 circuits for 5 targets at AND-depth 24: 37,056 AND for 256-bit outputs (169,728 gates at gate depth 165, or gate depth 142 at 212,352 gates) and 37,312 AND for 512-bit outputs.",
+   "link": "/research/#sha3"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
