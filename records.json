@@ -11016,6 +11016,48 @@
    "doi": "10.5281/zenodo.25122153"
   },
   {
+   "id": "pqc-bike-optimal-keygen-inversion",
+   "kind": "other",
+   "family": "other",
+   "release": "pqc-bike-optimal-keygen-inversion",
+   "commit": "d507063718d76e55f8bcb1f82aceb921e5b5d727",
+   "target": "NIST BIKE key-generation inversion in F_2[x]/(x^r − 1) (BIKE-L1 r = 12,323, BIKE-L3 r = 24,659, BIKE-L5 r = 40,973): Itoh–Tsujii addition chains for r − 2, ring multiplications per inversion",
+   "ours": "16 · 18 · 18 ring multiplications (BIKE-L1 · L3 · L5)",
+   "points": [
+    "Ring multiplications per inversion = addition-chain length for r − 2: BIKE-L1 16 · BIKE-L3 18 · BIKE-L5 18 (awslabs/bike-kem binary schedule: 16 · 18 · 19)",
+    "BIKE-L5 chain for 40,971: 1, 2, 4, 5, 10, 11, 20, 40, 80, 160, 320, 640, 1280, 2560, 5120, 10240, 20480, 40960, 40971",
+    "64-bit pclmulqdq per inversion with the symmetric CRT multipliers (doi:10.5281/zenodo.25122153): BIKE-L1 43,296 · BIKE-L3 114,048 · BIKE-L5 214,812 (binary chain with recursive Karatsuba: 83,696 · 282,474 · 716,129)"
+   ],
+   "compared_with": [
+    {
+     "text": "awslabs/bike-kem src/gf2x/gf2x_inv.c (Algorithm 2 of Drucker, Gueron & Kostic, ePrint 2020/298): MAX_I = 14 / 15 / 16 with EXP1_K nonzero at 3 / 4 / 4 positions gives 16 / 18 / 19 ring multiplications for BIKE-L1 / L3 / L5. The release ties L1 and L3 and uses one multiplication fewer at L5.",
+     "source": "https://github.com/awslabs/bike-kem/blob/master/src/gf2x/gf2x_inv.c",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "The shortest addition-chain lengths ℓ(12,321) = 16, ℓ(24,657) = 18 and ℓ(40,971) = 18 were already known from Flammenkamp's tables and OEIS A003313; the release says so and does not claim new chains.",
+     "source": "https://oeis.org/A003313",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Dutta, Karagoz, Persichetti & Sanal (ePrint 2025/166) report exponentiation-based inversions that use fewer polynomial multiplications than Itoh–Tsujii; the paper could not be read (HTTP 403), so earlier use of an 18-multiplication BIKE-L5 schedule cannot be ruled out. Context only.",
+     "source": "https://eprint.iacr.org/2025/166",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "not-a-record",
+   "holder": "VerifyHash",
+   "note": "Not counted as a record. The chain lengths are the known shortest addition-chain values (Flammenkamp; OEIS A003313), so the chains themselves are not new; L1 and L3 tie awslabs/bike-kem, and the one-multiplication saving at BIKE-L5 applies a known optimal chain. A cited prior work (ePrint 2025/166) could not be checked. The pclmulqdq counts come from the earlier multiplier release, which is also not a record. The 1.58× / 1.38× / 1.88× speed-ups are measured against the release's own bundled Karatsuba baseline and are not counted.",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent check at commit d507063 (= tag v1.0.0): SHA256SUMS checked; all three chains in bike_inversion_chains.json checked as valid addition chains ending at r − 2 with 16 / 18 / 18 steps; the release's exhaustive search (verify_bike_inversion.py) re-run and confirmed no shorter chain exists for 12,321, 24,657 or 40,971; awslabs/bike-kem gf2x_inv.c read and its 16 / 18 / 19 multiplication counts recounted; Zenodo DOI checked. The bundled C++ bit-exact inversion check and the cycle benchmarks were not run"
+   },
+   "doi": "10.5281/zenodo.25123458"
+  },
+  {
    "id": "p521-scalar-inverse",
    "kind": "addition-chain",
    "family": "open",
