@@ -296,6 +296,15 @@
    "page": null
   },
   {
+   "id": "fp64ds",
+   "title": "IEEE-754 binary64 (FP64) division, square root and int64 conversion circuits",
+   "kind": "circuit",
+   "intro": "IEEE-754 double-precision division a / b (128 in → 64), square root (64 in → 64), FP64 → int64 and int64 → FP64 (64 in → 64) as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates, with exact roundTiesToEven, subnormals, ±0 (sqrt(-0) = -0), ±Inf and canonical quiet NaN; FP64 → int64 returns INT64_MIN for NaN, ±Inf and out-of-range inputs, as Bristol Fashion FP-f2i does. Two profiles per target (fewest AND gates, lowest AND-depth). LSB-first bit order. Compared with the Bristol Fashion MPC-Circuits FP-div, FP-sqrt, FP-f2i and FP-i2f netlists (Archer, Atapoor and Smart, LATINCRYPT 2021) and, for division and square root, the ABY binary64 circuits (Demmler et al., CCS 2015), counting each ABY AND and MUX as one non-linear gate. Together with the FP64 circuits above this covers all ten Bristol Fashion binary64 circuits. Gates · AND gates · gate depth · AND-depth.",
+   "release": "ieee754-fp64-div-sqrt-conv-boolean-circuits",
+   "doi": "10.5281/zenodo.25111496",
+   "page": null
+  },
+  {
    "id": "sbox",
    "title": "S-box circuits",
    "kind": "circuit",
@@ -5941,6 +5950,178 @@
    "doi": "10.5281/zenodo.25110070"
   },
   {
+   "id": "fp64-div",
+   "kind": "circuit",
+   "family": "fp64ds",
+   "release": "ieee754-fp64-div-sqrt-conv-boolean-circuits",
+   "commit": "2ee0f600c9ac76dea14c1ea8f738ad13b8960d38",
+   "target": "FP64 division a / b (128 in → 64)",
+   "ours": "31,171 gates · 7,923 AND · AD 447",
+   "points": [
+    "31,171 g · 7,923 AND · GD 8,928 · AD 3,028 (fewest AND)",
+    "46,536 g · 21,044 AND · GD 905 · AD 447 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "ABY fp_nostatus_div_64: 22,741 non-linear (AND + MUX) · 44,945 g · GD 1,895 · AD 994",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "ABY fp_ieee_div_64: 23,009 non-linear (AND + MUX) · 45,351 g · GD 1,913 · AD 1,004",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Bristol Fashion FP-div.txt (Smart et al.): 82,269 AND · 184,007 g (incl. 17,587 INV) · GD 10,349 · AD 3,619",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors: 4,195 vectors for division (the full 32 x 32 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, subnormal, near-1 and exact-quotient values), 4,813 for square root (specials, random and subnormal values, exact squares and their ±1 ULP neighbours), 4,000 each for FP64 → int64 (incl. x.5 ties and values around ±2^63) and int64 → FP64 (incl. 53/54-bit rounding ties, 0, -1, INT64_MIN/MAX), all bit-exact against IEEE-754 binary64 roundTiesToEven results from Python float (canonical quiet NaN 0x7FF8000000000000, INT64_MIN for invalid conversions); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; Bristol Fashion FP-div/FP-sqrt/FP-f2i/FP-i2f.txt and ABY fp_nostatus/fp_ieee div and sqrt .aby baselines downloaded and recounted (AND, or ABY A and M, as non-linear gates and AND-depth levels)"
+   },
+   "headline": {
+    "metric": "non-linear gates",
+    "before": 22741,
+    "after": 7923,
+    "by": "ABY fp_nostatus_div_64",
+    "note": "or AND-depth 994 → 447 at 21,044 AND (also fewer gates and lower gate depth); vs Bristol Fashion FP-div.txt 82,269 AND (10.38× fewer), AD 3,619",
+    "src": "https://github.com/encryptogroup/ABY/tree/public/bin/circ"
+   },
+   "doi": "10.5281/zenodo.25111496"
+  },
+  {
+   "id": "fp64-sqrt",
+   "kind": "circuit",
+   "family": "fp64ds",
+   "release": "ieee754-fp64-div-sqrt-conv-boolean-circuits",
+   "commit": "2ee0f600c9ac76dea14c1ea8f738ad13b8960d38",
+   "target": "FP64 square root (64 in → 64)",
+   "ours": "13,508 gates · 3,683 AND · AD 350",
+   "points": [
+    "13,508 g · 3,683 AND · GD 4,578 · AD 1,530 (fewest AND)",
+    "21,071 g · 9,340 AND · GD 712 · AD 350 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "ABY fp_ieee_sqrt_64: 12,181 non-linear (AND + MUX) · 22,812 g · GD 1,192 · AD 593",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "ABY fp_nostatus_sqrt_64: 12,706 non-linear (AND + MUX) · 23,177 g · GD 1,050 · AD 557",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Bristol Fashion FP-sqrt.txt (Smart et al.): 91,504 AND · 211,524 g (incl. 19,900 INV) · GD 18,683 · AD 6,507",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors: 4,195 vectors for division (the full 32 x 32 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, subnormal, near-1 and exact-quotient values), 4,813 for square root (specials, random and subnormal values, exact squares and their ±1 ULP neighbours), 4,000 each for FP64 → int64 (incl. x.5 ties and values around ±2^63) and int64 → FP64 (incl. 53/54-bit rounding ties, 0, -1, INT64_MIN/MAX), all bit-exact against IEEE-754 binary64 roundTiesToEven results from Python float (canonical quiet NaN 0x7FF8000000000000, INT64_MIN for invalid conversions); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; Bristol Fashion FP-div/FP-sqrt/FP-f2i/FP-i2f.txt and ABY fp_nostatus/fp_ieee div and sqrt .aby baselines downloaded and recounted (AND, or ABY A and M, as non-linear gates and AND-depth levels)"
+   },
+   "headline": {
+    "metric": "non-linear gates",
+    "before": 12181,
+    "after": 3683,
+    "by": "ABY fp_ieee_sqrt_64",
+    "note": "or AND-depth 557 → 350 at 9,340 AND (vs ABY fp_nostatus_sqrt_64; also fewer gates and lower gate depth); vs Bristol Fashion FP-sqrt.txt 91,504 AND (24.84× fewer), AD 6,507",
+    "src": "https://github.com/encryptogroup/ABY/tree/public/bin/circ"
+   },
+   "doi": "10.5281/zenodo.25111496"
+  },
+  {
+   "id": "fp64-f2i",
+   "kind": "circuit",
+   "family": "fp64ds",
+   "release": "ieee754-fp64-div-sqrt-conv-boolean-circuits",
+   "commit": "2ee0f600c9ac76dea14c1ea8f738ad13b8960d38",
+   "target": "FP64 → int64, roundTiesToEven (64 in → 64)",
+   "ours": "2,009 gates · 765 AND · AD 37",
+   "points": [
+    "2,009 g · 765 AND · GD 235 · AD 87 (fewest AND)",
+    "2,132 g · 1,017 AND · GD 59 · AD 37 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion FP-f2i.txt (Smart et al.): 1,467 AND · 3,932 g (incl. 840 INV) · GD 273 · AD 94",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors: 4,195 vectors for division (the full 32 x 32 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, subnormal, near-1 and exact-quotient values), 4,813 for square root (specials, random and subnormal values, exact squares and their ±1 ULP neighbours), 4,000 each for FP64 → int64 (incl. x.5 ties and values around ±2^63) and int64 → FP64 (incl. 53/54-bit rounding ties, 0, -1, INT64_MIN/MAX), all bit-exact against IEEE-754 binary64 roundTiesToEven results from Python float (canonical quiet NaN 0x7FF8000000000000, INT64_MIN for invalid conversions); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; Bristol Fashion FP-div/FP-sqrt/FP-f2i/FP-i2f.txt and ABY fp_nostatus/fp_ieee div and sqrt .aby baselines downloaded and recounted (AND, or ABY A and M, as non-linear gates and AND-depth levels)"
+   },
+   "headline": {
+    "metric": "AND gates",
+    "before": 1467,
+    "after": 765,
+    "by": "Bristol Fashion FP-f2i.txt",
+    "note": "AND-depth 94 → 87, gate depth 273 → 235, gates 3,932 → 2,009; or AND-depth 37 at 1,017 AND",
+    "src": "https://nigelsmart.github.io/MPC-Circuits/"
+   },
+   "doi": "10.5281/zenodo.25111496"
+  },
+  {
+   "id": "fp64-i2f",
+   "kind": "circuit",
+   "family": "fp64ds",
+   "release": "ieee754-fp64-div-sqrt-conv-boolean-circuits",
+   "commit": "2ee0f600c9ac76dea14c1ea8f738ad13b8960d38",
+   "target": "int64 → FP64, roundTiesToEven (64 in → 64)",
+   "ours": "1,979 gates · 703 AND · AD 39",
+   "points": [
+    "1,979 g · 703 AND · GD 416 · AD 145 (fewest AND)",
+    "2,071 g · 920 AND · GD 62 · AD 39 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion FP-i2f.txt (Smart et al.): 2,416 AND · 7,136 g (incl. 1,115 INV) · GD 555 · AD 206",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit (SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors: 4,195 vectors for division (the full 32 x 32 special-value grid incl. ±0, ±Inf, NaN, subnormals, MIN/MAX normals, plus random, subnormal, near-1 and exact-quotient values), 4,813 for square root (specials, random and subnormal values, exact squares and their ±1 ULP neighbours), 4,000 each for FP64 → int64 (incl. x.5 ties and values around ±2^63) and int64 → FP64 (incl. 53/54-bit rounding ties, 0, -1, INT64_MIN/MAX), all bit-exact against IEEE-754 binary64 roundTiesToEven results from Python float (canonical quiet NaN 0x7FF8000000000000, INT64_MIN for invalid conversions); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; Bristol Fashion FP-div/FP-sqrt/FP-f2i/FP-i2f.txt and ABY fp_nostatus/fp_ieee div and sqrt .aby baselines downloaded and recounted (AND, or ABY A and M, as non-linear gates and AND-depth levels)"
+   },
+   "headline": {
+    "metric": "AND gates",
+    "before": 2416,
+    "after": 703,
+    "by": "Bristol Fashion FP-i2f.txt",
+    "note": "AND-depth 206 → 145, gate depth 555 → 416, gates 7,136 → 1,979; or AND-depth 39 at 920 AND",
+    "src": "https://nigelsmart.github.io/MPC-Circuits/"
+   },
+   "doi": "10.5281/zenodo.25111496"
+  },
+  {
    "id": "aes-sbox-sel",
    "kind": "circuit",
    "family": "sbox",
@@ -6927,6 +7108,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "IEEE-754 binary64 (FP64) division, square root, FP64 → int64 and int64 → FP64: 8 zero-NOT {AND, XOR, XNOR} circuits for 4 targets, ahead of Bristol Fashion and ABY, completing all ten Bristol Fashion binary64 circuits. Square root in 3,683 AND (24.84× fewer than Bristol Fashion FP-sqrt, 91,504; 3.31× fewer than ABY fp_ieee_sqrt_64, 12,181) or AND-depth 350 at 9,340 AND; division in 7,923 AND (10.38× fewer than Bristol Fashion FP-div, 82,269; 2.87× fewer than ABY fp_nostatus_div_64, 22,741) or AND-depth 447 at 21,044 AND (ABY 994); int64 → FP64 in 703 AND or AND-depth 39; FP64 → int64 in 765 AND or AND-depth 37.",
+   "link": "/research/#fp64ds"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
