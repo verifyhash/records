@@ -260,6 +260,15 @@
    "page": null
   },
   {
+   "id": "fp32n",
+   "title": "IEEE-754 binary32 (FP32) reciprocal, inverse square root, erf and atan circuits",
+   "kind": "circuit",
+   "intro": "IEEE-754 single-precision rsqrt (1/√x), rcp (1/x), erf and atan (32 in → 32) as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates, with subnormals, ±0, ±Inf and canonical quiet NaN; results within 1 ULP of the correctly rounded value; two profiles per target (fewest AND gates, lowest AND-depth). LSB-first bit order. No published gate-level circuit for these four functions was found: ABY (Demmler et al., CCS 2015) has div and sqrt but no rcp, rsqrt, erf or atan, and SecFloat, SIRNN and PUMA compute them with interactive 2PC/MPC protocols, not Boolean netlists. For rcp and rsqrt the ABY div and sqrt + div compositions are shown for reference. Gates · AND gates · gate depth · AND-depth.",
+   "release": "ieee754-fp32-norm-inverse-boolean-circuits",
+   "doi": "10.5281/zenodo.25111313",
+   "page": null
+  },
+  {
    "id": "fp64",
    "title": "IEEE-754 binary64 (FP64) floating-point circuits",
    "kind": "circuit",
@@ -5321,6 +5330,108 @@
    "doi": "10.5281/zenodo.25111071"
   },
   {
+   "id": "fp32-rsqrt",
+   "kind": "circuit",
+   "family": "fp32n",
+   "release": "ieee754-fp32-norm-inverse-boolean-circuits",
+   "commit": "8dc8e32d90700f1bf3ef437719332ab05e324e64",
+   "target": "FP32 inverse square root 1/√x (32 in → 32, ≤ 1 ULP)",
+   "ours": "7,289 gates · 1,490 AND · AD 44",
+   "points": [
+    "7,289 g · 1,490 AND · GD 265 · AD 87 (fewest AND)",
+    "7,598 g · 1,785 AND · GD 108 · AD 44 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "No dedicated circuit found. Reference only: ABY fp_nostatus_sqrt_32 followed by fp_nostatus_div_32 (composition, two roundings): 2,455 + 5,395 = 7,850 non-linear (AND + MUX), AND-depth 197 + 296 = 493 in series",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit (SHA256SUMS checked): 283,785 inputs per circuit (±0, ±Inf, NaN, subnormals, MIN/MAX normals, 64 random values per exponent and sign, 200,000 random bit patterns, 40,000 values around 1.0, 5,000 rcp inputs with subnormal results, 6,000 values around 4.0), all within 1 ULP of numpy / scipy float64 results rounded to float32 (canonical quiet NaN 0x7FC00000); the release reports an exhaustive check over all 2^32 inputs (not re-run here); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25111313"
+  },
+  {
+   "id": "fp32-rcp",
+   "kind": "circuit",
+   "family": "fp32n",
+   "release": "ieee754-fp32-norm-inverse-boolean-circuits",
+   "commit": "8dc8e32d90700f1bf3ef437719332ab05e324e64",
+   "target": "FP32 reciprocal 1/x (32 in → 32, ≤ 1 ULP)",
+   "ours": "6,152 gates · 1,626 AND · AD 59",
+   "points": [
+    "6,152 g · 1,626 AND · GD 300 · AD 103 (fewest AND)",
+    "6,457 g · 1,971 AND · GD 125 · AD 59 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "No dedicated circuit found. Reference only: general ABY fp_nostatus_div_32 with dividend 1.0 (not constant-propagated): 5,395 non-linear (AND + MUX) · AD 296",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit (SHA256SUMS checked): 283,785 inputs per circuit (±0, ±Inf, NaN, subnormals, MIN/MAX normals, 64 random values per exponent and sign, 200,000 random bit patterns, 40,000 values around 1.0, 5,000 rcp inputs with subnormal results, 6,000 values around 4.0), all within 1 ULP of numpy / scipy float64 results rounded to float32 (canonical quiet NaN 0x7FC00000); the release reports an exhaustive check over all 2^32 inputs (not re-run here); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25111313"
+  },
+  {
+   "id": "fp32-erf",
+   "kind": "circuit",
+   "family": "fp32n",
+   "release": "ieee754-fp32-norm-inverse-boolean-circuits",
+   "commit": "8dc8e32d90700f1bf3ef437719332ab05e324e64",
+   "target": "FP32 error function erf(x) (32 in → 32, ≤ 1 ULP)",
+   "ours": "17,271 gates · 4,533 AND · AD 82",
+   "points": [
+    "17,271 g · 4,533 AND · GD 425 · AD 139 (fewest AND)",
+    "18,057 g · 5,270 AND · GD 202 · AD 82 (lowest AND-depth)"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit (SHA256SUMS checked): 283,785 inputs per circuit (±0, ±Inf, NaN, subnormals, MIN/MAX normals, 64 random values per exponent and sign, 200,000 random bit patterns, 40,000 values around 1.0, 5,000 rcp inputs with subnormal results, 6,000 values around 4.0), all within 1 ULP of numpy / scipy float64 results rounded to float32 (canonical quiet NaN 0x7FC00000); the release reports an exhaustive check over all 2^32 inputs (not re-run here); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25111313"
+  },
+  {
+   "id": "fp32-atan",
+   "kind": "circuit",
+   "family": "fp32n",
+   "release": "ieee754-fp32-norm-inverse-boolean-circuits",
+   "commit": "8dc8e32d90700f1bf3ef437719332ab05e324e64",
+   "target": "FP32 arctangent atan(x) (32 in → 32, ≤ 1 ULP)",
+   "ours": "15,536 gates · 4,266 AND · AD 101",
+   "points": [
+    "15,536 g · 4,266 AND · GD 556 · AD 177 (fewest AND)",
+    "16,384 g · 5,019 AND · GD 236 · AD 101 (lowest AND-depth)"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit (SHA256SUMS checked): 283,785 inputs per circuit (±0, ±Inf, NaN, subnormals, MIN/MAX normals, 64 random values per exponent and sign, 200,000 random bit patterns, 40,000 values around 1.0, 5,000 rcp inputs with subnormal results, 6,000 values around 4.0), all within 1 ULP of numpy / scipy float64 results rounded to float32 (canonical quiet NaN 0x7FC00000); the release reports an exhaustive check over all 2^32 inputs (not re-run here); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25111313"
+  },
+  {
    "id": "fp64-eq",
    "kind": "circuit",
    "family": "fp64",
@@ -6557,6 +6668,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "IEEE-754 binary32 (FP32) rsqrt, rcp, erf and atan: first published zero-NOT {AND, XOR, XNOR} circuits, 8 circuits for 4 targets, within 1 ULP (the release reports an exhaustive check over all 2^32 inputs). rsqrt in 1,490 AND or AND-depth 44 at 1,785 AND; rcp in 1,626 AND or AND-depth 59 at 1,971 AND; erf in 4,533 AND or AND-depth 82 at 5,270 AND; atan in 4,266 AND or AND-depth 101 at 5,019 AND. ABY has no circuit for these; its sqrt + div composition for rsqrt takes 7,850 non-linear gates (AND-depth 493) and its div for rcp 5,395 (AND-depth 296).",
+   "link": "/research/#fp32n"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
