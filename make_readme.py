@@ -66,8 +66,8 @@ out = [f"""# VerifyHash records
 
 Everything [VerifyHash](https://verifyhash.com/research/) has published (addition chains and Boolean circuits), with who holds the best result we know of for each one.
 
-- **{held} held by VerifyHash**: {st['listed-best']} addition chains where ours is the entry listed at [additionchains.com]({AC}) and we know of nothing shorter, and {st['ahead']} circuit targets where no published circuit we found is better on gates and depth together.
-- **{first} first published**: circuits with no comparable published circuit we could find. Shown, not counted as held.
+- **{held + first} best known by VerifyHash**, of which **{held} beat a published result**: {st['listed-best']} addition chains where ours is the entry listed at [additionchains.com]({AC}) and we know of nothing shorter, and {st['ahead']} circuit targets where no published circuit we found is better on gates and depth together.
+  The other **{first} are first published**: circuits with no comparable published circuit we could find, so ours is the best known until an earlier or better one turns up.
 - **{sum(others.values())} held by others**: {', '.join(f'{n} ({c})' for n, c in others.most_common())}. That is {st['listed-other']} rows where a shorter chain was listed after ours, {st['other-public']} where a shorter chain is public elsewhere (an open pull request), and {st['others-only']} rows at additionchains.com we have no chain for.
 - {n_ch} addition chains and {n_ci} circuit targets in total. Records last updated {db['updated']}.
 

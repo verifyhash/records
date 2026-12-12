@@ -2,8 +2,8 @@
 
 Everything [VerifyHash](https://verifyhash.com/research/) has published (addition chains and Boolean circuits), with who holds the best result we know of for each one.
 
-- **75 held by VerifyHash**: 30 addition chains where ours is the entry listed at [additionchains.com](https://additionchains.com/LargeChains.html) and we know of nothing shorter, and 45 circuit targets where no published circuit we found is better on gates and depth together.
-- **84 first published**: circuits with no comparable published circuit we could find. Shown, not counted as held.
+- **159 best known by VerifyHash**, of which **75 beat a published result**: 30 addition chains where ours is the entry listed at [additionchains.com](https://additionchains.com/LargeChains.html) and we know of nothing shorter, and 45 circuit targets where no published circuit we found is better on gates and depth together.
+  The other **84 are first published**: circuits with no comparable published circuit we could find, so ours is the best known until an earlier or better one turns up.
 - **28 held by others**: Neill Clift (26), Brian Smith (2). That is 15 rows where a shorter chain was listed after ours, 1 where a shorter chain is public elsewhere (an open pull request), and 12 rows at additionchains.com we have no chain for.
 - 46 addition chains and 129 circuit targets in total. Records last updated 2026-12-12.
 
@@ -38,7 +38,7 @@ Try the check on a saved copy of the page: `VH_AC_FILE=page.html python3 check.p
 ## Counting rules
 
 - Held by VerifyHash: chains whose listed entry at additionchains.com is ours; circuits with at least one point (gates and depth together) that no published circuit we found beats.
-- First published: no comparable published circuit found; shown, not counted as held.
+- First published: no comparable published circuit found, so ours is the best known; counted in the best-known total and shown separately from results that beat a published one.
 - The daily check covers additionchains.com. A change is shown as 'being verified' until we re-run the verifier; only then is this file updated.
 - We can be wrong: a better result may exist that we did not find, and our own counts can contain mistakes. Held means best we know of on the date shown. Corrections: https://github.com/verifyhash/records/issues or research@verifyhash.com.
 - Others only: rows listed at additionchains.com that we track but have no chain for. Shown for completeness, not counted as ours.

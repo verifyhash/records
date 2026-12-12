@@ -9,7 +9,7 @@
  },
  "rules": [
   "Held by VerifyHash: chains whose listed entry at additionchains.com is ours; circuits with at least one point (gates and depth together) that no published circuit we found beats.",
-  "First published: no comparable published circuit found; shown, not counted as held.",
+  "First published: no comparable published circuit found, so ours is the best known; counted in the best-known total and shown separately from results that beat a published one.",
   "The daily check covers additionchains.com. A change is shown as 'being verified' until we re-run the verifier; only then is this file updated.",
   "We can be wrong: a better result may exist that we did not find, and our own counts can contain mistakes. Held means best we know of on the date shown. Corrections: https://github.com/verifyhash/records/issues or research@verifyhash.com.",
   "Others only: rows listed at additionchains.com that we track but have no chain for. Shown for completeness, not counted as ours.",
