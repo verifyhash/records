@@ -395,6 +395,15 @@
    "page": null
   },
   {
+   "id": "xoodoo",
+   "title": "Xoodoo circuits (Xoodoo[12], Xoodoo[6], 3-bit χ)",
+   "kind": "circuit",
+   "intro": "Daemen, Hoffert, Van Assche and Van Keer's Xoodoo 384-bit permutation (ToSC 2018; the core of the NIST lightweight-cryptography finalist Xoodyak and of Xoofff) as flat circuits over {AND, XOR, XNOR}, no NOT gates, no constant-1 wire, no dead gates. Xoodoo[12] and Xoodoo[6] take the 384-bit state with the round constants folded into XOR/XNOR polarities at no gate cost; every circuit keeps the 3 AND per χ column (4,608 AND for 12 rounds, 2,304 for 6). Profiles from fewest gates (a 7-gate χ with complemented inputs, AND-depth 2 per round) through fewest gates at AND-depth 1 per round to lowest gate depth (a depth-3 θ). Little-endian, LSB-first byte order, as in XKCP. Xoodoo[12] is compared against Mandal's published CBMC-GC circuit; no gate-level Xoodoo[6] circuit was found, so it is first published. Gates · AND gates · gate depth · AND-depth.",
+   "release": "xoodoo-boolean-circuits",
+   "doi": "10.5281/zenodo.25116430",
+   "page": null
+  },
+  {
    "id": "sbox",
    "title": "S-box circuits",
    "kind": "circuit",
@@ -9253,6 +9262,119 @@
    "doi": "10.5281/zenodo.25115460"
   },
   {
+   "id": "xoodoo12",
+   "kind": "circuit",
+   "family": "xoodoo",
+   "release": "xoodoo-boolean-circuits",
+   "commit": "6261580226410f2967723a8594baaf52217e2ebc",
+   "target": "Xoodoo[12] permutation (384 in → 384)",
+   "ours": "19,968 gates · 4,608 AND",
+   "points": [
+    "19,968 g · 4,608 AND · GD 85 · AD 24",
+    "21,504 g · 4,608 AND · GD 73 · AD 12",
+    "21,632 g · 4,608 AND · GD 72 · AD 12",
+    "23,552 g · 4,608 AND · GD 68 · AD 12",
+    "25,088 g · 4,608 AND · GD 65 · AD 12",
+    "27,648 g · 4,608 AND · GD 60 · AD 12"
+   ],
+   "compared_with": [
+    {
+     "text": "Mandal (UNB, Boolean circuits for NIST LWC AE cores, CBMC-GC) xoodoo_perm_circ.txt: 25,275 g (4,608 AND + 13,824 XOR + 6,843 INV) · GD 109 · AD 12; matches our reference Xoodoo[12] on 256/256 states",
+     "source": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/xoodoo_perm_circ.txt",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "No other gate-level Xoodoo circuit found (NIST Circuit Complexity collection, Bristol Fashion MPC circuits, keccak.team, ePrint and IACR searches on Xoodoo/Xoodyak in MPC, garbled circuits and AND-depth). Context only.",
+     "source": "https://github.com/usnistgov/Circuits",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "21,504 g at GD 73 and AD 12 beats Mandal's circuit on total gates and gate depth at the same AND count and AND-depth; GD 60 at 27,648 g is 49 levels shallower. Gate totals count Mandal's INV gates, as in our other Bristol comparisons; without them his circuit has 18,432 AND/XOR gates",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 12 gate lists at commit 6261580 (= tag v1.0.0), one circuit at a time: reference Xoodoo[12] and Xoodoo[6] written from the specification and anchored by running Mandal's published xoodoo_perm_circ.txt through the same evaluator (256/256 matched); each Xoodoo circuit evaluated bitsliced on 256 states (all-zero, all-one and random): 256/256 matched for every circuit; χ circuits checked on all 8 inputs: 8/8. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release)"
+   },
+   "doi": "10.5281/zenodo.25116430",
+   "headline": {
+    "metric": "gates",
+    "before": 25275,
+    "after": 19968,
+    "by": "Mandal (UNB) xoodoo_perm_circ.txt",
+    "note": "also 21,504 g at gate depth 73 and the same AND-depth 12 (109 → 73), or gate depth 60 at 27,648 g, and no NOT gates (6,843 INV → 0) at the same 4,608 AND",
+    "src": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/xoodoo_perm_circ.txt"
+   }
+  },
+  {
+   "id": "xoodoo6",
+   "kind": "circuit",
+   "family": "xoodoo",
+   "release": "xoodoo-boolean-circuits",
+   "commit": "6261580226410f2967723a8594baaf52217e2ebc",
+   "target": "Xoodoo[6] permutation (384 in → 384)",
+   "ours": "9,984 gates · 2,304 AND",
+   "points": [
+    "9,984 g · 2,304 AND · GD 43 · AD 12",
+    "10,752 g · 2,304 AND · GD 37 · AD 6",
+    "13,824 g · 2,304 AND · GD 30 · AD 6"
+   ],
+   "compared_with": [
+    {
+     "text": "Mandal's published Xoodoo circuit (xoodoo_perm_circ.txt) is the 12-round permutation only; no 6-round circuit found. Context only.",
+     "source": "https://www.cs.unb.ca/~kmandal/nistlwc/lwc_circuit.html",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "No other gate-level Xoodoo circuit found (NIST Circuit Complexity collection, Bristol Fashion MPC circuits, keccak.team, ePrint and IACR searches on Xoodoo/Xoodyak in MPC, garbled circuits and AND-depth). Context only.",
+     "source": "https://github.com/usnistgov/Circuits",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 12 gate lists at commit 6261580 (= tag v1.0.0), one circuit at a time: reference Xoodoo[12] and Xoodoo[6] written from the specification and anchored by running Mandal's published xoodoo_perm_circ.txt through the same evaluator (256/256 matched); each Xoodoo circuit evaluated bitsliced on 256 states (all-zero, all-one and random): 256/256 matched for every circuit; χ circuits checked on all 8 inputs: 8/8. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release)"
+   },
+   "doi": "10.5281/zenodo.25116430"
+  },
+  {
+   "id": "xoodoo-chi3",
+   "kind": "circuit",
+   "family": "xoodoo",
+   "release": "xoodoo-boolean-circuits",
+   "commit": "6261580226410f2967723a8594baaf52217e2ebc",
+   "target": "Xoodoo 3-bit χ (3 in → 3)",
+   "ours": "8 gates · 3 AND",
+   "points": [
+    "7 g · 3 AND · GD 4 · AD 2 (complemented inputs)",
+    "8 g · 3 AND · GD 3 · AD 1",
+    "9 g · 3 AND · GD 2 · AD 1"
+   ],
+   "compared_with": [
+    {
+     "text": "χ on 3 bits is a small quadratic S-box (3 AND is the obvious multiplicative complexity); published small-S-box circuit work (e.g. Stoffelen, FSE 2016) was not compared row by row. Context only.",
+     "source": "https://eprint.iacr.org/2016/198",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "not-a-record",
+   "holder": "VerifyHash",
+   "note": "building block of the Xoodoo rows; minimality over {AND, XOR, XNOR} is claimed in the release but not re-checked by us, and small S-box circuits are too well studied to count as a record",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 12 gate lists at commit 6261580 (= tag v1.0.0), one circuit at a time: reference Xoodoo[12] and Xoodoo[6] written from the specification and anchored by running Mandal's published xoodoo_perm_circ.txt through the same evaluator (256/256 matched); each Xoodoo circuit evaluated bitsliced on 256 states (all-zero, all-one and random): 256/256 matched for every circuit; χ circuits checked on all 8 inputs: 8/8. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release)"
+   },
+   "doi": "10.5281/zenodo.25116430"
+  },
+  {
    "id": "aes-sbox-sel",
    "kind": "circuit",
    "family": "sbox",
@@ -10239,6 +10361,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "Xoodoo family: 12 zero-NOT {AND, XOR, XNOR} circuits for 3 targets. Xoodoo[12] in 19,968 gates and 4,608 AND (gate depth 85, AND-depth 24), or 21,504 gates at gate depth 73 and AND-depth 12, down to gate depth 60 at 27,648 gates, against 25,275 gates and gate depth 109 for Mandal's published circuit; first-published Xoodoo[6] in 9,984 gates, 10,752 gates at AND-depth 6, or gate depth 30. The 3-bit χ circuits (7 to 9 gates) are not counted as records.",
+   "link": "/research/#xoodoo"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
