@@ -251,6 +251,15 @@
    "page": null
   },
   {
+   "id": "ag-nist",
+   "title": "Algebraic-geometry (Chudnovsky-type) multipliers for NIST binary ECC fields at AND-depth 1",
+   "kind": "circuit",
+   "intro": "Multiplication in GF(2^163), GF(2^233) and GF(2^283) (the NIST FIPS 186-4 B/K-163, B/K-233, B/K-283 fields), GF(2^192) and GF(2^256), plus a GF(2^163) inverter, as flat circuits over {AND, XOR}, no NOT gates, no dead gates, built by Chudnovsky–Chudnovsky interpolation on the genus-12 Hermitian quotient z^4 + z^2 + z = x^9 (over GF(2) and GF(4)) and the genus-28 Hermitian curve y^8 + y = x^9 (over GF(2)), with explicit (U, V, W) bilinear decompositions and Bristol Fashion exports. Multipliers have AND-depth 1; the inverter uses the optimal 9-multiplication Itoh–Tsujii chain. Compared on AND gates (bilinear rank), which dominate cost in garbled circuits, MPC and FHE; the published baselines are rank bounds without gate lists. LSB-first bit order. Gates · AND gates · gate depth · AND-depth.",
+   "release": "ag-nist-binary-ecc-boolean-circuits",
+   "doi": "10.5281/zenodo.25114490",
+   "page": null
+  },
+  {
    "id": "fp32",
    "title": "IEEE-754 binary32 (FP32) floating-point circuits",
    "kind": "circuit",
@@ -5367,7 +5376,7 @@
    ],
    "standing": "first-published",
    "holder": "VerifyHash",
-   "note": "genus-28 Hermitian curve y^8 + y = x^9 over GF(2); 1,340 AND equals the published μ2^sym(233) bound at the larger degree 256, which is a different target",
+   "note": "genus-28 Hermitian curve y^8 + y = x^9 over GF(2); AND count and total gates superseded by VerifyHash's later release (ag-nist-gf2256-mul, 1,320 AND, 75,599 gates, GD 27, doi:10.5281/zenodo.25114490); this circuit is still the lower gate-depth point (GD 26)",
    "verified": {
     "date": "2026-12-12",
     "how": "independent evaluator run on circuits/gf2256_mul_min_and_a1340_ad1_g79237_gd26.slp at commit 2639329 (= v1.0.0, SHA256SUMS entry checked): every AND gate multiplies an a-only linear form by a b-only linear form and every output is 0 on (e_i, 0) and (0, e_j), so the circuit is bilinear; all 65,536 basis pairs match a reference multiplication mod x^256 + x^10 + x^5 + x^2 + 1 (proves all 2^512 input pairs), plus 500 random pairs; 79,237 gates, 1,340 AND, 77,897 XOR, GD 26, AD 1, 0 dead gates recomputed and matched to circuits/index.json; Zenodo DOI 10.5281/zenodo.25113543 checked (version 1.0.0, linked to the v1.0.0 GitHub release)"
@@ -5401,6 +5410,210 @@
     "how": "independent evaluator run on circuits/gf2256_inv_min_and_a13400_ad10_g792743_gd263.slp at commit 2639329 (= v1.0.0, SHA256SUMS entry checked): output checked against a reference a^(2^256 − 2) (0 → 0) on 0, 1, all-ones, all 256 powers 2^k and 1,000 random inputs; 792,743 gates, 13,400 AND, 779,343 XOR, GD 263, AD 10, 0 dead gates recomputed and matched to circuits/index.json; Zenodo DOI 10.5281/zenodo.25113543 checked (version 1.0.0, linked to the v1.0.0 GitHub release)"
    },
    "doi": "10.5281/zenodo.25113543"
+  },
+  {
+   "id": "ag-nist-gf2163-mul",
+   "kind": "circuit",
+   "family": "ag-nist",
+   "release": "ag-nist-binary-ecc-boolean-circuits",
+   "commit": "32f74c70ff18ba495b1097f4b26b1d4706521a37",
+   "target": "GF(2^163) multiplication a · b mod x^163 + x^7 + x^6 + x^3 + 1 (326 in → 163)",
+   "ours": "34,619 gates · 846 AND · GD 26",
+   "points": [
+    "34,619 g · 846 AND · GD 26 · AD 1"
+   ],
+   "headline": {
+    "metric": "AND gates",
+    "before": 906,
+    "after": 846,
+    "by": "Ballet–Bonnecaze–Tukumuli μ2^sym(163) bound",
+    "note": "bilinear rank bound, no gate list published; both AND-depth 1",
+    "src": "https://arxiv.org/abs/1303.7082"
+   },
+   "compared_with": [
+    {
+     "text": "Ballet, Bonnecaze & Tukumuli, On the construction of elliptic Chudnovsky-type algorithms for multiplication in large extensions of finite fields, J. Algebra Appl. 15(1):1650012, 2016 (arXiv 1303.7082, Table 3), restated in Ballet et al., Russian Math. Surveys 76(1):29–89, 2021 (arXiv 1906.07456): μ2^sym(163) ≤ 906, i.e. 906 AND · AD 1 over GF(2); upper bound only, no gate list or total gate count published; no lower published bound found, symmetric or asymmetric",
+     "source": "https://arxiv.org/abs/1303.7082",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Randriambololona, J. Complexity 28(4):489–517, 2012 (arXiv 1107.0336): earlier μ2^sym(163) ≤ 910. Context only.",
+     "source": "https://arxiv.org/abs/1107.0336",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "NIST B-163/K-163 field; genus-12 Hermitian quotient z^4 + z^2 + z = x^9 over GF(2); μ2(163) ≤ 846",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on circuits/gf2163_mul_min_and_a846_ad1_g34619_gd26.slp at commit 32f74c7 (= v1.0.0, SHA256SUMS checked): every AND gate multiplies an a-only linear form by a b-only linear form and every output is 0 on (e_i, 0) and (0, e_j), so the circuit is bilinear; all 26,569 basis pairs match a reference multiplication mod x^163 + x^7 + x^6 + x^3 + 1 (proves all 2^326 input pairs), plus 500 random pairs; 34,619 gates, 846 AND, 33,773 XOR, GD 26, AD 1, 0 dead gates recomputed and matched to circuits/index.json; the (U, V, W) tensor (rank 846) and, where shipped, the Bristol Fashion file checked on all basis pairs; a one-gate mutation was caught; Zenodo DOI 10.5281/zenodo.25114490 checked (version 1.0.0, linked to the v1.0.0 GitHub release)"
+   },
+   "doi": "10.5281/zenodo.25114490"
+  },
+  {
+   "id": "ag-nist-gf2163-inv",
+   "kind": "circuit",
+   "family": "ag-nist",
+   "release": "ag-nist-binary-ecc-boolean-circuits",
+   "commit": "32f74c70ff18ba495b1097f4b26b1d4706521a37",
+   "target": "GF(2^163) inversion a^(2^163 − 2), 0 → 0, mod x^163 + x^7 + x^6 + x^3 + 1 (163 in → 163)",
+   "ours": "311,689 gates · 7,614 AND · GD 226",
+   "points": [
+    "311,689 g · 7,614 AND · GD 226 · AD 9"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level GF(2^163) inversion circuit with AND count found",
+     "source": "https://arxiv.org/abs/1906.07456",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "optimal 9-multiplication Itoh–Tsujii addition chain (1, 2, 4, 5, 10, 20, 40, 80, 81, 162) around the 846-AND multiplier, Frobenius-fused squarings",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on circuits/gf2163_inv_min_and_a7614_ad9_g311689_gd226.slp at commit 32f74c7 (= v1.0.0, SHA256SUMS checked): output checked against a reference a^(2^163 − 2) (0 → 0) on 0, 1, all-ones, all 163 powers 2^k and 1,000 random inputs; 311,689 gates, 7,614 AND, 304,075 XOR, GD 226, AD 9, 0 dead gates recomputed and matched to circuits/index.json; Zenodo DOI 10.5281/zenodo.25114490 checked"
+   },
+   "doi": "10.5281/zenodo.25114490"
+  },
+  {
+   "id": "ag-nist-gf2192-mul",
+   "kind": "circuit",
+   "family": "ag-nist",
+   "release": "ag-nist-binary-ecc-boolean-circuits",
+   "commit": "32f74c70ff18ba495b1097f4b26b1d4706521a37",
+   "target": "GF(2^192) multiplication a · b mod x^192 + x^7 + x^2 + x + 1 (384 in → 192)",
+   "ours": "47,191 gates · 999 AND · GD 26",
+   "points": [
+    "47,191 g · 999 AND · GD 26 · AD 1"
+   ],
+   "compared_with": [
+    {
+     "text": "Ballet et al., Russian Math. Surveys 76(1):29–89, 2021 (arXiv 1906.07456), whose tables are the best published bounds on μ_q(n): GF(2) rows cover n ≤ 18 and n = 163, 233, 283, 409, 571; no published bound, formula or gate list for μ2(192) found",
+     "source": "https://arxiv.org/abs/1906.07456",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "genus-12 Hermitian quotient z^4 + z^2 + z = x^9 over GF(4), divisor G = 102 P∞ + D5, order-1 evaluations only",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on circuits/gf2192_mul_min_and_a999_ad1_g47191_gd26.slp at commit 32f74c7 (= v1.0.0, SHA256SUMS checked): every AND gate multiplies an a-only linear form by a b-only linear form and every output is 0 on (e_i, 0) and (0, e_j), so the circuit is bilinear; all 36,864 basis pairs match a reference multiplication mod x^192 + x^7 + x^2 + x + 1 (proves all 2^384 input pairs), plus 500 random pairs; 47,191 gates, 999 AND, 46,192 XOR, GD 26, AD 1, 0 dead gates recomputed and matched to circuits/index.json; the (U, V, W) tensor (rank 999) and, where shipped, the Bristol Fashion file checked on all basis pairs; a one-gate mutation was caught; Zenodo DOI 10.5281/zenodo.25114490 checked (version 1.0.0, linked to the v1.0.0 GitHub release)"
+   },
+   "doi": "10.5281/zenodo.25114490"
+  },
+  {
+   "id": "ag-nist-gf2233-mul",
+   "kind": "circuit",
+   "family": "ag-nist",
+   "release": "ag-nist-binary-ecc-boolean-circuits",
+   "commit": "32f74c70ff18ba495b1097f4b26b1d4706521a37",
+   "target": "GF(2^233) multiplication a · b mod x^233 + x^74 + 1 (466 in → 233)",
+   "ours": "66,576 gates · 1,217 AND · GD 26",
+   "points": [
+    "66,576 g · 1,217 AND · GD 26 · AD 1"
+   ],
+   "headline": {
+    "metric": "AND gates",
+    "before": 1340,
+    "after": 1217,
+    "by": "Ballet–Bonnecaze–Tukumuli μ2^sym(233) bound",
+    "note": "bilinear rank bound, no gate list published; both AND-depth 1",
+    "src": "https://arxiv.org/abs/1303.7082"
+   },
+   "compared_with": [
+    {
+     "text": "Ballet, Bonnecaze & Tukumuli, On the construction of elliptic Chudnovsky-type algorithms for multiplication in large extensions of finite fields, J. Algebra Appl. 15(1):1650012, 2016 (arXiv 1303.7082, Table 3), restated in Ballet et al., Russian Math. Surveys 76(1):29–89, 2021 (arXiv 1906.07456): μ2^sym(233) ≤ 1,340, i.e. 1,340 AND · AD 1 over GF(2); upper bound only, no gate list or total gate count published; no lower published bound found, symmetric or asymmetric",
+     "source": "https://arxiv.org/abs/1303.7082",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "NIST B-233/K-233 field; genus-28 Hermitian curve y^8 + y = x^9 over GF(2); μ2(233) ≤ 1,217",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on circuits/gf2233_mul_min_and_a1217_ad1_g66576_gd26.slp at commit 32f74c7 (= v1.0.0, SHA256SUMS checked): every AND gate multiplies an a-only linear form by a b-only linear form and every output is 0 on (e_i, 0) and (0, e_j), so the circuit is bilinear; all 54,289 basis pairs match a reference multiplication mod x^233 + x^74 + 1 (proves all 2^466 input pairs), plus 500 random pairs; 66,576 gates, 1,217 AND, 65,359 XOR, GD 26, AD 1, 0 dead gates recomputed and matched to circuits/index.json; the (U, V, W) tensor (rank 1,217) and, where shipped, the Bristol Fashion file checked on all basis pairs; a one-gate mutation was caught; Zenodo DOI 10.5281/zenodo.25114490 checked (version 1.0.0, linked to the v1.0.0 GitHub release)"
+   },
+   "doi": "10.5281/zenodo.25114490"
+  },
+  {
+   "id": "ag-nist-gf2256-mul",
+   "kind": "circuit",
+   "family": "ag-nist",
+   "release": "ag-nist-binary-ecc-boolean-circuits",
+   "commit": "32f74c70ff18ba495b1097f4b26b1d4706521a37",
+   "target": "GF(2^256) multiplication a · b mod x^256 + x^10 + x^5 + x^2 + 1 (512 in → 256)",
+   "ours": "75,599 gates · 1,320 AND · GD 27",
+   "points": [
+    "75,599 g · 1,320 AND · GD 27 · AD 1"
+   ],
+   "compared_with": [
+    {
+     "text": "Ballet et al., Russian Math. Surveys 76(1):29–89, 2021 (arXiv 1906.07456): no published bound, formula or gate list for μ2(256) found",
+     "source": "https://arxiv.org/abs/1906.07456",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "VerifyHash, earlier H8 release (doi:10.5281/zenodo.25113543): 79,237 g · 1,340 AND · GD 26 · AD 1; this one is 20 AND and 3,638 gates smaller, one gate-depth level deeper. Own work, context only.",
+     "source": "https://doi.org/10.5281/zenodo.25113543",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "genus-12 Hermitian quotient z^4 + z^2 + z = x^9 over GF(4), divisor G = 134 P∞ + D5; supersedes the AND count and total gates of ag-gf2256-mul",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on circuits/gf2256_mul_min_and_a1320_ad1_g75599_gd27.slp at commit 32f74c7 (= v1.0.0, SHA256SUMS checked): every AND gate multiplies an a-only linear form by a b-only linear form and every output is 0 on (e_i, 0) and (0, e_j), so the circuit is bilinear; all 65,536 basis pairs match a reference multiplication mod x^256 + x^10 + x^5 + x^2 + 1 (proves all 2^512 input pairs), plus 500 random pairs; 75,599 gates, 1,320 AND, 74,279 XOR, GD 27, AD 1, 0 dead gates recomputed and matched to circuits/index.json; the (U, V, W) tensor (rank 1,320) and, where shipped, the Bristol Fashion file checked on all basis pairs; a one-gate mutation was caught; Zenodo DOI 10.5281/zenodo.25114490 checked (version 1.0.0, linked to the v1.0.0 GitHub release)"
+   },
+   "doi": "10.5281/zenodo.25114490"
+  },
+  {
+   "id": "ag-nist-gf2283-mul",
+   "kind": "circuit",
+   "family": "ag-nist",
+   "release": "ag-nist-binary-ecc-boolean-circuits",
+   "commit": "32f74c70ff18ba495b1097f4b26b1d4706521a37",
+   "target": "GF(2^283) multiplication a · b mod x^283 + x^12 + x^7 + x^5 + 1 (566 in → 283)",
+   "ours": "94,190 gates · 1,491 AND · GD 26",
+   "points": [
+    "94,190 g · 1,491 AND · GD 26 · AD 1"
+   ],
+   "headline": {
+    "metric": "AND gates",
+    "before": 1668,
+    "after": 1491,
+    "by": "Ballet–Bonnecaze–Tukumuli μ2^sym(283) bound",
+    "note": "bilinear rank bound, no gate list published; both AND-depth 1",
+    "src": "https://arxiv.org/abs/1303.7082"
+   },
+   "compared_with": [
+    {
+     "text": "Ballet, Bonnecaze & Tukumuli, On the construction of elliptic Chudnovsky-type algorithms for multiplication in large extensions of finite fields, J. Algebra Appl. 15(1):1650012, 2016 (arXiv 1303.7082, Table 3), restated in Ballet et al., Russian Math. Surveys 76(1):29–89, 2021 (arXiv 1906.07456): μ2^sym(283) ≤ 1,668, i.e. 1,668 AND · AD 1 over GF(2); upper bound only, no gate list or total gate count published; no lower published bound found, symmetric or asymmetric",
+     "source": "https://arxiv.org/abs/1303.7082",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "NIST B-283/K-283 field; genus-28 Hermitian curve y^8 + y = x^9 over GF(2); μ2(283) ≤ 1,491",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on circuits/gf2283_mul_min_and_a1491_ad1_g94190_gd26.slp at commit 32f74c7 (= v1.0.0, SHA256SUMS checked): every AND gate multiplies an a-only linear form by a b-only linear form and every output is 0 on (e_i, 0) and (0, e_j), so the circuit is bilinear; all 80,089 basis pairs match a reference multiplication mod x^283 + x^12 + x^7 + x^5 + 1 (proves all 2^566 input pairs), plus 500 random pairs; 94,190 gates, 1,491 AND, 92,699 XOR, GD 26, AD 1, 0 dead gates recomputed and matched to circuits/index.json; the (U, V, W) tensor (rank 1,491) and, where shipped, the Bristol Fashion file checked on all basis pairs; a one-gate mutation was caught; Zenodo DOI 10.5281/zenodo.25114490 checked (version 1.0.0, linked to the v1.0.0 GitHub release)"
+   },
+   "doi": "10.5281/zenodo.25114490"
   },
   {
    "id": "fp32-eq",
@@ -9831,6 +10044,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "NIST binary ECC fields: AND-depth-1 multipliers with fewer AND gates than the best published bilinear bounds (Ballet–Bonnecaze–Tukumuli): GF(2^163) 906 → 846, GF(2^233) 1,340 → 1,217, GF(2^283) 1,668 → 1,491; plus first-published GF(2^192) (999 AND), GF(2^256) (1,320 AND) and a GF(2^163) inverter.",
+   "link": "/research/#ag-nist"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
