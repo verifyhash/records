@@ -188,6 +188,15 @@
    "page": null
   },
   {
+   "id": "mlkem",
+   "title": "ML-KEM (FIPS 203) arithmetic circuits (mod q = 3329)",
+   "kind": "circuit",
+   "intro": "NIST FIPS 203 ML-KEM centered binomial sampling, Compress_d / Decompress_d and modular-arithmetic / NTT primitives for q = 3329 as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates; where the trade-off exists, two profiles per target (fewest AND gates, lowest AND-depth). LSB-first bit order. Gates · AND gates · gate depth · AND-depth.",
+   "release": "ml-kem-arithmetic-boolean-circuits",
+   "doi": "10.5281/zenodo.25109096",
+   "page": null
+  },
+  {
    "id": "sbox",
    "title": "S-box circuits",
    "kind": "circuit",
@@ -3124,6 +3133,287 @@
     "how": "independent evaluator run on all 18 gate lists: exhaustive over all 8,380,417 inputs in Z_q for Power2Round / HighBits / Decompose against FIPS 204 Alg. 35-37, 300,000 random plus edge-case vectors for modular add / sub / mul and the NTT butterfly; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
    },
    "doi": "10.5281/zenodo.25108758"
+  },
+  {
+   "id": "mlkem-cbd2",
+   "kind": "circuit",
+   "family": "mlkem",
+   "release": "ml-kem-arithmetic-boolean-circuits",
+   "commit": "3134e245abe277545e0d120846383ffd0f8744d6",
+   "target": "ML-KEM SamplePolyCBD η = 2, one coefficient (4 in → 12-bit value mod 3329)",
+   "ours": "30 gates · 8 AND · GD 5",
+   "points": [
+    "30 g · 8 AND · GD 5 · AD 3"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists: exhaustive over the full input domain for CBD_2 / CBD_3 (16 / 64 inputs), Compress_1/4/10 (all 3,329 inputs in Z_q) and Decompress_4/10 (16 / 1,024 inputs) against FIPS 203 Alg. 8 and Sec. 4.2.1, 60,000 random plus edge-case vectors in [0, 3328] for modular add / sub / mul, the NTT butterfly and BaseCaseMultiply (FIPS 203 Alg. 12); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109096"
+  },
+  {
+   "id": "mlkem-cbd3",
+   "kind": "circuit",
+   "family": "mlkem",
+   "release": "ml-kem-arithmetic-boolean-circuits",
+   "commit": "3134e245abe277545e0d120846383ffd0f8744d6",
+   "target": "ML-KEM SamplePolyCBD η = 3, one coefficient (6 in → 12-bit value mod 3329)",
+   "ours": "38 gates · 8 AND · GD 11",
+   "points": [
+    "38 g · 8 AND · GD 11 · AD 4"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists: exhaustive over the full input domain for CBD_2 / CBD_3 (16 / 64 inputs), Compress_1/4/10 (all 3,329 inputs in Z_q) and Decompress_4/10 (16 / 1,024 inputs) against FIPS 203 Alg. 8 and Sec. 4.2.1, 60,000 random plus edge-case vectors in [0, 3328] for modular add / sub / mul, the NTT butterfly and BaseCaseMultiply (FIPS 203 Alg. 12); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109096"
+  },
+  {
+   "id": "mlkem-compress-1",
+   "kind": "circuit",
+   "family": "mlkem",
+   "release": "ml-kem-arithmetic-boolean-circuits",
+   "commit": "3134e245abe277545e0d120846383ffd0f8744d6",
+   "target": "ML-KEM Compress_1 (12 in → 1 bit)",
+   "ours": "44 gates · 20 AND · GD 10",
+   "points": [
+    "44 g · 20 AND · GD 10 · AD 5"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: bitsliced masked compression of Bos, Gourjon, Renes, Schneider, van Vredendaal (TCHES 2021(4), ePrint 2021/483) and Boolean-masked compression of Coron, Gérard, Montoya, Zeitoun (TCHES 2023(1)); gadget algorithms with cost in the masking order, no AND count or AND-depth given. Context only.",
+     "source": "https://eprint.iacr.org/2021/483",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists: exhaustive over the full input domain for CBD_2 / CBD_3 (16 / 64 inputs), Compress_1/4/10 (all 3,329 inputs in Z_q) and Decompress_4/10 (16 / 1,024 inputs) against FIPS 203 Alg. 8 and Sec. 4.2.1, 60,000 random plus edge-case vectors in [0, 3328] for modular add / sub / mul, the NTT butterfly and BaseCaseMultiply (FIPS 203 Alg. 12); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109096"
+  },
+  {
+   "id": "mlkem-compress-4",
+   "kind": "circuit",
+   "family": "mlkem",
+   "release": "ml-kem-arithmetic-boolean-circuits",
+   "commit": "3134e245abe277545e0d120846383ffd0f8744d6",
+   "target": "ML-KEM Compress_4 (12 in → 4 bits)",
+   "ours": "152 gates · 36 AND · GD 58",
+   "points": [
+    "152 g · 36 AND · GD 58 · AD 18",
+    "202 g · 73 AND · GD 16 · AD 7"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: bitsliced masked compression of Bos, Gourjon, Renes, Schneider, van Vredendaal (TCHES 2021(4), ePrint 2021/483) and Boolean-masked compression of Coron, Gérard, Montoya, Zeitoun (TCHES 2023(1)); gadget algorithms with cost in the masking order, no AND count or AND-depth given. Context only.",
+     "source": "https://eprint.iacr.org/2021/483",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists: exhaustive over the full input domain for CBD_2 / CBD_3 (16 / 64 inputs), Compress_1/4/10 (all 3,329 inputs in Z_q) and Decompress_4/10 (16 / 1,024 inputs) against FIPS 203 Alg. 8 and Sec. 4.2.1, 60,000 random plus edge-case vectors in [0, 3328] for modular add / sub / mul, the NTT butterfly and BaseCaseMultiply (FIPS 203 Alg. 12); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109096"
+  },
+  {
+   "id": "mlkem-compress-10",
+   "kind": "circuit",
+   "family": "mlkem",
+   "release": "ml-kem-arithmetic-boolean-circuits",
+   "commit": "3134e245abe277545e0d120846383ffd0f8744d6",
+   "target": "ML-KEM Compress_10 (12 in → 10 bits)",
+   "ours": "380 gates · 85 AND · GD 89",
+   "points": [
+    "380 g · 85 AND · GD 89 · AD 29",
+    "487 g · 177 AND · GD 19 · AD 8"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: bitsliced masked compression of Bos, Gourjon, Renes, Schneider, van Vredendaal (TCHES 2021(4), ePrint 2021/483) and Boolean-masked compression of Coron, Gérard, Montoya, Zeitoun (TCHES 2023(1)); gadget algorithms with cost in the masking order, no AND count or AND-depth given. Context only.",
+     "source": "https://eprint.iacr.org/2021/483",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists: exhaustive over the full input domain for CBD_2 / CBD_3 (16 / 64 inputs), Compress_1/4/10 (all 3,329 inputs in Z_q) and Decompress_4/10 (16 / 1,024 inputs) against FIPS 203 Alg. 8 and Sec. 4.2.1, 60,000 random plus edge-case vectors in [0, 3328] for modular add / sub / mul, the NTT butterfly and BaseCaseMultiply (FIPS 203 Alg. 12); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109096"
+  },
+  {
+   "id": "mlkem-decompress-4",
+   "kind": "circuit",
+   "family": "mlkem",
+   "release": "ml-kem-arithmetic-boolean-circuits",
+   "commit": "3134e245abe277545e0d120846383ffd0f8744d6",
+   "target": "ML-KEM Decompress_4 (4 in → 12 bits)",
+   "ours": "37 gates · 8 AND · GD 14",
+   "points": [
+    "37 g · 8 AND · GD 14 · AD 5"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists: exhaustive over the full input domain for CBD_2 / CBD_3 (16 / 64 inputs), Compress_1/4/10 (all 3,329 inputs in Z_q) and Decompress_4/10 (16 / 1,024 inputs) against FIPS 203 Alg. 8 and Sec. 4.2.1, 60,000 random plus edge-case vectors in [0, 3328] for modular add / sub / mul, the NTT butterfly and BaseCaseMultiply (FIPS 203 Alg. 12); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109096"
+  },
+  {
+   "id": "mlkem-decompress-10",
+   "kind": "circuit",
+   "family": "mlkem",
+   "release": "ml-kem-arithmetic-boolean-circuits",
+   "commit": "3134e245abe277545e0d120846383ffd0f8744d6",
+   "target": "ML-KEM Decompress_10 (10 in → 12 bits)",
+   "ours": "103 gates · 24 AND · GD 37",
+   "points": [
+    "103 g · 24 AND · GD 37 · AD 13",
+    "132 g · 55 AND · GD 12 · AD 5"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists: exhaustive over the full input domain for CBD_2 / CBD_3 (16 / 64 inputs), Compress_1/4/10 (all 3,329 inputs in Z_q) and Decompress_4/10 (16 / 1,024 inputs) against FIPS 203 Alg. 8 and Sec. 4.2.1, 60,000 random plus edge-case vectors in [0, 3328] for modular add / sub / mul, the NTT butterfly and BaseCaseMultiply (FIPS 203 Alg. 12); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109096"
+  },
+  {
+   "id": "mlkem-modadd",
+   "kind": "circuit",
+   "family": "mlkem",
+   "release": "ml-kem-arithmetic-boolean-circuits",
+   "commit": "3134e245abe277545e0d120846383ffd0f8744d6",
+   "target": "Modular addition (a + b) mod 3329 (24 in)",
+   "ours": "137 gates · 35 AND · GD 41",
+   "points": [
+    "137 g · 35 AND · GD 41 · AD 14",
+    "218 g · 88 AND · GD 14 · AD 6"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists: exhaustive over the full input domain for CBD_2 / CBD_3 (16 / 64 inputs), Compress_1/4/10 (all 3,329 inputs in Z_q) and Decompress_4/10 (16 / 1,024 inputs) against FIPS 203 Alg. 8 and Sec. 4.2.1, 60,000 random plus edge-case vectors in [0, 3328] for modular add / sub / mul, the NTT butterfly and BaseCaseMultiply (FIPS 203 Alg. 12); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109096"
+  },
+  {
+   "id": "mlkem-modsub",
+   "kind": "circuit",
+   "family": "mlkem",
+   "release": "ml-kem-arithmetic-boolean-circuits",
+   "commit": "3134e245abe277545e0d120846383ffd0f8744d6",
+   "target": "Modular subtraction (a − b) mod 3329 (24 in)",
+   "ours": "136 gates · 33 AND · GD 38",
+   "points": [
+    "136 g · 33 AND · GD 38 · AD 13",
+    "221 g · 82 AND · GD 15 · AD 6"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists: exhaustive over the full input domain for CBD_2 / CBD_3 (16 / 64 inputs), Compress_1/4/10 (all 3,329 inputs in Z_q) and Decompress_4/10 (16 / 1,024 inputs) against FIPS 203 Alg. 8 and Sec. 4.2.1, 60,000 random plus edge-case vectors in [0, 3328] for modular add / sub / mul, the NTT butterfly and BaseCaseMultiply (FIPS 203 Alg. 12); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109096"
+  },
+  {
+   "id": "mlkem-modmul",
+   "kind": "circuit",
+   "family": "mlkem",
+   "release": "ml-kem-arithmetic-boolean-circuits",
+   "commit": "3134e245abe277545e0d120846383ffd0f8744d6",
+   "target": "Modular multiplication (a · b) mod 3329 (24 in)",
+   "ours": "1,472 gates · 432 AND · GD 224",
+   "points": [
+    "1,472 g · 432 AND · GD 224 · AD 71",
+    "2,673 g · 806 AND · GD 58 · AD 23"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists: exhaustive over the full input domain for CBD_2 / CBD_3 (16 / 64 inputs), Compress_1/4/10 (all 3,329 inputs in Z_q) and Decompress_4/10 (16 / 1,024 inputs) against FIPS 203 Alg. 8 and Sec. 4.2.1, 60,000 random plus edge-case vectors in [0, 3328] for modular add / sub / mul, the NTT butterfly and BaseCaseMultiply (FIPS 203 Alg. 12); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109096"
+  },
+  {
+   "id": "mlkem-ntt-butterfly",
+   "kind": "circuit",
+   "family": "mlkem",
+   "release": "ml-kem-arithmetic-boolean-circuits",
+   "commit": "3134e245abe277545e0d120846383ffd0f8744d6",
+   "target": "NTT butterfly (a ± ζ·b) mod 3329, FIPS 203 Alg. 9 (36 in)",
+   "ours": "1,758 gates · 499 AND · GD 264",
+   "points": [
+    "1,758 g · 499 AND · GD 264 · AD 84",
+    "3,102 g · 988 AND · GD 73 · AD 29"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists: exhaustive over the full input domain for CBD_2 / CBD_3 (16 / 64 inputs), Compress_1/4/10 (all 3,329 inputs in Z_q) and Decompress_4/10 (16 / 1,024 inputs) against FIPS 203 Alg. 8 and Sec. 4.2.1, 60,000 random plus edge-case vectors in [0, 3328] for modular add / sub / mul, the NTT butterfly and BaseCaseMultiply (FIPS 203 Alg. 12); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109096"
+  },
+  {
+   "id": "mlkem-basecase",
+   "kind": "circuit",
+   "family": "mlkem",
+   "release": "ml-kem-arithmetic-boolean-circuits",
+   "commit": "3134e245abe277545e0d120846383ffd0f8744d6",
+   "target": "BaseCaseMultiply in Z_3329[X]/(X^2 − ζ), FIPS 203 Alg. 12 (60 in)",
+   "ours": "6,623 gates · 1,901 AND · GD 488",
+   "points": [
+    "6,623 g · 1,901 AND · GD 488 · AD 155",
+    "11,896 g · 3,429 AND · GD 122 · AD 48"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 20 gate lists: exhaustive over the full input domain for CBD_2 / CBD_3 (16 / 64 inputs), Compress_1/4/10 (all 3,329 inputs in Z_q) and Decompress_4/10 (16 / 1,024 inputs) against FIPS 203 Alg. 8 and Sec. 4.2.1, 60,000 random plus edge-case vectors in [0, 3328] for modular add / sub / mul, the NTT butterfly and BaseCaseMultiply (FIPS 203 Alg. 12); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25109096"
   },
   {
    "id": "aes-sbox-sel",
