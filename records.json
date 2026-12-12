@@ -10643,6 +10643,48 @@
    "points": []
   },
   {
+   "id": "pqc-hqc-bike-symmetric-crt-multipliers",
+   "kind": "other",
+   "family": "other",
+   "release": "pqc-hqc-bike-symmetric-crt-multipliers",
+   "commit": "bb77eb4498ee4e2f54323c98d88ed60b35217239",
+   "target": "NIST HQC and BIKE ring multiplication in F_2[x] (all six parameter sets): symmetric bilinear tensors M(7)..M(32), 64-bit carry-less multiply counts and AND-depth-1 CRT AND counts",
+   "ours": "symmetric rank M(32) = 143; 2,706–18,216 pclmulqdq; 87,566–423,569 AND at AND-depth 1",
+   "points": [
+    "64-bit pclmulqdq: BIKE-L1 2,706 · HQC-128 4,140 · BIKE-L3 6,336 · HQC-192 10,179 · BIKE-L5 11,934 · HQC-256 18,216 (recursive Karatsuba: 5,231 · 9,857 · 15,693 · 30,307 · 37,691 · 55,379)",
+    "AND-depth 1, AND count only (no gate lists): BIKE-L1 87,566 · HQC-128 126,068 · BIKE-L3 176,876 · HQC-192 260,189 · BIKE-L5 298,589 · HQC-256 423,569 AND",
+    "symmetric rank M(n), n = 7..32: 22, 26, 30, 35, 39, 44, 48, 53, 57, 63, 68, 72, 78, 83, 87, 93, 98, 102, 108, 113, 117, 123, 128, 132, 138, 143"
+   ],
+   "compared_with": [
+    {
+     "text": "Find & Peralta (IEEE TC 2019, Table 4): multiplicative complexity of n-term F_2 polynomial multiplication only up to n = 7 (upper bound 22, Montgomery 2005); M(8) = 26 is Fan & Hasan (IEEE TC 2007), listed in Wang (arXiv 2603.07280, Table 4). The release ties both and claims no improvement.",
+     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6774206/",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Cenk & Hasan (ePrint 2015/094, Table 2) and De Piccoli, Visconti & Rizzo (ePrint 2018/091, Table 2) tabulate total bit operations for n up to 128, not multiplicative complexity. The CRT upper bounds of Cenk & Özbudak (IEEE TC 2009) for n ≥ 9 could not be read, so M(9)..M(32) are not compared. Context only.",
+     "source": "https://eprint.iacr.org/2015/094",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Published HQC/BIKE multipliers (Robert & Véron, arXiv 2201.10473; Chen et al., TCHES 2021 and ePrint 2026/014; Jang et al., ePrint 2025/1939) report cycle counts for Karatsuba / Toom-Cook / FFT designs, not word-multiplication counts. The release compares only against its own recursive Karatsuba and does not claim to beat them. Context only.",
+     "source": "https://arxiv.org/abs/2201.10473",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "not-a-record",
+   "holder": "VerifyHash",
+   "note": "Not counted as records. The AND-depth-1 counts are standard irreducible-modulus CRT compositions of the published local ranks μ2(d) (Cenk & Özbudak 2010; Ballet et al.). The same ranks give slightly fewer ANDs with an optimal choice of moduli (for example BIKE-L1 87,563, HQC-192 260,176, HQC-256 423,568), so these are not best known. No gate lists are published. The pclmulqdq counts are M(a) · M(b) nestings of the tensors. The 1.54×–2.71× speed-ups are measured against the release's own Karatsuba and are not counted.",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent check at commit bb77eb4 (= tag v1.0.0): all 26 polynomial tensors M(7)..M(32) checked symmetric (U = V), with the stated rank, on all n² basis pairs (which proves the bilinear map) plus 2,000 random pairs each against schoolbook multiplication; all 14 local GF(2^d) tensors checked symmetric, with the stated rank, on all d² basis pairs against an irreducible modulus; the six pclmulqdq counts recomputed as M(a) · M(b) for the stated splits (a · b ≥ L), and the Karatsuba baselines recomputed; the AND-depth-1 counts bounded by an optimal choice of irreducible CRT moduli with the same local ranks (within 1–36 AND of the release). The bundled C++ bit-exact CRT verifier and the cycle benchmarks were not run. Zenodo DOI checked"
+   },
+   "doi": "10.5281/zenodo.25122153"
+  },
+  {
    "id": "p521-scalar-inverse",
    "kind": "addition-chain",
    "family": "open",
