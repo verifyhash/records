@@ -242,6 +242,15 @@
    "page": null
   },
   {
+   "id": "ag-gf2n",
+   "title": "Algebraic-geometry (Chudnovsky-type) binary-field multipliers at AND-depth 1",
+   "kind": "circuit",
+   "intro": "Multiplication in GF(2^16), GF(2^32), GF(2^64), GF(2^128) (GHASH, NIST order, RFC 8452 POLYVAL) and GF(2^256) as flat circuits over {AND, XOR}, no NOT gates, no dead gates, built by Chudnovsky–Chudnovsky interpolation on curves over GF(4), with explicit (U, V, W) bilinear decompositions and Itoh–Tsujii inverters. Multipliers have AND-depth 1. Only targets with a known published bound at or below ours are listed here so far. LSB-first bit order. Gates · AND gates · gate depth · AND-depth.",
+   "release": "ag-hermitian-gf2n-boolean-circuits",
+   "doi": null,
+   "page": null
+  },
+  {
    "id": "fp32",
    "title": "IEEE-754 binary32 (FP32) floating-point circuits",
    "kind": "circuit",
@@ -4918,6 +4927,43 @@
     "how": "independent evaluator run on all 10 gate lists at commit 8192c64 (= tag v1.0.0): every AND gate checked to multiply an a-only linear form by a b-only linear form (so every output is bilinear), then all m² basis pairs (16,384 for GF(2^128), 4,096 for GF(2^64)) plus 500 random pairs evaluated against a reference field multiplication, which proves the multipliers on all input pairs; NIST order checked as full bit reversal of GHASH, POLYVAL checked as a · b · x^−128 mod x^128 + x^127 + x^126 + x^121 + 1; squaring checked on all basis vectors plus 1,000 random inputs; inversion checked on 0 → 0, 1, all 2^k and 1,000 random inputs; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
    },
    "doi": "10.5281/zenodo.25110182"
+  },
+  {
+   "id": "ag-gf216-mul",
+   "kind": "circuit",
+   "family": "ag-gf2n",
+   "release": "ag-hermitian-gf2n-boolean-circuits",
+   "commit": "2639329870ec8d0e527d843bf26e3b9281be154d",
+   "target": "GF(2^16) multiplication a · b mod x^16 + x^5 + x^3 + x + 1 (32 in → 16)",
+   "ours": "498 gates · 60 AND · GD 15",
+   "points": [
+    "498 g · 60 AND · GD 15 · AD 1"
+   ],
+   "compared_with": [
+    {
+     "text": "Cenk & Özbudak, On multiplication in finite fields, J. Complexity 26(2):172–186, 2010 (Table 1), as recalled in Ballet et al., Russian Math. Surveys 76(1):29–89, 2021 (arXiv 1906.07456), Table 2: μ2^sym(16) ≤ 60, i.e. 60 AND · AD 1 over GF(2); upper bound only, no gate list or total gate count published",
+     "source": "https://arxiv.org/abs/1906.07456",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "other-public",
+   "holder": "Murat Cenk and Ferruh Özbudak",
+   "note": "tie at 60 AND: the VerifyHash circuit matches the earlier published bound (as an explicit gate list) but does not beat it, so the record stays with the first publication",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on circuits/gf216_mul_min_and_a60_ad1_g498_gd15.slp at commit 2639329 (= v1.0.0, SHA256SUMS entry checked): every AND gate multiplies an a-only linear form by a b-only linear form, all 256 basis pairs match a reference multiplication mod x^16 + x^5 + x^3 + x + 1 (proves all 2^32 input pairs), plus 2,000 random pairs; 498 gates, 60 AND, 438 XOR, GD 15, AD 1, 0 dead gates recomputed and matched to circuits/index.json. The release has no Zenodo DOI yet"
+   },
+   "better": {
+    "name": "Murat Cenk and Ferruh Özbudak",
+    "summary": "μ2^sym(16) ≤ 60: 60 AND · AD 1 bilinear algorithm for GF(2^16) (J. Complexity 26(2):172–186, 2010, Table 1; recalled in Ballet et al. 2021, Table 2), published before the VerifyHash 60-AND circuit, which ties it; bound only, no public gate list",
+    "where": "Cenk & Özbudak, J. Complexity 26(2):172–186, 2010, Table 1; Ballet et al., Russian Math. Surveys 76(1):29–89, 2021, Table 2",
+    "url": "https://arxiv.org/abs/1906.07456",
+    "file": null,
+    "verified": "2026-12-12",
+    "how": "bound read from the LaTeX source of arXiv 1906.07456 (Ballet, Chaumine, Pieltant, Rambaud, Randriambololona, Rolland; Russian Math. Surveys 76(1):29–89, 2021), Table 2 'Best known bounds on complexities for small fields', recalled there from Cenk & Özbudak, J. Complexity 2010, Table 1: μ2^sym(16) ≤ 60 (row μ4^sym(16) ≤ 45); symmetric bilinear rank bounds tensor rank, and over GF(2) a rank-r bilinear algorithm is an AND-depth-1 circuit with r AND gates in any basis; paper-only, no gate list published"
+   },
+   "doi": null
   },
   {
    "id": "fp32-eq",
