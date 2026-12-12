@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "sources": {
   "additionchains": {
    "name": "additionchains.com (Neill Clift)",
@@ -158,6 +158,15 @@
    "intro": "FIPS 197 AES-128/192/256 encryption (Cipher) and decryption (InvCipher) as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates. Inputs are the block and the pre-expanded round keys (no key schedule), as in the NIST aes-cipher / aes-invcipher tables. Gates · AND gates · gate depth · AND-depth.",
    "release": "aes-cipher-invcipher-boolean-circuits",
    "doi": "10.5281/zenodo.25107206",
+   "page": null
+  },
+  {
+   "id": "keccak",
+   "title": "Keccak-f[1600] circuits",
+   "kind": "circuit",
+   "intro": "The full 24-round FIPS 202 Keccak-f[1600] permutation (the core of SHA-3 and SHAKE) as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates. 1600 in, 1600 out. Gates · AND gates · gate depth · AND-depth.",
+   "release": "keccak-f1600-boolean-circuits",
+   "doi": "10.5281/zenodo.25108395",
    "page": null
   },
   {
@@ -2688,6 +2697,46 @@
    "doi": "10.5281/zenodo.25107206"
   },
   {
+   "id": "keccak-f1600",
+   "kind": "circuit",
+   "family": "keccak",
+   "release": "keccak-f1600-boolean-circuits",
+   "commit": "9a1769ab4690b7d14401eae7b6cbbac1ec7e3c0c",
+   "target": "Keccak-f[1600] permutation, 24 rounds (1600 in)",
+   "ours": "176,640 gates · 38,400 AND · GD 169",
+   "points": [
+    "176,640 g · 38,400 AND · GD 169 · AD 24",
+    "177,280 g · 38,400 AND · GD 168 · AD 24",
+    "190,720 g · 38,400 AND · GD 161 · AD 24",
+    "200,320 g · 38,400 AND · GD 156 · AD 24",
+    "223,040 g · 38,400 AND · GD 144 · AD 24"
+   ],
+   "compared_with": [
+    {
+     "text": "Bristol Fashion Keccak_f.txt (Smart et al.): 192,086 g (38,400 AND + 115,200 XOR + 38,486 INV) · GD 193 · AD 24",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/Keccak_f.txt",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator + reference Keccak-f anchored to hashlib SHA3-256; counts and depths recomputed; baseline gate list downloaded and recounted"
+   },
+   "headline": {
+    "metric": "gates",
+    "before": 192086,
+    "after": 176640,
+    "by": "Bristol Fashion Keccak_f.txt",
+    "note": "also lower gate depth (193 → 169, or 144 at 223,040 g) and no NOT gates (38,486 INV → 0) at the same 38,400 AND and AND-depth 24",
+    "src": "https://nigelsmart.github.io/MPC-Circuits/Keccak_f.txt"
+   },
+   "doi": "10.5281/zenodo.25108395"
+  },
+  {
    "id": "aes-sbox-sel",
    "kind": "circuit",
    "family": "sbox",
@@ -3674,6 +3723,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "Keccak-f[1600]: five zero-NOT circuits at 38,400 AND and AND-depth 24, smaller and shallower than Bristol Fashion Keccak_f.txt (192,086 → 176,640 gates, gate depth 193 → 169, or 144 at 223,040 gates).",
+   "link": "/research/#keccak"
+  },
   {
    "date": "2026-12-11",
    "kind": "published",
