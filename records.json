@@ -278,6 +278,15 @@
    "page": null
   },
   {
+   "id": "fp32act",
+   "title": "IEEE-754 binary32 (FP32) neural activation circuits",
+   "kind": "circuit",
+   "intro": "IEEE-754 single-precision tanh, sigmoid 1/(1 + e^-x), SiLU x/(1 + e^-x) and exact erf-based GELU 0.5·x·(1 + erf(x/√2)) (32 in → 32) as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates, with subnormals, ±0, ±Inf and canonical quiet NaN; results within 1 ULP of the correctly rounded value; two profiles per target (fewest AND gates, lowest AND-depth). LSB-first bit order. No published gate-level circuit for these four functions was found: ABY (Demmler et al., CCS 2015) has exp, add, mult and div but no tanh, sigmoid, SiLU or erf, and SIRNN, SecFloat, SEAF and garbled-lookup-table methods compute them with interactive 2PC/MPC protocols, not Boolean netlists. For tanh, sigmoid and SiLU the ABY fp_nostatus_*_32 compositions are shown for reference, counting each ABY AND and MUX as one non-linear gate. Gates · AND gates · gate depth · AND-depth.",
+   "release": "ieee754-fp32-activation-boolean-circuits",
+   "doi": "10.5281/zenodo.25111136",
+   "page": null
+  },
+  {
    "id": "fp64",
    "title": "IEEE-754 binary64 (FP64) floating-point circuits",
    "kind": "circuit",
@@ -5573,6 +5582,115 @@
    "doi": "10.5281/zenodo.25111104"
   },
   {
+   "id": "fp32-tanh",
+   "kind": "circuit",
+   "family": "fp32act",
+   "release": "ieee754-fp32-activation-boolean-circuits",
+   "commit": "898cac3e1d3b85d6f9f88e85beb35acdf27ec223",
+   "target": "FP32 hyperbolic tangent tanh(x) (32 in → 32, ≤ 1 ULP)",
+   "ours": "20,638 gates · 6,043 AND · AD 102",
+   "points": [
+    "20,638 g · 6,043 AND · GD 619 · AD 200 (fewest AND)",
+    "22,009 g · 7,301 AND · GD 234 · AD 102 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "No dedicated circuit found. Reference only: ABY composition (e^2x − 1)/(e^2x + 1) = fp_nostatus_exp_32 + 2 × fp_nostatus_add_32 + fp_nostatus_div_32 (doubling not counted, several roundings): 11,409 + 2 × 1,857 + 5,395 = 20,518 non-linear (AND + MUX), AND-depth 128 + 59 + 296 = 483 in series",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit (SHA256SUMS checked): 59,405 inputs per circuit (±0, ±Inf, NaN, subnormals, MIN/MAX normals, 24 random values per exponent and sign, 12,288 random bit patterns, values in [-20, 20], [-110, 110], [-4, 4] and [-0.001, 0.001]), all within 1 ULP of float64 results rounded to float32 (GELU via erfc, no cancellation; canonical quiet NaN 0x7FC00000; signed zeros matched); the release reports an exhaustive check over all 2^32 inputs (not re-run here); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY composition totals summed from the fp_nostatus_*_32 counts recounted for the FP32 arithmetic and transcendental rows"
+   },
+   "doi": "10.5281/zenodo.25111136"
+  },
+  {
+   "id": "fp32-sigmoid",
+   "kind": "circuit",
+   "family": "fp32act",
+   "release": "ieee754-fp32-activation-boolean-circuits",
+   "commit": "898cac3e1d3b85d6f9f88e85beb35acdf27ec223",
+   "target": "FP32 logistic sigmoid 1/(1 + e^-x) (32 in → 32, ≤ 1 ULP)",
+   "ours": "18,411 gates · 5,372 AND · AD 125",
+   "points": [
+    "18,411 g · 5,372 AND · GD 821 · AD 269 (fewest AND)",
+    "19,528 g · 6,424 AND · GD 290 · AD 125 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "No dedicated circuit found. Reference only: ABY composition fp_nostatus_exp_32 + fp_nostatus_add_32 + fp_nostatus_div_32 (several roundings): 11,409 + 1,857 + 5,395 = 18,661 non-linear (AND + MUX), AND-depth 128 + 59 + 296 = 483 in series",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit (SHA256SUMS checked): 59,405 inputs per circuit (±0, ±Inf, NaN, subnormals, MIN/MAX normals, 24 random values per exponent and sign, 12,288 random bit patterns, values in [-20, 20], [-110, 110], [-4, 4] and [-0.001, 0.001]), all within 1 ULP of float64 results rounded to float32 (GELU via erfc, no cancellation; canonical quiet NaN 0x7FC00000; signed zeros matched); the release reports an exhaustive check over all 2^32 inputs (not re-run here); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY composition totals summed from the fp_nostatus_*_32 counts recounted for the FP32 arithmetic and transcendental rows"
+   },
+   "doi": "10.5281/zenodo.25111136"
+  },
+  {
+   "id": "fp32-silu",
+   "kind": "circuit",
+   "family": "fp32act",
+   "release": "ieee754-fp32-activation-boolean-circuits",
+   "commit": "898cac3e1d3b85d6f9f88e85beb35acdf27ec223",
+   "target": "FP32 SiLU / Swish x/(1 + e^-x) (32 in → 32, ≤ 1 ULP)",
+   "ours": "22,330 gates · 6,671 AND · AD 140",
+   "points": [
+    "22,330 g · 6,671 AND · GD 911 · AD 296 (fewest AND)",
+    "23,713 g · 7,922 AND · GD 326 · AD 140 (lowest AND-depth)"
+   ],
+   "compared_with": [
+    {
+     "text": "No dedicated circuit found. Reference only: ABY composition x / (1 + e^-x) = fp_nostatus_exp_32 + fp_nostatus_add_32 + fp_nostatus_div_32: 18,661 non-linear (AND + MUX), AND-depth 483 in series; the release compares with x · sigmoid(x), which adds fp_nostatus_mult_32 (21,677 non-linear, AND-depth 530)",
+     "source": "https://github.com/encryptogroup/ABY/tree/public/bin/circ",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit (SHA256SUMS checked): 59,405 inputs per circuit (±0, ±Inf, NaN, subnormals, MIN/MAX normals, 24 random values per exponent and sign, 12,288 random bit patterns, values in [-20, 20], [-110, 110], [-4, 4] and [-0.001, 0.001]), all within 1 ULP of float64 results rounded to float32 (GELU via erfc, no cancellation; canonical quiet NaN 0x7FC00000; signed zeros matched); the release reports an exhaustive check over all 2^32 inputs (not re-run here); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY composition totals summed from the fp_nostatus_*_32 counts recounted for the FP32 arithmetic and transcendental rows"
+   },
+   "doi": "10.5281/zenodo.25111136"
+  },
+  {
+   "id": "fp32-gelu",
+   "kind": "circuit",
+   "family": "fp32act",
+   "release": "ieee754-fp32-activation-boolean-circuits",
+   "commit": "898cac3e1d3b85d6f9f88e85beb35acdf27ec223",
+   "target": "FP32 GELU, exact erf form 0.5·x·(1 + erf(x/√2)) (32 in → 32, ≤ 1 ULP)",
+   "ours": "30,868 gates · 9,337 AND · AD 128",
+   "points": [
+    "30,868 g · 9,337 AND · GD 907 · AD 295 (fewest AND)",
+    "32,968 g · 11,041 AND · GD 303 · AD 128 (lowest AND-depth)"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 8 gate lists at the pinned commit (SHA256SUMS checked): 59,405 inputs per circuit (±0, ±Inf, NaN, subnormals, MIN/MAX normals, 24 random values per exponent and sign, 12,288 random bit patterns, values in [-20, 20], [-110, 110], [-4, 4] and [-0.001, 0.001]), all within 1 ULP of float64 results rounded to float32 (GELU via erfc, no cancellation; canonical quiet NaN 0x7FC00000; signed zeros matched); the release reports an exhaustive check over all 2^32 inputs (not re-run here); gate counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json; ABY composition totals summed from the fp_nostatus_*_32 counts recounted for the FP32 arithmetic and transcendental rows"
+   },
+   "doi": "10.5281/zenodo.25111136"
+  },
+  {
    "id": "fp64-eq",
    "kind": "circuit",
    "family": "fp64",
@@ -6809,6 +6927,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "IEEE-754 binary32 (FP32) neural activations tanh, sigmoid, SiLU and exact erf-based GELU: first published zero-NOT {AND, XOR, XNOR} circuits, 8 circuits for 4 targets, within 1 ULP (the release reports an exhaustive check over all 2^32 inputs). tanh in 6,043 AND or AND-depth 102 at 7,301 AND; sigmoid in 5,372 AND or AND-depth 125 at 6,424 AND; SiLU in 6,671 AND or AND-depth 140 at 7,922 AND; GELU in 9,337 AND or AND-depth 128 at 11,041 AND. ABY has no circuit for these; composing its exp, add and div takes 20,518 non-linear gates for tanh and 18,661 for sigmoid and SiLU (AND-depth 483 each).",
+   "link": "/research/#fp32act"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
