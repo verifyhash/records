@@ -513,6 +513,15 @@
    "page": null
   },
   {
+   "id": "linear-codes-gf3",
+   "title": "Linear error-correcting codes over GF(3) of dimension 11",
+   "kind": "code",
+   "intro": "Linear [n, 11, d]_3 codes over GF(3) = Z/3Z, given as explicit 11 × n generator matrices. The parent [243, 11, 153]_3 is the Construction X code from the cyclic ternary BCH code [242, 11, 152]_3 (trace form over GF(3^5) with α a root of x^5 + 2x + 1), its cyclic subcode [242, 10, 153]_3 and [1, 1, 1]_3; it ties the codetables.de entry and is not claimed. [223, 11, 135]_3, [211, 11, 126]_3, [197, 11, 116]_3 and [187, 11, 109]_3 are obtained from it by puncturing 20, 32, 46 and 56 coordinates chosen by greedy search with 1-opt swaps; [223, 11, 135]_3 and [187, 11, 109]_3 delete the Construction X column and so are also puncturings of the BCH code itself. The minimum distance d and the number A_d of nonzero minimum-weight codewords were checked exhaustively over all 3^11 − 1 = 177,146 nonzero codewords. Compared with the lower bounds in Markus Grassl's codetables.de, which come from punctured BCH [242, 11, 152]_3 codes (Maruta et al., via Brouwer's table; 2003–2004). None of the codes is claimed optimal; each stays below the codetables.de upper bound. Length n · dimension k · minimum distance d (higher d is better).",
+   "release": "record-linear-codes-gf3-k11",
+   "doi": "10.5281/zenodo.25135753",
+   "page": null
+  },
+  {
    "id": "gf2m-rs",
    "title": "Polynomial-basis binary-field multipliers: GF(2^8)/0x11D (Reed–Solomon), GF(2^14), GF(2^15), GF(2^16)",
    "kind": "circuit",
@@ -12741,6 +12750,154 @@
    }
   },
   {
+   "id": "gf3-n223-k11",
+   "kind": "linear-code",
+   "family": "linear-codes-gf3",
+   "release": "record-linear-codes-gf3-k11",
+   "commit": "14a008ca1e647df4eb24f83d4eada46cdef88c79",
+   "target": "[223, 11]_3 linear code over GF(3)",
+   "ours": "[223, 11, 135]_3",
+   "points": [
+    "[223, 11, 135]_3 · A_135 = 276 · all 177,146 nonzero codewords checked · [243, 11, 153]_3 Construction X parent punctured in 20 coordinates (pure puncturing of BCH [242, 11, 152]_3)"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [223, 11]_3 bounds 134..141 (best known code [223, 11, 134]_3, punctured BCH [242, 11, 152]_3 (b = 91) via [227, 11, 138]_3, last modified 2003-11-25)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=223&k=11",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 135 is one above the codetables.de lower bound 134 and below its upper bound 141",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent exhaustive evaluator (written from the GF(3) definition, sharing no code with the release) run on the five generator-matrix files at commit 14a008c (= tag v1.0.0), one code at a time: all 3^11 − 1 = 177,146 nonzero messages multiplied by G; no zero-weight codeword (rank 11), and d, A_d and the six-term low-weight spectrum matched the release README and codes/*.json for all five codes ([223, 11, 135]_3 A_135..A_140 = 276, 1,272, 2,988, 6,018, 9,176, 11,204; [211, 11, 126]_3 A_126..A_131 = 222, 694, 1,598, 2,980, 5,012, 7,324; [197, 11, 116]_3 A_116..A_121 = 168, 500, 1,012, 2,010, 3,154, 4,726; [187, 11, 109]_3 A_109..A_114 = 132, 452, 898, 1,458, 2,540, 3,562; [243, 11, 153]_3 parent A_153 = 58,806). The parent matrix was rebuilt independently from the trace form over GF(3^5) (α a root of x^5 + 2x + 1, order 242) and matched the release file, and each record matrix equals the parent restricted to the complement of its published puncture set. SHA256SUMS matched (all 19 files OK); Zenodo DOI 10.5281/zenodo.25135753 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds and constructions fetched live for n = 187, 197, 211, 223, k = 11, q = 3; the Braun–Kohnert–Wassermann new-codes list has no ternary k = 11 entry. The bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25135753",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 134,
+    "after": 135,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 141",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=223&k=11"
+   }
+  },
+  {
+   "id": "gf3-n211-k11",
+   "kind": "linear-code",
+   "family": "linear-codes-gf3",
+   "release": "record-linear-codes-gf3-k11",
+   "commit": "14a008ca1e647df4eb24f83d4eada46cdef88c79",
+   "target": "[211, 11]_3 linear code over GF(3)",
+   "ours": "[211, 11, 126]_3",
+   "points": [
+    "[211, 11, 126]_3 · A_126 = 222 · all 177,146 nonzero codewords checked · [243, 11, 153]_3 Construction X parent punctured in 32 coordinates (keeps the Construction X column)"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [211, 11]_3 bounds 125..133 (best known code [211, 11, 125]_3, punctured BCH [242, 11, 152]_3 (b = 91) via [214, 11, 128]_3, last modified 2004-08-22)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=211&k=11",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 126 is one above the codetables.de lower bound 125 and below its upper bound 133",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent exhaustive evaluator (written from the GF(3) definition, sharing no code with the release) run on the five generator-matrix files at commit 14a008c (= tag v1.0.0), one code at a time: all 3^11 − 1 = 177,146 nonzero messages multiplied by G; no zero-weight codeword (rank 11), and d, A_d and the six-term low-weight spectrum matched the release README and codes/*.json for all five codes ([223, 11, 135]_3 A_135..A_140 = 276, 1,272, 2,988, 6,018, 9,176, 11,204; [211, 11, 126]_3 A_126..A_131 = 222, 694, 1,598, 2,980, 5,012, 7,324; [197, 11, 116]_3 A_116..A_121 = 168, 500, 1,012, 2,010, 3,154, 4,726; [187, 11, 109]_3 A_109..A_114 = 132, 452, 898, 1,458, 2,540, 3,562; [243, 11, 153]_3 parent A_153 = 58,806). The parent matrix was rebuilt independently from the trace form over GF(3^5) (α a root of x^5 + 2x + 1, order 242) and matched the release file, and each record matrix equals the parent restricted to the complement of its published puncture set. SHA256SUMS matched (all 19 files OK); Zenodo DOI 10.5281/zenodo.25135753 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds and constructions fetched live for n = 187, 197, 211, 223, k = 11, q = 3; the Braun–Kohnert–Wassermann new-codes list has no ternary k = 11 entry. The bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25135753",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 125,
+    "after": 126,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 133",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=211&k=11"
+   }
+  },
+  {
+   "id": "gf3-n197-k11",
+   "kind": "linear-code",
+   "family": "linear-codes-gf3",
+   "release": "record-linear-codes-gf3-k11",
+   "commit": "14a008ca1e647df4eb24f83d4eada46cdef88c79",
+   "target": "[197, 11]_3 linear code over GF(3)",
+   "ours": "[197, 11, 116]_3",
+   "points": [
+    "[197, 11, 116]_3 · A_116 = 168 · all 177,146 nonzero codewords checked · [243, 11, 153]_3 Construction X parent punctured in 46 coordinates (keeps the Construction X column)"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [197, 11]_3 bounds 115..124 (best known code [197, 11, 115]_3, punctured BCH [196, 11, 115]_3 extended by one coordinate, last modified 2004-08-22)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=197&k=11",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 116 is one above the codetables.de lower bound 115 and below its upper bound 124",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent exhaustive evaluator (written from the GF(3) definition, sharing no code with the release) run on the five generator-matrix files at commit 14a008c (= tag v1.0.0), one code at a time: all 3^11 − 1 = 177,146 nonzero messages multiplied by G; no zero-weight codeword (rank 11), and d, A_d and the six-term low-weight spectrum matched the release README and codes/*.json for all five codes ([223, 11, 135]_3 A_135..A_140 = 276, 1,272, 2,988, 6,018, 9,176, 11,204; [211, 11, 126]_3 A_126..A_131 = 222, 694, 1,598, 2,980, 5,012, 7,324; [197, 11, 116]_3 A_116..A_121 = 168, 500, 1,012, 2,010, 3,154, 4,726; [187, 11, 109]_3 A_109..A_114 = 132, 452, 898, 1,458, 2,540, 3,562; [243, 11, 153]_3 parent A_153 = 58,806). The parent matrix was rebuilt independently from the trace form over GF(3^5) (α a root of x^5 + 2x + 1, order 242) and matched the release file, and each record matrix equals the parent restricted to the complement of its published puncture set. SHA256SUMS matched (all 19 files OK); Zenodo DOI 10.5281/zenodo.25135753 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds and constructions fetched live for n = 187, 197, 211, 223, k = 11, q = 3; the Braun–Kohnert–Wassermann new-codes list has no ternary k = 11 entry. The bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25135753",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 115,
+    "after": 116,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 124",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=197&k=11"
+   }
+  },
+  {
+   "id": "gf3-n187-k11",
+   "kind": "linear-code",
+   "family": "linear-codes-gf3",
+   "release": "record-linear-codes-gf3-k11",
+   "commit": "14a008ca1e647df4eb24f83d4eada46cdef88c79",
+   "target": "[187, 11]_3 linear code over GF(3)",
+   "ours": "[187, 11, 109]_3",
+   "points": [
+    "[187, 11, 109]_3 · A_109 = 132 · all 177,146 nonzero codewords checked · [243, 11, 153]_3 Construction X parent punctured in 56 coordinates (pure puncturing of BCH [242, 11, 152]_3)"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [187, 11]_3 bounds 108..117 (best known code [187, 11, 108]_3, punctured BCH [186, 11, 108]_3 extended by one coordinate, last modified 2004-08-22)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=187&k=11",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 109 is one above the codetables.de lower bound 108 and below its upper bound 117",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent exhaustive evaluator (written from the GF(3) definition, sharing no code with the release) run on the five generator-matrix files at commit 14a008c (= tag v1.0.0), one code at a time: all 3^11 − 1 = 177,146 nonzero messages multiplied by G; no zero-weight codeword (rank 11), and d, A_d and the six-term low-weight spectrum matched the release README and codes/*.json for all five codes ([223, 11, 135]_3 A_135..A_140 = 276, 1,272, 2,988, 6,018, 9,176, 11,204; [211, 11, 126]_3 A_126..A_131 = 222, 694, 1,598, 2,980, 5,012, 7,324; [197, 11, 116]_3 A_116..A_121 = 168, 500, 1,012, 2,010, 3,154, 4,726; [187, 11, 109]_3 A_109..A_114 = 132, 452, 898, 1,458, 2,540, 3,562; [243, 11, 153]_3 parent A_153 = 58,806). The parent matrix was rebuilt independently from the trace form over GF(3^5) (α a root of x^5 + 2x + 1, order 242) and matched the release file, and each record matrix equals the parent restricted to the complement of its published puncture set. SHA256SUMS matched (all 19 files OK); Zenodo DOI 10.5281/zenodo.25135753 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds and constructions fetched live for n = 187, 197, 211, 223, k = 11, q = 3; the Braun–Kohnert–Wassermann new-codes list has no ternary k = 11 entry. The bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25135753",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 108,
+    "after": 109,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 117",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=187&k=11"
+   }
+  },
+  {
    "id": "gf2m-rs-gf256-11d-mul",
    "kind": "circuit",
    "family": "gf2m-rs",
@@ -14053,6 +14210,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "Linear codes over GF(3), dimension 11: four new codes [223, 11, 135]_3, [211, 11, 126]_3, [197, 11, 116]_3 and [187, 11, 109]_3, each with minimum distance one above the best known lower bound in Grassl's codetables.de (punctured BCH codes from 2003–2004; upper bounds 141, 133, 124, 117), checked over all 177,146 nonzero codewords. All four are puncturings of the Construction X code [243, 11, 153]_3 built from the ternary BCH code [242, 11, 152]_3, which ties the listed code and is not counted.",
+   "link": "/research/#linear-codes-gf3"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
