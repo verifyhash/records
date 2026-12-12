@@ -224,6 +224,15 @@
    "page": null
   },
   {
+   "id": "nistp",
+   "title": "NIST P-256 and P-384 prime-field arithmetic circuits (2^256 − 2^224 + 2^192 + 2^96 − 1, 2^384 − 2^128 − 2^96 + 2^32 − 1)",
+   "kind": "circuit",
+   "intro": "Canonical modular addition, subtraction, negation, squaring and multiplication over the NIST FIPS 186-5 P-256 and P-384 base fields (Solinas primes) as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates, two profiles per target (fewest AND gates, lowest AND-depth) except P-384 multiplication, which ships the fewest-AND profile only. LSB-first bit order, canonical inputs and outputs in [0, p − 1]. Gates · AND gates · gate depth · AND-depth.",
+   "release": "nist-p256-p384-field-boolean-circuits",
+   "doi": "10.5281/zenodo.25110207",
+   "page": null
+  },
+  {
    "id": "ghash",
    "title": "AES-GCM GHASH, RFC 8452 POLYVAL and GF(2^64) circuits",
    "kind": "circuit",
@@ -4290,6 +4299,295 @@
    "doi": "10.5281/zenodo.25110139"
   },
   {
+   "id": "nistp-p256-modadd",
+   "kind": "circuit",
+   "family": "nistp",
+   "release": "nist-p256-p384-field-boolean-circuits",
+   "commit": "1c120e51982c231fa7a076573adb4c77b6c2f2c9",
+   "target": "NIST P-256 field modular addition a + b mod 2^256 − 2^224 + 2^192 + 2^96 − 1 (512 in → 256 bits)",
+   "ours": "3,191 gates · 767 AND · GD 772",
+   "points": [
+    "3,191 g · 767 AND · GD 772 · AD 258",
+    "8,227 g · 4,274 AND · GD 22 · AD 10"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: a rough ~10^3-AND (mod-p addition) and ~10^5-AND (mod-p multiplication) estimate for p ≈ 2^128 (ePrint 2019/1098; different prime, no netlist), asymptotic Boolean schoolbook / Karatsuba costs in garbled circuits (Heath, ePrint 2024/139, EUROCRYPT 2024; ePrint 2025/207), and software or R1CS implementations of P-256 field arithmetic (fiat-crypto; circom-ecdsa-p256; not gate-level). The Bristol Fashion MPC circuit set has no P-256 or P-384 field circuits. No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these two fields found. Context only.",
+     "source": "https://eprint.iacr.org/2019/1098",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 19 gate lists at commit 1c120e5 (= tag v1.0.0): bitsliced evaluation of 128 vectors per circuit (boundary values 0, 1, 2, p − 1, p − 2, (p − 1)/2, 2^96 − 1, 2^128 − 1, plus random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25110207"
+  },
+  {
+   "id": "nistp-p256-modsub",
+   "kind": "circuit",
+   "family": "nistp",
+   "release": "nist-p256-p384-field-boolean-circuits",
+   "commit": "1c120e51982c231fa7a076573adb4c77b6c2f2c9",
+   "target": "NIST P-256 field modular subtraction a − b mod 2^256 − 2^224 + 2^192 + 2^96 − 1 (512 in → 256 bits)",
+   "ours": "3,189 gates · 765 AND · GD 770",
+   "points": [
+    "3,189 g · 765 AND · GD 770 · AD 257",
+    "7,757 g · 3,759 AND · GD 23 · AD 10"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: a rough ~10^3-AND (mod-p addition) and ~10^5-AND (mod-p multiplication) estimate for p ≈ 2^128 (ePrint 2019/1098; different prime, no netlist), asymptotic Boolean schoolbook / Karatsuba costs in garbled circuits (Heath, ePrint 2024/139, EUROCRYPT 2024; ePrint 2025/207), and software or R1CS implementations of P-256 field arithmetic (fiat-crypto; circom-ecdsa-p256; not gate-level). The Bristol Fashion MPC circuit set has no P-256 or P-384 field circuits. No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these two fields found. Context only.",
+     "source": "https://eprint.iacr.org/2019/1098",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 19 gate lists at commit 1c120e5 (= tag v1.0.0): bitsliced evaluation of 128 vectors per circuit (boundary values 0, 1, 2, p − 1, p − 2, (p − 1)/2, 2^96 − 1, 2^128 − 1, plus random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25110207"
+  },
+  {
+   "id": "nistp-p256-modneg",
+   "kind": "circuit",
+   "family": "nistp",
+   "release": "nist-p256-p384-field-boolean-circuits",
+   "commit": "1c120e51982c231fa7a076573adb4c77b6c2f2c9",
+   "target": "NIST P-256 field modular negation −a mod 2^256 − 2^224 + 2^192 + 2^96 − 1 (256 in → 256 bits)",
+   "ours": "1,751 gates · 669 AND · GD 478",
+   "points": [
+    "1,751 g · 669 AND · GD 478 · AD 159",
+    "3,117 g · 1,652 AND · GD 19 · AD 9"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: a rough ~10^3-AND (mod-p addition) and ~10^5-AND (mod-p multiplication) estimate for p ≈ 2^128 (ePrint 2019/1098; different prime, no netlist), asymptotic Boolean schoolbook / Karatsuba costs in garbled circuits (Heath, ePrint 2024/139, EUROCRYPT 2024; ePrint 2025/207), and software or R1CS implementations of P-256 field arithmetic (fiat-crypto; circom-ecdsa-p256; not gate-level). The Bristol Fashion MPC circuit set has no P-256 or P-384 field circuits. No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these two fields found. Context only.",
+     "source": "https://eprint.iacr.org/2019/1098",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 19 gate lists at commit 1c120e5 (= tag v1.0.0): bitsliced evaluation of 128 vectors per circuit (boundary values 0, 1, 2, p − 1, p − 2, (p − 1)/2, 2^96 − 1, 2^128 − 1, plus random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25110207"
+  },
+  {
+   "id": "nistp-p256-modsqr",
+   "kind": "circuit",
+   "family": "nistp",
+   "release": "nist-p256-p384-field-boolean-circuits",
+   "commit": "1c120e51982c231fa7a076573adb4c77b6c2f2c9",
+   "target": "NIST P-256 field modular squaring a^2 mod 2^256 − 2^224 + 2^192 + 2^96 − 1 (256 in → 256 bits)",
+   "ours": "123,572 gates · 34,595 AND · GD 2,895",
+   "points": [
+    "123,572 g · 34,595 AND · GD 2,895 · AD 961",
+    "227,746 g · 76,023 AND · GD 96 · AD 39"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: a rough ~10^3-AND (mod-p addition) and ~10^5-AND (mod-p multiplication) estimate for p ≈ 2^128 (ePrint 2019/1098; different prime, no netlist), asymptotic Boolean schoolbook / Karatsuba costs in garbled circuits (Heath, ePrint 2024/139, EUROCRYPT 2024; ePrint 2025/207), and software or R1CS implementations of P-256 field arithmetic (fiat-crypto; circom-ecdsa-p256; not gate-level). The Bristol Fashion MPC circuit set has no P-256 or P-384 field circuits. No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these two fields found. Context only.",
+     "source": "https://eprint.iacr.org/2019/1098",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 19 gate lists at commit 1c120e5 (= tag v1.0.0): bitsliced evaluation of 128 vectors per circuit (boundary values 0, 1, 2, p − 1, p − 2, (p − 1)/2, 2^96 − 1, 2^128 − 1, plus random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25110207"
+  },
+  {
+   "id": "nistp-p256-modmul",
+   "kind": "circuit",
+   "family": "nistp",
+   "release": "nist-p256-p384-field-boolean-circuits",
+   "commit": "1c120e51982c231fa7a076573adb4c77b6c2f2c9",
+   "target": "NIST P-256 field modular multiplication a · b mod 2^256 − 2^224 + 2^192 + 2^96 − 1 (512 in → 256 bits)",
+   "ours": "203,747 gates · 58,765 AND · GD 2,901",
+   "points": [
+    "203,747 g · 58,765 AND · GD 2,901 · AD 962",
+    "424,680 g · 141,887 AND · GD 102 · AD 40"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: a rough ~10^3-AND (mod-p addition) and ~10^5-AND (mod-p multiplication) estimate for p ≈ 2^128 (ePrint 2019/1098; different prime, no netlist), asymptotic Boolean schoolbook / Karatsuba costs in garbled circuits (Heath, ePrint 2024/139, EUROCRYPT 2024; ePrint 2025/207), and software or R1CS implementations of P-256 field arithmetic (fiat-crypto; circom-ecdsa-p256; not gate-level). The Bristol Fashion MPC circuit set has no P-256 or P-384 field circuits. No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these two fields found. Context only.",
+     "source": "https://eprint.iacr.org/2019/1098",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 19 gate lists at commit 1c120e5 (= tag v1.0.0): bitsliced evaluation of 128 vectors per circuit (boundary values 0, 1, 2, p − 1, p − 2, (p − 1)/2, 2^96 − 1, 2^128 − 1, plus random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25110207"
+  },
+  {
+   "id": "nistp-p384-modadd",
+   "kind": "circuit",
+   "family": "nistp",
+   "release": "nist-p256-p384-field-boolean-circuits",
+   "commit": "1c120e51982c231fa7a076573adb4c77b6c2f2c9",
+   "target": "NIST P-384 field modular addition a + b mod 2^384 − 2^128 − 2^96 + 2^32 − 1 (768 in → 384 bits)",
+   "ours": "4,665 gates · 1,151 AND · GD 1,156",
+   "points": [
+    "4,665 g · 1,151 AND · GD 1,156 · AD 386",
+    "12,298 g · 6,611 AND · GD 24 · AD 11"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: a rough ~10^3-AND (mod-p addition) and ~10^5-AND (mod-p multiplication) estimate for p ≈ 2^128 (ePrint 2019/1098; different prime, no netlist), asymptotic Boolean schoolbook / Karatsuba costs in garbled circuits (Heath, ePrint 2024/139, EUROCRYPT 2024; ePrint 2025/207), and software or R1CS implementations of P-256 field arithmetic (fiat-crypto; circom-ecdsa-p256; not gate-level). The Bristol Fashion MPC circuit set has no P-256 or P-384 field circuits. No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these two fields found. Context only.",
+     "source": "https://eprint.iacr.org/2019/1098",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 19 gate lists at commit 1c120e5 (= tag v1.0.0): bitsliced evaluation of 128 vectors per circuit (boundary values 0, 1, 2, p − 1, p − 2, (p − 1)/2, 2^96 − 1, 2^128 − 1, plus random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25110207"
+  },
+  {
+   "id": "nistp-p384-modsub",
+   "kind": "circuit",
+   "family": "nistp",
+   "release": "nist-p256-p384-field-boolean-circuits",
+   "commit": "1c120e51982c231fa7a076573adb4c77b6c2f2c9",
+   "target": "NIST P-384 field modular subtraction a − b mod 2^384 − 2^128 − 2^96 + 2^32 − 1 (768 in → 384 bits)",
+   "ours": "4,915 gates · 1,149 AND · GD 1,154",
+   "points": [
+    "4,915 g · 1,149 AND · GD 1,154 · AD 385",
+    "13,704 g · 6,606 AND · GD 25 · AD 11"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: a rough ~10^3-AND (mod-p addition) and ~10^5-AND (mod-p multiplication) estimate for p ≈ 2^128 (ePrint 2019/1098; different prime, no netlist), asymptotic Boolean schoolbook / Karatsuba costs in garbled circuits (Heath, ePrint 2024/139, EUROCRYPT 2024; ePrint 2025/207), and software or R1CS implementations of P-256 field arithmetic (fiat-crypto; circom-ecdsa-p256; not gate-level). The Bristol Fashion MPC circuit set has no P-256 or P-384 field circuits. No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these two fields found. Context only.",
+     "source": "https://eprint.iacr.org/2019/1098",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 19 gate lists at commit 1c120e5 (= tag v1.0.0): bitsliced evaluation of 128 vectors per circuit (boundary values 0, 1, 2, p − 1, p − 2, (p − 1)/2, 2^96 − 1, 2^128 − 1, plus random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25110207"
+  },
+  {
+   "id": "nistp-p384-modneg",
+   "kind": "circuit",
+   "family": "nistp",
+   "release": "nist-p256-p384-field-boolean-circuits",
+   "commit": "1c120e51982c231fa7a076573adb4c77b6c2f2c9",
+   "target": "NIST P-384 field modular negation −a mod 2^384 − 2^128 − 2^96 + 2^32 − 1 (384 in → 384 bits)",
+   "ours": "2,967 gates · 1,117 AND · GD 1,054",
+   "points": [
+    "2,967 g · 1,117 AND · GD 1,054 · AD 351",
+    "5,830 g · 2,996 AND · GD 20 · AD 10"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: a rough ~10^3-AND (mod-p addition) and ~10^5-AND (mod-p multiplication) estimate for p ≈ 2^128 (ePrint 2019/1098; different prime, no netlist), asymptotic Boolean schoolbook / Karatsuba costs in garbled circuits (Heath, ePrint 2024/139, EUROCRYPT 2024; ePrint 2025/207), and software or R1CS implementations of P-256 field arithmetic (fiat-crypto; circom-ecdsa-p256; not gate-level). The Bristol Fashion MPC circuit set has no P-256 or P-384 field circuits. No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these two fields found. Context only.",
+     "source": "https://eprint.iacr.org/2019/1098",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 19 gate lists at commit 1c120e5 (= tag v1.0.0): bitsliced evaluation of 128 vectors per circuit (boundary values 0, 1, 2, p − 1, p − 2, (p − 1)/2, 2^96 − 1, 2^128 − 1, plus random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25110207"
+  },
+  {
+   "id": "nistp-p384-modsqr",
+   "kind": "circuit",
+   "family": "nistp",
+   "release": "nist-p256-p384-field-boolean-circuits",
+   "commit": "1c120e51982c231fa7a076573adb4c77b6c2f2c9",
+   "target": "NIST P-384 field modular squaring a^2 mod 2^384 − 2^128 − 2^96 + 2^32 − 1 (384 in → 384 bits)",
+   "ours": "225,109 gates · 64,990 AND · GD 3,476",
+   "points": [
+    "225,109 g · 64,990 AND · GD 3,476 · AD 1,153",
+    "482,814 g · 164,864 AND · GD 110 · AD 48"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: a rough ~10^3-AND (mod-p addition) and ~10^5-AND (mod-p multiplication) estimate for p ≈ 2^128 (ePrint 2019/1098; different prime, no netlist), asymptotic Boolean schoolbook / Karatsuba costs in garbled circuits (Heath, ePrint 2024/139, EUROCRYPT 2024; ePrint 2025/207), and software or R1CS implementations of P-256 field arithmetic (fiat-crypto; circom-ecdsa-p256; not gate-level). The Bristol Fashion MPC circuit set has no P-256 or P-384 field circuits. No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these two fields found. Context only.",
+     "source": "https://eprint.iacr.org/2019/1098",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 19 gate lists at commit 1c120e5 (= tag v1.0.0): bitsliced evaluation of 128 vectors per circuit (boundary values 0, 1, 2, p − 1, p − 2, (p − 1)/2, 2^96 − 1, 2^128 − 1, plus random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25110207"
+  },
+  {
+   "id": "nistp-p384-modmul",
+   "kind": "circuit",
+   "family": "nistp",
+   "release": "nist-p256-p384-field-boolean-circuits",
+   "commit": "1c120e51982c231fa7a076573adb4c77b6c2f2c9",
+   "target": "NIST P-384 field modular multiplication a · b mod 2^384 − 2^128 − 2^96 + 2^32 − 1 (768 in → 384 bits)",
+   "ours": "362,901 gates · 108,459 AND · GD 3,480",
+   "points": [
+    "362,901 g · 108,459 AND · GD 3,480 · AD 1,154"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: a rough ~10^3-AND (mod-p addition) and ~10^5-AND (mod-p multiplication) estimate for p ≈ 2^128 (ePrint 2019/1098; different prime, no netlist), asymptotic Boolean schoolbook / Karatsuba costs in garbled circuits (Heath, ePrint 2024/139, EUROCRYPT 2024; ePrint 2025/207), and software or R1CS implementations of P-256 field arithmetic (fiat-crypto; circom-ecdsa-p256; not gate-level). The Bristol Fashion MPC circuit set has no P-256 or P-384 field circuits. No gate-level {AND, XOR, XNOR} netlist or AND count / AND-depth for these two fields found. Context only.",
+     "source": "https://eprint.iacr.org/2019/1098",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 19 gate lists at commit 1c120e5 (= tag v1.0.0): bitsliced evaluation of 128 vectors per circuit (boundary values 0, 1, 2, p − 1, p − 2, (p − 1)/2, 2^96 − 1, 2^128 − 1, plus random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
+   },
+   "doi": "10.5281/zenodo.25110207"
+  },
+  {
    "id": "ghash-mul",
    "kind": "circuit",
    "family": "ghash",
@@ -6102,6 +6400,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "NIST P-256 and P-384 prime fields (FIPS 186-5): first published zero-NOT Boolean circuits, 19 circuits for 10 targets: modular add / sub in 765–767 AND (P-256) and 1,149–1,151 AND (P-384), or AND-depth 10 / 11; negation in 669 / 1,117 AND (or AND-depth 9 / 10); squaring in 34,595 / 64,990 AND (or AND-depth 39 / 48) and multiplication in 58,765 / 108,459 AND (P-256 also AND-depth 40, gate depth 102).",
+   "link": "/research/#nistp"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
