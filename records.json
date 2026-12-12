@@ -432,6 +432,15 @@
    "page": null
   },
   {
+   "id": "zkhash",
+   "title": "ZK-STARK hash circuits: Tip5, Monolith-31/64 and Anemoi building blocks (Mersenne-31, KoalaBear, BabyBear, Goldilocks)",
+   "kind": "circuit",
+   "intro": "Building blocks of three arithmetization-oriented hash families as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates: Tip5 (Szepieniec et al., ePrint 2023/107) 8-bit S-box T_8(x) = ((x + 1)^3 − 1) mod 257, Goldilocks Montgomery conversions (R = 2^64) and the 64-bit split-and-lookup S-box in Montgomery and canonical form; Monolith (Grassi et al., ToSC 2024(3) / ePrint 2023/1025) χ-type S-boxes and Bars, the Bricks unit x_1 + x_0^2 mod p and the Monolith-64 Concrete circulant matrices M_8 = circ(23, 8, 13, 10, 7, 6, 21, 8) and M_12 = circ(7, 23, 8, 26, 13, 10, 9, 7, 6, 22, 21, 8); and the Anemoi (Bouvier et al., CRYPTO 2023 / ePrint 2022/840) Closed Flystel (y, v) → (x, u) over Mersenne-31 (2^31 − 1), KoalaBear (2^31 − 2^24 + 1), BabyBear (2^31 − 2^27 + 1) and Goldilocks (2^64 − 2^32 + 1). Two profiles per target where the release has them (fewest AND gates, lowest AND-depth). LSB-first bit order, canonical inputs and outputs in [0, p − 1], multi-word inputs concatenated in index order. No gate-level circuit for any of these primitives was found (the design papers and implementations give software or arithmetic-constraint costs only), so the Tip5, Bricks, M_8/M_12 and Anemoi rows are first published; the Monolith χ S-boxes and Bars are direct transcriptions of the specification's quadratic/cubic χ formula (1–2 AND per bit) and are not counted as records. Gates · AND gates · gate depth · AND-depth.",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "doi": "10.5281/zenodo.25129850",
+   "page": null
+  },
+  {
    "id": "linear-codes",
    "title": "Linear error-correcting codes over GF(8) and GF(9)",
    "kind": "code",
@@ -9988,6 +9997,529 @@
    "doi": "10.5281/zenodo.25122977"
   },
   {
+   "id": "tip5-sbox8",
+   "kind": "circuit",
+   "family": "zkhash",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "commit": "997b5e8275a310cd4399497ab60099d1762dceac",
+   "target": "Tip5 8-bit S-box T_8(x) = ((x + 1)^3 − 1) mod 257 (8 in → 8)",
+   "ours": "530 gates · 82 AND · GD 14",
+   "points": [
+    "530 g · 82 AND · GD 14 · AD 4",
+    "581 g · 107 AND · GD 13 · AD 3"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level netlist or AND count / AND-depth found for Tip5, Monolith or Anemoi components (ePrint, ToSC/TCHES, NIST Circuit Complexity collection, Bristol Fashion MPC circuits, GitHub); the design papers and implementations (Neptune twenty-first, Plonky3 p3-monolith, HorizenLabs/monolith, anemoi-hash, circom-monolith) give software or arithmetic-constraint costs only. Context only.",
+     "source": "https://eprint.iacr.org/2023/107",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 31 gate lists at commit 997b5e8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: reference functions written from the specifications (Tip5 T_8 checked against the first entries of the Tip5 lookup table; Monolith χ S-boxes and M_12 first row checked against the HorizenLabs/monolith reference code), bitsliced evaluation exhaustive for the 7- and 8-bit S-boxes (128 and 256 inputs), 4,096 vectors per 31/64-bit Tip5, Bars and Bricks circuit and 1,024 per M_8, M_12 and Anemoi circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋ in each word position, plus random canonical vectors; 74,624 vectors in total), 0 mismatches; the transposed circulant convention was rejected (≥ 986 mismatches), and Anemoi outputs were also checked against the Open Flystel relation H(x, y) = (u, v). AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA-256 of every gate list matched index.json and SHA256SUMS; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release). The release's Cartesian-exact checks over all field elements were not re-run here"
+   },
+   "doi": "10.5281/zenodo.25129850"
+  },
+  {
+   "id": "tip5-goldilocks-to-mont",
+   "kind": "circuit",
+   "family": "zkhash",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "commit": "997b5e8275a310cd4399497ab60099d1762dceac",
+   "target": "Tip5 Goldilocks to-Montgomery conversion x · 2^64 mod 2^64 − 2^32 + 1 (64 in → 64)",
+   "ours": "826 gates · 222 AND · GD 196",
+   "points": [
+    "826 g · 222 AND · GD 196 · AD 66",
+    "1,873 g · 823 AND · GD 22 · AD 10"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level netlist or AND count / AND-depth found for Tip5, Monolith or Anemoi components (ePrint, ToSC/TCHES, NIST Circuit Complexity collection, Bristol Fashion MPC circuits, GitHub); the design papers and implementations (Neptune twenty-first, Plonky3 p3-monolith, HorizenLabs/monolith, anemoi-hash, circom-monolith) give software or arithmetic-constraint costs only. Context only.",
+     "source": "https://eprint.iacr.org/2023/107",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 31 gate lists at commit 997b5e8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: reference functions written from the specifications (Tip5 T_8 checked against the first entries of the Tip5 lookup table; Monolith χ S-boxes and M_12 first row checked against the HorizenLabs/monolith reference code), bitsliced evaluation exhaustive for the 7- and 8-bit S-boxes (128 and 256 inputs), 4,096 vectors per 31/64-bit Tip5, Bars and Bricks circuit and 1,024 per M_8, M_12 and Anemoi circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋ in each word position, plus random canonical vectors; 74,624 vectors in total), 0 mismatches; the transposed circulant convention was rejected (≥ 986 mismatches), and Anemoi outputs were also checked against the Open Flystel relation H(x, y) = (u, v). AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA-256 of every gate list matched index.json and SHA256SUMS; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release). The release's Cartesian-exact checks over all field elements were not re-run here"
+   },
+   "doi": "10.5281/zenodo.25129850"
+  },
+  {
+   "id": "tip5-goldilocks-from-mont",
+   "kind": "circuit",
+   "family": "zkhash",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "commit": "997b5e8275a310cd4399497ab60099d1762dceac",
+   "target": "Tip5 Goldilocks from-Montgomery conversion x · 2^−64 mod 2^64 − 2^32 + 1 (64 in → 64)",
+   "ours": "1,202 gates · 315 AND · GD 387",
+   "points": [
+    "1,202 g · 315 AND · GD 387 · AD 128",
+    "1,533 g · 694 AND · GD 20 · AD 10"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level netlist or AND count / AND-depth found for Tip5, Monolith or Anemoi components (ePrint, ToSC/TCHES, NIST Circuit Complexity collection, Bristol Fashion MPC circuits, GitHub); the design papers and implementations (Neptune twenty-first, Plonky3 p3-monolith, HorizenLabs/monolith, anemoi-hash, circom-monolith) give software or arithmetic-constraint costs only. Context only.",
+     "source": "https://eprint.iacr.org/2023/107",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 31 gate lists at commit 997b5e8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: reference functions written from the specifications (Tip5 T_8 checked against the first entries of the Tip5 lookup table; Monolith χ S-boxes and M_12 first row checked against the HorizenLabs/monolith reference code), bitsliced evaluation exhaustive for the 7- and 8-bit S-boxes (128 and 256 inputs), 4,096 vectors per 31/64-bit Tip5, Bars and Bricks circuit and 1,024 per M_8, M_12 and Anemoi circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋ in each word position, plus random canonical vectors; 74,624 vectors in total), 0 mismatches; the transposed circulant convention was rejected (≥ 986 mismatches), and Anemoi outputs were also checked against the Open Flystel relation H(x, y) = (u, v). AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA-256 of every gate list matched index.json and SHA256SUMS; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release). The release's Cartesian-exact checks over all field elements were not re-run here"
+   },
+   "doi": "10.5281/zenodo.25129850"
+  },
+  {
+   "id": "tip5-split-lookup-mont",
+   "kind": "circuit",
+   "family": "zkhash",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "commit": "997b5e8275a310cd4399497ab60099d1762dceac",
+   "target": "Tip5 64-bit split-and-lookup S-box, Montgomery domain: T_8 on each of the 8 bytes (64 in → 64)",
+   "ours": "4,240 gates · 656 AND · GD 14",
+   "points": [
+    "4,240 g · 656 AND · GD 14 · AD 4",
+    "4,648 g · 856 AND · GD 13 · AD 3"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level netlist or AND count / AND-depth found for Tip5, Monolith or Anemoi components (ePrint, ToSC/TCHES, NIST Circuit Complexity collection, Bristol Fashion MPC circuits, GitHub); the design papers and implementations (Neptune twenty-first, Plonky3 p3-monolith, HorizenLabs/monolith, anemoi-hash, circom-monolith) give software or arithmetic-constraint costs only. Context only.",
+     "source": "https://eprint.iacr.org/2023/107",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 31 gate lists at commit 997b5e8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: reference functions written from the specifications (Tip5 T_8 checked against the first entries of the Tip5 lookup table; Monolith χ S-boxes and M_12 first row checked against the HorizenLabs/monolith reference code), bitsliced evaluation exhaustive for the 7- and 8-bit S-boxes (128 and 256 inputs), 4,096 vectors per 31/64-bit Tip5, Bars and Bricks circuit and 1,024 per M_8, M_12 and Anemoi circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋ in each word position, plus random canonical vectors; 74,624 vectors in total), 0 mismatches; the transposed circulant convention was rejected (≥ 986 mismatches), and Anemoi outputs were also checked against the Open Flystel relation H(x, y) = (u, v). AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA-256 of every gate list matched index.json and SHA256SUMS; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release). The release's Cartesian-exact checks over all field elements were not re-run here"
+   },
+   "doi": "10.5281/zenodo.25129850"
+  },
+  {
+   "id": "tip5-split-lookup-canon",
+   "kind": "circuit",
+   "family": "zkhash",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "commit": "997b5e8275a310cd4399497ab60099d1762dceac",
+   "target": "Tip5 64-bit split-and-lookup S-box, canonical domain: R^−1 · T_8^8(R · x) mod 2^64 − 2^32 + 1, R = 2^64 (64 in → 64)",
+   "ours": "6,283 gates · 1,193 AND · GD 595",
+   "points": [
+    "6,283 g · 1,193 AND · GD 595 · AD 198",
+    "8,095 g · 2,375 AND · GD 55 · AD 23"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level netlist or AND count / AND-depth found for Tip5, Monolith or Anemoi components (ePrint, ToSC/TCHES, NIST Circuit Complexity collection, Bristol Fashion MPC circuits, GitHub); the design papers and implementations (Neptune twenty-first, Plonky3 p3-monolith, HorizenLabs/monolith, anemoi-hash, circom-monolith) give software or arithmetic-constraint costs only. Context only.",
+     "source": "https://eprint.iacr.org/2023/107",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 31 gate lists at commit 997b5e8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: reference functions written from the specifications (Tip5 T_8 checked against the first entries of the Tip5 lookup table; Monolith χ S-boxes and M_12 first row checked against the HorizenLabs/monolith reference code), bitsliced evaluation exhaustive for the 7- and 8-bit S-boxes (128 and 256 inputs), 4,096 vectors per 31/64-bit Tip5, Bars and Bricks circuit and 1,024 per M_8, M_12 and Anemoi circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋ in each word position, plus random canonical vectors; 74,624 vectors in total), 0 mismatches; the transposed circulant convention was rejected (≥ 986 mismatches), and Anemoi outputs were also checked against the Open Flystel relation H(x, y) = (u, v). AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA-256 of every gate list matched index.json and SHA256SUMS; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release). The release's Cartesian-exact checks over all field elements were not re-run here"
+   },
+   "doi": "10.5281/zenodo.25129850"
+  },
+  {
+   "id": "monolith-s7",
+   "kind": "circuit",
+   "family": "zkhash",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "commit": "997b5e8275a310cd4399497ab60099d1762dceac",
+   "target": "Monolith-31 7-bit χ S-box (7 in → 7)",
+   "ours": "21 gates · 7 AND · GD 2",
+   "points": [
+    "21 g · 7 AND · GD 2 · AD 1"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level netlist or AND count / AND-depth found for Tip5, Monolith or Anemoi components (ePrint, ToSC/TCHES, NIST Circuit Complexity collection, Bristol Fashion MPC circuits, GitHub); the design papers and implementations (Neptune twenty-first, Plonky3 p3-monolith, HorizenLabs/monolith, anemoi-hash, circom-monolith) give software or arithmetic-constraint costs only. Context only.",
+     "source": "https://eprint.iacr.org/2023/1025",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "not-a-record",
+   "holder": "VerifyHash",
+   "note": "quadratic χ on 7 bits written directly from the specification (one AND per bit); small χ S-box circuits are too well studied to count as a record",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 31 gate lists at commit 997b5e8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: reference functions written from the specifications (Tip5 T_8 checked against the first entries of the Tip5 lookup table; Monolith χ S-boxes and M_12 first row checked against the HorizenLabs/monolith reference code), bitsliced evaluation exhaustive for the 7- and 8-bit S-boxes (128 and 256 inputs), 4,096 vectors per 31/64-bit Tip5, Bars and Bricks circuit and 1,024 per M_8, M_12 and Anemoi circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋ in each word position, plus random canonical vectors; 74,624 vectors in total), 0 mismatches; the transposed circulant convention was rejected (≥ 986 mismatches), and Anemoi outputs were also checked against the Open Flystel relation H(x, y) = (u, v). AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA-256 of every gate list matched index.json and SHA256SUMS; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release). The release's Cartesian-exact checks over all field elements were not re-run here"
+   },
+   "doi": "10.5281/zenodo.25129850"
+  },
+  {
+   "id": "monolith-s8",
+   "kind": "circuit",
+   "family": "zkhash",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "commit": "997b5e8275a310cd4399497ab60099d1762dceac",
+   "target": "Monolith 8-bit χ S-box (8 in → 8)",
+   "ours": "32 gates · 16 AND · GD 3",
+   "points": [
+    "32 g · 16 AND · GD 3 · AD 2"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level netlist or AND count / AND-depth found for Tip5, Monolith or Anemoi components (ePrint, ToSC/TCHES, NIST Circuit Complexity collection, Bristol Fashion MPC circuits, GitHub); the design papers and implementations (Neptune twenty-first, Plonky3 p3-monolith, HorizenLabs/monolith, anemoi-hash, circom-monolith) give software or arithmetic-constraint costs only. Context only.",
+     "source": "https://eprint.iacr.org/2023/1025",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "not-a-record",
+   "holder": "VerifyHash",
+   "note": "cubic χ on 8 bits written directly from the specification (two AND per bit with shared pairs); small χ S-box circuits are too well studied to count as a record",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 31 gate lists at commit 997b5e8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: reference functions written from the specifications (Tip5 T_8 checked against the first entries of the Tip5 lookup table; Monolith χ S-boxes and M_12 first row checked against the HorizenLabs/monolith reference code), bitsliced evaluation exhaustive for the 7- and 8-bit S-boxes (128 and 256 inputs), 4,096 vectors per 31/64-bit Tip5, Bars and Bricks circuit and 1,024 per M_8, M_12 and Anemoi circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋ in each word position, plus random canonical vectors; 74,624 vectors in total), 0 mismatches; the transposed circulant convention was rejected (≥ 986 mismatches), and Anemoi outputs were also checked against the Open Flystel relation H(x, y) = (u, v). AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA-256 of every gate list matched index.json and SHA256SUMS; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release). The release's Cartesian-exact checks over all field elements were not re-run here"
+   },
+   "doi": "10.5281/zenodo.25129850"
+  },
+  {
+   "id": "monolith31-bar",
+   "kind": "circuit",
+   "family": "zkhash",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "commit": "997b5e8275a310cd4399497ab60099d1762dceac",
+   "target": "Monolith-31 Bar: 8, 8, 8 and 7-bit χ S-boxes on x mod 2^31 − 1 (31 in → 31)",
+   "ours": "117 gates · 55 AND · GD 3",
+   "points": [
+    "117 g · 55 AND · GD 3 · AD 2"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level netlist or AND count / AND-depth found for Tip5, Monolith or Anemoi components (ePrint, ToSC/TCHES, NIST Circuit Complexity collection, Bristol Fashion MPC circuits, GitHub); the design papers and implementations (Neptune twenty-first, Plonky3 p3-monolith, HorizenLabs/monolith, anemoi-hash, circom-monolith) give software or arithmetic-constraint costs only. Context only.",
+     "source": "https://eprint.iacr.org/2023/1025",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "not-a-record",
+   "holder": "VerifyHash",
+   "note": "three 8-bit and one 7-bit χ S-box side by side, a direct transcription of the specification; not counted as a record",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 31 gate lists at commit 997b5e8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: reference functions written from the specifications (Tip5 T_8 checked against the first entries of the Tip5 lookup table; Monolith χ S-boxes and M_12 first row checked against the HorizenLabs/monolith reference code), bitsliced evaluation exhaustive for the 7- and 8-bit S-boxes (128 and 256 inputs), 4,096 vectors per 31/64-bit Tip5, Bars and Bricks circuit and 1,024 per M_8, M_12 and Anemoi circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋ in each word position, plus random canonical vectors; 74,624 vectors in total), 0 mismatches; the transposed circulant convention was rejected (≥ 986 mismatches), and Anemoi outputs were also checked against the Open Flystel relation H(x, y) = (u, v). AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA-256 of every gate list matched index.json and SHA256SUMS; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release). The release's Cartesian-exact checks over all field elements were not re-run here"
+   },
+   "doi": "10.5281/zenodo.25129850"
+  },
+  {
+   "id": "monolith64-bar8",
+   "kind": "circuit",
+   "family": "zkhash",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "commit": "997b5e8275a310cd4399497ab60099d1762dceac",
+   "target": "Monolith-64 Bar: eight 8-bit χ S-boxes on x mod 2^64 − 2^32 + 1 (64 in → 64)",
+   "ours": "256 gates · 128 AND · GD 3",
+   "points": [
+    "256 g · 128 AND · GD 3 · AD 2"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level netlist or AND count / AND-depth found for Tip5, Monolith or Anemoi components (ePrint, ToSC/TCHES, NIST Circuit Complexity collection, Bristol Fashion MPC circuits, GitHub); the design papers and implementations (Neptune twenty-first, Plonky3 p3-monolith, HorizenLabs/monolith, anemoi-hash, circom-monolith) give software or arithmetic-constraint costs only. Context only.",
+     "source": "https://eprint.iacr.org/2023/1025",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "not-a-record",
+   "holder": "VerifyHash",
+   "note": "eight 8-bit χ S-boxes side by side, a direct transcription of the specification; not counted as a record",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 31 gate lists at commit 997b5e8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: reference functions written from the specifications (Tip5 T_8 checked against the first entries of the Tip5 lookup table; Monolith χ S-boxes and M_12 first row checked against the HorizenLabs/monolith reference code), bitsliced evaluation exhaustive for the 7- and 8-bit S-boxes (128 and 256 inputs), 4,096 vectors per 31/64-bit Tip5, Bars and Bricks circuit and 1,024 per M_8, M_12 and Anemoi circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋ in each word position, plus random canonical vectors; 74,624 vectors in total), 0 mismatches; the transposed circulant convention was rejected (≥ 986 mismatches), and Anemoi outputs were also checked against the Open Flystel relation H(x, y) = (u, v). AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA-256 of every gate list matched index.json and SHA256SUMS; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release). The release's Cartesian-exact checks over all field elements were not re-run here"
+   },
+   "doi": "10.5281/zenodo.25129850"
+  },
+  {
+   "id": "monolith64-bar16",
+   "kind": "circuit",
+   "family": "zkhash",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "commit": "997b5e8275a310cd4399497ab60099d1762dceac",
+   "target": "Monolith-64 Bar, 16-bit lookup variant: four 16-bit χ S-boxes on x mod 2^64 − 2^32 + 1 (64 in → 64)",
+   "ours": "256 gates · 128 AND · GD 3",
+   "points": [
+    "256 g · 128 AND · GD 3 · AD 2"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level netlist or AND count / AND-depth found for Tip5, Monolith or Anemoi components (ePrint, ToSC/TCHES, NIST Circuit Complexity collection, Bristol Fashion MPC circuits, GitHub); the design papers and implementations (Neptune twenty-first, Plonky3 p3-monolith, HorizenLabs/monolith, anemoi-hash, circom-monolith) give software or arithmetic-constraint costs only. Context only.",
+     "source": "https://eprint.iacr.org/2023/1025",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "not-a-record",
+   "holder": "VerifyHash",
+   "note": "four 16-bit χ S-boxes side by side, a direct transcription of the reference code's 16-bit variant; not counted as a record",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 31 gate lists at commit 997b5e8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: reference functions written from the specifications (Tip5 T_8 checked against the first entries of the Tip5 lookup table; Monolith χ S-boxes and M_12 first row checked against the HorizenLabs/monolith reference code), bitsliced evaluation exhaustive for the 7- and 8-bit S-boxes (128 and 256 inputs), 4,096 vectors per 31/64-bit Tip5, Bars and Bricks circuit and 1,024 per M_8, M_12 and Anemoi circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋ in each word position, plus random canonical vectors; 74,624 vectors in total), 0 mismatches; the transposed circulant convention was rejected (≥ 986 mismatches), and Anemoi outputs were also checked against the Open Flystel relation H(x, y) = (u, v). AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA-256 of every gate list matched index.json and SHA256SUMS; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release). The release's Cartesian-exact checks over all field elements were not re-run here"
+   },
+   "doi": "10.5281/zenodo.25129850"
+  },
+  {
+   "id": "monolith31-bricks",
+   "kind": "circuit",
+   "family": "zkhash",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "commit": "997b5e8275a310cd4399497ab60099d1762dceac",
+   "target": "Monolith-31 Bricks unit x_1 + x_0^2 mod 2^31 − 1 (62 in → 31)",
+   "ours": "3,327 gates · 1,139 AND · GD 282",
+   "points": [
+    "3,327 g · 1,139 AND · GD 282 · AD 96",
+    "3,450 g · 1,238 AND · GD 34 · AD 13"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level netlist or AND count / AND-depth found for Tip5, Monolith or Anemoi components (ePrint, ToSC/TCHES, NIST Circuit Complexity collection, Bristol Fashion MPC circuits, GitHub); the design papers and implementations (Neptune twenty-first, Plonky3 p3-monolith, HorizenLabs/monolith, anemoi-hash, circom-monolith) give software or arithmetic-constraint costs only. Context only.",
+     "source": "https://eprint.iacr.org/2023/1025",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Our own Mersenne-31 squaring circuits (ZK-STARK prime-field family): 3,165 g · 1,104 AND · GD 277 · AD 95 and 3,295 g · 1,207 AND · GD 34 · AD 13; the fused unit adds x_1 at the same depths. Context only.",
+     "source": "https://github.com/verifyhash/zk-stark-field-boolean-circuits",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 31 gate lists at commit 997b5e8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: reference functions written from the specifications (Tip5 T_8 checked against the first entries of the Tip5 lookup table; Monolith χ S-boxes and M_12 first row checked against the HorizenLabs/monolith reference code), bitsliced evaluation exhaustive for the 7- and 8-bit S-boxes (128 and 256 inputs), 4,096 vectors per 31/64-bit Tip5, Bars and Bricks circuit and 1,024 per M_8, M_12 and Anemoi circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋ in each word position, plus random canonical vectors; 74,624 vectors in total), 0 mismatches; the transposed circulant convention was rejected (≥ 986 mismatches), and Anemoi outputs were also checked against the Open Flystel relation H(x, y) = (u, v). AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA-256 of every gate list matched index.json and SHA256SUMS; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release). The release's Cartesian-exact checks over all field elements were not re-run here"
+   },
+   "doi": "10.5281/zenodo.25129850"
+  },
+  {
+   "id": "monolith64-bricks",
+   "kind": "circuit",
+   "family": "zkhash",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "commit": "997b5e8275a310cd4399497ab60099d1762dceac",
+   "target": "Monolith-64 Bricks unit x_1 + x_0^2 mod 2^64 − 2^32 + 1 (128 in → 64)",
+   "ours": "13,432 gates · 3,770 AND · GD 878",
+   "points": [
+    "13,432 g · 3,770 AND · GD 878 · AD 290",
+    "20,209 g · 6,315 AND · GD 53 · AD 21"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level netlist or AND count / AND-depth found for Tip5, Monolith or Anemoi components (ePrint, ToSC/TCHES, NIST Circuit Complexity collection, Bristol Fashion MPC circuits, GitHub); the design papers and implementations (Neptune twenty-first, Plonky3 p3-monolith, HorizenLabs/monolith, anemoi-hash, circom-monolith) give software or arithmetic-constraint costs only. Context only.",
+     "source": "https://eprint.iacr.org/2023/1025",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 31 gate lists at commit 997b5e8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: reference functions written from the specifications (Tip5 T_8 checked against the first entries of the Tip5 lookup table; Monolith χ S-boxes and M_12 first row checked against the HorizenLabs/monolith reference code), bitsliced evaluation exhaustive for the 7- and 8-bit S-boxes (128 and 256 inputs), 4,096 vectors per 31/64-bit Tip5, Bars and Bricks circuit and 1,024 per M_8, M_12 and Anemoi circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋ in each word position, plus random canonical vectors; 74,624 vectors in total), 0 mismatches; the transposed circulant convention was rejected (≥ 986 mismatches), and Anemoi outputs were also checked against the Open Flystel relation H(x, y) = (u, v). AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA-256 of every gate list matched index.json and SHA256SUMS; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release). The release's Cartesian-exact checks over all field elements were not re-run here"
+   },
+   "doi": "10.5281/zenodo.25129850"
+  },
+  {
+   "id": "monolith64-mds8",
+   "kind": "circuit",
+   "family": "zkhash",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "commit": "997b5e8275a310cd4399497ab60099d1762dceac",
+   "target": "Monolith-64 Concrete matrix M_8 = circ(23, 8, 13, 10, 7, 6, 21, 8) mod 2^64 − 2^32 + 1 (512 in → 512)",
+   "ours": "24,831 gates · 5,343 AND · GD 596",
+   "points": [
+    "24,831 g · 5,343 AND · GD 596 · AD 195",
+    "70,759 g · 20,263 AND · GD 47 · AD 20"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level netlist or AND count / AND-depth found for Tip5, Monolith or Anemoi components (ePrint, ToSC/TCHES, NIST Circuit Complexity collection, Bristol Fashion MPC circuits, GitHub); the design papers and implementations (Neptune twenty-first, Plonky3 p3-monolith, HorizenLabs/monolith, anemoi-hash, circom-monolith) give software or arithmetic-constraint costs only. Context only.",
+     "source": "https://eprint.iacr.org/2023/1025",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 31 gate lists at commit 997b5e8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: reference functions written from the specifications (Tip5 T_8 checked against the first entries of the Tip5 lookup table; Monolith χ S-boxes and M_12 first row checked against the HorizenLabs/monolith reference code), bitsliced evaluation exhaustive for the 7- and 8-bit S-boxes (128 and 256 inputs), 4,096 vectors per 31/64-bit Tip5, Bars and Bricks circuit and 1,024 per M_8, M_12 and Anemoi circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋ in each word position, plus random canonical vectors; 74,624 vectors in total), 0 mismatches; the transposed circulant convention was rejected (≥ 986 mismatches), and Anemoi outputs were also checked against the Open Flystel relation H(x, y) = (u, v). AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA-256 of every gate list matched index.json and SHA256SUMS; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release). The release's Cartesian-exact checks over all field elements were not re-run here"
+   },
+   "doi": "10.5281/zenodo.25129850"
+  },
+  {
+   "id": "monolith64-mds12",
+   "kind": "circuit",
+   "family": "zkhash",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "commit": "997b5e8275a310cd4399497ab60099d1762dceac",
+   "target": "Monolith-64 Concrete matrix M_12 = circ(7, 23, 8, 26, 13, 10, 9, 7, 6, 22, 21, 8) mod 2^64 − 2^32 + 1 (768 in → 768)",
+   "ours": "43,888 gates · 9,338 AND · GD 599",
+   "points": [
+    "43,888 g · 9,338 AND · GD 599 · AD 195",
+    "142,829 g · 38,112 AND · GD 54 · AD 21"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level netlist or AND count / AND-depth found for Tip5, Monolith or Anemoi components (ePrint, ToSC/TCHES, NIST Circuit Complexity collection, Bristol Fashion MPC circuits, GitHub); the design papers and implementations (Neptune twenty-first, Plonky3 p3-monolith, HorizenLabs/monolith, anemoi-hash, circom-monolith) give software or arithmetic-constraint costs only. Context only.",
+     "source": "https://eprint.iacr.org/2023/1025",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 31 gate lists at commit 997b5e8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: reference functions written from the specifications (Tip5 T_8 checked against the first entries of the Tip5 lookup table; Monolith χ S-boxes and M_12 first row checked against the HorizenLabs/monolith reference code), bitsliced evaluation exhaustive for the 7- and 8-bit S-boxes (128 and 256 inputs), 4,096 vectors per 31/64-bit Tip5, Bars and Bricks circuit and 1,024 per M_8, M_12 and Anemoi circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋ in each word position, plus random canonical vectors; 74,624 vectors in total), 0 mismatches; the transposed circulant convention was rejected (≥ 986 mismatches), and Anemoi outputs were also checked against the Open Flystel relation H(x, y) = (u, v). AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA-256 of every gate list matched index.json and SHA256SUMS; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release). The release's Cartesian-exact checks over all field elements were not re-run here"
+   },
+   "doi": "10.5281/zenodo.25129850"
+  },
+  {
+   "id": "anemoi-m31-flystel",
+   "kind": "circuit",
+   "family": "zkhash",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "commit": "997b5e8275a310cd4399497ab60099d1762dceac",
+   "target": "Anemoi Closed Flystel over Mersenne-31 (g = 7, α = 5): (y, v) → (g·y² + (y − v)^5, (y − v)^5 + g·v² + g^−1) mod 2^31 − 1 (62 in → 62)",
+   "ours": "20,427 gates · 6,726 AND · GD 1,212",
+   "points": [
+    "20,427 g · 6,726 AND · GD 1,212 · AD 416",
+    "27,176 g · 8,725 AND · GD 141 · AD 54"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level netlist or AND count / AND-depth found for Tip5, Monolith or Anemoi components (ePrint, ToSC/TCHES, NIST Circuit Complexity collection, Bristol Fashion MPC circuits, GitHub); the design papers and implementations (Neptune twenty-first, Plonky3 p3-monolith, HorizenLabs/monolith, anemoi-hash, circom-monolith) give software or arithmetic-constraint costs only. Context only.",
+     "source": "https://eprint.iacr.org/2022/840",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 31 gate lists at commit 997b5e8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: reference functions written from the specifications (Tip5 T_8 checked against the first entries of the Tip5 lookup table; Monolith χ S-boxes and M_12 first row checked against the HorizenLabs/monolith reference code), bitsliced evaluation exhaustive for the 7- and 8-bit S-boxes (128 and 256 inputs), 4,096 vectors per 31/64-bit Tip5, Bars and Bricks circuit and 1,024 per M_8, M_12 and Anemoi circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋ in each word position, plus random canonical vectors; 74,624 vectors in total), 0 mismatches; the transposed circulant convention was rejected (≥ 986 mismatches), and Anemoi outputs were also checked against the Open Flystel relation H(x, y) = (u, v). AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA-256 of every gate list matched index.json and SHA256SUMS; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release). The release's Cartesian-exact checks over all field elements were not re-run here"
+   },
+   "doi": "10.5281/zenodo.25129850"
+  },
+  {
+   "id": "anemoi-koalabear-flystel",
+   "kind": "circuit",
+   "family": "zkhash",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "commit": "997b5e8275a310cd4399497ab60099d1762dceac",
+   "target": "Anemoi Closed Flystel over KoalaBear (g = 3, α = 3): (y, v) → (g·y² + (y − v)^3, (y − v)^3 + g·v² + g^−1) mod 2^31 − 2^24 + 1 (62 in → 62)",
+   "ours": "22,333 gates · 6,743 AND · GD 1,134",
+   "points": [
+    "22,333 g · 6,743 AND · GD 1,134 · AD 373",
+    "48,640 g · 13,556 AND · GD 151 · AD 59"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level netlist or AND count / AND-depth found for Tip5, Monolith or Anemoi components (ePrint, ToSC/TCHES, NIST Circuit Complexity collection, Bristol Fashion MPC circuits, GitHub); the design papers and implementations (Neptune twenty-first, Plonky3 p3-monolith, HorizenLabs/monolith, anemoi-hash, circom-monolith) give software or arithmetic-constraint costs only. Context only.",
+     "source": "https://eprint.iacr.org/2022/840",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 31 gate lists at commit 997b5e8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: reference functions written from the specifications (Tip5 T_8 checked against the first entries of the Tip5 lookup table; Monolith χ S-boxes and M_12 first row checked against the HorizenLabs/monolith reference code), bitsliced evaluation exhaustive for the 7- and 8-bit S-boxes (128 and 256 inputs), 4,096 vectors per 31/64-bit Tip5, Bars and Bricks circuit and 1,024 per M_8, M_12 and Anemoi circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋ in each word position, plus random canonical vectors; 74,624 vectors in total), 0 mismatches; the transposed circulant convention was rejected (≥ 986 mismatches), and Anemoi outputs were also checked against the Open Flystel relation H(x, y) = (u, v). AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA-256 of every gate list matched index.json and SHA256SUMS; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release). The release's Cartesian-exact checks over all field elements were not re-run here"
+   },
+   "doi": "10.5281/zenodo.25129850"
+  },
+  {
+   "id": "anemoi-babybear-flystel",
+   "kind": "circuit",
+   "family": "zkhash",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "commit": "997b5e8275a310cd4399497ab60099d1762dceac",
+   "target": "Anemoi Closed Flystel over BabyBear (g = 31, α = 7): (y, v) → (g·y² + (y − v)^7, (y − v)^7 + g·v² + g^−1) mod 2^31 − 2^27 + 1 (62 in → 62)",
+   "ours": "34,644 gates · 10,415 AND · GD 1,612",
+   "points": [
+    "34,644 g · 10,415 AND · GD 1,612 · AD 528",
+    "84,228 g · 22,725 AND · GD 228 · AD 88"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level netlist or AND count / AND-depth found for Tip5, Monolith or Anemoi components (ePrint, ToSC/TCHES, NIST Circuit Complexity collection, Bristol Fashion MPC circuits, GitHub); the design papers and implementations (Neptune twenty-first, Plonky3 p3-monolith, HorizenLabs/monolith, anemoi-hash, circom-monolith) give software or arithmetic-constraint costs only. Context only.",
+     "source": "https://eprint.iacr.org/2022/840",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 31 gate lists at commit 997b5e8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: reference functions written from the specifications (Tip5 T_8 checked against the first entries of the Tip5 lookup table; Monolith χ S-boxes and M_12 first row checked against the HorizenLabs/monolith reference code), bitsliced evaluation exhaustive for the 7- and 8-bit S-boxes (128 and 256 inputs), 4,096 vectors per 31/64-bit Tip5, Bars and Bricks circuit and 1,024 per M_8, M_12 and Anemoi circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋ in each word position, plus random canonical vectors; 74,624 vectors in total), 0 mismatches; the transposed circulant convention was rejected (≥ 986 mismatches), and Anemoi outputs were also checked against the Open Flystel relation H(x, y) = (u, v). AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA-256 of every gate list matched index.json and SHA256SUMS; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release). The release's Cartesian-exact checks over all field elements were not re-run here"
+   },
+   "doi": "10.5281/zenodo.25129850"
+  },
+  {
+   "id": "anemoi-goldilocks-flystel",
+   "kind": "circuit",
+   "family": "zkhash",
+   "release": "zk-tip5-anemoi-monolith-circuits",
+   "commit": "997b5e8275a310cd4399497ab60099d1762dceac",
+   "target": "Anemoi Closed Flystel over Goldilocks (g = 7, α = 7): (y, v) → (g·y² + (y − v)^7, (y − v)^7 + g·v² + g^−1) mod 2^64 − 2^32 + 1 (128 in → 128)",
+   "ours": "94,962 gates · 27,970 AND · GD 2,450",
+   "points": [
+    "94,962 g · 27,970 AND · GD 2,450 · AD 810",
+    "186,889 g · 55,442 AND · GD 210 · AD 84"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level netlist or AND count / AND-depth found for Tip5, Monolith or Anemoi components (ePrint, ToSC/TCHES, NIST Circuit Complexity collection, Bristol Fashion MPC circuits, GitHub); the design papers and implementations (Neptune twenty-first, Plonky3 p3-monolith, HorizenLabs/monolith, anemoi-hash, circom-monolith) give software or arithmetic-constraint costs only. Context only.",
+     "source": "https://eprint.iacr.org/2022/840",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 31 gate lists at commit 997b5e8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: reference functions written from the specifications (Tip5 T_8 checked against the first entries of the Tip5 lookup table; Monolith χ S-boxes and M_12 first row checked against the HorizenLabs/monolith reference code), bitsliced evaluation exhaustive for the 7- and 8-bit S-boxes (128 and 256 inputs), 4,096 vectors per 31/64-bit Tip5, Bars and Bricks circuit and 1,024 per M_8, M_12 and Anemoi circuit (boundary values 0, 1, 2, 3, p − 1, p − 2, p − 3, ⌊p/2⌋, ⌊p/2⌋ + 1, 2^(k−1) mod p, 2^(k−1) − 1 and p − 2^⌊k/2⌋ in each word position, plus random canonical vectors; 74,624 vectors in total), 0 mismatches; the transposed circulant convention was rejected (≥ 986 mismatches), and Anemoi outputs were also checked against the Open Flystel relation H(x, y) = (u, v). AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags; SHA-256 of every gate list matched index.json and SHA256SUMS; Zenodo DOI checked (version 1.0.0, linked to the v1.0.0 GitHub release). The release's Cartesian-exact checks over all field elements were not re-run here"
+   },
+   "doi": "10.5281/zenodo.25129850"
+  },
+  {
    "id": "gf8-n86-k8",
    "kind": "linear-code",
    "family": "linear-codes",
@@ -11602,6 +12134,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "ZK-STARK hash circuits: 31 zero-NOT {AND, XOR, XNOR} circuits for Tip5, Monolith-31/64 and Anemoi building blocks; no published gate-level circuit found, so first published. Tip5 8-bit S-box T_8 in 82 AND (AND-depth 4) or 107 AND at AND-depth 3; the 64-bit split-and-lookup S-box in 656 AND at AND-depth 4 (Montgomery domain) and 1,193 AND, or AND-depth 23, in the canonical domain; Goldilocks Montgomery conversions in 222 and 315 AND, AND-depth 10. Monolith Bricks units at AND-depth 13 (Mersenne-31) and 21 (Goldilocks); Monolith-64 M_8 in 5,343 AND or AND-depth 20 and M_12 in 9,338 AND or AND-depth 21; Anemoi Closed Flystel at AND-depth 54, 59, 88 and 84 over Mersenne-31, KoalaBear, BabyBear and Goldilocks. The Monolith χ S-boxes and Bars (e.g. Bar-31 in 117 gates, 55 AND, AND-depth 2) follow directly from the specification and are not counted as records.",
+   "link": "/research/#zkhash"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
