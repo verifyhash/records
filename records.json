@@ -179,6 +179,15 @@
    "page": null
   },
   {
+   "id": "mldsa",
+   "title": "ML-DSA (FIPS 204) arithmetic circuits (mod q = 8380417)",
+   "kind": "circuit",
+   "intro": "NIST FIPS 204 ML-DSA rounding and modular-arithmetic primitives for q = 8380417 = 2^23 - 2^13 + 1 as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates, two profiles per target (fewest AND gates, lowest AND-depth). LSB-first bit order, signed r0 in two's complement. Gates · AND gates · gate depth · AND-depth.",
+   "release": "ml-dsa-arithmetic-boolean-circuits",
+   "doi": "10.5281/zenodo.25108758",
+   "page": null
+  },
+  {
    "id": "sbox",
    "title": "S-box circuits",
    "kind": "circuit",
@@ -2891,6 +2900,232 @@
    "doi": "10.5281/zenodo.25108570"
   },
   {
+   "id": "mldsa-power2round",
+   "kind": "circuit",
+   "family": "mldsa",
+   "release": "ml-dsa-arithmetic-boolean-circuits",
+   "commit": "e0c6b2af1cc33337d17dba43b16bd4780d3f4a01",
+   "target": "ML-DSA Power2Round, d = 13 (23 in → 10-bit r1 + 14-bit r0)",
+   "ours": "77 gates · 21 AND · GD 35",
+   "points": [
+    "77 g · 21 AND · GD 35 · AD 14",
+    "64 g · 26 AND · GD 13 · AD 10"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 18 gate lists: exhaustive over all 8,380,417 inputs in Z_q for Power2Round / HighBits / Decompose against FIPS 204 Alg. 35-37, 300,000 random plus edge-case vectors for modular add / sub / mul and the NTT butterfly; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25108758"
+  },
+  {
+   "id": "mldsa-highbits-65-87",
+   "kind": "circuit",
+   "family": "mldsa",
+   "release": "ml-dsa-arithmetic-boolean-circuits",
+   "commit": "e0c6b2af1cc33337d17dba43b16bd4780d3f4a01",
+   "target": "ML-DSA-65/87 HighBits, γ2 = 261888 (23 in → 4-bit r1)",
+   "ours": "136 gates · 35 AND · GD 96",
+   "points": [
+    "136 g · 35 AND · GD 96 · AD 31",
+    "177 g · 81 AND · GD 22 · AD 10"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: masked Decompose / ShiftMod gadgets of Azouaoui et al. (TCHES 2023) and Coron, Gérard, Trannoy, Zeitoun (TCHES 2023(4), ePrint 2023/896); algorithms with cost in the masking order, no AND count or AND-depth given. Context only.",
+     "source": "https://eprint.iacr.org/2023/896",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 18 gate lists: exhaustive over all 8,380,417 inputs in Z_q for Power2Round / HighBits / Decompose against FIPS 204 Alg. 35-37, 300,000 random plus edge-case vectors for modular add / sub / mul and the NTT butterfly; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25108758"
+  },
+  {
+   "id": "mldsa-decompose-65-87",
+   "kind": "circuit",
+   "family": "mldsa",
+   "release": "ml-dsa-arithmetic-boolean-circuits",
+   "commit": "e0c6b2af1cc33337d17dba43b16bd4780d3f4a01",
+   "target": "ML-DSA-65/87 Decompose, γ2 = 261888 (23 in → 4-bit r1 + 19-bit r0)",
+   "ours": "274 gates · 62 AND · GD 153",
+   "points": [
+    "274 g · 62 AND · GD 153 · AD 50",
+    "356 g · 162 AND · GD 35 · AD 16"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: masked Decompose / ShiftMod gadgets of Azouaoui et al. (TCHES 2023) and Coron, Gérard, Trannoy, Zeitoun (TCHES 2023(4), ePrint 2023/896); algorithms with cost in the masking order, no AND count or AND-depth given. Context only.",
+     "source": "https://eprint.iacr.org/2023/896",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 18 gate lists: exhaustive over all 8,380,417 inputs in Z_q for Power2Round / HighBits / Decompose against FIPS 204 Alg. 35-37, 300,000 random plus edge-case vectors for modular add / sub / mul and the NTT butterfly; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25108758"
+  },
+  {
+   "id": "mldsa-highbits-44",
+   "kind": "circuit",
+   "family": "mldsa",
+   "release": "ml-dsa-arithmetic-boolean-circuits",
+   "commit": "e0c6b2af1cc33337d17dba43b16bd4780d3f4a01",
+   "target": "ML-DSA-44 HighBits, γ2 = 95232 (23 in → 6-bit r1)",
+   "ours": "370 gates · 89 AND · GD 108",
+   "points": [
+    "370 g · 89 AND · GD 108 · AD 34",
+    "445 g · 165 AND · GD 33 · AD 15"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: masked Decompose / ShiftMod gadgets of Azouaoui et al. (TCHES 2023) and Coron, Gérard, Trannoy, Zeitoun (TCHES 2023(4), ePrint 2023/896); algorithms with cost in the masking order, no AND count or AND-depth given. Context only.",
+     "source": "https://eprint.iacr.org/2023/896",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 18 gate lists: exhaustive over all 8,380,417 inputs in Z_q for Power2Round / HighBits / Decompose against FIPS 204 Alg. 35-37, 300,000 random plus edge-case vectors for modular add / sub / mul and the NTT butterfly; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25108758"
+  },
+  {
+   "id": "mldsa-decompose-44",
+   "kind": "circuit",
+   "family": "mldsa",
+   "release": "ml-dsa-arithmetic-boolean-circuits",
+   "commit": "e0c6b2af1cc33337d17dba43b16bd4780d3f4a01",
+   "target": "ML-DSA-44 Decompose, γ2 = 95232 (23 in → 6-bit r1 + 18-bit r0)",
+   "ours": "517 gates · 118 AND · GD 157",
+   "points": [
+    "517 g · 118 AND · GD 157 · AD 51",
+    "650 g · 241 AND · GD 47 · AD 22"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: masked Decompose / ShiftMod gadgets of Azouaoui et al. (TCHES 2023) and Coron, Gérard, Trannoy, Zeitoun (TCHES 2023(4), ePrint 2023/896); algorithms with cost in the masking order, no AND count or AND-depth given. Context only.",
+     "source": "https://eprint.iacr.org/2023/896",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 18 gate lists: exhaustive over all 8,380,417 inputs in Z_q for Power2Round / HighBits / Decompose against FIPS 204 Alg. 35-37, 300,000 random plus edge-case vectors for modular add / sub / mul and the NTT butterfly; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25108758"
+  },
+  {
+   "id": "mldsa-modadd",
+   "kind": "circuit",
+   "family": "mldsa",
+   "release": "ml-dsa-arithmetic-boolean-circuits",
+   "commit": "e0c6b2af1cc33337d17dba43b16bd4780d3f4a01",
+   "target": "Modular addition (a + b) mod 8380417 (46 in)",
+   "ours": "262 gates · 68 AND · GD 74",
+   "points": [
+    "262 g · 68 AND · GD 74 · AD 25",
+    "471 g · 207 AND · GD 16 · AD 7"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 18 gate lists: exhaustive over all 8,380,417 inputs in Z_q for Power2Round / HighBits / Decompose against FIPS 204 Alg. 35-37, 300,000 random plus edge-case vectors for modular add / sub / mul and the NTT butterfly; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25108758"
+  },
+  {
+   "id": "mldsa-modsub",
+   "kind": "circuit",
+   "family": "mldsa",
+   "release": "ml-dsa-arithmetic-boolean-circuits",
+   "commit": "e0c6b2af1cc33337d17dba43b16bd4780d3f4a01",
+   "target": "Modular subtraction (a − b) mod 8380417 (46 in)",
+   "ours": "275 gates · 66 AND · GD 71",
+   "points": [
+    "275 g · 66 AND · GD 71 · AD 24",
+    "513 g · 203 AND · GD 17 · AD 7"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 18 gate lists: exhaustive over all 8,380,417 inputs in Z_q for Power2Round / HighBits / Decompose against FIPS 204 Alg. 35-37, 300,000 random plus edge-case vectors for modular add / sub / mul and the NTT butterfly; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25108758"
+  },
+  {
+   "id": "mldsa-modmul",
+   "kind": "circuit",
+   "family": "mldsa",
+   "release": "ml-dsa-arithmetic-boolean-circuits",
+   "commit": "e0c6b2af1cc33337d17dba43b16bd4780d3f4a01",
+   "target": "Modular multiplication (a · b) mod 8380417 (46 in)",
+   "ours": "3,892 gates · 1,225 AND · GD 353",
+   "points": [
+    "3,892 g · 1,225 AND · GD 353 · AD 115",
+    "5,962 g · 1,787 AND · GD 56 · AD 25"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 18 gate lists: exhaustive over all 8,380,417 inputs in Z_q for Power2Round / HighBits / Decompose against FIPS 204 Alg. 35-37, 300,000 random plus edge-case vectors for modular add / sub / mul and the NTT butterfly; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25108758"
+  },
+  {
+   "id": "mldsa-ntt-butterfly",
+   "kind": "circuit",
+   "family": "mldsa",
+   "release": "ml-dsa-arithmetic-boolean-circuits",
+   "commit": "e0c6b2af1cc33337d17dba43b16bd4780d3f4a01",
+   "target": "NTT butterfly (a ± ζ·b) mod 8380417, FIPS 204 Alg. 41 (69 in)",
+   "ours": "4,462 gates · 1,358 AND · GD 426",
+   "points": [
+    "4,462 g · 1,358 AND · GD 426 · AD 139",
+    "6,925 g · 2,220 AND · GD 72 · AD 32"
+   ],
+   "compared_with": [],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 18 gate lists: exhaustive over all 8,380,417 inputs in Z_q for Power2Round / HighBits / Decompose against FIPS 204 Alg. 35-37, 300,000 random plus edge-case vectors for modular add / sub / mul and the NTT butterfly; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
+   },
+   "doi": "10.5281/zenodo.25108758"
+  },
+  {
    "id": "aes-sbox-sel",
    "kind": "circuit",
    "family": "sbox",
@@ -3877,6 +4112,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "ML-DSA (FIPS 204, q = 8380417): first published zero-NOT Boolean circuits, 18 circuits for 9 targets: Power2Round in 21 AND (or AND-depth 10), HighBits / Decompose for ML-DSA-65/87 in 35 / 62 AND and for ML-DSA-44 in 89 / 118 AND, modular add / sub in 68 / 66 AND (AND-depth 7), modular multiplication in 1,225 AND (or AND-depth 25 at 1,787 AND) and the NTT butterfly in 1,358 AND (or AND-depth 32 at 2,220 AND).",
+   "link": "/research/#mldsa"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
