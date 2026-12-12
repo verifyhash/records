@@ -246,7 +246,7 @@
    "id": "ag-gf2n",
    "title": "Algebraic-geometry (Chudnovsky-type) binary-field multipliers at AND-depth 1",
    "kind": "circuit",
-   "intro": "Multiplication in GF(2^16), GF(2^32), GF(2^64), GF(2^128) (GHASH, NIST order, RFC 8452 POLYVAL) and GF(2^256) as flat circuits over {AND, XOR}, no NOT gates, no dead gates, built by Chudnovsky–Chudnovsky interpolation on curves over GF(4), with explicit (U, V, W) bilinear decompositions and Itoh–Tsujii inverters. Multipliers have AND-depth 1. Inverters use optimal Itoh–Tsujii addition chains. Compared on AND gates, which dominate cost in garbled circuits, MPC and FHE; the published baselines remain smaller in total gates where noted. LSB-first bit order. Gates · AND gates · gate depth · AND-depth.",
+   "intro": "Multiplication in GF(2^16), GF(2^32), GF(2^64), GF(2^128) (GHASH, NIST order, RFC 8452 POLYVAL, and the Wiedemann / Binius 7-level binary tower basis, in a later release, doi:10.5281/zenodo.25117950) and GF(2^256) as flat circuits over {AND, XOR}, no NOT gates, no dead gates, built by Chudnovsky–Chudnovsky interpolation on curves over GF(4), with explicit (U, V, W) bilinear decompositions and Itoh–Tsujii inverters. Multipliers have AND-depth 1. Inverters use optimal Itoh–Tsujii addition chains. Compared on AND gates, which dominate cost in garbled circuits, MPC and FHE; the published baselines remain smaller in total gates where noted. LSB-first bit order. Gates · AND gates · gate depth · AND-depth.",
    "release": "ag-hermitian-gf2n-boolean-circuits",
    "doi": "10.5281/zenodo.25113543",
    "page": null
@@ -255,7 +255,7 @@
    "id": "ag-nist",
    "title": "Algebraic-geometry (Chudnovsky-type) multipliers for NIST binary ECC fields at AND-depth 1",
    "kind": "circuit",
-   "intro": "Multiplication in GF(2^163), GF(2^233) and GF(2^283) (the NIST FIPS 186-4 B/K-163, B/K-233, B/K-283 fields), GF(2^192) and GF(2^256), plus a GF(2^163) inverter, as flat circuits over {AND, XOR}, no NOT gates, no dead gates, built by Chudnovsky–Chudnovsky interpolation on the genus-12 Hermitian quotient z^4 + z^2 + z = x^9 (over GF(2) and GF(4)) and the genus-28 Hermitian curve y^8 + y = x^9 (over GF(2)), with explicit (U, V, W) bilinear decompositions and Bristol Fashion exports. Multipliers have AND-depth 1; the inverter uses the optimal 9-multiplication Itoh–Tsujii chain. Compared on AND gates (bilinear rank), which dominate cost in garbled circuits, MPC and FHE; the published baselines are rank bounds without gate lists. LSB-first bit order. Gates · AND gates · gate depth · AND-depth.",
+   "intro": "Multiplication in GF(2^163), GF(2^233), GF(2^283), GF(2^409) and GF(2^571) (all five NIST FIPS 186-4 binary fields, B/K-163 to B/K-571), GF(2^192) and GF(2^256), plus a GF(2^163) inverter, as flat circuits over {AND, XOR}, no NOT gates, no dead gates, built by Chudnovsky–Chudnovsky interpolation on the genus-12 Hermitian quotient z^4 + z^2 + z = x^9 (over GF(2) and GF(4)) and the genus-28 Hermitian curve y^8 + y = x^9 (over GF(2)), with explicit (U, V, W) bilinear decompositions and Bristol Fashion exports. The GF(2^409) and GF(2^571) multipliers are in a later release (doi:10.5281/zenodo.25117950) and are symmetric (U = V on every AND gate), so they compare directly with the symmetric bounds μ2^sym. Multipliers have AND-depth 1; the inverter uses the optimal 9-multiplication Itoh–Tsujii chain. Compared on AND gates (bilinear rank), which dominate cost in garbled circuits, MPC and FHE; the published baselines are rank bounds without gate lists. LSB-first bit order. Gates · AND gates · gate depth · AND-depth.",
    "release": "ag-nist-binary-ecc-boolean-circuits",
    "doi": "10.5281/zenodo.25114490",
    "page": null
@@ -5440,6 +5440,40 @@
    "doi": "10.5281/zenodo.25113543"
   },
   {
+   "id": "ag-binius-tower-mul",
+   "kind": "circuit",
+   "family": "ag-gf2n",
+   "release": "ag-nist-409-571-binius128-circuits",
+   "commit": "b80ff2d3222dc223b4c151d378a108b017ebb1b0",
+   "target": "GF(2^128) multiplication in the Wiedemann / Binius 7-level binary tower basis (T_1 = GF(2)[X_0]/(X_0^2 + X_0 + 1), T_k+1 = T_k[X_k]/(X_k^2 + X_k−1 · X_k + 1)) (256 in → 128)",
+   "ours": "19,882 gates · 636 AND · GD 25",
+   "points": [
+    "19,882 g · 636 AND · GD 25 · AD 1"
+   ],
+   "compared_with": [
+    {
+     "text": "Recursive Karatsuba multiplication in the binary tower (Wiedemann, Fibonacci Quarterly 26(4), 1988; Diamond & Posen, Binius, ePrint 2023/1784): 3^7 = 2,187 AND at 128 bits; a construction count, no published flat gate list with an AND count found; smaller in total gates. Context only.",
+     "source": "https://eprint.iacr.org/2023/1784",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Ballet, Chaumine, Pieltant, Rambaud, Randriambololona, Rolland, Russian Math. Surveys 76(1):29–89, 2021 (arXiv 1906.07456), whose tables are the best published bounds on μ_q(n): no published bound, formula or gate list for μ2(128) found",
+     "source": "https://arxiv.org/abs/1906.07456",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "genus-6 Hermitian curve y^4 + y = x^5 over GF(4), symmetric (U = V) decomposition, composed with the exact GF(2)-linear isomorphism to the tower basis. A basis change around VerifyHash's 633-AND GHASH multiplier (ag-ghash-mul) would give 633 AND in this basis, but no such circuit is published. The 636-AND GHASH circuit shipped in the same release is not listed: the 633-AND ag-ghash-mul is smaller in AND and total gates at the same gate depth",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on circuits/gf2128_binius_tower_mul_a636_ad1_g19882_gd25.slp at commit b80ff2d (= v1.0.0, SHA256SUMS checked): every AND gate multiplies an a-only linear form by a b-only linear form with the same coefficient vector (symmetric, U = V) and every output is 0 on (e_i, 0) and (0, e_j), so the circuit is bilinear; all 16,384 basis pairs match a reference multiplication in the tower T_7 (bit i of an element = coefficient of the product of the X_j with bit j of i set) (proves all 2^256 input pairs), plus 500 random pairs; 19,882 gates, 636 AND, 19,246 XOR, GD 25, AD 1, 0 NOT, 0 dead gates recomputed and matched to circuits/index.json; the (U, V, W) tensor (rank 636, U = V on every term) and the Bristol Fashion netlist (19,882 gates) checked on 64 random pairs each; Zenodo DOI 10.5281/zenodo.25117950 checked (version 1.0.0, linked to the v1.0.0 GitHub release)"
+   },
+   "doi": "10.5281/zenodo.25117950"
+  },
+  {
    "id": "ag-nist-gf2163-mul",
    "kind": "circuit",
    "family": "ag-nist",
@@ -5642,6 +5676,78 @@
     "how": "independent evaluator run on circuits/gf2283_mul_min_and_a1491_ad1_g94190_gd26.slp at commit 32f74c7 (= v1.0.0, SHA256SUMS checked): every AND gate multiplies an a-only linear form by a b-only linear form and every output is 0 on (e_i, 0) and (0, e_j), so the circuit is bilinear; all 80,089 basis pairs match a reference multiplication mod x^283 + x^12 + x^7 + x^5 + 1 (proves all 2^566 input pairs), plus 500 random pairs; 94,190 gates, 1,491 AND, 92,699 XOR, GD 26, AD 1, 0 dead gates recomputed and matched to circuits/index.json; the (U, V, W) tensor (rank 1,491) and, where shipped, the Bristol Fashion file checked on all basis pairs; a one-gate mutation was caught; Zenodo DOI 10.5281/zenodo.25114490 checked (version 1.0.0, linked to the v1.0.0 GitHub release)"
    },
    "doi": "10.5281/zenodo.25114490"
+  },
+  {
+   "id": "ag-nist-gf2409-mul",
+   "kind": "circuit",
+   "family": "ag-nist",
+   "release": "ag-nist-409-571-binius128-circuits",
+   "commit": "b80ff2d3222dc223b4c151d378a108b017ebb1b0",
+   "target": "GF(2^409) multiplication a · b mod x^409 + x^87 + 1 (818 in → 409)",
+   "ours": "182,543 gates · 2,256 AND · GD 28",
+   "points": [
+    "182,543 g · 2,256 AND · GD 28 · AD 1"
+   ],
+   "headline": {
+    "metric": "AND gates",
+    "before": 2495,
+    "after": 2256,
+    "by": "Ballet–Bonnecaze–Tukumuli μ2^sym(409) bound",
+    "note": "symmetric bilinear rank bound, no gate list published; ours is also symmetric (U = V); both AND-depth 1; −239 AND (−9.58%)",
+    "src": "https://arxiv.org/abs/1303.7082"
+   },
+   "compared_with": [
+    {
+     "text": "Ballet, Bonnecaze & Tukumuli, On the construction of elliptic Chudnovsky-type algorithms for multiplication in large extensions of finite fields, J. Algebra Appl. 15(1):1650012, 2016 (arXiv 1303.7082, Table 3), restated as the best published bounds in Ballet et al., Russian Math. Surveys 76(1):29–89, 2021 (arXiv 1906.07456, Sec. 9): μ2^sym(409) ≤ 2,495, i.e. 2,495 AND · AD 1 over GF(2); upper bound only, no gate list or total gate count published; no lower published bound found, symmetric or asymmetric",
+     "source": "https://arxiv.org/abs/1303.7082",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "NIST B-409/K-409 field; genus-28 Hermitian curve y^8 + y = x^9 over GF(2), symmetric (U = V) decomposition; μ2^sym(409) ≤ 2,256",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on circuits/gf2409_nist_mul_a2256_ad1_g182543_gd28.slp at commit b80ff2d (= v1.0.0, SHA256SUMS checked): every AND gate multiplies an a-only linear form by a b-only linear form with the same coefficient vector (symmetric, U = V) and every output is 0 on (e_i, 0) and (0, e_j), so the circuit is bilinear; all 167,281 basis pairs match a reference multiplication mod x^409 + x^87 + 1 (proves all 2^818 input pairs), plus 500 random pairs; 182,543 gates, 2,256 AND, 180,287 XOR, GD 28, AD 1, 0 NOT, 0 dead gates recomputed and matched to circuits/index.json; the (U, V, W) tensor (rank 2,256, U = V on every term) and the Bristol Fashion netlist (182,543 gates) checked on 64 random pairs each; Zenodo DOI 10.5281/zenodo.25117950 checked (version 1.0.0, linked to the v1.0.0 GitHub release)"
+   },
+   "doi": "10.5281/zenodo.25117950"
+  },
+  {
+   "id": "ag-nist-gf2571-mul",
+   "kind": "circuit",
+   "family": "ag-nist",
+   "release": "ag-nist-409-571-binius128-circuits",
+   "commit": "b80ff2d3222dc223b4c151d378a108b017ebb1b0",
+   "target": "GF(2^571) multiplication a · b mod x^571 + x^10 + x^5 + x^2 + 1 (1142 in → 571)",
+   "ours": "332,816 gates · 3,315 AND · GD 31",
+   "points": [
+    "332,816 g · 3,315 AND · GD 31 · AD 1"
+   ],
+   "headline": {
+    "metric": "AND gates",
+    "before": 3566,
+    "after": 3315,
+    "by": "Ballet–Bonnecaze–Tukumuli μ2^sym(571) bound",
+    "note": "symmetric bilinear rank bound, no gate list published; ours is also symmetric (U = V); both AND-depth 1; −251 AND (−7.04%)",
+    "src": "https://arxiv.org/abs/1303.7082"
+   },
+   "compared_with": [
+    {
+     "text": "Ballet, Bonnecaze & Tukumuli, On the construction of elliptic Chudnovsky-type algorithms for multiplication in large extensions of finite fields, J. Algebra Appl. 15(1):1650012, 2016 (arXiv 1303.7082, Table 3), restated as the best published bounds in Ballet et al., Russian Math. Surveys 76(1):29–89, 2021 (arXiv 1906.07456, Sec. 9): μ2^sym(571) ≤ 3,566, i.e. 3,566 AND · AD 1 over GF(2); upper bound only, no gate list or total gate count published; no lower published bound found, symmetric or asymmetric",
+     "source": "https://arxiv.org/abs/1303.7082",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "NIST B-571/K-571 field; genus-28 Hermitian curve y^8 + y = x^9 over GF(2), symmetric (U = V) decomposition; μ2^sym(571) ≤ 3,315",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on circuits/gf2571_nist_mul_a3315_ad1_g332816_gd31.slp at commit b80ff2d (= v1.0.0, SHA256SUMS checked): every AND gate multiplies an a-only linear form by a b-only linear form with the same coefficient vector (symmetric, U = V) and every output is 0 on (e_i, 0) and (0, e_j), so the circuit is bilinear; all 326,041 basis pairs match a reference multiplication mod x^571 + x^10 + x^5 + x^2 + 1 (proves all 2^1142 input pairs), plus 500 random pairs; 332,816 gates, 3,315 AND, 329,501 XOR, GD 31, AD 1, 0 NOT, 0 dead gates recomputed and matched to circuits/index.json; the (U, V, W) tensor (rank 3,315, U = V on every term) and the Bristol Fashion netlist (332,816 gates) checked on 64 random pairs each; Zenodo DOI 10.5281/zenodo.25117950 checked (version 1.0.0, linked to the v1.0.0 GitHub release)"
+   },
+   "doi": "10.5281/zenodo.25117950"
   },
   {
    "id": "fp32-eq",
@@ -10537,6 +10643,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "NIST binary ECC fields B/K-409 and B/K-571: symmetric (U = V) AND-depth-1 multipliers with fewer AND gates than the best published symmetric bilinear bounds (Ballet–Bonnecaze–Tukumuli): GF(2^409) 2,495 → 2,256, GF(2^571) 3,566 → 3,315, so all five NIST binary fields now beat those bounds; plus a first-published GF(2^128) multiplier in the Wiedemann / Binius binary tower basis in 636 AND (recursive Karatsuba: 2,187). The release's symmetric 636-AND GHASH multiplier is not counted: our earlier 633-AND GHASH circuit is smaller.",
+   "link": "/research/#ag-nist"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
