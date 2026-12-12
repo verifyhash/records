@@ -423,6 +423,15 @@
    "page": null
   },
   {
+   "id": "gf2m-rs",
+   "title": "Polynomial-basis binary-field multipliers: GF(2^8)/0x11D (Reed–Solomon), GF(2^14), GF(2^15), GF(2^16)",
+   "kind": "circuit",
+   "intro": "Multiplication in GF(2^8) modulo x^8 + x^4 + x^3 + x^2 + 1 (0x11D: Reed–Solomon, QR codes, RAID-6, CCSDS), GF(2^14) modulo x^14 + x^5 + x^3 + x + 1 (0x402B, BCH / NAND flash ECC), GF(2^15) modulo x^15 + x + 1 (0x8003) and GF(2^16) modulo x^16 + x^5 + x^3 + x + 1 (0x1002B), standard polynomial basis, LSB-first, as flat circuits over {AND, XOR} at AND-depth 1, no NOT or XNOR gates, no dead gates; fewest-gate, lower-gate-depth and fewest-AND profiles, plus explicit (U, V, W) bilinear tensors for the fewest-AND points (24, 51 and 54 AND, equal to the published bilinear bounds and not claimed as improvements). No published gate-level multiplier for these four fields was found (NIST Circuit Complexity collection, Swapnil-jain/gf2m-circuits), so they are first published; for context the release compares with the smallest published unreduced polynomial multipliers (Bernstein's M(n) table; NIST Bin-poly-mult-15/16 by Find and Peralta) plus textbook reduction. Gates · AND gates · gate depth · AND-depth.",
+   "release": "gf2m-rs-and-gf14-16-multipliers",
+   "doi": "10.5281/zenodo.25121283",
+   "page": null
+  },
+  {
    "id": "sbox",
    "title": "S-box circuits",
    "kind": "circuit",
@@ -9805,6 +9814,199 @@
    "headline": null
   },
   {
+   "id": "gf2m-rs-gf256-11d-mul",
+   "kind": "circuit",
+   "family": "gf2m-rs",
+   "release": "gf2m-rs-and-gf14-16-multipliers",
+   "commit": "38814d049f991478ffc568763e35d5b0903afc00",
+   "target": "GF(2^8)/0x11D multiplication a · b mod x^8 + x^4 + x^3 + x^2 + 1 (16 in → 8)",
+   "ours": "107 gates · 36 AND · GD 11",
+   "points": [
+    "107 g · 36 AND · GD 11 · AD 1",
+    "108 g · 36 AND · GD 8 · AD 1",
+    "115 g · 36 AND · GD 6 · AD 1",
+    "117 g · 24 AND · GD 15 · AD 1"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level GF(2^8)/0x11D multiplier found (usnistgov/Circuits data/slp/gf has only GF(2^6), GF(2^7) and the AES field 0x11B; Swapnil-jain/gf2m-circuits covers other fields; Find–Peralta 2019 give unreduced polynomial products only). Context only.",
+     "source": "https://github.com/usnistgov/Circuits",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Bernstein M(8) = 100 g (unreduced 8×8 polynomial product, 2000) + 28 XOR textbook reduction mod 0x11D = 128 g; a composed baseline, not a published field multiplier. Context only.",
+     "source": "https://binary.cr.yp.to/m.html",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Our earlier HQC release (doi:10.5281/zenodo.25113421): 177 g · 24 AND · GD 8 · AD 1 for the same field. Context only.",
+     "source": "https://github.com/verifyhash/hqc-pqc-boolean-circuits",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Bilinear complexity μ2(8) = 24 (Ballet et al., Russian Math. Surveys 76(1), 2021, Table 2): the 24-AND point equals it and is not claimed as an improvement. Context only.",
+     "source": "https://arxiv.org/abs/1906.07456",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "Reed–Solomon / QR / RAID-6 / CCSDS field; the AES field 0x11B is a different target (see GF(2^8) AES in the binary-field multipliers table)",
+   "headline": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 15 gate lists at commit 38814d0 (= tag v1.0.0, SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors: every AND gate multiplies an a-only XOR form by a b-only XOR form (bilinear, AD 1) and all m^2 basis pairs (e_i, e_j) match a reference multiplication mod the field polynomial, which proves all 2^(2m) input pairs; GF(2^8) also checked exhaustively on all 65,536 pairs, the larger fields on 8,192 random pairs plus all-ones, 0 mismatches. Gates, AND, XOR, gate depth, AND-depth, zero NOT/XNOR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; the 3 (U, V, W) tensors (rank 24, 51, 54) checked on all basis pairs; Zenodo DOI 10.5281/zenodo.25121283 checked (version 1.0.0, linked to the v1.0.0 GitHub release). Baselines checked: NIST Bin-poly-mult-15 (312 g · 117 AND · GD 9) and Bin-poly-mult-16 (349 g · 144 AND · GD 8) tallies read from usnistgov/Circuits; Bernstein M(8) = 100, M(14) = 289, M(15) = 329, M(16) = 350 read from binary.cr.yp.to/m.html; no 0x11D, GF(2^14), GF(2^15) or GF(2^16) field multiplier in usnistgov/Circuits data/slp/gf or Swapnil-jain/gf2m-circuits"
+   },
+   "doi": "10.5281/zenodo.25121283"
+  },
+  {
+   "id": "gf2m-rs-gf16384-mul",
+   "kind": "circuit",
+   "family": "gf2m-rs",
+   "release": "gf2m-rs-and-gf14-16-multipliers",
+   "commit": "38814d049f991478ffc568763e35d5b0903afc00",
+   "target": "GF(2^14) multiplication a · b mod x^14 + x^5 + x^3 + x + 1 (0x402B; 28 in → 14)",
+   "ours": "314 gates · 112 AND · GD 11",
+   "points": [
+    "314 g · 112 AND · GD 11 · AD 1",
+    "332 g · 112 AND · GD 9 · AD 1",
+    "345 g · 121 AND · GD 8 · AD 1",
+    "328 g · 51 AND · GD 23 · AD 1"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level GF(2^14) multiplier found (usnistgov/Circuits data/slp/gf has only GF(2^6), GF(2^7) and the AES field 0x11B; Swapnil-jain/gf2m-circuits covers other fields; Find–Peralta 2019 give unreduced polynomial products only). Context only.",
+     "source": "https://github.com/usnistgov/Circuits",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Bernstein M(14) = 289 g (unreduced 14×14 polynomial product, 2000) + 52 XOR textbook reduction mod 0x402B = 341 g; a composed baseline, not a published field multiplier. Context only.",
+     "source": "https://binary.cr.yp.to/m.html",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Symmetric bilinear bound μ2^sym(14) ≤ 51 (Ballet et al., Russian Math. Surveys 76(1), 2021, Table 2): the 51-AND point equals it and is not claimed as an improvement. Context only.",
+     "source": "https://arxiv.org/abs/1906.07456",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "BCH / NAND flash ECC field",
+   "headline": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 15 gate lists at commit 38814d0 (= tag v1.0.0, SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors: every AND gate multiplies an a-only XOR form by a b-only XOR form (bilinear, AD 1) and all m^2 basis pairs (e_i, e_j) match a reference multiplication mod the field polynomial, which proves all 2^(2m) input pairs; GF(2^8) also checked exhaustively on all 65,536 pairs, the larger fields on 8,192 random pairs plus all-ones, 0 mismatches. Gates, AND, XOR, gate depth, AND-depth, zero NOT/XNOR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; the 3 (U, V, W) tensors (rank 24, 51, 54) checked on all basis pairs; Zenodo DOI 10.5281/zenodo.25121283 checked (version 1.0.0, linked to the v1.0.0 GitHub release). Baselines checked: NIST Bin-poly-mult-15 (312 g · 117 AND · GD 9) and Bin-poly-mult-16 (349 g · 144 AND · GD 8) tallies read from usnistgov/Circuits; Bernstein M(8) = 100, M(14) = 289, M(15) = 329, M(16) = 350 read from binary.cr.yp.to/m.html; no 0x11D, GF(2^14), GF(2^15) or GF(2^16) field multiplier in usnistgov/Circuits data/slp/gf or Swapnil-jain/gf2m-circuits"
+   },
+   "doi": "10.5281/zenodo.25121283"
+  },
+  {
+   "id": "gf2m-rs-gf32768-mul",
+   "kind": "circuit",
+   "family": "gf2m-rs",
+   "release": "gf2m-rs-and-gf14-16-multipliers",
+   "commit": "38814d049f991478ffc568763e35d5b0903afc00",
+   "target": "GF(2^15) multiplication a · b mod x^15 + x + 1 (0x8003; 30 in → 15)",
+   "ours": "327 gates · 117 AND · GD 9",
+   "points": [
+    "327 g · 117 AND · GD 9 · AD 1",
+    "339 g · 117 AND · GD 8 · AD 1",
+    "357 g · 150 AND · GD 7 · AD 1",
+    "371 g · 54 AND · GD 23 · AD 1"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level GF(2^15) multiplier found (usnistgov/Circuits data/slp/gf has only GF(2^6), GF(2^7) and the AES field 0x11B; Swapnil-jain/gf2m-circuits covers other fields; Find–Peralta 2019 give unreduced polynomial products only). Context only.",
+     "source": "https://github.com/usnistgov/Circuits",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "NIST Bin-poly-mult-15 (Find & Peralta, IEEE TC 68(4), 2019): 312 g · 117 AND · GD 9 for the unreduced 15×15 polynomial product; + 28 XOR textbook reduction mod x^15 + x + 1 = 340 g at gate depth above 9; a composed baseline, not a published field multiplier. Context only.",
+     "source": "https://github.com/usnistgov/Circuits/blob/master/data/slp/polymult/Bin-poly-mult-15.slp",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Bernstein M(15) = 329 g (2009) + 28 XOR reduction = 357 g. Context only.",
+     "source": "https://binary.cr.yp.to/m.html",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Symmetric bilinear bound μ2^sym(15) ≤ 54 (Ballet et al., Russian Math. Surveys 76(1), 2021, Table 2): the 54-AND point equals it and is not claimed as an improvement. Context only.",
+     "source": "https://arxiv.org/abs/1906.07456",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "trinomial field",
+   "headline": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 15 gate lists at commit 38814d0 (= tag v1.0.0, SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors: every AND gate multiplies an a-only XOR form by a b-only XOR form (bilinear, AD 1) and all m^2 basis pairs (e_i, e_j) match a reference multiplication mod the field polynomial, which proves all 2^(2m) input pairs; GF(2^8) also checked exhaustively on all 65,536 pairs, the larger fields on 8,192 random pairs plus all-ones, 0 mismatches. Gates, AND, XOR, gate depth, AND-depth, zero NOT/XNOR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; the 3 (U, V, W) tensors (rank 24, 51, 54) checked on all basis pairs; Zenodo DOI 10.5281/zenodo.25121283 checked (version 1.0.0, linked to the v1.0.0 GitHub release). Baselines checked: NIST Bin-poly-mult-15 (312 g · 117 AND · GD 9) and Bin-poly-mult-16 (349 g · 144 AND · GD 8) tallies read from usnistgov/Circuits; Bernstein M(8) = 100, M(14) = 289, M(15) = 329, M(16) = 350 read from binary.cr.yp.to/m.html; no 0x11D, GF(2^14), GF(2^15) or GF(2^16) field multiplier in usnistgov/Circuits data/slp/gf or Swapnil-jain/gf2m-circuits"
+   },
+   "doi": "10.5281/zenodo.25121283"
+  },
+  {
+   "id": "gf2m-rs-gf65536-mul",
+   "kind": "circuit",
+   "family": "gf2m-rs",
+   "release": "gf2m-rs-and-gf14-16-multipliers",
+   "commit": "38814d049f991478ffc568763e35d5b0903afc00",
+   "target": "GF(2^16) multiplication a · b mod x^16 + x^5 + x^3 + x + 1 (0x1002B), fewest gates (32 in → 16)",
+   "ours": "366 gates · 108 AND · GD 16",
+   "points": [
+    "366 g · 108 AND · GD 16 · AD 1",
+    "382 g · 144 AND · GD 10 · AD 1",
+    "427 g · 144 AND · GD 8 · AD 1"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level polynomial-basis GF(2^16) multiplier found (usnistgov/Circuits data/slp/gf has only GF(2^6), GF(2^7) and the AES field 0x11B; Swapnil-jain/gf2m-circuits covers other fields; Find–Peralta 2019 give unreduced polynomial products only). Context only.",
+     "source": "https://github.com/usnistgov/Circuits",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "NIST Bin-poly-mult-16 (Find & Peralta, IEEE TC 68(4), 2019): 349 g · 144 AND · GD 8 for the unreduced 16×16 polynomial product; + 60 XOR textbook reduction mod 0x1002B = 409 g; a composed baseline, not a published field multiplier. Context only.",
+     "source": "https://github.com/usnistgov/Circuits/blob/master/data/slp/polymult/Bin-poly-mult-16.slp",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Boyar, Find & Peralta, Small low-depth circuits for cryptographic applications, Cryptogr. Commun. 11(1), 2019: as reported in the release, 381 g at GD 8 for GF(2^16) multiplication in a tower/normal basis, a different representation (no basis conversion counted). At GD 8 theirs is smaller than our 427 g; only our 366 g point (at GD 16) has fewer gates. Context only.",
+     "source": "https://doi.org/10.1007/s12095-018-0296-3",
+     "recounted": false,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "Our earlier fewest-AND multiplier for the same field (ag-hermitian-gf2n-boolean-circuits, doi:10.5281/zenodo.25113543): 498 g · 60 AND · GD 15 · AD 1. Context only.",
+     "source": "https://github.com/verifyhash/ag-hermitian-gf2n-boolean-circuits",
+     "recounted": false,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "fewest-AND multiplication in this field is the separate GF(2^16) multiplication row (60 AND) in the algebraic-geometry family",
+   "headline": null,
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator run on all 15 gate lists at commit 38814d0 (= tag v1.0.0, SHA256SUMS checked), one circuit at a time in batches of at most 4,096 vectors: every AND gate multiplies an a-only XOR form by a b-only XOR form (bilinear, AD 1) and all m^2 basis pairs (e_i, e_j) match a reference multiplication mod the field polynomial, which proves all 2^(2m) input pairs; GF(2^8) also checked exhaustively on all 65,536 pairs, the larger fields on 8,192 random pairs plus all-ones, 0 mismatches. Gates, AND, XOR, gate depth, AND-depth, zero NOT/XNOR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; the 3 (U, V, W) tensors (rank 24, 51, 54) checked on all basis pairs; Zenodo DOI 10.5281/zenodo.25121283 checked (version 1.0.0, linked to the v1.0.0 GitHub release). Baselines checked: NIST Bin-poly-mult-15 (312 g · 117 AND · GD 9) and Bin-poly-mult-16 (349 g · 144 AND · GD 8) tallies read from usnistgov/Circuits; Bernstein M(8) = 100, M(14) = 289, M(15) = 329, M(16) = 350 read from binary.cr.yp.to/m.html; no 0x11D, GF(2^14), GF(2^15) or GF(2^16) field multiplier in usnistgov/Circuits data/slp/gf or Swapnil-jain/gf2m-circuits"
+   },
+   "doi": "10.5281/zenodo.25121283"
+  },
+  {
    "id": "aes-sbox-sel",
    "kind": "circuit",
    "family": "sbox",
@@ -10791,6 +10993,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-12",
+   "kind": "published",
+   "text": "Polynomial-basis binary-field multipliers at AND-depth 1: 15 zero-NOT {AND, XOR} circuits for 4 fields with no published gate-level multiplier, so first published. GF(2^8)/0x11D (Reed–Solomon) in 107 gates (GD 11), 108 at GD 8 or 115 at GD 6; GF(2^14)/0x402B in 314 gates; GF(2^15)/x^15 + x + 1 in 327 gates at GD 9 (NIST Bin-poly-mult-15 plus textbook reduction: 340); GF(2^16)/0x1002B in 366 gates (Bin-poly-mult-16 plus reduction: 409). The 24-, 51- and 54-AND points equal the published bilinear bounds and are not claimed as improvements.",
+   "link": "/research/#gf2m-rs"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
