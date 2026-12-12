@@ -12,7 +12,7 @@
   "First published: no comparable published circuit found, so ours is the best known; counted in the best-known total and shown separately from results that beat a published one.",
   "The daily check covers additionchains.com. A change is shown as 'being verified' until we re-run the verifier; only then is this file updated.",
   "We can be wrong: a better result may exist that we did not find, and our own counts can contain mistakes. Held means best we know of on the date shown. Corrections: https://github.com/verifyhash/records/issues or research@verifyhash.com.",
-  "Others only: rows listed at additionchains.com that we track but have no chain for. Shown for completeness, not counted as ours.",
+  "Others only: rows listed at additionchains.com that we track but have no chain for, and circuit targets we audited where a published circuit is the best known and we have published none. Shown for completeness, not counted as ours.",
   "Public elsewhere: a shorter chain we found published outside additionchains.com (e.g. an open pull request). Our chain may still be the listed one there; the row names the holder of the shorter chain and is not counted as ours.",
   "Linear codes: held by VerifyHash when our minimum distance d is higher than the lower bound listed at codetables.de (Markus Grassl) and than every other published code with the same length, dimension and field that we found. Codes that only match a published code are not counted."
  ],
@@ -12048,6 +12048,53 @@
     "how": "independent evaluator + references anchored to hashlib / cryptography / RFC tables; counts and depths recomputed"
    },
    "doi": "10.5281/zenodo.25086750"
+  },
+  {
+   "id": "gf256-inv-ad4",
+   "kind": "circuit",
+   "family": "sbox",
+   "release": null,
+   "commit": null,
+   "target": "GF(2^8) inversion mod x^8 + x^4 + x^3 + x + 1 (AES field, 0 → 0) at AND-depth 4, pure {AND, XOR}",
+   "ours": null,
+   "points": [],
+   "compared_with": [
+    {
+     "text": "Milad Nasr, contributed to the NIST Circuit Complexity Project (usnistgov/Circuits, 2026-09-24): AES S-box aes-sbox-a28-ad4-g132-gd23, 28 AND · AD 4 · 132 g · GD 23 over {AND, XOR, XNOR}; NIST's derived aes-sbox-a28-ad4-g134-gd20 has 28 AND · AD 4 · 134 g · GD 20. Inversion = A^-1(S(x) + 0x63): rewritten as pure {AND, XOR} it is 28 AND · AD 4 (190 g · GD 32 by direct rewriting, not optimized)",
+     "source": "https://github.com/usnistgov/Circuits/blob/12030e3187853d670158608d986568416b425307/data/slp/aes/aes-sbox/README.md",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "NIST Circuit Complexity aes-sbox-a32-ad4-g117-gd19: 32 AND · AD 4 · 117 g · GD 19; as pure {AND, XOR} inversion 32 AND · AD 4 · 136 g · GD 22 by direct rewriting",
+     "source": "https://github.com/usnistgov/Circuits/blob/12030e3187853d670158608d986568416b425307/data/slp/aes/aes-sbox/aes-sbox-a32-ad4-g117-gd19-xx85-6.circ.txt",
+     "recounted": true,
+     "checked": "2026-12-12"
+    },
+    {
+     "text": "NIST Circuit Complexity aes-sbox-a33-ad4-g107-gd20: 33 AND · AD 4 · 107 g · GD 20; as pure {AND, XOR} inversion 33 AND · AD 4 · 125 g · GD 23 by direct rewriting",
+     "source": "https://github.com/usnistgov/Circuits/blob/12030e3187853d670158608d986568416b425307/data/slp/aes/aes-sbox/aes-sbox-a33-ad4-g107-gd20-xx74-5.circ.txt",
+     "recounted": true,
+     "checked": "2026-12-12"
+    }
+   ],
+   "standing": "others-only",
+   "holder": "Milad Nasr (via the NIST Circuit Complexity Project)",
+   "note": "no VerifyHash circuit published for this target; tracked because we audited it for a GF(256) inverter at AND-depth 4. Fewest AND gates at AND-depth 4: 28 (Nasr). With 32 or 33 AND the NIST-listed circuits also have fewer gates and lower gate depth.",
+   "verified": {
+    "date": "2026-12-12",
+    "how": "independent evaluator on the .circ.txt files at usnistgov/Circuits commit 12030e3 (a28-ad4-g132-gd23 also at ee5f9b7, identical SHA-256): all 256 inputs match the FIPS 197 S-box (U0/S0 = most significant bit); gate counts, gate depth and AND-depth recomputed, 0 dead gates; each circuit then rewritten as pure {AND, XOR} (XNOR constants pushed through AND as extra XOR, no extra AND) and composed with the inverse affine map, and all 256 inputs match x^254 in GF(2^8)/0x11b with no constant left on any output"
+   },
+   "better": {
+    "name": "Milad Nasr",
+    "summary": "28 AND · AD 4 AES S-box (132 g · GD 23 over {AND, XOR, XNOR}; NIST variant 134 g · GD 20); GF(256) inversion follows through the inverse affine map at no extra AND: 28 AND · AD 4 as pure {AND, XOR}, 5 AND fewer than the 33-AND circuits listed there",
+    "where": "NIST Circuit Complexity Project, usnistgov/Circuits, data/slp/aes/aes-sbox (contributed 2026-09-24, added in commit ee5f9b7)",
+    "url": "https://github.com/usnistgov/Circuits/blob/12030e3187853d670158608d986568416b425307/data/slp/aes/aes-sbox/README.md",
+    "file": "https://github.com/usnistgov/Circuits/blob/ee5f9b796bb4daa8b00bd1f07d04e02ef31b3695/data/slp/aes/aes-sbox/aes-sbox-a28-ad4-g132-gd23-xx104-27.circ.txt",
+    "verified": "2026-12-12",
+    "how": "S-box checked on all 256 inputs; 28 AND, 77 XOR, 27 XNOR, 132 gates, GD 23, AD 4 recomputed; rewritten as pure {AND, XOR} plus the inverse affine map it computes GF(2^8)/0x11b inversion (0 → 0) on all 256 inputs with 28 AND at AND-depth 4"
+   },
+   "doi": null
   },
   {
    "id": "anubis-clefia-m0",
