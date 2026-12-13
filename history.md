@@ -4,10 +4,36 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**1 verified release(s) published.**
+**14 verified release(s) published.**
 
-- **[`128` — NIST PQC Round 2 Small-Prime Signature Circuits (CROSS, LESS, SDitH, & PERK): Zero-NOT Boolean Netlists over F_127, F_251, F_509, and F_1021](https://github.com/verifyhash/pqc-cross-less-sdith-perk-boolean-circuits/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25139694`](https://doi.org/10.5281/zenodo.25139694)
-  - 44 circuits (0 NOT, 0 dead): F_127 mul 103A/AD9, sqr 54A/AD8, inv 585A/AD75, exp2 4A/AD2, mul_exp2 21A/AD3; F_251 mul 181A/AD19; F_509 mul 218A/AD16, exp16 427A/AD74; F_1021 mul 268A/AD15; 100% exhaustive up to 1,042,441 pairs
+- **[`138` — Four New Record Linear Codes over GF(3), GF(4), and GF(5)](https://github.com/verifyhash/record-linear-codes-gf3-gf4-gf5/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25143987`](https://doi.org/10.5281/zenodo.25143987)
+  - 4 live codetables.de records (+1 each): [230,10,142]_3, [222,12,144]_4, [217,12,140]_4, [91,8,63]_5
+- **[`141` — Explicit Bilinear Multiplication Tensors for Truncated, Cyclic, Negacyclic, and Primary Jet Algebras over F_2, F_3, and F_5 (Wave 2)](https://github.com/verifyhash/bilinear-rank-truncated-cyclic-wave2/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25143748`](https://doi.org/10.5281/zenodo.25143748)
+  - 31 exact verified tensors: F_2 T_12..T_24 (R=39..96) & C_16 (R=57); F_3 F_9[t]/(t^2) R=8, F_27[t]/(t^3) sym R=26, F_243[t]/(t^2) sym R=29, F_81[t]/(t^3) sym R=36, C_15/C_15^- sym R=41, C_24^- sym R=72; F_5 d=12 jet rings sym R=32, F_125[t]/(t^5) sym R=41, C_30/C_30^- sym R=70.
+- **[`140` — Binary Linear [105, 93, 3]_2 Covering Code of Radius 2 (l_2(12, 2) = s_2(11, 1) <= 105)](https://github.com/verifyhash/record-binary-linear-covering-code-r12/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25143376`](https://doi.org/10.5281/zenodo.25143376)
+  - l_2(12,2) = s_2(11,1) <= 105 (Delta=-2 vs 107 from 1994 / arXiv:2609.16078; density 5566/4096 = 1.35888672; LO=True)
+- **[`139` — New Best-Known Binary (n = 44..50) and Ternary (n = 24) Euclidean LCD Codes (Wave 3)](https://github.com/verifyhash/record-lcd-codes-wave3/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25143045`](https://doi.org/10.5281/zenodo.25143045)
+  - 18 new best-known Euclidean LCD codes (16 binary n=44..50, 2 ternary n=24; 3 +2 jumps, 3 linear-UB optimal, 4 Table-6 UB closures)
+- **[`137` — Six Record Quaternary Hermitian Self-Orthogonal Linear Codes Improving Open Dual-Distance & CRSS Stabilizer Bounds (Wave 2)](https://github.com/verifyhash/record-hermitian-self-orthogonal-codes-wave2/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25142891`](https://doi.org/10.5281/zenodo.25142891)
+  - 6 new GF(4)-linear HSO / pure CRSS records: [[45,25,6]]_2, [[49,19,8]]_2, [[76,42,8]]_2, [[77,47,7]]_2, [[79,49,7]]_2, [[81,45,8]]_2 (+1 each over live 2006 codetables.de bounds)
+- **[`136` — New Upper Bounds on Smallest Complete Caps in PG(4, 29) and PG(3, q) (q = 79, 83, 97, 101)](https://github.com/verifyhash/smallest-complete-caps-pg3-pg4-wave2/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25142426`](https://doi.org/10.5281/zenodo.25142426) — BTC `#979917`
+  - t_2(4,29)<=616 (-9 vs 625), t_2(3,79)<=307 (-2 vs 309), t_2(3,83)<=325 (-2 vs 327), t_2(3,97)<=389 (-3 vs 392), t_2(3,101)<=407 (-5 vs 412)
+- **[`135` — New Upper Bounds on Smallest Complete Caps t_2(4,q) and t_2(3,q) in PG(4,q) and PG(3,q)](https://github.com/verifyhash/smallest-complete-caps-pg3-pg4/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25141804`](https://doi.org/10.5281/zenodo.25141804) — BTC `#979917`
+  - t_2(4,17)<=251 (-3), t_2(4,19)<=303 (-6), t_2(4,23)<=417 (-8), t_2(3,61)<=228 (-1), t_2(3,71)<=272 (-1) vs BDKMP arXiv:1610.09656
+- **[`134` — Explicit Bilinear Multiplication Tensors for Finite-Field Jet Rings and Truncated/Cyclic Algebras over F_2 and F_5](https://github.com/verifyhash/f5-f2-jet-ring-bilinear-records/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25141447`](https://doi.org/10.5281/zenodo.25141447) — BTC `#979914`, `#979917`
+  - R_{F_2}(T_11) <= 35 (prev UB 36); R_{F_2}(F_8[t]/(t^2)) <= 16 (C_14 <= 35); R_{F_2}^{sym}(F_16[t]/(t^2)) <= 24; R_{F_2}(F_8[t]/(t^3)) <= 28; 10 symmetric F_5 jet/CRT tensors (13,13,19,19,22,25,35,35,50)
+- **[`133` — Five Record Quaternary Hermitian Self-Orthogonal Linear Codes Improving Open Dual-Distance and CRSS Stabilizer Bounds](https://github.com/verifyhash/record-hermitian-self-orthogonal-codes-gf4/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25141301`](https://doi.org/10.5281/zenodo.25141301) — BTC `#979914`, `#979917`
+  - 5 pure GF(4)-linear HSO records: [[33,11,7]]_2, [[34,12,7]]_2, [[36,18,6]]_2, [[55,33,6]]_2, [[90,60,7]]_2 (+1 each over codetables.de 2005-2006 bounds)
+- **[`132` — Four New Record Quaternary Linear Codes over GF(4) of Dimension 11: [232,11,154]_4, [227,11,150]_4, [222,11,146]_4, and [218,11,143]_4](https://github.com/verifyhash/record-linear-codes-gf4-k11/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25140998`](https://doi.org/10.5281/zenodo.25140998) — BTC `#979914`
+  - Four new live codetables.de GF(4) k=11 records (+1 each vs 2008-05-17 bounds): [232,11,154]_4 (A_154=534), [227,11,150]_4 (A_150=507), [222,11,146]_4 (A_146=387), [218,11,143]_4 (A_143=405)
+- **[`131` — New Best-Known Ternary (GF(3)) and Binary (GF(2)) Euclidean LCD Codes](https://github.com/verifyhash/record-binary-ternary-lcd-codes/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25140889`](https://doi.org/10.5281/zenodo.25140889) — BTC `#979909`, `#979910`
+  - 10 new best-known Euclidean LCD codes (9 ternary + 1 binary): 6 closed to exact optimality ([21,6,11]_3, [21,8,9]_3, [22,5,12]_3, [23,5,13]_3, [23,6,12]_3, [24,5,14]_3) + 4 open lower bounds improved by +1 ([25,6,13]_3, [25,7,12]_3, [25,8,11]_3, [37,13,11]_2)
+- **[`130` — SPARKLE & Alzette Boolean Circuits: Zero-NOT Min-AND & Low-Depth Pareto Frontier (Sparkle256, Sparkle384, Sparkle512, Alzette)](https://github.com/verifyhash/sparkle-boolean-circuits/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25140696`](https://doi.org/10.5281/zenodo.25140696) — BTC `#979904`, `#979907`
+  - Sparkle256-big: 33,281g/4,960A (-80.5% ANDs vs Mandal), min_ad_compact 53,936g/23,520A/GD=511/AD=200 (beats Mandal on all 5 metrics), GD=412; Sparkle384-big: 55,089g/8,184A, GD=463; Sparkle512-big: 80,257g/11,904A, GD=506; 0 NOT across all 29 circuits
+- **[`129` — Nine New Best-Known Quaternary Hermitian LCD Codes (n <= 30) and Maximal-Entanglement Binary EAQECCs](https://github.com/verifyhash/quaternary-hermitian-lcd-codes/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25140381`](https://doi.org/10.5281/zenodo.25140381) — BTC `#979902`, `#979903`
+  - 9 new quaternary Hermitian LCD records (n<=30): 4 closed to optimal ([21,8,10], [25,5,16], [28,7,16], [29,5,19]) + 5 improved LBs ([24,8,12], [26,9,12], [27,10,12], [29,7,16], [29,8,15]); 9 improved binary EAQECCs
+- **[`128` — NIST PQC Round 2 Small-Prime Signature Circuits (CROSS, LESS, SDitH, & PERK): Zero-NOT Boolean Netlists over F_127, F_251, F_509, and F_1021](https://github.com/verifyhash/pqc-cross-less-sdith-perk-boolean-circuits/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25139694`](https://doi.org/10.5281/zenodo.25139694) — BTC `#979896`
+  - 44 circuits (0 NOT, 0 dead): F_127 mul 103A/AD9, sqr 54A/AD8, inv 585A/AD75, exp2 4A/AD2, mul_exp2 21A/AD3; F_251 mul 181A/AD19; F_509 mul 218A/AD16, pow16 427A/AD74; F_1021 mul 268A/AD15; 100% exhaustive up to 1,042,441 pairs
 
 ## 2026-12-12
 
