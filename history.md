@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**26 verified release(s) published.**
+**27 verified release(s) published.**
 
+- **[`163` — Constant-Time Addition Chains for BLS12-381 (p - 11)/16, SM2 (sm2p256v1), and NIST P-192 / P-224 / P-521 Scalar Inversion](https://github.com/verifyhash/ecc-addition-chains-sm2-nist-bls381/releases/tag/v1.0.0)** · `2026-12-13T11:00:09Z` — DOI [`10.5281/zenodo.25151653`](https://doi.org/10.5281/zenodo.25151653) — [`.ots`](https://github.com/verifyhash/ecc-addition-chains-sm2-nist-bls381/blob/main/SHA256SUMS.ots)
+  - BLS12-381 (p-11)/16: 440 (376S+64M vs addchain 446); SM2 n-2: 290 (255S+35M vs addchain 294); P-192 n-2: 219 (191S+28M vs addchain 221); P-224 n-2: 252 (222S+30M vs addchain 255); companion P-521 n-2: 565 (517S+48M vs addchain 583; Brian Smith 563 cited)
+  - Prior best beaten: mmcloughlin/addchain v0.4.0 (`addchain search`, re-run locally): SM2 n-2 = 294 (253S+41M, also shipped in emmansun/gmsm); P-192 n-2 = 221; P-224 n-2 = 255; BLS12-381 (p-11)/16 = 446 (372S+74M; README … ([additionchains.com](https://additionchains.com/LargeChains.html), [additionchains.com](https://additionchains.com/LargeChains/additional-exponents.csv), [briansmith.org](https://briansmith.org/ecc-inversion-addition-chains-01))
 - **[`161` — Explicit Bilinear Multiplication Tensors for Truncated, Cyclic, Negacyclic, and Primary Jet Algebras over F_2, F_3, and F_5 (Wave 3)](https://github.com/verifyhash/bilinear-rank-truncated-cyclic-wave3/releases/tag/v1.0.0)** · `2026-12-13T10:40:47Z` — DOI [`10.5281/zenodo.25151292`](https://doi.org/10.5281/zenodo.25151292) — [`.ots`](https://github.com/verifyhash/bilinear-rank-truncated-cyclic-wave3/blob/main/SHA256SUMS.ots)
   - 51 verified tensors (50 symmetric): F_3 T_14..T_27 (42..94), C_18^- (54), C_21 (62), C_27 (94); F_2 C_12..C_28 (29..92); F_5 T_6..T_11 (12..27), C_35 (100), C_40^- (114)
   - Prior best beaten: For T_n over F_3 with 14<=n<=27, the strongest prior upper bounds I could locate are the README-cited Pullagurla [Pul26] family, 4n-13 (n<=24) and ceil((9n-50)/2) (24<=n<=60). I could not find that pa… ([arXiv:2603.07280](https://arxiv.org/abs/2603.07280), [GitHub tensor-rank-lower-bo](https://github.com/wcgbg/tensor-rank-lower-bound/issues/2), [dev.to](https://dev.to/slime_scout/a-rank-35-bilinear-algorithm-for-truncated-multiplication-mod-x11-over-gf2-and-rank-30-for-x10-53en))

@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**101 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 10:57 UTC`).
+**102 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 11:00 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -78,6 +78,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `163` | `2026-12-13 11:00:09 UTC` | [**`ecc-addition-chains-sm2-nist-bls381`**](https://github.com/verifyhash/ecc-addition-chains-sm2-nist-bls381/releases/tag/v1.0.0) | [`10.5281/zenodo.25151653`](https://doi.org/10.5281/zenodo.25151653) | [`.ots`](https://github.com/verifyhash/ecc-addition-chains-sm2-nist-bls381/blob/main/SHA256SUMS.ots) | BLS12-381 (p-11)/16: 440 (376S+64M vs addchain 446); SM2 n-2: 290 (255S+35M vs addchain 294); P-192 n-2: 219 (191S+28M vs addchain 221); P-224 n-… |
 | `121` | `2026-12-12 16:06:25 UTC` | [**`zk-tip5-anemoi-monolith-circuits`**](https://github.com/verifyhash/zk-tip5-anemoi-monolith-circuits/releases/tag/v1.0.0) | [`10.5281/zenodo.25129850`](https://doi.org/10.5281/zenodo.25129850) | [`#979840`](https://github.com/verifyhash/zk-tip5-anemoi-monolith-circuits/blob/main/SHA256SUMS.ots) | 31 zero-NOT ZK-hash circuits: Tip5 T_8 82A@AD=4 / 107A@AD=3 (0 XNOR), Split-Lookup Mont 656A@AD=4 / 856A@AD=3, Canon 1,193A / AD=23; Monolith Bar… |
 | `087` | `2026-12-12 05:38:42 UTC` | [**`poseidon2-zk-stark-boolean-circuits`**](https://github.com/verifyhash/poseidon2-zk-stark-boolean-circuits/releases/tag/v1.0.0) | [`10.5281/zenodo.25113353`](https://doi.org/10.5281/zenodo.25113353) | — | 22 zero-NOT Poseidon2 ZK-STARK circuits (12.58B exhaustive 2^31 S-box evals): m31_sbox5 4,032A / AD=40; koalabear_sbox3 3,381A / AD=45; babybear_… |
 | `086` | `2026-12-12 05:03:58 UTC` | [**`bls12-381-bn254-field-boolean-circuits`**](https://github.com/verifyhash/bls12-381-bn254-field-boolean-circuits/releases/tag/v1.0.0) | [`10.5281/zenodo.25112823`](https://doi.org/10.5281/zenodo.25112823) | — | 39 zero-NOT ZK pairing prime-field circuits + 12 Kissat UNSAT SAT miters: BN254 Fp ModMul 70,364A (min_and) / AD=54 (min_ad); BN254 Fr ModMul 68,… |
