@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**89 independently verified, constructive mathematical & cryptographic releases** across 6 research families (updated `2026-12-13 05:34 UTC`).
+**90 independently verified, constructive mathematical & cryptographic releases** across 6 research families (updated `2026-12-13 06:05 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -82,6 +82,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :--- | :--- | :---: | :--- |
+| `143` | [**`smallest-complete-caps-pg3-pg4-wave3`**](https://github.com/verifyhash/smallest-complete-caps-pg3-pg4-wave3/releases/tag/v1.0.0) | [`10.5281/zenodo.25144839`](https://doi.org/10.5281/zenodo.25144839) | — | t_2(4,31)<=694 (-1 vs 695), t_2(3,73)<=281 (-1 vs 282), t_2(3,103)<=417 (-5 vs 422), t_2(3,107)<=435 (-2 vs 437) |
 | `140` | [**`record-binary-linear-covering-code-r12`**](https://github.com/verifyhash/record-binary-linear-covering-code-r12/releases/tag/v1.0.0) | [`10.5281/zenodo.25143376`](https://doi.org/10.5281/zenodo.25143376) | — | l_2(12,2) = s_2(11,1) <= 105 (Delta=-2 vs 107 from 1994 / arXiv:2609.16078; density 5566/4096 = 1.35888672; LO=True) |
 | `139` | [**`record-lcd-codes-wave3`**](https://github.com/verifyhash/record-lcd-codes-wave3/releases/tag/v1.0.0) | [`10.5281/zenodo.25143045`](https://doi.org/10.5281/zenodo.25143045) | — | 18 new best-known Euclidean LCD codes (16 binary n=44..50, 2 ternary n=24; 3 +2 jumps, 3 linear-UB optimal, 4 Table-6 UB closures) |
 | `137` | [**`record-hermitian-self-orthogonal-codes-wave2`**](https://github.com/verifyhash/record-hermitian-self-orthogonal-codes-wave2/releases/tag/v1.0.0) | [`10.5281/zenodo.25142891`](https://doi.org/10.5281/zenodo.25142891) | — | 6 new GF(4)-linear HSO / pure CRSS records: [[45,25,6]]_2, [[49,19,8]]_2, [[76,42,8]]_2, [[77,47,7]]_2, [[79,49,7]]_2, [[81,45,8]]_2 (+1 each over liv… |

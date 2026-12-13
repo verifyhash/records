@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**14 verified release(s) published.**
+**15 verified release(s) published.**
 
+- **[`143` — New Upper Bounds on Smallest Complete Caps in PG(4, 31) and PG(3, q) (q = 73, 103, 107)](https://github.com/verifyhash/smallest-complete-caps-pg3-pg4-wave3/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25144839`](https://doi.org/10.5281/zenodo.25144839)
+  - t_2(4,31)<=694 (-1 vs 695), t_2(3,73)<=281 (-1 vs 282), t_2(3,103)<=417 (-5 vs 422), t_2(3,107)<=435 (-2 vs 437)
 - **[`138` — Four New Record Linear Codes over GF(3), GF(4), and GF(5)](https://github.com/verifyhash/record-linear-codes-gf3-gf4-gf5/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25143987`](https://doi.org/10.5281/zenodo.25143987)
   - 4 live codetables.de records (+1 each): [230,10,142]_3, [222,12,144]_4, [217,12,140]_4, [91,8,63]_5
 - **[`141` — Explicit Bilinear Multiplication Tensors for Truncated, Cyclic, Negacyclic, and Primary Jet Algebras over F_2, F_3, and F_5 (Wave 2)](https://github.com/verifyhash/bilinear-rank-truncated-cyclic-wave2/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25143748`](https://doi.org/10.5281/zenodo.25143748)
