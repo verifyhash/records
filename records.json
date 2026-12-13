@@ -741,6 +741,15 @@
    "page": null
   },
   {
+   "id": "m3-4general-sets-d5",
+   "title": "Large 4-general sets in PG(6, 5), PG(4, 9) and PG(4, 7) (lower bounds on m_3(N, q)) and distance-5 linear codes",
+   "kind": "geometry",
+   "intro": "Three explicit complete 4-general sets (sets of points spanning the space with no four on a plane, every other point on a plane through three of them): 46 points in PG(6, 5), 21 in PG(4, 9) and 20 in PG(4, 7). As parity-check matrices they give [46, 39, 5]_5, [21, 16, 5]_9 and [20, 15, 5]_7 linear codes (and strength-4 orthogonal arrays OA(5^7, 46, 5, 4), OA(9^5, 21, 9, 4), OA(7^5, 20, 7, 4)); deleting one column gives [45, 38, 5]_5 and [19, 14, 5]_7. Grassl's codetables.de lists d = 4 (upper bound 5) for [46, 39]_5, [45, 38]_5, [21, 16]_9, [20, 15]_7 and [19, 14]_7; its longest listed d = 5 codes with these redundancies are [44, 37, 5]_5 (Edel and Bierbrauer, EB3) and [20, 15, 5]_9 (Edel), so m_3(6, 5) ≥ 46 and m_3(4, 9) ≥ 21. For q = 7 the release states that M. A. de Boer (Almost MDS codes, Des. Codes Cryptogr. 9, 1996) already gave an almost-MDS [20, 15, 5]_7 code, not listed at codetables.de; the 20-point set only matches it and is not counted. Shortened codes are listed with their parent, not counted separately. Not claimed optimal. Size = number of points (higher is better).",
+   "release": "record-m3-4general-sets-d5-codes",
+   "doi": "10.5281/zenodo.25150070",
+   "page": null
+  },
+  {
    "id": "gf2m-rs",
    "title": "Polynomial-basis binary-field multipliers: GF(2^8)/0x11D (Reed–Solomon), GF(2^14), GF(2^15), GF(2^16)",
    "kind": "circuit",
@@ -19422,6 +19431,136 @@
    }
   },
   {
+   "id": "pg6-q5-m3-46",
+   "kind": "large-cap",
+   "family": "m3-4general-sets-d5",
+   "release": "record-m3-4general-sets-d5-codes",
+   "commit": "757688b35fee791a458c3be508a68d3fa4c15c63",
+   "target": "Largest 4-general set m_3(6, 5) in PG(6, 5) (19,531 points); distance-5 codes of redundancy 7 over GF(5)",
+   "ours": "complete 46-point 4-general set",
+   "points": [
+    "complete 46-point 4-general set in PG(6, 5): no four points coplanar (all 163,185 quadruples), every other point on a plane through three set points · file codes/pg6_5_n46.json",
+    "[46, 39, 5]_5 code and OA(5^7, 46, 5, 4) · deleting a column gives [45, 38, 5]_5 (codetables.de: d = 4, upper bound 5); listed here, not counted separately"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de (2026-12-13): [44, 37, 5]_5 (Edel and Bierbrauer, EB3, last modified 2003-06-26), so m_3(6, 5) ≥ 44; [46, 39]_5 and [45, 38]_5 listed with d = 4 (Ed2), upper bound 5",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=5&n=46&k=39",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "F. Pavese, On 4-general sets in finite projective spaces, arXiv:2305.13838: in PG(4, q) the largest known NMDS-sets (elliptic curves) give m_3(4, q) ≥ q + ⌈2√q⌉ + 1, i.e. 14 for q = 7 and 16 for q = 9",
+     "source": "https://arxiv.org/abs/2305.13838",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "46 is 2 above the 44 from the [44, 37, 5]_5 code listed at codetables.de; m_3(6, 5) ≥ 46. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the three code files at commit 757688b (= tag v1.0.0), one set at a time: SHA256SUMS matched (all 11 files OK); GF(5) and GF(7) as integers mod q and GF(9) = F_3[w]/(w^2 + w + 2) as stated, field axioms checked; the listed points equal the columns of H, all columns projectively distinct, rank N + 1; every 4-subset of columns has rank 4 (163,185, 5,985 and 4,845 quadruples, none coplanar, so d ≥ 5); a dependent 5-subset exists in each (d = 5) and the stated weight-5 codewords have zero syndrome; all points of every plane through three set points were enumerated and normalized and cover all 19,531, 7,381 and 2,801 points of PG(6, 5), PG(4, 9) and PG(4, 7) (complete); deleting the last column keeps rank N + 1 ([45, 38, 5]_5, [19, 14, 5]_7). The PG(4, 9) and PG(4, 7) sets have up to 7 points on a solid, so they are not NMDS sets, consistent with m'(5, 9) = 16 (Marcugini, Milani and Pambianco, IEEE Trans. Inf. Theory 48, 2002). Zenodo DOI 10.5281/zenodo.25150070 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); codetables.de fetched live for [46, 39]_5, [45, 38]_5, [44, 37]_5, [21, 16]_9, [20, 15]_9, [20, 15]_7 and [19, 14]_7; F. Pavese, arXiv:2305.13838 read (PG(4, q) bound q + ⌈2√q⌉ + 1 from elliptic curves, below all three sizes); a web search found no larger published set in PG(6, 5) or PG(4, 9). De Boer's paper (paywalled) was not read, so the q = 7 match rests on the release's statement. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25150070",
+   "headline": {
+    "metric": "points",
+    "higher": true,
+    "before": 44,
+    "after": 46,
+    "by": "Edel & Bierbrauer EB3 (codetables.de)",
+    "note": "",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=5&n=44&k=37"
+   }
+  },
+  {
+   "id": "pg4-q9-m3-21",
+   "kind": "large-cap",
+   "family": "m3-4general-sets-d5",
+   "release": "record-m3-4general-sets-d5-codes",
+   "commit": "757688b35fee791a458c3be508a68d3fa4c15c63",
+   "target": "Largest 4-general set m_3(4, 9) in PG(4, 9) (7,381 points); distance-5 codes of redundancy 5 over GF(9)",
+   "ours": "complete 21-point 4-general set",
+   "points": [
+    "complete 21-point 4-general set in PG(4, 9): no four points coplanar (all 5,985 quadruples), every other point on a plane through three set points · file codes/pg4_9_n21.json",
+    "almost-MDS [21, 16, 5]_9 code and OA(9^5, 21, 9, 4) · up to 7 points on a solid, so not an NMDS set"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de (2026-12-13): [20, 15, 5]_9 (Y. Edel, stored matrix, last modified 2003-10-02), so m_3(4, 9) ≥ 20; [21, 16]_9 listed with d = 4 (constacyclic), upper bound 5",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=9&n=21&k=16",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "S. Marcugini, A. Milani, F. Pambianco, NMDS codes of maximal length over F_q, 8 ≤ q ≤ 11, IEEE Trans. Inf. Theory 48 (2002): m'(5, 9) = 16 (NMDS sets in PG(4, 9) have at most 16 points)",
+     "source": "https://research.unipg.it/handle/11391/155866",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "F. Pavese, On 4-general sets in finite projective spaces, arXiv:2305.13838: in PG(4, q) the largest known NMDS-sets (elliptic curves) give m_3(4, q) ≥ q + ⌈2√q⌉ + 1, i.e. 14 for q = 7 and 16 for q = 9",
+     "source": "https://arxiv.org/abs/2305.13838",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "21 is 1 above the 20 from Edel's [20, 15, 5]_9 code listed at codetables.de; m_3(4, 9) ≥ 21. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the three code files at commit 757688b (= tag v1.0.0), one set at a time: SHA256SUMS matched (all 11 files OK); GF(5) and GF(7) as integers mod q and GF(9) = F_3[w]/(w^2 + w + 2) as stated, field axioms checked; the listed points equal the columns of H, all columns projectively distinct, rank N + 1; every 4-subset of columns has rank 4 (163,185, 5,985 and 4,845 quadruples, none coplanar, so d ≥ 5); a dependent 5-subset exists in each (d = 5) and the stated weight-5 codewords have zero syndrome; all points of every plane through three set points were enumerated and normalized and cover all 19,531, 7,381 and 2,801 points of PG(6, 5), PG(4, 9) and PG(4, 7) (complete); deleting the last column keeps rank N + 1 ([45, 38, 5]_5, [19, 14, 5]_7). The PG(4, 9) and PG(4, 7) sets have up to 7 points on a solid, so they are not NMDS sets, consistent with m'(5, 9) = 16 (Marcugini, Milani and Pambianco, IEEE Trans. Inf. Theory 48, 2002). Zenodo DOI 10.5281/zenodo.25150070 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); codetables.de fetched live for [46, 39]_5, [45, 38]_5, [44, 37]_5, [21, 16]_9, [20, 15]_9, [20, 15]_7 and [19, 14]_7; F. Pavese, arXiv:2305.13838 read (PG(4, q) bound q + ⌈2√q⌉ + 1 from elliptic curves, below all three sizes); a web search found no larger published set in PG(6, 5) or PG(4, 9). De Boer's paper (paywalled) was not read, so the q = 7 match rests on the release's statement. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25150070",
+   "headline": {
+    "metric": "points",
+    "higher": true,
+    "before": 20,
+    "after": 21,
+    "by": "Y. Edel (codetables.de)",
+    "note": "",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=9&n=20&k=15"
+   }
+  },
+  {
+   "id": "pg4-q7-m3-20",
+   "kind": "large-cap",
+   "family": "m3-4general-sets-d5",
+   "release": "record-m3-4general-sets-d5-codes",
+   "commit": "757688b35fee791a458c3be508a68d3fa4c15c63",
+   "target": "Largest 4-general set m_3(4, 7) in PG(4, 7) (2,801 points); distance-5 codes of redundancy 5 over GF(7)",
+   "ours": "complete 20-point 4-general set",
+   "points": [
+    "complete 20-point 4-general set in PG(4, 7): no four points coplanar (all 4,845 quadruples), every other point on a plane through three set points · file codes/pg4_7_n20.json",
+    "almost-MDS [20, 15, 5]_7 code and OA(7^5, 20, 7, 4) · deleting a column gives [19, 14, 5]_7 · up to 7 points on a solid"
+   ],
+   "compared_with": [
+    {
+     "text": "M. A. de Boer, Almost MDS codes, Des. Codes Cryptogr. 9 (1996) 143–155: an almost-MDS [20, 15, 5]_7 code, as stated by the release (paper not read by us)",
+     "source": "https://doi.org/10.1007/BF00124590",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de (2026-12-13): [20, 15]_7 and [19, 14]_7 listed with d = 4 (constacyclic), upper bound 5; De Boer's code not listed",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=7&n=20&k=15",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "not-a-record",
+   "holder": "M. A. de Boer (Des. Codes Cryptogr. 9, 1996)",
+   "note": "Above the codetables.de entries, but the same length as De Boer's almost-MDS [20, 15, 5]_7 code (1996); a match, not counted. The shortened [19, 14, 5]_7 also follows from De Boer's code",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the three code files at commit 757688b (= tag v1.0.0), one set at a time: SHA256SUMS matched (all 11 files OK); GF(5) and GF(7) as integers mod q and GF(9) = F_3[w]/(w^2 + w + 2) as stated, field axioms checked; the listed points equal the columns of H, all columns projectively distinct, rank N + 1; every 4-subset of columns has rank 4 (163,185, 5,985 and 4,845 quadruples, none coplanar, so d ≥ 5); a dependent 5-subset exists in each (d = 5) and the stated weight-5 codewords have zero syndrome; all points of every plane through three set points were enumerated and normalized and cover all 19,531, 7,381 and 2,801 points of PG(6, 5), PG(4, 9) and PG(4, 7) (complete); deleting the last column keeps rank N + 1 ([45, 38, 5]_5, [19, 14, 5]_7). The PG(4, 9) and PG(4, 7) sets have up to 7 points on a solid, so they are not NMDS sets, consistent with m'(5, 9) = 16 (Marcugini, Milani and Pambianco, IEEE Trans. Inf. Theory 48, 2002). Zenodo DOI 10.5281/zenodo.25150070 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); codetables.de fetched live for [46, 39]_5, [45, 38]_5, [44, 37]_5, [21, 16]_9, [20, 15]_9, [20, 15]_7 and [19, 14]_7; F. Pavese, arXiv:2305.13838 read (PG(4, q) bound q + ⌈2√q⌉ + 1 from elliptic curves, below all three sizes); a web search found no larger published set in PG(6, 5) or PG(4, 9). De Boer's paper (paywalled) was not read, so the q = 7 match rests on the release's statement. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25150070",
+   "headline": null
+  },
+  {
    "id": "gf2m-rs-gf256-11d-mul",
    "kind": "circuit",
    "family": "gf2m-rs",
@@ -20734,6 +20873,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-13",
+   "kind": "published",
+   "text": "4-general sets: an explicit complete 46-point 4-general set in PG(6, 5) and a 21-point one in PG(4, 9) (no four points on a plane), giving [46, 39, 5]_5, [45, 38, 5]_5 and [21, 16, 5]_9 codes where codetables.de lists d = 4. So m_3(6, 5) ≥ 46 (was 44, Edel and Bierbrauer) and m_3(4, 9) ≥ 21 (was 20, Edel). A 20-point set in PG(4, 7) ([20, 15, 5]_7) matches De Boer's 1996 almost-MDS code and is not counted. Every quadruple and every point of each space was checked independently.",
+   "link": "/research/#m3-4general-sets-d5"
+  },
   {
    "date": "2026-12-13",
    "kind": "published",
