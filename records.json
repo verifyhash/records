@@ -21829,7 +21829,14 @@
         "date": "2026-12-13",
         "how": "independent replay of the steps file at the pinned commit from a[0] = 1: last value equals the exponent, i = j counted as squarings; Zenodo DOI checked; additionchains.com (LargeChains.html and additional-exponents.csv, 13 Dec 2026) has no entry for this exponent; Botan pow_p_minus_11_over_16 recounted: 372 squarings + 74 multiplications = 446"
       },
-      "listed": null
+      "listed": {
+        "name": "VerifyHash (vs addchain v0.4.0 (shipped in Botan), not on additionchains.com)",
+        "length": 440,
+        "S": 376,
+        "M": 64,
+        "verified": "2026-12-13",
+        "listed_since": null
+      }
     },
     {
       "id": "sm2-scalar-inverse-290",
@@ -21876,7 +21883,14 @@
         "date": "2026-12-13",
         "how": "independent replay of the steps file at the pinned commit from a[0] = 1: last value equals the exponent, i = j counted as squarings; Zenodo DOI checked; additionchains.com (LargeChains.html and additional-exponents.csv, 13 Dec 2026) has no entry for this exponent; emmansun/gmsm P256OrdInverse states its addchain v0.4.0 chain as 253 squarings + 41 multiplications = 294"
       },
-      "listed": null
+      "listed": {
+        "name": "VerifyHash (vs addchain v0.4.0 (shipped in gmsm), not on additionchains.com)",
+        "length": 290,
+        "S": 255,
+        "M": 35,
+        "verified": "2026-12-13",
+        "listed_since": null
+      }
     },
     {
       "id": "p192-scalar-inverse-219",
@@ -21923,7 +21937,14 @@
         "date": "2026-12-13",
         "how": "independent replay of the steps file at the pinned commit from a[0] = 1: last value equals the exponent, i = j counted as squarings; Zenodo DOI checked; additionchains.com (LargeChains.html and additional-exponents.csv, 13 Dec 2026) has no entry for this exponent; the addchain v0.4.0 baseline is as reported in the release (not re-run)"
       },
-      "listed": null
+      "listed": {
+        "name": "VerifyHash (vs addchain v0.4.0, not on additionchains.com)",
+        "length": 219,
+        "S": 191,
+        "M": 28,
+        "verified": "2026-12-13",
+        "listed_since": null
+      }
     },
     {
       "id": "p224-scalar-inverse-252",
@@ -21970,7 +21991,14 @@
         "date": "2026-12-13",
         "how": "independent replay of the steps file at the pinned commit from a[0] = 1: last value equals the exponent, i = j counted as squarings; Zenodo DOI checked; additionchains.com (LargeChains.html and additional-exponents.csv, 13 Dec 2026) has no entry for this exponent; the addchain v0.4.0 baseline is as reported in the release (not re-run)"
       },
-      "listed": null
+      "listed": {
+        "name": "VerifyHash (vs addchain v0.4.0, not on additionchains.com)",
+        "length": 252,
+        "S": 222,
+        "M": 30,
+        "verified": "2026-12-13",
+        "listed_since": null
+      }
     },
     {
       "id": "p521-scalar-inverse",
