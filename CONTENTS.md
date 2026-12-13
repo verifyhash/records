@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**110 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 14:04 UTC`).
+**111 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 14:09 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -109,6 +109,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `172` | `2026-12-13 14:08:23 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.2.0) | [`10.5281/zenodo.25156653`](https://doi.org/10.5281/zenodo.25156653) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/172-record-covering-arrays-can-wave4/SHA256SUMS.ots) | 12 new quinary CAN(t, k, 5) upper bounds: CAN(4, k, 5) (k=28, 29, 46..52) reduced by 20..100 rows vs. live ca-tools and Colbourn (597..1,317 vs. … |
 | `171` | `2026-12-13 13:40:44 UTC` | [**`finite-geometry-records`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.1.0) | [`10.5281/zenodo.25155986`](https://doi.org/10.5281/zenodo.25155986) | [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/171-record-binary-covering-codes-radius3/SHA256SUMS.ots) | l_2(12,3)<=36 (-1 vs 37), l_2(13,3)<=50 (-2 vs 52), l_2(24,3)<=591 (-27 vs 618), l_2(27,3)<=1183 (-32 vs 1215) |
 | `170` | `2026-12-13 13:36:48 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.0.0) | [`10.5281/zenodo.25155891`](https://doi.org/10.5281/zenodo.25155891) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/170-record-lcd-codes-gf3-gf4-wave5/SHA256SUMS.ots) | 7 new record LCD codes (6 GF(3) Euclidean + 1 GF(4) Hermitian), 4 exact optimality closures, 1 improved binary EAQECC [[23,11,9;12]]_2 |
 | `169` | `2026-12-13 13:17:57 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.1.0) | [`10.5281/zenodo.25155423`](https://doi.org/10.5281/zenodo.25155423) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/169-record-covering-arrays-can-wave3/SHA256SUMS.ots) | 13 new higher-strength CAN(t, k, v) upper bounds: CAN(6, k, 4) (k=13, 16..24) reduced by 9..1677 rows vs. live ca-tools (up to 1788 vs. Colbourn,… |

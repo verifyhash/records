@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**35 verified release(s) published.**
+**36 verified release(s) published.**
 
+- **[`172` — New Upper Bounds for Quinary Covering Arrays CAN(4, k, 5) and CAN(6, k, 5)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.2.0)** · `2026-12-13T14:08:23Z` — DOI [`10.5281/zenodo.25156653`](https://doi.org/10.5281/zenodo.25156653) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/172-record-covering-arrays-can-wave4/SHA256SUMS.ots)
+  - 12 new quinary CAN(t, k, 5) upper bounds: CAN(4, k, 5) (k=28, 29, 46..52) reduced by 20..100 rows vs. live ca-tools and Colbourn (597..1,317 vs. smallest archived explicit array) and CAN(6, k, 5) (k=17, 18, 22) reduced by 960..2,080 rows vs. live ca-tools and Colbourn (180,200..194,720 vs. smallest archived explicit array); all AGL(1, F_5)-invariant with 5 constant rows
+  - Prior best beaten: Live ca-tools table (chrispbsmolen/ca-tools table/ca_frame.csv, HEAD 7b343b60, 2026-12-13), which carries over the Colbourn table values: CAN(4,k,5) ≤ 2245 for k≤31, ≤ 2865 for 46≤k≤49 (Torres-Jimenez… ([GitHub ca-tools](https://github.com/chrispbsmolen/ca-tools), [raw.githubusercontent.](https://raw.githubusercontent.com/chrispbsmolen/ca-tools/main/table/ca_frame.csv), [math.nist.gov](https://math.nist.gov/coveringarrays/ipof/tables/table.4.5.html))
 - **[`166` — Five New High-Distance (d_perp in {9, 11}) Quaternary Hermitian Self-Orthogonal Codes Improving Open CRSS Stabilizer Bounds](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.1.0)** · `2026-12-13T13:51:34Z` — DOI [`10.5281/zenodo.25156258`](https://doi.org/10.5281/zenodo.25156258) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/166-record-hso-crss-codes-wave4/SHA256SUMS.ots)
   - 5 explicit HSO GF(4) codes ([[57,13,11]]_2, [[96,54,9]]_2 isolated, [[101,57,9]]_2, [[107,63,9]]_2, [[121,75,9]]_2): 8 net-new open codetables.de + Girard-2026 + Lu-2026 entries improved
   - Prior best beaten: Grassl codetables.de (fetched live per entry): [[57,13,10]], [[58,13,10]], [[59,13,10]], [[96,54,8]], [[96,53,8]], [[101,57,8]], [[107,63,8]], [[121,75,8]]. Upper bounds are 16, 16, 17, 14, 14, 14, 14… ([codetables.de](https://codetables.de/QECC/QECC.php?q=4&n=57&k=13), [codetables.de](https://codetables.de/QECC/QECC.php?q=4&n=96&k=54), [codetables.de](https://codetables.de/QECC/QECC.php?q=4&n=101&k=57))
