@@ -787,6 +787,15 @@
       "page": null
     },
     {
+      "id": "binary-covering-codes-radius4",
+      "title": "Binary linear covering codes of covering radius 4 with codimension 27 and 31 (upper bounds on ℓ_2(r, 4) = s_2(r − 1, 3))",
+      "kind": "code",
+      "intro": "The [19, 8, 3]_2 code C_OK2 of covering radius 4 (Östergård and Kaikkonen, Discrete Math. 178 (1998), Table 2) admits a (4, 2)-partition of its 19 columns into 16 = 2^4 subsets: every vector of F_2^11, zero included, is a sum of two, three or four columns from distinct subsets. Construction QM_1^4 (q^m-concatenating construction; Davydov and Drozhzhina-Labinskaya 1994, Theorem 5.1; Davydov, Marcugini and Pambianco, arXiv:2511.02542, Theorem 8.1) then lifts it to explicit binary parity-check matrices: a 31 × 670 matrix of a [670, 639, 3]_2 code and a 27 × 334 matrix of a [334, 307, 3]_2 code, both of covering radius 4 (every syndrome is a sum of at most four columns), so ℓ_2(31, 4) = s_2(30, 3) ≤ 670 and ℓ_2(27, 4) = s_2(26, 3) ≤ 334. The best published value we found for r = 31 is 690, from Davydov, Marcugini and Pambianco (arXiv:2511.02542, Theorem 9.2; IEEE Trans. Inf. Theory 2026), who used C_OK2 only as a (4, 1) object with 19 subsets; it improved the bound 701 of Davydov and Drozhzhina-Labinskaya (IEEE Trans. Inf. Theory 40(4), 1994). The r = 27 code and the further QM_2^4 / QM_3^4 lifts stated in the release (r = 35, 39, 43, 47 and r = 4t + 3 ≥ 51) are listed with the r = 31 code, not counted separately: their published baselines (the 1994 tables) were not read. Not claimed optimal. Length n = number of columns (lower is better).",
+      "release": "finite-geometry-records",
+      "doi": "10.5281/zenodo.25157958",
+      "page": null
+    },
+    {
       "id": "subspace-codes-a2-8-4-4",
       "title": "Binary constant-dimension subspace code A_2(8, 4; 4)",
       "kind": "code",
@@ -20646,6 +20655,47 @@
         "by": "Davydov & Drozhzhina-Labinskaya 1994, as listed in arXiv:2609.16078 v2",
         "note": "best known for r = 27, R = 3",
         "src": "https://arxiv.org/abs/2609.16078"
+      }
+    },
+    {
+      "id": "binary-covering-code-r31-R4-n670",
+      "kind": "covering-code",
+      "family": "binary-covering-codes-radius4",
+      "release": "finite-geometry-records",
+      "subdir": "releases/174-record-binary-covering-codes-radius4",
+      "commit": "2dfc7fdafc0d21463b82caee0c78a5acb9cbff3f",
+      "target": "Shortest binary linear covering code with codimension r = 31 and covering radius R = 4, ℓ_2(31, 4) = s_2(30, 3)",
+      "ours": "[670, 639, 3]_2 code, covering radius 4",
+      "points": [
+        "[670, 639, 3]_2 code with covering radius 4: rank 31, all 2,147,483,648 syndromes covered by at most four columns · from Construction QM_1^4 with m = 5 over GF(32) on C_OK2 and its 16-subset (4, 2)-partition (n = 2^5 · 21 − 2) · file releases/174-record-binary-covering-codes-radius4/codes/r31_n670_H.txt · covering density ≈ 3.89826 (was 4.38535)",
+        "[19, 8, 3]_2 code C_OK2 with covering radius 4 and ℓ = 2: (4, 2)-partition into 16 subsets · files releases/174-record-binary-covering-codes-radius4/codes/r11_n19_H_OK2.txt and releases/174-record-binary-covering-codes-radius4/codes/r11_n19_partition_4_2_p16.json",
+        "[334, 307, 3]_2 code with covering radius 4 (m = 4 over GF(16)): rank 27, all 134,217,728 syndromes covered by at most four columns, ℓ_2(27, 4) ≤ 334 · file releases/174-record-binary-covering-codes-radius4/codes/r27_n334_H.txt · published baseline for r = 27 not read, not counted separately",
+        "further lifts stated in the release, not verified here and not counted: QM_2^4 at r = 35, 39, 43, 47 (n = 1341, 2685, 5373, 10749) and QM_3^4 family ℓ_2(r, 4) ≤ 335 · 2^((r − 27)/4) − 1 for r = 4t + 3 ≥ 51"
+      ],
+      "compared_with": [
+        {
+          "text": "Davydov, Marcugini, Pambianco, New upper bounds for binary linear covering codes, arXiv:2511.02542 (2025; IEEE Trans. Inf. Theory 2026), Theorem 9.2: [690, 659, 3]_2 code, ℓ_2(31, 4) ≤ 690 (Construction QM_4^4, C_OK2 used as a (4, 1) code with p(H_OK2, 1) ≤ 19), improving 701 of Davydov and Drozhzhina-Labinskaya, IEEE Trans. Inf. Theory 40(4) (1994)",
+          "source": "https://arxiv.org/abs/2511.02542",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "670 is 20 below the published upper bound 690 (and 31 below the 1994 bound 701); ℓ_2(31, 4) = s_2(30, 3) ≤ 670. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written from the definitions, sharing no code with the release) run on releases/174-record-binary-covering-codes-radius4/codes at commit 2dfc7fd (= tag v1.2.0 of finite-geometry-records): codes/r11_n19_H_OK2.txt is [I_11 | M_OK2] with M_OK2 = [4EA, 771, 6, 86, 1CD, 3B4, 17E, 7AB], identical to Theorem 8.3 of arXiv:2511.02542; rank 11, distinct nonzero columns, weight-3 dependency (d = 3); 1,067 syndromes need four columns, none more (R = 4). The 16 subsets in codes/r11_n19_partition_4_2_p16.json cover all 19 columns once, and all 2,048 vectors of F_2^11 (zero included) are sums of 2, 3 or 4 columns from pairwise distinct subsets. codes/r31_n670_H.txt and codes/r27_n334_H.txt: 670 and 334 distinct nonzero columns, GF(2) rank 31 and 27, weight-3 dependencies (d = 3); exhaustive check over all 2,147,483,648 and 134,217,728 syndromes (sumset of the 211,882 and 52,938 sums of at most two columns, compiled bitmap sweep): none needs more than four columns; V_3(n) = 50,127,726 < 2^31 and 6,210,230 < 2^27, so R = 4 exactly; negative control (first 300 columns of the r = 27 matrix) leaves 24,638,556 syndromes uncovered. The QM_1^4 matrices were not rebuilt from the construction; the files themselves were checked. SHA256SUMS in releases/174-record-binary-covering-codes-radius4 matched for all 9 data and doc files fetched (verifier scripts, LICENSE and CITATION.cff not fetched). Zenodo DOI 10.5281/zenodo.25157958 checked (VerifyHash, version 1.2.0, 2026-12-13, same title, linked to the finite-geometry-records v1.2.0 GitHub release). arXiv:2511.02542 read: Theorem 9.2 gives a [690, 659, 3]_2 4 code, ℓ_2(31, 4) ≤ 690, decreasing the known bound 701 by 11, via Construction QM_4^4 with C_OK2 as a [19, 8, 3]_2 4, 1 code, p(H_OK2, 1) ≤ 19; a web search found nothing shorter for r = 31. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25157958",
+      "headline": {
+        "metric": "columns",
+        "higher": false,
+        "before": 690,
+        "after": 670,
+        "by": "Davydov, Marcugini & Pambianco, arXiv:2511.02542 (IEEE Trans. Inf. Theory 2026), Theorem 9.2",
+        "note": "best known for r = 31, R = 4",
+        "src": "https://arxiv.org/abs/2511.02542"
       }
     },
     {
