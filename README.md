@@ -2,10 +2,10 @@
 
 Everything [VerifyHash](https://verifyhash.com/research/) has published (addition chains and Boolean circuits), with who holds the best result we know of for each one.
 
-- **513 best known by VerifyHash**, of which **240 beat a published result**: 30 addition chains where ours is the entry listed at [additionchains.com](https://additionchains.com/LargeChains.html) and we know of nothing shorter, and 210 circuit targets where no published circuit we found is better on gates and depth together.
+- **517 best known by VerifyHash**, of which **244 beat a published result**: 30 addition chains where ours is the entry listed at [additionchains.com](https://additionchains.com/LargeChains.html) and we know of nothing shorter, 4 addition chains for exponents not listed there that are shorter than the published chain we compared with, and 210 circuit targets where no published circuit we found is better on gates and depth together.
   The other **273 are first published**: circuits with no comparable published circuit we could find, so ours is the best known until an earlier or better one turns up.
-- **31 held by others**: Neill Clift (26), Brian Smith (2), Murat Cenk and Ferruh Özbudak (2), Milad Nasr (1). That is 15 rows where a shorter chain was listed after ours, 4 where a shorter chain is public elsewhere (an open pull request), and 12 rows at additionchains.com we have no chain for.
-- 46 addition chains and 378 circuit targets in total. Records last updated 2026-12-13.
+- **31 held by others**: Neill Clift (26), Brian Smith (2), Murat Cenk and Ferruh Özbudak (2), Milad Nasr (1). That is 15 rows where a shorter chain was listed after ours, 4 where a shorter chain is public elsewhere (an open pull request), and 12 rows at additionchains.com where we have no chain or only a longer one published elsewhere.
+- 51 addition chains and 378 circuit targets in total. Records last updated 2026-12-13.
 
 The same data drives https://verifyhash.com/research/ (also served as [records.json](https://verifyhash.com/research/records.json)). The result of the daily check is at https://verifyhash.com/research/status.json.
 
@@ -24,7 +24,7 @@ Every result comes with a standalone verifier in its own repository, so you do n
 
 ## Check a chain yourself
 
-Each chain record has a `proof` entry: the repository, the pinned commit, the steps file (`k i j` per line, meaning a[k] = a[i] + a[j], starting from a[0] = 1), the modulus `m` and a `formula` for the exponent: `m-2`, `m-3`, `(m+1)/4`, `(m-3)/4`, `(m+2)/9`, `(m-7)/9`, `(2m+1)/9`, `(m-4)/9`, `t` = (T - 1)/2 where m - 1 = 2^s * T with T odd, or `invK` = K^-1 mod (m - 1). Replay the steps, count i = j as a squaring and anything else as a multiplication, and compare the last value with the formula. The [results page](https://verifyhash.com/research/) does exactly this in your browser, and also accepts a pasted chain (for example the one listed at additionchains.com) to compare it with ours.
+Each chain record has a `proof` entry: the repository, the pinned commit, the steps file (`k i j` per line, meaning a[k] = a[i] + a[j], starting from a[0] = 1), the modulus `m` and a `formula` for the exponent: `m-2`, `m-3`, `(m+1)/4`, `(m-3)/4`, `(m-11)/16`, `(m+2)/9`, `(m-7)/9`, `(2m+1)/9`, `(m-4)/9`, `t` = (T - 1)/2 where m - 1 = 2^s * T with T odd, or `invK` = K^-1 mod (m - 1). Replay the steps, count i = j as a squaring and anything else as a multiplication, and compare the last value with the formula. The [results page](https://verifyhash.com/research/) does exactly this in your browser, and also accepts a pasted chain (for example the one listed at additionchains.com) to compare it with ours.
 
 ## How it is kept up to date
 
@@ -37,11 +37,11 @@ Try the check on a saved copy of the page: `VH_AC_FILE=page.html python3 check.p
 
 ## Counting rules
 
-- Held by VerifyHash: chains whose listed entry at additionchains.com is ours; circuits with at least one point (gates and depth together) that no published circuit we found beats.
+- Held by VerifyHash: chains whose listed entry at additionchains.com is ours; chains for exponents not listed there that are shorter than every published chain we found (e.g. mmcloughlin/addchain output shipped in libraries); circuits with at least one point (gates and depth together) that no published circuit we found beats.
 - First published: no comparable published circuit found, so ours is the best known; counted in the best-known total and shown separately from results that beat a published one.
 - The daily check covers additionchains.com. A change is shown as 'being verified' until we re-run the verifier; only then is this file updated.
 - We can be wrong: a better result may exist that we did not find, and our own counts can contain mistakes. Held means best we know of on the date shown. Corrections: https://github.com/verifyhash/records/issues or research@verifyhash.com.
-- Others only: rows listed at additionchains.com that we track but have no chain for, and circuit targets we audited where a published circuit is the best known and we have published none. Shown for completeness, not counted as ours.
+- Others only: rows listed at additionchains.com that we track but have no chain for (or only a longer chain published outside that list), and circuit targets we audited where a published circuit is the best known and we have published none. Shown for completeness, not counted as ours.
 - Public elsewhere: a shorter chain we found published outside additionchains.com (e.g. an open pull request). Our chain may still be the listed one there; the row names the holder of the shorter chain and is not counted as ours.
 - Linear codes: held by VerifyHash when our minimum distance d is higher than the lower bound listed at codetables.de (Markus Grassl) and than every other published code with the same length, dimension and field that we found. Codes that only match a published code are not counted.
 - Complete caps: held by VerifyHash when our explicit complete cap in PG(N, q) is smaller than every published complete cap we found for the same space, which lowers the upper bound on t_2(N, q). Caps that only match a published size are not counted.
@@ -179,13 +179,24 @@ Inverse S-boxes x^(1/α) for Poseidon-style hashes, plus Stark252 and secq256k1.
 | Stark252 Fp | inversion p − 2 | 262 = 250S + 12M | addchain 269 | **Neill Clift (Crouton + Codex)**: 261 = 250S + 11M · [Proof: Neill Clift](https://additionchains.com/LargeChains/ParameterChains/stark252-fp-inv-261.txt) |
 | secq256k1 Fp | square-root helper (t − 1)/2 | 280 = 248S + 32M | addchain 285 | **Neill Clift (our prefix + Codex)**: 275 = 245S + 30M · [Proof: Neill Clift](https://additionchains.com/LargeChains/ParameterChains/secq256k1-fp-sqrt-275.txt) |
 
+## SM2, NIST P-192 / P-224 / P-521 and BLS12-381 (p − 11)/16
+
+Scalar inversion modulo the group order for SM2 (sm2p256v1), NIST P-192, P-224 and P-521, and the BLS12-381 Fp exponent (p − 11)/16 used by RFC 9380 sqrt_ratio / hash-to-G2. None of these four SM2, P-192, P-224 and (p − 11)/16 exponents is listed at additionchains.com; they are compared with mmcloughlin/addchain v0.4.0 and the libraries that ship its chains. [GitHub](https://github.com/verifyhash/ecc-addition-chains-sm2-nist-bls381) · [doi:10.5281/zenodo.25151653](https://doi.org/10.5281/zenodo.25151653)
+
+| Field | Computes | Our chain | Compared with | Holder |
+|---|---|---|---|---|
+| BLS12-381 Fp | (p − 11)/16 (RFC 9380 sqrt_ratio) | 440 = 376S + 64M | addchain v0.4.0 446 = 372S + 74M (Botan) | **VerifyHash**: 446 → 440 steps: 1.3% fewer, 1.01× (vs [addchain v0.4.0 (shipped in Botan)](https://github.com/mmcloughlin/addchain), Botan pow_p_minus_11_over_16 = 372S + 74M) · [Proof: VerifyHash](https://github.com/verifyhash/ecc-addition-chains-sm2-nist-bls381/tree/2d78e9c91fb96636a315b1435fefc0c5f15af010) · [DOI](https://doi.org/10.5281/zenodo.25151653) |
+| SM2 scalar | inversion n − 2 | 290 = 255S + 35M | addchain v0.4.0 294 = 253S + 41M (emmansun/gmsm) | **VerifyHash**: 294 → 290 steps: 1.4% fewer, 1.01× (vs [addchain v0.4.0 (shipped in gmsm)](https://github.com/mmcloughlin/addchain), emmansun/gmsm P256OrdInverse = 253S + 41M) · [Proof: VerifyHash](https://github.com/verifyhash/ecc-addition-chains-sm2-nist-bls381/tree/2d78e9c91fb96636a315b1435fefc0c5f15af010) · [DOI](https://doi.org/10.5281/zenodo.25151653) |
+| NIST P-192 scalar | inversion n − 2 | 219 = 191S + 28M | addchain v0.4.0 221 = 188S + 33M | **VerifyHash**: 221 → 219 steps: 0.90% fewer, 1.01× (vs [addchain v0.4.0](https://github.com/mmcloughlin/addchain), as reported in the release) · [Proof: VerifyHash](https://github.com/verifyhash/ecc-addition-chains-sm2-nist-bls381/tree/2d78e9c91fb96636a315b1435fefc0c5f15af010) · [DOI](https://doi.org/10.5281/zenodo.25151653) |
+| NIST P-224 scalar | inversion n − 2 | 252 = 222S + 30M | addchain v0.4.0 255 = 221S + 34M | **VerifyHash**: 255 → 252 steps: 1.2% fewer, 1.01× (vs [addchain v0.4.0](https://github.com/mmcloughlin/addchain), as reported in the release) · [Proof: VerifyHash](https://github.com/verifyhash/ecc-addition-chains-sm2-nist-bls381/tree/2d78e9c91fb96636a315b1435fefc0c5f15af010) · [DOI](https://doi.org/10.5281/zenodo.25151653) |
+| NIST P-521 scalar | inversion n − 2 | 565 = 517S + 48M | addchain v0.4.0 583 = 516S + 67M · Brian Smith 563 = 516S + 47M (listed at additionchains.com, shorter than ours) | **Brian Smith**: 563 = 516S + 47M · [Proof: Brian Smith](https://additionchains.com/p521-scalar-inverse-563.txt) |
+
 ## Held by others, no chain from us
 
 Rows at additionchains.com where we have not published a chain. Shown so the list of who holds what is complete.
 
 | Field | Computes | Our chain | Compared with | Holder |
 |---|---|---|---|---|
-| NIST P-521 scalar | inversion n − 2 | — | — | **Brian Smith**: 563 = 516S + 47M · [Proof: Brian Smith](https://additionchains.com/p521-scalar-inverse-563.txt) |
 | secp256k1 field | p − 3 = 2^256 − 2^32 − 980 | — | — | **Neill Clift**: 268 = 255S + 13M · [Proof: Neill Clift](https://additionchains.com/LargeChains/secp256k1_field_inverse_268.txt) |
 | NIST P-192 field | inversion p − 2 | — | — | **Neill Clift**: 202 = 191S + 11M · [Proof: Neill Clift](https://additionchains.com/LargeChains/P-192_field_inverse_202.txt) |
 | M-221 field | inversion p − 2 (230 is optimal) | — | — | **Neill Clift**: 230 = 220S + 10M · [Proof: Neill Clift](https://additionchains.com/LargeChains/M-221_field_inverse_230.txt) |
