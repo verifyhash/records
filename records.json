@@ -752,6 +752,15 @@
       "page": null
     },
     {
+      "id": "hso-gf49-septenary-qecc-wave2",
+      "title": "GF(49)-linear Hermitian self-orthogonal codes and pure septenary stabilizer codes [[n, k, d]]_7 (second release)",
+      "kind": "code",
+      "intro": "Second release of linear [n, r]_49 codes C over GF(49) = GF(7)[ω]/(ω^2 + 6ω + 3) that are Hermitian self-orthogonal for the involution x ↦ x^7 (C ⊆ C^⊥H: G·G^(7)T = 0); the first release is listed under 'GF(49)-linear Hermitian self-orthogonal codes and pure septenary stabilizer codes [[n, k, d]]_7'. The codes are given as explicit r × n generator matrices in quasi-cyclic form with no border coordinates: a 3-quasi-cyclic [15, 5]_49 code (m = 5) and a 2-quasi-cyclic [20, 9]_49 code (m = 10). By the Hermitian construction of Ashikhmin–Knill and Ketkar–Klappenecker–Kumar–Sarvepalli each yields a pure septenary (q = 7) stabilizer code [[n, n − 2r, d]]_7 with d = d(C^⊥H): [[15, 5, 6]]_7 and [[20, 2, 9]]_7. Hermitian self-orthogonality, rank, quasi-cyclic invariance and the exact Hermitian dual distance (no d − 1 columns of G linearly dependent, plus a weight-d witness in C^⊥H) were checked independently by exhaustive search. Compared with the q = 49 ([[n, k]]_7 over GF(7^2)) quantum-code bounds in Markus Grassl's codetables.de (per-cell pages last changed 10.06.2024) and with M. Grassl and M. Rötteler, Quantum MDS codes over small fields, ISIT 2015 (arXiv:1502.05267), whose septenary distance-6 quantum MDS codes do not include length 15. Each of the 2 raises the codetables.de lower bound by one; [[15, 5, 6]]_7 meets the quantum Singleton bound n − k = 2(d − 1) and the codetables.de upper bound 6, so it is a quantum MDS code and that entry is closed (its [15, 5]_49 code is itself MDS, [15, 5, 11]_49). [[20, 2, 9]]_7 is not claimed optimal (upper bound 10). By lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] it also gives [[21, 2, 9]]_7, one above the listed lower bound 8; this follows directly and is listed with its parent code, not counted separately. No cell overlaps the first release. The release is in releases/188-record-septenary-quantum-gf49-qmds-wave2 of the coding-theory-records repository. Length n · dimension k · minimum distance d (higher d is better).",
+      "release": "coding-theory-records",
+      "doi": "10.5281/zenodo.25168035",
+      "page": null
+    },
+    {
       "id": "linear-codes-gf2-k20-k21",
       "title": "Binary linear codes over GF(2) of dimension 20 and 21 (206 ≤ n ≤ 228)",
       "kind": "code",
@@ -21542,6 +21551,92 @@
       }
     },
     {
+      "id": "hso-gf49-n15-k5-d6",
+      "kind": "linear-code",
+      "family": "hso-gf49-septenary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/188-record-septenary-quantum-gf49-qmds-wave2",
+      "commit": "625bcefd852f106ba128067e0edfba33495aa5db",
+      "target": "[[15, 5]]_7 septenary stabilizer code from a Hermitian self-orthogonal [15, 5]_49 code",
+      "ours": "[[15, 5, 6]]_7",
+      "points": [
+        "[15, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [15, 10, 6]_49 · pure [[15, 5, 6]]_7",
+        "3-quasi-cyclic, m = 5, no border; the [15, 5]_49 code is itself MDS ([15, 5, 11]_49) · file releases/188-record-septenary-quantum-gf49-qmds-wave2/codes/q7_15_5_d6.json",
+        "quantum MDS (n − k = 2(d − 1) = 10); meets the quantum Singleton bound"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[15, 5]]_7 bounds 5..6",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=15&k=5",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "M. Grassl and M. Rötteler, Quantum MDS codes over small fields, ISIT 2015 (arXiv:1502.05267): septenary d = 6 quantum MDS codes for lengths 10, 11, 12 and 16 to 50 except 17; length 15 not obtained",
+          "source": "https://arxiv.org/abs/1502.05267",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and equals its upper bound 6 (quantum Singleton bound), so the entry is closed: [[15, 5, 6]]_7 is quantum MDS",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in Python from the GF(49) = GF(7)[ω]/(ω^2 + 6ω + 3) definition, with commutativity, distributivity, primitivity of ω (order 48) and the conjugation x ↦ x^7 (an involution sending ω to 1 − ω) checked, sharing no code with the release) run on the 2 generator-matrix files in releases/188-record-septenary-quantum-gf49-qmds-wave2/codes/ at commit 625bcef (= tag v1.6.0), one code at a time: entries in GF(49), n − 2r = k, rank_F49(G) = r, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), invariance of the row space under the simultaneous cyclic shift of the ℓ blocks of length m, the bundled weight-d witness lies in C^⊥H, and the exact Hermitian dual distance by exhaustive rank checks over all sets of d − 1 columns of G (v ∈ C^⊥H of weight w gives a linear dependency among w columns of G via v ↦ v^(7)): all 3,003 five-column subsets of the [15, 5]_49 matrix and all 125,970 eight-column subsets of the [20, 9]_49 matrix have full rank, so with the witnesses d(C^⊥H) = 6 and 9. Control: changing one entry of each matrix breaks self-orthogonality. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so both [[n, n − 2r, d]]_7 codes are pure. All 10 files matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25168035 checked (VerifyHash, version 1.6.0, published 2026-12-13, linked to the coding-theory-records v1.6.0 GitHub release); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) bounds fetched live on 2026-12-13 for [[15, 5]] (5..6, lower bound from a stored [[13, 5, 5]] code extended by 2), [[20, 2]] (8..10) and [[21, 2]] (8..10), footer last change 10.06.2024, matching the release README and PRIOR_ART_PROOF.json; arXiv:1502.05267 (Grassl, Rötteler) PDF text read: for q = 7, d = 6 its quantum MDS codes cover lengths 10, 11, 12 and 16 to 50 except 17, so not 15. The other literature named in the release (arXiv:2106.10180, 2405.15057, 2412.13613, 2501.17010, 2609.09943) was not re-read by us. The lengthening corollary follows from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25168035",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 6 reached (quantum MDS)",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=15&k=5"
+      }
+    },
+    {
+      "id": "hso-gf49-n20-k2-d9",
+      "kind": "linear-code",
+      "family": "hso-gf49-septenary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/188-record-septenary-quantum-gf49-qmds-wave2",
+      "commit": "625bcefd852f106ba128067e0edfba33495aa5db",
+      "target": "[[20, 2]]_7 septenary stabilizer code from a Hermitian self-orthogonal [20, 9]_49 code",
+      "ours": "[[20, 2, 9]]_7",
+      "points": [
+        "[20, 9]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [20, 11, 9]_49 · pure [[20, 2, 9]]_7",
+        "2-quasi-cyclic, m = 10, no border · file releases/188-record-septenary-quantum-gf49-qmds-wave2/codes/q7_20_2_d9.json",
+        "also [[21, 2, 9]]_7 by lengthening (codetables.de 8..10)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[20, 2]]_7 bounds 8..10; [[21, 2]] 8..10",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=20&k=2",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 9 is one above the codetables.de lower bound 8 and below its upper bound 10; not claimed optimal; [[21, 2, 9]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in Python from the GF(49) = GF(7)[ω]/(ω^2 + 6ω + 3) definition, with commutativity, distributivity, primitivity of ω (order 48) and the conjugation x ↦ x^7 (an involution sending ω to 1 − ω) checked, sharing no code with the release) run on the 2 generator-matrix files in releases/188-record-septenary-quantum-gf49-qmds-wave2/codes/ at commit 625bcef (= tag v1.6.0), one code at a time: entries in GF(49), n − 2r = k, rank_F49(G) = r, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), invariance of the row space under the simultaneous cyclic shift of the ℓ blocks of length m, the bundled weight-d witness lies in C^⊥H, and the exact Hermitian dual distance by exhaustive rank checks over all sets of d − 1 columns of G (v ∈ C^⊥H of weight w gives a linear dependency among w columns of G via v ↦ v^(7)): all 3,003 five-column subsets of the [15, 5]_49 matrix and all 125,970 eight-column subsets of the [20, 9]_49 matrix have full rank, so with the witnesses d(C^⊥H) = 6 and 9. Control: changing one entry of each matrix breaks self-orthogonality. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so both [[n, n − 2r, d]]_7 codes are pure. All 10 files matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25168035 checked (VerifyHash, version 1.6.0, published 2026-12-13, linked to the coding-theory-records v1.6.0 GitHub release); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) bounds fetched live on 2026-12-13 for [[15, 5]] (5..6, lower bound from a stored [[13, 5, 5]] code extended by 2), [[20, 2]] (8..10) and [[21, 2]] (8..10), footer last change 10.06.2024, matching the release README and PRIOR_ART_PROOF.json; arXiv:1502.05267 (Grassl, Rötteler) PDF text read: for q = 7, d = 6 its quantum MDS codes cover lengths 10, 11, 12 and 16 to 50 except 17, so not 15. The other literature named in the release (arXiv:2106.10180, 2405.15057, 2412.13613, 2501.17010, 2609.09943) was not re-read by us. The lengthening corollary follows from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25168035",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 8,
+        "after": 9,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 10",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=20&k=2"
+      }
+    },
+    {
       "id": "gf2-n207-k21",
       "kind": "linear-code",
       "family": "linear-codes-gf2-k20-k21",
@@ -29348,6 +29443,12 @@
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-13",
+      "kind": "published",
+      "text": "GF(49)-linear Hermitian self-orthogonal codes, second release: two pure septenary stabilizer codes [[15, 5, 6]]_7 and [[20, 2, 9]]_7, each one above the codetables.de lower bound. [[15, 5, 6]]_7 meets the quantum Singleton bound and closes that entry (quantum MDS, a length not obtained by Grassl and Rötteler, 2015); [[20, 2, 9]]_7 also gives [[21, 2, 9]]_7 by lengthening. Not all claimed optimal.",
+      "link": "/research/#hso-gf49-septenary-qecc-wave2"
+    },
     {
       "date": "2026-12-13",
       "kind": "published",
