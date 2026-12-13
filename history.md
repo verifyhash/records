@@ -4,8 +4,14 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**43 verified release(s) published.**
+**45 verified release(s) published.**
 
+- **[`183` — Twenty-Nine New Best-Known Binary Linear Codes over GF(2) (k = 19, 20, 21; n = 203..231)](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.9.0)** · `2026-12-13T18:48:42Z` — DOI [`10.5281/zenodo.25163860`](https://doi.org/10.5281/zenodo.25163860) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/183-record-binary-linear-codes-gf2-k19-21/SHA256SUMS.ots)
+  - 29 new live codetables.de GF(2) linear code records across k=19..21, n=203..231 (up to +2 gain on [212,19,86]_2), 100% exhaustively verified over all 2^k-1 codewords
+  - Prior best beaten: Live codetables.de lower bounds on 2026-12-13. Samples I fetched: [212,19] is 84–94 (quasi-cyclic subcode), [203,21] is 78–88 (permutation code), and [231,21] is 95–102 (the Goppa code of arXiv:2010.0… ([arXiv:2010.07278](https://arxiv.org/abs/2010.07278), [arXiv:2609.37056](https://arxiv.org/pdf/2609.37056), [arXiv:2612.07889](https://arxiv.org/html/2612.07889))
+- **[`182` — Ten New Best-Known Binary Linear Codes over GF(2) (k = 20, 21; n = 206..228)](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.8.0)** · `2026-12-13T18:45:30Z` — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/182-record-binary-linear-codes-gf2/SHA256SUMS.ots)
+  - 10 new live codetables.de GF(2) linear code records (+1 minimum distance each across k=20,21, n=206..228), 100% exhaustively verified over all 2^k-1 codewords
+  - Prior best beaten: The strongest prior lower bounds are on Grassl's codetables.de as of 2026-12-13: [207,21] LB 80, [211,21] LB 82 (the [240,21,104] Goppa code punctured to [210,21,82], then extended), [227,21] LB 92 (p… ([arXiv:2010.07278](https://arxiv.org/abs/2010.07278), [arXiv:2609.37056](https://arxiv.org/pdf/2609.37056), [arXiv:2612.07889](https://arxiv.org/abs/2612.07889))
 - **[`180` — New Record Septenary Quantum Stabilizer Codes [[n, k, d]]_7 from Explicit GF(49)-Linear Hermitian Self-Orthogonal Codes](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.7.0)** · `2026-12-13T17:31:32Z` — DOI [`10.5281/zenodo.25162018`](https://doi.org/10.5281/zenodo.25162018) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/180-record-septenary-quantum-gf49-hso/SHA256SUMS.ots)
   - 4 explicit GF(49) HSO codes -> 4 pure [[n,k,d]]_7 records (1 quantum MDS UB closure: [[13,3,6]]_7) + 1 corollary = 5 live codetables.de q=7 improvements
   - Prior best beaten: Grassl's codetables.de q=7 tables (snapshot recorded in the bundle; last change 23.05.2024) give lower bounds d=5 for [[13,3]]_7, d=7 for [[21,5]]_7 and [[22,5]]_7, and d=7 for [[33,15]]_7 and [[35,17… ([arXiv:1502.05267](https://arxiv.org/abs/1502.05267), [arXiv:2106.10180](https://arxiv.org/abs/2106.10180), [arXiv:1804.08213](https://arxiv.org/pdf/1804.08213))
