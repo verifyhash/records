@@ -650,6 +650,15 @@
    "page": null
   },
   {
+   "id": "complete-caps-pg3-pg4-wave3",
+   "title": "Smallest complete caps in PG(4, 31) and PG(3, q), q = 73, 103, 107 (upper bounds on t_2(N, q), third release)",
+   "kind": "geometry",
+   "intro": "Third release of explicit complete caps in PG(N, q) (sets of points, no three collinear, such that every other point of the space lies on a secant line); the earlier releases are listed under 'Smallest complete caps in PG(3, q) and PG(4, q)' and its second release. Their sizes are upper bounds on t_2(N, q), the smallest size of a complete cap. Four caps, in PG(4, 31), PG(3, 73), PG(3, 103) and PG(3, 107), are smaller than the randomized-greedy caps in the tables of Bartoli, Davydov, Kreshchuk, Marcugini and Pambianco (arXiv:1610.09656, Tables 2 and 4; Ars Combinatoria 147, 2019), which we found to be the smallest published for these q. Each cap is also the parity-check matrix of a quasi-perfect [n, n − N − 1, 4]_q code with covering radius 2. None is claimed optimal. Size = number of points (lower is better).",
+   "release": "smallest-complete-caps-pg3-pg4-wave3",
+   "doi": "10.5281/zenodo.25144839",
+   "page": null
+  },
+  {
    "id": "binary-covering-codes-r12",
    "title": "Binary linear covering code of covering radius 2 and codimension 12 (upper bound on ℓ_2(12, 2) = s_2(11, 1))",
    "kind": "code",
@@ -17200,6 +17209,158 @@
    }
   },
   {
+   "id": "pg4-q31-complete-cap-694",
+   "kind": "complete-cap",
+   "family": "complete-caps-pg3-pg4-wave3",
+   "release": "smallest-complete-caps-pg3-pg4-wave3",
+   "commit": "d69d07c2b84df5afc20669611caf958dcb0a17ff",
+   "target": "Smallest complete cap t_2(4, 31) in PG(4, 31) (954,305 points)",
+   "ours": "complete 694-cap",
+   "points": [
+    "complete 694-cap in PG(4, 31): no three collinear, all 953,611 other points on a secant · file caps/pg4_q31_k694.txt",
+    "quasi-perfect [694, 689, 4]_31 code, covering radius 2 · covering density 7.560291 (was 7.582109)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bartoli, Davydov, Kreshchuk, Marcugini, Pambianco, arXiv:1610.09656 (2016), Table 4, randomized greedy: t_2(4, 31) ≤ 695; Ars Combinatoria 147 (2019) 87–96",
+     "source": "https://arxiv.org/abs/1610.09656",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "694 is 1 below the published upper bound 695; t_2(4, 31) ≤ 694. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the four cap files at commit d69d07c (= tag v1.0.0), one cap at a time: SHA256SUMS matched (all 10 files OK); size, coordinates in F_q (q prime), canonical normalization and distinctness checked; for every pair of cap points all q − 1 further points of the secant line were enumerated and normalized: none is a cap point (no three collinear) and together they cover all |PG(N, q)| − n points outside the cap (complete); maximum secant multiplicities 23, 20, 23, 23 and mean multiplicities matched caps/index.json. Zenodo DOI 10.5281/zenodo.25144839 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); arXiv:1610.09656 source read: Table 2 (PG(3, q), randomized greedy: q = 73 → 282, q = 103 → 422, q = 107 → 437) and Table 4 (PG(4, q), randomized greedy: q = 31 → 695); the lexicap Tables 1 and 3 are larger (328, 481, 502, 833); arXiv:1706.01941, 1406.5060 and a web search for later tables found nothing smaller. The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25144839",
+   "headline": {
+    "metric": "points",
+    "higher": false,
+    "before": 695,
+    "after": 694,
+    "by": "Bartoli et al., arXiv:1610.09656, Table 4",
+    "note": "randomized greedy",
+    "src": "https://arxiv.org/abs/1610.09656"
+   }
+  },
+  {
+   "id": "pg3-q73-complete-cap-281",
+   "kind": "complete-cap",
+   "family": "complete-caps-pg3-pg4-wave3",
+   "release": "smallest-complete-caps-pg3-pg4-wave3",
+   "commit": "d69d07c2b84df5afc20669611caf958dcb0a17ff",
+   "target": "Smallest complete cap t_2(3, 73) in PG(3, 73) (394,420 points)",
+   "ours": "complete 281-cap",
+   "points": [
+    "complete 281-cap in PG(3, 73): no three collinear, all 394,139 other points on a secant · file caps/pg3_q73_k281.txt",
+    "quasi-perfect [281, 277, 4]_73 code, covering radius 2 · covering density 7.182092 (was 7.233391)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bartoli, Davydov, Kreshchuk, Marcugini, Pambianco, arXiv:1610.09656 (2016), Table 2, randomized greedy: t_2(3, 73) ≤ 282; Ars Combinatoria 147 (2019) 87–96",
+     "source": "https://arxiv.org/abs/1610.09656",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "281 is 1 below the published upper bound 282; t_2(3, 73) ≤ 281. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the four cap files at commit d69d07c (= tag v1.0.0), one cap at a time: SHA256SUMS matched (all 10 files OK); size, coordinates in F_q (q prime), canonical normalization and distinctness checked; for every pair of cap points all q − 1 further points of the secant line were enumerated and normalized: none is a cap point (no three collinear) and together they cover all |PG(N, q)| − n points outside the cap (complete); maximum secant multiplicities 23, 20, 23, 23 and mean multiplicities matched caps/index.json. Zenodo DOI 10.5281/zenodo.25144839 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); arXiv:1610.09656 source read: Table 2 (PG(3, q), randomized greedy: q = 73 → 282, q = 103 → 422, q = 107 → 437) and Table 4 (PG(4, q), randomized greedy: q = 31 → 695); the lexicap Tables 1 and 3 are larger (328, 481, 502, 833); arXiv:1706.01941, 1406.5060 and a web search for later tables found nothing smaller. The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25144839",
+   "headline": {
+    "metric": "points",
+    "higher": false,
+    "before": 282,
+    "after": 281,
+    "by": "Bartoli et al., arXiv:1610.09656, Table 2",
+    "note": "randomized greedy",
+    "src": "https://arxiv.org/abs/1610.09656"
+   }
+  },
+  {
+   "id": "pg3-q103-complete-cap-417",
+   "kind": "complete-cap",
+   "family": "complete-caps-pg3-pg4-wave3",
+   "release": "smallest-complete-caps-pg3-pg4-wave3",
+   "commit": "d69d07c2b84df5afc20669611caf958dcb0a17ff",
+   "target": "Smallest complete cap t_2(3, 103) in PG(3, 103) (1,103,440 points)",
+   "ours": "complete 417-cap",
+   "points": [
+    "complete 417-cap in PG(3, 103): no three collinear, all 1,103,023 other points on a secant · file caps/pg3_q103_k417.txt",
+    "quasi-perfect [417, 413, 4]_103 code, covering radius 2 · covering density 8.018097 (was 8.211760)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bartoli, Davydov, Kreshchuk, Marcugini, Pambianco, arXiv:1610.09656 (2016), Table 2, randomized greedy: t_2(3, 103) ≤ 422; Ars Combinatoria 147 (2019) 87–96",
+     "source": "https://arxiv.org/abs/1610.09656",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "417 is 5 below the published upper bound 422; t_2(3, 103) ≤ 417. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the four cap files at commit d69d07c (= tag v1.0.0), one cap at a time: SHA256SUMS matched (all 10 files OK); size, coordinates in F_q (q prime), canonical normalization and distinctness checked; for every pair of cap points all q − 1 further points of the secant line were enumerated and normalized: none is a cap point (no three collinear) and together they cover all |PG(N, q)| − n points outside the cap (complete); maximum secant multiplicities 23, 20, 23, 23 and mean multiplicities matched caps/index.json. Zenodo DOI 10.5281/zenodo.25144839 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); arXiv:1610.09656 source read: Table 2 (PG(3, q), randomized greedy: q = 73 → 282, q = 103 → 422, q = 107 → 437) and Table 4 (PG(4, q), randomized greedy: q = 31 → 695); the lexicap Tables 1 and 3 are larger (328, 481, 502, 833); arXiv:1706.01941, 1406.5060 and a web search for later tables found nothing smaller. The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25144839",
+   "headline": {
+    "metric": "points",
+    "higher": false,
+    "before": 422,
+    "after": 417,
+    "by": "Bartoli et al., arXiv:1610.09656, Table 2",
+    "note": "randomized greedy",
+    "src": "https://arxiv.org/abs/1610.09656"
+   }
+  },
+  {
+   "id": "pg3-q107-complete-cap-435",
+   "kind": "complete-cap",
+   "family": "complete-caps-pg3-pg4-wave3",
+   "release": "smallest-complete-caps-pg3-pg4-wave3",
+   "commit": "d69d07c2b84df5afc20669611caf958dcb0a17ff",
+   "target": "Smallest complete cap t_2(3, 107) in PG(3, 107) (1,236,600 points)",
+   "ours": "complete 435-cap",
+   "points": [
+    "complete 435-cap in PG(3, 107): no three collinear, all 1,236,165 other points on a secant · file caps/pg3_q107_k435.txt",
+    "quasi-perfect [435, 431, 4]_107 code, covering radius 2 · covering density 8.091788 (was 8.166451)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bartoli, Davydov, Kreshchuk, Marcugini, Pambianco, arXiv:1610.09656 (2016), Table 2, randomized greedy: t_2(3, 107) ≤ 437; Ars Combinatoria 147 (2019) 87–96",
+     "source": "https://arxiv.org/abs/1610.09656",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "435 is 2 below the published upper bound 437; t_2(3, 107) ≤ 435. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the four cap files at commit d69d07c (= tag v1.0.0), one cap at a time: SHA256SUMS matched (all 10 files OK); size, coordinates in F_q (q prime), canonical normalization and distinctness checked; for every pair of cap points all q − 1 further points of the secant line were enumerated and normalized: none is a cap point (no three collinear) and together they cover all |PG(N, q)| − n points outside the cap (complete); maximum secant multiplicities 23, 20, 23, 23 and mean multiplicities matched caps/index.json. Zenodo DOI 10.5281/zenodo.25144839 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); arXiv:1610.09656 source read: Table 2 (PG(3, q), randomized greedy: q = 73 → 282, q = 103 → 422, q = 107 → 437) and Table 4 (PG(4, q), randomized greedy: q = 31 → 695); the lexicap Tables 1 and 3 are larger (328, 481, 502, 833); arXiv:1706.01941, 1406.5060 and a web search for later tables found nothing smaller. The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25144839",
+   "headline": {
+    "metric": "points",
+    "higher": false,
+    "before": 437,
+    "after": 435,
+    "by": "Bartoli et al., arXiv:1610.09656, Table 2",
+    "note": "randomized greedy",
+    "src": "https://arxiv.org/abs/1610.09656"
+   }
+  },
+  {
    "id": "binary-covering-code-r12-R2-n105",
    "kind": "covering-code",
    "family": "binary-covering-codes-r12",
@@ -18550,6 +18711,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-13",
+   "kind": "published",
+   "text": "Smallest complete caps, third release: explicit complete caps of size 694 in PG(4, 31) and 281, 417 and 435 in PG(3, 73), PG(3, 103) and PG(3, 107), each smaller than the randomized-greedy caps in Bartoli, Davydov, Kreshchuk, Marcugini and Pambianco (arXiv:1610.09656; 695, 282, 422, 437). So t_2(4, 31) ≤ 694, t_2(3, 73) ≤ 281, t_2(3, 103) ≤ 417 and t_2(3, 107) ≤ 435. The cap property and completeness were checked independently over every point of each space.",
+   "link": "/research/#complete-caps-pg3-pg4-wave3"
+  },
   {
    "date": "2026-12-13",
    "kind": "published",
