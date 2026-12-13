@@ -725,6 +725,15 @@
       "page": null
     },
     {
+      "id": "hso-gf64-octonary-qecc",
+      "title": "GF(64)-linear Hermitian self-orthogonal codes and pure octonary stabilizer codes [[n, k, d]]_8",
+      "kind": "code",
+      "intro": "Linear [n, r]_64 codes C over GF(64) = GF(2)[ω]/(ω^6 + ω^4 + ω^3 + ω + 1) that are Hermitian self-orthogonal for the involution x ↦ x^8 (C ⊆ C^⊥H: G·G^(8)T = 0), given as explicit r × n generator matrices: one unstructured [13, 5]_64 code and five (bordered) 2-quasi-cyclic codes (n = 2m + b: two cyclic blocks of odd length m ∈ {7, 9, 15} and b ∈ {0, 1, 2} fixed border coordinates). By the Hermitian construction of Ashikhmin–Knill and Ketkar–Klappenecker–Kumar–Sarvepalli each yields a pure octonary (q = 8) stabilizer code [[n, n − 2r, d]]_8 with d = d(C^⊥H): [[13, 3, 6]]_8, [[14, 2, 7]]_8, [[15, 5, 6]]_8, [[19, 3, 8]]_8, [[20, 4, 8]]_8 and [[31, 13, 8]]_8. Hermitian self-orthogonality, rank and the exact Hermitian dual distance (no d − 1 columns of G linearly dependent, some d columns dependent) were checked independently by exhaustive search. Compared with the q = 64 ([[n, k]]_8 over GF(8^2)) quantum-code bounds in Markus Grassl's codetables.de (tables last changed 23.05.2024) and with M. Grassl and M. Rötteler, Quantum MDS codes over small fields, ISIT 2015 (arXiv:1502.05267). Each of the 6 raises the codetables.de lower bound by one; [[13, 3, 6]]_8, [[14, 2, 7]]_8 and [[15, 5, 6]]_8 meet the quantum Singleton bound n − k = 2(d − 1) and the codetables.de upper bound, so they are quantum MDS codes and those entries are closed. The others are not claimed optimal. By lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] the [[19, 3, 8]]_8 code also gives [[20, 3, 8]]_8 (equally, by the subcode rule, from [[20, 4, 8]]_8), one above the listed lower bound 7; it is listed with its parent code, not counted separately. The release is in releases/181-record-octonary-quantum-gf64-hso of the coding-theory-records repository. Length n · dimension k · minimum distance d (higher d is better).",
+      "release": "coding-theory-records",
+      "doi": "10.5281/zenodo.25167344",
+      "page": null
+    },
+    {
       "id": "linear-codes-gf2-k20-k21",
       "title": "Binary linear codes over GF(2) of dimension 20 and 21 (206 ≤ n ≤ 228)",
       "kind": "code",
@@ -20559,6 +20568,262 @@
         "by": "Grassl, codetables.de",
         "note": "upper bound 10",
         "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=35&k=17"
+      }
+    },
+    {
+      "id": "hso-gf64-n13-k3-d6",
+      "kind": "linear-code",
+      "family": "hso-gf64-octonary-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/181-record-octonary-quantum-gf64-hso",
+      "commit": "988819e7d3becc46ceaa61f732fd2ba662cd49d2",
+      "target": "[[13, 3]]_8 octonary stabilizer code from a Hermitian self-orthogonal [13, 5]_64 code",
+      "ours": "[[13, 3, 6]]_8",
+      "points": [
+        "[13, 5]_64 Hermitian self-orthogonal (G·G^(8)T = 0) · Hermitian dual [13, 8, 6]_64 · pure [[13, 3, 6]]_8",
+        "explicit GF(64)-linear code (no quasi-cyclic structure)",
+        "quantum MDS (n − k = 2(d − 1) = 10); meets the quantum Singleton bound"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[13, 3]]_8 bounds 5..6",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=64&n=13&k=3",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "M. Grassl and M. Rötteler, Quantum MDS codes over small fields, ISIT 2015 (arXiv:1502.05267): octonary d = 6 QMDS lengths 13, 15 and 17 not covered (d = 6 constructions only for n = 16 and 18..65) (as stated in the release; not re-read by us)",
+          "source": "https://arxiv.org/abs/1502.05267",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and equals its upper bound 6 (quantum Singleton bound), so the entry is closed: [[13, 3, 6]]_8 is quantum MDS",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in Python from the GF(64) = GF(2)[ω]/(ω^6 + ω^4 + ω^3 + ω + 1) definition, primitivity of ω (order 63) and the conjugation x ↦ x^8 (an involution) checked, sharing no code with the release) run on the 6 generator-matrix files in releases/181-record-octonary-quantum-gf64-hso/codes/ at commit 988819e (= tag v1.3.0), one code at a time: rank_F64(G) = r, no zero columns, G·G^(8)T = 0 (Hermitian self-orthogonal for x ↦ x^8), the bundled weight-d witness lies in C^⊥H, and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(8) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(8)): no d − 1 columns are linearly dependent over GF(64) (all 3,572,223 subsets of at most 7 columns for the [31, 9]_64 code), and the search at depth d finds a dependency of size d for all 6, so d(C^⊥H) = d. Controls: on 200 random small GF(64) matrices the search agreed with brute-force subset ranks, and a copy of the [20, 8]_64 matrix with a duplicated column gives a dependency of size 2. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_8 code is pure. All 15 files matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25167344 checked (VerifyHash Research, version 1.3.0, published 2026-12-13, linked to the coding-theory-records v1.3.0 GitHub release); codetables.de q = 64 ([[n, k]]_8 over GF(8^2)) bounds fetched live on 2026-12-13 for all 6 primary parameters and [[20, 3]] (5..6, 6..7, 5..6, 7..9, 7..9, 7..10, 7..9; table footer last change 23.05.2024) and matched the release README and PRIOR_ART_PROOF.json. The quasi-cyclic invariance was not checked, and the literature named in the release (arXiv:1502.05267, 2106.10180, 1907.04391, 2405.15057, 2412.13613) was not re-read by us; the corollary follows from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25167344",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 6 reached (quantum MDS)",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=64&n=13&k=3"
+      }
+    },
+    {
+      "id": "hso-gf64-n14-k2-d7",
+      "kind": "linear-code",
+      "family": "hso-gf64-octonary-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/181-record-octonary-quantum-gf64-hso",
+      "commit": "988819e7d3becc46ceaa61f732fd2ba662cd49d2",
+      "target": "[[14, 2]]_8 octonary stabilizer code from a Hermitian self-orthogonal [14, 6]_64 code",
+      "ours": "[[14, 2, 7]]_8",
+      "points": [
+        "[14, 6]_64 Hermitian self-orthogonal (G·G^(8)T = 0) · Hermitian dual [14, 8, 7]_64 · pure [[14, 2, 7]]_8",
+        "2-quasi-cyclic, m = 7, no border coordinates",
+        "quantum MDS (n − k = 2(d − 1) = 12); meets the quantum Singleton bound"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[14, 2]]_8 bounds 6..7",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=64&n=14&k=2",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "M. Grassl and M. Rötteler, Quantum MDS codes over small fields, ISIT 2015 (arXiv:1502.05267): octonary d = 7 QMDS codes only for n = 24..65 (as stated in the release; not re-read by us)",
+          "source": "https://arxiv.org/abs/1502.05267",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and equals its upper bound 7 (quantum Singleton bound), so the entry is closed: [[14, 2, 7]]_8 is quantum MDS",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in Python from the GF(64) = GF(2)[ω]/(ω^6 + ω^4 + ω^3 + ω + 1) definition, primitivity of ω (order 63) and the conjugation x ↦ x^8 (an involution) checked, sharing no code with the release) run on the 6 generator-matrix files in releases/181-record-octonary-quantum-gf64-hso/codes/ at commit 988819e (= tag v1.3.0), one code at a time: rank_F64(G) = r, no zero columns, G·G^(8)T = 0 (Hermitian self-orthogonal for x ↦ x^8), the bundled weight-d witness lies in C^⊥H, and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(8) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(8)): no d − 1 columns are linearly dependent over GF(64) (all 3,572,223 subsets of at most 7 columns for the [31, 9]_64 code), and the search at depth d finds a dependency of size d for all 6, so d(C^⊥H) = d. Controls: on 200 random small GF(64) matrices the search agreed with brute-force subset ranks, and a copy of the [20, 8]_64 matrix with a duplicated column gives a dependency of size 2. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_8 code is pure. All 15 files matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25167344 checked (VerifyHash Research, version 1.3.0, published 2026-12-13, linked to the coding-theory-records v1.3.0 GitHub release); codetables.de q = 64 ([[n, k]]_8 over GF(8^2)) bounds fetched live on 2026-12-13 for all 6 primary parameters and [[20, 3]] (5..6, 6..7, 5..6, 7..9, 7..9, 7..10, 7..9; table footer last change 23.05.2024) and matched the release README and PRIOR_ART_PROOF.json. The quasi-cyclic invariance was not checked, and the literature named in the release (arXiv:1502.05267, 2106.10180, 1907.04391, 2405.15057, 2412.13613) was not re-read by us; the corollary follows from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25167344",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 7 reached (quantum MDS)",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=64&n=14&k=2"
+      }
+    },
+    {
+      "id": "hso-gf64-n15-k5-d6",
+      "kind": "linear-code",
+      "family": "hso-gf64-octonary-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/181-record-octonary-quantum-gf64-hso",
+      "commit": "988819e7d3becc46ceaa61f732fd2ba662cd49d2",
+      "target": "[[15, 5]]_8 octonary stabilizer code from a Hermitian self-orthogonal [15, 5]_64 code",
+      "ours": "[[15, 5, 6]]_8",
+      "points": [
+        "[15, 5]_64 Hermitian self-orthogonal (G·G^(8)T = 0) · Hermitian dual [15, 10, 6]_64 · pure [[15, 5, 6]]_8",
+        "bordered 2-quasi-cyclic, m = 7, one border coordinate",
+        "quantum MDS (n − k = 2(d − 1) = 10); meets the quantum Singleton bound"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[15, 5]]_8 bounds 5..6",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=64&n=15&k=5",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "M. Grassl and M. Rötteler, Quantum MDS codes over small fields, ISIT 2015 (arXiv:1502.05267): octonary d = 6 QMDS lengths 13, 15 and 17 not covered (d = 6 constructions only for n = 16 and 18..65) (as stated in the release; not re-read by us)",
+          "source": "https://arxiv.org/abs/1502.05267",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and equals its upper bound 6 (quantum Singleton bound), so the entry is closed: [[15, 5, 6]]_8 is quantum MDS",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in Python from the GF(64) = GF(2)[ω]/(ω^6 + ω^4 + ω^3 + ω + 1) definition, primitivity of ω (order 63) and the conjugation x ↦ x^8 (an involution) checked, sharing no code with the release) run on the 6 generator-matrix files in releases/181-record-octonary-quantum-gf64-hso/codes/ at commit 988819e (= tag v1.3.0), one code at a time: rank_F64(G) = r, no zero columns, G·G^(8)T = 0 (Hermitian self-orthogonal for x ↦ x^8), the bundled weight-d witness lies in C^⊥H, and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(8) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(8)): no d − 1 columns are linearly dependent over GF(64) (all 3,572,223 subsets of at most 7 columns for the [31, 9]_64 code), and the search at depth d finds a dependency of size d for all 6, so d(C^⊥H) = d. Controls: on 200 random small GF(64) matrices the search agreed with brute-force subset ranks, and a copy of the [20, 8]_64 matrix with a duplicated column gives a dependency of size 2. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_8 code is pure. All 15 files matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25167344 checked (VerifyHash Research, version 1.3.0, published 2026-12-13, linked to the coding-theory-records v1.3.0 GitHub release); codetables.de q = 64 ([[n, k]]_8 over GF(8^2)) bounds fetched live on 2026-12-13 for all 6 primary parameters and [[20, 3]] (5..6, 6..7, 5..6, 7..9, 7..9, 7..10, 7..9; table footer last change 23.05.2024) and matched the release README and PRIOR_ART_PROOF.json. The quasi-cyclic invariance was not checked, and the literature named in the release (arXiv:1502.05267, 2106.10180, 1907.04391, 2405.15057, 2412.13613) was not re-read by us; the corollary follows from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25167344",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 6 reached (quantum MDS)",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=64&n=15&k=5"
+      }
+    },
+    {
+      "id": "hso-gf64-n19-k3-d8",
+      "kind": "linear-code",
+      "family": "hso-gf64-octonary-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/181-record-octonary-quantum-gf64-hso",
+      "commit": "988819e7d3becc46ceaa61f732fd2ba662cd49d2",
+      "target": "[[19, 3]]_8 octonary stabilizer code from a Hermitian self-orthogonal [19, 8]_64 code",
+      "ours": "[[19, 3, 8]]_8",
+      "points": [
+        "[19, 8]_64 Hermitian self-orthogonal (G·G^(8)T = 0) · Hermitian dual [19, 11, 8]_64 · pure [[19, 3, 8]]_8",
+        "bordered 2-quasi-cyclic, m = 9, one border coordinate",
+        "by lengthening also [[20, 3, 8]]_8 (codetables.de [[20, 3]]_8 bounds 7..9)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[19, 3]]_8 bounds 7..9; [[20, 3]]_8 bounds 7..9",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=64&n=19&k=3",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 8 is one above the codetables.de lower bound 7 and below its upper bound 9; the lengthening [[20, 3, 8]]_8 (also a subcode of [[20, 4, 8]]_8) is listed here, not counted separately; not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in Python from the GF(64) = GF(2)[ω]/(ω^6 + ω^4 + ω^3 + ω + 1) definition, primitivity of ω (order 63) and the conjugation x ↦ x^8 (an involution) checked, sharing no code with the release) run on the 6 generator-matrix files in releases/181-record-octonary-quantum-gf64-hso/codes/ at commit 988819e (= tag v1.3.0), one code at a time: rank_F64(G) = r, no zero columns, G·G^(8)T = 0 (Hermitian self-orthogonal for x ↦ x^8), the bundled weight-d witness lies in C^⊥H, and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(8) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(8)): no d − 1 columns are linearly dependent over GF(64) (all 3,572,223 subsets of at most 7 columns for the [31, 9]_64 code), and the search at depth d finds a dependency of size d for all 6, so d(C^⊥H) = d. Controls: on 200 random small GF(64) matrices the search agreed with brute-force subset ranks, and a copy of the [20, 8]_64 matrix with a duplicated column gives a dependency of size 2. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_8 code is pure. All 15 files matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25167344 checked (VerifyHash Research, version 1.3.0, published 2026-12-13, linked to the coding-theory-records v1.3.0 GitHub release); codetables.de q = 64 ([[n, k]]_8 over GF(8^2)) bounds fetched live on 2026-12-13 for all 6 primary parameters and [[20, 3]] (5..6, 6..7, 5..6, 7..9, 7..9, 7..10, 7..9; table footer last change 23.05.2024) and matched the release README and PRIOR_ART_PROOF.json. The quasi-cyclic invariance was not checked, and the literature named in the release (arXiv:1502.05267, 2106.10180, 1907.04391, 2405.15057, 2412.13613) was not re-read by us; the corollary follows from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25167344",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 7,
+        "after": 8,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 9",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=64&n=19&k=3"
+      }
+    },
+    {
+      "id": "hso-gf64-n20-k4-d8",
+      "kind": "linear-code",
+      "family": "hso-gf64-octonary-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/181-record-octonary-quantum-gf64-hso",
+      "commit": "988819e7d3becc46ceaa61f732fd2ba662cd49d2",
+      "target": "[[20, 4]]_8 octonary stabilizer code from a Hermitian self-orthogonal [20, 8]_64 code",
+      "ours": "[[20, 4, 8]]_8",
+      "points": [
+        "[20, 8]_64 Hermitian self-orthogonal (G·G^(8)T = 0) · Hermitian dual [20, 12, 8]_64 · pure [[20, 4, 8]]_8",
+        "bordered 2-quasi-cyclic, m = 9, two border coordinates"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[20, 4]]_8 bounds 7..9",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=64&n=20&k=4",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 8 is one above the codetables.de lower bound 7 and below its upper bound 9; not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in Python from the GF(64) = GF(2)[ω]/(ω^6 + ω^4 + ω^3 + ω + 1) definition, primitivity of ω (order 63) and the conjugation x ↦ x^8 (an involution) checked, sharing no code with the release) run on the 6 generator-matrix files in releases/181-record-octonary-quantum-gf64-hso/codes/ at commit 988819e (= tag v1.3.0), one code at a time: rank_F64(G) = r, no zero columns, G·G^(8)T = 0 (Hermitian self-orthogonal for x ↦ x^8), the bundled weight-d witness lies in C^⊥H, and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(8) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(8)): no d − 1 columns are linearly dependent over GF(64) (all 3,572,223 subsets of at most 7 columns for the [31, 9]_64 code), and the search at depth d finds a dependency of size d for all 6, so d(C^⊥H) = d. Controls: on 200 random small GF(64) matrices the search agreed with brute-force subset ranks, and a copy of the [20, 8]_64 matrix with a duplicated column gives a dependency of size 2. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_8 code is pure. All 15 files matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25167344 checked (VerifyHash Research, version 1.3.0, published 2026-12-13, linked to the coding-theory-records v1.3.0 GitHub release); codetables.de q = 64 ([[n, k]]_8 over GF(8^2)) bounds fetched live on 2026-12-13 for all 6 primary parameters and [[20, 3]] (5..6, 6..7, 5..6, 7..9, 7..9, 7..10, 7..9; table footer last change 23.05.2024) and matched the release README and PRIOR_ART_PROOF.json. The quasi-cyclic invariance was not checked, and the literature named in the release (arXiv:1502.05267, 2106.10180, 1907.04391, 2405.15057, 2412.13613) was not re-read by us; the corollary follows from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25167344",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 7,
+        "after": 8,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 9",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=64&n=20&k=4"
+      }
+    },
+    {
+      "id": "hso-gf64-n31-k13-d8",
+      "kind": "linear-code",
+      "family": "hso-gf64-octonary-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/181-record-octonary-quantum-gf64-hso",
+      "commit": "988819e7d3becc46ceaa61f732fd2ba662cd49d2",
+      "target": "[[31, 13]]_8 octonary stabilizer code from a Hermitian self-orthogonal [31, 9]_64 code",
+      "ours": "[[31, 13, 8]]_8",
+      "points": [
+        "[31, 9]_64 Hermitian self-orthogonal (G·G^(8)T = 0) · Hermitian dual [31, 22, 8]_64 · pure [[31, 13, 8]]_8",
+        "bordered 2-quasi-cyclic, m = 15, one border coordinate"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[31, 13]]_8 bounds 7..10",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=64&n=31&k=13",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 8 is one above the codetables.de lower bound 7 and below its upper bound 10; not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in Python from the GF(64) = GF(2)[ω]/(ω^6 + ω^4 + ω^3 + ω + 1) definition, primitivity of ω (order 63) and the conjugation x ↦ x^8 (an involution) checked, sharing no code with the release) run on the 6 generator-matrix files in releases/181-record-octonary-quantum-gf64-hso/codes/ at commit 988819e (= tag v1.3.0), one code at a time: rank_F64(G) = r, no zero columns, G·G^(8)T = 0 (Hermitian self-orthogonal for x ↦ x^8), the bundled weight-d witness lies in C^⊥H, and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(8) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(8)): no d − 1 columns are linearly dependent over GF(64) (all 3,572,223 subsets of at most 7 columns for the [31, 9]_64 code), and the search at depth d finds a dependency of size d for all 6, so d(C^⊥H) = d. Controls: on 200 random small GF(64) matrices the search agreed with brute-force subset ranks, and a copy of the [20, 8]_64 matrix with a duplicated column gives a dependency of size 2. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_8 code is pure. All 15 files matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25167344 checked (VerifyHash Research, version 1.3.0, published 2026-12-13, linked to the coding-theory-records v1.3.0 GitHub release); codetables.de q = 64 ([[n, k]]_8 over GF(8^2)) bounds fetched live on 2026-12-13 for all 6 primary parameters and [[20, 3]] (5..6, 6..7, 5..6, 7..9, 7..9, 7..10, 7..9; table footer last change 23.05.2024) and matched the release README and PRIOR_ART_PROOF.json. The quasi-cyclic invariance was not checked, and the literature named in the release (arXiv:1502.05267, 2106.10180, 1907.04391, 2405.15057, 2412.13613) was not re-read by us; the corollary follows from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25167344",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 7,
+        "after": 8,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 10",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=64&n=31&k=13"
       }
     },
     {
