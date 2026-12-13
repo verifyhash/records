@@ -750,6 +750,15 @@
    "page": null
   },
   {
+   "id": "fmm-6x16x19",
+   "title": "Fast matrix multiplication: <6, 16, 19> with 1152 multiplications (tensor rank)",
+   "kind": "tensor",
+   "intro": "An explicit bilinear (non-commutative) scheme with rational coefficients for multiplying a 6 × 16 matrix by a 16 × 19 matrix with 1152 multiplications, valid over any field of characteristic zero; by the usual symmetries the same count holds for every permutation of the three dimensions. It is the catalogue's 20-product <2, 3, 4> scheme applied to blocks of unequal size (6 = 3 + 3, 16 = 4 + 4 + 4 + 4, 19 = 6 + 6 + 7), giving 12 × <3, 4, 6: 54> + 8 × <3, 4, 7: 63> = 1152; the outer and inner schemes are published in Sedoglavic's catalogue and are credited to their authors there, so only the combination and its exact expansion are new. The best listed value found is 1164 (Catalogue of fast matrix multiplication algorithms, fmm.univ-lille.fr). Upper bound on the tensor rank; not claimed optimal. Rank = number of multiplications (lower is better).",
+   "release": "fmm-6x16x19-rank1152",
+   "doi": "10.5281/zenodo.25150104",
+   "page": null
+  },
+  {
    "id": "gf2m-rs",
    "title": "Polynomial-basis binary-field multipliers: GF(2^8)/0x11D (Reed–Solomon), GF(2^14), GF(2^15), GF(2^16)",
    "kind": "circuit",
@@ -20869,10 +20878,60 @@
     "modulus_name": "NIST P-384 field prime",
     "formula": "(m+1)/4"
    }
+  },
+  {
+   "id": "fmm-6x16x19-rank1152",
+   "kind": "bilinear-rank",
+   "family": "fmm-6x16x19",
+   "release": "fmm-6x16x19-rank1152",
+   "commit": "d617230b7a2baa54891a77f40290a09326685d94",
+   "target": "Bilinear rank of 6 × 16 by 16 × 19 matrix multiplication <6, 16, 19> (non-commutative, characteristic 0)",
+   "ours": "rank 1152",
+   "points": [
+    "<6, 16, 19>: 1152 multiplications, explicit rational (U, V, W) scheme · file tensors/mm_6x16x19_rank1152.txt · all (6·16)(16·19)(6·19) = 3,326,976 tensor coefficients checked exactly",
+    "construction: <2, 3, 4: 20> with unequal blocks, 12 × <3, 4, 6: 54> + 8 × <3, 4, 7: 63> = 648 + 504 = 1152 (component schemes from Sedoglavic's catalogue)"
+   ],
+   "compared_with": [
+    {
+     "text": "Sedoglavic et al., Catalogue of fast matrix multiplication algorithms: <6 × 16 × 19: 1164>",
+     "source": "https://fmm.univ-lille.fr/6x16x19.html",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "A. Perminov, FastMatrixMultiplication docs/ranks.md: no <6, 16, 19> entry (formats up to 16); the best split or product of its listed ranks we could form gives 1170",
+     "source": "https://github.com/dronperminov/FastMatrixMultiplication/blob/master/docs/ranks.md",
+     "recounted": true,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "12 below the best listed value 1164; an upper bound on the rank built from published component schemes, not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the matrix multiplication tensor definition, sharing no code with the release) run on tensors/mm_6x16x19_rank1152.txt at commit d617230 (= release tag v1.0.0): file SHA-256 matched SHA256SUMS; header 6 16 19 1152 and 1152 product lines; sum_t U_t ⊗ V_t ⊗ W_t expanded in exact rational arithmetic and compared with the <6, 16, 19> matrix multiplication tensor on every nonzero entry and every required entry (0 mismatches); 12 · 54 + 8 · 63 = 1152 recomputed; Zenodo DOI 10.5281/zenodo.25150104 checked (VerifyHash, 2026-12-13, same title); fmm.univ-lille.fr/6x16x19.html read (<6 × 16 × 19: 1164>); Perminov's ranks.md read (no 6x16x19 entry; <3, 4, 6> = 54, <3, 4, 7> = 63, <6, 16, 16> = 972) and all splits and Kronecker products of its listed ranks searched (best 1170). The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25150104",
+   "headline": {
+    "metric": "multiplications",
+    "higher": false,
+    "before": 1164,
+    "after": 1152,
+    "by": "Sedoglavic et al., Catalogue of fast matrix multiplication algorithms",
+    "note": "best listed value",
+    "src": "https://fmm.univ-lille.fr/6x16x19.html"
+   }
   }
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-13",
+   "kind": "published",
+   "text": "Fast matrix multiplication: an explicit bilinear scheme for 6 × 16 by 16 × 19 matrices with 1152 multiplications, 12 fewer than the 1164 listed in Sedoglavic's Catalogue of fast matrix multiplication algorithms. It combines published <2, 3, 4>, <3, 4, 6> and <3, 4, 7> schemes on unequal blocks; all 3,326,976 tensor coefficients were checked exactly. Not claimed optimal.",
+   "link": "/research/#fmm-6x16x19"
+  },
   {
    "date": "2026-12-13",
    "kind": "published",
