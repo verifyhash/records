@@ -17,7 +17,8 @@
   "Linear codes: held by VerifyHash when our minimum distance d is higher than the lower bound listed at codetables.de (Markus Grassl) and than every other published code with the same length, dimension and field that we found. Codes that only match a published code are not counted.",
   "Complete caps: held by VerifyHash when our explicit complete cap in PG(N, q) is smaller than every published complete cap we found for the same space, which lowers the upper bound on t_2(N, q). Caps that only match a published size are not counted.",
   "Covering codes: held by VerifyHash when our explicit binary linear code with covering radius R and codimension r is shorter than every published code with the same r and R that we found, which lowers the upper bound on the length function ℓ_2(r, R). Codes that only match a published length are not counted.",
-  "Large caps: held by VerifyHash when our explicit cap in PG(N, q) is larger than the lower bound on m_2(N, q) in Yves Edel's cap table and than every other published cap we found for the same space. Bounds that follow from it by a published recursive construction are listed with the cap, not counted separately."
+  "Large caps: held by VerifyHash when our explicit cap in PG(N, q) is larger than the lower bound on m_2(N, q) in Yves Edel's cap table and than every other published cap we found for the same space. Bounds that follow from it by a published recursive construction are listed with the cap, not counted separately.",
+  "Covering arrays: held by VerifyHash when our explicit covering array CA(N; t, k, v) has fewer rows than the best upper bound on CAN(t, k, v) in the ca-tools catalogue (which includes Colbourn's covering array tables) and than every other published result we found. Bounds for fewer columns that follow by deleting columns are listed with the array, not counted separately. Arrays that only match a published size are not counted."
  ],
  "families": [
   {
@@ -810,6 +811,15 @@
    "intro": "An explicit bilinear (non-commutative) scheme for multiplying a 5 × 7 matrix by a 7 × 25 matrix with 617 multiplications; all coefficients are integers in {−2, −1, 1, 2} and the scheme was checked exactly over the rationals, so it is valid over any field of characteristic zero; by the usual symmetries the same count holds for every permutation of the three dimensions. It is a restriction of Aviv Orly's published <5, 7, 26> scheme with 637 multiplications (avivorly/matmul-explicit-schemes, r18/5x7x26-r637.json, CC BY 4.0): one column of the second matrix and of the result is set to zero and removed, after which 20 of the 637 products vanish or feed no remaining output and are dropped. The parent scheme and all credit for it belong to its author; only the restricted scheme and its exact check are new. The best listed value found for <5, 7, 25> is 619 (Catalogue of fast matrix multiplication algorithms, fmm.univ-lille.fr). Upper bound on the tensor rank; not claimed optimal. Rank = number of multiplications (lower is better).",
    "release": "fmm-5x7x25-rank617",
    "doi": "10.5281/zenodo.25150838",
+   "page": null
+  },
+  {
+   "id": "covering-arrays-can",
+   "title": "Covering arrays: new upper bounds on CAN(4, k, 4) for 34 ≤ k ≤ 45 and CAN(5, 15, 3)",
+   "kind": "code",
+   "intro": "Nine explicit covering arrays CA(N; t, k, v): N × k arrays over {0, …, v − 1} in which every set of t columns contains every t-tuple of symbols at least once, so CAN(t, k, v) ≤ N. Eight strength-4 quaternary arrays give CAN(4, k, 4) ≤ 1120, 1120, 1120, 1132, 1132, 1156, 1168, 1180, 1180, 1204, 1216, 1240 for k = 34, …, 45, and one strength-5 ternary array gives CAN(5, 15, 3) ≤ 831; bounds for fewer columns follow by deleting columns. Each is 9 to 46 rows below the best value in the ca-tools covering array catalogue (chrispbsmolen/ca-tools, table/ca_frame.csv, generated 2026-12-13), which includes Colbourn's covering array tables and the December 2026 post-optimised entries CA(1218; 4, 42, 4) and CA(1262; 4, 44, 4); CAN(5, 15, 3) ≤ 842 is the CPHF bound of Torres-Jimenez and Izquierdo-Marquez. Every array is invariant under AGL(1, F_v) and contains all v constant rows. The catalogue's lower bounds are 336 for CAN(4, k, 4) and 405 for CAN(5, 15, 3); none of the arrays is claimed optimal. N = number of rows (lower is better).",
+   "release": "record-covering-arrays-can",
+   "doi": "10.5281/zenodo.25151758",
    "page": null
   },
   {
@@ -21441,10 +21451,358 @@
     "note": "best listed value",
     "src": "https://fmm.univ-lille.fr/5x7x25.html"
    }
+  },
+  {
+   "id": "covering-array-ca-1120-4-36-4",
+   "kind": "covering-array",
+   "family": "covering-arrays-can",
+   "release": "record-covering-arrays-can",
+   "commit": "f2ca1cae01ddb10139b17c7f46a0b54e2761d146",
+   "target": "Covering array number CAN(4, 36, 4) (and CAN(4, k, 4) for k = 34, …, 36)",
+   "ours": "CA(1120; 4, 36, 4), 1120 rows",
+   "points": [
+    "CA(1120; 4, 36, 4): 1120 × 36 array over {0, …, 3}, all 58,905 column 4-subsets × 256 tuples = 15,079,680 4-tuples covered · file arrays/CA_1120_4_36_4.txt",
+    "CAN(4, k, 4) ≤ 1120 for k = 34, …, 36 (fewer columns by column deletion) · 4 constant rows, no repeated rows, invariant under AGL(1, F_4)"
+   ],
+   "compared_with": [
+    {
+     "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, generated 2026-12-13): CA(1129; 4, 36, 4), CPHF 3-stage (Izquierdo-Marquez, Torres-Jimenez, Acevedo-Juarez, Avila-George 2018); also the Colbourn table value; lower bound 336",
+     "source": "https://github.com/chrispbsmolen/ca-tools",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "9 rows below the best catalogued bound 1129; an upper bound, not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the covering array definition, sharing no code with the release) run on arrays/CA_1120_4_36_4.txt at commit f2ca1ca (= tag v1.0.0): file SHA-256 matched SHA256SUMS; 1120 rows × 36 columns, symbols in 0..3, no repeated rows, 4 constant rows; every one of the 58,905 4-subsets of columns contains all 256 4-tuples (0 uncovered); row set closed under all maps x ↦ ax + b over F_4. Zenodo DOI 10.5281/zenodo.25151758 checked (2026-12-13, same title, linked to the v1.0.0 release). ca-tools table/ca_frame.csv read via the GitHub API (generated 2026-12-13): minimum N over all t = 4, v = 4 entries with at least 34 columns is 1129; ca-tools open pull requests checked (only #255, t = 4, v = 3). The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25151758",
+   "headline": {
+    "metric": "rows",
+    "higher": false,
+    "before": 1129,
+    "after": 1120,
+    "by": "ca-tools covering array catalogue",
+    "note": "best catalogued upper bound",
+    "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+   }
+  },
+  {
+   "id": "covering-array-ca-1132-4-38-4",
+   "kind": "covering-array",
+   "family": "covering-arrays-can",
+   "release": "record-covering-arrays-can",
+   "commit": "f2ca1cae01ddb10139b17c7f46a0b54e2761d146",
+   "target": "Covering array number CAN(4, 38, 4) (and CAN(4, k, 4) for k = 37, …, 38)",
+   "ours": "CA(1132; 4, 38, 4), 1132 rows",
+   "points": [
+    "CA(1132; 4, 38, 4): 1132 × 38 array over {0, …, 3}, all 73,815 column 4-subsets × 256 tuples = 18,896,640 4-tuples covered · file arrays/CA_1132_4_38_4.txt",
+    "CAN(4, k, 4) ≤ 1132 for k = 37, …, 38 (fewer columns by column deletion) · 4 constant rows, no repeated rows, invariant under AGL(1, F_4)"
+   ],
+   "compared_with": [
+    {
+     "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, generated 2026-12-13): CA(1170; 4, 39, 4), CPHF 3-stage (Izquierdo-Marquez et al. 2018), inherited by k = 37, 38; also the Colbourn table value; lower bound 336",
+     "source": "https://github.com/chrispbsmolen/ca-tools",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "38 rows below the best catalogued bound 1170; an upper bound, not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the covering array definition, sharing no code with the release) run on arrays/CA_1132_4_38_4.txt at commit f2ca1ca (= tag v1.0.0): file SHA-256 matched SHA256SUMS; 1132 rows × 38 columns, symbols in 0..3, no repeated rows, 4 constant rows; every one of the 73,815 4-subsets of columns contains all 256 4-tuples (0 uncovered); row set closed under all maps x ↦ ax + b over F_4. Zenodo DOI 10.5281/zenodo.25151758 checked (2026-12-13, same title, linked to the v1.0.0 release). ca-tools table/ca_frame.csv read via the GitHub API (generated 2026-12-13): minimum N over all t = 4, v = 4 entries with at least 37 columns is 1170; ca-tools open pull requests checked (only #255, t = 4, v = 3). The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25151758",
+   "headline": {
+    "metric": "rows",
+    "higher": false,
+    "before": 1170,
+    "after": 1132,
+    "by": "ca-tools covering array catalogue",
+    "note": "best catalogued upper bound",
+    "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+   }
+  },
+  {
+   "id": "covering-array-ca-1156-4-39-4",
+   "kind": "covering-array",
+   "family": "covering-arrays-can",
+   "release": "record-covering-arrays-can",
+   "commit": "f2ca1cae01ddb10139b17c7f46a0b54e2761d146",
+   "target": "Covering array number CAN(4, 39, 4)",
+   "ours": "CA(1156; 4, 39, 4), 1156 rows",
+   "points": [
+    "CA(1156; 4, 39, 4): 1156 × 39 array over {0, …, 3}, all 82,251 column 4-subsets × 256 tuples = 21,056,256 4-tuples covered · file arrays/CA_1156_4_39_4.txt",
+    "CAN(4, 39, 4) ≤ 1156 (fewer columns by column deletion) · 4 constant rows, no repeated rows, invariant under AGL(1, F_4)"
+   ],
+   "compared_with": [
+    {
+     "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, generated 2026-12-13): CA(1170; 4, 39, 4), CPHF 3-stage (Izquierdo-Marquez et al. 2018); also the Colbourn table value; lower bound 336",
+     "source": "https://github.com/chrispbsmolen/ca-tools",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "14 rows below the best catalogued bound 1170; an upper bound, not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the covering array definition, sharing no code with the release) run on arrays/CA_1156_4_39_4.txt at commit f2ca1ca (= tag v1.0.0): file SHA-256 matched SHA256SUMS; 1156 rows × 39 columns, symbols in 0..3, no repeated rows, 4 constant rows; every one of the 82,251 4-subsets of columns contains all 256 4-tuples (0 uncovered); row set closed under all maps x ↦ ax + b over F_4. Zenodo DOI 10.5281/zenodo.25151758 checked (2026-12-13, same title, linked to the v1.0.0 release). ca-tools table/ca_frame.csv read via the GitHub API (generated 2026-12-13): minimum N over all t = 4, v = 4 entries with at least 39 columns is 1170; ca-tools open pull requests checked (only #255, t = 4, v = 3). The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25151758",
+   "headline": {
+    "metric": "rows",
+    "higher": false,
+    "before": 1170,
+    "after": 1156,
+    "by": "ca-tools covering array catalogue",
+    "note": "best catalogued upper bound",
+    "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+   }
+  },
+  {
+   "id": "covering-array-ca-1168-4-40-4",
+   "kind": "covering-array",
+   "family": "covering-arrays-can",
+   "release": "record-covering-arrays-can",
+   "commit": "f2ca1cae01ddb10139b17c7f46a0b54e2761d146",
+   "target": "Covering array number CAN(4, 40, 4)",
+   "ours": "CA(1168; 4, 40, 4), 1168 rows",
+   "points": [
+    "CA(1168; 4, 40, 4): 1168 × 40 array over {0, …, 3}, all 91,390 column 4-subsets × 256 tuples = 23,395,840 4-tuples covered · file arrays/CA_1168_4_40_4.txt",
+    "CAN(4, 40, 4) ≤ 1168 (fewer columns by column deletion) · 4 constant rows, no repeated rows, invariant under AGL(1, F_4)"
+   ],
+   "compared_with": [
+    {
+     "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, generated 2026-12-13): CA(1198; 4, 40, 4), CPHF 3-stage (Izquierdo-Marquez et al. 2018); also the Colbourn table value; lower bound 336",
+     "source": "https://github.com/chrispbsmolen/ca-tools",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "30 rows below the best catalogued bound 1198; an upper bound, not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the covering array definition, sharing no code with the release) run on arrays/CA_1168_4_40_4.txt at commit f2ca1ca (= tag v1.0.0): file SHA-256 matched SHA256SUMS; 1168 rows × 40 columns, symbols in 0..3, no repeated rows, 4 constant rows; every one of the 91,390 4-subsets of columns contains all 256 4-tuples (0 uncovered); row set closed under all maps x ↦ ax + b over F_4. Zenodo DOI 10.5281/zenodo.25151758 checked (2026-12-13, same title, linked to the v1.0.0 release). ca-tools table/ca_frame.csv read via the GitHub API (generated 2026-12-13): minimum N over all t = 4, v = 4 entries with at least 40 columns is 1198; ca-tools open pull requests checked (only #255, t = 4, v = 3). The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25151758",
+   "headline": {
+    "metric": "rows",
+    "higher": false,
+    "before": 1198,
+    "after": 1168,
+    "by": "ca-tools covering array catalogue",
+    "note": "best catalogued upper bound",
+    "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+   }
+  },
+  {
+   "id": "covering-array-ca-1180-4-42-4",
+   "kind": "covering-array",
+   "family": "covering-arrays-can",
+   "release": "record-covering-arrays-can",
+   "commit": "f2ca1cae01ddb10139b17c7f46a0b54e2761d146",
+   "target": "Covering array number CAN(4, 42, 4) (and CAN(4, k, 4) for k = 41, …, 42)",
+   "ours": "CA(1180; 4, 42, 4), 1180 rows",
+   "points": [
+    "CA(1180; 4, 42, 4): 1180 × 42 array over {0, …, 3}, all 111,930 column 4-subsets × 256 tuples = 28,654,080 4-tuples covered · file arrays/CA_1180_4_42_4.txt",
+    "CAN(4, k, 4) ≤ 1180 for k = 41, …, 42 (fewer columns by column deletion) · 4 constant rows, no repeated rows, invariant under AGL(1, F_4)"
+   ],
+   "compared_with": [
+    {
+     "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, generated 2026-12-13): CA(1218; 4, 42, 4), post-optimisation of CA(1240; 4, 42, 4) (Bai Xundi, entered 2026-12-08), inherited by k = 41; Colbourn table: 1225 (k = 41), 1240 (k = 42); lower bound 336",
+     "source": "https://github.com/chrispbsmolen/ca-tools",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "38 rows below the best catalogued bound 1218 (60 below Colbourn's table); an upper bound, not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the covering array definition, sharing no code with the release) run on arrays/CA_1180_4_42_4.txt at commit f2ca1ca (= tag v1.0.0): file SHA-256 matched SHA256SUMS; 1180 rows × 42 columns, symbols in 0..3, no repeated rows, 4 constant rows; every one of the 111,930 4-subsets of columns contains all 256 4-tuples (0 uncovered); row set closed under all maps x ↦ ax + b over F_4. Zenodo DOI 10.5281/zenodo.25151758 checked (2026-12-13, same title, linked to the v1.0.0 release). ca-tools table/ca_frame.csv read via the GitHub API (generated 2026-12-13): minimum N over all t = 4, v = 4 entries with at least 41 columns is 1218; ca-tools open pull requests checked (only #255, t = 4, v = 3). The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25151758",
+   "headline": {
+    "metric": "rows",
+    "higher": false,
+    "before": 1218,
+    "after": 1180,
+    "by": "ca-tools covering array catalogue",
+    "note": "best catalogued upper bound",
+    "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+   }
+  },
+  {
+   "id": "covering-array-ca-1204-4-43-4",
+   "kind": "covering-array",
+   "family": "covering-arrays-can",
+   "release": "record-covering-arrays-can",
+   "commit": "f2ca1cae01ddb10139b17c7f46a0b54e2761d146",
+   "target": "Covering array number CAN(4, 43, 4)",
+   "ours": "CA(1204; 4, 43, 4), 1204 rows",
+   "points": [
+    "CA(1204; 4, 43, 4): 1204 × 43 array over {0, …, 3}, all 123,410 column 4-subsets × 256 tuples = 31,592,960 4-tuples covered · file arrays/CA_1204_4_43_4.txt",
+    "CAN(4, 43, 4) ≤ 1204 (fewer columns by column deletion) · 4 constant rows, no repeated rows, invariant under AGL(1, F_4)"
+   ],
+   "compared_with": [
+    {
+     "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, generated 2026-12-13): CA(1250; 4, 43, 4), CPHF 3-stage (Izquierdo-Marquez et al. 2018); also the Colbourn table value; lower bound 336",
+     "source": "https://github.com/chrispbsmolen/ca-tools",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "46 rows below the best catalogued bound 1250; an upper bound, not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the covering array definition, sharing no code with the release) run on arrays/CA_1204_4_43_4.txt at commit f2ca1ca (= tag v1.0.0): file SHA-256 matched SHA256SUMS; 1204 rows × 43 columns, symbols in 0..3, no repeated rows, 4 constant rows; every one of the 123,410 4-subsets of columns contains all 256 4-tuples (0 uncovered); row set closed under all maps x ↦ ax + b over F_4. Zenodo DOI 10.5281/zenodo.25151758 checked (2026-12-13, same title, linked to the v1.0.0 release). ca-tools table/ca_frame.csv read via the GitHub API (generated 2026-12-13): minimum N over all t = 4, v = 4 entries with at least 43 columns is 1250; ca-tools open pull requests checked (only #255, t = 4, v = 3). The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25151758",
+   "headline": {
+    "metric": "rows",
+    "higher": false,
+    "before": 1250,
+    "after": 1204,
+    "by": "ca-tools covering array catalogue",
+    "note": "best catalogued upper bound",
+    "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+   }
+  },
+  {
+   "id": "covering-array-ca-1216-4-44-4",
+   "kind": "covering-array",
+   "family": "covering-arrays-can",
+   "release": "record-covering-arrays-can",
+   "commit": "f2ca1cae01ddb10139b17c7f46a0b54e2761d146",
+   "target": "Covering array number CAN(4, 44, 4)",
+   "ours": "CA(1216; 4, 44, 4), 1216 rows",
+   "points": [
+    "CA(1216; 4, 44, 4): 1216 × 44 array over {0, …, 3}, all 135,751 column 4-subsets × 256 tuples = 34,752,256 4-tuples covered · file arrays/CA_1216_4_44_4.txt",
+    "CAN(4, 44, 4) ≤ 1216 (fewer columns by column deletion) · 4 constant rows, no repeated rows, invariant under AGL(1, F_4)"
+   ],
+   "compared_with": [
+    {
+     "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, generated 2026-12-13): CA(1262; 4, 44, 4), aligned CPHF hybrid, patched (vandergalien, entered 2026-12-08); Colbourn table: 1264; lower bound 336",
+     "source": "https://github.com/chrispbsmolen/ca-tools",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "46 rows below the best catalogued bound 1262 (48 below Colbourn's table); an upper bound, not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the covering array definition, sharing no code with the release) run on arrays/CA_1216_4_44_4.txt at commit f2ca1ca (= tag v1.0.0): file SHA-256 matched SHA256SUMS; 1216 rows × 44 columns, symbols in 0..3, no repeated rows, 4 constant rows; every one of the 135,751 4-subsets of columns contains all 256 4-tuples (0 uncovered); row set closed under all maps x ↦ ax + b over F_4. Zenodo DOI 10.5281/zenodo.25151758 checked (2026-12-13, same title, linked to the v1.0.0 release). ca-tools table/ca_frame.csv read via the GitHub API (generated 2026-12-13): minimum N over all t = 4, v = 4 entries with at least 44 columns is 1262; ca-tools open pull requests checked (only #255, t = 4, v = 3). The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25151758",
+   "headline": {
+    "metric": "rows",
+    "higher": false,
+    "before": 1262,
+    "after": 1216,
+    "by": "ca-tools covering array catalogue",
+    "note": "best catalogued upper bound",
+    "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+   }
+  },
+  {
+   "id": "covering-array-ca-1240-4-45-4",
+   "kind": "covering-array",
+   "family": "covering-arrays-can",
+   "release": "record-covering-arrays-can",
+   "commit": "f2ca1cae01ddb10139b17c7f46a0b54e2761d146",
+   "target": "Covering array number CAN(4, 45, 4)",
+   "ours": "CA(1240; 4, 45, 4), 1240 rows",
+   "points": [
+    "CA(1240; 4, 45, 4): 1240 × 45 array over {0, …, 3}, all 148,995 column 4-subsets × 256 tuples = 38,142,720 4-tuples covered · file arrays/CA_1240_4_45_4.txt",
+    "CAN(4, 45, 4) ≤ 1240 (fewer columns by column deletion) · 4 constant rows, no repeated rows, invariant under AGL(1, F_4)"
+   ],
+   "compared_with": [
+    {
+     "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, generated 2026-12-13): CA(1264; 4, 50, 4), CPHF 3-stage (Izquierdo-Marquez et al. 2018), inherited by k = 45; also the Colbourn table value; lower bound 336",
+     "source": "https://github.com/chrispbsmolen/ca-tools",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "24 rows below the best catalogued bound 1264; an upper bound, not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the covering array definition, sharing no code with the release) run on arrays/CA_1240_4_45_4.txt at commit f2ca1ca (= tag v1.0.0): file SHA-256 matched SHA256SUMS; 1240 rows × 45 columns, symbols in 0..3, no repeated rows, 4 constant rows; every one of the 148,995 4-subsets of columns contains all 256 4-tuples (0 uncovered); row set closed under all maps x ↦ ax + b over F_4. Zenodo DOI 10.5281/zenodo.25151758 checked (2026-12-13, same title, linked to the v1.0.0 release). ca-tools table/ca_frame.csv read via the GitHub API (generated 2026-12-13): minimum N over all t = 4, v = 4 entries with at least 45 columns is 1264; ca-tools open pull requests checked (only #255, t = 4, v = 3). The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25151758",
+   "headline": {
+    "metric": "rows",
+    "higher": false,
+    "before": 1264,
+    "after": 1240,
+    "by": "ca-tools covering array catalogue",
+    "note": "best catalogued upper bound",
+    "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+   }
+  },
+  {
+   "id": "covering-array-ca-831-5-15-3",
+   "kind": "covering-array",
+   "family": "covering-arrays-can",
+   "release": "record-covering-arrays-can",
+   "commit": "f2ca1cae01ddb10139b17c7f46a0b54e2761d146",
+   "target": "Covering array number CAN(5, 15, 3)",
+   "ours": "CA(831; 5, 15, 3), 831 rows",
+   "points": [
+    "CA(831; 5, 15, 3): 831 × 15 array over {0, …, 2}, all 3,003 column 5-subsets × 243 tuples = 729,729 5-tuples covered · file arrays/CA_831_5_15_3.txt",
+    "CAN(5, 15, 3) ≤ 831 (fewer columns by column deletion) · 3 constant rows, no repeated rows, invariant under AGL(1, F_3)"
+   ],
+   "compared_with": [
+    {
+     "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, generated 2026-12-13): CPHF 3-stage (Torres-Jimenez, Izquierdo-Marquez, Math. Probl. Eng. 2018, 1860673): CAN(5, 15, 3) ≤ 842; smallest archived explicit array CA(864; 5, 16, 3); lower bound 405",
+     "source": "https://github.com/chrispbsmolen/ca-tools",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "11 rows below the best catalogued bound 842; an upper bound, not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the covering array definition, sharing no code with the release) run on arrays/CA_831_5_15_3.txt at commit f2ca1ca (= tag v1.0.0): file SHA-256 matched SHA256SUMS; 831 rows × 15 columns, symbols in 0..2, no repeated rows, 3 constant rows; every one of the 3,003 5-subsets of columns contains all 243 5-tuples (0 uncovered); row set closed under all maps x ↦ ax + b over F_3. Zenodo DOI 10.5281/zenodo.25151758 checked (2026-12-13, same title, linked to the v1.0.0 release). ca-tools table/ca_frame.csv read via the GitHub API (generated 2026-12-13): minimum N over all t = 5, v = 3 entries with at least 15 columns is 842; ca-tools open pull requests checked (only #255, t = 4, v = 3). The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25151758",
+   "headline": {
+    "metric": "rows",
+    "higher": false,
+    "before": 842,
+    "after": 831,
+    "by": "ca-tools covering array catalogue",
+    "note": "best catalogued upper bound",
+    "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+   }
   }
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-13",
+   "kind": "published",
+   "text": "Covering arrays: nine explicit arrays give 13 new upper bounds, CAN(4, k, 4) ≤ 1120 to 1240 for k = 34, …, 45 (9 to 46 rows below the ca-tools catalogue, which includes Colbourn's tables) and CAN(5, 15, 3) ≤ 831 (was 842). Every array was checked exhaustively on all t-subsets of columns; all are invariant under AGL(1, F_v) with v constant rows. Not claimed optimal.",
+   "link": "/research/#covering-arrays-can"
+  },
   {
    "date": "2026-12-13",
    "kind": "published",
