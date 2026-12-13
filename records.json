@@ -607,6 +607,15 @@
    "page": null
   },
   {
+   "id": "lcd-gf3-gf4-wave5",
+   "title": "Ternary (GF(3), 23 ≤ n ≤ 25) Euclidean and quaternary (GF(4), n = 23) Hermitian LCD codes (fifth release)",
+   "kind": "code",
+   "intro": "Linear [n, k, d]_3 codes over GF(3) that are Euclidean linear complementary dual (LCD: the Gram matrix G·G^T is nonsingular, so C ∩ C^⊥ = 0) and one [n, k, d]_4^H code over GF(4) = GF(2)[w]/(w^2 + w + 1) that is Hermitian LCD (G·conj(G)^T nonsingular), given as explicit systematic k × n generator matrices with no zero columns. Each yields a maximal-entanglement entanglement-assisted quantum code: [[n, k, d; n − k]]_3 from a ternary code and [[n, k, d; n − k]]_2 from the quaternary one. The minimum distance d, the number A_d of minimum-weight codewords and the full weight distribution were checked exhaustively over all q^k codewords. Compared with the bounds on d_3(n, k) in S. Li, M. Shi and H. Liu, Cryptogr. Commun. 16(4) (2024) (arXiv:2206.04936, Table 8 and Corollary), with the bounds on d_4^H(n, k) in M. Araya and M. Harada, Cryptogr. Commun. 16(6) (2024), Table 6, and K. Ishizuka, arXiv:2207.00801, with K. Abdukhalikov, D. Ho and R. M. Shat, arXiv:2609.31300v1 (2026), with E. Karabakla's code_search repository (2025), with J. An, J.-H. Hong, J.-L. Kim and H. Lim, arXiv:2601.20600 (2026), with the EAQECC table of Y. Li, M. F. Ezerman, S. Li, S. Ling and Z. Sun, arXiv:2607.02170 (2026), and with the linear-code bounds in Grassl's codetables.de. All seven codes raise the published lower bound by one. Four settle the exact value: [23, 11, 8]_3 and [24, 12, 8]_3 reach the LCD upper bound 8 proved by Li, Shi and Liu (one below the linear-code bound 9), and [24, 8, 11]_3 and [23, 11, 9]_4^H reach the linear-code upper bound. [24, 11, 8]_3, [25, 10, 10]_3 and [25, 12, 8]_3 are not claimed optimal. The induced [[23, 11, 9; 12]]_2 EAQECC is one above [[23, 11, 8; 12]]_2 in Li, Ezerman, Li, Ling and Sun's Table IV. The release is in releases/170-record-lcd-codes-gf3-gf4-wave5 of the coding-theory-records repository. Length n · dimension k · minimum distance d (higher d is better).",
+   "release": "coding-theory-records",
+   "doi": "10.5281/zenodo.25155891",
+   "page": null
+  },
+  {
    "id": "linear-codes-gf4-k11",
    "title": "Linear error-correcting codes over GF(4) of dimension 11",
    "kind": "code",
@@ -17189,6 +17198,375 @@
    }
   },
   {
+   "id": "lcd3-n23-k11",
+   "kind": "linear-code",
+   "family": "lcd-gf3-gf4-wave5",
+   "release": "coding-theory-records",
+   "subdir": "releases/170-record-lcd-codes-gf3-gf4-wave5",
+   "commit": "e5f4a4c968d010738f1d560fe5ce1c5eff293d47",
+   "target": "[23, 11]_3 Euclidean LCD code over GF(3)",
+   "ours": "[23, 11, 8]_3",
+   "points": [
+    "[23, 11, 8]_3 · A_8 = 308 · Gram rank 11, det(G·G^T) = 1 (Euclidean LCD) · all 177,146 nonzero codewords checked",
+    "maximal-entanglement ternary EAQECC [[23, 11, 8; 12]]_3"
+   ],
+   "compared_with": [
+    {
+     "text": "S. Li, M. Shi and H. Liu, Cryptogr. Commun. 16(4) (2024), arXiv:2206.04936v3, Table 8: d_3(23, 11) = 7–8; their Corollary proves d_3(23, 11) ≤ 8",
+     "source": "https://arxiv.org/abs/2206.04936",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "E. Karabakla, code_search (2025), outputs/code_generation_q3.json: best [23, 11]_3 code found has d = 7",
+     "source": "https://github.com/karabakla/code_search",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [23, 11]_3 linear-code bounds 9..9 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=23&k=11",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 8 is one above the published lower bound 7 and equals the LCD upper bound d_3(23, 11) ≤ 8 proved by Li, Shi and Liu (below the linear-code bound 9), so d_3(23, 11) = 8 (optimal)",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(3)/GF(4) definitions, sharing no code with the release) run on the seven generator-matrix files in releases/170-record-lcd-codes-gf3-gf4-wave5/codes/ at commit e5f4a4c (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Gram matrix (G·G^T over GF(3), G·conj(G)^T over GF(4)) of full rank k with determinant as in codes/index.json, and all q^k messages enumerated; d, A_d and the full weight distribution matched codes/index.json for all seven codes. SHA256SUMS matched (all 15 files OK); Zenodo DOI 10.5281/zenodo.25155891 checked (version 1.0.0, linked to the coding-theory-records v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all seven (q, n, k); arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(23, 11) = 7–8, d_3(24, 8) = 10–11, d_3(24, 11) = 7–9, d_3(24, 12) = 7–8, d_3(25, 10) = 9–11, d_3(25, 12) = 7–9, and its Corollary proves d_3(23, 11) ≤ 8 and d_3(24, 12) ≤ 8; arXiv:2207.00801 (Ishizuka) source read: Table gives d_4^H(23, 11) = 8–9; arXiv:2607.02170 (Li, Ezerman, Li, Ling, Sun) source read: Table IV No. 61 is [[23, 11, 8; 12]]_2; arXiv:2609.31300v1 (Abdukhalikov, Ho, Shat) has no (23, 11) code; E. Karabakla's code_search repository (HEAD 9a61a3c) searched: outputs/code_generation_q3.json has codes at the six ternary (n, k) with d = 7, 9, 7, 7, 8, 7 (each below ours) and its LCD code pools have none; arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14], so none overlaps. The Araya–Harada Table 6 interval is as quoted in the release and cross-checked against Ishizuka's table (Table 6 itself is paywalled and was not read). The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25155891",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 7,
+    "after": 8,
+    "by": "Li, Shi & Liu, Cryptogr. Commun. 2024, Table 8",
+    "note": "optimal: equals the LCD upper bound 8 (Li, Shi & Liu, Corollary)",
+    "src": "https://arxiv.org/abs/2206.04936"
+   }
+  },
+  {
+   "id": "lcd3-n24-k8",
+   "kind": "linear-code",
+   "family": "lcd-gf3-gf4-wave5",
+   "release": "coding-theory-records",
+   "subdir": "releases/170-record-lcd-codes-gf3-gf4-wave5",
+   "commit": "e5f4a4c968d010738f1d560fe5ce1c5eff293d47",
+   "target": "[24, 8]_3 Euclidean LCD code over GF(3)",
+   "ours": "[24, 8, 11]_3",
+   "points": [
+    "[24, 8, 11]_3 · A_11 = 208 · Gram rank 8, det(G·G^T) = 1 (Euclidean LCD) · all 6,560 nonzero codewords checked",
+    "maximal-entanglement ternary EAQECC [[24, 8, 11; 16]]_3"
+   ],
+   "compared_with": [
+    {
+     "text": "S. Li, M. Shi and H. Liu, Cryptogr. Commun. 16(4) (2024), arXiv:2206.04936v3, Table 8: d_3(24, 8) = 10–11",
+     "source": "https://arxiv.org/abs/2206.04936",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "E. Karabakla, code_search (2025), outputs/code_generation_q3.json: best [24, 8]_3 code found has d = 9",
+     "source": "https://github.com/karabakla/code_search",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [24, 8]_3 linear-code bounds 11..11 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=24&k=8",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 11 is one above the published lower bound 10 and equals the linear-code upper bound 11, so d_3(24, 8) = 11 (optimal)",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(3)/GF(4) definitions, sharing no code with the release) run on the seven generator-matrix files in releases/170-record-lcd-codes-gf3-gf4-wave5/codes/ at commit e5f4a4c (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Gram matrix (G·G^T over GF(3), G·conj(G)^T over GF(4)) of full rank k with determinant as in codes/index.json, and all q^k messages enumerated; d, A_d and the full weight distribution matched codes/index.json for all seven codes. SHA256SUMS matched (all 15 files OK); Zenodo DOI 10.5281/zenodo.25155891 checked (version 1.0.0, linked to the coding-theory-records v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all seven (q, n, k); arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(23, 11) = 7–8, d_3(24, 8) = 10–11, d_3(24, 11) = 7–9, d_3(24, 12) = 7–8, d_3(25, 10) = 9–11, d_3(25, 12) = 7–9, and its Corollary proves d_3(23, 11) ≤ 8 and d_3(24, 12) ≤ 8; arXiv:2207.00801 (Ishizuka) source read: Table gives d_4^H(23, 11) = 8–9; arXiv:2607.02170 (Li, Ezerman, Li, Ling, Sun) source read: Table IV No. 61 is [[23, 11, 8; 12]]_2; arXiv:2609.31300v1 (Abdukhalikov, Ho, Shat) has no (23, 11) code; E. Karabakla's code_search repository (HEAD 9a61a3c) searched: outputs/code_generation_q3.json has codes at the six ternary (n, k) with d = 7, 9, 7, 7, 8, 7 (each below ours) and its LCD code pools have none; arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14], so none overlaps. The Araya–Harada Table 6 interval is as quoted in the release and cross-checked against Ishizuka's table (Table 6 itself is paywalled and was not read). The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25155891",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 10,
+    "after": 11,
+    "by": "Li, Shi & Liu, Cryptogr. Commun. 2024, Table 8",
+    "note": "optimal: equals the linear-code upper bound 11",
+    "src": "https://arxiv.org/abs/2206.04936"
+   }
+  },
+  {
+   "id": "lcd3-n24-k11",
+   "kind": "linear-code",
+   "family": "lcd-gf3-gf4-wave5",
+   "release": "coding-theory-records",
+   "subdir": "releases/170-record-lcd-codes-gf3-gf4-wave5",
+   "commit": "e5f4a4c968d010738f1d560fe5ce1c5eff293d47",
+   "target": "[24, 11]_3 Euclidean LCD code over GF(3)",
+   "ours": "[24, 11, 8]_3",
+   "points": [
+    "[24, 11, 8]_3 · A_8 = 146 · Gram rank 11, det(G·G^T) = 2 (Euclidean LCD) · all 177,146 nonzero codewords checked",
+    "maximal-entanglement ternary EAQECC [[24, 11, 8; 13]]_3"
+   ],
+   "compared_with": [
+    {
+     "text": "S. Li, M. Shi and H. Liu, Cryptogr. Commun. 16(4) (2024), arXiv:2206.04936v3, Table 8: d_3(24, 11) = 7–9",
+     "source": "https://arxiv.org/abs/2206.04936",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "E. Karabakla, code_search (2025), outputs/code_generation_q3.json: best [24, 11]_3 code found has d = 7",
+     "source": "https://github.com/karabakla/code_search",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [24, 11]_3 linear-code bounds 9..9 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=24&k=11",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 8 is one above the published lower bound 7; the LCD interval becomes 8–9; not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(3)/GF(4) definitions, sharing no code with the release) run on the seven generator-matrix files in releases/170-record-lcd-codes-gf3-gf4-wave5/codes/ at commit e5f4a4c (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Gram matrix (G·G^T over GF(3), G·conj(G)^T over GF(4)) of full rank k with determinant as in codes/index.json, and all q^k messages enumerated; d, A_d and the full weight distribution matched codes/index.json for all seven codes. SHA256SUMS matched (all 15 files OK); Zenodo DOI 10.5281/zenodo.25155891 checked (version 1.0.0, linked to the coding-theory-records v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all seven (q, n, k); arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(23, 11) = 7–8, d_3(24, 8) = 10–11, d_3(24, 11) = 7–9, d_3(24, 12) = 7–8, d_3(25, 10) = 9–11, d_3(25, 12) = 7–9, and its Corollary proves d_3(23, 11) ≤ 8 and d_3(24, 12) ≤ 8; arXiv:2207.00801 (Ishizuka) source read: Table gives d_4^H(23, 11) = 8–9; arXiv:2607.02170 (Li, Ezerman, Li, Ling, Sun) source read: Table IV No. 61 is [[23, 11, 8; 12]]_2; arXiv:2609.31300v1 (Abdukhalikov, Ho, Shat) has no (23, 11) code; E. Karabakla's code_search repository (HEAD 9a61a3c) searched: outputs/code_generation_q3.json has codes at the six ternary (n, k) with d = 7, 9, 7, 7, 8, 7 (each below ours) and its LCD code pools have none; arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14], so none overlaps. The Araya–Harada Table 6 interval is as quoted in the release and cross-checked against Ishizuka's table (Table 6 itself is paywalled and was not read). The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25155891",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 7,
+    "after": 8,
+    "by": "Li, Shi & Liu, Cryptogr. Commun. 2024, Table 8",
+    "note": "upper bound 9",
+    "src": "https://arxiv.org/abs/2206.04936"
+   }
+  },
+  {
+   "id": "lcd3-n24-k12",
+   "kind": "linear-code",
+   "family": "lcd-gf3-gf4-wave5",
+   "release": "coding-theory-records",
+   "subdir": "releases/170-record-lcd-codes-gf3-gf4-wave5",
+   "commit": "e5f4a4c968d010738f1d560fe5ce1c5eff293d47",
+   "target": "[24, 12]_3 Euclidean LCD code over GF(3)",
+   "ours": "[24, 12, 8]_3",
+   "points": [
+    "[24, 12, 8]_3 · A_8 = 468 · Gram rank 12, det(G·G^T) = 1 (Euclidean LCD) · all 531,440 nonzero codewords checked",
+    "maximal-entanglement ternary EAQECC [[24, 12, 8; 12]]_3"
+   ],
+   "compared_with": [
+    {
+     "text": "S. Li, M. Shi and H. Liu, Cryptogr. Commun. 16(4) (2024), arXiv:2206.04936v3, Table 8: d_3(24, 12) = 7–8; their Corollary proves d_3(24, 12) ≤ 8",
+     "source": "https://arxiv.org/abs/2206.04936",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "E. Karabakla, code_search (2025), outputs/code_generation_q3.json: best [24, 12]_3 code found has d = 7",
+     "source": "https://github.com/karabakla/code_search",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [24, 12]_3 linear-code bounds 9..9 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=24&k=12",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 8 is one above the published lower bound 7 and equals the LCD upper bound d_3(24, 12) ≤ 8 proved by Li, Shi and Liu (below the linear-code bound 9), so d_3(24, 12) = 8 (optimal)",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(3)/GF(4) definitions, sharing no code with the release) run on the seven generator-matrix files in releases/170-record-lcd-codes-gf3-gf4-wave5/codes/ at commit e5f4a4c (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Gram matrix (G·G^T over GF(3), G·conj(G)^T over GF(4)) of full rank k with determinant as in codes/index.json, and all q^k messages enumerated; d, A_d and the full weight distribution matched codes/index.json for all seven codes. SHA256SUMS matched (all 15 files OK); Zenodo DOI 10.5281/zenodo.25155891 checked (version 1.0.0, linked to the coding-theory-records v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all seven (q, n, k); arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(23, 11) = 7–8, d_3(24, 8) = 10–11, d_3(24, 11) = 7–9, d_3(24, 12) = 7–8, d_3(25, 10) = 9–11, d_3(25, 12) = 7–9, and its Corollary proves d_3(23, 11) ≤ 8 and d_3(24, 12) ≤ 8; arXiv:2207.00801 (Ishizuka) source read: Table gives d_4^H(23, 11) = 8–9; arXiv:2607.02170 (Li, Ezerman, Li, Ling, Sun) source read: Table IV No. 61 is [[23, 11, 8; 12]]_2; arXiv:2609.31300v1 (Abdukhalikov, Ho, Shat) has no (23, 11) code; E. Karabakla's code_search repository (HEAD 9a61a3c) searched: outputs/code_generation_q3.json has codes at the six ternary (n, k) with d = 7, 9, 7, 7, 8, 7 (each below ours) and its LCD code pools have none; arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14], so none overlaps. The Araya–Harada Table 6 interval is as quoted in the release and cross-checked against Ishizuka's table (Table 6 itself is paywalled and was not read). The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25155891",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 7,
+    "after": 8,
+    "by": "Li, Shi & Liu, Cryptogr. Commun. 2024, Table 8",
+    "note": "optimal: equals the LCD upper bound 8 (Li, Shi & Liu, Corollary)",
+    "src": "https://arxiv.org/abs/2206.04936"
+   }
+  },
+  {
+   "id": "lcd3-n25-k10",
+   "kind": "linear-code",
+   "family": "lcd-gf3-gf4-wave5",
+   "release": "coding-theory-records",
+   "subdir": "releases/170-record-lcd-codes-gf3-gf4-wave5",
+   "commit": "e5f4a4c968d010738f1d560fe5ce1c5eff293d47",
+   "target": "[25, 10]_3 Euclidean LCD code over GF(3)",
+   "ours": "[25, 10, 10]_3",
+   "points": [
+    "[25, 10, 10]_3 · A_10 = 362 · Gram rank 10, det(G·G^T) = 1 (Euclidean LCD) · all 59,048 nonzero codewords checked",
+    "maximal-entanglement ternary EAQECC [[25, 10, 10; 15]]_3"
+   ],
+   "compared_with": [
+    {
+     "text": "S. Li, M. Shi and H. Liu, Cryptogr. Commun. 16(4) (2024), arXiv:2206.04936v3, Table 8: d_3(25, 10) = 9–11",
+     "source": "https://arxiv.org/abs/2206.04936",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "E. Karabakla, code_search (2025), outputs/code_generation_q3.json: best [25, 10]_3 code found has d = 8",
+     "source": "https://github.com/karabakla/code_search",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [25, 10]_3 linear-code bounds 10..11 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=25&k=10",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 10 is one above the published lower bound 9 and equals the best-known linear-code lower bound 10 in codetables.de; the LCD interval becomes 10–11; not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(3)/GF(4) definitions, sharing no code with the release) run on the seven generator-matrix files in releases/170-record-lcd-codes-gf3-gf4-wave5/codes/ at commit e5f4a4c (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Gram matrix (G·G^T over GF(3), G·conj(G)^T over GF(4)) of full rank k with determinant as in codes/index.json, and all q^k messages enumerated; d, A_d and the full weight distribution matched codes/index.json for all seven codes. SHA256SUMS matched (all 15 files OK); Zenodo DOI 10.5281/zenodo.25155891 checked (version 1.0.0, linked to the coding-theory-records v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all seven (q, n, k); arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(23, 11) = 7–8, d_3(24, 8) = 10–11, d_3(24, 11) = 7–9, d_3(24, 12) = 7–8, d_3(25, 10) = 9–11, d_3(25, 12) = 7–9, and its Corollary proves d_3(23, 11) ≤ 8 and d_3(24, 12) ≤ 8; arXiv:2207.00801 (Ishizuka) source read: Table gives d_4^H(23, 11) = 8–9; arXiv:2607.02170 (Li, Ezerman, Li, Ling, Sun) source read: Table IV No. 61 is [[23, 11, 8; 12]]_2; arXiv:2609.31300v1 (Abdukhalikov, Ho, Shat) has no (23, 11) code; E. Karabakla's code_search repository (HEAD 9a61a3c) searched: outputs/code_generation_q3.json has codes at the six ternary (n, k) with d = 7, 9, 7, 7, 8, 7 (each below ours) and its LCD code pools have none; arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14], so none overlaps. The Araya–Harada Table 6 interval is as quoted in the release and cross-checked against Ishizuka's table (Table 6 itself is paywalled and was not read). The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25155891",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 9,
+    "after": 10,
+    "by": "Li, Shi & Liu, Cryptogr. Commun. 2024, Table 8",
+    "note": "upper bound 11; matches codetables.de lower bound 10",
+    "src": "https://arxiv.org/abs/2206.04936"
+   }
+  },
+  {
+   "id": "lcd3-n25-k12",
+   "kind": "linear-code",
+   "family": "lcd-gf3-gf4-wave5",
+   "release": "coding-theory-records",
+   "subdir": "releases/170-record-lcd-codes-gf3-gf4-wave5",
+   "commit": "e5f4a4c968d010738f1d560fe5ce1c5eff293d47",
+   "target": "[25, 12]_3 Euclidean LCD code over GF(3)",
+   "ours": "[25, 12, 8]_3",
+   "points": [
+    "[25, 12, 8]_3 · A_8 = 192 · Gram rank 12, det(G·G^T) = 2 (Euclidean LCD) · all 531,440 nonzero codewords checked",
+    "maximal-entanglement ternary EAQECC [[25, 12, 8; 13]]_3"
+   ],
+   "compared_with": [
+    {
+     "text": "S. Li, M. Shi and H. Liu, Cryptogr. Commun. 16(4) (2024), arXiv:2206.04936v3, Table 8: d_3(25, 12) = 7–9",
+     "source": "https://arxiv.org/abs/2206.04936",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "E. Karabakla, code_search (2025), outputs/code_generation_q3.json: best [25, 12]_3 code found has d = 7",
+     "source": "https://github.com/karabakla/code_search",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [25, 12]_3 linear-code bounds 9..9 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=25&k=12",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 8 is one above the published lower bound 7; the LCD interval becomes 8–9; not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(3)/GF(4) definitions, sharing no code with the release) run on the seven generator-matrix files in releases/170-record-lcd-codes-gf3-gf4-wave5/codes/ at commit e5f4a4c (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Gram matrix (G·G^T over GF(3), G·conj(G)^T over GF(4)) of full rank k with determinant as in codes/index.json, and all q^k messages enumerated; d, A_d and the full weight distribution matched codes/index.json for all seven codes. SHA256SUMS matched (all 15 files OK); Zenodo DOI 10.5281/zenodo.25155891 checked (version 1.0.0, linked to the coding-theory-records v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all seven (q, n, k); arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(23, 11) = 7–8, d_3(24, 8) = 10–11, d_3(24, 11) = 7–9, d_3(24, 12) = 7–8, d_3(25, 10) = 9–11, d_3(25, 12) = 7–9, and its Corollary proves d_3(23, 11) ≤ 8 and d_3(24, 12) ≤ 8; arXiv:2207.00801 (Ishizuka) source read: Table gives d_4^H(23, 11) = 8–9; arXiv:2607.02170 (Li, Ezerman, Li, Ling, Sun) source read: Table IV No. 61 is [[23, 11, 8; 12]]_2; arXiv:2609.31300v1 (Abdukhalikov, Ho, Shat) has no (23, 11) code; E. Karabakla's code_search repository (HEAD 9a61a3c) searched: outputs/code_generation_q3.json has codes at the six ternary (n, k) with d = 7, 9, 7, 7, 8, 7 (each below ours) and its LCD code pools have none; arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14], so none overlaps. The Araya–Harada Table 6 interval is as quoted in the release and cross-checked against Ishizuka's table (Table 6 itself is paywalled and was not read). The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25155891",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 7,
+    "after": 8,
+    "by": "Li, Shi & Liu, Cryptogr. Commun. 2024, Table 8",
+    "note": "upper bound 9",
+    "src": "https://arxiv.org/abs/2206.04936"
+   }
+  },
+  {
+   "id": "hlcd-gf4-n23-k11",
+   "kind": "linear-code",
+   "family": "lcd-gf3-gf4-wave5",
+   "release": "coding-theory-records",
+   "subdir": "releases/170-record-lcd-codes-gf3-gf4-wave5",
+   "commit": "e5f4a4c968d010738f1d560fe5ce1c5eff293d47",
+   "target": "[23, 11]_4 Hermitian LCD code over GF(4)",
+   "ours": "[23, 11, 9]_4^H",
+   "points": [
+    "[23, 11, 9]_4^H · A_9 = 957 · Hermitian Gram rank 11, det = 1 (LCD) · all 4,194,303 nonzero codewords checked",
+    "maximal-entanglement binary EAQECC [[23, 11, 9; 12]]_2"
+   ],
+   "compared_with": [
+    {
+     "text": "M. Araya and M. Harada, Cryptogr. Commun. 16(6) (2024), Table 6: d_4^H(23, 11) = 8–9",
+     "source": "https://link.springer.com/article/10.1007/s12095-024-00733-y",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "K. Ishizuka, arXiv:2207.00801, table of d_4^H(n, k): d_4^H(23, 11) = 8–9",
+     "source": "https://arxiv.org/abs/2207.00801",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "K. Abdukhalikov, D. Ho and R. M. Shat, arXiv:2609.31300v1 (Sep 2026): no [23, 11]_4^H code",
+     "source": "https://arxiv.org/abs/2609.31300",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [23, 11]_4 linear-code bounds 9..9 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=23&k=11",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Y. Li, M. F. Ezerman, S. Li, S. Ling and Z. Sun, arXiv:2607.02170 (Jul 2026), Table IV No. 61: binary EAQECC [[23, 11, 8; 12]]_2; ours [[23, 11, 9; 12]]_2 improves it (d+1)",
+     "source": "https://arxiv.org/abs/2607.02170",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 9 is one above the Araya–Harada lower bound 8 and equals the linear-code upper bound 9, so d_4^H(23, 11) = 9 (optimal); the induced [[23, 11, 9; 12]]_2 EAQECC is one above Li, Ezerman, Li, Ling and Sun's [[23, 11, 8; 12]]_2",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(3)/GF(4) definitions, sharing no code with the release) run on the seven generator-matrix files in releases/170-record-lcd-codes-gf3-gf4-wave5/codes/ at commit e5f4a4c (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Gram matrix (G·G^T over GF(3), G·conj(G)^T over GF(4)) of full rank k with determinant as in codes/index.json, and all q^k messages enumerated; d, A_d and the full weight distribution matched codes/index.json for all seven codes. SHA256SUMS matched (all 15 files OK); Zenodo DOI 10.5281/zenodo.25155891 checked (version 1.0.0, linked to the coding-theory-records v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all seven (q, n, k); arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(23, 11) = 7–8, d_3(24, 8) = 10–11, d_3(24, 11) = 7–9, d_3(24, 12) = 7–8, d_3(25, 10) = 9–11, d_3(25, 12) = 7–9, and its Corollary proves d_3(23, 11) ≤ 8 and d_3(24, 12) ≤ 8; arXiv:2207.00801 (Ishizuka) source read: Table gives d_4^H(23, 11) = 8–9; arXiv:2607.02170 (Li, Ezerman, Li, Ling, Sun) source read: Table IV No. 61 is [[23, 11, 8; 12]]_2; arXiv:2609.31300v1 (Abdukhalikov, Ho, Shat) has no (23, 11) code; E. Karabakla's code_search repository (HEAD 9a61a3c) searched: outputs/code_generation_q3.json has codes at the six ternary (n, k) with d = 7, 9, 7, 7, 8, 7 (each below ours) and its LCD code pools have none; arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14], so none overlaps. The Araya–Harada Table 6 interval is as quoted in the release and cross-checked against Ishizuka's table (Table 6 itself is paywalled and was not read). The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25155891",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 8,
+    "after": 9,
+    "by": "Araya & Harada, Cryptogr. Commun. 2024, Table 6",
+    "note": "optimal: equals the linear-code upper bound 9",
+    "src": "https://link.springer.com/article/10.1007/s12095-024-00733-y"
+   }
+  },
+  {
    "id": "gf4-n232-k11",
    "kind": "linear-code",
    "family": "linear-codes-gf4-k11",
@@ -23004,6 +23382,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-13",
+   "kind": "published",
+   "text": "Ternary Euclidean and quaternary Hermitian LCD codes, fifth release: six new best-known ternary Euclidean LCD codes [23, 11, 8]_3, [24, 8, 11]_3, [24, 11, 8]_3, [24, 12, 8]_3, [25, 10, 10]_3 and [25, 12, 8]_3, each one above the lower bound on d_3(n, k) in Li, Shi and Liu's 2024 Table 8, and a quaternary Hermitian LCD code [23, 11, 9]_4^H, one above the lower bound in Araya and Harada's 2024 table. Four settle the exact value: d_3(23, 11) = 8 and d_3(24, 12) = 8 (Li, Shi and Liu's LCD upper bound), d_3(24, 8) = 11 and d_4^H(23, 11) = 9 (linear-code upper bound). The quaternary code gives a binary EAQECC [[23, 11, 9; 12]]_2, one above the [[23, 11, 8; 12]]_2 in Li, Ezerman, Li, Ling and Sun's 2026 Table IV. Checked over all codewords.",
+   "link": "/research/#lcd-gf3-gf4-wave5"
+  },
   {
    "date": "2026-12-13",
    "kind": "published",
