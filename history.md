@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**50 verified release(s) published.**
+**51 verified release(s) published.**
 
+- **[`188` — New Record Septenary Quantum Stabilizer Codes [[15, 5, 6]]_7 (Quantum MDS) and [[20, 2, 9]]_7 from Explicit GF(49)-Linear Hermitian Self-Orthogonal Quasi-Cyclic Codes](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.6.0)** · `2026-12-13T22:24:08Z` — DOI [`10.5281/zenodo.25168035`](https://doi.org/10.5281/zenodo.25168035) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/188-record-septenary-quantum-gf49-qmds-wave2/SHA256SUMS.ots)
+  - 2 explicit GF(49) HSO quasi-cyclic codes ([[15,5,6]]_7 Quantum MDS UB closure + [[20,2,9]]_7) + 1 corollary [[21,2,>=9]]_7; 3 codetables.de q=7 improvements
+  - Prior best beaten: Markus Grassl's codetables.de (q=7, footer "Last change: 10.06.2024", fetched 2026-12-13) is the strongest comparable prior result: [[15,5]]_7 lower bound 5 / upper bound 6 (stored [[13,5,5]] code ext… ([codetables.de](https://www.codetables.de/QECC/QECC.php?q=49&n=15&k=5), [codetables.de](https://www.codetables.de/QECC/QECC.php?q=49&n=20&k=2), [codetables.de](https://www.codetables.de/QECC/QECC.php?q=49&n=21&k=2))
 - **[`184` — New Record Ternary Quantum Stabilizer Codes [[n, k, d]]_3 from Explicit GF(9)-Linear Hermitian Self-Orthogonal Codes (Wave 2)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.5.0)** · `2026-12-13T22:05:09Z` — DOI [`10.5281/zenodo.25167765`](https://doi.org/10.5281/zenodo.25167765) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/184-record-ternary-quantum-gf9-hso-wave2/SHA256SUMS.ots)
   - Prior best beaten: Markus Grassl, codetables.de quantum code tables (q=9 pages, headed [[n,k]]_3), fetched live 2026-12-13: lower..upper bounds [[13,1]] 5..6, [[20,10]] 4..5, [[21,5]] 6..8, [[22,5]] 6..8, [[22,6]] 6..8,… ([codetables.de](https://codetables.de/QECC.php?q=9&n=13&k=1), [arXiv:1906.04964](https://arxiv.org/pdf/1906.04964), [arXiv:2405.15057](https://arxiv.org/pdf/2405.15057))
 - **[`187` — New Strength-4 Covering Array Upper Bounds over GF(11) and GF(13) Beyond the Half-Ovoid Barrier](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.4.0)** · `2026-12-13T22:01:47Z` — DOI [`10.5281/zenodo.25167709`](https://doi.org/10.5281/zenodo.25167709) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/187-record-covering-arrays-cphf-wave6-gf11-gf13/SHA256SUMS.ots)

@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**125 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 22:18 UTC`).
+**126 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 22:24 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -110,6 +110,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `188` | `2026-12-13 22:24:08 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.6.0) | [`10.5281/zenodo.25168035`](https://doi.org/10.5281/zenodo.25168035) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/188-record-septenary-quantum-gf49-qmds-wave2/SHA256SUMS.ots) | 2 explicit GF(49) HSO quasi-cyclic codes ([[15,5,6]]_7 Quantum MDS UB closure + [[20,2,9]]_7) + 1 corollary [[21,2,>=9]]_7; 3 codetables.de q=7 i… |
 | `187` | `2026-12-13 22:01:47 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.4.0) | [`10.5281/zenodo.25167709`](https://doi.org/10.5281/zenodo.25167709) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/187-record-covering-arrays-cphf-wave6-gf11-gf13/SHA256SUMS.ots) | CA(85657;4,86..87,13) (-24180), CA(43901;4,62..64,11) (-11990), CA(54901;4,65,11) (-990), CA(55451;4,66..67,11) (-440), CA(108589;4,88,13) (-1248… |
 | `186` | `2026-12-13 21:55:58 UTC` | [**`record-quaternary-quantum-gf16-hso-wave2`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.4.0) | [`10.5281/zenodo.25167544`](https://doi.org/10.5281/zenodo.25167544) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/186-record-quaternary-quantum-gf16-hso-wave2/SHA256SUMS.ots) | New Record Quaternary Quantum Stabilizer Codes [[n, k, d]]_4 from Explicit GF(16)-Linear Hermitian Self-Orthogonal Codes (Wave 2) |
 | `184` | `2026-12-13 22:05:09 UTC` | [**`record-ternary-quantum-gf9-hso-wave2`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.5.0) | [`10.5281/zenodo.25167765`](https://doi.org/10.5281/zenodo.25167765) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/184-record-ternary-quantum-gf9-hso-wave2/SHA256SUMS.ots) | New Record Ternary Quantum Stabilizer Codes [[n, k, d]]_3 from Explicit GF(9)-Linear Hermitian Self-Orthogonal Codes (Wave 2) |
