@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**38 verified release(s) published.**
+**39 verified release(s) published.**
 
+- **[`178` — Thirteen New GF(16)-Linear Hermitian Self-Orthogonal Codes Improving Open Quaternary Quantum Stabilizer Bounds](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.4.0)** · `2026-12-13T15:59:32Z` — DOI [`10.5281/zenodo.25159331`](https://doi.org/10.5281/zenodo.25159331) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/178-record-quaternary-quantum-gf16-hso/SHA256SUMS.ots)
+  - 13 explicit GF(16) HSO codes yielding 13 pure [[n,k,d]]_4 records (2 published UB closures: [[24,14,5]]_4, [[25,15,5]]_4) raising 24 open live codetables.de q=4 entries
+  - Prior best beaten: The strongest prior results are the live entries in Grassl's codetables.de table of [[n,k]]_4 codes over GF(2^4). I spot-checked five of them and they match the README exactly: [[24,14]]_4 d=4–5, [[21… ([codetables.de](https://www.codetables.de/QECC/QECC.php?q=16&n=24&k=14), [codetables.de](https://www.codetables.de/QECC/QECC.php?q=16&n=21&k=3), [codetables.de](https://www.codetables.de/QECC/QECC.php?q=16&n=56&k=36))
 - **[`174` — New Binary Linear Covering Codes of Radius 4 and 3-Saturating Sets in PG(r - 1, 2)](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.2.0)** · `2026-12-13T15:05:28Z` — DOI [`10.5281/zenodo.25157958`](https://doi.org/10.5281/zenodo.25157958) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/174-record-binary-covering-codes-radius4/SHA256SUMS.ots)
   - l_2(31, 4) <= 670 (-20 vs DMP 2025/2026 690, -31 vs DDL 1994 701); l_2(27, 4) <= 334; p(H_OK2, 2) = 16
   - Prior best beaten: l2(31,4) <= 690, from Davydov, Marcugini, Pambianco, arXiv:2511.02542 (2025) / IEEE Trans. Inform. Theory 2026, Theorem 9.2. They built it with Construction QM_4^4 (m=5) from C_OK2, treated as a [19,8… ([arXiv:2511.02542](https://arxiv.org/abs/2511.02542), [arXiv:2511.02542v1](https://arxiv.org/html/2511.02542v1), [arXiv:2609.16078](https://arxiv.org/abs/2609.16078))
