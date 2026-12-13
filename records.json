@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "sources": {
   "additionchains": {
    "name": "additionchains.com (Neill Clift)",
@@ -465,6 +465,15 @@
    "intro": "Unmasked circuits over {AND, XOR}, no NOT or XNOR gates, no dead gates, for the multivariate signature candidates MAYO (MAYO1, 2, 3, 5), UOV (Is over GF(16)/0x13; Ip, III, V over GF(256)/0x11b) and SNOVA (q = 16, l = 2, 3, 4). Every product uses a symmetric (U = V) bilinear multiplier, 9 AND over GF(16) and 24 AND over GF(256), at AND-depth 1, with the scalar's linear forms shared across lanes; matrix-ring products compose Strassen, Laderman and Strassen-squared with these multipliers. The two GF(16)/GF(256) multipliers are compared against Jain's and NIST's published circuits on AND count; no published gate-level MAYO, UOV or SNOVA circuit was found, so the composite kernels are first published; the GF(16) inverter is not counted, and the GF(256) inverter is beaten by published AES S-box circuits. LSB-first bit order. Gates · AND gates · gate depth · AND-depth.",
    "release": "pqc-mayo-uov-masked-boolean-circuits",
    "doi": "10.5281/zenodo.25131901",
+   "page": null
+  },
+  {
+   "id": "pqc-prime",
+   "title": "CROSS, LESS, SDitH and PERK circuits (NIST additional signatures, Round 2: arithmetic in F_127, F_251, F_509 and F_1021, CROSS restricted-group exponentiation)",
+   "kind": "circuit",
+   "intro": "Unmasked circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates (9 of the 44 use no XNOR either), for small-prime field arithmetic in four code-based and MPC-in-the-head signature candidates: CROSS R-SDP and LESS over the Mersenne field F_127, SDitH over F_251 = 2^8 − 5, CROSS R-SDP(G) over F_509 = 2^9 − 3 and PERK over F_1021 = 2^10 − 3. Each field has add, sub, mul, sqr and inv (a^(p−2), 0 → 0) in a fewest-AND and a lowest-AND-depth version; CROSS also gets e → 2^e mod 127, x · 2^e mod 127 and e → 16^e mod 509 over its restricted subgroups. Built from standard techniques (end-around-carry Sklansky adders, carry-save bit-heap folding with pseudo-Mersenne reduction, Fermat addition chains); every circuit is checked on its whole input domain. No comparable published gate-level circuit or exact AND count was found for these fields, so all targets are first published; no optimality is claimed. LSB-first bit order. Gates · AND gates · gate depth · AND-depth.",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "doi": "10.5281/zenodo.25139694",
    "page": null
   },
   {
@@ -12095,6 +12104,767 @@
    "doi": "10.5281/zenodo.25131901"
   },
   {
+   "id": "pqc-gf127-add",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_127 = 2^7 − 1 (CROSS R-SDP, LESS) addition (a + b) mod p (14 in → 7), fewest AND and lowest AND-depth",
+   "ours": "52 gates · 19 AND · GD 27",
+   "points": [
+    "52 g · 19 AND · GD 27 · AD 13",
+    "61 g · 31 AND · GD 10 · AD 5"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: Zimmermann (ARITH-14, 1999) and Vergos & Dimitrakopoulos (2012), end-around-carry parallel-prefix adders and multipliers modulo 2^n − 1, with unit-gate area / delay estimates only, no gate list or AND count. Context only.",
+     "source": "https://doi.org/10.1109/ARITH.1999.762841",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "standard modular adder (parallel-prefix, end-around carry or conditional p-subtraction) given as an explicit gate list; first published as a gate list only, no new technique claimed",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf127-sub",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_127 = 2^7 − 1 (CROSS R-SDP, LESS) subtraction (a − b) mod p (14 in → 7), fewest AND and lowest AND-depth",
+   "ours": "54 gates · 19 AND · GD 29",
+   "points": [
+    "54 g · 19 AND · GD 29 · AD 13",
+    "69 g · 31 AND · GD 12 · AD 5"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: Zimmermann (ARITH-14, 1999) and Vergos & Dimitrakopoulos (2012), end-around-carry parallel-prefix adders and multipliers modulo 2^n − 1, with unit-gate area / delay estimates only, no gate list or AND count. Context only.",
+     "source": "https://doi.org/10.1109/ARITH.1999.762841",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "standard modular adder (parallel-prefix, end-around carry or conditional p-subtraction) given as an explicit gate list; first published as a gate list only, no new technique claimed",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf127-mul",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_127 = 2^7 − 1 (CROSS R-SDP, LESS) multiplication a · b mod p (14 in → 7), fewest AND and lowest AND-depth",
+   "ours": "276 gates · 103 AND · GD 38",
+   "points": [
+    "276 g · 103 AND · GD 38 · AD 17",
+    "285 g · 115 AND · GD 21 · AD 9"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: Zimmermann (ARITH-14, 1999) and Vergos & Dimitrakopoulos (2012), end-around-carry parallel-prefix adders and multipliers modulo 2^n − 1, with unit-gate area / delay estimates only, no gate list or AND count. Context only.",
+     "source": "https://doi.org/10.1109/ARITH.1999.762841",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Masked CROSS (ePrint 2026/2278): arithmetic / Boolean masking gadgets at arbitrary order, no standalone gate list or AND count for F_127 / F_509 arithmetic. Context only.",
+     "source": "https://eprint.iacr.org/2026/2278",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "LESS is Even More (Beckwith, Esser, Persichetti, Santini, Zweydinger; ePrint 2025/1424, TCHES 2025): software and algorithmic optimisations, no Boolean circuits. Context only.",
+     "source": "https://eprint.iacr.org/2025/1424",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf127-sqr",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_127 = 2^7 − 1 (CROSS R-SDP, LESS) squaring a^2 mod p (7 in → 7), fewest AND and lowest AND-depth",
+   "ours": "143 gates · 54 AND · GD 34",
+   "points": [
+    "143 g · 54 AND · GD 34 · AD 16",
+    "152 g · 66 AND · GD 17 · AD 8"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: Zimmermann (ARITH-14, 1999) and Vergos & Dimitrakopoulos (2012), end-around-carry parallel-prefix adders and multipliers modulo 2^n − 1, with unit-gate area / delay estimates only, no gate list or AND count. Context only.",
+     "source": "https://doi.org/10.1109/ARITH.1999.762841",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf127-inv",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_127 = 2^7 − 1 (CROSS R-SDP, LESS) inversion a^(p−2) mod p, 0 → 0 (7 in → 7), fewest AND and lowest AND-depth",
+   "ours": "1,630 gates · 585 AND · GD 299",
+   "points": [
+    "1,630 g · 585 AND · GD 299 · AD 139",
+    "1,767 g · 741 AND · GD 165 · AD 75"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: Zimmermann (ARITH-14, 1999) and Vergos & Dimitrakopoulos (2012), end-around-carry parallel-prefix adders and multipliers modulo 2^n − 1, with unit-gate area / delay estimates only, no gate list or AND count. Context only.",
+     "source": "https://doi.org/10.1109/ARITH.1999.762841",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Masked CROSS (ePrint 2026/2278): arithmetic / Boolean masking gadgets at arbitrary order, no standalone gate list or AND count for F_127 / F_509 arithmetic. Context only.",
+     "source": "https://eprint.iacr.org/2026/2278",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "LESS is Even More (Beckwith, Esser, Persichetti, Santini, Zweydinger; ePrint 2025/1424, TCHES 2025): software and algorithmic optimisations, no Boolean circuits. Context only.",
+     "source": "https://eprint.iacr.org/2025/1424",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "Fermat inversion by a 6S + 3M addition chain over the release's own sqr / mul",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-cross-gf127-exp2",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "CROSS R-SDP restricted group: e → 2^e mod 127 for e in 0..6 (3 in → 7)",
+   "ours": "10 gates · 4 AND · GD 5",
+   "points": [
+    "10 g · 4 AND · GD 5 · AD 2"
+   ],
+   "compared_with": [
+    {
+     "text": "Masked CROSS (ePrint 2026/2278): arithmetic / Boolean masking gadgets at arbitrary order, no standalone gate list or AND count for F_127 / F_509 arithmetic. Context only.",
+     "source": "https://eprint.iacr.org/2026/2278",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-cross-gf127-mul-exp2",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "CROSS R-SDP restricted group: x · 2^e mod 127, x in F_127, e in 0..6 (10 in → 7), a cyclic barrel shift",
+   "ours": "63 gates · 21 AND · GD 9",
+   "points": [
+    "63 g · 21 AND · GD 9 · AD 3"
+   ],
+   "compared_with": [
+    {
+     "text": "Masked CROSS (ePrint 2026/2278): arithmetic / Boolean masking gadgets at arbitrary order, no standalone gate list or AND count for F_127 / F_509 arithmetic. Context only.",
+     "source": "https://eprint.iacr.org/2026/2278",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "no XNOR gates; computed as a 3-stage 7-bit cyclic shift",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf251-add",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_251 = 2^8 − 5 (SDitH) addition (a + b) mod p (16 in → 8), fewest AND and lowest AND-depth",
+   "ours": "78 gates · 22 AND · GD 25",
+   "points": [
+    "78 g · 22 AND · GD 25 · AD 9",
+    "128 g · 53 AND · GD 13 · AD 6"
+   ],
+   "compared_with": [
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "standard modular adder (parallel-prefix, end-around carry or conditional p-subtraction) given as an explicit gate list; first published as a gate list only, no new technique claimed",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf251-sub",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_251 = 2^8 − 5 (SDitH) subtraction (a − b) mod p (16 in → 8), fewest AND and lowest AND-depth",
+   "ours": "82 gates · 21 AND · GD 26",
+   "points": [
+    "82 g · 21 AND · GD 26 · AD 9",
+    "142 g · 54 AND · GD 14 · AD 5"
+   ],
+   "compared_with": [
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "standard modular adder (parallel-prefix, end-around carry or conditional p-subtraction) given as an explicit gate list; first published as a gate list only, no new technique claimed",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf251-mul",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_251 = 2^8 − 5 (SDitH) multiplication a · b mod p (16 in → 8), fewest AND and lowest AND-depth",
+   "ours": "582 gates · 181 AND · GD 56",
+   "points": [
+    "582 g · 181 AND · GD 56 · AD 24",
+    "579 g · 185 AND · GD 52 · AD 19"
+   ],
+   "compared_with": [
+    {
+     "text": "SDitH in Hardware (Deshpande, Howe, Szefer, Yue; ePrint 2024/069, TCHES 2024(2)): FPGA word-level GF(251) datapath, no 2-input Boolean gate list or AND count. Context only.",
+     "source": "https://eprint.iacr.org/2024/069",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf251-sqr",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_251 = 2^8 − 5 (SDitH) squaring a^2 mod p (8 in → 8), fewest AND and lowest AND-depth",
+   "ours": "366 gates · 109 AND · GD 51",
+   "points": [
+    "366 g · 109 AND · GD 51 · AD 22",
+    "363 g · 113 AND · GD 47 · AD 17"
+   ],
+   "compared_with": [
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf251-inv",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_251 = 2^8 − 5 (SDitH) inversion a^(p−2) mod p, 0 → 0 (8 in → 8), fewest AND and lowest AND-depth",
+   "ours": "4,515 gates · 1,378 AND · GD 530",
+   "points": [
+    "4,515 g · 1,378 AND · GD 530 · AD 228",
+    "4,485 g · 1,418 AND · GD 481 · AD 178"
+   ],
+   "compared_with": [
+    {
+     "text": "SDitH in Hardware (Deshpande, Howe, Szefer, Yue; ePrint 2024/069, TCHES 2024(2)): FPGA word-level GF(251) datapath, no 2-input Boolean gate list or AND count. Context only.",
+     "source": "https://eprint.iacr.org/2024/069",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "Fermat inversion by a 6S + 4M addition chain over the release's own sqr / mul",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf509-add",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_509 = 2^9 − 3 (CROSS R-SDP(G)) addition (a + b) mod p (18 in → 9), fewest AND and lowest AND-depth",
+   "ours": "88 gates · 25 AND · GD 28",
+   "points": [
+    "88 g · 25 AND · GD 28 · AD 10",
+    "145 g · 60 AND · GD 16 · AD 7"
+   ],
+   "compared_with": [
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "standard modular adder (parallel-prefix, end-around carry or conditional p-subtraction) given as an explicit gate list; first published as a gate list only, no new technique claimed",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf509-sub",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_509 = 2^9 − 3 (CROSS R-SDP(G)) subtraction (a − b) mod p (18 in → 9), fewest AND and lowest AND-depth",
+   "ours": "91 gates · 24 AND · GD 29",
+   "points": [
+    "91 g · 24 AND · GD 29 · AD 10",
+    "170 g · 65 AND · GD 14 · AD 6"
+   ],
+   "compared_with": [
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "standard modular adder (parallel-prefix, end-around carry or conditional p-subtraction) given as an explicit gate list; first published as a gate list only, no new technique claimed",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf509-mul",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_509 = 2^9 − 3 (CROSS R-SDP(G)) multiplication a · b mod p (18 in → 9), fewest AND and lowest AND-depth",
+   "ours": "703 gates · 218 AND · GD 60",
+   "points": [
+    "703 g · 218 AND · GD 60 · AD 26",
+    "799 g · 266 AND · GD 38 · AD 16"
+   ],
+   "compared_with": [
+    {
+     "text": "Masked CROSS (ePrint 2026/2278): arithmetic / Boolean masking gadgets at arbitrary order, no standalone gate list or AND count for F_127 / F_509 arithmetic. Context only.",
+     "source": "https://eprint.iacr.org/2026/2278",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf509-sqr",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_509 = 2^9 − 3 (CROSS R-SDP(G)) squaring a^2 mod p (9 in → 9), fewest AND and lowest AND-depth",
+   "ours": "417 gates · 125 AND · GD 55",
+   "points": [
+    "417 g · 125 AND · GD 55 · AD 24",
+    "513 g · 173 AND · GD 33 · AD 14"
+   ],
+   "compared_with": [
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf509-inv",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_509 = 2^9 − 3 (CROSS R-SDP(G)) inversion a^(p−2) mod p, 0 → 0 (9 in → 9), fewest AND and lowest AND-depth",
+   "ours": "6,137 gates · 1,872 AND · GD 680",
+   "points": [
+    "6,137 g · 1,872 AND · GD 680 · AD 296",
+    "7,289 g · 2,448 AND · GD 416 · AD 176"
+   ],
+   "compared_with": [
+    {
+     "text": "Masked CROSS (ePrint 2026/2278): arithmetic / Boolean masking gadgets at arbitrary order, no standalone gate list or AND count for F_127 / F_509 arithmetic. Context only.",
+     "source": "https://eprint.iacr.org/2026/2278",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "Fermat inversion by a 8S + 4M addition chain over the release's own sqr / mul",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-cross-gf509-exp16",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "CROSS R-SDP(G) restricted group: e → 16^e mod 509 for e in 0..126 (7 in → 9), fewest AND and lowest AND-depth",
+   "ours": "1,632 gates · 427 AND · GD 264",
+   "points": [
+    "1,632 g · 427 AND · GD 264 · AD 123",
+    "1,736 g · 503 AND · GD 182 · AD 74"
+   ],
+   "compared_with": [
+    {
+     "text": "Masked CROSS (ePrint 2026/2278): arithmetic / Boolean masking gadgets at arbitrary order, no standalone gate list or AND count for F_127 / F_509 arithmetic. Context only.",
+     "source": "https://eprint.iacr.org/2026/2278",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf1021-add",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_1021 = 2^10 − 3 (PERK) addition (a + b) mod p (20 in → 10), fewest AND and lowest AND-depth",
+   "ours": "98 gates · 28 AND · GD 31",
+   "points": [
+    "98 g · 28 AND · GD 31 · AD 11",
+    "161 g · 67 AND · GD 16 · AD 7"
+   ],
+   "compared_with": [
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "standard modular adder (parallel-prefix, end-around carry or conditional p-subtraction) given as an explicit gate list; first published as a gate list only, no new technique claimed",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf1021-sub",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_1021 = 2^10 − 3 (PERK) subtraction (a − b) mod p (20 in → 10), fewest AND and lowest AND-depth",
+   "ours": "102 gates · 27 AND · GD 32",
+   "points": [
+    "102 g · 27 AND · GD 32 · AD 11",
+    "191 g · 73 AND · GD 16 · AD 6"
+   ],
+   "compared_with": [
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "standard modular adder (parallel-prefix, end-around carry or conditional p-subtraction) given as an explicit gate list; first published as a gate list only, no new technique claimed",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf1021-mul",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_1021 = 2^10 − 3 (PERK) multiplication a · b mod p (20 in → 10), fewest AND and lowest AND-depth",
+   "ours": "867 gates · 268 AND · GD 63",
+   "points": [
+    "867 g · 268 AND · GD 63 · AD 28",
+    "973 g · 321 AND · GD 37 · AD 15"
+   ],
+   "compared_with": [
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf1021-sqr",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_1021 = 2^10 − 3 (PERK) squaring a^2 mod p (10 in → 10), fewest AND and lowest AND-depth",
+   "ours": "504 gates · 151 AND · GD 60",
+   "points": [
+    "504 g · 151 AND · GD 60 · AD 26",
+    "610 g · 204 AND · GD 34 · AD 14"
+   ],
+   "compared_with": [
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
+   "id": "pqc-gf1021-inv",
+   "kind": "circuit",
+   "family": "pqc-prime",
+   "release": "pqc-cross-less-sdith-perk-boolean-circuits",
+   "commit": "3237e343b4adfd3bc60b85afab39fab4b05e4a9c",
+   "target": "F_1021 = 2^10 − 3 (PERK) inversion a^(p−2) mod p, 0 → 0 (10 in → 10), fewest AND and lowest AND-depth",
+   "ours": "7,992 gates · 2,431 AND · GD 792",
+   "points": [
+    "7,992 g · 2,431 AND · GD 792 · AD 346",
+    "9,370 g · 3,120 AND · GD 454 · AD 186"
+   ],
+   "compared_with": [
+    {
+     "text": "No F_p arithmetic for these primes in the NIST Circuit Complexity collection (usnistgov/Circuits) or the Bristol Fashion MPC circuits. Context only.",
+     "source": "https://nigelsmart.github.io/MPC-Circuits/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "Fermat inversion by a 9S + 4M addition chain over the release's own sqr / mul",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25139694"
+  },
+  {
    "id": "photon256-perm",
    "kind": "circuit",
    "family": "photon256",
@@ -14265,6 +15035,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-13",
+   "kind": "published",
+   "text": "CROSS, LESS, SDitH and PERK family: 44 zero-NOT circuits over {AND, XOR, XNOR} (9 with no XNOR) for small-prime field arithmetic in four NIST Round 2 additional signature candidates, each checked on its whole input domain (up to all 1,042,441 pairs over F_1021). Multipliers: F_127 in 103 AND (AND-depth 17) or at AND-depth 9 (115 AND), F_251 in 181 AND or at AND-depth 19, F_509 in 218 AND or at AND-depth 16, F_1021 in 268 AND or at AND-depth 15; with add, sub, sqr and Fermat inversion (F_127 inverse in 585 AND, or AND-depth 75) for each field. CROSS restricted-group gadgets: 2^e mod 127 in 4 AND, x · 2^e mod 127 in 21 AND at AND-depth 3, and 16^e mod 509 in 427 AND or at AND-depth 74. No comparable published gate-level circuit was found, so all 23 targets are first published; no optimality is claimed.",
+   "link": "/research/#pqc-prime"
+  },
   {
    "date": "2026-12-12",
    "kind": "published",
