@@ -14,7 +14,8 @@
   "We can be wrong: a better result may exist that we did not find, and our own counts can contain mistakes. Held means best we know of on the date shown. Corrections: https://github.com/verifyhash/records/issues or research@verifyhash.com.",
   "Others only: rows listed at additionchains.com that we track but have no chain for, and circuit targets we audited where a published circuit is the best known and we have published none. Shown for completeness, not counted as ours.",
   "Public elsewhere: a shorter chain we found published outside additionchains.com (e.g. an open pull request). Our chain may still be the listed one there; the row names the holder of the shorter chain and is not counted as ours.",
-  "Linear codes: held by VerifyHash when our minimum distance d is higher than the lower bound listed at codetables.de (Markus Grassl) and than every other published code with the same length, dimension and field that we found. Codes that only match a published code are not counted."
+  "Linear codes: held by VerifyHash when our minimum distance d is higher than the lower bound listed at codetables.de (Markus Grassl) and than every other published code with the same length, dimension and field that we found. Codes that only match a published code are not counted.",
+  "Complete caps: held by VerifyHash when our explicit complete cap in PG(N, q) is smaller than every published complete cap we found for the same space, which lowers the upper bound on t_2(N, q). Caps that only match a published size are not counted."
  ],
  "families": [
   {
@@ -591,6 +592,15 @@
    "intro": "Explicit bilinear multiplication algorithms (U, V, W tensors) for primary jet rings F_{q^m}[t]/(t^e) ≅ F_q[x]/(p(x)^e) and the truncated, cyclic and negacyclic algebras that split into them by CRT: six over F_2 and ten symmetric (U = V) tensors over F_5. Over F_2 the rank-35 tensor for truncated multiplication T_11 = F_2[x]/(x^11) is one below the best published upper bound 36 (Cenk & Özbudak, TCS 2011, as listed in C. Wang, arXiv:2603.07280v11, Aug 2026, Table 6; lower bound 27), and the jet-ring tensors for F_8[t]/(t^2) (16) and F_16[t]/(t^2) (24, symmetric) are below the full-product bounds R(P_6) ≤ 17 (Montgomery 2005) and R(P_8) ≤ 26 (Fan & Hasan 2007), which also bound these quotient algebras. The F_5 tensors are Riemann–Roch evaluations on the maximal elliptic curve y^2 = x^3 + 3x and realize the general genus-1 Chudnovsky–Randriambololona bound 3d − 5, credited by the release; they are explicit instances of that bound, not improvements on it. None is claimed optimal. Rank = number of bilinear products (lower is better).",
    "release": "f5-f2-jet-ring-bilinear-records",
    "doi": "10.5281/zenodo.25141447",
+   "page": null
+  },
+  {
+   "id": "complete-caps-pg3-pg4",
+   "title": "Smallest complete caps in PG(3, q) and PG(4, q) (upper bounds on t_2(N, q))",
+   "kind": "geometry",
+   "intro": "Explicit complete caps in the projective spaces PG(N, q): sets of points, no three collinear, such that every other point of the space lies on a secant line. Their sizes are upper bounds on t_2(N, q), the smallest size of a complete cap. Five caps, in PG(4, 17), PG(4, 19), PG(4, 23), PG(3, 61) and PG(3, 71), are smaller than the randomized-greedy caps in the tables of Bartoli, Davydov, Kreshchuk, Marcugini and Pambianco (arXiv:1610.09656, Tables 2 and 4; Ars Combinatoria 147, 2019), which we found to be the smallest published for these q. Each cap is also the parity-check matrix of a quasi-perfect [n, n − N − 1, 4]_q code with covering radius 2. None is claimed optimal. Size = number of points (lower is better).",
+   "release": "smallest-complete-caps-pg3-pg4",
+   "doi": "10.5281/zenodo.25141804",
    "page": null
   },
   {
@@ -15445,6 +15455,196 @@
    "doi": "10.5281/zenodo.25141447"
   },
   {
+   "id": "pg4-q17-complete-cap-251",
+   "kind": "complete-cap",
+   "family": "complete-caps-pg3-pg4",
+   "release": "smallest-complete-caps-pg3-pg4",
+   "commit": "51650bc76811343075a5aae001acf8d45de40248",
+   "target": "Smallest complete cap t_2(4, 17) in PG(4, 17) (88,741 points)",
+   "ours": "complete 251-cap",
+   "points": [
+    "complete 251-cap in PG(4, 17): no three collinear, all 88,490 other points on a secant · file caps/pg4_q17_k251.txt",
+    "quasi-perfect [251, 246, 4]_17 code, covering radius 2 · covering density 5.659737 (was 5.796077)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bartoli, Davydov, Kreshchuk, Marcugini, Pambianco, arXiv:1610.09656 (2016), Table 4, randomized greedy: t_2(4, 17) ≤ 254; Ars Combinatoria 147 (2019) 87–96",
+     "source": "https://arxiv.org/abs/1610.09656",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "251 is 3 below the published upper bound 254; t_2(4, 17) ≤ 251. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the five cap files at commit 51650bc (= tag v1.0.0), one cap at a time: SHA256SUMS matched (all 8 files OK); size, coordinates in F_q (q prime), canonical normalization and distinctness checked; for every pair of cap points all q − 1 further points of the secant line were enumerated and normalized: none is a cap point (no three collinear) and together they cover all |PG(N, q)| − n points outside the cap (complete); maximum secant multiplicities 17, 19, 20, 20, 21 matched caps/index.json. Zenodo DOI 10.5281/zenodo.25141804 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); arXiv:1610.09656 source read: Table 2 (PG(3, q), randomized greedy: q = 61 → 229, q = 71 → 273) and Table 4 (PG(4, q), randomized greedy: q = 17 → 254, q = 19 → 309, q = 23 → 425); the lexicap Tables 1 and 3 are larger; arXiv:1706.01941, 1406.5060 and a web search for later tables found nothing smaller. The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25141804",
+   "headline": {
+    "metric": "points",
+    "higher": false,
+    "before": 254,
+    "after": 251,
+    "by": "Bartoli et al., arXiv:1610.09656, Table 4",
+    "note": "randomized greedy",
+    "src": "https://arxiv.org/abs/1610.09656"
+   }
+  },
+  {
+   "id": "pg4-q19-complete-cap-303",
+   "kind": "complete-cap",
+   "family": "complete-caps-pg3-pg4",
+   "release": "smallest-complete-caps-pg3-pg4",
+   "commit": "51650bc76811343075a5aae001acf8d45de40248",
+   "target": "Smallest complete cap t_2(4, 19) in PG(4, 19) (137,561 points)",
+   "ours": "complete 303-cap",
+   "points": [
+    "complete 303-cap in PG(4, 19): no three collinear, all 137,258 other points on a secant · file caps/pg4_q19_k303.txt",
+    "quasi-perfect [303, 298, 4]_19 code, covering radius 2 · covering density 5.989028 (was 6.228922)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bartoli, Davydov, Kreshchuk, Marcugini, Pambianco, arXiv:1610.09656 (2016), Table 4, randomized greedy: t_2(4, 19) ≤ 309; Ars Combinatoria 147 (2019) 87–96",
+     "source": "https://arxiv.org/abs/1610.09656",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "303 is 6 below the published upper bound 309; t_2(4, 19) ≤ 303. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the five cap files at commit 51650bc (= tag v1.0.0), one cap at a time: SHA256SUMS matched (all 8 files OK); size, coordinates in F_q (q prime), canonical normalization and distinctness checked; for every pair of cap points all q − 1 further points of the secant line were enumerated and normalized: none is a cap point (no three collinear) and together they cover all |PG(N, q)| − n points outside the cap (complete); maximum secant multiplicities 17, 19, 20, 20, 21 matched caps/index.json. Zenodo DOI 10.5281/zenodo.25141804 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); arXiv:1610.09656 source read: Table 2 (PG(3, q), randomized greedy: q = 61 → 229, q = 71 → 273) and Table 4 (PG(4, q), randomized greedy: q = 17 → 254, q = 19 → 309, q = 23 → 425); the lexicap Tables 1 and 3 are larger; arXiv:1706.01941, 1406.5060 and a web search for later tables found nothing smaller. The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25141804",
+   "headline": {
+    "metric": "points",
+    "higher": false,
+    "before": 309,
+    "after": 303,
+    "by": "Bartoli et al., arXiv:1610.09656, Table 4",
+    "note": "randomized greedy",
+    "src": "https://arxiv.org/abs/1610.09656"
+   }
+  },
+  {
+   "id": "pg4-q23-complete-cap-417",
+   "kind": "complete-cap",
+   "family": "complete-caps-pg3-pg4",
+   "release": "smallest-complete-caps-pg3-pg4",
+   "commit": "51650bc76811343075a5aae001acf8d45de40248",
+   "target": "Smallest complete cap t_2(4, 23) in PG(4, 23) (292,561 points)",
+   "ours": "complete 417-cap",
+   "points": [
+    "complete 417-cap in PG(4, 23): no three collinear, all 292,144 other points on a secant · file caps/pg4_q23_k417.txt",
+    "quasi-perfect [417, 412, 4]_23 code, covering radius 2 · covering density 6.523798 (was 6.776791)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bartoli, Davydov, Kreshchuk, Marcugini, Pambianco, arXiv:1610.09656 (2016), Table 4, randomized greedy: t_2(4, 23) ≤ 425; Ars Combinatoria 147 (2019) 87–96",
+     "source": "https://arxiv.org/abs/1610.09656",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "417 is 8 below the published upper bound 425; t_2(4, 23) ≤ 417. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the five cap files at commit 51650bc (= tag v1.0.0), one cap at a time: SHA256SUMS matched (all 8 files OK); size, coordinates in F_q (q prime), canonical normalization and distinctness checked; for every pair of cap points all q − 1 further points of the secant line were enumerated and normalized: none is a cap point (no three collinear) and together they cover all |PG(N, q)| − n points outside the cap (complete); maximum secant multiplicities 17, 19, 20, 20, 21 matched caps/index.json. Zenodo DOI 10.5281/zenodo.25141804 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); arXiv:1610.09656 source read: Table 2 (PG(3, q), randomized greedy: q = 61 → 229, q = 71 → 273) and Table 4 (PG(4, q), randomized greedy: q = 17 → 254, q = 19 → 309, q = 23 → 425); the lexicap Tables 1 and 3 are larger; arXiv:1706.01941, 1406.5060 and a web search for later tables found nothing smaller. The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25141804",
+   "headline": {
+    "metric": "points",
+    "higher": false,
+    "before": 425,
+    "after": 417,
+    "by": "Bartoli et al., arXiv:1610.09656, Table 4",
+    "note": "randomized greedy",
+    "src": "https://arxiv.org/abs/1610.09656"
+   }
+  },
+  {
+   "id": "pg3-q61-complete-cap-228",
+   "kind": "complete-cap",
+   "family": "complete-caps-pg3-pg4",
+   "release": "smallest-complete-caps-pg3-pg4",
+   "commit": "51650bc76811343075a5aae001acf8d45de40248",
+   "target": "Smallest complete cap t_2(3, 61) in PG(3, 61) (230,764 points)",
+   "ours": "complete 228-cap",
+   "points": [
+    "complete 228-cap in PG(3, 61): no three collinear, all 230,536 other points on a secant · file caps/pg3_q61_k228.txt",
+    "quasi-perfect [228, 224, 4]_61 code, covering radius 2 · covering density 6.729420 (was 6.788706)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bartoli, Davydov, Kreshchuk, Marcugini, Pambianco, arXiv:1610.09656 (2016), Table 2, randomized greedy: t_2(3, 61) ≤ 229; Ars Combinatoria 147 (2019) 87–96",
+     "source": "https://arxiv.org/abs/1610.09656",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "228 is 1 below the published upper bound 229; t_2(3, 61) ≤ 228. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the five cap files at commit 51650bc (= tag v1.0.0), one cap at a time: SHA256SUMS matched (all 8 files OK); size, coordinates in F_q (q prime), canonical normalization and distinctness checked; for every pair of cap points all q − 1 further points of the secant line were enumerated and normalized: none is a cap point (no three collinear) and together they cover all |PG(N, q)| − n points outside the cap (complete); maximum secant multiplicities 17, 19, 20, 20, 21 matched caps/index.json. Zenodo DOI 10.5281/zenodo.25141804 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); arXiv:1610.09656 source read: Table 2 (PG(3, q), randomized greedy: q = 61 → 229, q = 71 → 273) and Table 4 (PG(4, q), randomized greedy: q = 17 → 254, q = 19 → 309, q = 23 → 425); the lexicap Tables 1 and 3 are larger; arXiv:1706.01941, 1406.5060 and a web search for later tables found nothing smaller. The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25141804",
+   "headline": {
+    "metric": "points",
+    "higher": false,
+    "before": 229,
+    "after": 228,
+    "by": "Bartoli et al., arXiv:1610.09656, Table 2",
+    "note": "randomized greedy",
+    "src": "https://arxiv.org/abs/1610.09656"
+   }
+  },
+  {
+   "id": "pg3-q71-complete-cap-272",
+   "kind": "complete-cap",
+   "family": "complete-caps-pg3-pg4",
+   "release": "smallest-complete-caps-pg3-pg4",
+   "commit": "51650bc76811343075a5aae001acf8d45de40248",
+   "target": "Smallest complete cap t_2(3, 71) in PG(3, 71) (363,024 points)",
+   "ours": "complete 272-cap",
+   "points": [
+    "complete 272-cap in PG(3, 71): no three collinear, all 362,752 other points on a secant · file caps/pg3_q71_k272.txt",
+    "quasi-perfect [272, 268, 4]_71 code, covering radius 2 · covering density 7.107497 (was 7.159948)"
+   ],
+   "compared_with": [
+    {
+     "text": "Bartoli, Davydov, Kreshchuk, Marcugini, Pambianco, arXiv:1610.09656 (2016), Table 2, randomized greedy: t_2(3, 71) ≤ 273; Ars Combinatoria 147 (2019) 87–96",
+     "source": "https://arxiv.org/abs/1610.09656",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "272 is 1 below the published upper bound 273; t_2(3, 71) ≤ 272. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the five cap files at commit 51650bc (= tag v1.0.0), one cap at a time: SHA256SUMS matched (all 8 files OK); size, coordinates in F_q (q prime), canonical normalization and distinctness checked; for every pair of cap points all q − 1 further points of the secant line were enumerated and normalized: none is a cap point (no three collinear) and together they cover all |PG(N, q)| − n points outside the cap (complete); maximum secant multiplicities 17, 19, 20, 20, 21 matched caps/index.json. Zenodo DOI 10.5281/zenodo.25141804 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); arXiv:1610.09656 source read: Table 2 (PG(3, q), randomized greedy: q = 61 → 229, q = 71 → 273) and Table 4 (PG(4, q), randomized greedy: q = 17 → 254, q = 19 → 309, q = 23 → 425); the lexicap Tables 1 and 3 are larger; arXiv:1706.01941, 1406.5060 and a web search for later tables found nothing smaller. The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25141804",
+   "headline": {
+    "metric": "points",
+    "higher": false,
+    "before": 273,
+    "after": 272,
+    "by": "Bartoli et al., arXiv:1610.09656, Table 2",
+    "note": "randomized greedy",
+    "src": "https://arxiv.org/abs/1610.09656"
+   }
+  },
+  {
    "id": "gf2m-rs-gf256-11d-mul",
    "kind": "circuit",
    "family": "gf2m-rs",
@@ -16757,6 +16957,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-13",
+   "kind": "published",
+   "text": "Smallest complete caps: explicit complete caps of sizes 251, 303 and 417 in PG(4, 17), PG(4, 19) and PG(4, 23), and 228 and 272 in PG(3, 61) and PG(3, 71), each smaller than the randomized-greedy caps in Bartoli, Davydov, Kreshchuk, Marcugini and Pambianco (arXiv:1610.09656; 254, 309, 425, 229, 273). So t_2(4, 17) ≤ 251, t_2(4, 19) ≤ 303, t_2(4, 23) ≤ 417, t_2(3, 61) ≤ 228 and t_2(3, 71) ≤ 272. The cap property and completeness were checked independently over every point of each space.",
+   "link": "/research/#complete-caps-pg3-pg4"
+  },
   {
    "date": "2026-12-13",
    "kind": "published",
