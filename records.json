@@ -932,6 +932,15 @@
       "page": null
     },
     {
+      "id": "m4-pg7-5general-sets-d6",
+      "title": "Large 5-general sets in PG(7, 7), PG(7, 8) and PG(7, 9) (lower bounds on m_4(7, q)) and distance-6 linear codes of redundancy 8",
+      "kind": "geometry",
+      "intro": "Three explicit 5-general sets (sets of points spanning the space with no five in a 3-dimensional subspace, i.e. every five points linearly independent): 57 points in PG(7, 7), 72 in PG(7, 8) and 89 in PG(7, 9). As parity-check matrices they give [57, 49, 6]_7, [72, 64, 6]_8 and [89, 81, 6]_9 linear codes (and strength-5 orthogonal arrays OA(7^8, 57, 7, 5), OA(8^8, 72, 8, 5), OA(9^8, 89, 9, 5)); deleting trailing columns gives d = 6 codes down to [51, 43, 6]_7, [65, 57, 6]_8 and [84, 76, 6]_9. Grassl's codetables.de lists d = 5 at all these lengths; its longest listed d = 6 codes with redundancy 8 are [50, 42, 6]_7, [64, 56, 6]_8 and [83, 75, 6]_9 (all Grassl, Gra), so m_4(7, 7) ≥ 57, m_4(7, 8) ≥ 72 and m_4(7, 9) ≥ 89. The release counts 21 improved codetables.de entries (3 full codes and 18 shortened ones); at 13 of them ([56, 48]_7, [57, 49]_7, [68, 60]_8 through [72, 64]_8 and [84, 76]_9 through [89, 81]_9) the listed upper bound is 6, so d = 6 is optimal for those parameters. Shortened codes are listed with their parent, not counted separately. Completeness of the sets is not claimed. Not claimed optimal as sets. Size = number of points (higher is better). GF(8) = F_2[a]/(a^3 + a + 1), GF(9) = F_3[w]/(w^2 + 2w + 2).",
+      "release": "finite-geometry-records",
+      "doi": "10.5281/zenodo.25168102",
+      "page": null
+    },
+    {
       "id": "vdw-2-colour-12-term",
       "title": "Van der Waerden number W(2, 12): a 2-colouring of {1, …, 745559} with no monochromatic 12-term arithmetic progression",
       "kind": "other",
@@ -25195,6 +25204,141 @@
       }
     },
     {
+      "id": "pg7-q7-m4-57",
+      "kind": "large-cap",
+      "family": "m4-pg7-5general-sets-d6",
+      "release": "finite-geometry-records",
+      "commit": "077ced728d282a7cd42a79ff22eb62bd0a90c767",
+      "target": "Largest 5-general set m_4(7, 7) in PG(7, 7) (960,800 points); distance-6 codes of redundancy 8 over GF(7)",
+      "ours": "57-point 5-general set",
+      "points": [
+        "57-point 5-general set in PG(7, 7): every five points linearly independent (all 4,187,106 quintuples) · file releases/189-record-m4-pg7-5general-sets-d6-codes/codes/pg7_7_n57.json",
+        "[57, 49, 6]_7 code and OA(7^8, 57, 7, 5) · deleting trailing columns gives 6 more d = 6 codes down to [51, 43, 6]_7 (codetables.de: d = 5); 2 closures: [56, 48]_7 and [57, 49]_7 of the codetables.de upper bound 6 (d = 6 optimal for those parameters); listed here, not counted separately"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de (2026-12-13): [50, 42, 6]_7 (Grassl, Gra, inverse shortening, last modified 2006-04-25), so m_4(7, 7) ≥ 50; [51, 43]_7 through [55, 47]_7 listed with d = 5, upper bound 7; [56, 48]_7 and [57, 49]_7 with d = 5, upper bound 6",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=7&n=50&k=42",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "F. Pavese, On 4-general sets in finite projective spaces, arXiv:2305.13838, and arXiv:2611.14433 (2026, quasi-cyclic codes and Construction X, k ≤ 8): no longer [n, n − 8, 6]_q code for this q (per the release's literature check)",
+          "source": "https://arxiv.org/abs/2305.13838",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "subdir": "releases/189-record-m4-pg7-5general-sets-d6-codes",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "57 is 7 above the 50 from the [50, 42, 6]_7 code listed at codetables.de; m_4(7, 7) ≥ 57. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the three code files in releases/189-record-m4-pg7-5general-sets-d6-codes at commit 077ced7 (= tag v1.3.0 of finite-geometry-records), one set at a time: files' SHA-256 matched releases/189-record-m4-pg7-5general-sets-d6-codes/SHA256SUMS (README, PRIOR_ART_PROOF.json, .zenodo.json and the four codes/ files); GF(7) as integers mod 7, GF(8) = F_2[a]/(a^3 + a + 1) and GF(9) = F_3[w]/(w^2 + 2w + 2) as stated, field axioms checked exhaustively; the listed points equal the columns of H, all normalized and projectively distinct; rank 8 for the full matrix and the shortest improved prefix (51, 65 and 84 columns); every combination of at most two columns with nonzero coefficients (zero, (q − 1)·n singles, C(n, 2)(q − 1)^2 pairs: 57,799, 125,749 and 251,337 vectors) is distinct, so d ≥ 5, and none of the C(n, 3)(q − 1)^2 three-column combinations with leading coefficient 1 (1,053,360, 2,922,360 and 7,268,096) equals any of them, so there is no nonzero codeword of weight ≤ 5 (every five points independent, d ≥ 6); a mutation control (last column replaced by the sum of four others) was rejected; the stated weight-6 codewords have zero syndrome and lie inside the shortest improved prefix (max index 20, 30, 65), so d = 6 for the full and all shortened codes. Zenodo DOI 10.5281/zenodo.25168102 checked (VerifyHash, version 1.3.0, 2026-12-13, same title, linked to the finite-geometry-records v1.3.0 GitHub release); codetables.de fetched live for [50, 42]_7 through [58, 50]_7, [64, 56]_8 through [73, 65]_8 and [83, 75]_9 through [90, 82]_9: longest d = 6 entries [50, 42, 6]_7 (2006-04-25), [64, 56, 6]_8 (2006-08-24) and [83, 75, 6]_9 (2006-05-03), all Grassl (Gra); lower bound 5 for every claimed entry, upper bound 7 for [51, 43]_7 to [55, 47]_7 and [65, 57]_8 to [67, 59]_8 and 6 for the other 13. A web search found no longer [n, n − 8, 6]_q code for these q; the release's literature check (arXiv:2611.14433, arXiv:2305.13838, arXiv:2610.03272, Bierbrauer–Edel cap survey, MinT) was not re-read. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25168102",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 50,
+        "after": 57,
+        "by": "Grassl Gra (codetables.de)",
+        "note": "",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=7&n=50&k=42"
+      }
+    },
+    {
+      "id": "pg7-q8-m4-72",
+      "kind": "large-cap",
+      "family": "m4-pg7-5general-sets-d6",
+      "release": "finite-geometry-records",
+      "commit": "077ced728d282a7cd42a79ff22eb62bd0a90c767",
+      "target": "Largest 5-general set m_4(7, 8) in PG(7, 8) (2,396,745 points); distance-6 codes of redundancy 8 over GF(8)",
+      "ours": "72-point 5-general set",
+      "points": [
+        "72-point 5-general set in PG(7, 8): every five points linearly independent (all 13,991,544 quintuples) · file releases/189-record-m4-pg7-5general-sets-d6-codes/codes/pg7_8_n72.json",
+        "[72, 64, 6]_8 code and OA(8^8, 72, 8, 5) · deleting trailing columns gives 7 more d = 6 codes down to [65, 57, 6]_8 (codetables.de: d = 5); 5 closures: [68, 60]_8 through [72, 64]_8 of the codetables.de upper bound 6 (d = 6 optimal for those parameters); listed here, not counted separately"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de (2026-12-13): [64, 56, 6]_8 (Grassl, Gra, inverse shortening, last modified 2006-08-24), so m_4(7, 8) ≥ 64; [65, 57]_8 through [67, 59]_8 listed with d = 5, upper bound 7; [68, 60]_8 through [72, 64]_8 with d = 5, upper bound 6",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=8&n=64&k=56",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "F. Pavese, On 4-general sets in finite projective spaces, arXiv:2305.13838, and arXiv:2611.14433 (2026, quasi-cyclic codes and Construction X, k ≤ 8): no longer [n, n − 8, 6]_q code for this q (per the release's literature check)",
+          "source": "https://arxiv.org/abs/2305.13838",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "subdir": "releases/189-record-m4-pg7-5general-sets-d6-codes",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "72 is 8 above the 64 from the [64, 56, 6]_8 code listed at codetables.de; m_4(7, 8) ≥ 72. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the three code files in releases/189-record-m4-pg7-5general-sets-d6-codes at commit 077ced7 (= tag v1.3.0 of finite-geometry-records), one set at a time: files' SHA-256 matched releases/189-record-m4-pg7-5general-sets-d6-codes/SHA256SUMS (README, PRIOR_ART_PROOF.json, .zenodo.json and the four codes/ files); GF(7) as integers mod 7, GF(8) = F_2[a]/(a^3 + a + 1) and GF(9) = F_3[w]/(w^2 + 2w + 2) as stated, field axioms checked exhaustively; the listed points equal the columns of H, all normalized and projectively distinct; rank 8 for the full matrix and the shortest improved prefix (51, 65 and 84 columns); every combination of at most two columns with nonzero coefficients (zero, (q − 1)·n singles, C(n, 2)(q − 1)^2 pairs: 57,799, 125,749 and 251,337 vectors) is distinct, so d ≥ 5, and none of the C(n, 3)(q − 1)^2 three-column combinations with leading coefficient 1 (1,053,360, 2,922,360 and 7,268,096) equals any of them, so there is no nonzero codeword of weight ≤ 5 (every five points independent, d ≥ 6); a mutation control (last column replaced by the sum of four others) was rejected; the stated weight-6 codewords have zero syndrome and lie inside the shortest improved prefix (max index 20, 30, 65), so d = 6 for the full and all shortened codes. Zenodo DOI 10.5281/zenodo.25168102 checked (VerifyHash, version 1.3.0, 2026-12-13, same title, linked to the finite-geometry-records v1.3.0 GitHub release); codetables.de fetched live for [50, 42]_7 through [58, 50]_7, [64, 56]_8 through [73, 65]_8 and [83, 75]_9 through [90, 82]_9: longest d = 6 entries [50, 42, 6]_7 (2006-04-25), [64, 56, 6]_8 (2006-08-24) and [83, 75, 6]_9 (2006-05-03), all Grassl (Gra); lower bound 5 for every claimed entry, upper bound 7 for [51, 43]_7 to [55, 47]_7 and [65, 57]_8 to [67, 59]_8 and 6 for the other 13. A web search found no longer [n, n − 8, 6]_q code for these q; the release's literature check (arXiv:2611.14433, arXiv:2305.13838, arXiv:2610.03272, Bierbrauer–Edel cap survey, MinT) was not re-read. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25168102",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 64,
+        "after": 72,
+        "by": "Grassl Gra (codetables.de)",
+        "note": "",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=8&n=64&k=56"
+      }
+    },
+    {
+      "id": "pg7-q9-m4-89",
+      "kind": "large-cap",
+      "family": "m4-pg7-5general-sets-d6",
+      "release": "finite-geometry-records",
+      "commit": "077ced728d282a7cd42a79ff22eb62bd0a90c767",
+      "target": "Largest 5-general set m_4(7, 9) in PG(7, 9) (5,380,840 points); distance-6 codes of redundancy 8 over GF(9)",
+      "ours": "89-point 5-general set",
+      "points": [
+        "89-point 5-general set in PG(7, 9): every five points linearly independent (all 41,507,642 quintuples) · file releases/189-record-m4-pg7-5general-sets-d6-codes/codes/pg7_9_n89.json",
+        "[89, 81, 6]_9 code and OA(9^8, 89, 9, 5) · deleting trailing columns gives 5 more d = 6 codes down to [84, 76, 6]_9 (codetables.de: d = 5); 6 closures: [84, 76]_9 through [89, 81]_9 of the codetables.de upper bound 6 (d = 6 optimal for those parameters); listed here, not counted separately"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de (2026-12-13): [83, 75, 6]_9 (Grassl, Gra, inverse shortening, last modified 2006-05-03), so m_4(7, 9) ≥ 83; [84, 76]_9 through [89, 81]_9 listed with d = 5, upper bound 6",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=9&n=83&k=75",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "F. Pavese, On 4-general sets in finite projective spaces, arXiv:2305.13838, and arXiv:2611.14433 (2026, quasi-cyclic codes and Construction X, k ≤ 8): no longer [n, n − 8, 6]_q code for this q (per the release's literature check)",
+          "source": "https://arxiv.org/abs/2305.13838",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "subdir": "releases/189-record-m4-pg7-5general-sets-d6-codes",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "89 is 6 above the 83 from the [83, 75, 6]_9 code listed at codetables.de; m_4(7, 9) ≥ 89. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the three code files in releases/189-record-m4-pg7-5general-sets-d6-codes at commit 077ced7 (= tag v1.3.0 of finite-geometry-records), one set at a time: files' SHA-256 matched releases/189-record-m4-pg7-5general-sets-d6-codes/SHA256SUMS (README, PRIOR_ART_PROOF.json, .zenodo.json and the four codes/ files); GF(7) as integers mod 7, GF(8) = F_2[a]/(a^3 + a + 1) and GF(9) = F_3[w]/(w^2 + 2w + 2) as stated, field axioms checked exhaustively; the listed points equal the columns of H, all normalized and projectively distinct; rank 8 for the full matrix and the shortest improved prefix (51, 65 and 84 columns); every combination of at most two columns with nonzero coefficients (zero, (q − 1)·n singles, C(n, 2)(q − 1)^2 pairs: 57,799, 125,749 and 251,337 vectors) is distinct, so d ≥ 5, and none of the C(n, 3)(q − 1)^2 three-column combinations with leading coefficient 1 (1,053,360, 2,922,360 and 7,268,096) equals any of them, so there is no nonzero codeword of weight ≤ 5 (every five points independent, d ≥ 6); a mutation control (last column replaced by the sum of four others) was rejected; the stated weight-6 codewords have zero syndrome and lie inside the shortest improved prefix (max index 20, 30, 65), so d = 6 for the full and all shortened codes. Zenodo DOI 10.5281/zenodo.25168102 checked (VerifyHash, version 1.3.0, 2026-12-13, same title, linked to the finite-geometry-records v1.3.0 GitHub release); codetables.de fetched live for [50, 42]_7 through [58, 50]_7, [64, 56]_8 through [73, 65]_8 and [83, 75]_9 through [90, 82]_9: longest d = 6 entries [50, 42, 6]_7 (2006-04-25), [64, 56, 6]_8 (2006-08-24) and [83, 75, 6]_9 (2006-05-03), all Grassl (Gra); lower bound 5 for every claimed entry, upper bound 7 for [51, 43]_7 to [55, 47]_7 and [65, 57]_8 to [67, 59]_8 and 6 for the other 13. A web search found no longer [n, n − 8, 6]_q code for these q; the release's literature check (arXiv:2611.14433, arXiv:2305.13838, arXiv:2610.03272, Bierbrauer–Edel cap survey, MinT) was not re-read. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25168102",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 83,
+        "after": 89,
+        "by": "Grassl Gra (codetables.de)",
+        "note": "",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=9&n=83&k=75"
+      }
+    },
+    {
       "id": "vdw-w2-12-745559",
       "kind": "other",
       "family": "vdw-2-colour-12-term",
@@ -29443,6 +29587,12 @@
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-13",
+      "kind": "published",
+      "text": "5-general sets in PG(7, q): explicit 5-general sets of 57 points in PG(7, 7), 72 in PG(7, 8) and 89 in PG(7, 9) (every five points linearly independent), giving [57, 49, 6]_7, [72, 64, 6]_8 and [89, 81, 6]_9 codes and their shortenings down to [51, 43, 6]_7, [65, 57, 6]_8 and [84, 76, 6]_9, where codetables.de lists d = 5 (21 entries; at 13 of them the upper bound is 6, so d = 6 is optimal there). So m_4(7, 7) ≥ 57 (was 50), m_4(7, 8) ≥ 72 (was 64) and m_4(7, 9) ≥ 89 (was 83), all previous entries by Grassl. Every combination of up to five columns was checked independently. Not claimed optimal as sets.",
+      "link": "/research/#m4-pg7-5general-sets-d6"
+    },
     {
       "date": "2026-12-13",
       "kind": "published",
