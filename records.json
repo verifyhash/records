@@ -778,6 +778,15 @@
       "page": null
     },
     {
+      "id": "binary-covering-codes-radius3",
+      "title": "Binary linear covering codes of covering radius 3 with codimension 12, 13, 24 and 27 (upper bounds on ℓ_2(r, 3) = s_2(r − 1, 2))",
+      "kind": "code",
+      "intro": "Two explicit binary parity-check matrices of linear codes with covering radius 3: a 12 × 36 matrix of a [36, 24, 4]_2 code and a 13 × 50 matrix of a [50, 37, 3]_2 code (every syndrome is a sum of at most three columns), so ℓ_2(12, 3) = s_2(11, 2) ≤ 36 and ℓ_2(13, 3) = s_2(12, 2) ≤ 50. The 36 columns also admit a (3, 0)-partition into 17 = 2^4 + 1 subsets, which lets Construction QM_2^3 (q^m-concatenating construction, as stated in Davydov, Marcugini, Pambianco and Wu, arXiv:2609.16078 v2, October 2026) lift the code to [591, 567]_2 and [1183, 1156]_2 codes of covering radius 3, so ℓ_2(24, 3) ≤ 591 and ℓ_2(27, 3) ≤ 1183. The best values we found are those of Table 7.1 of arXiv:2609.16078 v2: 37 for r = 12 (Lobstein and Pless 1994; Östergård and Kaikkonen 1998; that paper's own (3, 0)-partition has 18 subsets, one too many for m = 4), 52 for r = 13 (Kaikkonen and Rosendahl 2003), and 618 and 1215 for r = 24 and 27 (Davydov and Drozhzhina-Labinskaya 1994). Both explicit codes are locally optimal (deleting any column raises the covering radius). None is claimed optimal. Length n = number of columns (lower is better).",
+      "release": "finite-geometry-records",
+      "doi": "10.5281/zenodo.25155986",
+      "page": null
+    },
+    {
       "id": "subspace-codes-a2-8-4-4",
       "title": "Binary constant-dimension subspace code A_2(8, 4; 4)",
       "kind": "code",
@@ -20466,6 +20475,162 @@
       }
     },
     {
+      "id": "binary-covering-code-r12-R3-n36",
+      "kind": "covering-code",
+      "family": "binary-covering-codes-radius3",
+      "release": "finite-geometry-records",
+      "subdir": "releases/171-record-binary-covering-codes-radius3",
+      "commit": "fd82464b8b439092e5dfa338fd69b4f76c5c70ff",
+      "target": "Shortest binary linear covering code with codimension r = 12 and covering radius R = 3, ℓ_2(12, 3) = s_2(11, 2)",
+      "ours": "[36, 24, 4]_2 code, covering radius 3",
+      "points": [
+        "[36, 24, 4]_2 code with covering radius 3: rank 12, all 4,096 syndromes covered by at most three columns, 3,461 need three · file releases/171-record-binary-covering-codes-radius3/codes/r12_n36_H.txt",
+        "minimal 2-saturating 36-set in PG(11, 2) (locally optimal) · (3, 0)-partition into 17 subsets · file releases/171-record-binary-covering-codes-radius3/codes/r12_n36_partition_p17.json · covering density 7807/4096 ≈ 1.90601 (was 2.06885)"
+      ],
+      "compared_with": [
+        {
+          "text": "Davydov, Marcugini, Pambianco, Wu, arXiv:2609.16078 v2 (2026), Table 7.1: ℓ_2(12, 3) ≤ 37 (Lobstein and Pless 1994; Östergård and Kaikkonen, Discrete Math. 178 (1998)), density 2.06885, (3, 0)-partition into 18 subsets",
+          "source": "https://arxiv.org/abs/2609.16078",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "36 is 1 below the published upper bound 37; ℓ_2(12, 3) = s_2(11, 2) ≤ 36. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written from the definitions, sharing no code with the release) run on releases/171-record-binary-covering-codes-radius3/codes/r12_n36_H.txt: 36 distinct nonzero columns, GF(2) rank 12; breadth-first search over all 4,096 syndromes: none uncovered, 3,461 need exactly three columns (so R = 3); minimum distance 4; deleting any single column leaves a syndrome at distance > 3 (locally optimal); density 7807/4,096. The 17-subset partition in codes/r12_n36_partition_p17.json covers all 36 columns once, and every vector of F_2^12 (zero as the empty sum) is a sum of at most three columns from distinct subsets (Definition 3.1 of arXiv:2609.16078). SHA256SUMS in releases/171-record-binary-covering-codes-radius3 matched (all 11 files OK) at commit fd82464 (= tag v1.1.0 of finite-geometry-records). Zenodo DOI 10.5281/zenodo.25155986 checked (VerifyHash, version 1.1.0, 2026-12-13, same title, linked to the finite-geometry-records v1.1.0 GitHub release). arXiv:2609.16078 v2 (11 Oct 2026) read: Table 7.1 lists r = 12 → 37 (2.06885, p(0) = 18, refs Cohen et al., Lobstein–Pless, Östergård–Kaikkonen), r = 13 → 52 (2.86609, Kaikkonen–Rosendahl), r = 24 → 618 (2.34477) and r = 27 → 1215 (2.22726), both Davydov–Drozhzhina-Labinskaya 1994; a web search found nothing shorter. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25155986",
+      "headline": {
+        "metric": "columns",
+        "higher": false,
+        "before": 37,
+        "after": 36,
+        "by": "Lobstein & Pless 1994; Östergård & Kaikkonen 1998, as listed in arXiv:2609.16078 v2",
+        "note": "best known for r = 12, R = 3",
+        "src": "https://arxiv.org/abs/2609.16078"
+      }
+    },
+    {
+      "id": "binary-covering-code-r13-R3-n50",
+      "kind": "covering-code",
+      "family": "binary-covering-codes-radius3",
+      "release": "finite-geometry-records",
+      "subdir": "releases/171-record-binary-covering-codes-radius3",
+      "commit": "fd82464b8b439092e5dfa338fd69b4f76c5c70ff",
+      "target": "Shortest binary linear covering code with codimension r = 13 and covering radius R = 3, ℓ_2(13, 3) = s_2(12, 2)",
+      "ours": "[50, 37, 3]_2 code, covering radius 3",
+      "points": [
+        "[50, 37, 3]_2 code with covering radius 3: rank 13, all 8,192 syndromes covered by at most three columns, 7,061 need three · file releases/171-record-binary-covering-codes-radius3/codes/r13_n50_H.txt",
+        "minimal 2-saturating 50-set in PG(12, 2) (locally optimal) · covering density 20876/8192 ≈ 2.54834 (was 2.86609)"
+      ],
+      "compared_with": [
+        {
+          "text": "Davydov, Marcugini, Pambianco, Wu, arXiv:2609.16078 v2 (2026), Table 7.1: ℓ_2(13, 3) ≤ 52 (Kaikkonen and Rosendahl, IEEE Trans. Inf. Theory 49(7) (2003)), density 2.86609",
+          "source": "https://arxiv.org/abs/2609.16078",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "50 is 2 below the published upper bound 52; ℓ_2(13, 3) = s_2(12, 2) ≤ 50. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written from the definitions, sharing no code with the release) run on releases/171-record-binary-covering-codes-radius3/codes/r13_n50_H.txt: 50 distinct nonzero columns, GF(2) rank 13; breadth-first search over all 8,192 syndromes: none uncovered, 7,061 need exactly three columns (so R = 3); minimum distance 3; deleting any single column leaves a syndrome at distance > 3 (locally optimal); density 20876/8,192. SHA256SUMS in releases/171-record-binary-covering-codes-radius3 matched (all 11 files OK) at commit fd82464 (= tag v1.1.0 of finite-geometry-records). Zenodo DOI 10.5281/zenodo.25155986 checked (VerifyHash, version 1.1.0, 2026-12-13, same title, linked to the finite-geometry-records v1.1.0 GitHub release). arXiv:2609.16078 v2 (11 Oct 2026) read: Table 7.1 lists r = 12 → 37 (2.06885, p(0) = 18, refs Cohen et al., Lobstein–Pless, Östergård–Kaikkonen), r = 13 → 52 (2.86609, Kaikkonen–Rosendahl), r = 24 → 618 (2.34477) and r = 27 → 1215 (2.22726), both Davydov–Drozhzhina-Labinskaya 1994; a web search found nothing shorter. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25155986",
+      "headline": {
+        "metric": "columns",
+        "higher": false,
+        "before": 52,
+        "after": 50,
+        "by": "Kaikkonen & Rosendahl 2003, as listed in arXiv:2609.16078 v2",
+        "note": "best known for r = 13, R = 3",
+        "src": "https://arxiv.org/abs/2609.16078"
+      }
+    },
+    {
+      "id": "binary-covering-code-r24-R3-n591",
+      "kind": "covering-code",
+      "family": "binary-covering-codes-radius3",
+      "release": "finite-geometry-records",
+      "subdir": "releases/171-record-binary-covering-codes-radius3",
+      "commit": "fd82464b8b439092e5dfa338fd69b4f76c5c70ff",
+      "target": "Shortest binary linear covering code with codimension r = 24 and covering radius R = 3, ℓ_2(24, 3) = s_2(23, 2)",
+      "ours": "[591, 567, 3]_2 code, covering radius 3",
+      "points": [
+        "[591, 567, 3]_2 code with covering radius 3 and ℓ = 2, from Construction QM_2^3 with m = 4 on the [36, 24, 4]_2 code and its 17-subset (3, 0)-partition (n = 2^4 · 37 − 1) · files releases/171-record-binary-covering-codes-radius3/codes/r12_n36_H.txt and releases/171-record-binary-covering-codes-radius3/codes/r12_n36_partition_p17.json",
+        "covering density 34404672/16777216 ≈ 2.05068 (was 2.34477) · construction listed with its seed code, matrix not shipped as a separate file"
+      ],
+      "compared_with": [
+        {
+          "text": "Davydov, Marcugini, Pambianco, Wu, arXiv:2609.16078 v2 (2026), Table 7.1: ℓ_2(24, 3) ≤ 618 (Davydov and Drozhzhina-Labinskaya, IEEE Trans. Inf. Theory 40(4) (1994)), density 2.34477",
+          "source": "https://arxiv.org/abs/2609.16078",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "591 is 27 below the published upper bound 618; ℓ_2(24, 3) = s_2(23, 2) ≤ 591. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (sharing no code with the release) on releases/171-record-binary-covering-codes-radius3/codes at commit fd82464: The 17-subset partition in codes/r12_n36_partition_p17.json covers all 36 columns once, and every vector of F_2^12 (zero as the empty sum) is a sum of at most three columns from distinct subsets (Definition 3.1 of arXiv:2609.16078). The QM_2^3 parity-check matrix was rebuilt independently from Section 3 and (6.17) of arXiv:2609.16078 (D = D_2 with W_m, indicator set F_{2^m} ∪ {*}, GF(2^4) with its own primitive polynomial, one indicator per subset): 591 distinct nonzero columns, rank 24; all 16,777,216 syndromes are sums of at most three columns (exhaustive bitmap over F_2^24), with weight-3 dependencies (d = 3). SHA256SUMS in releases/171-record-binary-covering-codes-radius3 matched (all 11 files OK) at commit fd82464 (= tag v1.1.0 of finite-geometry-records). Zenodo DOI 10.5281/zenodo.25155986 checked (VerifyHash, version 1.1.0, 2026-12-13, same title, linked to the finite-geometry-records v1.1.0 GitHub release). arXiv:2609.16078 v2 (11 Oct 2026) read: Table 7.1 lists r = 12 → 37 (2.06885, p(0) = 18, refs Cohen et al., Lobstein–Pless, Östergård–Kaikkonen), r = 13 → 52 (2.86609, Kaikkonen–Rosendahl), r = 24 → 618 (2.34477) and r = 27 → 1215 (2.22726), both Davydov–Drozhzhina-Labinskaya 1994; a web search found nothing shorter. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25155986",
+      "headline": {
+        "metric": "columns",
+        "higher": false,
+        "before": 618,
+        "after": 591,
+        "by": "Davydov & Drozhzhina-Labinskaya 1994, as listed in arXiv:2609.16078 v2",
+        "note": "best known for r = 24, R = 3",
+        "src": "https://arxiv.org/abs/2609.16078"
+      }
+    },
+    {
+      "id": "binary-covering-code-r27-R3-n1183",
+      "kind": "covering-code",
+      "family": "binary-covering-codes-radius3",
+      "release": "finite-geometry-records",
+      "subdir": "releases/171-record-binary-covering-codes-radius3",
+      "commit": "fd82464b8b439092e5dfa338fd69b4f76c5c70ff",
+      "target": "Shortest binary linear covering code with codimension r = 27 and covering radius R = 3, ℓ_2(27, 3) = s_2(26, 2)",
+      "ours": "[1183, 1156, 3]_2 code, covering radius 3",
+      "points": [
+        "[1183, 1156, 3]_2 code with covering radius 3 and ℓ = 2, from Construction QM_2^3 with m = 5 on the [36, 24, 4]_2 code with its (3, 0)-partition refined to 33 subsets (n = 2^5 · 37 − 1) · files releases/171-record-binary-covering-codes-radius3/codes/r12_n36_H.txt and releases/171-record-binary-covering-codes-radius3/codes/r12_n36_partition_p17.json",
+        "covering density 275933568/134217728 ≈ 2.05587 (was 2.22726) · construction listed with its seed code, matrix not shipped as a separate file"
+      ],
+      "compared_with": [
+        {
+          "text": "Davydov, Marcugini, Pambianco, Wu, arXiv:2609.16078 v2 (2026), Table 7.1: ℓ_2(27, 3) ≤ 1215 (Davydov and Drozhzhina-Labinskaya, IEEE Trans. Inf. Theory 40(4) (1994)), density 2.22726",
+          "source": "https://arxiv.org/abs/2609.16078",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "1183 is 32 below the published upper bound 1215; ℓ_2(27, 3) = s_2(26, 2) ≤ 1183. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (sharing no code with the release) on releases/171-record-binary-covering-codes-radius3/codes at commit fd82464: The 17-subset partition in codes/r12_n36_partition_p17.json covers all 36 columns once, and every vector of F_2^12 (zero as the empty sum) is a sum of at most three columns from distinct subsets (Definition 3.1 of arXiv:2609.16078). The QM_2^3 parity-check matrix was rebuilt independently from Section 3 and (6.17) of arXiv:2609.16078 (D = D_2 with W_m, indicator set F_{2^m} ∪ {*}, GF(2^5) with its own primitive polynomial, partition refined by us to 33 subsets): 1183 distinct nonzero columns, rank 27; all 134,217,728 syndromes are sums of at most three columns (exhaustive bitmap over F_2^27), with weight-3 dependencies (d = 3). SHA256SUMS in releases/171-record-binary-covering-codes-radius3 matched (all 11 files OK) at commit fd82464 (= tag v1.1.0 of finite-geometry-records). Zenodo DOI 10.5281/zenodo.25155986 checked (VerifyHash, version 1.1.0, 2026-12-13, same title, linked to the finite-geometry-records v1.1.0 GitHub release). arXiv:2609.16078 v2 (11 Oct 2026) read: Table 7.1 lists r = 12 → 37 (2.06885, p(0) = 18, refs Cohen et al., Lobstein–Pless, Östergård–Kaikkonen), r = 13 → 52 (2.86609, Kaikkonen–Rosendahl), r = 24 → 618 (2.34477) and r = 27 → 1215 (2.22726), both Davydov–Drozhzhina-Labinskaya 1994; a web search found nothing shorter. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25155986",
+      "headline": {
+        "metric": "columns",
+        "higher": false,
+        "before": 1215,
+        "after": 1183,
+        "by": "Davydov & Drozhzhina-Labinskaya 1994, as listed in arXiv:2609.16078 v2",
+        "note": "best known for r = 27, R = 3",
+        "src": "https://arxiv.org/abs/2609.16078"
+      }
+    },
+    {
       "id": "a2-8-4-4-5005",
       "kind": "subspace-code",
       "family": "subspace-codes-a2-8-4-4",
@@ -23934,6 +24099,12 @@
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-13",
+      "kind": "published",
+      "text": "Binary covering codes of radius 3: explicit [36, 24, 4]_2 and [50, 37, 3]_2 codes with covering radius 3 give ℓ_2(12, 3) ≤ 36 (was 37) and ℓ_2(13, 3) ≤ 50 (was 52); a (3, 0)-partition of the first into 17 subsets, lifted by Construction QM_2^3, gives ℓ_2(24, 3) ≤ 591 (was 618) and ℓ_2(27, 3) ≤ 1183 (was 1215). Previous values from Table 7.1 of Davydov, Marcugini, Pambianco and Wu (arXiv:2609.16078 v2). All four codes were rebuilt and checked over every syndrome independently. Not claimed optimal.",
+      "link": "/research/#binary-covering-codes-radius3"
+    },
     {
       "date": "2026-12-13",
       "kind": "published",
