@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**28 verified release(s) published.**
+**29 verified release(s) published.**
 
+- **[`165` — New Upper Bounds for Higher-Strength Covering Arrays CAN(5, k, 4) and CAN(6, k, 3)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.0.0)** · `2026-12-13T11:30:55Z` — DOI [`10.5281/zenodo.25152369`](https://doi.org/10.5281/zenodo.25152369) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/165-record-covering-arrays-can-wave2/SHA256SUMS.ots)
+  - 12 new higher-strength CAN(t, k, v) upper bounds: CAN(5, k, 4) (k=17..20, 23..26) reduced by 12..248 rows vs. live ca-tools (up to 360 vs. Colbourn, up to 561 vs. smallest archived explicit array) and CAN(6, k, 3) (k=15, 19..21) reduced by 37..154 rows vs. live ca-tools; all AGL(1, F_v)-invariant with v constant rows
+  - Prior best beaten: Live ca-tools catalogue (Smolen, table/ca_frame.csv, checked 2026-12-13): CAN(5,k,4) ≤ 3580/3820/3964/4060/4600/4775/4932/5080 for k=17,18,19,20,23,24,25,26 (Colbourn–Lanus restricted SCPHF constructi… ([raw.githubusercontent.](https://raw.githubusercontent.com/chrispbsmolen/ca-tools/main/table/ca_frame.csv), [math.nist.gov](https://math.nist.gov/coveringarrays/ipof/tables/table.5.4.html), [math.nist.gov](https://math.nist.gov/coveringarrays/ipof/tables/table.6.3.html))
 - **[`162` — New Upper Bounds for Covering Arrays CAN(4, k, 4) (34 <= k <= 45) and CAN(5, 15, 3)](https://github.com/verifyhash/record-covering-arrays-can/releases/tag/v1.0.0)** · `2026-12-13T11:05:35Z` — DOI [`10.5281/zenodo.25151758`](https://doi.org/10.5281/zenodo.25151758) — [`.ots`](https://github.com/verifyhash/record-covering-arrays-can/raw/main/SHA256SUMS.ots)
   - 13 new CAN(t, k, v) upper bounds: CAN(4, 34..45, 4) reduced by 9..46 rows (down to N=1120..1240, AGL(1,F_4)-invariant, 4 constant rows) and CAN(5, 15, 3) <= 831 (vs. 842, AGL(1,F_3)-invariant, 3 constant rows)
   - Prior best beaten: The live ca-tools table (chrispbsmolen/ca-tools, table/ca_frame.csv, generated 2026-12-13) gives the best-known values. For CAN(4,k,4): 1129 for k≤36 (CPHF 3-stage, IM-TJ-AJ-AG 2018); 1170 for k=37–39… ([GitHub ca-tools](https://github.com/chrispbsmolen/ca-tools), [GitHub ca-tools](https://github.com/chrispbsmolen/ca-tools/pull/225), [GitHub ca-tools](https://github.com/chrispbsmolen/ca-tools/pull/87))

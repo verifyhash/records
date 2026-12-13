@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**103 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 11:31 UTC`).
+**104 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 11:32 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -108,6 +108,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `165` | `2026-12-13 11:30:55 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.0.0) | [`10.5281/zenodo.25152369`](https://doi.org/10.5281/zenodo.25152369) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/165-record-covering-arrays-can-wave2/SHA256SUMS.ots) | 12 new higher-strength CAN(t, k, v) upper bounds: CAN(5, k, 4) (k=17..20, 23..26) reduced by 12..248 rows vs. live ca-tools (up to 360 vs. Colbou… |
 | `145` | `2026-12-13 06:28:27 UTC` | [**`tinyjambu-grain128aead-boolean-circuits`**](https://github.com/verifyhash/tinyjambu-grain128aead-boolean-circuits/releases/tag/v1.0.0) | [`10.5281/zenodo.25145267`](https://doi.org/10.5281/zenodo.25145267) | [`#979939`](https://github.com/verifyhash/tinyjambu-grain128aead-boolean-circuits/raw/main/SHA256SUMS.ots) | 20 zero-NOT circuits: TinyJAMBU-128 v1 init 10,599g/GD=120 & GD=104 (vs Mandal 11,696g/1,156 NOT/GD=277); Grain-128AEADv2 init512 7,642 AND (-25.… |
 | `130` | `2026-12-13 02:15:46 UTC` | [**`sparkle-boolean-circuits`**](https://github.com/verifyhash/sparkle-boolean-circuits/releases/tag/v1.0.0) | [`10.5281/zenodo.25140696`](https://doi.org/10.5281/zenodo.25140696) | [`#979904`](https://github.com/verifyhash/sparkle-boolean-circuits/raw/main/SHA256SUMS.ots), [`#979907`](https://github.com/verifyhash/sparkle-boolean-circuits/raw/main/SHA256SUMS.ots) | Sparkle256-big: 33,281g/4,960A (-80.5% ANDs vs Mandal), min_ad_compact 53,936g/23,520A/GD=511/AD=200 (beats Mandal on all 5 metrics), GD=412; Spa… |
 | `124` | `2026-12-12 17:43:56 UTC` | [**`photon256-boolean-circuits`**](https://github.com/verifyhash/photon256-boolean-circuits/releases/tag/v1.0.0) | [`10.5281/zenodo.25132646`](https://doi.org/10.5281/zenodo.25132646) | [`#979862`](https://github.com/verifyhash/photon256-boolean-circuits/raw/main/SHA256SUMS.ots) | 14 zero-NOT PHOTON-256 / PHOTON-256^-1 circuits vs Mandal UNB 43,706g/3,072A/GD=233/AD=36: min_gate 29,376g (-32.79%, 3,072A, GD=170, AD=24); min… |
