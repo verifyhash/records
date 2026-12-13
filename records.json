@@ -768,6 +768,15 @@
    "page": null
   },
   {
+   "id": "fmm-4x17x22",
+   "title": "Fast matrix multiplication: <4, 17, 22> with 981 multiplications (tensor rank)",
+   "kind": "tensor",
+   "intro": "An explicit bilinear (non-commutative) scheme with rational coefficients for multiplying a 4 × 17 matrix by a 17 × 22 matrix with 981 multiplications, valid over any field of characteristic zero; by the usual symmetries the same count holds for every permutation of the three dimensions. It is Strassen's 7-product <2, 2, 2> scheme applied to blocks of unequal size (4 = 2 + 2, 17 = 9 + 8, 22 = 11 + 11), giving 4 × <2, 9, 11: 147> + 3 × <2, 8, 11: 131> = 981; the inner schemes are published (avivorly/matmul-explicit-schemes; Perminov's FastMatrixMultiplication ranks table) and are credited to their authors there, so only the combination and its exact expansion are new. The best listed value found is 983 (avivorly/matmul-explicit-schemes); the Catalogue of fast matrix multiplication algorithms (fmm.univ-lille.fr) lists 998. Upper bound on the tensor rank; not claimed optimal. Rank = number of multiplications (lower is better).",
+   "release": "fmm-4x17x22-rank981",
+   "doi": "10.5281/zenodo.25150324",
+   "page": null
+  },
+  {
    "id": "gf2m-rs",
    "title": "Polynomial-basis binary-field multipliers: GF(2^8)/0x11D (Reed–Solomon), GF(2^14), GF(2^15), GF(2^16)",
    "kind": "circuit",
@@ -20981,10 +20990,72 @@
     "note": "best listed value",
     "src": "https://fmm.univ-lille.fr/4x12x17.html"
    }
+  },
+  {
+   "id": "fmm-4x17x22-rank981",
+   "kind": "bilinear-rank",
+   "family": "fmm-4x17x22",
+   "release": "fmm-4x17x22-rank981",
+   "commit": "7633140ea97c9a31a1a40cab94636b5f52376148",
+   "target": "Bilinear rank of 4 × 17 by 17 × 22 matrix multiplication <4, 17, 22> (non-commutative, characteristic 0)",
+   "ours": "rank 981",
+   "points": [
+    "<4, 17, 22>: 981 multiplications, explicit rational (U, V, W) scheme · file tensors/mm_4x17x22_rank981.txt · all (4·17)(17·22)(4·22) = 2,238,016 tensor coefficients checked exactly",
+    "construction: <2, 2, 2: 7> (Strassen) with unequal blocks, 4 × <2, 9, 11: 147> + 3 × <2, 8, 11: 131> = 588 + 393 = 981 (component schemes r12/2x9x11-r147 and r12/2x8x11-r131 from avivorly/matmul-explicit-schemes)"
+   ],
+   "compared_with": [
+    {
+     "text": "avivorly/matmul-explicit-schemes matmulcatalog-index.json: <4, 17, 22> = 983 (r13/4x17x22-r983.json, rational coefficients); no other permutation of the format listed",
+     "source": "https://github.com/avivorly/matmul-explicit-schemes",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Sedoglavic et al., Catalogue of fast matrix multiplication algorithms: <4 × 17 × 22: 998>",
+     "source": "https://fmm.univ-lille.fr/4x17x22.html",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "solven-eu/matmulcatalog docs/catalog.json: <4, 17, 22> = 998 (external best 998, fmm-lille)",
+     "source": "https://github.com/solven-eu/matmulcatalog",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "A. Perminov, FastMatrixMultiplication docs/ranks.md: no <4, 17, 22> entry (lists the <2, 9, 11> = 147 and <2, 8, 11> = 131 component ranks)",
+     "source": "https://github.com/dronperminov/FastMatrixMultiplication/blob/master/docs/ranks.md",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "2 below the best listed value 983; an upper bound on the rank built from published component schemes, not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the matrix multiplication tensor definition, sharing no code with the release) run on tensors/mm_4x17x22_rank981.txt at commit 7633140 (= release tag v1.0.0): file SHA-256 matched SHA256SUMS; header 4 17 22 981 and 981 product lines, all indices in range; sum_t U_t ⊗ V_t ⊗ W_t expanded in exact integer arithmetic (rationals scaled by common denominator 56) and compared with the <4, 17, 22> matrix multiplication tensor on all 2,238,016 entries (0 mismatches); 4 · 147 + 3 · 131 = 981 recomputed; Zenodo DOI 10.5281/zenodo.25150324 checked (VerifyHash, 2026-12-13, same title, linked to the v1.0.0 release); avivorly matmulcatalog-index.json read (r13/4x17x22-r983, r12/2x9x11-r147, r12/2x8x11-r131); fmm.univ-lille.fr/4x17x22.html read (<4 × 17 × 22: 998>); solven-eu/matmulcatalog catalog.json read (998); Perminov's ranks.md read (no 4x17x22 entry; 2x9x11 = 147, 2x8x11 = 131). The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25150324",
+   "headline": {
+    "metric": "multiplications",
+    "higher": false,
+    "before": 983,
+    "after": 981,
+    "by": "avivorly/matmul-explicit-schemes",
+    "note": "best listed value",
+    "src": "https://github.com/avivorly/matmul-explicit-schemes"
+   }
   }
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-13",
+   "kind": "published",
+   "text": "Fast matrix multiplication: an explicit bilinear scheme for 4 × 17 by 17 × 22 matrices with 981 multiplications, 2 fewer than the 983 listed in avivorly/matmul-explicit-schemes (Sedoglavic's Catalogue of fast matrix multiplication algorithms lists 998). It applies Strassen's <2, 2, 2> scheme on unequal blocks with published <2, 9, 11> and <2, 8, 11> schemes; all 2,238,016 tensor coefficients were checked exactly. Not claimed optimal.",
+   "link": "/research/#fmm-4x17x22"
+  },
   {
    "date": "2026-12-13",
    "kind": "published",
