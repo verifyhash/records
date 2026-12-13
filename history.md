@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**36 verified release(s) published.**
+**37 verified release(s) published.**
 
+- **[`173` — Explicit 5-General Sets in PG(8, 7), PG(8, 8), and PG(8, 9): New Distance-6 Linear Codes and Strength-5 Orthogonal Arrays](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.2.0)** · `2026-12-13T14:26:38Z` — DOI [`10.5281/zenodo.25157037`](https://doi.org/10.5281/zenodo.25157037) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/173-record-m4-pg8-5general-sets-d6-codes/SHA256SUMS.ots)
+  - m_4(8,7)>=75 ([75,66,6]_7, +8 vs 67); m_4(8,8)>=80 ([80,71,6]_8, +7 vs 73); m_4(8,9)>=93 ([93,84,6]_9, +4 vs 89); 19 codetables.de entries improved
+  - Prior best beaten: Grassl codetables.de (accessed 2026-12-13): the longest known codes with redundancy 9 and d=6 are [67,58,6]_7 (Gra, 2006-12-22), [73,64,6]_8 (DaH cyclic code, 2007-07-31) and [89,80,6]_9 (Gra, 2006-05… ([codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=7&n=67&k=58), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=7&n=68&k=59), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=7&n=75&k=66))
 - **[`172` — New Upper Bounds for Quinary Covering Arrays CAN(4, k, 5) and CAN(6, k, 5)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.2.0)** · `2026-12-13T14:08:23Z` — DOI [`10.5281/zenodo.25156653`](https://doi.org/10.5281/zenodo.25156653) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/172-record-covering-arrays-can-wave4/SHA256SUMS.ots)
   - 12 new quinary CAN(t, k, 5) upper bounds: CAN(4, k, 5) (k=28, 29, 46..52) reduced by 20..100 rows vs. live ca-tools and Colbourn (597..1,317 vs. smallest archived explicit array) and CAN(6, k, 5) (k=17, 18, 22) reduced by 960..2,080 rows vs. live ca-tools and Colbourn (180,200..194,720 vs. smallest archived explicit array); all AGL(1, F_5)-invariant with 5 constant rows
   - Prior best beaten: Live ca-tools table (chrispbsmolen/ca-tools table/ca_frame.csv, HEAD 7b343b60, 2026-12-13), which carries over the Colbourn table values: CAN(4,k,5) ≤ 2245 for k≤31, ≤ 2865 for 46≤k≤49 (Torres-Jimenez… ([GitHub ca-tools](https://github.com/chrispbsmolen/ca-tools), [raw.githubusercontent.](https://raw.githubusercontent.com/chrispbsmolen/ca-tools/main/table/ca_frame.csv), [math.nist.gov](https://math.nist.gov/coveringarrays/ipof/tables/table.4.5.html))
