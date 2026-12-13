@@ -787,6 +787,15 @@
    "page": null
   },
   {
+   "id": "m3-pg6-4general-sets-d5",
+   "title": "Large 4-general sets in PG(6, 7), PG(6, 8) and PG(6, 9) (lower bounds on m_3(6, q)) and distance-5 linear codes of redundancy 7",
+   "kind": "geometry",
+   "intro": "Three explicit complete 4-general sets (sets of points spanning the space with no four on a plane, every other point on a plane through three of them): 76 points in PG(6, 7), 88 in PG(6, 8) and 105 in PG(6, 9). As parity-check matrices they give [76, 69, 5]_7, [88, 81, 5]_8 and [105, 98, 5]_9 linear codes (and strength-4 orthogonal arrays OA(7^7, 76, 7, 4), OA(8^7, 88, 8, 4), OA(9^7, 105, 9, 4)); deleting trailing columns gives d = 5 codes down to [71, 64, 5]_7, [82, 75, 5]_8 and [97, 90, 5]_9. Grassl's codetables.de lists d = 4 (upper bound 6) at all these lengths; its longest listed d = 5 codes with redundancy 7 are [70, 63, 5]_7 (Edel, Ed), [81, 74, 5]_8 (Grassl, Gra) and [96, 89, 5]_9 (Edel, Ed2, extending and lengthening BCH codes), so m_3(6, 7) ≥ 76, m_3(6, 8) ≥ 88 and m_3(6, 9) ≥ 105. The release counts 22 improved codetables.de entries (3 full codes and 19 shortened ones); shortened codes are listed with their parent, not counted separately. Not claimed optimal. Size = number of points (higher is better). GF(8) = F_2[a]/(a^3 + a + 1), GF(9) = F_3[w]/(w^2 + 2w + 2).",
+   "release": "finite-geometry-records",
+   "doi": "10.5281/zenodo.25154894",
+   "page": null
+  },
+  {
    "id": "fmm-6x16x19",
    "title": "Fast matrix multiplication: <6, 16, 19> with 1152 multiplications (tensor rank)",
    "kind": "tensor",
@@ -20242,6 +20251,138 @@
    "headline": null
   },
   {
+   "id": "pg6-q7-m3-76",
+   "kind": "large-cap",
+   "family": "m3-pg6-4general-sets-d5",
+   "release": "finite-geometry-records",
+   "commit": "69253c054d281ef2ffa3dff57871520aadc66dee",
+   "target": "Largest 4-general set m_3(6, 7) in PG(6, 7) (137,257 points); distance-5 codes of redundancy 7 over GF(7)",
+   "ours": "complete 76-point 4-general set",
+   "points": [
+    "complete 76-point 4-general set in PG(6, 7): no four points coplanar (all 1,282,975 quadruples), every other point on a plane through three set points · file releases/167-record-m3-pg6-4general-sets-d5-codes/codes/pg6_7_n76.json",
+    "[76, 69, 5]_7 code and OA(7^7, 76, 7, 4) · deleting trailing columns gives 5 more d = 5 codes down to [71, 64, 5]_7 (codetables.de: d = 4, upper bound 6); listed here, not counted separately"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de (2026-12-13): [70, 63, 5]_7 (Edel, Ed, last modified 2008-01-21), so m_3(6, 7) ≥ 70; [71, 64]_7 through [76, 69]_7 listed with d = 4, upper bound 6",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=7&n=70&k=63",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "F. Pavese, On 4-general sets in finite projective spaces, J. Algebraic Combin. 61 (2025), arXiv:2305.13838: general bounds on m_3(N, q); no explicit construction in PG(6, q) for q = 7, 8, 9 at these sizes (per the release's literature check)",
+     "source": "https://arxiv.org/abs/2305.13838",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "76 is 6 above the 70 from the [70, 63, 5]_7 code listed at codetables.de; m_3(6, 7) ≥ 76. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the three code files in releases/167-record-m3-pg6-4general-sets-d5-codes at commit 69253c0 (= tag v1.0.0), one set at a time: files' SHA-256 matched releases/167-record-m3-pg6-4general-sets-d5-codes/SHA256SUMS; GF(7) as integers mod 7, GF(8) = F_2[a]/(a^3 + a + 1) and GF(9) = F_3[w]/(w^2 + 2w + 2) as stated, field inverses and distributivity checked exhaustively; all columns of H projectively distinct, rank 7; all C(n, 2)(q − 1) points on secant lines (17,100, 26,796 and 43,680) are pairwise distinct and none is a set point, so no three points are collinear and no four coplanar (d ≥ 5); the stated weight-5 codewords have zero syndrome and lie inside the shortest improved prefix (d = 5 for the full and all shortened codes); all points of every plane through three set points were enumerated and normalized and cover all 137,257, 299,593 and 597,871 points of PG(6, 7), PG(6, 8) and PG(6, 9) (complete, 0 uncovered). Zenodo DOI 10.5281/zenodo.25154894 checked (VerifyHash, version 1.0.0, 2026-12-13, same title, linked to the finite-geometry-records v1.0.0 GitHub release); codetables.de fetched live for [70, 63]_7, [71, 64]_7, [76, 69]_7, [81, 74]_8, [82, 75]_8, [88, 81]_8, [96, 89]_9, [97, 90]_9 and [105, 98]_9 (lower bounds 5, 4, 4, 5, 4, 4, 5, 4, 4; upper bound 6 each). No separate literature search beyond codetables.de was run; the release's literature check (Pavese, arXiv:2305.13838; arXiv:2610.03272; Bierbrauer–Edel FFA 3, 1997) was not re-read. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25154894",
+   "headline": {
+    "metric": "points",
+    "higher": true,
+    "before": 70,
+    "after": 76,
+    "by": "Edel Ed (codetables.de)",
+    "note": "",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=7&n=70&k=63"
+   }
+  },
+  {
+   "id": "pg6-q8-m3-88",
+   "kind": "large-cap",
+   "family": "m3-pg6-4general-sets-d5",
+   "release": "finite-geometry-records",
+   "commit": "69253c054d281ef2ffa3dff57871520aadc66dee",
+   "target": "Largest 4-general set m_3(6, 8) in PG(6, 8) (299,593 points); distance-5 codes of redundancy 7 over GF(8)",
+   "ours": "complete 88-point 4-general set",
+   "points": [
+    "complete 88-point 4-general set in PG(6, 8): no four points coplanar (all 2,331,890 quadruples), every other point on a plane through three set points · file releases/167-record-m3-pg6-4general-sets-d5-codes/codes/pg6_8_n88.json",
+    "[88, 81, 5]_8 code and OA(8^7, 88, 8, 4) · deleting trailing columns gives 6 more d = 5 codes down to [82, 75, 5]_8 (codetables.de: d = 4, upper bound 6); listed here, not counted separately"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de (2026-12-13): [81, 74, 5]_8 (Grassl, Gra, last modified 2007-05-02), so m_3(6, 8) ≥ 81; [82, 75]_8 through [88, 81]_8 listed with d = 4, upper bound 6",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=8&n=81&k=74",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "F. Pavese, On 4-general sets in finite projective spaces, J. Algebraic Combin. 61 (2025), arXiv:2305.13838: general bounds on m_3(N, q); no explicit construction in PG(6, q) for q = 7, 8, 9 at these sizes (per the release's literature check)",
+     "source": "https://arxiv.org/abs/2305.13838",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "88 is 7 above the 81 from the [81, 74, 5]_8 code listed at codetables.de; m_3(6, 8) ≥ 88. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the three code files in releases/167-record-m3-pg6-4general-sets-d5-codes at commit 69253c0 (= tag v1.0.0), one set at a time: files' SHA-256 matched releases/167-record-m3-pg6-4general-sets-d5-codes/SHA256SUMS; GF(7) as integers mod 7, GF(8) = F_2[a]/(a^3 + a + 1) and GF(9) = F_3[w]/(w^2 + 2w + 2) as stated, field inverses and distributivity checked exhaustively; all columns of H projectively distinct, rank 7; all C(n, 2)(q − 1) points on secant lines (17,100, 26,796 and 43,680) are pairwise distinct and none is a set point, so no three points are collinear and no four coplanar (d ≥ 5); the stated weight-5 codewords have zero syndrome and lie inside the shortest improved prefix (d = 5 for the full and all shortened codes); all points of every plane through three set points were enumerated and normalized and cover all 137,257, 299,593 and 597,871 points of PG(6, 7), PG(6, 8) and PG(6, 9) (complete, 0 uncovered). Zenodo DOI 10.5281/zenodo.25154894 checked (VerifyHash, version 1.0.0, 2026-12-13, same title, linked to the finite-geometry-records v1.0.0 GitHub release); codetables.de fetched live for [70, 63]_7, [71, 64]_7, [76, 69]_7, [81, 74]_8, [82, 75]_8, [88, 81]_8, [96, 89]_9, [97, 90]_9 and [105, 98]_9 (lower bounds 5, 4, 4, 5, 4, 4, 5, 4, 4; upper bound 6 each). No separate literature search beyond codetables.de was run; the release's literature check (Pavese, arXiv:2305.13838; arXiv:2610.03272; Bierbrauer–Edel FFA 3, 1997) was not re-read. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25154894",
+   "headline": {
+    "metric": "points",
+    "higher": true,
+    "before": 81,
+    "after": 88,
+    "by": "Grassl Gra (codetables.de)",
+    "note": "",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=8&n=81&k=74"
+   }
+  },
+  {
+   "id": "pg6-q9-m3-105",
+   "kind": "large-cap",
+   "family": "m3-pg6-4general-sets-d5",
+   "release": "finite-geometry-records",
+   "commit": "69253c054d281ef2ffa3dff57871520aadc66dee",
+   "target": "Largest 4-general set m_3(6, 9) in PG(6, 9) (597,871 points); distance-5 codes of redundancy 7 over GF(9)",
+   "ours": "complete 105-point 4-general set",
+   "points": [
+    "complete 105-point 4-general set in PG(6, 9): no four points coplanar (all 4,780,230 quadruples), every other point on a plane through three set points · file releases/167-record-m3-pg6-4general-sets-d5-codes/codes/pg6_9_n105.json",
+    "[105, 98, 5]_9 code and OA(9^7, 105, 9, 4) · deleting trailing columns gives 8 more d = 5 codes down to [97, 90, 5]_9 (codetables.de: d = 4, upper bound 6); listed here, not counted separately"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de (2026-12-13): [96, 89, 5]_9 (Edel, Ed2 = Y. Edel, Extending and lengthening BCH-codes, preprint 971007; Bierbrauer and Edel, FFA 3 (1997); last modified 2003-10-27), so m_3(6, 9) ≥ 96; [97, 90]_9 through [105, 98]_9 listed with d = 4, upper bound 6",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=9&n=96&k=89",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "F. Pavese, On 4-general sets in finite projective spaces, J. Algebraic Combin. 61 (2025), arXiv:2305.13838: general bounds on m_3(N, q); no explicit construction in PG(6, q) for q = 7, 8, 9 at these sizes (per the release's literature check)",
+     "source": "https://arxiv.org/abs/2305.13838",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "105 is 9 above the 96 from the [96, 89, 5]_9 code listed at codetables.de; m_3(6, 9) ≥ 105. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the three code files in releases/167-record-m3-pg6-4general-sets-d5-codes at commit 69253c0 (= tag v1.0.0), one set at a time: files' SHA-256 matched releases/167-record-m3-pg6-4general-sets-d5-codes/SHA256SUMS; GF(7) as integers mod 7, GF(8) = F_2[a]/(a^3 + a + 1) and GF(9) = F_3[w]/(w^2 + 2w + 2) as stated, field inverses and distributivity checked exhaustively; all columns of H projectively distinct, rank 7; all C(n, 2)(q − 1) points on secant lines (17,100, 26,796 and 43,680) are pairwise distinct and none is a set point, so no three points are collinear and no four coplanar (d ≥ 5); the stated weight-5 codewords have zero syndrome and lie inside the shortest improved prefix (d = 5 for the full and all shortened codes); all points of every plane through three set points were enumerated and normalized and cover all 137,257, 299,593 and 597,871 points of PG(6, 7), PG(6, 8) and PG(6, 9) (complete, 0 uncovered). Zenodo DOI 10.5281/zenodo.25154894 checked (VerifyHash, version 1.0.0, 2026-12-13, same title, linked to the finite-geometry-records v1.0.0 GitHub release); codetables.de fetched live for [70, 63]_7, [71, 64]_7, [76, 69]_7, [81, 74]_8, [82, 75]_8, [88, 81]_8, [96, 89]_9, [97, 90]_9 and [105, 98]_9 (lower bounds 5, 4, 4, 5, 4, 4, 5, 4, 4; upper bound 6 each). No separate literature search beyond codetables.de was run; the release's literature check (Pavese, arXiv:2305.13838; arXiv:2610.03272; Bierbrauer–Edel FFA 3, 1997) was not re-read. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25154894",
+   "headline": {
+    "metric": "points",
+    "higher": true,
+    "before": 96,
+    "after": 105,
+    "by": "Edel Ed2 (codetables.de)",
+    "note": "",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=9&n=96&k=89"
+   }
+  },
+  {
    "id": "gf2m-rs-gf256-11d-mul",
    "kind": "circuit",
    "family": "gf2m-rs",
@@ -22810,6 +22951,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-13",
+   "kind": "published",
+   "text": "4-general sets in PG(6, q), second release: explicit complete 4-general sets of 76 points in PG(6, 7), 88 in PG(6, 8) and 105 in PG(6, 9) (no four points on a plane), giving [76, 69, 5]_7, [88, 81, 5]_8 and [105, 98, 5]_9 codes and their shortenings down to [71, 64, 5]_7, [82, 75, 5]_8 and [97, 90, 5]_9, where codetables.de lists d = 4 (22 entries). So m_3(6, 7) ≥ 76 (was 70, Edel), m_3(6, 8) ≥ 88 (was 81, Grassl) and m_3(6, 9) ≥ 105 (was 96, Edel). Every secant point and every point of each space was checked independently. Not claimed optimal.",
+   "link": "/research/#m3-pg6-4general-sets-d5"
+  },
   {
    "date": "2026-12-13",
    "kind": "published",
