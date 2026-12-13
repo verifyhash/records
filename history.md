@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**52 verified release(s) published.**
+**53 verified release(s) published.**
 
+- **[`191` — 11 New Record Binary Linear Codes over GF(2) (k in {17, 18, 22, 23})](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.7.0)** · `2026-12-13T22:46:00Z` — DOI [`10.5281/zenodo.25168343`](https://doi.org/10.5281/zenodo.25168343) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/191-record-binary-linear-codes-gf2-wave3/SHA256SUMS.ots)
+  - 11 new live codetables.de binary GF(2) records (+2 on [245,22,98]_2; +1 on [227,17,97], [228,17,98], [228,18,97], [229,18,98], [244,22,97], [246,22,98], [248,22,99], [249,22,100], [248,23,97], [249,23,98]), 100% exhaustively verified
+  - Prior best beaten: Live codetables.de (Grassl), fetched 2026-12-13, is the strongest comparable prior result. Its lower bounds (with last-modified dates) are: [227,17] 96 (2001-01-30); [228,17] 97 (2019-04-09); [228,18]… ([codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=2&n=227&k=17), [arXiv:2010.07278](https://arxiv.org/abs/2010.07278), [arXiv:2609.37056](https://arxiv.org/abs/2609.37056))
 - **[`189` — Explicit 5-General Sets in PG(7, 7), PG(7, 8), and PG(7, 9): New Distance-6 Linear Codes and Strength-5 Orthogonal Arrays](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.3.0)** · `2026-12-13T22:28:41Z` — DOI [`10.5281/zenodo.25168102`](https://doi.org/10.5281/zenodo.25168102) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/189-record-m4-pg7-5general-sets-d6-codes/SHA256SUMS.ots)
   - PG(7,7): n=57 (+7 vs 50, 2 UB closures); PG(7,8): n=72 (+8 vs 64, 5 UB closures); PG(7,9): n=89 (+6 vs 83, 6 UB closures); 21 live codetables.de wins (13 exact UB closures)
   - Prior best beaten: Grassl's codetables.de (fetched live 2026-12-13): the longest redundancy-8 distance-6 codes listed are [50,42,6]_7 (2006-04-25), [64,56,6]_8 (2006-08-24) and [83,75,6]_9 (2006-05-03). The claimed top … ([codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=7&n=57&k=49), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=7&n=51&k=43), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=7&n=50&k=42))
