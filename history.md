@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**23 verified release(s) published.**
+**24 verified release(s) published.**
 
+- **[`156` — Explicit Complete 4-General Sets in PG(6, 5), PG(4, 9), and PG(4, 7): New Distance-5 Linear Codes and Strength-4 Orthogonal Arrays](https://github.com/verifyhash/record-m3-4general-sets-d5-codes/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25150070`](https://doi.org/10.5281/zenodo.25150070)
+  - m_3(6,5)>=46 ([46,39,5]_5, +2 vs codetables.de 44); m_3(4,9)>=21 ([21,16,5]_9, +1 vs codetables.de 20); PG(4,7) n=20 ([20,15,5]_7, +2 vs codetables.de 18)
+  - Prior best beaten: codetables.de (Grassl, accessed 2026-12-13): [44,37,5]_5 (Edel–Bierbrauer EB3) so m_3(6,5)>=44, with [46,39]_5 and [45,38]_5 at d=4 (upper bound 5); [20,15,5]_9 (Edel) so m_3(4,9)>=20, with [21,16]_9 … ([codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=5&n=46&k=39), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=5&n=45&k=38), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=5&n=44&k=37))
 - **[`152` — Complete 2,791-Cap in PG(10, 3) and Complete 390-Cap in PG(4, 13): New Lower Bounds for m_2(10, 3), m_2(4, 13), and C_4(13)](https://github.com/verifyhash/record-largest-caps-m2-wave2/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25149488`](https://doi.org/10.5281/zenodo.25149488)
   - m_2(10, 3) >= 2,791 (+32 vs Canli 2026); m_2(4, 13) >= 390 (+2 vs Edel & Bierbrauer 2001); C_4(13) >= 388 (+1 vs Edel slice)
   - Prior best beaten: PG(10,3): a 2759-cap by A. Canli (Quantavane, Nov. 2026, github.com/arhancanli/quantavane-caps), listed in Edel's live table (Nov. 26, 2026). Before that, the 2744-cap of Edel/Bierbrauer. PG(4,13): th… ([Edel Table](https://www.yvesedel.de/Matritzen/CAPs/CAPMatIndex.html), [GitHub quantavane-caps](https://github.com/arhancanli/quantavane-caps), [mathi.uni-heidelberg.d](https://www.mathi.uni-heidelberg.de/~yves/Papers/CapSurvey.pdf))
