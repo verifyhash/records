@@ -21836,7 +21836,8 @@
         "M": 64,
         "verified": "2026-12-13",
         "listed_since": null
-      }
+      },
+      "target": "BLS12-381 Fp (p − 11)/16 (RFC 9380 sqrt_ratio)"
     },
     {
       "id": "sm2-scalar-inverse-290",
@@ -21890,7 +21891,8 @@
         "M": 35,
         "verified": "2026-12-13",
         "listed_since": null
-      }
+      },
+      "target": "SM2 scalar inversion n − 2"
     },
     {
       "id": "p192-scalar-inverse-219",
@@ -21944,7 +21946,8 @@
         "M": 28,
         "verified": "2026-12-13",
         "listed_since": null
-      }
+      },
+      "target": "NIST P-192 scalar inversion n − 2"
     },
     {
       "id": "p224-scalar-inverse-252",
@@ -21998,7 +22001,8 @@
         "M": 30,
         "verified": "2026-12-13",
         "listed_since": null
-      }
+      },
+      "target": "NIST P-224 scalar inversion n − 2"
     },
     {
       "id": "p521-scalar-inverse",
