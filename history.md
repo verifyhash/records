@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**29 verified release(s) published.**
+**30 verified release(s) published.**
 
+- **[`164` — NIST FN-DSA (Falcon, q=12289) Pure-{AND,XOR} Masked Boolean Circuits](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.0.0)** · `2026-12-13T11:38:42Z` — DOI [`10.5281/zenodo.25152629`](https://doi.org/10.5281/zenodo.25152629) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/164-pqc-falcon-q12289-masked-circuits/SHA256SUMS.ots)
+  - 22 pure-{AND,XOR} circuits (0 XNOR, 0 NOT): modmul 418 AND / AD=16, modadd 29 AND / AD=5, modsub 27 AND / AD=5, modred28 56 AND / AD=10, NTT CT 473 AND / AD=21, NTT GS 476 AND / AD=22, 72-bit BaseSampler 375 AND / AD=7
+  - Prior best beaten: C. Abou Haidar & C. Hoffmann, 'Knuth–Yao masked (Gaussian) sampling', IACR ePrint 2026/2287 (TCHES 2027): masked KY evaluation using L-2 masked AND gadgets, L = total Hamming weight of the probability… ([ePrint 2026/2287](https://eprint.iacr.org/2026/2287), [ia.cr](https://ia.cr/2019/267), [ePrint 2026/988](https://eprint.iacr.org/2026/988))
 - **[`165` — New Upper Bounds for Higher-Strength Covering Arrays CAN(5, k, 4) and CAN(6, k, 3)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.0.0)** · `2026-12-13T11:30:55Z` — DOI [`10.5281/zenodo.25152369`](https://doi.org/10.5281/zenodo.25152369) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/165-record-covering-arrays-can-wave2/SHA256SUMS.ots)
   - 12 new higher-strength CAN(t, k, v) upper bounds: CAN(5, k, 4) (k=17..20, 23..26) reduced by 12..248 rows vs. live ca-tools (up to 360 vs. Colbourn, up to 561 vs. smallest archived explicit array) and CAN(6, k, 3) (k=15, 19..21) reduced by 37..154 rows vs. live ca-tools; all AGL(1, F_v)-invariant with v constant rows
   - Prior best beaten: Live ca-tools catalogue (Smolen, table/ca_frame.csv, checked 2026-12-13): CAN(5,k,4) ≤ 3580/3820/3964/4060/4600/4775/4932/5080 for k=17,18,19,20,23,24,25,26 (Colbourn–Lanus restricted SCPHF constructi… ([raw.githubusercontent.](https://raw.githubusercontent.com/chrispbsmolen/ca-tools/main/table/ca_frame.csv), [math.nist.gov](https://math.nist.gov/coveringarrays/ipof/tables/table.5.4.html), [math.nist.gov](https://math.nist.gov/coveringarrays/ipof/tables/table.6.3.html))

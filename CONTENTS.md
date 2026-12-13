@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**104 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 11:32 UTC`).
+**105 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 11:39 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -67,6 +67,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `164` | `2026-12-13 11:38:42 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.0.0) | [`10.5281/zenodo.25152629`](https://doi.org/10.5281/zenodo.25152629) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/164-pqc-falcon-q12289-masked-circuits/SHA256SUMS.ots) | 22 pure-{AND,XOR} circuits (0 XNOR, 0 NOT): modmul 418 AND / AD=16, modadd 29 AND / AD=5, modsub 27 AND / AD=5, modred28 56 AND / AD=10, NTT CT 4… |
 | `128` | `2026-12-13 00:51:24 UTC` | [**`pqc-cross-less-sdith-perk-boolean-circuits`**](https://github.com/verifyhash/pqc-cross-less-sdith-perk-boolean-circuits/releases/tag/v1.0.0) | [`10.5281/zenodo.25139694`](https://doi.org/10.5281/zenodo.25139694) | [`#979896`](https://github.com/verifyhash/pqc-cross-less-sdith-perk-boolean-circuits/raw/main/SHA256SUMS.ots) | 44 circuits (0 NOT, 0 dead): F_127 mul 103A/AD9, sqr 54A/AD8, inv 585A/AD75, exp2 4A/AD2, mul_exp2 21A/AD3; F_251 mul 181A/AD19; F_509 mul 218A/A… |
 | `115` | `2026-12-12 12:04:05 UTC` | [**`pqc-bike-optimal-keygen-inversion`**](https://github.com/verifyhash/pqc-bike-optimal-keygen-inversion/releases/tag/v1.0.0) | [`10.5281/zenodo.25123458`](https://doi.org/10.5281/zenodo.25123458) | [`#979812`](https://github.com/verifyhash/pqc-bike-optimal-keygen-inversion/raw/main/SHA256SUMS.ots) | BIKE-L5 proven-optimal 18-mul Itoh-Tsujii chain (beats awslabs/bike-kem 19-mul binary chain!), BIKE-L1/L3 proven optimal (16/18 muls); combined w… |
 | `114` | `2026-12-12 11:46:25 UTC` | [**`pqc-classic-mceliece-gf12-gf13-circuits`**](https://github.com/verifyhash/pqc-classic-mceliece-gf12-gf13-circuits/releases/tag/v1.0.0) | [`10.5281/zenodo.25122977`](https://doi.org/10.5281/zenodo.25122977) | [`#979809`](https://github.com/verifyhash/pqc-classic-mceliece-gf12-gf13-circuits/raw/main/SHA256SUMS.ots) | Classic McEliece GF(2^12) tower inv=66 AND/267 total (9.70x AVX2 speedup vs PQClean), GF(2^12) sym mul=42 AND/277 total, GF(2^13) trace-conj inv=… |
