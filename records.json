@@ -841,6 +841,15 @@
       "page": null
     },
     {
+      "id": "rectilinear-crossing-k53-k55",
+      "title": "Rectilinear crossing numbers of K_53 and K_55: straight-line drawings with 107341 and 125195 crossings (upper bounds)",
+      "kind": "geometry",
+      "intro": "Two explicit planar point sets with integer coordinates in general position (no three points on a line): 53 points whose straight-line drawing of K_53 has exactly 107,341 crossings, and 55 points whose drawing of K_55 has exactly 125,195 crossings. So the rectilinear crossing numbers satisfy cr̄(K_53) ≤ 107341 and cr̄(K_55) ≤ 125195. The best published upper bounds we found are 107,343 and 125,199, from R. Chappell's rcn-records table (GitHub rhyschappell/rcn-records, 2026-08-04), the current upper bounds on Leaps in Bounds; before them 107,347 (Fabila-Monroy and López, JGAA 18 (2014), arXiv:1403.1288) and 125,207 (Aichholzer's table, 2015). The lower bounds 107,251 and 125,087 (Ábrego, Cetina, Fernández-Merchant, Leaños and Salazar, DCG 48 (2012)) are not reached, so neither value is claimed optimal. Crossings = number of crossing pairs of edges (lower is better).",
+      "release": "boolean-circuits",
+      "doi": null,
+      "page": null
+    },
+    {
       "id": "fmm-6x16x19",
       "title": "Fast matrix multiplication: <6, 16, 19> with 1152 multiplications (tensor rank)",
       "kind": "tensor",
@@ -21191,6 +21200,94 @@
       }
     },
     {
+      "id": "rcn-k53-107341",
+      "kind": "geometry",
+      "family": "rectilinear-crossing-k53-k55",
+      "release": "boolean-circuits",
+      "commit": "b7bd0b59d54bad78ab4437aed745749053e1f89b",
+      "target": "Rectilinear crossing number of K_53 (upper bound)",
+      "ours": "53 integer points in general position, straight-line K_53 with 107341 crossings",
+      "points": [
+        "cr̄(K_53) ≤ 107341: 53 integer points, no three collinear, straight-line drawing of K_53 with exactly 107,341 crossings · file releases/177-rectilinear-crossing-k53-107341-k55-125195/graphs/k53_107341.txt",
+        "verifier releases/177-rectilinear-crossing-k53-107341-k55-125195/verify_rectilinear_crossing.py · prior-art record releases/177-rectilinear-crossing-k53-107341-k55-125195/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "R. Chappell, rcn-records, records/TABLE.md (2026-08-04): row n = 53, best attained 107,343 (lower bound 107,251); Leaps in Bounds lists the same 107,343 as the current upper bound for cr̄(K_53)",
+          "source": "https://raw.githubusercontent.com/rhyschappell/rcn-records/main/records/TABLE.md",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "R. Fabila-Monroy and J. López, Computational search of small point sets with small rectilinear crossing number, J. Graph Algorithms Appl. 18 (2014) 393–399, arXiv:1403.1288: cr̄(K_53) ≤ 107,347 (superseded by rcn-records)",
+          "source": "https://arxiv.org/abs/1403.1288",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "2 below the published upper bound 107,343; lower bound 107,251, not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent checker (written from the definition, sharing no code with the release) run on releases/177-rectilinear-crossing-k53-107341-k55-125195/graphs/k53_107341.txt at commit b7bd0b5 (= tag v1.3.0): file SHA-256 matched releases/177-rectilinear-crossing-k53-107341-k55-125195/SHA256SUMS; 53 distinct integer points; all C(53, 3) triples non-collinear (exact integer orientation); crossings counted as C(53, 4) minus the number of 4-point subsets with one point inside the triangle of the other three, giving exactly 107,341. rcn-records TABLE.md row n = 53 (107251 | 107347 | 107343) and the Leaps in Bounds page (upper bound 107,343, lower bound 107,251) read; open Leaps in Bounds pull requests 505 and 506 contain no n = 53 certificate. No Zenodo DOI for this release was found on the check date. The bundled Python verifier was not run"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "crossings",
+        "higher": false,
+        "before": 107343,
+        "after": 107341,
+        "by": "R. Chappell (rcn-records, 2026)",
+        "note": "best published upper bound on cr̄(K_53)",
+        "src": "https://raw.githubusercontent.com/rhyschappell/rcn-records/main/records/TABLE.md"
+      }
+    },
+    {
+      "id": "rcn-k55-125195",
+      "kind": "geometry",
+      "family": "rectilinear-crossing-k53-k55",
+      "release": "boolean-circuits",
+      "commit": "b7bd0b59d54bad78ab4437aed745749053e1f89b",
+      "target": "Rectilinear crossing number of K_55 (upper bound)",
+      "ours": "55 integer points in general position, straight-line K_55 with 125195 crossings",
+      "points": [
+        "cr̄(K_55) ≤ 125195: 55 integer points, no three collinear, straight-line drawing of K_55 with exactly 125,195 crossings · file releases/177-rectilinear-crossing-k53-107341-k55-125195/graphs/k55_125195.txt",
+        "verifier releases/177-rectilinear-crossing-k53-107341-k55-125195/verify_rectilinear_crossing.py · prior-art record releases/177-rectilinear-crossing-k53-107341-k55-125195/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "R. Chappell, rcn-records, records/TABLE.md (2026-08-04): row n = 55, best attained 125,199 (lower bound 125,087); Leaps in Bounds lists the same 125,199 as the current upper bound for cr̄(K_55)",
+          "source": "https://raw.githubusercontent.com/rhyschappell/rcn-records/main/records/TABLE.md",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "O. Aichholzer, rectilinear crossing number table (TU Graz, last modified 2015-05-26), as relayed by rcn-records and Leaps in Bounds: cr̄(K_55) ≤ 125,207 (superseded by rcn-records)",
+          "source": "https://leapsinbounds.org/constants/rectilinear-crossing-55",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "4 below the published upper bound 125,199; lower bound 125,087, not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent checker (written from the definition, sharing no code with the release) run on releases/177-rectilinear-crossing-k53-107341-k55-125195/graphs/k55_125195.txt at commit b7bd0b5 (= tag v1.3.0): file SHA-256 matched releases/177-rectilinear-crossing-k53-107341-k55-125195/SHA256SUMS; 55 distinct integer points; all C(55, 3) triples non-collinear (exact integer orientation); crossings counted as C(55, 4) minus the number of 4-point subsets with one point inside the triangle of the other three, giving exactly 125,195. rcn-records TABLE.md row n = 55 (125087 | 125207 | 125199) and the Leaps in Bounds page (upper bound 125,199, lower bound 125,087) read; open Leaps in Bounds pull requests 505 and 506 contain no n = 55 certificate. No Zenodo DOI for this release was found on the check date. The bundled Python verifier was not run"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "crossings",
+        "higher": false,
+        "before": 125199,
+        "after": 125195,
+        "by": "R. Chappell (rcn-records, 2026)",
+        "note": "best published upper bound on cr̄(K_55)",
+        "src": "https://raw.githubusercontent.com/rhyschappell/rcn-records/main/records/TABLE.md"
+      }
+    },
+    {
       "id": "gf2m-rs-gf256-11d-mul",
       "kind": "circuit",
       "family": "gf2m-rs",
@@ -24770,6 +24867,12 @@
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-13",
+      "kind": "published",
+      "text": "Rectilinear crossing numbers: explicit integer point sets in general position give straight-line drawings of K_53 with 107,341 crossings and K_55 with 125,195 crossings, so cr̄(K_53) ≤ 107341 (was 107343) and cr̄(K_55) ≤ 125195 (was 125199, both R. Chappell, rcn-records). Both crossing counts were recounted independently. Not claimed optimal.",
+      "link": "/research/#rectilinear-crossing-k53-k55"
+    },
     {
       "date": "2026-12-13",
       "kind": "published",
