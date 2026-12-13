@@ -220,6 +220,15 @@
    "page": null
   },
   {
+   "id": "fndsa-masked",
+   "title": "FN-DSA / FALCON (FIPS 206) pure-{AND, XOR} circuits, second release (mod q = 12289 arithmetic, NTT butterflies, 72-bit BaseSampler)",
+   "kind": "circuit",
+   "intro": "Second FN-DSA release: 22 unmasked circuits over {AND, XOR} only (no XNOR, no NOT, no dead gates, f(0) = 0 on every primitive) aimed at Boolean masking compilers, two profiles per target (fewest AND gates, lowest AND-depth), for halving, centering, squared norm, modular add / sub / mul / squaring, exact 28-bit reduction and the Cooley–Tukey / Gentleman–Sande butterflies for q = 12289 = 3 · 2^12 + 1, and a Knuth–Yao 72-bit BaseSampler whose output distribution equals Falcon's Table 3.1 (RCDT) distribution exactly. The BaseSampler is compared against the L − 2 masked-AND count of Abou Haidar and Hoffmann (ePrint 2026/2287, TCHES 2027), L = 460 for Falcon's table; no published gate-level circuit with exact AND counts was found for the mod-12289 arithmetic, so those targets are first published (the only earlier circuits are VerifyHash's own first FN-DSA release, listed above). No masking-security proof and no optimality are claimed. LSB-first bit order, centered output in two's complement. Gates · AND gates · gate depth · AND-depth.",
+   "release": "boolean-circuits",
+   "doi": "10.5281/zenodo.25152629",
+   "page": null
+  },
+  {
    "id": "zkstark",
    "title": "ZK-STARK prime-field arithmetic circuits (Mersenne-31, BabyBear, KoalaBear, Goldilocks)",
    "kind": "circuit",
@@ -4083,7 +4092,7 @@
    "compared_with": [],
    "standing": "first-published",
    "holder": "VerifyHash",
-   "note": null,
+   "note": "the fewest-AND profile is superseded by fndsa-masked-half-modq (32 g · 13 AND · GD 17 · AD 13, doi:10.5281/zenodo.25152629); the AND-depth-5 profile is still held (fewer gates and AND gates than the later AD-4 profile)",
    "verified": {
     "date": "2026-12-12",
     "how": "independent evaluator run on all 18 gate lists: exhaustive over all 12,289 elements of Z_q for HalfModQ, CenteredModQ, SignNormSq and ModSqr, boundary grid plus 30,000 random vectors in [0, 12288] for modular add / sub / mul and the Cooley-Tukey / Gentleman-Sande butterflies; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
@@ -4103,9 +4112,9 @@
     "136 g · 46 AND · GD 14 · AD 5"
    ],
    "compared_with": [],
-   "standing": "first-published",
+   "standing": "not-a-record",
    "holder": "VerifyHash",
-   "note": null,
+   "note": "superseded by VerifyHash's later pure-{AND, XOR} release (fndsa-masked-centered-modq, doi:10.5281/zenodo.25152629), whose two profiles are each at most as large in gates, AND gates, gate depth and AND-depth as the corresponding profile here; kept as the earlier result",
    "verified": {
     "date": "2026-12-12",
     "how": "independent evaluator run on all 18 gate lists: exhaustive over all 12,289 elements of Z_q for HalfModQ, CenteredModQ, SignNormSq and ModSqr, boundary grid plus 30,000 random vectors in [0, 12288] for modular add / sub / mul and the Cooley-Tukey / Gentleman-Sande butterflies; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
@@ -4125,9 +4134,9 @@
     "710 g · 291 AND · GD 35 · AD 15"
    ],
    "compared_with": [],
-   "standing": "first-published",
+   "standing": "not-a-record",
    "holder": "VerifyHash",
-   "note": null,
+   "note": "superseded by VerifyHash's later pure-{AND, XOR} release (fndsa-masked-sign-norm-sq, doi:10.5281/zenodo.25152629), whose two profiles are each at most as large in gates, AND gates, gate depth and AND-depth as the corresponding profile here; kept as the earlier result",
    "verified": {
     "date": "2026-12-12",
     "how": "independent evaluator run on all 18 gate lists: exhaustive over all 12,289 elements of Z_q for HalfModQ, CenteredModQ, SignNormSq and ModSqr, boundary grid plus 30,000 random vectors in [0, 12288] for modular add / sub / mul and the Cooley-Tukey / Gentleman-Sande butterflies; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
@@ -4154,9 +4163,9 @@
      "checked": "2026-12-12"
     }
    ],
-   "standing": "first-published",
+   "standing": "not-a-record",
    "holder": "VerifyHash",
-   "note": null,
+   "note": "superseded by VerifyHash's later pure-{AND, XOR} release (fndsa-masked-modsqr, doi:10.5281/zenodo.25152629), whose two profiles are each at most as large in gates, AND gates, gate depth and AND-depth as the corresponding profile here; kept as the earlier result",
    "verified": {
     "date": "2026-12-12",
     "how": "independent evaluator run on all 18 gate lists: exhaustive over all 12,289 elements of Z_q for HalfModQ, CenteredModQ, SignNormSq and ModSqr, boundary grid plus 30,000 random vectors in [0, 12288] for modular add / sub / mul and the Cooley-Tukey / Gentleman-Sande butterflies; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
@@ -4185,7 +4194,7 @@
    ],
    "standing": "first-published",
    "holder": "VerifyHash",
-   "note": null,
+   "note": "neither profile is dominated by VerifyHash's later pure-{AND, XOR} release (fndsa-masked-modadd, doi:10.5281/zenodo.25152629), which has fewer AND gates or lower AND-depth but more gates or higher depth",
    "verified": {
     "date": "2026-12-12",
     "how": "independent evaluator run on all 18 gate lists: exhaustive over all 12,289 elements of Z_q for HalfModQ, CenteredModQ, SignNormSq and ModSqr, boundary grid plus 30,000 random vectors in [0, 12288] for modular add / sub / mul and the Cooley-Tukey / Gentleman-Sande butterflies; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
@@ -4214,7 +4223,7 @@
    ],
    "standing": "first-published",
    "holder": "VerifyHash",
-   "note": null,
+   "note": "neither profile is dominated by VerifyHash's later pure-{AND, XOR} release (fndsa-masked-modsub, doi:10.5281/zenodo.25152629), which has fewer AND gates or lower AND-depth but more gates or higher depth",
    "verified": {
     "date": "2026-12-12",
     "how": "independent evaluator run on all 18 gate lists: exhaustive over all 12,289 elements of Z_q for HalfModQ, CenteredModQ, SignNormSq and ModSqr, boundary grid plus 30,000 random vectors in [0, 12288] for modular add / sub / mul and the Cooley-Tukey / Gentleman-Sande butterflies; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
@@ -4241,9 +4250,9 @@
      "checked": "2026-12-12"
     }
    ],
-   "standing": "first-published",
+   "standing": "not-a-record",
    "holder": "VerifyHash",
-   "note": null,
+   "note": "superseded by VerifyHash's later pure-{AND, XOR} release (fndsa-masked-modmul, doi:10.5281/zenodo.25152629), whose two profiles are each at most as large in gates, AND gates, gate depth and AND-depth as the corresponding profile here; kept as the earlier result",
    "verified": {
     "date": "2026-12-12",
     "how": "independent evaluator run on all 18 gate lists: exhaustive over all 12,289 elements of Z_q for HalfModQ, CenteredModQ, SignNormSq and ModSqr, boundary grid plus 30,000 random vectors in [0, 12288] for modular add / sub / mul and the Cooley-Tukey / Gentleman-Sande butterflies; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
@@ -4270,9 +4279,9 @@
      "checked": "2026-12-12"
     }
    ],
-   "standing": "first-published",
+   "standing": "not-a-record",
    "holder": "VerifyHash",
-   "note": null,
+   "note": "superseded by VerifyHash's later pure-{AND, XOR} release (fndsa-masked-ntt-ct, doi:10.5281/zenodo.25152629), whose two profiles are each at most as large in gates, AND gates, gate depth and AND-depth as the corresponding profile here; kept as the earlier result",
    "verified": {
     "date": "2026-12-12",
     "how": "independent evaluator run on all 18 gate lists: exhaustive over all 12,289 elements of Z_q for HalfModQ, CenteredModQ, SignNormSq and ModSqr, boundary grid plus 30,000 random vectors in [0, 12288] for modular add / sub / mul and the Cooley-Tukey / Gentleman-Sande butterflies; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
@@ -4299,14 +4308,401 @@
      "checked": "2026-12-12"
     }
    ],
-   "standing": "first-published",
+   "standing": "not-a-record",
    "holder": "VerifyHash",
-   "note": null,
+   "note": "superseded by VerifyHash's later pure-{AND, XOR} release (fndsa-masked-ntt-gs, doi:10.5281/zenodo.25152629), whose two profiles are each at most as large in gates, AND gates, gate depth and AND-depth as the corresponding profile here; kept as the earlier result",
    "verified": {
     "date": "2026-12-12",
     "how": "independent evaluator run on all 18 gate lists: exhaustive over all 12,289 elements of Z_q for HalfModQ, CenteredModQ, SignNormSq and ModSqr, boundary grid plus 30,000 random vectors in [0, 12288] for modular add / sub / mul and the Cooley-Tukey / Gentleman-Sande butterflies; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
    },
    "doi": "10.5281/zenodo.25109976"
+  },
+  {
+   "id": "fndsa-masked-half-modq",
+   "kind": "circuit",
+   "family": "fndsa-masked",
+   "release": "boolean-circuits",
+   "commit": "c46163d8b4e71fac22e31b69ddf78e4d94d7118d",
+   "target": "FN-DSA halving x · 2^−1 mod 12289 (14 in → 14 bits)",
+   "ours": "32 gates · 13 AND · GD 17",
+   "points": [
+    "32 g · 13 AND · GD 17 · AD 13 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_half_modq_min_and_a13_ad13_g32_gd17.slp",
+    "58 g · 39 AND · GD 7 · AD 4 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_half_modq_min_ad_a39_ad4_g58_gd7.slp"
+   ],
+   "compared_with": [
+    {
+     "text": "VerifyHash, earlier release (fn-dsa-arithmetic-boolean-circuits, doi:10.5281/zenodo.25109976, {AND, XOR, XNOR} basis): 52 g · 13 AND · GD 37 · AD 13 and 44 g · 26 AND · GD 7 · AD 5",
+     "source": "https://github.com/verifyhash/fn-dsa-arithmetic-boolean-circuits/tree/ba301b87dbe543882b59ba6d57a39c42d92eaee1",
+     "recounted": true,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Closest prior work: masked FALCON floor and floating-point gadgets (Berthet, Paillet, Tavernier, Bossuet, Colombier, IACR CiC 1(4) 2024, ePrint 2024/709), masked central reduction for other moduli (ePrint 2024/066) and masked Barrett reduction (arXiv 2604.24670); gadget algorithms, no AND count or AND-depth for mod-12289 primitives given. No gate-level mod-12289 circuit in Bristol Fashion or NIST Circuit Complexity collections. Context only.",
+     "source": "https://eprint.iacr.org/2024/709",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "fewest-AND profile: same 13 AND and AD 13 as the earlier VerifyHash release, 20 fewer gates and 20 lower gate depth; the AD-4 profile is one level shallower than the earlier AD-5 point at the cost of 13 more AND",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 22 gate lists in releases/164-pqc-falcon-q12289-masked-circuits at commit c46163d (= tag v1.0.0), one circuit at a time: files' SHA-256 matched releases/164-pqc-falcon-q12289-masked-circuits/SHA256SUMS (all OK); gates, AND, XOR, gate depth, AND-depth, zero NOT/XNOR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags. Function checked LSB-first against reference arithmetic mod 12289 written from scratch: exhaustive over all 12,289 inputs for halving, centering, squared norm and squaring; exhaustive over all 12,289^2 = 151,019,521 input pairs for modular add, sub and mul and over all 150,994,945 inputs in [0, 12288^2] for modred28 (bitsliced C, 64 vectors per word); Cooley–Tukey and Gentleman–Sande butterflies on the 1,331 boundary triples plus 40,000 random triples; 0 mismatches. Both BaseSampler circuits checked exactly over all 2^72 inputs by a 3-valued (Kleene) depth-first evaluation (919 and 21,583 nodes): output counts equal the Falcon base-sampler probabilities for z = 0..18 derived from the 18-entry RCDT table in PQClean falcon-512 sign.c, and no other output occurs; the total Hamming weight of those 19 probabilities is L = 460 (L − 2 = 458). Zenodo DOI 10.5281/zenodo.25152629 checked (VerifyHash, 2026-12-13, version 1.0.0, same title, linked to the boolean-circuits v1.0.0 release). ePrint 2026/2287 abstract and metadata read (the PDF was not reachable). The bundled verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25152629"
+  },
+  {
+   "id": "fndsa-masked-centered-modq",
+   "kind": "circuit",
+   "family": "fndsa-masked",
+   "release": "boolean-circuits",
+   "commit": "c46163d8b4e71fac22e31b69ddf78e4d94d7118d",
+   "target": "FN-DSA centered reduction x mod± 12289 into [−6144, 6144] (14 in → 14 bits)",
+   "ours": "55 gates · 14 AND · GD 28",
+   "points": [
+    "55 g · 14 AND · GD 28 · AD 14 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_centered_modq_min_and_a14_ad14_g55_gd28.slp",
+    "100 g · 31 AND · GD 10 · AD 4 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_centered_modq_min_ad_a31_ad4_g100_gd10.slp"
+   ],
+   "compared_with": [
+    {
+     "text": "VerifyHash, earlier release (fn-dsa-arithmetic-boolean-circuits, doi:10.5281/zenodo.25109976, {AND, XOR, XNOR} basis): 98 g · 28 AND · GD 42 · AD 14 and 136 g · 46 AND · GD 14 · AD 5",
+     "source": "https://github.com/verifyhash/fn-dsa-arithmetic-boolean-circuits/tree/ba301b87dbe543882b59ba6d57a39c42d92eaee1",
+     "recounted": true,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Closest prior work: masked FALCON floor and floating-point gadgets (Berthet, Paillet, Tavernier, Bossuet, Colombier, IACR CiC 1(4) 2024, ePrint 2024/709), masked central reduction for other moduli (ePrint 2024/066) and masked Barrett reduction (arXiv 2604.24670); gadget algorithms, no AND count or AND-depth for mod-12289 primitives given. No gate-level mod-12289 circuit in Bristol Fashion or NIST Circuit Complexity collections. Context only.",
+     "source": "https://eprint.iacr.org/2024/709",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 22 gate lists in releases/164-pqc-falcon-q12289-masked-circuits at commit c46163d (= tag v1.0.0), one circuit at a time: files' SHA-256 matched releases/164-pqc-falcon-q12289-masked-circuits/SHA256SUMS (all OK); gates, AND, XOR, gate depth, AND-depth, zero NOT/XNOR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags. Function checked LSB-first against reference arithmetic mod 12289 written from scratch: exhaustive over all 12,289 inputs for halving, centering, squared norm and squaring; exhaustive over all 12,289^2 = 151,019,521 input pairs for modular add, sub and mul and over all 150,994,945 inputs in [0, 12288^2] for modred28 (bitsliced C, 64 vectors per word); Cooley–Tukey and Gentleman–Sande butterflies on the 1,331 boundary triples plus 40,000 random triples; 0 mismatches. Both BaseSampler circuits checked exactly over all 2^72 inputs by a 3-valued (Kleene) depth-first evaluation (919 and 21,583 nodes): output counts equal the Falcon base-sampler probabilities for z = 0..18 derived from the 18-entry RCDT table in PQClean falcon-512 sign.c, and no other output occurs; the total Hamming weight of those 19 probabilities is L = 460 (L − 2 = 458). Zenodo DOI 10.5281/zenodo.25152629 checked (VerifyHash, 2026-12-13, version 1.0.0, same title, linked to the boolean-circuits v1.0.0 release). ePrint 2026/2287 abstract and metadata read (the PDF was not reachable). The bundled verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25152629"
+  },
+  {
+   "id": "fndsa-masked-sign-norm-sq",
+   "kind": "circuit",
+   "family": "fndsa-masked",
+   "release": "boolean-circuits",
+   "commit": "c46163d8b4e71fac22e31b69ddf78e4d94d7118d",
+   "target": "FN-DSA squared centered norm (x mod± 12289)^2 (14 in → 26 bits)",
+   "ours": "495 gates · 171 AND · GD 93",
+   "points": [
+    "495 g · 171 AND · GD 93 · AD 36 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_sign_norm_sq_min_and_a171_ad36_g495_gd93.slp",
+    "632 g · 283 AND · GD 31 · AD 13 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_sign_norm_sq_min_ad_a283_ad13_g632_gd31.slp"
+   ],
+   "compared_with": [
+    {
+     "text": "VerifyHash, earlier release (fn-dsa-arithmetic-boolean-circuits, doi:10.5281/zenodo.25109976, {AND, XOR, XNOR} basis): 611 g · 212 AND · GD 111 · AD 37 and 710 g · 291 AND · GD 35 · AD 15",
+     "source": "https://github.com/verifyhash/fn-dsa-arithmetic-boolean-circuits/tree/ba301b87dbe543882b59ba6d57a39c42d92eaee1",
+     "recounted": true,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Closest prior work: masked FALCON floor and floating-point gadgets (Berthet, Paillet, Tavernier, Bossuet, Colombier, IACR CiC 1(4) 2024, ePrint 2024/709), masked central reduction for other moduli (ePrint 2024/066) and masked Barrett reduction (arXiv 2604.24670); gadget algorithms, no AND count or AND-depth for mod-12289 primitives given. No gate-level mod-12289 circuit in Bristol Fashion or NIST Circuit Complexity collections. Context only.",
+     "source": "https://eprint.iacr.org/2024/709",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 22 gate lists in releases/164-pqc-falcon-q12289-masked-circuits at commit c46163d (= tag v1.0.0), one circuit at a time: files' SHA-256 matched releases/164-pqc-falcon-q12289-masked-circuits/SHA256SUMS (all OK); gates, AND, XOR, gate depth, AND-depth, zero NOT/XNOR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags. Function checked LSB-first against reference arithmetic mod 12289 written from scratch: exhaustive over all 12,289 inputs for halving, centering, squared norm and squaring; exhaustive over all 12,289^2 = 151,019,521 input pairs for modular add, sub and mul and over all 150,994,945 inputs in [0, 12288^2] for modred28 (bitsliced C, 64 vectors per word); Cooley–Tukey and Gentleman–Sande butterflies on the 1,331 boundary triples plus 40,000 random triples; 0 mismatches. Both BaseSampler circuits checked exactly over all 2^72 inputs by a 3-valued (Kleene) depth-first evaluation (919 and 21,583 nodes): output counts equal the Falcon base-sampler probabilities for z = 0..18 derived from the 18-entry RCDT table in PQClean falcon-512 sign.c, and no other output occurs; the total Hamming weight of those 19 probabilities is L = 460 (L − 2 = 458). Zenodo DOI 10.5281/zenodo.25152629 checked (VerifyHash, 2026-12-13, version 1.0.0, same title, linked to the boolean-circuits v1.0.0 release). ePrint 2026/2287 abstract and metadata read (the PDF was not reachable). The bundled verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25152629"
+  },
+  {
+   "id": "fndsa-masked-modadd",
+   "kind": "circuit",
+   "family": "fndsa-masked",
+   "release": "boolean-circuits",
+   "commit": "c46163d8b4e71fac22e31b69ddf78e4d94d7118d",
+   "target": "Modular addition (a + b) mod 12289 (28 in → 14 bits)",
+   "ours": "124 gates · 29 AND · GD 68",
+   "points": [
+    "124 g · 29 AND · GD 68 · AD 27 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_modadd_min_and_a29_ad27_g124_gd68.slp",
+    "530 g · 245 AND · GD 15 · AD 5 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_modadd_min_ad_a245_ad5_g530_gd15.slp"
+   ],
+   "compared_with": [
+    {
+     "text": "VerifyHash, earlier release (fn-dsa-arithmetic-boolean-circuits, doi:10.5281/zenodo.25109976, {AND, XOR, XNOR} basis): 162 g · 41 AND · GD 47 · AD 16 and 271 g · 110 AND · GD 14 · AD 6",
+     "source": "https://github.com/verifyhash/fn-dsa-arithmetic-boolean-circuits/tree/ba301b87dbe543882b59ba6d57a39c42d92eaee1",
+     "recounted": true,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Closest prior work: masked FALCON floor and floating-point gadgets (Berthet, Paillet, Tavernier, Bossuet, Colombier, IACR CiC 1(4) 2024, ePrint 2024/709), masked central reduction for other moduli (ePrint 2024/066) and masked Barrett reduction (arXiv 2604.24670); gadget algorithms, no AND count or AND-depth for mod-12289 primitives given. No gate-level mod-12289 circuit in Bristol Fashion or NIST Circuit Complexity collections. Context only.",
+     "source": "https://eprint.iacr.org/2024/709",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "trades depth for AND count against the earlier VerifyHash release: 29 AND at AD 27 (was 41 at AD 16) and AD 5 at 245 AND (was AD 6 at 110 AND); none of the four points dominates another",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 22 gate lists in releases/164-pqc-falcon-q12289-masked-circuits at commit c46163d (= tag v1.0.0), one circuit at a time: files' SHA-256 matched releases/164-pqc-falcon-q12289-masked-circuits/SHA256SUMS (all OK); gates, AND, XOR, gate depth, AND-depth, zero NOT/XNOR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags. Function checked LSB-first against reference arithmetic mod 12289 written from scratch: exhaustive over all 12,289 inputs for halving, centering, squared norm and squaring; exhaustive over all 12,289^2 = 151,019,521 input pairs for modular add, sub and mul and over all 150,994,945 inputs in [0, 12288^2] for modred28 (bitsliced C, 64 vectors per word); Cooley–Tukey and Gentleman–Sande butterflies on the 1,331 boundary triples plus 40,000 random triples; 0 mismatches. Both BaseSampler circuits checked exactly over all 2^72 inputs by a 3-valued (Kleene) depth-first evaluation (919 and 21,583 nodes): output counts equal the Falcon base-sampler probabilities for z = 0..18 derived from the 18-entry RCDT table in PQClean falcon-512 sign.c, and no other output occurs; the total Hamming weight of those 19 probabilities is L = 460 (L − 2 = 458). Zenodo DOI 10.5281/zenodo.25152629 checked (VerifyHash, 2026-12-13, version 1.0.0, same title, linked to the boolean-circuits v1.0.0 release). ePrint 2026/2287 abstract and metadata read (the PDF was not reachable). The bundled verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25152629"
+  },
+  {
+   "id": "fndsa-masked-modsub",
+   "kind": "circuit",
+   "family": "fndsa-masked",
+   "release": "boolean-circuits",
+   "commit": "c46163d8b4e71fac22e31b69ddf78e4d94d7118d",
+   "target": "Modular subtraction (a − b) mod 12289 (28 in → 14 bits)",
+   "ours": "111 gates · 27 AND · GD 70",
+   "points": [
+    "111 g · 27 AND · GD 70 · AD 27 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_modsub_min_and_a27_ad27_g111_gd70.slp",
+    "468 g · 174 AND · GD 17 · AD 5 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_modsub_min_ad_a174_ad5_g468_gd17.slp"
+   ],
+   "compared_with": [
+    {
+     "text": "VerifyHash, earlier release (fn-dsa-arithmetic-boolean-circuits, doi:10.5281/zenodo.25109976, {AND, XOR, XNOR} basis): 159 g · 39 AND · GD 44 · AD 15 and 269 g · 102 AND · GD 15 · AD 6",
+     "source": "https://github.com/verifyhash/fn-dsa-arithmetic-boolean-circuits/tree/ba301b87dbe543882b59ba6d57a39c42d92eaee1",
+     "recounted": true,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Closest prior work: masked FALCON floor and floating-point gadgets (Berthet, Paillet, Tavernier, Bossuet, Colombier, IACR CiC 1(4) 2024, ePrint 2024/709), masked central reduction for other moduli (ePrint 2024/066) and masked Barrett reduction (arXiv 2604.24670); gadget algorithms, no AND count or AND-depth for mod-12289 primitives given. No gate-level mod-12289 circuit in Bristol Fashion or NIST Circuit Complexity collections. Context only.",
+     "source": "https://eprint.iacr.org/2024/709",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "trades depth for AND count against the earlier VerifyHash release: 27 AND at AD 27 (was 39 at AD 15) and AD 5 at 174 AND (was AD 6 at 102 AND); none of the four points dominates another",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 22 gate lists in releases/164-pqc-falcon-q12289-masked-circuits at commit c46163d (= tag v1.0.0), one circuit at a time: files' SHA-256 matched releases/164-pqc-falcon-q12289-masked-circuits/SHA256SUMS (all OK); gates, AND, XOR, gate depth, AND-depth, zero NOT/XNOR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags. Function checked LSB-first against reference arithmetic mod 12289 written from scratch: exhaustive over all 12,289 inputs for halving, centering, squared norm and squaring; exhaustive over all 12,289^2 = 151,019,521 input pairs for modular add, sub and mul and over all 150,994,945 inputs in [0, 12288^2] for modred28 (bitsliced C, 64 vectors per word); Cooley–Tukey and Gentleman–Sande butterflies on the 1,331 boundary triples plus 40,000 random triples; 0 mismatches. Both BaseSampler circuits checked exactly over all 2^72 inputs by a 3-valued (Kleene) depth-first evaluation (919 and 21,583 nodes): output counts equal the Falcon base-sampler probabilities for z = 0..18 derived from the 18-entry RCDT table in PQClean falcon-512 sign.c, and no other output occurs; the total Hamming weight of those 19 probabilities is L = 460 (L − 2 = 458). Zenodo DOI 10.5281/zenodo.25152629 checked (VerifyHash, 2026-12-13, version 1.0.0, same title, linked to the boolean-circuits v1.0.0 release). ePrint 2026/2287 abstract and metadata read (the PDF was not reachable). The bundled verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25152629"
+  },
+  {
+   "id": "fndsa-masked-modred28",
+   "kind": "circuit",
+   "family": "fndsa-masked",
+   "release": "boolean-circuits",
+   "commit": "c46163d8b4e71fac22e31b69ddf78e4d94d7118d",
+   "target": "Exact reduction P mod 12289 for P in [0, 12288^2] (28 in → 14 bits)",
+   "ours": "212 gates · 56 AND · GD 106",
+   "points": [
+    "212 g · 56 AND · GD 106 · AD 42 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_modred28_min_and_a56_ad42_g212_gd106.slp",
+    "722 g · 254 AND · GD 31 · AD 10 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_modred28_min_ad_a254_ad10_g722_gd31.slp"
+   ],
+   "compared_with": [
+    {
+     "text": "Closest prior work: masked FALCON floor and floating-point gadgets (Berthet, Paillet, Tavernier, Bossuet, Colombier, IACR CiC 1(4) 2024, ePrint 2024/709), masked central reduction for other moduli (ePrint 2024/066) and masked Barrett reduction (arXiv 2604.24670); gadget algorithms, no AND count or AND-depth for mod-12289 primitives given. No gate-level mod-12289 circuit in Bristol Fashion or NIST Circuit Complexity collections. Context only.",
+     "source": "https://eprint.iacr.org/2024/709",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "exact 3-quotient reduction using q = 3 · 2^12 + 1 (no Barrett multiplication); no earlier VerifyHash circuit for this target",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 22 gate lists in releases/164-pqc-falcon-q12289-masked-circuits at commit c46163d (= tag v1.0.0), one circuit at a time: files' SHA-256 matched releases/164-pqc-falcon-q12289-masked-circuits/SHA256SUMS (all OK); gates, AND, XOR, gate depth, AND-depth, zero NOT/XNOR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags. Function checked LSB-first against reference arithmetic mod 12289 written from scratch: exhaustive over all 12,289 inputs for halving, centering, squared norm and squaring; exhaustive over all 12,289^2 = 151,019,521 input pairs for modular add, sub and mul and over all 150,994,945 inputs in [0, 12288^2] for modred28 (bitsliced C, 64 vectors per word); Cooley–Tukey and Gentleman–Sande butterflies on the 1,331 boundary triples plus 40,000 random triples; 0 mismatches. Both BaseSampler circuits checked exactly over all 2^72 inputs by a 3-valued (Kleene) depth-first evaluation (919 and 21,583 nodes): output counts equal the Falcon base-sampler probabilities for z = 0..18 derived from the 18-entry RCDT table in PQClean falcon-512 sign.c, and no other output occurs; the total Hamming weight of those 19 probabilities is L = 460 (L − 2 = 458). Zenodo DOI 10.5281/zenodo.25152629 checked (VerifyHash, 2026-12-13, version 1.0.0, same title, linked to the boolean-circuits v1.0.0 release). ePrint 2026/2287 abstract and metadata read (the PDF was not reachable). The bundled verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25152629"
+  },
+  {
+   "id": "fndsa-masked-modsqr",
+   "kind": "circuit",
+   "family": "fndsa-masked",
+   "release": "boolean-circuits",
+   "commit": "c46163d8b4e71fac22e31b69ddf78e4d94d7118d",
+   "target": "Modular squaring x^2 mod 12289 (14 in → 14 bits)",
+   "ours": "729 gates · 238 AND · GD 180",
+   "points": [
+    "729 g · 238 AND · GD 180 · AD 68 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_modsqr_min_and_a238_ad68_g729_gd180.slp",
+    "1,386 g · 460 AND · GD 48 · AD 15 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_modsqr_min_ad_a460_ad15_g1386_gd48.slp"
+   ],
+   "compared_with": [
+    {
+     "text": "VerifyHash, earlier release (fn-dsa-arithmetic-boolean-circuits, doi:10.5281/zenodo.25109976, {AND, XOR, XNOR} basis): 1,217 g · 362 AND · GD 215 · AD 72 and 2,333 g · 701 AND · GD 54 · AD 22",
+     "source": "https://github.com/verifyhash/fn-dsa-arithmetic-boolean-circuits/tree/ba301b87dbe543882b59ba6d57a39c42d92eaee1",
+     "recounted": true,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Closest prior work: masked FALCON floor and floating-point gadgets (Berthet, Paillet, Tavernier, Bossuet, Colombier, IACR CiC 1(4) 2024, ePrint 2024/709), masked central reduction for other moduli (ePrint 2024/066) and masked Barrett reduction (arXiv 2604.24670); gadget algorithms, no AND count or AND-depth for mod-12289 primitives given. No gate-level mod-12289 circuit in Bristol Fashion or NIST Circuit Complexity collections. Context only.",
+     "source": "https://eprint.iacr.org/2024/709",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 22 gate lists in releases/164-pqc-falcon-q12289-masked-circuits at commit c46163d (= tag v1.0.0), one circuit at a time: files' SHA-256 matched releases/164-pqc-falcon-q12289-masked-circuits/SHA256SUMS (all OK); gates, AND, XOR, gate depth, AND-depth, zero NOT/XNOR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags. Function checked LSB-first against reference arithmetic mod 12289 written from scratch: exhaustive over all 12,289 inputs for halving, centering, squared norm and squaring; exhaustive over all 12,289^2 = 151,019,521 input pairs for modular add, sub and mul and over all 150,994,945 inputs in [0, 12288^2] for modred28 (bitsliced C, 64 vectors per word); Cooley–Tukey and Gentleman–Sande butterflies on the 1,331 boundary triples plus 40,000 random triples; 0 mismatches. Both BaseSampler circuits checked exactly over all 2^72 inputs by a 3-valued (Kleene) depth-first evaluation (919 and 21,583 nodes): output counts equal the Falcon base-sampler probabilities for z = 0..18 derived from the 18-entry RCDT table in PQClean falcon-512 sign.c, and no other output occurs; the total Hamming weight of those 19 probabilities is L = 460 (L − 2 = 458). Zenodo DOI 10.5281/zenodo.25152629 checked (VerifyHash, 2026-12-13, version 1.0.0, same title, linked to the boolean-circuits v1.0.0 release). ePrint 2026/2287 abstract and metadata read (the PDF was not reachable). The bundled verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25152629"
+  },
+  {
+   "id": "fndsa-masked-modmul",
+   "kind": "circuit",
+   "family": "fndsa-masked",
+   "release": "boolean-circuits",
+   "commit": "c46163d8b4e71fac22e31b69ddf78e4d94d7118d",
+   "target": "Modular multiplication (a · b) mod 12289 (28 in → 14 bits)",
+   "ours": "1,377 gates · 418 AND · GD 177",
+   "points": [
+    "1,377 g · 418 AND · GD 177 · AD 69 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_modmul_min_and_a418_ad69_g1377_gd177.slp",
+    "2,140 g · 720 AND · GD 52 · AD 16 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_modmul_min_ad_a720_ad16_g2140_gd52.slp"
+   ],
+   "compared_with": [
+    {
+     "text": "VerifyHash, earlier release (fn-dsa-arithmetic-boolean-circuits, doi:10.5281/zenodo.25109976, {AND, XOR, XNOR} basis): 1,824 g · 548 AND · GD 221 · AD 73 and 3,514 g · 1,035 AND · GD 61 · AD 26",
+     "source": "https://github.com/verifyhash/fn-dsa-arithmetic-boolean-circuits/tree/ba301b87dbe543882b59ba6d57a39c42d92eaee1",
+     "recounted": true,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Closest prior work: masked FALCON floor and floating-point gadgets (Berthet, Paillet, Tavernier, Bossuet, Colombier, IACR CiC 1(4) 2024, ePrint 2024/709), masked central reduction for other moduli (ePrint 2024/066) and masked Barrett reduction (arXiv 2604.24670); gadget algorithms, no AND count or AND-depth for mod-12289 primitives given. No gate-level mod-12289 circuit in Bristol Fashion or NIST Circuit Complexity collections. Context only.",
+     "source": "https://eprint.iacr.org/2024/709",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 22 gate lists in releases/164-pqc-falcon-q12289-masked-circuits at commit c46163d (= tag v1.0.0), one circuit at a time: files' SHA-256 matched releases/164-pqc-falcon-q12289-masked-circuits/SHA256SUMS (all OK); gates, AND, XOR, gate depth, AND-depth, zero NOT/XNOR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags. Function checked LSB-first against reference arithmetic mod 12289 written from scratch: exhaustive over all 12,289 inputs for halving, centering, squared norm and squaring; exhaustive over all 12,289^2 = 151,019,521 input pairs for modular add, sub and mul and over all 150,994,945 inputs in [0, 12288^2] for modred28 (bitsliced C, 64 vectors per word); Cooley–Tukey and Gentleman–Sande butterflies on the 1,331 boundary triples plus 40,000 random triples; 0 mismatches. Both BaseSampler circuits checked exactly over all 2^72 inputs by a 3-valued (Kleene) depth-first evaluation (919 and 21,583 nodes): output counts equal the Falcon base-sampler probabilities for z = 0..18 derived from the 18-entry RCDT table in PQClean falcon-512 sign.c, and no other output occurs; the total Hamming weight of those 19 probabilities is L = 460 (L − 2 = 458). Zenodo DOI 10.5281/zenodo.25152629 checked (VerifyHash, 2026-12-13, version 1.0.0, same title, linked to the boolean-circuits v1.0.0 release). ePrint 2026/2287 abstract and metadata read (the PDF was not reachable). The bundled verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25152629"
+  },
+  {
+   "id": "fndsa-masked-ntt-ct",
+   "kind": "circuit",
+   "family": "fndsa-masked",
+   "release": "boolean-circuits",
+   "commit": "c46163d8b4e71fac22e31b69ddf78e4d94d7118d",
+   "target": "Cooley–Tukey NTT butterfly (a ± z·b) mod 12289 (42 in → 28 bits)",
+   "ours": "1,610 gates · 473 AND · GD 232",
+   "points": [
+    "1,610 g · 473 AND · GD 232 · AD 83 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_ntt_ct_min_and_a473_ad83_g1610_gd232.slp",
+    "3,098 g · 1,113 AND · GD 68 · AD 21 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_ntt_ct_min_ad_a1113_ad21_g3098_gd68.slp"
+   ],
+   "compared_with": [
+    {
+     "text": "VerifyHash, earlier release (fn-dsa-arithmetic-boolean-circuits, doi:10.5281/zenodo.25109976, {AND, XOR, XNOR} basis): 2,156 g · 627 AND · GD 267 · AD 88 and 4,044 g · 1,261 AND · GD 76 · AD 32",
+     "source": "https://github.com/verifyhash/fn-dsa-arithmetic-boolean-circuits/tree/ba301b87dbe543882b59ba6d57a39c42d92eaee1",
+     "recounted": true,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Closest prior work: masked FALCON floor and floating-point gadgets (Berthet, Paillet, Tavernier, Bossuet, Colombier, IACR CiC 1(4) 2024, ePrint 2024/709), masked central reduction for other moduli (ePrint 2024/066) and masked Barrett reduction (arXiv 2604.24670); gadget algorithms, no AND count or AND-depth for mod-12289 primitives given. No gate-level mod-12289 circuit in Bristol Fashion or NIST Circuit Complexity collections. Context only.",
+     "source": "https://eprint.iacr.org/2024/709",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 22 gate lists in releases/164-pqc-falcon-q12289-masked-circuits at commit c46163d (= tag v1.0.0), one circuit at a time: files' SHA-256 matched releases/164-pqc-falcon-q12289-masked-circuits/SHA256SUMS (all OK); gates, AND, XOR, gate depth, AND-depth, zero NOT/XNOR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags. Function checked LSB-first against reference arithmetic mod 12289 written from scratch: exhaustive over all 12,289 inputs for halving, centering, squared norm and squaring; exhaustive over all 12,289^2 = 151,019,521 input pairs for modular add, sub and mul and over all 150,994,945 inputs in [0, 12288^2] for modred28 (bitsliced C, 64 vectors per word); Cooley–Tukey and Gentleman–Sande butterflies on the 1,331 boundary triples plus 40,000 random triples; 0 mismatches. Both BaseSampler circuits checked exactly over all 2^72 inputs by a 3-valued (Kleene) depth-first evaluation (919 and 21,583 nodes): output counts equal the Falcon base-sampler probabilities for z = 0..18 derived from the 18-entry RCDT table in PQClean falcon-512 sign.c, and no other output occurs; the total Hamming weight of those 19 probabilities is L = 460 (L − 2 = 458). Zenodo DOI 10.5281/zenodo.25152629 checked (VerifyHash, 2026-12-13, version 1.0.0, same title, linked to the boolean-circuits v1.0.0 release). ePrint 2026/2287 abstract and metadata read (the PDF was not reachable). The bundled verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25152629"
+  },
+  {
+   "id": "fndsa-masked-ntt-gs",
+   "kind": "circuit",
+   "family": "fndsa-masked",
+   "release": "boolean-circuits",
+   "commit": "c46163d8b4e71fac22e31b69ddf78e4d94d7118d",
+   "target": "Gentleman–Sande inverse NTT butterfly ((a + b)/2, ((a − b)/2)·z) mod 12289 (42 in → 28 bits)",
+   "ours": "1,617 gates · 476 AND · GD 239",
+   "points": [
+    "1,617 g · 476 AND · GD 239 · AD 85 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_ntt_gs_min_and_a476_ad85_g1617_gd239.slp",
+    "2,909 g · 1,017 AND · GD 71 · AD 22 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_ntt_gs_min_ad_a1017_ad22_g2909_gd71.slp"
+   ],
+   "compared_with": [
+    {
+     "text": "VerifyHash, earlier release (fn-dsa-arithmetic-boolean-circuits, doi:10.5281/zenodo.25109976, {AND, XOR, XNOR} basis): 2,238 g · 653 AND · GD 276 · AD 89 and 4,106 g · 1,286 AND · GD 82 · AD 37",
+     "source": "https://github.com/verifyhash/fn-dsa-arithmetic-boolean-circuits/tree/ba301b87dbe543882b59ba6d57a39c42d92eaee1",
+     "recounted": true,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Closest prior work: masked FALCON floor and floating-point gadgets (Berthet, Paillet, Tavernier, Bossuet, Colombier, IACR CiC 1(4) 2024, ePrint 2024/709), masked central reduction for other moduli (ePrint 2024/066) and masked Barrett reduction (arXiv 2604.24670); gadget algorithms, no AND count or AND-depth for mod-12289 primitives given. No gate-level mod-12289 circuit in Bristol Fashion or NIST Circuit Complexity collections. Context only.",
+     "source": "https://eprint.iacr.org/2024/709",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 22 gate lists in releases/164-pqc-falcon-q12289-masked-circuits at commit c46163d (= tag v1.0.0), one circuit at a time: files' SHA-256 matched releases/164-pqc-falcon-q12289-masked-circuits/SHA256SUMS (all OK); gates, AND, XOR, gate depth, AND-depth, zero NOT/XNOR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags. Function checked LSB-first against reference arithmetic mod 12289 written from scratch: exhaustive over all 12,289 inputs for halving, centering, squared norm and squaring; exhaustive over all 12,289^2 = 151,019,521 input pairs for modular add, sub and mul and over all 150,994,945 inputs in [0, 12288^2] for modred28 (bitsliced C, 64 vectors per word); Cooley–Tukey and Gentleman–Sande butterflies on the 1,331 boundary triples plus 40,000 random triples; 0 mismatches. Both BaseSampler circuits checked exactly over all 2^72 inputs by a 3-valued (Kleene) depth-first evaluation (919 and 21,583 nodes): output counts equal the Falcon base-sampler probabilities for z = 0..18 derived from the 18-entry RCDT table in PQClean falcon-512 sign.c, and no other output occurs; the total Hamming weight of those 19 probabilities is L = 460 (L − 2 = 458). Zenodo DOI 10.5281/zenodo.25152629 checked (VerifyHash, 2026-12-13, version 1.0.0, same title, linked to the boolean-circuits v1.0.0 release). ePrint 2026/2287 abstract and metadata read (the PDF was not reachable). The bundled verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25152629"
+  },
+  {
+   "id": "fndsa-masked-basesampler-ky",
+   "kind": "circuit",
+   "family": "fndsa-masked",
+   "release": "boolean-circuits",
+   "commit": "c46163d8b4e71fac22e31b69ddf78e4d94d7118d",
+   "target": "FN-DSA / FALCON 72-bit half-Gaussian BaseSampler, exact Table 3.1 (RCDT) output distribution (72 random bits in → 5 bits, z ∈ {0, …, 18})",
+   "ours": "1,196 gates · 375 AND · GD 135",
+   "points": [
+    "1,196 g · 375 AND · GD 135 · AD 71 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_basesampler_ky_min_and_a375_ad71_g1196_gd135.slp",
+    "1,865 g · 890 AND · GD 20 · AD 7 · file releases/164-pqc-falcon-q12289-masked-circuits/circuits/fndsa_basesampler_ky_min_ad_a890_ad7_g1865_gd20.slp"
+   ],
+   "compared_with": [
+    {
+     "text": "C. Abou Haidar and C. Hoffmann, Knuth–Yao masked (Gaussian) sampling, IACR ePrint 2026/2287 (TCHES 2027): bitsliced Knuth–Yao evaluation with exactly L − 2 masked AND gadgets, L = total Hamming weight of the probability expansions; Falcon's base sampler is among the compiled distributions. L = 460 for Falcon's 72-bit RCDT probabilities, so 458 AND; AND-depth not given in the abstract. L computed by us from the Falcon table; the paper's own Falcon figures were not read (PDF not reachable)",
+     "source": "https://eprint.iacr.org/2026/2287",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Karmakar, Sinha Roy, Vercauteren, Verbauwhede, constant-time Knuth–Yao sampling for Falcon via minimized Boolean expressions (DAC 2019, ePrint 2019/267): unmasked, σ = 2 parameters, cycle counts only, no AND count. Context only.",
+     "source": "https://ia.cr/2019/267",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "83 fewer AND than L − 2 = 458 (−18.1%) by packing same-depth leaves into affine subspaces; the AD-7 profile (890 AND) has no published AND-depth to compare with. The circuits reproduce Falcon's exact output distribution over all 2^72 inputs, not the bit-for-bit u → z map of the RCDT comparison (Falcon Alg. 12). Unmasked netlist; no probing-security proof claimed",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 22 gate lists in releases/164-pqc-falcon-q12289-masked-circuits at commit c46163d (= tag v1.0.0), one circuit at a time: files' SHA-256 matched releases/164-pqc-falcon-q12289-masked-circuits/SHA256SUMS (all OK); gates, AND, XOR, gate depth, AND-depth, zero NOT/XNOR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags. Function checked LSB-first against reference arithmetic mod 12289 written from scratch: exhaustive over all 12,289 inputs for halving, centering, squared norm and squaring; exhaustive over all 12,289^2 = 151,019,521 input pairs for modular add, sub and mul and over all 150,994,945 inputs in [0, 12288^2] for modred28 (bitsliced C, 64 vectors per word); Cooley–Tukey and Gentleman–Sande butterflies on the 1,331 boundary triples plus 40,000 random triples; 0 mismatches. Both BaseSampler circuits checked exactly over all 2^72 inputs by a 3-valued (Kleene) depth-first evaluation (919 and 21,583 nodes): output counts equal the Falcon base-sampler probabilities for z = 0..18 derived from the 18-entry RCDT table in PQClean falcon-512 sign.c, and no other output occurs; the total Hamming weight of those 19 probabilities is L = 460 (L − 2 = 458). Zenodo DOI 10.5281/zenodo.25152629 checked (VerifyHash, 2026-12-13, version 1.0.0, same title, linked to the boolean-circuits v1.0.0 release). ePrint 2026/2287 abstract and metadata read (the PDF was not reachable). The bundled verifiers were not run"
+   },
+   "headline": {
+    "metric": "AND gates",
+    "before": 458,
+    "after": 375,
+    "by": "Abou Haidar & Hoffmann, ePrint 2026/2287 (L − 2)",
+    "note": "L = 460 for Falcon's 72-bit RCDT table, computed from the published formula; no AND-depth given",
+    "src": "https://eprint.iacr.org/2026/2287"
+   },
+   "doi": "10.5281/zenodo.25152629"
   },
   {
    "id": "zkstark-m31-modadd",
