@@ -795,6 +795,15 @@
    "page": null
   },
   {
+   "id": "fmm-5x7x25",
+   "title": "Fast matrix multiplication: <5, 7, 25> with 617 multiplications (tensor rank)",
+   "kind": "tensor",
+   "intro": "An explicit bilinear (non-commutative) scheme for multiplying a 5 × 7 matrix by a 7 × 25 matrix with 617 multiplications; all coefficients are integers in {−2, −1, 1, 2} and the scheme was checked exactly over the rationals, so it is valid over any field of characteristic zero; by the usual symmetries the same count holds for every permutation of the three dimensions. It is a restriction of Aviv Orly's published <5, 7, 26> scheme with 637 multiplications (avivorly/matmul-explicit-schemes, r18/5x7x26-r637.json, CC BY 4.0): one column of the second matrix and of the result is set to zero and removed, after which 20 of the 637 products vanish or feed no remaining output and are dropped. The parent scheme and all credit for it belong to its author; only the restricted scheme and its exact check are new. The best listed value found for <5, 7, 25> is 619 (Catalogue of fast matrix multiplication algorithms, fmm.univ-lille.fr). Upper bound on the tensor rank; not claimed optimal. Rank = number of multiplications (lower is better).",
+   "release": "fmm-5x7x25-rank617",
+   "doi": "10.5281/zenodo.25150838",
+   "page": null
+  },
+  {
    "id": "gf2m-rs",
    "title": "Polynomial-basis binary-field multipliers: GF(2^8)/0x11D (Reed–Solomon), GF(2^14), GF(2^15), GF(2^16)",
    "kind": "circuit",
@@ -21171,10 +21180,72 @@
     "note": "best listed value",
     "src": "https://fmm.univ-lille.fr/7x7x22.html"
    }
+  },
+  {
+   "id": "fmm-5x7x25-rank617",
+   "kind": "bilinear-rank",
+   "family": "fmm-5x7x25",
+   "release": "fmm-5x7x25-rank617",
+   "commit": "8da6c26900378e5bf6cd79e20189c3159afb115a",
+   "target": "Bilinear rank of 5 × 7 by 7 × 25 matrix multiplication <5, 7, 25> (non-commutative, characteristic 0)",
+   "ours": "rank 617",
+   "points": [
+    "<5, 7, 25>: 617 multiplications, explicit (U, V, W) scheme with integer coefficients in {−2, −1, 1, 2} · file tensors/mm_5x7x25_rank617.txt · all (5·7)(7·25)(5·25) = 765,625 tensor coefficients checked exactly",
+    "construction: restriction of Aviv Orly's published <5, 7, 26: 637> scheme (avivorly/matmul-explicit-schemes, r18/5x7x26-r637.json, CC BY 4.0) to 25 columns; 20 of the 637 products vanish or feed no remaining output and are dropped, 637 − 20 = 617"
+   ],
+   "compared_with": [
+    {
+     "text": "Sedoglavic et al., Catalogue of fast matrix multiplication algorithms: <5 × 7 × 25: 619>; <5 × 7 × 26: 643>",
+     "source": "https://fmm.univ-lille.fr/5x7x25.html",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "avivorly/matmul-explicit-schemes matmulcatalog-index.json (author Aviv Orly, CC BY 4.0): no <5, 7, 25> entry in any ordering; parent <5, 7, 26> = 637 (r18/5x7x26-r637.json), from which this scheme is restricted",
+     "source": "https://github.com/avivorly/matmul-explicit-schemes",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "solven-eu/matmulcatalog docs/catalog.json: <5, 7, 25> = 619 (external best 619, fmm-lille); docs/cited-bounds.json lists 587 only for a commutative-only algorithm (Islam 2009), not a bilinear scheme",
+     "source": "https://github.com/solven-eu/matmulcatalog",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "A. Perminov, FastMatrixMultiplication docs/ranks.md: no <5, 7, 25> entry (lists <5, 7, k> up to k = 16; best split of 25 from its ranks is <5, 7, 12: 296> + <5, 7, 13: 325> = 621)",
+     "source": "https://github.com/dronperminov/FastMatrixMultiplication/blob/master/docs/ranks.md",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "2 below the best listed value 619; a restriction of Aviv Orly's published <5, 7, 26: 637> scheme (credited to its author), an upper bound on the rank, not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the matrix multiplication tensor definition, sharing no code with the release) run on tensors/mm_5x7x25_rank617.txt at commit 8da6c26 (= release tag v1.0.0): file SHA-256 matched SHA256SUMS; header 5 7 25 617 and 617 product lines, all indices in range; sum_t U_t ⊗ V_t ⊗ W_t expanded in exact rational arithmetic and compared with the <5, 7, 25> matrix multiplication tensor on every nonzero entry and all 875 required entries (0 mismatches); Zenodo DOI 10.5281/zenodo.25150838 checked (VerifyHash, 2026-12-13, same title, linked to the v1.0.0 release); fmm.univ-lille.fr/5x7x25.html read (<5 × 7 × 25: 619>) and 5x7x26.html read (643); avivorly matmulcatalog-index.json read (r18/5x7x26-r637, author Aviv Orly, CC BY 4.0, no 5x7x25 in any ordering); solven-eu/matmulcatalog catalog.json read (619) and cited-bounds.json read (587, commutative only); Perminov's ranks.md read (no 5x7x25 entry) and its two- and three-part splits of 25 searched (best 621). The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25150838",
+   "headline": {
+    "metric": "multiplications",
+    "higher": false,
+    "before": 619,
+    "after": 617,
+    "by": "Sedoglavic et al., Catalogue of fast matrix multiplication algorithms",
+    "note": "best listed value",
+    "src": "https://fmm.univ-lille.fr/5x7x25.html"
+   }
   }
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-13",
+   "kind": "published",
+   "text": "Fast matrix multiplication: an explicit bilinear scheme for 5 × 7 by 7 × 25 matrices with 617 multiplications, 2 fewer than the 619 listed in Sedoglavic's Catalogue of fast matrix multiplication algorithms. It is a restriction of Aviv Orly's published <5, 7, 26> scheme with 637 multiplications (avivorly/matmul-explicit-schemes, CC BY 4.0), credited to its author; all 765,625 tensor coefficients were checked exactly. Not claimed optimal.",
+   "link": "/research/#fmm-5x7x25"
+  },
   {
    "date": "2026-12-13",
    "kind": "published",
