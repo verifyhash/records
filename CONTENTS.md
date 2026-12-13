@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**99 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 09:42 UTC`).
+**100 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 09:47 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -11,6 +11,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 | ID | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :--- | :--- | :---: | :--- |
 | `156` | [**`record-m3-4general-sets-d5-codes`**](https://github.com/verifyhash/record-m3-4general-sets-d5-codes/releases/tag/v1.0.0) | [`10.5281/zenodo.25150070`](https://doi.org/10.5281/zenodo.25150070) | — | m_3(6,5)>=46 ([46,39,5]_5, +2 vs codetables.de 44); m_3(4,9)>=21 ([21,16,5]_9, +1 vs codetables.de 20); PG(4,7) n=20 ([20,15,5]_7, +2 vs codetables.de… |
+| `154` | [**`record-subspace-code-a2-8-4-4-5005`**](https://github.com/verifyhash/record-subspace-code-a2-8-4-4-5005/releases/tag/v1.0.0) | [`10.5281/zenodo.25150216`](https://doi.org/10.5281/zenodo.25150216) | — | A_2(8, 4; 4) >= 5,005 (+203 over 4,802; 75,075/97,155 distinct 3-subspaces packed; 4,846 invariant core + 159 complement) |
 | `152` | [**`record-largest-caps-m2-wave2`**](https://github.com/verifyhash/record-largest-caps-m2-wave2/releases/tag/v1.0.0) | [`10.5281/zenodo.25149488`](https://doi.org/10.5281/zenodo.25149488) | — | m_2(10, 3) >= 2,791 (+32 vs Canli 2026); m_2(4, 13) >= 390 (+2 vs Edel & Bierbrauer 2001); C_4(13) >= 388 (+1 vs Edel slice) |
 | `149` | [**`record-m2-5-9-cap-856`**](https://github.com/verifyhash/record-m2-5-9-cap-856/releases/tag/v1.0.0) | [`10.5281/zenodo.25147405`](https://doi.org/10.5281/zenodo.25147405) | `#979950` | m_2(5, 9) >= 856 (+16 vs 840); C_5(9) >= 844 (+14); m_2(8, 9) >= 69220 (+1150); m_2(11, 9) >= 5674224 (+94124); [856, 850, 4]_9 |
 | `147` | [**`smallest-complete-caps-pg3-pg4-wave4`**](https://github.com/verifyhash/smallest-complete-caps-pg3-pg4-wave4/releases/tag/v1.0.0) | [`10.5281/zenodo.25146071`](https://doi.org/10.5281/zenodo.25146071) | `#979942` | t_2(4,37)<=922 (-13 vs 935), t_2(4,41)<=1101 (-5 vs 1106), t_2(3,109)<=444 (-3 vs 447), t_2(3,113)<=465 (-1 vs 466), t_2(3,127)<=529 (-7 vs 536), t_2(… |

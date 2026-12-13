@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**24 verified release(s) published.**
+**25 verified release(s) published.**
 
+- **[`154` — New Constant-Dimension Subspace Code Lower Bound A_2(8, 4; 4) >= 5,005](https://github.com/verifyhash/record-subspace-code-a2-8-4-4-5005/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25150216`](https://doi.org/10.5281/zenodo.25150216)
+  - A_2(8, 4; 4) >= 5,005 (+203 over 4,802; 75,075/97,155 distinct 3-subspaces packed; 4,846 invariant core + 159 complement)
+  - Prior best beaten: A_2(8,4;4) >= 4802 (Kurz, 'Constructions and bounds for subspace codes', arXiv:2112.11766; the README attributes it to Zhou, Chen, Zhang, Shi, He, WASA 2021). Before that: 4801 (Braun, Östergård, Wass… ([subspacecodes.uni-bayr](https://subspacecodes.uni-bayreuth.de/news/), [arXiv:2112.11766](https://arxiv.org/pdf/2112.11766), [arXiv:1804.02219](https://arxiv.org/pdf/1804.02219))
 - **[`156` — Explicit Complete 4-General Sets in PG(6, 5), PG(4, 9), and PG(4, 7): New Distance-5 Linear Codes and Strength-4 Orthogonal Arrays](https://github.com/verifyhash/record-m3-4general-sets-d5-codes/releases/tag/v1.0.0)** — DOI [`10.5281/zenodo.25150070`](https://doi.org/10.5281/zenodo.25150070)
   - m_3(6,5)>=46 ([46,39,5]_5, +2 vs codetables.de 44); m_3(4,9)>=21 ([21,16,5]_9, +1 vs codetables.de 20); PG(4,7) n=20 ([20,15,5]_7, +2 vs codetables.de 18)
   - Prior best beaten: codetables.de (Grassl, accessed 2026-12-13): [44,37,5]_5 (Edel–Bierbrauer EB3) so m_3(6,5)>=44, with [46,39]_5 and [45,38]_5 at d=4 (upper bound 5); [20,15,5]_9 (Edel) so m_3(4,9)>=20, with [21,16]_9 … ([codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=5&n=46&k=39), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=5&n=45&k=38), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=5&n=44&k=37))
