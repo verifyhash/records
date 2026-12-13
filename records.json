@@ -577,6 +577,15 @@
    "page": null
   },
   {
+   "id": "hso-gf4-qecc-wave2",
+   "title": "Quaternary Hermitian self-orthogonal codes and pure binary stabilizer codes (second release)",
+   "kind": "code",
+   "intro": "Second release of linear [n, m]_4 codes C over GF(4) = GF(2)[w]/(w^2 + w + 1) that are Hermitian self-orthogonal (C ⊆ C^⊥H: G·conj(G)^T = 0); the first release is listed under 'Quaternary Hermitian self-orthogonal codes and pure binary stabilizer codes'. The codes are given as explicit m × n generator matrices in bordered-row quasi-cyclic, double-bordered-row bordered quasi-cyclic, 2-generator bordered-row quasi-cyclic and 2-generator w-quasi-twisted form. By the Calderbank–Rains–Shor–Sloane construction each yields a pure binary stabilizer code [[n, n − 2m, d]]_2 with d = d(C^⊥H). Hermitian self-orthogonality, rank and the Hermitian dual distance d(C^⊥H) were checked independently. Compared with the qubit-code lower bounds in Markus Grassl's codetables.de (all six entries last modified 2006-04-03) and with recent quasi-cyclic and quasi-twisted constructions. Each of the six raises the codetables.de lower bound by one; none is claimed optimal. Length n · dimension k · minimum distance d (higher d is better).",
+   "release": "record-hermitian-self-orthogonal-codes-wave2",
+   "doi": "10.5281/zenodo.25142891",
+   "page": null
+  },
+  {
    "id": "f3-negacyclic",
    "title": "Bilinear multiplication in F_3[x]/(x^6 + 1) (tensor rank)",
    "kind": "tensor",
@@ -15292,6 +15301,234 @@
     "by": "Grassl, codetables.de",
     "note": "upper bound 10",
     "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=90&k=60"
+   }
+  },
+  {
+   "id": "hso-gf4-n45-k25",
+   "kind": "linear-code",
+   "family": "hso-gf4-qecc-wave2",
+   "release": "record-hermitian-self-orthogonal-codes-wave2",
+   "commit": "e7cbb6575acd5e4b01b4518acf8d117faa07be01",
+   "target": "[[45, 25]]_2 binary stabilizer code from a Hermitian self-orthogonal [45, 10]_4 code",
+   "ours": "[[45, 25, 6]]_2",
+   "points": [
+    "[45, 10]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · rank 10",
+    "Hermitian dual [45, 35, 6]_4 · pure [[45, 25, 6]]_2 · 1-generator bordered-row quasi-cyclic"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [[45, 25]]_2 qubit-code bounds 5..7 (last modified 2006-04-03)",
+     "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=45&k=25",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 6 is one above the codetables.de lower bound 5 and below its upper bound 7",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the GF(4) definition, sharing no code with the release) run on the six generator-matrix files at commit e7cbb65 (= tag v1.0.0), one code at a time: rank_F4(G) = m, no zero columns, G·conj(G)^T = 0 (Hermitian self-orthogonal); d(C^⊥H) ≥ d proved by meet-in-the-middle syndrome checks (d = 6: all weight ≤ 2 syndromes nonzero and pairwise distinct and no weight-3 syndrome equal to one of them; d = 7: all weight ≤ 3 syndromes nonzero and pairwise distinct; d = 8: additionally no scalar-normalized weight-4 syndrome equal to zero or a weight ≤ 3 one), and = d by the published weight-d dual witness, which lies in C^⊥H but not in C; purity follows from C ⊆ C^⊥H. Negative controls (claiming d + 1) failed as expected. SHA256SUMS matched (all 13 files OK); Zenodo DOI 10.5281/zenodo.25142891 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [[n, k]]_2 bounds fetched live for all six (n, k); arXiv:2112.07137, 2210.04487, 2212.14225 and 2405.15057 searched for these qubit parameters (none found; the [[77, 47, 9]]_4 in arXiv:2405.15057 is a quaternary-qudit code). The A_d counts, primal weight enumerators and the bundled Python and Magma verifiers were not checked"
+   },
+   "doi": "10.5281/zenodo.25142891",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 5,
+    "after": 6,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 7",
+    "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=45&k=25"
+   }
+  },
+  {
+   "id": "hso-gf4-n49-k19",
+   "kind": "linear-code",
+   "family": "hso-gf4-qecc-wave2",
+   "release": "record-hermitian-self-orthogonal-codes-wave2",
+   "commit": "e7cbb6575acd5e4b01b4518acf8d117faa07be01",
+   "target": "[[49, 19]]_2 binary stabilizer code from a Hermitian self-orthogonal [49, 15]_4 code",
+   "ours": "[[49, 19, 8]]_2",
+   "points": [
+    "[49, 15]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · rank 15",
+    "Hermitian dual [49, 34, 8]_4 · pure [[49, 19, 8]]_2 · 2-generator bordered-row quasi-cyclic"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [[49, 19]]_2 qubit-code bounds 7..11 (last modified 2006-04-03)",
+     "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=49&k=19",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 8 is one above the codetables.de lower bound 7 and below its upper bound 11",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the GF(4) definition, sharing no code with the release) run on the six generator-matrix files at commit e7cbb65 (= tag v1.0.0), one code at a time: rank_F4(G) = m, no zero columns, G·conj(G)^T = 0 (Hermitian self-orthogonal); d(C^⊥H) ≥ d proved by meet-in-the-middle syndrome checks (d = 6: all weight ≤ 2 syndromes nonzero and pairwise distinct and no weight-3 syndrome equal to one of them; d = 7: all weight ≤ 3 syndromes nonzero and pairwise distinct; d = 8: additionally no scalar-normalized weight-4 syndrome equal to zero or a weight ≤ 3 one), and = d by the published weight-d dual witness, which lies in C^⊥H but not in C; purity follows from C ⊆ C^⊥H. Negative controls (claiming d + 1) failed as expected. SHA256SUMS matched (all 13 files OK); Zenodo DOI 10.5281/zenodo.25142891 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [[n, k]]_2 bounds fetched live for all six (n, k); arXiv:2112.07137, 2210.04487, 2212.14225 and 2405.15057 searched for these qubit parameters (none found; the [[77, 47, 9]]_4 in arXiv:2405.15057 is a quaternary-qudit code). The A_d counts, primal weight enumerators and the bundled Python and Magma verifiers were not checked"
+   },
+   "doi": "10.5281/zenodo.25142891",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 7,
+    "after": 8,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 11",
+    "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=49&k=19"
+   }
+  },
+  {
+   "id": "hso-gf4-n76-k42",
+   "kind": "linear-code",
+   "family": "hso-gf4-qecc-wave2",
+   "release": "record-hermitian-self-orthogonal-codes-wave2",
+   "commit": "e7cbb6575acd5e4b01b4518acf8d117faa07be01",
+   "target": "[[76, 42]]_2 binary stabilizer code from a Hermitian self-orthogonal [76, 17]_4 code",
+   "ours": "[[76, 42, 8]]_2",
+   "points": [
+    "[76, 17]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · rank 17",
+    "Hermitian dual [76, 59, 8]_4 · pure [[76, 42, 8]]_2 · 1-generator double-bordered-row bordered quasi-cyclic"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [[76, 42]]_2 qubit-code bounds 7..11 (last modified 2006-04-03)",
+     "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=76&k=42",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 8 is one above the codetables.de lower bound 7 and below its upper bound 11",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the GF(4) definition, sharing no code with the release) run on the six generator-matrix files at commit e7cbb65 (= tag v1.0.0), one code at a time: rank_F4(G) = m, no zero columns, G·conj(G)^T = 0 (Hermitian self-orthogonal); d(C^⊥H) ≥ d proved by meet-in-the-middle syndrome checks (d = 6: all weight ≤ 2 syndromes nonzero and pairwise distinct and no weight-3 syndrome equal to one of them; d = 7: all weight ≤ 3 syndromes nonzero and pairwise distinct; d = 8: additionally no scalar-normalized weight-4 syndrome equal to zero or a weight ≤ 3 one), and = d by the published weight-d dual witness, which lies in C^⊥H but not in C; purity follows from C ⊆ C^⊥H. Negative controls (claiming d + 1) failed as expected. SHA256SUMS matched (all 13 files OK); Zenodo DOI 10.5281/zenodo.25142891 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [[n, k]]_2 bounds fetched live for all six (n, k); arXiv:2112.07137, 2210.04487, 2212.14225 and 2405.15057 searched for these qubit parameters (none found; the [[77, 47, 9]]_4 in arXiv:2405.15057 is a quaternary-qudit code). The A_d counts, primal weight enumerators and the bundled Python and Magma verifiers were not checked"
+   },
+   "doi": "10.5281/zenodo.25142891",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 7,
+    "after": 8,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 11",
+    "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=76&k=42"
+   }
+  },
+  {
+   "id": "hso-gf4-n77-k47",
+   "kind": "linear-code",
+   "family": "hso-gf4-qecc-wave2",
+   "release": "record-hermitian-self-orthogonal-codes-wave2",
+   "commit": "e7cbb6575acd5e4b01b4518acf8d117faa07be01",
+   "target": "[[77, 47]]_2 binary stabilizer code from a Hermitian self-orthogonal [77, 15]_4 code",
+   "ours": "[[77, 47, 7]]_2",
+   "points": [
+    "[77, 15]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · rank 15",
+    "Hermitian dual [77, 62, 7]_4 · pure [[77, 47, 7]]_2 · 2-generator bordered-row quasi-cyclic"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [[77, 47]]_2 qubit-code bounds 6..10 (last modified 2006-04-03)",
+     "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=77&k=47",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 7 is one above the codetables.de lower bound 6 and below its upper bound 10",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the GF(4) definition, sharing no code with the release) run on the six generator-matrix files at commit e7cbb65 (= tag v1.0.0), one code at a time: rank_F4(G) = m, no zero columns, G·conj(G)^T = 0 (Hermitian self-orthogonal); d(C^⊥H) ≥ d proved by meet-in-the-middle syndrome checks (d = 6: all weight ≤ 2 syndromes nonzero and pairwise distinct and no weight-3 syndrome equal to one of them; d = 7: all weight ≤ 3 syndromes nonzero and pairwise distinct; d = 8: additionally no scalar-normalized weight-4 syndrome equal to zero or a weight ≤ 3 one), and = d by the published weight-d dual witness, which lies in C^⊥H but not in C; purity follows from C ⊆ C^⊥H. Negative controls (claiming d + 1) failed as expected. SHA256SUMS matched (all 13 files OK); Zenodo DOI 10.5281/zenodo.25142891 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [[n, k]]_2 bounds fetched live for all six (n, k); arXiv:2112.07137, 2210.04487, 2212.14225 and 2405.15057 searched for these qubit parameters (none found; the [[77, 47, 9]]_4 in arXiv:2405.15057 is a quaternary-qudit code). The A_d counts, primal weight enumerators and the bundled Python and Magma verifiers were not checked"
+   },
+   "doi": "10.5281/zenodo.25142891",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 6,
+    "after": 7,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 10",
+    "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=77&k=47"
+   }
+  },
+  {
+   "id": "hso-gf4-n79-k49",
+   "kind": "linear-code",
+   "family": "hso-gf4-qecc-wave2",
+   "release": "record-hermitian-self-orthogonal-codes-wave2",
+   "commit": "e7cbb6575acd5e4b01b4518acf8d117faa07be01",
+   "target": "[[79, 49]]_2 binary stabilizer code from a Hermitian self-orthogonal [79, 15]_4 code",
+   "ours": "[[79, 49, 7]]_2",
+   "points": [
+    "[79, 15]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · rank 15",
+    "Hermitian dual [79, 64, 7]_4 · pure [[79, 49, 7]]_2 · 1-generator double-bordered-row bordered quasi-cyclic"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [[79, 49]]_2 qubit-code bounds 6..10 (last modified 2006-04-03)",
+     "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=79&k=49",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 7 is one above the codetables.de lower bound 6 and below its upper bound 10",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the GF(4) definition, sharing no code with the release) run on the six generator-matrix files at commit e7cbb65 (= tag v1.0.0), one code at a time: rank_F4(G) = m, no zero columns, G·conj(G)^T = 0 (Hermitian self-orthogonal); d(C^⊥H) ≥ d proved by meet-in-the-middle syndrome checks (d = 6: all weight ≤ 2 syndromes nonzero and pairwise distinct and no weight-3 syndrome equal to one of them; d = 7: all weight ≤ 3 syndromes nonzero and pairwise distinct; d = 8: additionally no scalar-normalized weight-4 syndrome equal to zero or a weight ≤ 3 one), and = d by the published weight-d dual witness, which lies in C^⊥H but not in C; purity follows from C ⊆ C^⊥H. Negative controls (claiming d + 1) failed as expected. SHA256SUMS matched (all 13 files OK); Zenodo DOI 10.5281/zenodo.25142891 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [[n, k]]_2 bounds fetched live for all six (n, k); arXiv:2112.07137, 2210.04487, 2212.14225 and 2405.15057 searched for these qubit parameters (none found; the [[77, 47, 9]]_4 in arXiv:2405.15057 is a quaternary-qudit code). The A_d counts, primal weight enumerators and the bundled Python and Magma verifiers were not checked"
+   },
+   "doi": "10.5281/zenodo.25142891",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 6,
+    "after": 7,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 10",
+    "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=79&k=49"
+   }
+  },
+  {
+   "id": "hso-gf4-n81-k45",
+   "kind": "linear-code",
+   "family": "hso-gf4-qecc-wave2",
+   "release": "record-hermitian-self-orthogonal-codes-wave2",
+   "commit": "e7cbb6575acd5e4b01b4518acf8d117faa07be01",
+   "target": "[[81, 45]]_2 binary stabilizer code from a Hermitian self-orthogonal [81, 18]_4 code",
+   "ours": "[[81, 45, 8]]_2",
+   "points": [
+    "[81, 18]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · rank 18",
+    "Hermitian dual [81, 63, 8]_4 · pure [[81, 45, 8]]_2 · 2-generator w-quasi-twisted"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [[81, 45]]_2 qubit-code bounds 7..12 (last modified 2006-04-03)",
+     "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=81&k=45",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 8 is one above the codetables.de lower bound 7 and below its upper bound 12",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the GF(4) definition, sharing no code with the release) run on the six generator-matrix files at commit e7cbb65 (= tag v1.0.0), one code at a time: rank_F4(G) = m, no zero columns, G·conj(G)^T = 0 (Hermitian self-orthogonal); d(C^⊥H) ≥ d proved by meet-in-the-middle syndrome checks (d = 6: all weight ≤ 2 syndromes nonzero and pairwise distinct and no weight-3 syndrome equal to one of them; d = 7: all weight ≤ 3 syndromes nonzero and pairwise distinct; d = 8: additionally no scalar-normalized weight-4 syndrome equal to zero or a weight ≤ 3 one), and = d by the published weight-d dual witness, which lies in C^⊥H but not in C; purity follows from C ⊆ C^⊥H. Negative controls (claiming d + 1) failed as expected. SHA256SUMS matched (all 13 files OK); Zenodo DOI 10.5281/zenodo.25142891 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [[n, k]]_2 bounds fetched live for all six (n, k); arXiv:2112.07137, 2210.04487, 2212.14225 and 2405.15057 searched for these qubit parameters (none found; the [[77, 47, 9]]_4 in arXiv:2405.15057 is a quaternary-qudit code). The A_d counts, primal weight enumerators and the bundled Python and Magma verifiers were not checked"
+   },
+   "doi": "10.5281/zenodo.25142891",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 7,
+    "after": 8,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 12",
+    "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=81&k=45"
    }
   },
   {
