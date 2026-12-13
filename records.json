@@ -16,7 +16,8 @@
   "Public elsewhere: a shorter chain we found published outside additionchains.com (e.g. an open pull request). Our chain may still be the listed one there; the row names the holder of the shorter chain and is not counted as ours.",
   "Linear codes: held by VerifyHash when our minimum distance d is higher than the lower bound listed at codetables.de (Markus Grassl) and than every other published code with the same length, dimension and field that we found. Codes that only match a published code are not counted.",
   "Complete caps: held by VerifyHash when our explicit complete cap in PG(N, q) is smaller than every published complete cap we found for the same space, which lowers the upper bound on t_2(N, q). Caps that only match a published size are not counted.",
-  "Covering codes: held by VerifyHash when our explicit binary linear code with covering radius R and codimension r is shorter than every published code with the same r and R that we found, which lowers the upper bound on the length function ℓ_2(r, R). Codes that only match a published length are not counted."
+  "Covering codes: held by VerifyHash when our explicit binary linear code with covering radius R and codimension r is shorter than every published code with the same r and R that we found, which lowers the upper bound on the length function ℓ_2(r, R). Codes that only match a published length are not counted.",
+  "Large caps: held by VerifyHash when our explicit cap in PG(N, q) is larger than the lower bound on m_2(N, q) in Yves Edel's cap table and than every other published cap we found for the same space. Bounds that follow from it by a published recursive construction are listed with the cap, not counted separately."
  ],
  "families": [
   {
@@ -692,6 +693,15 @@
    "intro": "Fourth release of explicit complete caps in PG(N, q) (sets of points, no three collinear, such that every other point of the space lies on a secant line); the earlier releases are listed under 'Smallest complete caps in PG(3, q) and PG(4, q)' and its second and third releases. Their sizes are upper bounds on t_2(N, q), the smallest size of a complete cap. Seven caps, in PG(4, 37), PG(4, 41), PG(3, 109), PG(3, 113), PG(3, 127), PG(3, 131) and PG(3, 137), are smaller than the randomized-greedy caps in the tables of Bartoli, Davydov, Kreshchuk, Marcugini and Pambianco (arXiv:1610.09656, Tables 2 and 4; Ars Combinatoria 147, 2019), which we found to be the smallest published for these q. Each cap is also the parity-check matrix of a quasi-perfect [n, n − N − 1, 4]_q code with covering radius 2. None is claimed optimal. Size = number of points (lower is better).",
    "release": "smallest-complete-caps-pg3-pg4-wave4",
    "doi": "10.5281/zenodo.25146071",
+   "page": null
+  },
+  {
+   "id": "large-caps-pg5-q9",
+   "title": "Large cap in PG(5, 9) (lower bound on m_2(5, 9))",
+   "kind": "geometry",
+   "intro": "An explicit complete 856-cap in the projective space PG(5, 9) over GF(9) = GF(3)[X]/(X^2 + X + 2): 856 points, no three collinear, every other point of the space on a secant line. Its size is a lower bound on m_2(5, 9), the largest size of a cap; the best listed in Yves Edel's cap table (last changed Nov. 26, 2026) is 840, the (q + 1)(q^2 + 3)-cap of Edel and Bierbrauer (Recursive constructions for large caps, 1999, Theorem 14). The hyperplane x_5 = 0 meets the cap in 12 points, so the other 844 form a cap in AG(5, 9), and Theorem 8 of the same paper (with an 82-point ovoid in PG(3, 9) and the 6,723-cap in PG(6, 9)) gives caps of 69,220 points in PG(8, 9) and 5,674,224 points in PG(11, 9), above the table entries 68,070 and 5,580,100. The cap is also the parity-check matrix of a [856, 850, 4]_9 code. Not claimed optimal. Size = number of points (higher is better).",
+   "release": "record-m2-5-9-cap-856",
+   "doi": "10.5281/zenodo.25147405",
    "page": null
   },
   {
@@ -18614,6 +18624,51 @@
     "by": "Bartoli et al., arXiv:1610.09656, Table 2",
     "note": "randomized greedy",
     "src": "https://arxiv.org/abs/1610.09656"
+   }
+  },
+  {
+   "id": "pg5-q9-cap-856",
+   "kind": "large-cap",
+   "family": "large-caps-pg5-q9",
+   "release": "record-m2-5-9-cap-856",
+   "commit": "496211ff6a9a649f5d7ce262d4e311d0b4fa01ef",
+   "target": "Largest cap m_2(5, 9) in PG(5, 9) (66,430 points)",
+   "ours": "complete 856-cap",
+   "points": [
+    "complete 856-cap in PG(5, 9): no three collinear, all 65,574 other points on at least 2 secants · file caps/pg5_9_856.txt",
+    "[856, 850, 4]_9 code (parity-check matrix of rank 6) · hyperplane x_5 = 0 meets the cap in 12 points, leaving an 844-cap in AG(5, 9) (file caps/ag5_9_844.txt; 830 from the Edel–Bierbrauer 840-cap)",
+    "Edel–Bierbrauer Theorem 8 with w = 844, n − w = 12: 844 · 82 + 12 = 69,220-cap in PG(8, 9) (table 68,070) and 844 · 6,723 + 12 = 5,674,224-cap in PG(11, 9) (table 5,580,100); listed here, not counted separately"
+   ],
+   "compared_with": [
+    {
+     "text": "Y. Edel, cap table (last changed Nov. 26, 2026): m_2(5, 9) ≥ 840, m_2(8, 9) ≥ 68,070, m_2(11, 9) ≥ 5,580,100; no AG(5, 9) entry",
+     "source": "https://www.yvesedel.de/Matritzen/CAPs/CAPMatIndex.html",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Y. Edel, J. Bierbrauer, Recursive constructions for large caps, Bull. Belg. Math. Soc. 6 (1999) 249–258: Theorem 14, (q + 1)(q^2 + 3)-cap in PG(5, q), 840 at q = 9; Theorem 8",
+     "source": "https://www.yvesedel.de/Papers/RCap.pdf",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "856 is 16 above the listed lower bound 840; m_2(5, 9) ≥ 856. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on caps/pg5_9_856.txt and caps/ag5_9_844.txt at commit 496211f (= tag v1.0.0): GF(9) = GF(3)[X]/(X^2 + X + 2) built and its field axioms checked; 856 distinct columns, each normalized with last nonzero coordinate 1; rank 6; for all 365,940 pairs of cap points the 8 further points of the secant line were enumerated and normalized: none is a cap point (no three collinear) and together they cover all 65,574 points of PG(5, 9) outside the cap, each at least twice (complete); 12 columns have x_5 = 0 and 844 have x_5 = 1, and the 844 affine points equal caps/ag5_9_844.txt; the Theorem 8 arithmetic was recomputed. SHA256SUMS matched (all 9 files OK); Zenodo DOI 10.5281/zenodo.25147405 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); Edel's cap table fetched live (PG(5, 9) = 840, PG(6, 9) = 6,723, PG(8, 9) = 68,070, PG(11, 9) = 5,580,100) and Theorems 8 and 14 read in the Edel–Bierbrauer paper; a web search found no larger published cap in PG(5, 9). The hyperplane weight distribution was not recomputed, and the bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25147405",
+   "headline": {
+    "metric": "points",
+    "higher": true,
+    "before": 840,
+    "after": 856,
+    "by": "Edel & Bierbrauer 1999, Theorem 14 (Edel cap table)",
+    "note": "",
+    "src": "https://www.yvesedel.de/Matritzen/CAPs/CAPMatIndex.html"
    }
   },
   {
