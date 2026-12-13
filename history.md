@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**42 verified release(s) published.**
+**43 verified release(s) published.**
 
+- **[`180` — New Record Septenary Quantum Stabilizer Codes [[n, k, d]]_7 from Explicit GF(49)-Linear Hermitian Self-Orthogonal Codes](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.7.0)** · `2026-12-13T17:31:32Z` — DOI [`10.5281/zenodo.25162018`](https://doi.org/10.5281/zenodo.25162018) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/180-record-septenary-quantum-gf49-hso/SHA256SUMS.ots)
+  - 4 explicit GF(49) HSO codes -> 4 pure [[n,k,d]]_7 records (1 quantum MDS UB closure: [[13,3,6]]_7) + 1 corollary = 5 live codetables.de q=7 improvements
+  - Prior best beaten: Grassl's codetables.de q=7 tables (snapshot recorded in the bundle; last change 23.05.2024) give lower bounds d=5 for [[13,3]]_7, d=7 for [[21,5]]_7 and [[22,5]]_7, and d=7 for [[33,15]]_7 and [[35,17… ([arXiv:1502.05267](https://arxiv.org/abs/1502.05267), [arXiv:2106.10180](https://arxiv.org/abs/2106.10180), [arXiv:1804.08213](https://arxiv.org/pdf/1804.08213))
 - **[`179` — New Quinary Quantum Stabilizer Codes [[n, k, d]]_5 from Explicit GF(25)-Linear Hermitian Self-Orthogonal Codes](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.6.0)** · `2026-12-13T16:42:36Z` — DOI [`10.5281/zenodo.25160482`](https://doi.org/10.5281/zenodo.25160482) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/179-record-quinary-quantum-gf25-hso/SHA256SUMS.ots)
   - 15 open codetables.de (q=5) entries improved: 9 explicit pure GF(25)-HSO stabilizer codes + 6 single-step corollaries, zero-symmetry exact verified
   - Prior best beaten: Markus Grassl's codetables.de (q=5, entries last changed 10.06.2024) gives d=6 for [[18,4]]_5 (from a stored generator matrix, 2014) and for [[72,52]]_5 ([[70,52,6]] extended by 2, 2024). The README's… ([codetables.de](https://codetables.de/QECC.php?q=25&n=18&k=4), [codetables.de](https://codetables.de/QECC.php?q=25&n=72&k=52), [arXiv:2405.15057](https://arxiv.org/abs/2405.15057))

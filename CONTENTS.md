@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**117 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 17:27 UTC`).
+**118 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 17:32 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -109,6 +109,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `180` | `2026-12-13 17:31:32 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.7.0) | [`10.5281/zenodo.25162018`](https://doi.org/10.5281/zenodo.25162018) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/180-record-septenary-quantum-gf49-hso/SHA256SUMS.ots) | 4 explicit GF(49) HSO codes -> 4 pure [[n,k,d]]_7 records (1 quantum MDS UB closure: [[13,3,6]]_7) + 1 corollary = 5 live codetables.de q=7 impro… |
 | `179` | `2026-12-13 16:42:36 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.6.0) | [`10.5281/zenodo.25160482`](https://doi.org/10.5281/zenodo.25160482) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/179-record-quinary-quantum-gf25-hso/SHA256SUMS.ots) | 15 open codetables.de (q=5) entries improved: 9 explicit pure GF(25)-HSO stabilizer codes + 6 single-step corollaries, zero-symmetry exact verifi… |
 | `178` | `2026-12-13 15:59:32 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.4.0) | [`10.5281/zenodo.25159331`](https://doi.org/10.5281/zenodo.25159331) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/178-record-quaternary-quantum-gf16-hso/SHA256SUMS.ots) | 13 explicit GF(16) HSO codes yielding 13 pure [[n,k,d]]_4 records (2 published UB closures: [[24,14,5]]_4, [[25,15,5]]_4) raising 24 open live co… |
 | `176` | `2026-12-13 16:38:33 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.3.0) | [`10.5281/zenodo.25160383`](https://doi.org/10.5281/zenodo.25160383) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/176-record-covering-arrays-cphf-wave5/SHA256SUMS.ots) | CA(19665;4,47,9) (-5112), CA(24273;4,48..49,9) (-504), CA(15016..15240;4,43..46,8) (-112..-336) |
