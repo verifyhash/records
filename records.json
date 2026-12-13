@@ -679,6 +679,15 @@
       "page": null
     },
     {
+      "id": "hso-crss-high-distance-wave4",
+      "title": "Quaternary Hermitian self-orthogonal codes with high dual distance (d = 9, 11) and pure binary stabilizer codes (second release)",
+      "kind": "code",
+      "intro": "Second release of linear [n, m]_4 codes C over GF(4) = GF(2)[w]/(w^2 + w + 1) that are Hermitian self-orthogonal (C ⊆ C^⊥H: G·conj(G)^T = 0); the first release is listed under 'Quaternary Hermitian self-orthogonal codes with high dual distance (d = 9, 11) and pure binary stabilizer codes'. The codes are given as explicit m × n generator matrices in 1- and 2-generator bordered quasi-cyclic form (index 5, 9 or 11; up to two border rows and two border columns). By the Calderbank–Rains–Shor–Sloane construction each yields a pure binary stabilizer code [[n, n − 2m, d]]_2 with d = d(C^⊥H): [[57, 13, 11]]_2 from a [57, 22]_4 code and [[96, 54, 9]]_2, [[101, 57, 9]]_2, [[107, 63, 9]]_2 and [[121, 75, 9]]_2 from [96, 21]_4, [101, 22]_4, [107, 22]_4 and [121, 23]_4 codes; every codeword of C has even weight, so d(C) > d(C^⊥H). Hermitian self-orthogonality, rank and the exact Hermitian dual distance (no nonzero vector of C^⊥H below weight d, by exhaustive meet-in-the-middle search over parity-check column combinations, plus a weight-d witness) were checked independently. Compared with the qubit-code lower bounds in Markus Grassl's codetables.de, with M. Girard, arXiv:2611.08744 (192 codes and 1,873 raised entries, none of these) and with Fu, Lu, Xu and Yang, arXiv:2610.36700. Each of the five raises the codetables.de lower bound by one. By lengthening [[n, k, d]] → [[n + 1, k, ≥ d]], [[57, 13, 11]]_2 also gives [[58, 13, 11]]_2 and [[59, 13, 11]]_2, and by the subcode rule [[96, 54, 9]]_2 gives [[96, 53, 9]]_2, each one above the listed lower bound (10, 10 and 8); these follow directly and are listed with their parent codes, not counted separately. None is claimed optimal. The release is in releases/166-record-hso-crss-codes-wave4 of the coding-theory-records repository. Length n · dimension k · minimum distance d (higher d is better).",
+      "release": "coding-theory-records",
+      "doi": "10.5281/zenodo.25156258",
+      "page": null
+    },
+    {
       "id": "f3-negacyclic",
       "title": "Bilinear multiplication in F_3[x]/(x^6 + 1) (tensor rank)",
       "kind": "tensor",
@@ -19080,6 +19089,233 @@
       }
     },
     {
+      "id": "hso-gf4-n57-k13-d11",
+      "kind": "linear-code",
+      "family": "hso-crss-high-distance-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/166-record-hso-crss-codes-wave4",
+      "commit": "3a805b7514ddc05dfa2e15733a6ed5eff47866cb",
+      "target": "[[57, 13]]_2 binary stabilizer code from a Hermitian self-orthogonal [57, 22]_4 code",
+      "ours": "[[57, 13, 11]]_2",
+      "points": [
+        "[57, 22]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · all codewords of even weight, so d(C) ≥ 12",
+        "Hermitian dual [57, 35, 11]_4 · pure [[57, 13, 11]]_2 · 2-generator quasi-cyclic, index 5 (m0 = 11), plus two border columns",
+        "by lengthening also [[58, 13, 11]]_2 and [[59, 13, 11]]_2 (codetables.de lower bound 10, upper bounds 16 and 17)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[57, 13]]_2 qubit-code bounds 10..16; [[58, 13]] 10..16, [[59, 13]] 10..17",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=57&k=13",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "M. Girard, arXiv:2611.08744 (2026), codes/codes.csv and comparison/raised_entries.csv: none of the 192 codes or 1,873 raised entries is at or dominates this (n, k)",
+          "source": "https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026/blob/main/comparison/raised_entries.csv",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 11 is one above the codetables.de lower bound 10 and below its upper bound 16 (Fu, Lu, Xu and Yang, arXiv:2610.36700, list 9 as quoted in the release); the lengthenings [[58, 13, 11]]_2 and [[59, 13, 11]]_2 are listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written from the GF(4) definition, sharing no code with the release) run on the five generator-matrix files in releases/166-record-hso-crss-codes-wave4/codes/ at commit 3a805b7 (= tag v1.1.0), one code at a time: rank_F4(G) = m, G·conj(G)^T = 0 (Hermitian self-orthogonal); exhaustive meet-in-the-middle search over all combinations of at most ⌊d/2⌋ columns of the parity-check matrix conj(G) with nonzero GF(4) coefficients (normalised up to scalars) found no nonzero vector of C^⊥H of weight below d for any of the five (positive controls: on random small codes the search agrees with brute force in both directions, and a copy of the [96, 21]_4 matrix with a duplicated column is rejected); each published weight-d dual witness lies in C^⊥H and not in C. SHA256SUMS matched (all 14 files OK); Zenodo DOI 10.5281/zenodo.25156258 checked (version 1.1.0, linked to the coding-theory-records v1.1.0 GitHub release); codetables.de [[n, k]]_2 bounds fetched live for [[57, 13]], [[58, 13]], [[59, 13]], [[96, 54]], [[96, 53]], [[95, 53]], [[97, 55]], [[101, 57]], [[107, 63]] and [[121, 75]]; M. Girard's codes.csv (192 codes; shortest d ≥ 9 code has n = 60) and raised_entries.csv (arXiv:2611.08744, 1,873 entries) searched for these and dominating parameters (none found). The arXiv:2610.36700 (Fu, Lu, Xu, Yang) values are as quoted in the release (its tables were not read). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25156258",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 10,
+        "after": 11,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 16",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=57&k=13"
+      }
+    },
+    {
+      "id": "hso-gf4-n96-k54-d9",
+      "kind": "linear-code",
+      "family": "hso-crss-high-distance-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/166-record-hso-crss-codes-wave4",
+      "commit": "3a805b7514ddc05dfa2e15733a6ed5eff47866cb",
+      "target": "[[96, 54]]_2 binary stabilizer code from a Hermitian self-orthogonal [96, 21]_4 code",
+      "ours": "[[96, 54, 9]]_2",
+      "points": [
+        "[96, 21]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · all codewords of even weight, so d(C) ≥ 10",
+        "Hermitian dual [96, 75, 9]_4 · pure [[96, 54, 9]]_2 · 1-generator quasi-cyclic, index 5 (m0 = 19), two border rows and one border column",
+        "by the subcode rule also [[96, 53, 9]]_2 (codetables.de lower bound 8, upper bound 14)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[96, 54]]_2 qubit-code bounds 8..14; [[96, 53]] 8..14; neighbours [[95, 53]] and [[97, 55]] 8..14",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=96&k=54",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "M. Girard, arXiv:2611.08744 (2026), codes/codes.csv and comparison/raised_entries.csv: none of the 192 codes or 1,873 raised entries is at or dominates this (n, k)",
+          "source": "https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026/blob/main/comparison/raised_entries.csv",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 9 is one above the codetables.de lower bound 8 and below its upper bound 14; the subcode [[96, 53, 9]]_2 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written from the GF(4) definition, sharing no code with the release) run on the five generator-matrix files in releases/166-record-hso-crss-codes-wave4/codes/ at commit 3a805b7 (= tag v1.1.0), one code at a time: rank_F4(G) = m, G·conj(G)^T = 0 (Hermitian self-orthogonal); exhaustive meet-in-the-middle search over all combinations of at most ⌊d/2⌋ columns of the parity-check matrix conj(G) with nonzero GF(4) coefficients (normalised up to scalars) found no nonzero vector of C^⊥H of weight below d for any of the five (positive controls: on random small codes the search agrees with brute force in both directions, and a copy of the [96, 21]_4 matrix with a duplicated column is rejected); each published weight-d dual witness lies in C^⊥H and not in C. SHA256SUMS matched (all 14 files OK); Zenodo DOI 10.5281/zenodo.25156258 checked (version 1.1.0, linked to the coding-theory-records v1.1.0 GitHub release); codetables.de [[n, k]]_2 bounds fetched live for [[57, 13]], [[58, 13]], [[59, 13]], [[96, 54]], [[96, 53]], [[95, 53]], [[97, 55]], [[101, 57]], [[107, 63]] and [[121, 75]]; M. Girard's codes.csv (192 codes; shortest d ≥ 9 code has n = 60) and raised_entries.csv (arXiv:2611.08744, 1,873 entries) searched for these and dominating parameters (none found). The arXiv:2610.36700 (Fu, Lu, Xu, Yang) values are as quoted in the release (its tables were not read). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25156258",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 8,
+        "after": 9,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 14",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=96&k=54"
+      }
+    },
+    {
+      "id": "hso-gf4-n101-k57-d9",
+      "kind": "linear-code",
+      "family": "hso-crss-high-distance-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/166-record-hso-crss-codes-wave4",
+      "commit": "3a805b7514ddc05dfa2e15733a6ed5eff47866cb",
+      "target": "[[101, 57]]_2 binary stabilizer code from a Hermitian self-orthogonal [101, 22]_4 code",
+      "ours": "[[101, 57, 9]]_2",
+      "points": [
+        "[101, 22]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · all codewords of even weight, so d(C) ≥ 10",
+        "Hermitian dual [101, 79, 9]_4 · pure [[101, 57, 9]]_2 · 2-generator quasi-cyclic, index 9 (m0 = 11), plus two border columns"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[101, 57]]_2 qubit-code bounds 8..14",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=101&k=57",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "M. Girard, arXiv:2611.08744 (2026), codes/codes.csv and comparison/raised_entries.csv: none of the 192 codes or 1,873 raised entries is at or dominates this (n, k)",
+          "source": "https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026/blob/main/comparison/raised_entries.csv",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 9 is one above the codetables.de lower bound 8 and below its upper bound 14",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written from the GF(4) definition, sharing no code with the release) run on the five generator-matrix files in releases/166-record-hso-crss-codes-wave4/codes/ at commit 3a805b7 (= tag v1.1.0), one code at a time: rank_F4(G) = m, G·conj(G)^T = 0 (Hermitian self-orthogonal); exhaustive meet-in-the-middle search over all combinations of at most ⌊d/2⌋ columns of the parity-check matrix conj(G) with nonzero GF(4) coefficients (normalised up to scalars) found no nonzero vector of C^⊥H of weight below d for any of the five (positive controls: on random small codes the search agrees with brute force in both directions, and a copy of the [96, 21]_4 matrix with a duplicated column is rejected); each published weight-d dual witness lies in C^⊥H and not in C. SHA256SUMS matched (all 14 files OK); Zenodo DOI 10.5281/zenodo.25156258 checked (version 1.1.0, linked to the coding-theory-records v1.1.0 GitHub release); codetables.de [[n, k]]_2 bounds fetched live for [[57, 13]], [[58, 13]], [[59, 13]], [[96, 54]], [[96, 53]], [[95, 53]], [[97, 55]], [[101, 57]], [[107, 63]] and [[121, 75]]; M. Girard's codes.csv (192 codes; shortest d ≥ 9 code has n = 60) and raised_entries.csv (arXiv:2611.08744, 1,873 entries) searched for these and dominating parameters (none found). The arXiv:2610.36700 (Fu, Lu, Xu, Yang) values are as quoted in the release (its tables were not read). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25156258",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 8,
+        "after": 9,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 14",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=101&k=57"
+      }
+    },
+    {
+      "id": "hso-gf4-n107-k63-d9",
+      "kind": "linear-code",
+      "family": "hso-crss-high-distance-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/166-record-hso-crss-codes-wave4",
+      "commit": "3a805b7514ddc05dfa2e15733a6ed5eff47866cb",
+      "target": "[[107, 63]]_2 binary stabilizer code from a Hermitian self-orthogonal [107, 22]_4 code",
+      "ours": "[[107, 63, 9]]_2",
+      "points": [
+        "[107, 22]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · all codewords of even weight, so d(C) ≥ 10",
+        "Hermitian dual [107, 85, 9]_4 · pure [[107, 63, 9]]_2 · 1-generator quasi-cyclic, index 5 (m0 = 21), one border row and two border columns"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[107, 63]]_2 qubit-code bounds 8..14",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=107&k=63",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "M. Girard, arXiv:2611.08744 (2026), codes/codes.csv and comparison/raised_entries.csv: none of the 192 codes or 1,873 raised entries is at or dominates this (n, k)",
+          "source": "https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026/blob/main/comparison/raised_entries.csv",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 9 is one above the codetables.de lower bound 8 and below its upper bound 14",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written from the GF(4) definition, sharing no code with the release) run on the five generator-matrix files in releases/166-record-hso-crss-codes-wave4/codes/ at commit 3a805b7 (= tag v1.1.0), one code at a time: rank_F4(G) = m, G·conj(G)^T = 0 (Hermitian self-orthogonal); exhaustive meet-in-the-middle search over all combinations of at most ⌊d/2⌋ columns of the parity-check matrix conj(G) with nonzero GF(4) coefficients (normalised up to scalars) found no nonzero vector of C^⊥H of weight below d for any of the five (positive controls: on random small codes the search agrees with brute force in both directions, and a copy of the [96, 21]_4 matrix with a duplicated column is rejected); each published weight-d dual witness lies in C^⊥H and not in C. SHA256SUMS matched (all 14 files OK); Zenodo DOI 10.5281/zenodo.25156258 checked (version 1.1.0, linked to the coding-theory-records v1.1.0 GitHub release); codetables.de [[n, k]]_2 bounds fetched live for [[57, 13]], [[58, 13]], [[59, 13]], [[96, 54]], [[96, 53]], [[95, 53]], [[97, 55]], [[101, 57]], [[107, 63]] and [[121, 75]]; M. Girard's codes.csv (192 codes; shortest d ≥ 9 code has n = 60) and raised_entries.csv (arXiv:2611.08744, 1,873 entries) searched for these and dominating parameters (none found). The arXiv:2610.36700 (Fu, Lu, Xu, Yang) values are as quoted in the release (its tables were not read). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25156258",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 8,
+        "after": 9,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 14",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=107&k=63"
+      }
+    },
+    {
+      "id": "hso-gf4-n121-k75-d9",
+      "kind": "linear-code",
+      "family": "hso-crss-high-distance-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/166-record-hso-crss-codes-wave4",
+      "commit": "3a805b7514ddc05dfa2e15733a6ed5eff47866cb",
+      "target": "[[121, 75]]_2 binary stabilizer code from a Hermitian self-orthogonal [121, 23]_4 code",
+      "ours": "[[121, 75, 9]]_2",
+      "points": [
+        "[121, 23]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · all codewords of even weight, so d(C) ≥ 10",
+        "Hermitian dual [121, 98, 9]_4 · pure [[121, 75, 9]]_2 · 2-generator quasi-cyclic, index 11 (m0 = 11), plus one border row"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[121, 75]]_2 qubit-code bounds 8..14",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=121&k=75",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "M. Girard, arXiv:2611.08744 (2026), codes/codes.csv and comparison/raised_entries.csv: none of the 192 codes or 1,873 raised entries is at or dominates this (n, k)",
+          "source": "https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026/blob/main/comparison/raised_entries.csv",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 9 is one above the codetables.de lower bound 8 and below its upper bound 14",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written from the GF(4) definition, sharing no code with the release) run on the five generator-matrix files in releases/166-record-hso-crss-codes-wave4/codes/ at commit 3a805b7 (= tag v1.1.0), one code at a time: rank_F4(G) = m, G·conj(G)^T = 0 (Hermitian self-orthogonal); exhaustive meet-in-the-middle search over all combinations of at most ⌊d/2⌋ columns of the parity-check matrix conj(G) with nonzero GF(4) coefficients (normalised up to scalars) found no nonzero vector of C^⊥H of weight below d for any of the five (positive controls: on random small codes the search agrees with brute force in both directions, and a copy of the [96, 21]_4 matrix with a duplicated column is rejected); each published weight-d dual witness lies in C^⊥H and not in C. SHA256SUMS matched (all 14 files OK); Zenodo DOI 10.5281/zenodo.25156258 checked (version 1.1.0, linked to the coding-theory-records v1.1.0 GitHub release); codetables.de [[n, k]]_2 bounds fetched live for [[57, 13]], [[58, 13]], [[59, 13]], [[96, 54]], [[96, 53]], [[95, 53]], [[97, 55]], [[101, 57]], [[107, 63]] and [[121, 75]]; M. Girard's codes.csv (192 codes; shortest d ≥ 9 code has n = 60) and raised_entries.csv (arXiv:2611.08744, 1,873 entries) searched for these and dominating parameters (none found). The arXiv:2610.36700 (Fu, Lu, Xu, Yang) values are as quoted in the release (its tables were not read). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25156258",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 8,
+        "after": 9,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 14",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=121&k=75"
+      }
+    },
+    {
       "id": "f3-cn6-negacyclic-rank14",
       "kind": "bilinear-rank",
       "family": "f3-negacyclic",
@@ -24867,6 +25103,12 @@
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-13",
+      "kind": "published",
+      "text": "Quaternary Hermitian self-orthogonal codes with high dual distance, second release: five pure binary stabilizer codes [[57, 13, 11]]_2, [[96, 54, 9]]_2, [[101, 57, 9]]_2, [[107, 63, 9]]_2 and [[121, 75, 9]]_2 from GF(4)-linear Hermitian self-orthogonal quasi-cyclic codes, each with minimum distance one above the lower bound in Grassl's codetables.de (10, 8, 8, 8 and 8) and not reached by M. Girard, arXiv:2611.08744. By lengthening and the subcode rule they also give [[58, 13, 11]]_2, [[59, 13, 11]]_2 and [[96, 53, 9]]_2, one above the listed lower bounds. Self-orthogonality and the exact dual distances were checked independently by exhaustive search. Not claimed optimal.",
+      "link": "/research/#hso-crss-high-distance-wave4"
+    },
     {
       "date": "2026-12-13",
       "kind": "published",
