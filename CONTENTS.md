@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**100 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 10:36 UTC`).
+**101 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 10:41 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -45,6 +45,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `161` | `2026-12-13 10:40:47 UTC` | [**`bilinear-rank-truncated-cyclic-wave3`**](https://github.com/verifyhash/bilinear-rank-truncated-cyclic-wave3/releases/tag/v1.0.0) | [`10.5281/zenodo.25151292`](https://doi.org/10.5281/zenodo.25151292) | [`.ots`](https://github.com/verifyhash/bilinear-rank-truncated-cyclic-wave3/blob/main/SHA256SUMS.ots) | 51 verified tensors (50 symmetric): F_3 T_14..T_27 (42..94), C_18^- (54), C_21 (62), C_27 (94); F_2 C_12..C_28 (29..92); F_5 T_6..T_11 (12..27), … |
 | `141` | `2026-12-13 05:16:08 UTC` | [**`bilinear-rank-truncated-cyclic-wave2`**](https://github.com/verifyhash/bilinear-rank-truncated-cyclic-wave2/releases/tag/v1.0.0) | [`10.5281/zenodo.25143748`](https://doi.org/10.5281/zenodo.25143748) | [`#979924`](https://github.com/verifyhash/bilinear-rank-truncated-cyclic-wave2/blob/main/SHA256SUMS.ots), [`#979928`](https://github.com/verifyhash/bilinear-rank-truncated-cyclic-wave2/blob/main/SHA256SUMS.ots) | 31 exact verified tensors: F_2 T_12..T_24 (R=39..96) & C_16 (R=57); F_3 F_9[t]/(t^2) R=8, F_27[t]/(t^3) sym R=26, F_243[t]/(t^2) sym R=29, F_81[t… |
 | `134` | `2026-12-13 03:07:21 UTC` | [**`f5-f2-jet-ring-bilinear-records`**](https://github.com/verifyhash/f5-f2-jet-ring-bilinear-records/releases/tag/v1.0.0) | [`10.5281/zenodo.25141447`](https://doi.org/10.5281/zenodo.25141447) | [`#979914`](https://github.com/verifyhash/f5-f2-jet-ring-bilinear-records/blob/main/SHA256SUMS.ots), [`#979917`](https://github.com/verifyhash/f5-f2-jet-ring-bilinear-records/blob/main/SHA256SUMS.ots) | R_{F_2}(T_11) <= 35 (prev UB 36); R_{F_2}(F_8[t]/(t^2)) <= 16 (C_14 <= 35); R_{F_2}^{sym}(F_16[t]/(t^2)) <= 24; R_{F_2}(F_8[t]/(t^3)) <= 28; 10 s… |
 | `127` | `2026-12-12 21:59:37 UTC` | [**`f3-negacyclic-cn6-rank14`**](https://github.com/verifyhash/f3-negacyclic-cn6-rank14/releases/tag/v1.0.0) | [`10.5281/zenodo.25137340`](https://doi.org/10.5281/zenodo.25137340) | [`#979878`](https://github.com/verifyhash/f3-negacyclic-cn6-rank14/blob/main/SHA256SUMS.ots) | New live bilinear complexity upper bound for length-6 negacyclic convolution over F_3: R_{F_3}(F_3[x]/(x^6+1)) <= R^sym_{F_3}(C_6^-) <= 14 (beats… |

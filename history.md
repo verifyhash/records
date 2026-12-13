@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**25 verified release(s) published.**
+**26 verified release(s) published.**
 
+- **[`161` — Explicit Bilinear Multiplication Tensors for Truncated, Cyclic, Negacyclic, and Primary Jet Algebras over F_2, F_3, and F_5 (Wave 3)](https://github.com/verifyhash/bilinear-rank-truncated-cyclic-wave3/releases/tag/v1.0.0)** · `2026-12-13T10:40:47Z` — DOI [`10.5281/zenodo.25151292`](https://doi.org/10.5281/zenodo.25151292) — [`.ots`](https://github.com/verifyhash/bilinear-rank-truncated-cyclic-wave3/blob/main/SHA256SUMS.ots)
+  - 51 verified tensors (50 symmetric): F_3 T_14..T_27 (42..94), C_18^- (54), C_21 (62), C_27 (94); F_2 C_12..C_28 (29..92); F_5 T_6..T_11 (12..27), C_35 (100), C_40^- (114)
+  - Prior best beaten: For T_n over F_3 with 14<=n<=27, the strongest prior upper bounds I could locate are the README-cited Pullagurla [Pul26] family, 4n-13 (n<=24) and ceil((9n-50)/2) (24<=n<=60). I could not find that pa… ([arXiv:2603.07280](https://arxiv.org/abs/2603.07280), [GitHub tensor-rank-lower-bo](https://github.com/wcgbg/tensor-rank-lower-bound/issues/2), [dev.to](https://dev.to/slime_scout/a-rank-35-bilinear-algorithm-for-truncated-multiplication-mod-x11-over-gf2-and-rank-30-for-x10-53en))
 - **[`154` — New Constant-Dimension Subspace Code Lower Bound A_2(8, 4; 4) >= 5,005](https://github.com/verifyhash/record-subspace-code-a2-8-4-4-5005/releases/tag/v1.0.0)** · `2026-12-13T09:47:38Z` — DOI [`10.5281/zenodo.25150216`](https://doi.org/10.5281/zenodo.25150216) — [`.ots`](https://github.com/verifyhash/record-subspace-code-a2-8-4-4-5005/blob/main/SHA256SUMS.ots)
   - A_2(8, 4; 4) >= 5,005 (+203 over 4,802; 75,075/97,155 distinct 3-subspaces packed; 4,846 invariant core + 159 complement)
   - Prior best beaten: A_2(8,4;4) >= 4802 (Kurz, 'Constructions and bounds for subspace codes', arXiv:2112.11766; the README attributes it to Zhou, Chen, Zhang, Shi, He, WASA 2021). Before that: 4801 (Braun, Östergård, Wass… ([Bayreuth Table](https://subspacecodes.uni-bayreuth.de/news/), [arXiv:2112.11766](https://arxiv.org/pdf/2112.11766), [arXiv:1804.02219](https://arxiv.org/pdf/1804.02219))
