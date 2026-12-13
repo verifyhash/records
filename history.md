@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**51 verified release(s) published.**
+**52 verified release(s) published.**
 
+- **[`189` — Explicit 5-General Sets in PG(7, 7), PG(7, 8), and PG(7, 9): New Distance-6 Linear Codes and Strength-5 Orthogonal Arrays](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.3.0)** · `2026-12-13T22:28:41Z` — DOI [`10.5281/zenodo.25168102`](https://doi.org/10.5281/zenodo.25168102) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/189-record-m4-pg7-5general-sets-d6-codes/SHA256SUMS.ots)
+  - PG(7,7): n=57 (+7 vs 50, 2 UB closures); PG(7,8): n=72 (+8 vs 64, 5 UB closures); PG(7,9): n=89 (+6 vs 83, 6 UB closures); 21 live codetables.de wins (13 exact UB closures)
+  - Prior best beaten: Grassl's codetables.de (fetched live 2026-12-13): the longest redundancy-8 distance-6 codes listed are [50,42,6]_7 (2006-04-25), [64,56,6]_8 (2006-08-24) and [83,75,6]_9 (2006-05-03). The claimed top … ([codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=7&n=57&k=49), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=7&n=51&k=43), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=7&n=50&k=42))
 - **[`188` — New Record Septenary Quantum Stabilizer Codes [[15, 5, 6]]_7 (Quantum MDS) and [[20, 2, 9]]_7 from Explicit GF(49)-Linear Hermitian Self-Orthogonal Quasi-Cyclic Codes](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.6.0)** · `2026-12-13T22:24:08Z` — DOI [`10.5281/zenodo.25168035`](https://doi.org/10.5281/zenodo.25168035) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/188-record-septenary-quantum-gf49-qmds-wave2/SHA256SUMS.ots)
   - 2 explicit GF(49) HSO quasi-cyclic codes ([[15,5,6]]_7 Quantum MDS UB closure + [[20,2,9]]_7) + 1 corollary [[21,2,>=9]]_7; 3 codetables.de q=7 improvements
   - Prior best beaten: Markus Grassl's codetables.de (q=7, footer "Last change: 10.06.2024", fetched 2026-12-13) is the strongest comparable prior result: [[15,5]]_7 lower bound 5 / upper bound 6 (stored [[13,5,5]] code ext… ([codetables.de](https://www.codetables.de/QECC/QECC.php?q=49&n=15&k=5), [codetables.de](https://www.codetables.de/QECC/QECC.php?q=49&n=20&k=2), [codetables.de](https://www.codetables.de/QECC/QECC.php?q=49&n=21&k=2))
