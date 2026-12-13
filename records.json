@@ -743,6 +743,15 @@
       "page": null
     },
     {
+      "id": "hso-gf9-ternary-qecc-wave2",
+      "title": "GF(9)-linear Hermitian self-orthogonal codes and pure ternary stabilizer codes [[n, k, d]]_3 (second release)",
+      "kind": "code",
+      "intro": "Second release of linear [n, r]_9 codes C over GF(9) = GF(3)[i]/(i^2 + 1) that are Hermitian self-orthogonal for the involution x ↦ x^3 (C ⊆ C^⊥H: G·G^(3)T = 0); the first release is listed under 'GF(9)-linear Hermitian self-orthogonal codes and pure ternary stabilizer codes [[n, k, d]]_3'. The codes are given as explicit r × n generator matrices in quasi-cyclic or quasi-twisted form (n = ℓm + b: ℓ cyclic or negacyclic blocks of length m and b ∈ {0, 1} border coordinates scaled by ω = ±1). By the Hermitian construction of Ashikhmin–Knill and Ketkar–Klappenecker–Kumar–Sarvepalli each yields a pure ternary (qutrit) stabilizer code [[n, n − 2r, d]]_3 with d = d(C^⊥H): [[13, 1, 6]]_3, [[20, 10, 5]]_3, [[21, 5, 7]]_3, [[22, 6, 7]]_3, [[28, 8, 8]]_3, [[31, 13, 7]]_3, [[35, 17, 7]]_3 and [[43, 23, 7]]_3. Hermitian self-orthogonality, rank and the exact Hermitian dual distance (no d − 1 columns of G linearly dependent, plus a weight-d witness in C^⊥H) were checked independently by exhaustive search. Compared with the q = 9 ([[n, k]]_3 over GF(3^2)) quantum-code bounds in Markus Grassl's codetables.de (per-cell pages last changed 10.06.2024). Each of the 8 raises the codetables.de lower bound by one; [[13, 1, 6]]_3 and [[20, 10, 5]]_3 attain the listed upper bounds 6 and 5 and so settle those entries, the other 6 are not claimed optimal. By lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] they also give 3 further entries one above the listed lower bound ([[22, 5, 7]]_3, [[23, 6, 7]]_3, [[29, 8, 8]]_3); these follow directly and are listed with their parent codes, not counted separately. [[43, 23, 7]]_3 is one dimension above the first release's derived [[43, 22, 7]]_3; no other cell overlaps the first release. Two 2026 journal papers claiming new record ternary codes (Int. J. Theor. Phys. 65:84; Quantum Inf. Process. 25:14) could not be read and are unchecked. The release is in releases/184-record-ternary-quantum-gf9-hso-wave2 of the coding-theory-records repository. Length n · dimension k · minimum distance d (higher d is better).",
+      "release": "coding-theory-records",
+      "doi": "10.5281/zenodo.25167765",
+      "page": null
+    },
+    {
       "id": "linear-codes-gf2-k20-k21",
       "title": "Binary linear codes over GF(2) of dimension 20 and 21 (206 ≤ n ≤ 228)",
       "kind": "code",
@@ -21212,6 +21221,324 @@
         "by": "Grassl, codetables.de",
         "note": "upper bound 8",
         "src": "https://www.codetables.de/QECC/QECC.php?q=16&n=28&k=12"
+      }
+    },
+    {
+      "id": "hso-gf9-n13-k1-d6",
+      "kind": "linear-code",
+      "family": "hso-gf9-ternary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/184-record-ternary-quantum-gf9-hso-wave2",
+      "commit": "174aaf472520cf6402981d5e88bf46c704f90fff",
+      "target": "[[13, 1]]_3 ternary stabilizer code from a Hermitian self-orthogonal [13, 6]_9 code",
+      "ours": "[[13, 1, 6]]_3",
+      "points": [
+        "[13, 6]_9 Hermitian self-orthogonal (G·G^(3)T = 0) · Hermitian dual [13, 7, 6]_9 · pure [[13, 1, 6]]_3",
+        "bordered 6-quasi-cyclic, m = 2, one border coordinate (ω = −1) · file releases/184-record-ternary-quantum-gf9-hso-wave2/codes/q3_13_1_d6.json",
+        "reaches the codetables.de upper bound 6; entry settled"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[13, 1]]_3 bounds 5..6",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=9&n=13&k=1",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and equals its upper bound 6, so the entry is settled",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in Python and C from the GF(9) = GF(3)[i]/(i^2 + 1) definition, with x ↦ x^3 checked to be an involution sending i to −i, sharing no code with the release) run on the 8 generator-matrix files in releases/184-record-ternary-quantum-gf9-hso-wave2/codes/ at commit 174aaf4 (= tag v1.5.0), one code at a time: entries in GF(9), n − 2r = k, rank_F9(G) = r, no zero columns, G·G^(3)T = 0 (Hermitian self-orthogonal for x ↦ x^3), the bundled weight-d witness lies in C^⊥H and not in C, and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G (v ∈ C^⊥H of weight w gives a linear dependency among w columns of G via v ↦ v^(3), which preserves weight): no d − 1 columns are linearly dependent over GF(9) (7,195,749 column subsets searched for the [43, 10]_9 code, 1,683,217 for the [28, 10]_9 code), so with the witness d(C^⊥H) = d for all 8. Controls: on 150 random small GF(9) matrices the search agreed with brute-force subset ranks in all 887 cases, and changing one entry of each matrix breaks self-orthogonality. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_3 code is pure. All code files matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25167765 checked (VerifyHash Research, version 1.5.0, published 2026-12-13, linked to the coding-theory-records v1.5.0 GitHub release); codetables.de q = 9 ([[n, k]]_3 over GF(3^2)) bounds fetched live on 2026-12-13 for all 8 primary and all 3 derived parameters (5..6, 4..5, 6..8, 6..8, 7..10, 6..9, 6..9, 6..9; 6..8, 6..8, 7..10; footer last change 10.06.2024) and matched the release README and PRIOR_ART_PROOF.json. Not checked: the quasi-cyclic/quasi-twisted invariance; the literature named in the release (IEICE E108-A(2), arXiv:2405.15057, 2412.13613, 1906.04964 and others) was not re-read by us; two 2026 journal papers claiming new record ternary codes (Zhang, Li and Xing, Int. J. Theor. Phys. 65:84; Quantum Inf. Process. 25:14) are paywalled and their parameters could not be read, so they are unchecked in either direction. The lengthening corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25167765",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 6 reached",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=9&n=13&k=1"
+      }
+    },
+    {
+      "id": "hso-gf9-n20-k10-d5",
+      "kind": "linear-code",
+      "family": "hso-gf9-ternary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/184-record-ternary-quantum-gf9-hso-wave2",
+      "commit": "174aaf472520cf6402981d5e88bf46c704f90fff",
+      "target": "[[20, 10]]_3 ternary stabilizer code from a Hermitian self-orthogonal [20, 5]_9 code",
+      "ours": "[[20, 10, 5]]_3",
+      "points": [
+        "[20, 5]_9 Hermitian self-orthogonal (G·G^(3)T = 0) · Hermitian dual [20, 15, 5]_9 · pure [[20, 10, 5]]_3",
+        "4-quasi-cyclic, m = 5, no border · file releases/184-record-ternary-quantum-gf9-hso-wave2/codes/q3_20_10_d5.json",
+        "reaches the codetables.de upper bound 5; entry settled"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[20, 10]]_3 bounds 4..5",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=9&n=20&k=10",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so the entry is settled",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in Python and C from the GF(9) = GF(3)[i]/(i^2 + 1) definition, with x ↦ x^3 checked to be an involution sending i to −i, sharing no code with the release) run on the 8 generator-matrix files in releases/184-record-ternary-quantum-gf9-hso-wave2/codes/ at commit 174aaf4 (= tag v1.5.0), one code at a time: entries in GF(9), n − 2r = k, rank_F9(G) = r, no zero columns, G·G^(3)T = 0 (Hermitian self-orthogonal for x ↦ x^3), the bundled weight-d witness lies in C^⊥H and not in C, and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G (v ∈ C^⊥H of weight w gives a linear dependency among w columns of G via v ↦ v^(3), which preserves weight): no d − 1 columns are linearly dependent over GF(9) (7,195,749 column subsets searched for the [43, 10]_9 code, 1,683,217 for the [28, 10]_9 code), so with the witness d(C^⊥H) = d for all 8. Controls: on 150 random small GF(9) matrices the search agreed with brute-force subset ranks in all 887 cases, and changing one entry of each matrix breaks self-orthogonality. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_3 code is pure. All code files matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25167765 checked (VerifyHash Research, version 1.5.0, published 2026-12-13, linked to the coding-theory-records v1.5.0 GitHub release); codetables.de q = 9 ([[n, k]]_3 over GF(3^2)) bounds fetched live on 2026-12-13 for all 8 primary and all 3 derived parameters (5..6, 4..5, 6..8, 6..8, 7..10, 6..9, 6..9, 6..9; 6..8, 6..8, 7..10; footer last change 10.06.2024) and matched the release README and PRIOR_ART_PROOF.json. Not checked: the quasi-cyclic/quasi-twisted invariance; the literature named in the release (IEICE E108-A(2), arXiv:2405.15057, 2412.13613, 1906.04964 and others) was not re-read by us; two 2026 journal papers claiming new record ternary codes (Zhang, Li and Xing, Int. J. Theor. Phys. 65:84; Quantum Inf. Process. 25:14) are paywalled and their parameters could not be read, so they are unchecked in either direction. The lengthening corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25167765",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 5 reached",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=9&n=20&k=10"
+      }
+    },
+    {
+      "id": "hso-gf9-n21-k5-d7",
+      "kind": "linear-code",
+      "family": "hso-gf9-ternary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/184-record-ternary-quantum-gf9-hso-wave2",
+      "commit": "174aaf472520cf6402981d5e88bf46c704f90fff",
+      "target": "[[21, 5]]_3 ternary stabilizer code from a Hermitian self-orthogonal [21, 8]_9 code",
+      "ours": "[[21, 5, 7]]_3",
+      "points": [
+        "[21, 8]_9 Hermitian self-orthogonal (G·G^(3)T = 0) · Hermitian dual [21, 13, 7]_9 · pure [[21, 5, 7]]_3",
+        "bordered 4-quasi-cyclic, m = 5, one border coordinate (ω = 1) · file releases/184-record-ternary-quantum-gf9-hso-wave2/codes/q3_21_5_d7.json",
+        "also [[22, 5, 7]]_3 by lengthening (codetables.de 6..8)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[21, 5]]_3 bounds 6..8; [[22, 5]] 6..8",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=9&n=21&k=5",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and below its upper bound 8; not claimed optimal; [[22, 5, 7]]_3 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in Python and C from the GF(9) = GF(3)[i]/(i^2 + 1) definition, with x ↦ x^3 checked to be an involution sending i to −i, sharing no code with the release) run on the 8 generator-matrix files in releases/184-record-ternary-quantum-gf9-hso-wave2/codes/ at commit 174aaf4 (= tag v1.5.0), one code at a time: entries in GF(9), n − 2r = k, rank_F9(G) = r, no zero columns, G·G^(3)T = 0 (Hermitian self-orthogonal for x ↦ x^3), the bundled weight-d witness lies in C^⊥H and not in C, and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G (v ∈ C^⊥H of weight w gives a linear dependency among w columns of G via v ↦ v^(3), which preserves weight): no d − 1 columns are linearly dependent over GF(9) (7,195,749 column subsets searched for the [43, 10]_9 code, 1,683,217 for the [28, 10]_9 code), so with the witness d(C^⊥H) = d for all 8. Controls: on 150 random small GF(9) matrices the search agreed with brute-force subset ranks in all 887 cases, and changing one entry of each matrix breaks self-orthogonality. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_3 code is pure. All code files matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25167765 checked (VerifyHash Research, version 1.5.0, published 2026-12-13, linked to the coding-theory-records v1.5.0 GitHub release); codetables.de q = 9 ([[n, k]]_3 over GF(3^2)) bounds fetched live on 2026-12-13 for all 8 primary and all 3 derived parameters (5..6, 4..5, 6..8, 6..8, 7..10, 6..9, 6..9, 6..9; 6..8, 6..8, 7..10; footer last change 10.06.2024) and matched the release README and PRIOR_ART_PROOF.json. Not checked: the quasi-cyclic/quasi-twisted invariance; the literature named in the release (IEICE E108-A(2), arXiv:2405.15057, 2412.13613, 1906.04964 and others) was not re-read by us; two 2026 journal papers claiming new record ternary codes (Zhang, Li and Xing, Int. J. Theor. Phys. 65:84; Quantum Inf. Process. 25:14) are paywalled and their parameters could not be read, so they are unchecked in either direction. The lengthening corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25167765",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 8",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=9&n=21&k=5"
+      }
+    },
+    {
+      "id": "hso-gf9-n22-k6-d7",
+      "kind": "linear-code",
+      "family": "hso-gf9-ternary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/184-record-ternary-quantum-gf9-hso-wave2",
+      "commit": "174aaf472520cf6402981d5e88bf46c704f90fff",
+      "target": "[[22, 6]]_3 ternary stabilizer code from a Hermitian self-orthogonal [22, 8]_9 code",
+      "ours": "[[22, 6, 7]]_3",
+      "points": [
+        "[22, 8]_9 Hermitian self-orthogonal (G·G^(3)T = 0) · Hermitian dual [22, 14, 7]_9 · pure [[22, 6, 7]]_3",
+        "bordered negacyclic 3-quasi-twisted, m = 7, one border coordinate (ω = −1) · file releases/184-record-ternary-quantum-gf9-hso-wave2/codes/q3_22_6_d7.json",
+        "also [[23, 6, 7]]_3 by lengthening (codetables.de 6..8)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[22, 6]]_3 bounds 6..8; [[23, 6]] 6..8",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=9&n=22&k=6",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and below its upper bound 8; not claimed optimal; [[23, 6, 7]]_3 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in Python and C from the GF(9) = GF(3)[i]/(i^2 + 1) definition, with x ↦ x^3 checked to be an involution sending i to −i, sharing no code with the release) run on the 8 generator-matrix files in releases/184-record-ternary-quantum-gf9-hso-wave2/codes/ at commit 174aaf4 (= tag v1.5.0), one code at a time: entries in GF(9), n − 2r = k, rank_F9(G) = r, no zero columns, G·G^(3)T = 0 (Hermitian self-orthogonal for x ↦ x^3), the bundled weight-d witness lies in C^⊥H and not in C, and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G (v ∈ C^⊥H of weight w gives a linear dependency among w columns of G via v ↦ v^(3), which preserves weight): no d − 1 columns are linearly dependent over GF(9) (7,195,749 column subsets searched for the [43, 10]_9 code, 1,683,217 for the [28, 10]_9 code), so with the witness d(C^⊥H) = d for all 8. Controls: on 150 random small GF(9) matrices the search agreed with brute-force subset ranks in all 887 cases, and changing one entry of each matrix breaks self-orthogonality. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_3 code is pure. All code files matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25167765 checked (VerifyHash Research, version 1.5.0, published 2026-12-13, linked to the coding-theory-records v1.5.0 GitHub release); codetables.de q = 9 ([[n, k]]_3 over GF(3^2)) bounds fetched live on 2026-12-13 for all 8 primary and all 3 derived parameters (5..6, 4..5, 6..8, 6..8, 7..10, 6..9, 6..9, 6..9; 6..8, 6..8, 7..10; footer last change 10.06.2024) and matched the release README and PRIOR_ART_PROOF.json. Not checked: the quasi-cyclic/quasi-twisted invariance; the literature named in the release (IEICE E108-A(2), arXiv:2405.15057, 2412.13613, 1906.04964 and others) was not re-read by us; two 2026 journal papers claiming new record ternary codes (Zhang, Li and Xing, Int. J. Theor. Phys. 65:84; Quantum Inf. Process. 25:14) are paywalled and their parameters could not be read, so they are unchecked in either direction. The lengthening corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25167765",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 8",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=9&n=22&k=6"
+      }
+    },
+    {
+      "id": "hso-gf9-n28-k8-d8",
+      "kind": "linear-code",
+      "family": "hso-gf9-ternary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/184-record-ternary-quantum-gf9-hso-wave2",
+      "commit": "174aaf472520cf6402981d5e88bf46c704f90fff",
+      "target": "[[28, 8]]_3 ternary stabilizer code from a Hermitian self-orthogonal [28, 10]_9 code",
+      "ours": "[[28, 8, 8]]_3",
+      "points": [
+        "[28, 10]_9 Hermitian self-orthogonal (G·G^(3)T = 0) · Hermitian dual [28, 18, 8]_9 · pure [[28, 8, 8]]_3",
+        "negacyclic 2-quasi-twisted, m = 14, no border · file releases/184-record-ternary-quantum-gf9-hso-wave2/codes/q3_28_8_d8.json",
+        "also [[29, 8, 8]]_3 by lengthening (codetables.de 7..10)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[28, 8]]_3 bounds 7..10; [[29, 8]] 7..10",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=9&n=28&k=8",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 8 is one above the codetables.de lower bound 7 and below its upper bound 10; not claimed optimal; [[29, 8, 8]]_3 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in Python and C from the GF(9) = GF(3)[i]/(i^2 + 1) definition, with x ↦ x^3 checked to be an involution sending i to −i, sharing no code with the release) run on the 8 generator-matrix files in releases/184-record-ternary-quantum-gf9-hso-wave2/codes/ at commit 174aaf4 (= tag v1.5.0), one code at a time: entries in GF(9), n − 2r = k, rank_F9(G) = r, no zero columns, G·G^(3)T = 0 (Hermitian self-orthogonal for x ↦ x^3), the bundled weight-d witness lies in C^⊥H and not in C, and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G (v ∈ C^⊥H of weight w gives a linear dependency among w columns of G via v ↦ v^(3), which preserves weight): no d − 1 columns are linearly dependent over GF(9) (7,195,749 column subsets searched for the [43, 10]_9 code, 1,683,217 for the [28, 10]_9 code), so with the witness d(C^⊥H) = d for all 8. Controls: on 150 random small GF(9) matrices the search agreed with brute-force subset ranks in all 887 cases, and changing one entry of each matrix breaks self-orthogonality. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_3 code is pure. All code files matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25167765 checked (VerifyHash Research, version 1.5.0, published 2026-12-13, linked to the coding-theory-records v1.5.0 GitHub release); codetables.de q = 9 ([[n, k]]_3 over GF(3^2)) bounds fetched live on 2026-12-13 for all 8 primary and all 3 derived parameters (5..6, 4..5, 6..8, 6..8, 7..10, 6..9, 6..9, 6..9; 6..8, 6..8, 7..10; footer last change 10.06.2024) and matched the release README and PRIOR_ART_PROOF.json. Not checked: the quasi-cyclic/quasi-twisted invariance; the literature named in the release (IEICE E108-A(2), arXiv:2405.15057, 2412.13613, 1906.04964 and others) was not re-read by us; two 2026 journal papers claiming new record ternary codes (Zhang, Li and Xing, Int. J. Theor. Phys. 65:84; Quantum Inf. Process. 25:14) are paywalled and their parameters could not be read, so they are unchecked in either direction. The lengthening corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25167765",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 7,
+        "after": 8,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 10",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=9&n=28&k=8"
+      }
+    },
+    {
+      "id": "hso-gf9-n31-k13-d7",
+      "kind": "linear-code",
+      "family": "hso-gf9-ternary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/184-record-ternary-quantum-gf9-hso-wave2",
+      "commit": "174aaf472520cf6402981d5e88bf46c704f90fff",
+      "target": "[[31, 13]]_3 ternary stabilizer code from a Hermitian self-orthogonal [31, 9]_9 code",
+      "ours": "[[31, 13, 7]]_3",
+      "points": [
+        "[31, 9]_9 Hermitian self-orthogonal (G·G^(3)T = 0) · Hermitian dual [31, 22, 7]_9 · pure [[31, 13, 7]]_3",
+        "bordered 3-quasi-cyclic, m = 10, one border coordinate (ω = −1) · file releases/184-record-ternary-quantum-gf9-hso-wave2/codes/q3_31_13_d7.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[31, 13]]_3 bounds 6..9",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=9&n=31&k=13",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and below its upper bound 9; not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in Python and C from the GF(9) = GF(3)[i]/(i^2 + 1) definition, with x ↦ x^3 checked to be an involution sending i to −i, sharing no code with the release) run on the 8 generator-matrix files in releases/184-record-ternary-quantum-gf9-hso-wave2/codes/ at commit 174aaf4 (= tag v1.5.0), one code at a time: entries in GF(9), n − 2r = k, rank_F9(G) = r, no zero columns, G·G^(3)T = 0 (Hermitian self-orthogonal for x ↦ x^3), the bundled weight-d witness lies in C^⊥H and not in C, and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G (v ∈ C^⊥H of weight w gives a linear dependency among w columns of G via v ↦ v^(3), which preserves weight): no d − 1 columns are linearly dependent over GF(9) (7,195,749 column subsets searched for the [43, 10]_9 code, 1,683,217 for the [28, 10]_9 code), so with the witness d(C^⊥H) = d for all 8. Controls: on 150 random small GF(9) matrices the search agreed with brute-force subset ranks in all 887 cases, and changing one entry of each matrix breaks self-orthogonality. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_3 code is pure. All code files matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25167765 checked (VerifyHash Research, version 1.5.0, published 2026-12-13, linked to the coding-theory-records v1.5.0 GitHub release); codetables.de q = 9 ([[n, k]]_3 over GF(3^2)) bounds fetched live on 2026-12-13 for all 8 primary and all 3 derived parameters (5..6, 4..5, 6..8, 6..8, 7..10, 6..9, 6..9, 6..9; 6..8, 6..8, 7..10; footer last change 10.06.2024) and matched the release README and PRIOR_ART_PROOF.json. Not checked: the quasi-cyclic/quasi-twisted invariance; the literature named in the release (IEICE E108-A(2), arXiv:2405.15057, 2412.13613, 1906.04964 and others) was not re-read by us; two 2026 journal papers claiming new record ternary codes (Zhang, Li and Xing, Int. J. Theor. Phys. 65:84; Quantum Inf. Process. 25:14) are paywalled and their parameters could not be read, so they are unchecked in either direction. The lengthening corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25167765",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 9",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=9&n=31&k=13"
+      }
+    },
+    {
+      "id": "hso-gf9-n35-k17-d7",
+      "kind": "linear-code",
+      "family": "hso-gf9-ternary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/184-record-ternary-quantum-gf9-hso-wave2",
+      "commit": "174aaf472520cf6402981d5e88bf46c704f90fff",
+      "target": "[[35, 17]]_3 ternary stabilizer code from a Hermitian self-orthogonal [35, 9]_9 code",
+      "ours": "[[35, 17, 7]]_3",
+      "points": [
+        "[35, 9]_9 Hermitian self-orthogonal (G·G^(3)T = 0) · Hermitian dual [35, 26, 7]_9 · pure [[35, 17, 7]]_3",
+        "bordered 2-quasi-cyclic, m = 17, one border coordinate (ω = 1) · file releases/184-record-ternary-quantum-gf9-hso-wave2/codes/q3_35_17_d7.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[35, 17]]_3 bounds 6..9",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=9&n=35&k=17",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and below its upper bound 9; not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in Python and C from the GF(9) = GF(3)[i]/(i^2 + 1) definition, with x ↦ x^3 checked to be an involution sending i to −i, sharing no code with the release) run on the 8 generator-matrix files in releases/184-record-ternary-quantum-gf9-hso-wave2/codes/ at commit 174aaf4 (= tag v1.5.0), one code at a time: entries in GF(9), n − 2r = k, rank_F9(G) = r, no zero columns, G·G^(3)T = 0 (Hermitian self-orthogonal for x ↦ x^3), the bundled weight-d witness lies in C^⊥H and not in C, and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G (v ∈ C^⊥H of weight w gives a linear dependency among w columns of G via v ↦ v^(3), which preserves weight): no d − 1 columns are linearly dependent over GF(9) (7,195,749 column subsets searched for the [43, 10]_9 code, 1,683,217 for the [28, 10]_9 code), so with the witness d(C^⊥H) = d for all 8. Controls: on 150 random small GF(9) matrices the search agreed with brute-force subset ranks in all 887 cases, and changing one entry of each matrix breaks self-orthogonality. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_3 code is pure. All code files matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25167765 checked (VerifyHash Research, version 1.5.0, published 2026-12-13, linked to the coding-theory-records v1.5.0 GitHub release); codetables.de q = 9 ([[n, k]]_3 over GF(3^2)) bounds fetched live on 2026-12-13 for all 8 primary and all 3 derived parameters (5..6, 4..5, 6..8, 6..8, 7..10, 6..9, 6..9, 6..9; 6..8, 6..8, 7..10; footer last change 10.06.2024) and matched the release README and PRIOR_ART_PROOF.json. Not checked: the quasi-cyclic/quasi-twisted invariance; the literature named in the release (IEICE E108-A(2), arXiv:2405.15057, 2412.13613, 1906.04964 and others) was not re-read by us; two 2026 journal papers claiming new record ternary codes (Zhang, Li and Xing, Int. J. Theor. Phys. 65:84; Quantum Inf. Process. 25:14) are paywalled and their parameters could not be read, so they are unchecked in either direction. The lengthening corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25167765",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 9",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=9&n=35&k=17"
+      }
+    },
+    {
+      "id": "hso-gf9-n43-k23-d7",
+      "kind": "linear-code",
+      "family": "hso-gf9-ternary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/184-record-ternary-quantum-gf9-hso-wave2",
+      "commit": "174aaf472520cf6402981d5e88bf46c704f90fff",
+      "target": "[[43, 23]]_3 ternary stabilizer code from a Hermitian self-orthogonal [43, 10]_9 code",
+      "ours": "[[43, 23, 7]]_3",
+      "points": [
+        "[43, 10]_9 Hermitian self-orthogonal (G·G^(3)T = 0) · Hermitian dual [43, 33, 7]_9 · pure [[43, 23, 7]]_3",
+        "bordered 3-quasi-cyclic, m = 14, one border coordinate (ω = −1) · file releases/184-record-ternary-quantum-gf9-hso-wave2/codes/q3_43_23_d7.json",
+        "one dimension above the derived [[43, 22, 7]]_3 of the first release"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[43, 23]]_3 bounds 6..9",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=9&n=43&k=23",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and below its upper bound 9; not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in Python and C from the GF(9) = GF(3)[i]/(i^2 + 1) definition, with x ↦ x^3 checked to be an involution sending i to −i, sharing no code with the release) run on the 8 generator-matrix files in releases/184-record-ternary-quantum-gf9-hso-wave2/codes/ at commit 174aaf4 (= tag v1.5.0), one code at a time: entries in GF(9), n − 2r = k, rank_F9(G) = r, no zero columns, G·G^(3)T = 0 (Hermitian self-orthogonal for x ↦ x^3), the bundled weight-d witness lies in C^⊥H and not in C, and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G (v ∈ C^⊥H of weight w gives a linear dependency among w columns of G via v ↦ v^(3), which preserves weight): no d − 1 columns are linearly dependent over GF(9) (7,195,749 column subsets searched for the [43, 10]_9 code, 1,683,217 for the [28, 10]_9 code), so with the witness d(C^⊥H) = d for all 8. Controls: on 150 random small GF(9) matrices the search agreed with brute-force subset ranks in all 887 cases, and changing one entry of each matrix breaks self-orthogonality. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_3 code is pure. All code files matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25167765 checked (VerifyHash Research, version 1.5.0, published 2026-12-13, linked to the coding-theory-records v1.5.0 GitHub release); codetables.de q = 9 ([[n, k]]_3 over GF(3^2)) bounds fetched live on 2026-12-13 for all 8 primary and all 3 derived parameters (5..6, 4..5, 6..8, 6..8, 7..10, 6..9, 6..9, 6..9; 6..8, 6..8, 7..10; footer last change 10.06.2024) and matched the release README and PRIOR_ART_PROOF.json. Not checked: the quasi-cyclic/quasi-twisted invariance; the literature named in the release (IEICE E108-A(2), arXiv:2405.15057, 2412.13613, 1906.04964 and others) was not re-read by us; two 2026 journal papers claiming new record ternary codes (Zhang, Li and Xing, Int. J. Theor. Phys. 65:84; Quantum Inf. Process. 25:14) are paywalled and their parameters could not be read, so they are unchecked in either direction. The lengthening corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25167765",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 9",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=9&n=43&k=23"
       }
     },
     {
