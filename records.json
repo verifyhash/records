@@ -559,6 +559,15 @@
    "page": null
   },
   {
+   "id": "euclidean-lcd-gf2-gf3-wave3",
+   "title": "Binary (GF(2), 44 ≤ n ≤ 50) and ternary (GF(3), n = 24) Euclidean LCD codes (third release)",
+   "kind": "code",
+   "intro": "Linear [n, k, d]_q codes over GF(2) and GF(3) that are Euclidean linear complementary dual (LCD: the Gram matrix G·G^T is nonsingular, so C ∩ C^⊥ = 0), given as explicit systematic k × n generator matrices with no zero columns. Each yields a maximal-entanglement q-ary entanglement-assisted quantum code [[n, k, d; n − k]]_q. The minimum distance d, the number A_d of minimum-weight codewords and the full weight distribution were checked exhaustively over all q^k codewords. Compared with the bounds on d_2(n, k) for 41 ≤ n ≤ 50 in G. Wang, S. Liu and H. Liu, Finite Fields Appl. 95 (2024) (arXiv:2302.00906, Table 6), with the bounds on d_3(n, k) in S. Li, M. Shi and H. Liu, Cryptogr. Commun. 16(4) (2024) (arXiv:2206.04936, Table 8), with E. Karabakla's code_search repository (2025), with J. An, J.-H. Hong, J.-L. Kim and H. Lim, arXiv:2601.20600 (2026), with H. Lim, J. An and J.-L. Kim, arXiv:2609.02096 (2026), and with the linear-code bounds in Grassl's codetables.de. All 18 codes raise the published lower bound: three by two ([46, 8, 20]_2, [50, 8, 22]_2, [50, 10, 20]_2) and fifteen by one. Three ([46, 8, 20]_2, [49, 9, 20]_2, [50, 10, 20]_2) reach the linear-code upper bound, which settles d_2(n, k) there; four more ([47, 7, 21]_2, [47, 8, 20]_2, [49, 7, 22]_2, [50, 8, 22]_2) reach the LCD upper bound in Wang, Liu and Liu's Table 6, which also settles d_2(n, k). Length n · dimension k · minimum distance d (higher d is better).",
+   "release": "record-lcd-codes-wave3",
+   "doi": "10.5281/zenodo.25143045",
+   "page": null
+  },
+  {
    "id": "linear-codes-gf4-k11",
    "title": "Linear error-correcting codes over GF(4) of dimension 11",
    "kind": "code",
@@ -14951,6 +14960,798 @@
     "by": "Bouyuklieva, Des. Codes Cryptogr. 2021, Table 1",
     "note": "upper bound 12",
     "src": "https://arxiv.org/abs/2010.13399"
+   }
+  },
+  {
+   "id": "lcd2-n44-k12",
+   "kind": "linear-code",
+   "family": "euclidean-lcd-gf2-gf3-wave3",
+   "release": "record-lcd-codes-wave3",
+   "commit": "df85e81f61939cb6618e1afd742be1653f977bc8",
+   "target": "[44, 12]_2 Euclidean LCD code over GF(2)",
+   "ours": "[44, 12, 15]_2",
+   "points": [
+    "[44, 12, 15]_2 · A_15 = 60 · Gram rank 12, det(G·G^T) = 1 (Euclidean LCD) · all 4,095 nonzero codewords checked",
+    "maximal-entanglement binary EAQECC [[44, 12, 15; 32]]_2"
+   ],
+   "compared_with": [
+    {
+     "text": "G. Wang, S. Liu and H. Liu, Finite Fields Appl. 95 (2024), arXiv:2302.00906, Table 6: d_2(44, 12) = 14–16",
+     "source": "https://arxiv.org/abs/2302.00906",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [44, 12]_2 linear-code bounds 16..16 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=44&k=12",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 15 is one above the published lower bound 14; the LCD interval becomes 15–16 (linear-code upper bound 16); not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(2)/GF(3) definitions, sharing no code with the release) run on the 18 generator-matrix files at commit df85e81 (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Euclidean Gram matrix G·G^T of full rank k (so the code is Euclidean LCD) with det(G·G^T) mod q as in codes/index.json, and all q^k messages enumerated; d, A_d, evenness and the full weight distribution matched codes/index.json for all 18 codes. SHA256SUMS matched (all files OK); Zenodo DOI 10.5281/zenodo.25143045 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all 18 (n, k); arXiv:2302.00906 (Wang, Liu, Liu) source read: Table 6 intervals for all 16 binary (n, k) match the release; arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(24, 9) = 9–11 and d_3(24, 10) = 8–10; E. Karabakla's code_search repository (HEAD 9a61a3c) LCD code pools searched: no code at any of the 18 (q, n, k); arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14] and arXiv:2609.02096 (Lim, An, Kim) starts at n = 51, so neither overlaps. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25143045",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 14,
+    "after": 15,
+    "by": "Wang, Liu & Liu, Finite Fields Appl. 2024, Table 6",
+    "note": "upper bound 16",
+    "src": "https://arxiv.org/abs/2302.00906"
+   }
+  },
+  {
+   "id": "lcd2-n45-k8",
+   "kind": "linear-code",
+   "family": "euclidean-lcd-gf2-gf3-wave3",
+   "release": "record-lcd-codes-wave3",
+   "commit": "df85e81f61939cb6618e1afd742be1653f977bc8",
+   "target": "[45, 8]_2 Euclidean LCD code over GF(2)",
+   "ours": "[45, 8, 19]_2",
+   "points": [
+    "[45, 8, 19]_2 · A_19 = 25 · Gram rank 8, det(G·G^T) = 1 (Euclidean LCD) · all 255 nonzero codewords checked",
+    "maximal-entanglement binary EAQECC [[45, 8, 19; 37]]_2"
+   ],
+   "compared_with": [
+    {
+     "text": "G. Wang, S. Liu and H. Liu, Finite Fields Appl. 95 (2024), arXiv:2302.00906, Table 6: d_2(45, 8) = 18–20",
+     "source": "https://arxiv.org/abs/2302.00906",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [45, 8]_2 linear-code bounds 20..20 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=45&k=8",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 19 is one above the published lower bound 18; the LCD interval becomes 19–20 (linear-code upper bound 20); not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(2)/GF(3) definitions, sharing no code with the release) run on the 18 generator-matrix files at commit df85e81 (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Euclidean Gram matrix G·G^T of full rank k (so the code is Euclidean LCD) with det(G·G^T) mod q as in codes/index.json, and all q^k messages enumerated; d, A_d, evenness and the full weight distribution matched codes/index.json for all 18 codes. SHA256SUMS matched (all files OK); Zenodo DOI 10.5281/zenodo.25143045 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all 18 (n, k); arXiv:2302.00906 (Wang, Liu, Liu) source read: Table 6 intervals for all 16 binary (n, k) match the release; arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(24, 9) = 9–11 and d_3(24, 10) = 8–10; E. Karabakla's code_search repository (HEAD 9a61a3c) LCD code pools searched: no code at any of the 18 (q, n, k); arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14] and arXiv:2609.02096 (Lim, An, Kim) starts at n = 51, so neither overlaps. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25143045",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 18,
+    "after": 19,
+    "by": "Wang, Liu & Liu, Finite Fields Appl. 2024, Table 6",
+    "note": "upper bound 20",
+    "src": "https://arxiv.org/abs/2302.00906"
+   }
+  },
+  {
+   "id": "lcd2-n45-k10",
+   "kind": "linear-code",
+   "family": "euclidean-lcd-gf2-gf3-wave3",
+   "release": "record-lcd-codes-wave3",
+   "commit": "df85e81f61939cb6618e1afd742be1653f977bc8",
+   "target": "[45, 10]_2 Euclidean LCD code over GF(2)",
+   "ours": "[45, 10, 17]_2",
+   "points": [
+    "[45, 10, 17]_2 · A_17 = 42 · Gram rank 10, det(G·G^T) = 1 (Euclidean LCD) · all 1,023 nonzero codewords checked",
+    "maximal-entanglement binary EAQECC [[45, 10, 17; 35]]_2"
+   ],
+   "compared_with": [
+    {
+     "text": "G. Wang, S. Liu and H. Liu, Finite Fields Appl. 95 (2024), arXiv:2302.00906, Table 6: d_2(45, 10) = 16–18",
+     "source": "https://arxiv.org/abs/2302.00906",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [45, 10]_2 linear-code bounds 18..18 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=45&k=10",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 17 is one above the published lower bound 16; the LCD interval becomes 17–18 (linear-code upper bound 18); not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(2)/GF(3) definitions, sharing no code with the release) run on the 18 generator-matrix files at commit df85e81 (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Euclidean Gram matrix G·G^T of full rank k (so the code is Euclidean LCD) with det(G·G^T) mod q as in codes/index.json, and all q^k messages enumerated; d, A_d, evenness and the full weight distribution matched codes/index.json for all 18 codes. SHA256SUMS matched (all files OK); Zenodo DOI 10.5281/zenodo.25143045 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all 18 (n, k); arXiv:2302.00906 (Wang, Liu, Liu) source read: Table 6 intervals for all 16 binary (n, k) match the release; arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(24, 9) = 9–11 and d_3(24, 10) = 8–10; E. Karabakla's code_search repository (HEAD 9a61a3c) LCD code pools searched: no code at any of the 18 (q, n, k); arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14] and arXiv:2609.02096 (Lim, An, Kim) starts at n = 51, so neither overlaps. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25143045",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 16,
+    "after": 17,
+    "by": "Wang, Liu & Liu, Finite Fields Appl. 2024, Table 6",
+    "note": "upper bound 18",
+    "src": "https://arxiv.org/abs/2302.00906"
+   }
+  },
+  {
+   "id": "lcd2-n46-k8",
+   "kind": "linear-code",
+   "family": "euclidean-lcd-gf2-gf3-wave3",
+   "release": "record-lcd-codes-wave3",
+   "commit": "df85e81f61939cb6618e1afd742be1653f977bc8",
+   "target": "[46, 8]_2 Euclidean LCD code over GF(2)",
+   "ours": "[46, 8, 20]_2",
+   "points": [
+    "[46, 8, 20]_2 · A_20 = 74 · Gram rank 8, det(G·G^T) = 1 (Euclidean LCD) · even code · all 255 nonzero codewords checked",
+    "maximal-entanglement binary EAQECC [[46, 8, 20; 38]]_2"
+   ],
+   "compared_with": [
+    {
+     "text": "G. Wang, S. Liu and H. Liu, Finite Fields Appl. 95 (2024), arXiv:2302.00906, Table 6: d_2(46, 8) = 18–20",
+     "source": "https://arxiv.org/abs/2302.00906",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [46, 8]_2 linear-code bounds 20..20 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=46&k=8",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 20 is two above the published lower bound 18 and equals the linear-code upper bound 20, so d_2(46, 8) = 20 (optimal)",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(2)/GF(3) definitions, sharing no code with the release) run on the 18 generator-matrix files at commit df85e81 (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Euclidean Gram matrix G·G^T of full rank k (so the code is Euclidean LCD) with det(G·G^T) mod q as in codes/index.json, and all q^k messages enumerated; d, A_d, evenness and the full weight distribution matched codes/index.json for all 18 codes. SHA256SUMS matched (all files OK); Zenodo DOI 10.5281/zenodo.25143045 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all 18 (n, k); arXiv:2302.00906 (Wang, Liu, Liu) source read: Table 6 intervals for all 16 binary (n, k) match the release; arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(24, 9) = 9–11 and d_3(24, 10) = 8–10; E. Karabakla's code_search repository (HEAD 9a61a3c) LCD code pools searched: no code at any of the 18 (q, n, k); arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14] and arXiv:2609.02096 (Lim, An, Kim) starts at n = 51, so neither overlaps. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25143045",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 18,
+    "after": 20,
+    "by": "Wang, Liu & Liu, Finite Fields Appl. 2024, Table 6",
+    "note": "optimal: equals the linear-code upper bound 20",
+    "src": "https://arxiv.org/abs/2302.00906"
+   }
+  },
+  {
+   "id": "lcd2-n46-k10",
+   "kind": "linear-code",
+   "family": "euclidean-lcd-gf2-gf3-wave3",
+   "release": "record-lcd-codes-wave3",
+   "commit": "df85e81f61939cb6618e1afd742be1653f977bc8",
+   "target": "[46, 10]_2 Euclidean LCD code over GF(2)",
+   "ours": "[46, 10, 18]_2",
+   "points": [
+    "[46, 10, 18]_2 · A_18 = 122 · Gram rank 10, det(G·G^T) = 1 (Euclidean LCD) · even code · all 1,023 nonzero codewords checked",
+    "maximal-entanglement binary EAQECC [[46, 10, 18; 36]]_2"
+   ],
+   "compared_with": [
+    {
+     "text": "G. Wang, S. Liu and H. Liu, Finite Fields Appl. 95 (2024), arXiv:2302.00906, Table 6: d_2(46, 10) = 17–19",
+     "source": "https://arxiv.org/abs/2302.00906",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [46, 10]_2 linear-code bounds 18..19 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=46&k=10",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 18 is one above the published lower bound 17; the LCD interval becomes 18–19 (linear-code upper bound 19); not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(2)/GF(3) definitions, sharing no code with the release) run on the 18 generator-matrix files at commit df85e81 (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Euclidean Gram matrix G·G^T of full rank k (so the code is Euclidean LCD) with det(G·G^T) mod q as in codes/index.json, and all q^k messages enumerated; d, A_d, evenness and the full weight distribution matched codes/index.json for all 18 codes. SHA256SUMS matched (all files OK); Zenodo DOI 10.5281/zenodo.25143045 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all 18 (n, k); arXiv:2302.00906 (Wang, Liu, Liu) source read: Table 6 intervals for all 16 binary (n, k) match the release; arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(24, 9) = 9–11 and d_3(24, 10) = 8–10; E. Karabakla's code_search repository (HEAD 9a61a3c) LCD code pools searched: no code at any of the 18 (q, n, k); arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14] and arXiv:2609.02096 (Lim, An, Kim) starts at n = 51, so neither overlaps. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25143045",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 17,
+    "after": 18,
+    "by": "Wang, Liu & Liu, Finite Fields Appl. 2024, Table 6",
+    "note": "upper bound 19",
+    "src": "https://arxiv.org/abs/2302.00906"
+   }
+  },
+  {
+   "id": "lcd2-n47-k7",
+   "kind": "linear-code",
+   "family": "euclidean-lcd-gf2-gf3-wave3",
+   "release": "record-lcd-codes-wave3",
+   "commit": "df85e81f61939cb6618e1afd742be1653f977bc8",
+   "target": "[47, 7]_2 Euclidean LCD code over GF(2)",
+   "ours": "[47, 7, 21]_2",
+   "points": [
+    "[47, 7, 21]_2 · A_21 = 23 · Gram rank 7, det(G·G^T) = 1 (Euclidean LCD) · all 127 nonzero codewords checked",
+    "maximal-entanglement binary EAQECC [[47, 7, 21; 40]]_2"
+   ],
+   "compared_with": [
+    {
+     "text": "G. Wang, S. Liu and H. Liu, Finite Fields Appl. 95 (2024), arXiv:2302.00906, Table 6: d_2(47, 7) = 20–21",
+     "source": "https://arxiv.org/abs/2302.00906",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [47, 7]_2 linear-code bounds 22..22 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=47&k=7",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 21 is one above the published lower bound 20 and equals the LCD upper bound 21 in Wang, Liu and Liu's Table 6, so d_2(47, 7) = 21 (linear-code upper bound 22)",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(2)/GF(3) definitions, sharing no code with the release) run on the 18 generator-matrix files at commit df85e81 (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Euclidean Gram matrix G·G^T of full rank k (so the code is Euclidean LCD) with det(G·G^T) mod q as in codes/index.json, and all q^k messages enumerated; d, A_d, evenness and the full weight distribution matched codes/index.json for all 18 codes. SHA256SUMS matched (all files OK); Zenodo DOI 10.5281/zenodo.25143045 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all 18 (n, k); arXiv:2302.00906 (Wang, Liu, Liu) source read: Table 6 intervals for all 16 binary (n, k) match the release; arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(24, 9) = 9–11 and d_3(24, 10) = 8–10; E. Karabakla's code_search repository (HEAD 9a61a3c) LCD code pools searched: no code at any of the 18 (q, n, k); arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14] and arXiv:2609.02096 (Lim, An, Kim) starts at n = 51, so neither overlaps. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25143045",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 20,
+    "after": 21,
+    "by": "Wang, Liu & Liu, Finite Fields Appl. 2024, Table 6",
+    "note": "optimal: equals the Table 6 LCD upper bound 21",
+    "src": "https://arxiv.org/abs/2302.00906"
+   }
+  },
+  {
+   "id": "lcd2-n47-k8",
+   "kind": "linear-code",
+   "family": "euclidean-lcd-gf2-gf3-wave3",
+   "release": "record-lcd-codes-wave3",
+   "commit": "df85e81f61939cb6618e1afd742be1653f977bc8",
+   "target": "[47, 8]_2 Euclidean LCD code over GF(2)",
+   "ours": "[47, 8, 20]_2",
+   "points": [
+    "[47, 8, 20]_2 · A_20 = 62 · Gram rank 8, det(G·G^T) = 1 (Euclidean LCD) · even code · all 255 nonzero codewords checked",
+    "maximal-entanglement binary EAQECC [[47, 8, 20; 39]]_2"
+   ],
+   "compared_with": [
+    {
+     "text": "G. Wang, S. Liu and H. Liu, Finite Fields Appl. 95 (2024), arXiv:2302.00906, Table 6: d_2(47, 8) = 19–20",
+     "source": "https://arxiv.org/abs/2302.00906",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [47, 8]_2 linear-code bounds 21..21 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=47&k=8",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 20 is one above the published lower bound 19 and equals the LCD upper bound 20 in Wang, Liu and Liu's Table 6, so d_2(47, 8) = 20 (linear-code upper bound 21). The same lower bound also follows from the [46, 8, 20]_2 code in this release, since d_2(n, k) ≤ d_2(n + 1, k)",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(2)/GF(3) definitions, sharing no code with the release) run on the 18 generator-matrix files at commit df85e81 (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Euclidean Gram matrix G·G^T of full rank k (so the code is Euclidean LCD) with det(G·G^T) mod q as in codes/index.json, and all q^k messages enumerated; d, A_d, evenness and the full weight distribution matched codes/index.json for all 18 codes. SHA256SUMS matched (all files OK); Zenodo DOI 10.5281/zenodo.25143045 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all 18 (n, k); arXiv:2302.00906 (Wang, Liu, Liu) source read: Table 6 intervals for all 16 binary (n, k) match the release; arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(24, 9) = 9–11 and d_3(24, 10) = 8–10; E. Karabakla's code_search repository (HEAD 9a61a3c) LCD code pools searched: no code at any of the 18 (q, n, k); arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14] and arXiv:2609.02096 (Lim, An, Kim) starts at n = 51, so neither overlaps. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25143045",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 19,
+    "after": 20,
+    "by": "Wang, Liu & Liu, Finite Fields Appl. 2024, Table 6",
+    "note": "optimal: equals the Table 6 LCD upper bound 20",
+    "src": "https://arxiv.org/abs/2302.00906"
+   }
+  },
+  {
+   "id": "lcd2-n47-k9",
+   "kind": "linear-code",
+   "family": "euclidean-lcd-gf2-gf3-wave3",
+   "release": "record-lcd-codes-wave3",
+   "commit": "df85e81f61939cb6618e1afd742be1653f977bc8",
+   "target": "[47, 9]_2 Euclidean LCD code over GF(2)",
+   "ours": "[47, 9, 19]_2",
+   "points": [
+    "[47, 9, 19]_2 · A_19 = 45 · Gram rank 9, det(G·G^T) = 1 (Euclidean LCD) · all 511 nonzero codewords checked",
+    "maximal-entanglement binary EAQECC [[47, 9, 19; 38]]_2"
+   ],
+   "compared_with": [
+    {
+     "text": "G. Wang, S. Liu and H. Liu, Finite Fields Appl. 95 (2024), arXiv:2302.00906, Table 6: d_2(47, 9) = 18–20",
+     "source": "https://arxiv.org/abs/2302.00906",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [47, 9]_2 linear-code bounds 20..20 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=47&k=9",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 19 is one above the published lower bound 18; the LCD interval becomes 19–20 (linear-code upper bound 20); not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(2)/GF(3) definitions, sharing no code with the release) run on the 18 generator-matrix files at commit df85e81 (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Euclidean Gram matrix G·G^T of full rank k (so the code is Euclidean LCD) with det(G·G^T) mod q as in codes/index.json, and all q^k messages enumerated; d, A_d, evenness and the full weight distribution matched codes/index.json for all 18 codes. SHA256SUMS matched (all files OK); Zenodo DOI 10.5281/zenodo.25143045 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all 18 (n, k); arXiv:2302.00906 (Wang, Liu, Liu) source read: Table 6 intervals for all 16 binary (n, k) match the release; arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(24, 9) = 9–11 and d_3(24, 10) = 8–10; E. Karabakla's code_search repository (HEAD 9a61a3c) LCD code pools searched: no code at any of the 18 (q, n, k); arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14] and arXiv:2609.02096 (Lim, An, Kim) starts at n = 51, so neither overlaps. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25143045",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 18,
+    "after": 19,
+    "by": "Wang, Liu & Liu, Finite Fields Appl. 2024, Table 6",
+    "note": "upper bound 20",
+    "src": "https://arxiv.org/abs/2302.00906"
+   }
+  },
+  {
+   "id": "lcd2-n48-k9",
+   "kind": "linear-code",
+   "family": "euclidean-lcd-gf2-gf3-wave3",
+   "release": "record-lcd-codes-wave3",
+   "commit": "df85e81f61939cb6618e1afd742be1653f977bc8",
+   "target": "[48, 9]_2 Euclidean LCD code over GF(2)",
+   "ours": "[48, 9, 19]_2",
+   "points": [
+    "[48, 9, 19]_2 · A_19 = 27 · Gram rank 9, det(G·G^T) = 1 (Euclidean LCD) · all 511 nonzero codewords checked",
+    "maximal-entanglement binary EAQECC [[48, 9, 19; 39]]_2"
+   ],
+   "compared_with": [
+    {
+     "text": "G. Wang, S. Liu and H. Liu, Finite Fields Appl. 95 (2024), arXiv:2302.00906, Table 6: d_2(48, 9) = 18–20",
+     "source": "https://arxiv.org/abs/2302.00906",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [48, 9]_2 linear-code bounds 20..20 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=48&k=9",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 19 is one above the published lower bound 18; the LCD interval becomes 19–20 (linear-code upper bound 20); not claimed optimal. The same lower bound also follows from the [47, 9, 19]_2 code in this release, since d_2(n, k) ≤ d_2(n + 1, k)",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(2)/GF(3) definitions, sharing no code with the release) run on the 18 generator-matrix files at commit df85e81 (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Euclidean Gram matrix G·G^T of full rank k (so the code is Euclidean LCD) with det(G·G^T) mod q as in codes/index.json, and all q^k messages enumerated; d, A_d, evenness and the full weight distribution matched codes/index.json for all 18 codes. SHA256SUMS matched (all files OK); Zenodo DOI 10.5281/zenodo.25143045 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all 18 (n, k); arXiv:2302.00906 (Wang, Liu, Liu) source read: Table 6 intervals for all 16 binary (n, k) match the release; arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(24, 9) = 9–11 and d_3(24, 10) = 8–10; E. Karabakla's code_search repository (HEAD 9a61a3c) LCD code pools searched: no code at any of the 18 (q, n, k); arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14] and arXiv:2609.02096 (Lim, An, Kim) starts at n = 51, so neither overlaps. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25143045",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 18,
+    "after": 19,
+    "by": "Wang, Liu & Liu, Finite Fields Appl. 2024, Table 6",
+    "note": "upper bound 20",
+    "src": "https://arxiv.org/abs/2302.00906"
+   }
+  },
+  {
+   "id": "lcd2-n49-k7",
+   "kind": "linear-code",
+   "family": "euclidean-lcd-gf2-gf3-wave3",
+   "release": "record-lcd-codes-wave3",
+   "commit": "df85e81f61939cb6618e1afd742be1653f977bc8",
+   "target": "[49, 7]_2 Euclidean LCD code over GF(2)",
+   "ours": "[49, 7, 22]_2",
+   "points": [
+    "[49, 7, 22]_2 · A_22 = 24 · Gram rank 7, det(G·G^T) = 1 (Euclidean LCD) · all 127 nonzero codewords checked",
+    "maximal-entanglement binary EAQECC [[49, 7, 22; 42]]_2"
+   ],
+   "compared_with": [
+    {
+     "text": "G. Wang, S. Liu and H. Liu, Finite Fields Appl. 95 (2024), arXiv:2302.00906, Table 6: d_2(49, 7) = 21–22",
+     "source": "https://arxiv.org/abs/2302.00906",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [49, 7]_2 linear-code bounds 23..23 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=49&k=7",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 22 is one above the published lower bound 21 and equals the LCD upper bound 22 in Wang, Liu and Liu's Table 6, so d_2(49, 7) = 22 (linear-code upper bound 23)",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(2)/GF(3) definitions, sharing no code with the release) run on the 18 generator-matrix files at commit df85e81 (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Euclidean Gram matrix G·G^T of full rank k (so the code is Euclidean LCD) with det(G·G^T) mod q as in codes/index.json, and all q^k messages enumerated; d, A_d, evenness and the full weight distribution matched codes/index.json for all 18 codes. SHA256SUMS matched (all files OK); Zenodo DOI 10.5281/zenodo.25143045 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all 18 (n, k); arXiv:2302.00906 (Wang, Liu, Liu) source read: Table 6 intervals for all 16 binary (n, k) match the release; arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(24, 9) = 9–11 and d_3(24, 10) = 8–10; E. Karabakla's code_search repository (HEAD 9a61a3c) LCD code pools searched: no code at any of the 18 (q, n, k); arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14] and arXiv:2609.02096 (Lim, An, Kim) starts at n = 51, so neither overlaps. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25143045",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 21,
+    "after": 22,
+    "by": "Wang, Liu & Liu, Finite Fields Appl. 2024, Table 6",
+    "note": "optimal: equals the Table 6 LCD upper bound 22",
+    "src": "https://arxiv.org/abs/2302.00906"
+   }
+  },
+  {
+   "id": "lcd2-n49-k8",
+   "kind": "linear-code",
+   "family": "euclidean-lcd-gf2-gf3-wave3",
+   "release": "record-lcd-codes-wave3",
+   "commit": "df85e81f61939cb6618e1afd742be1653f977bc8",
+   "target": "[49, 8]_2 Euclidean LCD code over GF(2)",
+   "ours": "[49, 8, 21]_2",
+   "points": [
+    "[49, 8, 21]_2 · A_21 = 29 · Gram rank 8, det(G·G^T) = 1 (Euclidean LCD) · all 255 nonzero codewords checked",
+    "maximal-entanglement binary EAQECC [[49, 8, 21; 41]]_2"
+   ],
+   "compared_with": [
+    {
+     "text": "G. Wang, S. Liu and H. Liu, Finite Fields Appl. 95 (2024), arXiv:2302.00906, Table 6: d_2(49, 8) = 20–22",
+     "source": "https://arxiv.org/abs/2302.00906",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [49, 8]_2 linear-code bounds 22..22 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=49&k=8",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 21 is one above the published lower bound 20; the LCD interval becomes 21–22 (linear-code upper bound 22); not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(2)/GF(3) definitions, sharing no code with the release) run on the 18 generator-matrix files at commit df85e81 (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Euclidean Gram matrix G·G^T of full rank k (so the code is Euclidean LCD) with det(G·G^T) mod q as in codes/index.json, and all q^k messages enumerated; d, A_d, evenness and the full weight distribution matched codes/index.json for all 18 codes. SHA256SUMS matched (all files OK); Zenodo DOI 10.5281/zenodo.25143045 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all 18 (n, k); arXiv:2302.00906 (Wang, Liu, Liu) source read: Table 6 intervals for all 16 binary (n, k) match the release; arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(24, 9) = 9–11 and d_3(24, 10) = 8–10; E. Karabakla's code_search repository (HEAD 9a61a3c) LCD code pools searched: no code at any of the 18 (q, n, k); arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14] and arXiv:2609.02096 (Lim, An, Kim) starts at n = 51, so neither overlaps. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25143045",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 20,
+    "after": 21,
+    "by": "Wang, Liu & Liu, Finite Fields Appl. 2024, Table 6",
+    "note": "upper bound 22",
+    "src": "https://arxiv.org/abs/2302.00906"
+   }
+  },
+  {
+   "id": "lcd2-n49-k9",
+   "kind": "linear-code",
+   "family": "euclidean-lcd-gf2-gf3-wave3",
+   "release": "record-lcd-codes-wave3",
+   "commit": "df85e81f61939cb6618e1afd742be1653f977bc8",
+   "target": "[49, 9]_2 Euclidean LCD code over GF(2)",
+   "ours": "[49, 9, 20]_2",
+   "points": [
+    "[49, 9, 20]_2 · A_20 = 44 · Gram rank 9, det(G·G^T) = 1 (Euclidean LCD) · all 511 nonzero codewords checked",
+    "maximal-entanglement binary EAQECC [[49, 9, 20; 40]]_2"
+   ],
+   "compared_with": [
+    {
+     "text": "G. Wang, S. Liu and H. Liu, Finite Fields Appl. 95 (2024), arXiv:2302.00906, Table 6: d_2(49, 9) = 19–20",
+     "source": "https://arxiv.org/abs/2302.00906",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [49, 9]_2 linear-code bounds 20..20 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=49&k=9",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 20 is one above the published lower bound 19 and equals the linear-code upper bound 20, so d_2(49, 9) = 20 (optimal)",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(2)/GF(3) definitions, sharing no code with the release) run on the 18 generator-matrix files at commit df85e81 (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Euclidean Gram matrix G·G^T of full rank k (so the code is Euclidean LCD) with det(G·G^T) mod q as in codes/index.json, and all q^k messages enumerated; d, A_d, evenness and the full weight distribution matched codes/index.json for all 18 codes. SHA256SUMS matched (all files OK); Zenodo DOI 10.5281/zenodo.25143045 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all 18 (n, k); arXiv:2302.00906 (Wang, Liu, Liu) source read: Table 6 intervals for all 16 binary (n, k) match the release; arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(24, 9) = 9–11 and d_3(24, 10) = 8–10; E. Karabakla's code_search repository (HEAD 9a61a3c) LCD code pools searched: no code at any of the 18 (q, n, k); arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14] and arXiv:2609.02096 (Lim, An, Kim) starts at n = 51, so neither overlaps. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25143045",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 19,
+    "after": 20,
+    "by": "Wang, Liu & Liu, Finite Fields Appl. 2024, Table 6",
+    "note": "optimal: equals the linear-code upper bound 20",
+    "src": "https://arxiv.org/abs/2302.00906"
+   }
+  },
+  {
+   "id": "lcd2-n49-k10",
+   "kind": "linear-code",
+   "family": "euclidean-lcd-gf2-gf3-wave3",
+   "release": "record-lcd-codes-wave3",
+   "commit": "df85e81f61939cb6618e1afd742be1653f977bc8",
+   "target": "[49, 10]_2 Euclidean LCD code over GF(2)",
+   "ours": "[49, 10, 19]_2",
+   "points": [
+    "[49, 10, 19]_2 · A_19 = 48 · Gram rank 10, det(G·G^T) = 1 (Euclidean LCD) · all 1,023 nonzero codewords checked",
+    "maximal-entanglement binary EAQECC [[49, 10, 19; 39]]_2"
+   ],
+   "compared_with": [
+    {
+     "text": "G. Wang, S. Liu and H. Liu, Finite Fields Appl. 95 (2024), arXiv:2302.00906, Table 6: d_2(49, 10) = 18–20",
+     "source": "https://arxiv.org/abs/2302.00906",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [49, 10]_2 linear-code bounds 20..20 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=49&k=10",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 19 is one above the published lower bound 18; the LCD interval becomes 19–20 (linear-code upper bound 20); not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(2)/GF(3) definitions, sharing no code with the release) run on the 18 generator-matrix files at commit df85e81 (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Euclidean Gram matrix G·G^T of full rank k (so the code is Euclidean LCD) with det(G·G^T) mod q as in codes/index.json, and all q^k messages enumerated; d, A_d, evenness and the full weight distribution matched codes/index.json for all 18 codes. SHA256SUMS matched (all files OK); Zenodo DOI 10.5281/zenodo.25143045 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all 18 (n, k); arXiv:2302.00906 (Wang, Liu, Liu) source read: Table 6 intervals for all 16 binary (n, k) match the release; arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(24, 9) = 9–11 and d_3(24, 10) = 8–10; E. Karabakla's code_search repository (HEAD 9a61a3c) LCD code pools searched: no code at any of the 18 (q, n, k); arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14] and arXiv:2609.02096 (Lim, An, Kim) starts at n = 51, so neither overlaps. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25143045",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 18,
+    "after": 19,
+    "by": "Wang, Liu & Liu, Finite Fields Appl. 2024, Table 6",
+    "note": "upper bound 20",
+    "src": "https://arxiv.org/abs/2302.00906"
+   }
+  },
+  {
+   "id": "lcd2-n50-k8",
+   "kind": "linear-code",
+   "family": "euclidean-lcd-gf2-gf3-wave3",
+   "release": "record-lcd-codes-wave3",
+   "commit": "df85e81f61939cb6618e1afd742be1653f977bc8",
+   "target": "[50, 8]_2 Euclidean LCD code over GF(2)",
+   "ours": "[50, 8, 22]_2",
+   "points": [
+    "[50, 8, 22]_2 · A_22 = 76 · Gram rank 8, det(G·G^T) = 1 (Euclidean LCD) · even code · all 255 nonzero codewords checked",
+    "maximal-entanglement binary EAQECC [[50, 8, 22; 42]]_2"
+   ],
+   "compared_with": [
+    {
+     "text": "G. Wang, S. Liu and H. Liu, Finite Fields Appl. 95 (2024), arXiv:2302.00906, Table 6: d_2(50, 8) = 20–22",
+     "source": "https://arxiv.org/abs/2302.00906",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [50, 8]_2 linear-code bounds 23..23 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=50&k=8",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 22 is two above the published lower bound 20 and equals the LCD upper bound 22 in Wang, Liu and Liu's Table 6, so d_2(50, 8) = 22 (linear-code upper bound 23)",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(2)/GF(3) definitions, sharing no code with the release) run on the 18 generator-matrix files at commit df85e81 (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Euclidean Gram matrix G·G^T of full rank k (so the code is Euclidean LCD) with det(G·G^T) mod q as in codes/index.json, and all q^k messages enumerated; d, A_d, evenness and the full weight distribution matched codes/index.json for all 18 codes. SHA256SUMS matched (all files OK); Zenodo DOI 10.5281/zenodo.25143045 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all 18 (n, k); arXiv:2302.00906 (Wang, Liu, Liu) source read: Table 6 intervals for all 16 binary (n, k) match the release; arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(24, 9) = 9–11 and d_3(24, 10) = 8–10; E. Karabakla's code_search repository (HEAD 9a61a3c) LCD code pools searched: no code at any of the 18 (q, n, k); arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14] and arXiv:2609.02096 (Lim, An, Kim) starts at n = 51, so neither overlaps. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25143045",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 20,
+    "after": 22,
+    "by": "Wang, Liu & Liu, Finite Fields Appl. 2024, Table 6",
+    "note": "optimal: equals the Table 6 LCD upper bound 22",
+    "src": "https://arxiv.org/abs/2302.00906"
+   }
+  },
+  {
+   "id": "lcd2-n50-k9",
+   "kind": "linear-code",
+   "family": "euclidean-lcd-gf2-gf3-wave3",
+   "release": "record-lcd-codes-wave3",
+   "commit": "df85e81f61939cb6618e1afd742be1653f977bc8",
+   "target": "[50, 9]_2 Euclidean LCD code over GF(2)",
+   "ours": "[50, 9, 20]_2",
+   "points": [
+    "[50, 9, 20]_2 · A_20 = 34 · Gram rank 9, det(G·G^T) = 1 (Euclidean LCD) · all 511 nonzero codewords checked",
+    "maximal-entanglement binary EAQECC [[50, 9, 20; 41]]_2"
+   ],
+   "compared_with": [
+    {
+     "text": "G. Wang, S. Liu and H. Liu, Finite Fields Appl. 95 (2024), arXiv:2302.00906, Table 6: d_2(50, 9) = 19–21",
+     "source": "https://arxiv.org/abs/2302.00906",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [50, 9]_2 linear-code bounds 21..21 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=50&k=9",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 20 is one above the published lower bound 19; the LCD interval becomes 20–21 (linear-code upper bound 21); not claimed optimal. The same lower bound also follows from the [49, 9, 20]_2 code in this release, since d_2(n, k) ≤ d_2(n + 1, k)",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(2)/GF(3) definitions, sharing no code with the release) run on the 18 generator-matrix files at commit df85e81 (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Euclidean Gram matrix G·G^T of full rank k (so the code is Euclidean LCD) with det(G·G^T) mod q as in codes/index.json, and all q^k messages enumerated; d, A_d, evenness and the full weight distribution matched codes/index.json for all 18 codes. SHA256SUMS matched (all files OK); Zenodo DOI 10.5281/zenodo.25143045 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all 18 (n, k); arXiv:2302.00906 (Wang, Liu, Liu) source read: Table 6 intervals for all 16 binary (n, k) match the release; arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(24, 9) = 9–11 and d_3(24, 10) = 8–10; E. Karabakla's code_search repository (HEAD 9a61a3c) LCD code pools searched: no code at any of the 18 (q, n, k); arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14] and arXiv:2609.02096 (Lim, An, Kim) starts at n = 51, so neither overlaps. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25143045",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 19,
+    "after": 20,
+    "by": "Wang, Liu & Liu, Finite Fields Appl. 2024, Table 6",
+    "note": "upper bound 21",
+    "src": "https://arxiv.org/abs/2302.00906"
+   }
+  },
+  {
+   "id": "lcd2-n50-k10",
+   "kind": "linear-code",
+   "family": "euclidean-lcd-gf2-gf3-wave3",
+   "release": "record-lcd-codes-wave3",
+   "commit": "df85e81f61939cb6618e1afd742be1653f977bc8",
+   "target": "[50, 10]_2 Euclidean LCD code over GF(2)",
+   "ours": "[50, 10, 20]_2",
+   "points": [
+    "[50, 10, 20]_2 · A_20 = 142 · Gram rank 10, det(G·G^T) = 1 (Euclidean LCD) · even code · all 1,023 nonzero codewords checked",
+    "maximal-entanglement binary EAQECC [[50, 10, 20; 40]]_2"
+   ],
+   "compared_with": [
+    {
+     "text": "G. Wang, S. Liu and H. Liu, Finite Fields Appl. 95 (2024), arXiv:2302.00906, Table 6: d_2(50, 10) = 18–20",
+     "source": "https://arxiv.org/abs/2302.00906",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [50, 10]_2 linear-code bounds 20..20 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=50&k=10",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 20 is two above the published lower bound 18 and equals the linear-code upper bound 20, so d_2(50, 10) = 20 (optimal)",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(2)/GF(3) definitions, sharing no code with the release) run on the 18 generator-matrix files at commit df85e81 (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Euclidean Gram matrix G·G^T of full rank k (so the code is Euclidean LCD) with det(G·G^T) mod q as in codes/index.json, and all q^k messages enumerated; d, A_d, evenness and the full weight distribution matched codes/index.json for all 18 codes. SHA256SUMS matched (all files OK); Zenodo DOI 10.5281/zenodo.25143045 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all 18 (n, k); arXiv:2302.00906 (Wang, Liu, Liu) source read: Table 6 intervals for all 16 binary (n, k) match the release; arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(24, 9) = 9–11 and d_3(24, 10) = 8–10; E. Karabakla's code_search repository (HEAD 9a61a3c) LCD code pools searched: no code at any of the 18 (q, n, k); arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14] and arXiv:2609.02096 (Lim, An, Kim) starts at n = 51, so neither overlaps. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25143045",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 18,
+    "after": 20,
+    "by": "Wang, Liu & Liu, Finite Fields Appl. 2024, Table 6",
+    "note": "optimal: equals the linear-code upper bound 20",
+    "src": "https://arxiv.org/abs/2302.00906"
+   }
+  },
+  {
+   "id": "lcd3-n24-k9",
+   "kind": "linear-code",
+   "family": "euclidean-lcd-gf2-gf3-wave3",
+   "release": "record-lcd-codes-wave3",
+   "commit": "df85e81f61939cb6618e1afd742be1653f977bc8",
+   "target": "[24, 9]_3 Euclidean LCD code over GF(3)",
+   "ours": "[24, 9, 10]_3",
+   "points": [
+    "[24, 9, 10]_3 · A_10 = 216 · Gram rank 9, det(G·G^T) = 2 (Euclidean LCD) · all 19,682 nonzero codewords checked",
+    "maximal-entanglement ternary EAQECC [[24, 9, 10; 15]]_3"
+   ],
+   "compared_with": [
+    {
+     "text": "S. Li, M. Shi and H. Liu, Cryptogr. Commun. 16(4) (2024), arXiv:2206.04936v3, Table 8: d_3(24, 9) = 9–11",
+     "source": "https://arxiv.org/abs/2206.04936",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [24, 9]_3 linear-code bounds 10..11 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=24&k=9",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 10 is one above the published lower bound 9; the LCD interval becomes 10–11 (linear-code upper bound 11); not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(2)/GF(3) definitions, sharing no code with the release) run on the 18 generator-matrix files at commit df85e81 (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Euclidean Gram matrix G·G^T of full rank k (so the code is Euclidean LCD) with det(G·G^T) mod q as in codes/index.json, and all q^k messages enumerated; d, A_d, evenness and the full weight distribution matched codes/index.json for all 18 codes. SHA256SUMS matched (all files OK); Zenodo DOI 10.5281/zenodo.25143045 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all 18 (n, k); arXiv:2302.00906 (Wang, Liu, Liu) source read: Table 6 intervals for all 16 binary (n, k) match the release; arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(24, 9) = 9–11 and d_3(24, 10) = 8–10; E. Karabakla's code_search repository (HEAD 9a61a3c) LCD code pools searched: no code at any of the 18 (q, n, k); arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14] and arXiv:2609.02096 (Lim, An, Kim) starts at n = 51, so neither overlaps. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25143045",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 9,
+    "after": 10,
+    "by": "Li, Shi & Liu, Cryptogr. Commun. 2024, Table 8",
+    "note": "upper bound 11",
+    "src": "https://arxiv.org/abs/2206.04936"
+   }
+  },
+  {
+   "id": "lcd3-n24-k10",
+   "kind": "linear-code",
+   "family": "euclidean-lcd-gf2-gf3-wave3",
+   "release": "record-lcd-codes-wave3",
+   "commit": "df85e81f61939cb6618e1afd742be1653f977bc8",
+   "target": "[24, 10]_3 Euclidean LCD code over GF(3)",
+   "ours": "[24, 10, 9]_3",
+   "points": [
+    "[24, 10, 9]_3 · A_9 = 170 · Gram rank 10, det(G·G^T) = 1 (Euclidean LCD) · all 59,048 nonzero codewords checked",
+    "maximal-entanglement ternary EAQECC [[24, 10, 9; 14]]_3"
+   ],
+   "compared_with": [
+    {
+     "text": "S. Li, M. Shi and H. Liu, Cryptogr. Commun. 16(4) (2024), arXiv:2206.04936v3, Table 8: d_3(24, 10) = 8–10",
+     "source": "https://arxiv.org/abs/2206.04936",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [24, 10]_3 linear-code bounds 9..10 (no LCD condition)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=24&k=10",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 9 is one above the published lower bound 8; the LCD interval becomes 9–10 (linear-code upper bound 10); not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(2)/GF(3) definitions, sharing no code with the release) run on the 18 generator-matrix files at commit df85e81 (= tag v1.0.0), one code at a time: rank(G) = k, no zero columns, the Euclidean Gram matrix G·G^T of full rank k (so the code is Euclidean LCD) with det(G·G^T) mod q as in codes/index.json, and all q^k messages enumerated; d, A_d, evenness and the full weight distribution matched codes/index.json for all 18 codes. SHA256SUMS matched (all files OK); Zenodo DOI 10.5281/zenodo.25143045 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de [n, k]_q lower and upper bounds fetched live for all 18 (n, k); arXiv:2302.00906 (Wang, Liu, Liu) source read: Table 6 intervals for all 16 binary (n, k) match the release; arXiv:2206.04936 (Li, Shi, Liu) source read: Table 8 gives d_3(24, 9) = 9–11 and d_3(24, 10) = 8–10; E. Karabakla's code_search repository (HEAD 9a61a3c) LCD code pools searched: no code at any of the 18 (q, n, k); arXiv:2601.20600 (An, Hong, Kim, Lim) ternary codes are [23, 4, 14], [23, 5, 12], [24, 6, 12], [25, 5, 14] and arXiv:2609.02096 (Lim, An, Kim) starts at n = 51, so neither overlaps. The bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25143045",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 8,
+    "after": 9,
+    "by": "Li, Shi & Liu, Cryptogr. Commun. 2024, Table 8",
+    "note": "upper bound 10",
+    "src": "https://arxiv.org/abs/2206.04936"
    }
   },
   {
