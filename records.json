@@ -724,6 +724,15 @@
       "page": null
     },
     {
+      "id": "linear-codes-gf2-k20-k21",
+      "title": "Binary linear codes over GF(2) of dimension 20 and 21 (206 ≤ n ≤ 228)",
+      "kind": "code",
+      "intro": "Linear [n, k, d]_2 codes over GF(2) with k = 20 and 21, given as explicit k × n generator matrices. The parent [240, 21, 104]_2 is the binary Goppa code Γ(L, (x^16 + x)^6) with support L = GF(2^8) \\ GF(16) (GF(2^8) = GF(2)[w]/(w^8 + w^4 + w^3 + w^2 + 1)) from J. Carrasquillo-López, F. Gómez-Flores, A. Soto and F. L. Piñero, Introducing Three Best Known Goppa Codes, arXiv:2010.07278 (2020); it is doubly-even, already in codetables.de and not claimed. [207, 21, 81]_2, [211, 21, 83]_2 and [227, 21, 93]_2 are obtained from it by puncturing 33, 29 and 13 coordinates (the puncture sets are published); [208, 21, 82]_2, [212, 21, 84]_2 and [228, 21, 94]_2 add an overall parity check to them; [206, 20, 81]_2, [207, 20, 82]_2, [226, 20, 93]_2 and [227, 20, 94]_2 shorten [207, 21, 81]_2, [208, 21, 82]_2, [227, 21, 93]_2 and [228, 21, 94]_2 in one coordinate. The minimum distance d and the number A_d of nonzero minimum-weight codewords were checked exhaustively over all 2^k − 1 nonzero codewords. Compared with the lower bounds in Markus Grassl's codetables.de (entries last modified 2001–2020, built from punctured versions of the same Goppa parent and from a quasi-cyclic [238, 20, 102]_2 code), with arXiv:2010.07278, with A. Seddas, V. Shashkov, M. Viazovska and E. Abbe, arXiv:2609.37056 (2026), with S. Duplichan, arXiv:2612.07889 (2026) and with Yu, Zhu, Chen, Li and Zhang, arXiv:2412.15551 (2024). Each of the 10 codes raises the codetables.de lower bound by one; none is claimed optimal and each stays below the codetables.de upper bound. The release is in releases/182-record-binary-linear-codes-gf2 of the boolean-circuits repository. Length n · dimension k · minimum distance d (higher d is better).",
+      "release": "boolean-circuits",
+      "doi": null,
+      "page": null
+    },
+    {
       "id": "f3-negacyclic",
       "title": "Bilinear multiplication in F_3[x]/(x^6 + 1) (tensor rank)",
       "kind": "tensor",
@@ -20531,6 +20540,386 @@
         "by": "Grassl, codetables.de",
         "note": "upper bound 10",
         "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=35&k=17"
+      }
+    },
+    {
+      "id": "gf2-n207-k21",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k20-k21",
+      "release": "boolean-circuits",
+      "subdir": "releases/182-record-binary-linear-codes-gf2",
+      "commit": "226f66eacf9bfa092fe5354e02835e1fea841bfe",
+      "target": "[207, 21]_2 linear code over GF(2)",
+      "ours": "[207, 21, 81]_2",
+      "points": [
+        "[207, 21, 81]_2 · A_81 = 97 · all 2,097,151 nonzero codewords checked · Goppa [240, 21, 104]_2 parent punctured in 33 coordinates"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [207, 21]_2 bounds 80..90 (entry last modified 2001-01-30)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=207&k=21",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 81 is one above the codetables.de lower bound 80 and below its upper bound 90; not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 10 generator-matrix files in releases/182-record-binary-linear-codes-gf2/codes/ at commit 226f66e (= tag v1.8.0), one code at a time: rank_F2(G) = k and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d and A_d as listed for all 10; the Goppa parent Γ(L, (x^16 + x)^6) over GF(2^8) (primitive polynomial 0x11d, L = GF(2^8) \\ GF(16) in integer order) rebuilt from its parity-check matrix: [240, 21, 104]_2, A_104 = 143,640, all weights ≡ 0 mod 4; deleting the 33, 29 and 13 published coordinates from it gives exactly the row spaces (equal RREF) of the stored [207, 21]_2, [211, 21]_2 and [227, 21]_2 matrices. Code files, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds fetched live on 2026-12-13 for all 10 (n, k) and matched the release README; arXiv:2010.07278, 2609.37056, 2612.07889 and 2412.15551 confirmed to exist (titles checked, contents not re-read by us). The Zenodo DOI 10.5281/zenodo.25163786 in the release README badge was not registered on the check date (Zenodo and doi.org returned 404), so no DOI is recorded. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 80,
+        "after": 81,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 90",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=207&k=21"
+      }
+    },
+    {
+      "id": "gf2-n208-k21",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k20-k21",
+      "release": "boolean-circuits",
+      "subdir": "releases/182-record-binary-linear-codes-gf2",
+      "commit": "226f66eacf9bfa092fe5354e02835e1fea841bfe",
+      "target": "[208, 21]_2 linear code over GF(2)",
+      "ours": "[208, 21, 82]_2",
+      "points": [
+        "[208, 21, 82]_2 · A_82 = 438 · all 2,097,151 nonzero codewords checked · [207, 21, 81]_2 plus an overall parity check (all weights even)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [208, 21]_2 bounds 81..91",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=208&k=21",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 82 is one above the codetables.de lower bound 81 and below its upper bound 91; not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 10 generator-matrix files in releases/182-record-binary-linear-codes-gf2/codes/ at commit 226f66e (= tag v1.8.0), one code at a time: rank_F2(G) = k and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d and A_d as listed for all 10; the Goppa parent Γ(L, (x^16 + x)^6) over GF(2^8) (primitive polynomial 0x11d, L = GF(2^8) \\ GF(16) in integer order) rebuilt from its parity-check matrix: [240, 21, 104]_2, A_104 = 143,640, all weights ≡ 0 mod 4; deleting the 33, 29 and 13 published coordinates from it gives exactly the row spaces (equal RREF) of the stored [207, 21]_2, [211, 21]_2 and [227, 21]_2 matrices. Code files, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds fetched live on 2026-12-13 for all 10 (n, k) and matched the release README; arXiv:2010.07278, 2609.37056, 2612.07889 and 2412.15551 confirmed to exist (titles checked, contents not re-read by us). The Zenodo DOI 10.5281/zenodo.25163786 in the release README badge was not registered on the check date (Zenodo and doi.org returned 404), so no DOI is recorded. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 81,
+        "after": 82,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 91",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=208&k=21"
+      }
+    },
+    {
+      "id": "gf2-n211-k21",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k20-k21",
+      "release": "boolean-circuits",
+      "subdir": "releases/182-record-binary-linear-codes-gf2",
+      "commit": "226f66eacf9bfa092fe5354e02835e1fea841bfe",
+      "target": "[211, 21]_2 linear code over GF(2)",
+      "ours": "[211, 21, 83]_2",
+      "points": [
+        "[211, 21, 83]_2 · A_83 = 64 · all 2,097,151 nonzero codewords checked · Goppa [240, 21, 104]_2 parent punctured in 29 coordinates"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [211, 21]_2 bounds 82..92 (entry last modified 2006-08-31)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=211&k=21",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 83 is one above the codetables.de lower bound 82 and below its upper bound 92; not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 10 generator-matrix files in releases/182-record-binary-linear-codes-gf2/codes/ at commit 226f66e (= tag v1.8.0), one code at a time: rank_F2(G) = k and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d and A_d as listed for all 10; the Goppa parent Γ(L, (x^16 + x)^6) over GF(2^8) (primitive polynomial 0x11d, L = GF(2^8) \\ GF(16) in integer order) rebuilt from its parity-check matrix: [240, 21, 104]_2, A_104 = 143,640, all weights ≡ 0 mod 4; deleting the 33, 29 and 13 published coordinates from it gives exactly the row spaces (equal RREF) of the stored [207, 21]_2, [211, 21]_2 and [227, 21]_2 matrices. Code files, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds fetched live on 2026-12-13 for all 10 (n, k) and matched the release README; arXiv:2010.07278, 2609.37056, 2612.07889 and 2412.15551 confirmed to exist (titles checked, contents not re-read by us). The Zenodo DOI 10.5281/zenodo.25163786 in the release README badge was not registered on the check date (Zenodo and doi.org returned 404), so no DOI is recorded. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 82,
+        "after": 83,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 92",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=211&k=21"
+      }
+    },
+    {
+      "id": "gf2-n212-k21",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k20-k21",
+      "release": "boolean-circuits",
+      "subdir": "releases/182-record-binary-linear-codes-gf2",
+      "commit": "226f66eacf9bfa092fe5354e02835e1fea841bfe",
+      "target": "[212, 21]_2 linear code over GF(2)",
+      "ours": "[212, 21, 84]_2",
+      "points": [
+        "[212, 21, 84]_2 · A_84 = 359 · all 2,097,151 nonzero codewords checked · [211, 21, 83]_2 plus an overall parity check (all weights even)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [212, 21]_2 bounds 83..93",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=212&k=21",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 84 is one above the codetables.de lower bound 83 and below its upper bound 93; not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 10 generator-matrix files in releases/182-record-binary-linear-codes-gf2/codes/ at commit 226f66e (= tag v1.8.0), one code at a time: rank_F2(G) = k and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d and A_d as listed for all 10; the Goppa parent Γ(L, (x^16 + x)^6) over GF(2^8) (primitive polynomial 0x11d, L = GF(2^8) \\ GF(16) in integer order) rebuilt from its parity-check matrix: [240, 21, 104]_2, A_104 = 143,640, all weights ≡ 0 mod 4; deleting the 33, 29 and 13 published coordinates from it gives exactly the row spaces (equal RREF) of the stored [207, 21]_2, [211, 21]_2 and [227, 21]_2 matrices. Code files, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds fetched live on 2026-12-13 for all 10 (n, k) and matched the release README; arXiv:2010.07278, 2609.37056, 2612.07889 and 2412.15551 confirmed to exist (titles checked, contents not re-read by us). The Zenodo DOI 10.5281/zenodo.25163786 in the release README badge was not registered on the check date (Zenodo and doi.org returned 404), so no DOI is recorded. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 83,
+        "after": 84,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 93",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=212&k=21"
+      }
+    },
+    {
+      "id": "gf2-n227-k21",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k20-k21",
+      "release": "boolean-circuits",
+      "subdir": "releases/182-record-binary-linear-codes-gf2",
+      "commit": "226f66eacf9bfa092fe5354e02835e1fea841bfe",
+      "target": "[227, 21]_2 linear code over GF(2)",
+      "ours": "[227, 21, 93]_2",
+      "points": [
+        "[227, 21, 93]_2 · A_93 = 334 · all 2,097,151 nonzero codewords checked · Goppa [240, 21, 104]_2 parent punctured in 13 coordinates"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [227, 21]_2 bounds 92..100 (entry last modified 2020-10-18)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=227&k=21",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 93 is one above the codetables.de lower bound 92 and below its upper bound 100; not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 10 generator-matrix files in releases/182-record-binary-linear-codes-gf2/codes/ at commit 226f66e (= tag v1.8.0), one code at a time: rank_F2(G) = k and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d and A_d as listed for all 10; the Goppa parent Γ(L, (x^16 + x)^6) over GF(2^8) (primitive polynomial 0x11d, L = GF(2^8) \\ GF(16) in integer order) rebuilt from its parity-check matrix: [240, 21, 104]_2, A_104 = 143,640, all weights ≡ 0 mod 4; deleting the 33, 29 and 13 published coordinates from it gives exactly the row spaces (equal RREF) of the stored [207, 21]_2, [211, 21]_2 and [227, 21]_2 matrices. Code files, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds fetched live on 2026-12-13 for all 10 (n, k) and matched the release README; arXiv:2010.07278, 2609.37056, 2612.07889 and 2412.15551 confirmed to exist (titles checked, contents not re-read by us). The Zenodo DOI 10.5281/zenodo.25163786 in the release README badge was not registered on the check date (Zenodo and doi.org returned 404), so no DOI is recorded. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 92,
+        "after": 93,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 100",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=227&k=21"
+      }
+    },
+    {
+      "id": "gf2-n228-k21",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k20-k21",
+      "release": "boolean-circuits",
+      "subdir": "releases/182-record-binary-linear-codes-gf2",
+      "commit": "226f66eacf9bfa092fe5354e02835e1fea841bfe",
+      "target": "[228, 21]_2 linear code over GF(2)",
+      "ours": "[228, 21, 94]_2",
+      "points": [
+        "[228, 21, 94]_2 · A_94 = 1,926 · all 2,097,151 nonzero codewords checked · [227, 21, 93]_2 plus an overall parity check (all weights even)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [228, 21]_2 bounds 93..100",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=228&k=21",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 94 is one above the codetables.de lower bound 93 and below its upper bound 100; not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 10 generator-matrix files in releases/182-record-binary-linear-codes-gf2/codes/ at commit 226f66e (= tag v1.8.0), one code at a time: rank_F2(G) = k and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d and A_d as listed for all 10; the Goppa parent Γ(L, (x^16 + x)^6) over GF(2^8) (primitive polynomial 0x11d, L = GF(2^8) \\ GF(16) in integer order) rebuilt from its parity-check matrix: [240, 21, 104]_2, A_104 = 143,640, all weights ≡ 0 mod 4; deleting the 33, 29 and 13 published coordinates from it gives exactly the row spaces (equal RREF) of the stored [207, 21]_2, [211, 21]_2 and [227, 21]_2 matrices. Code files, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds fetched live on 2026-12-13 for all 10 (n, k) and matched the release README; arXiv:2010.07278, 2609.37056, 2612.07889 and 2412.15551 confirmed to exist (titles checked, contents not re-read by us). The Zenodo DOI 10.5281/zenodo.25163786 in the release README badge was not registered on the check date (Zenodo and doi.org returned 404), so no DOI is recorded. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 93,
+        "after": 94,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 100",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=228&k=21"
+      }
+    },
+    {
+      "id": "gf2-n206-k20",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k20-k21",
+      "release": "boolean-circuits",
+      "subdir": "releases/182-record-binary-linear-codes-gf2",
+      "commit": "226f66eacf9bfa092fe5354e02835e1fea841bfe",
+      "target": "[206, 20]_2 linear code over GF(2)",
+      "ours": "[206, 20, 81]_2",
+      "points": [
+        "[206, 20, 81]_2 · A_81 = 60 · all 1,048,575 nonzero codewords checked · [207, 21, 81]_2 shortened in coordinate 0"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [206, 20]_2 bounds 80..90 (entry last modified 2001-01-30)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=206&k=20",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 81 is one above the codetables.de lower bound 80 and below its upper bound 90; not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 10 generator-matrix files in releases/182-record-binary-linear-codes-gf2/codes/ at commit 226f66e (= tag v1.8.0), one code at a time: rank_F2(G) = k and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d and A_d as listed for all 10; the Goppa parent Γ(L, (x^16 + x)^6) over GF(2^8) (primitive polynomial 0x11d, L = GF(2^8) \\ GF(16) in integer order) rebuilt from its parity-check matrix: [240, 21, 104]_2, A_104 = 143,640, all weights ≡ 0 mod 4; deleting the 33, 29 and 13 published coordinates from it gives exactly the row spaces (equal RREF) of the stored [207, 21]_2, [211, 21]_2 and [227, 21]_2 matrices. Code files, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds fetched live on 2026-12-13 for all 10 (n, k) and matched the release README; arXiv:2010.07278, 2609.37056, 2612.07889 and 2412.15551 confirmed to exist (titles checked, contents not re-read by us). The Zenodo DOI 10.5281/zenodo.25163786 in the release README badge was not registered on the check date (Zenodo and doi.org returned 404), so no DOI is recorded. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 80,
+        "after": 81,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 90",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=206&k=20"
+      }
+    },
+    {
+      "id": "gf2-n207-k20",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k20-k21",
+      "release": "boolean-circuits",
+      "subdir": "releases/182-record-binary-linear-codes-gf2",
+      "commit": "226f66eacf9bfa092fe5354e02835e1fea841bfe",
+      "target": "[207, 20]_2 linear code over GF(2)",
+      "ours": "[207, 20, 82]_2",
+      "points": [
+        "[207, 20, 82]_2 · A_82 = 273 · all 1,048,575 nonzero codewords checked · [208, 21, 82]_2 shortened in coordinate 0 (all weights even)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [207, 20]_2 bounds 81..91",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=207&k=20",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 82 is one above the codetables.de lower bound 81 and below its upper bound 91; not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 10 generator-matrix files in releases/182-record-binary-linear-codes-gf2/codes/ at commit 226f66e (= tag v1.8.0), one code at a time: rank_F2(G) = k and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d and A_d as listed for all 10; the Goppa parent Γ(L, (x^16 + x)^6) over GF(2^8) (primitive polynomial 0x11d, L = GF(2^8) \\ GF(16) in integer order) rebuilt from its parity-check matrix: [240, 21, 104]_2, A_104 = 143,640, all weights ≡ 0 mod 4; deleting the 33, 29 and 13 published coordinates from it gives exactly the row spaces (equal RREF) of the stored [207, 21]_2, [211, 21]_2 and [227, 21]_2 matrices. Code files, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds fetched live on 2026-12-13 for all 10 (n, k) and matched the release README; arXiv:2010.07278, 2609.37056, 2612.07889 and 2412.15551 confirmed to exist (titles checked, contents not re-read by us). The Zenodo DOI 10.5281/zenodo.25163786 in the release README badge was not registered on the check date (Zenodo and doi.org returned 404), so no DOI is recorded. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 81,
+        "after": 82,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 91",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=207&k=20"
+      }
+    },
+    {
+      "id": "gf2-n226-k20",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k20-k21",
+      "release": "boolean-circuits",
+      "subdir": "releases/182-record-binary-linear-codes-gf2",
+      "commit": "226f66eacf9bfa092fe5354e02835e1fea841bfe",
+      "target": "[226, 20]_2 linear code over GF(2)",
+      "ours": "[226, 20, 93]_2",
+      "points": [
+        "[226, 20, 93]_2 · A_93 = 211 · all 1,048,575 nonzero codewords checked · [227, 21, 93]_2 shortened in coordinate 0"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [226, 20]_2 bounds 92..100 (entry last modified 2019-04-09)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=226&k=20",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 93 is one above the codetables.de lower bound 92 and below its upper bound 100; not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 10 generator-matrix files in releases/182-record-binary-linear-codes-gf2/codes/ at commit 226f66e (= tag v1.8.0), one code at a time: rank_F2(G) = k and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d and A_d as listed for all 10; the Goppa parent Γ(L, (x^16 + x)^6) over GF(2^8) (primitive polynomial 0x11d, L = GF(2^8) \\ GF(16) in integer order) rebuilt from its parity-check matrix: [240, 21, 104]_2, A_104 = 143,640, all weights ≡ 0 mod 4; deleting the 33, 29 and 13 published coordinates from it gives exactly the row spaces (equal RREF) of the stored [207, 21]_2, [211, 21]_2 and [227, 21]_2 matrices. Code files, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds fetched live on 2026-12-13 for all 10 (n, k) and matched the release README; arXiv:2010.07278, 2609.37056, 2612.07889 and 2412.15551 confirmed to exist (titles checked, contents not re-read by us). The Zenodo DOI 10.5281/zenodo.25163786 in the release README badge was not registered on the check date (Zenodo and doi.org returned 404), so no DOI is recorded. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 92,
+        "after": 93,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 100",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=226&k=20"
+      }
+    },
+    {
+      "id": "gf2-n227-k20",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k20-k21",
+      "release": "boolean-circuits",
+      "subdir": "releases/182-record-binary-linear-codes-gf2",
+      "commit": "226f66eacf9bfa092fe5354e02835e1fea841bfe",
+      "target": "[227, 20]_2 linear code over GF(2)",
+      "ours": "[227, 20, 94]_2",
+      "points": [
+        "[227, 20, 94]_2 · A_94 = 1,141 · all 1,048,575 nonzero codewords checked · [228, 21, 94]_2 shortened in coordinate 0 (all weights even)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [227, 20]_2 bounds 93..100 (entry last modified 2019-04-09)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=227&k=20",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 94 is one above the codetables.de lower bound 93 and below its upper bound 100; not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 10 generator-matrix files in releases/182-record-binary-linear-codes-gf2/codes/ at commit 226f66e (= tag v1.8.0), one code at a time: rank_F2(G) = k and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d and A_d as listed for all 10; the Goppa parent Γ(L, (x^16 + x)^6) over GF(2^8) (primitive polynomial 0x11d, L = GF(2^8) \\ GF(16) in integer order) rebuilt from its parity-check matrix: [240, 21, 104]_2, A_104 = 143,640, all weights ≡ 0 mod 4; deleting the 33, 29 and 13 published coordinates from it gives exactly the row spaces (equal RREF) of the stored [207, 21]_2, [211, 21]_2 and [227, 21]_2 matrices. Code files, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds fetched live on 2026-12-13 for all 10 (n, k) and matched the release README; arXiv:2010.07278, 2609.37056, 2612.07889 and 2412.15551 confirmed to exist (titles checked, contents not re-read by us). The Zenodo DOI 10.5281/zenodo.25163786 in the release README badge was not registered on the check date (Zenodo and doi.org returned 404), so no DOI is recorded. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 93,
+        "after": 94,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 100",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=227&k=20"
       }
     },
     {
