@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**54 verified release(s) published.**
+**55 verified release(s) published.**
 
+- **[`193` — New Record Quinary Quantum Stabilizer Codes over GF(25) (Lengths 19-37, Wave 2)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.9.0)** · `2026-12-13T23:51:58Z` — DOI [`10.5281/zenodo.25169467`](https://doi.org/10.5281/zenodo.25169467) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/193-record-quinary-quantum-gf25-hso-wave2/SHA256SUMS.ots)
+  - 29 new live codetables.de (q=5) quantum stabilizer code records (16 explicit pure GF(25) HSO codes + 13 single-step corollaries)
+  - Prior best beaten: Strongest comparable prior results are the live lower bounds in M. Grassl's quantum code tables (https://www.codetables.de/QECC/, q=5 over GF(25), footer 'Last change: 10.06.2024'), fetched for all 29… ([codetables.de](https://www.codetables.de/QECC/QECC.php?q=25&n=30&k=2), [arXiv:2210.08716](https://arxiv.org/abs/2210.08716), [arXiv:2210.08716](https://ar5iv.labs.arxiv.org/html/2210.08716))
 - **[`192` — New Record Octonary Quantum Stabilizer Codes over GF(64) (Lengths 20-31)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.8.0)** · `2026-12-13T23:21:40Z` — DOI [`10.5281/zenodo.25169007`](https://doi.org/10.5281/zenodo.25169007) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/192-record-octonary-quantum-gf64-hso-wave2/SHA256SUMS.ots)
   - 13 live codetables.de (q=8) improvements (8 explicit pure HSO codes + 5 lengthening corollaries; 20,494,185 subsets zero-symmetry verified)
   - Prior best beaten: Markus Grassl's codetables.de quantum tables for q=8 (GF(64), footer "Last change: 10.06.2024"), fetched live for 8 of the 13 cells: [[21,5]] 7-9, [[21,1]] 9-11, [[30,8]] 9-12, [[26,10]] 7-9, [[22,2]]… ([codetables.de](https://www.codetables.de/QECC/QECC.php?q=64&n=21&k=5), [codetables.de](https://www.codetables.de/QECC/QECC.php?q=64&n=21&k=1), [codetables.de](https://www.codetables.de/QECC/QECC.php?q=64&n=30&k=8))

@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**129 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 23:42 UTC`).
+**130 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 23:52 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -110,6 +110,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `193` | `2026-12-13 23:51:58 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.9.0) | [`10.5281/zenodo.25169467`](https://doi.org/10.5281/zenodo.25169467) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/193-record-quinary-quantum-gf25-hso-wave2/SHA256SUMS.ots) | 29 new live codetables.de (q=5) quantum stabilizer code records (16 explicit pure GF(25) HSO codes + 13 single-step corollaries) |
 | `192` | `2026-12-13 23:21:40 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.8.0) | [`10.5281/zenodo.25169007`](https://doi.org/10.5281/zenodo.25169007) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/192-record-octonary-quantum-gf64-hso-wave2/SHA256SUMS.ots) | 13 live codetables.de (q=8) improvements (8 explicit pure HSO codes + 5 lengthening corollaries; 20,494,185 subsets zero-symmetry verified) |
 | `191` | `2026-12-13 22:46:00 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.7.0) | [`10.5281/zenodo.25168343`](https://doi.org/10.5281/zenodo.25168343) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/191-record-binary-linear-codes-gf2-wave3/SHA256SUMS.ots) | 11 new live codetables.de binary GF(2) records (+2 on [245,22,98]_2; +1 on [227,17,97], [228,17,98], [228,18,97], [229,18,98], [244,22,97], [246,… |
 | `189` | `2026-12-13 22:28:41 UTC` | [**`finite-geometry-records`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.3.0) | [`10.5281/zenodo.25168102`](https://doi.org/10.5281/zenodo.25168102) | [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/189-record-m4-pg7-5general-sets-d6-codes/SHA256SUMS.ots) | PG(7,7): n=57 (+7 vs 50, 2 UB closures); PG(7,8): n=72 (+8 vs 64, 5 UB closures); PG(7,9): n=89 (+6 vs 83, 6 UB closures); 21 live codetables.de … |
