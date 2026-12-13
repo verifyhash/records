@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**45 verified release(s) published.**
+**46 verified release(s) published.**
 
+- **[`185` — New Record Constant-Weight Binary Code: A(28, 8, 11) >= 3879](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.2.0)** · `2026-12-13T19:47:37Z` — DOI [`10.5281/zenodo.25165278`](https://doi.org/10.5281/zenodo.25165278) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/185-record-constant-weight-code-a28-8-11-3879/SHA256SUMS.ots)
+  - A(28, 8, 11) >= 3879 (+37 over Brouwer live table 3842; 44 orbits under |G|=192; exact min_d=8)
+  - Prior best beaten: A(28,8,11) >= 3842, Thibaud Francony (email 2026-12-07), listed in A. E. Brouwer's table https://www.win.tue.nl/~aeb/codes/Andw.html, which supersedes the older group code bound of 2688. The upper bou… ([win.tue.nl](https://www.win.tue.nl/~aeb/codes/Andw.html), [arXiv:2603.00174](https://arxiv.org/abs/2603.00174), [arXiv:2610.24025](https://arxiv.org/abs/2610.24025))
 - **[`183` — Twenty-Nine New Best-Known Binary Linear Codes over GF(2) (k = 19, 20, 21; n = 203..231)](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.9.0)** · `2026-12-13T18:48:42Z` — DOI [`10.5281/zenodo.25163860`](https://doi.org/10.5281/zenodo.25163860) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/183-record-binary-linear-codes-gf2-k19-21/SHA256SUMS.ots)
   - 29 new live codetables.de GF(2) linear code records across k=19..21, n=203..231 (up to +2 gain on [212,19,86]_2), 100% exhaustively verified over all 2^k-1 codewords
   - Prior best beaten: Live codetables.de lower bounds on 2026-12-13. Samples I fetched: [212,19] is 84–94 (quasi-cyclic subcode), [203,21] is 78–88 (permutation code), and [231,21] is 95–102 (the Goppa code of arXiv:2010.0… ([arXiv:2010.07278](https://arxiv.org/abs/2010.07278), [arXiv:2609.37056](https://arxiv.org/pdf/2609.37056), [arXiv:2612.07889](https://arxiv.org/html/2612.07889))

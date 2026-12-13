@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**120 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 19:41 UTC`).
+**121 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 19:51 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -25,6 +25,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `185` | `2026-12-13 19:47:37 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.2.0) | [`10.5281/zenodo.25165278`](https://doi.org/10.5281/zenodo.25165278) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/185-record-constant-weight-code-a28-8-11-3879/SHA256SUMS.ots) | A(28, 8, 11) >= 3879 (+37 over Brouwer live table 3842; 44 orbits under \|G\|=192; exact min_d=8) |
 | `151` | `2026-12-13 08:51:47 UTC` | [**`record-lcd-codes-wave4`**](https://github.com/verifyhash/record-lcd-codes-wave4/releases/tag/v1.0.0) | [`10.5281/zenodo.25148962`](https://doi.org/10.5281/zenodo.25148962) | [`#979958`](https://github.com/verifyhash/record-lcd-codes-wave4/raw/main/SHA256SUMS.ots) | 10 binary GF(2) Euclidean LCD records (44 <= n <= 50, 11 <= k <= 17): two +2 leaps ([50,16,16]_2 even, [50,15,16]_2), four BKLC matches, eight +1… |
 | `150` | `2026-12-13 08:48:01 UTC` | [**`record-hso-crss-high-distance-d9-d12`**](https://github.com/verifyhash/record-hso-crss-high-distance-d9-d12/releases/tag/v1.0.0) | [`10.5281/zenodo.25148829`](https://doi.org/10.5281/zenodo.25148829) | [`#979958`](https://github.com/verifyhash/record-hso-crss-high-distance-d9-d12/raw/main/SHA256SUMS.ots) | HSO [56,22]_4 (d_perp=11 -> [[56,12,11]]_2, isolated + 2 lengthenings) & HSO [99,22]_4 (d_perp=9 -> [[99,55,9]]_2): 4 open codetables.de + Girard… |
 | `146` | `2026-12-13 07:31:46 UTC` | [**`record-hermitian-self-orthogonal-codes-wave3`**](https://github.com/verifyhash/record-hermitian-self-orthogonal-codes-wave3/releases/tag/v1.0.0) | [`10.5281/zenodo.25146928`](https://doi.org/10.5281/zenodo.25146928) | [`#979946`](https://github.com/verifyhash/record-hermitian-self-orthogonal-codes-wave3/raw/main/SHA256SUMS.ots) | 6 primary live codetables.de CRSS improvements (+3 net-new pure-subcode corollaries = 9 open bounds improved): [[52,30,6]]_2, [[56,30,7]]_2, [[75… |
