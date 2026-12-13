@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**37 verified release(s) published.**
+**38 verified release(s) published.**
 
+- **[`174` — New Binary Linear Covering Codes of Radius 4 and 3-Saturating Sets in PG(r - 1, 2)](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.2.0)** · `2026-12-13T15:05:28Z` — DOI [`10.5281/zenodo.25157958`](https://doi.org/10.5281/zenodo.25157958) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/174-record-binary-covering-codes-radius4/SHA256SUMS.ots)
+  - l_2(31, 4) <= 670 (-20 vs DMP 2025/2026 690, -31 vs DDL 1994 701); l_2(27, 4) <= 334; p(H_OK2, 2) = 16
+  - Prior best beaten: l2(31,4) <= 690, from Davydov, Marcugini, Pambianco, arXiv:2511.02542 (2025) / IEEE Trans. Inform. Theory 2026, Theorem 9.2. They built it with Construction QM_4^4 (m=5) from C_OK2, treated as a [19,8… ([arXiv:2511.02542](https://arxiv.org/abs/2511.02542), [arXiv:2511.02542v1](https://arxiv.org/html/2511.02542v1), [arXiv:2609.16078](https://arxiv.org/abs/2609.16078))
 - **[`173` — Explicit 5-General Sets in PG(8, 7), PG(8, 8), and PG(8, 9): New Distance-6 Linear Codes and Strength-5 Orthogonal Arrays](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.2.0)** · `2026-12-13T14:26:38Z` — DOI [`10.5281/zenodo.25157037`](https://doi.org/10.5281/zenodo.25157037) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/173-record-m4-pg8-5general-sets-d6-codes/SHA256SUMS.ots)
   - m_4(8,7)>=75 ([75,66,6]_7, +8 vs 67); m_4(8,8)>=80 ([80,71,6]_8, +7 vs 73); m_4(8,9)>=93 ([93,84,6]_9, +4 vs 89); 19 codetables.de entries improved
   - Prior best beaten: Grassl codetables.de (accessed 2026-12-13): the longest known codes with redundancy 9 and d=6 are [67,58,6]_7 (Gra, 2006-12-22), [73,64,6]_8 (DaH cyclic code, 2007-07-31) and [89,80,6]_9 (Gra, 2006-05… ([codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=7&n=67&k=58), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=7&n=68&k=59), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=7&n=75&k=66))

@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**112 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 15:00 UTC`).
+**113 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 15:07 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -109,6 +109,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `174` | `2026-12-13 15:05:28 UTC` | [**`finite-geometry-records`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.2.0) | [`10.5281/zenodo.25157958`](https://doi.org/10.5281/zenodo.25157958) | [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/174-record-binary-covering-codes-radius4/SHA256SUMS.ots) | l_2(31, 4) <= 670 (-20 vs DMP 2025/2026 690, -31 vs DDL 1994 701); l_2(27, 4) <= 334; p(H_OK2, 2) = 16 |
 | `173` | `2026-12-13 14:26:38 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.2.0) | [`10.5281/zenodo.25157037`](https://doi.org/10.5281/zenodo.25157037) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/173-record-m4-pg8-5general-sets-d6-codes/SHA256SUMS.ots) | m_4(8,7)>=75 ([75,66,6]_7, +8 vs 67); m_4(8,8)>=80 ([80,71,6]_8, +7 vs 73); m_4(8,9)>=93 ([93,84,6]_9, +4 vs 89); 19 codetables.de entries improv… |
 | `172` | `2026-12-13 14:08:23 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.2.0) | [`10.5281/zenodo.25156653`](https://doi.org/10.5281/zenodo.25156653) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/172-record-covering-arrays-can-wave4/SHA256SUMS.ots) | 12 new quinary CAN(t, k, 5) upper bounds: CAN(4, k, 5) (k=28, 29, 46..52) reduced by 20..100 rows vs. live ca-tools and Colbourn (597..1,317 vs. … |
 | `171` | `2026-12-13 13:40:44 UTC` | [**`finite-geometry-records`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.1.0) | [`10.5281/zenodo.25155986`](https://doi.org/10.5281/zenodo.25155986) | [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/171-record-binary-covering-codes-radius3/SHA256SUMS.ots) | l_2(12,3)<=36 (-1 vs 37), l_2(13,3)<=50 (-2 vs 52), l_2(24,3)<=591 (-27 vs 618), l_2(27,3)<=1183 (-32 vs 1215) |
