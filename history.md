@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**30 verified release(s) published.**
+**31 verified release(s) published.**
 
+- **[`167` — Explicit Complete 4-General Sets in PG(6, 7), PG(6, 8), and PG(6, 9): New Distance-5 Linear Codes and Strength-4 Orthogonal Arrays](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.0.0)** · `2026-12-13T12:57:52Z` — DOI [`10.5281/zenodo.25154894`](https://doi.org/10.5281/zenodo.25154894) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/167-record-m3-pg6-4general-sets-d5-codes/SHA256SUMS.ots)
+  - m_3(6,7)>=76 ([76,69,5]_7, +6 vs 70); m_3(6,8)>=88 ([88,81,5]_8, +7 vs 81); m_3(6,9)>=105 ([105,98,5]_9, +9 vs 96); 22 codetables.de entries improved
+  - Prior best beaten: The best prior results are the live codetables.de lower bounds for d=5 at redundancy 7. For F_7 the best was [70,63,5]_7 (Edel, 'Ed', modified 2008-01-21). For F_8 it was [81,74,5]_8 (Grassl, 'Gra', 2… ([codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=7&n=70&k=63), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=8&n=81&k=74), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=9&n=96&k=89))
 - **[`164` — NIST FN-DSA (Falcon, q=12289) Pure-{AND,XOR} Masked Boolean Circuits](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.0.0)** · `2026-12-13T11:38:42Z` — DOI [`10.5281/zenodo.25152629`](https://doi.org/10.5281/zenodo.25152629) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/164-pqc-falcon-q12289-masked-circuits/SHA256SUMS.ots)
   - 22 pure-{AND,XOR} circuits (0 XNOR, 0 NOT): modmul 418 AND / AD=16, modadd 29 AND / AD=5, modsub 27 AND / AD=5, modred28 56 AND / AD=10, NTT CT 473 AND / AD=21, NTT GS 476 AND / AD=22, 72-bit BaseSampler 375 AND / AD=7
   - Prior best beaten: C. Abou Haidar & C. Hoffmann, 'Knuth–Yao masked (Gaussian) sampling', IACR ePrint 2026/2287 (TCHES 2027): masked KY evaluation using L-2 masked AND gadgets, L = total Hamming weight of the probability… ([ePrint 2026/2287](https://eprint.iacr.org/2026/2287), [ia.cr](https://ia.cr/2019/267), [ePrint 2026/988](https://eprint.iacr.org/2026/988))
