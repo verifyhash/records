@@ -623,6 +623,15 @@
    "page": null
   },
   {
+   "id": "truncated-cyclic-wave2",
+   "title": "Bilinear multiplication in truncated, cyclic, negacyclic and jet algebras over F_2, F_3 and F_5, second release (tensor rank)",
+   "kind": "tensor",
+   "intro": "Explicit bilinear multiplication algorithms (U, V, W tensors) for 31 algebras: truncated multiplication T_12 to T_24 = F_2[x]/(x^n) and cyclic C_16 over F_2 (CRT–boundary-jet construction, extending the T_11 rank-35 tensor of the first release), primary jet rings F_{q^m}[t]/(t^e) ≅ F_q[x]/(p(x)^e) over F_3 and F_5 (Riemann–Roch evaluation on elliptic and genus-2 hyperelliptic curves and quadratic towers, symmetric U = V except F_9[t]/(t^2)), and cyclic and negacyclic algebras C_12^−, C_15^±, C_24^± over F_3 and C_30^± over F_5 that split into them by CRT. The rank-8 tensor for F_9[t]/(t^2) is one below the full-product bound R(P_4) = 9 over F_3 (Kaminski 1989, as listed in C. Wang, arXiv:2603.07280v11, Aug 2026, Table 4), which also bounds this quotient algebra. No published per-instance bound was found for the other algebras (Wang's tables stop at T_11 over F_2 and N = 9 or 10 over F_3; the Cenk & Özbudak 2011 bounds for n ≥ 12 could not be read), so they are first published. None is claimed optimal. Rank = number of bilinear products (lower is better).",
+   "release": "bilinear-rank-truncated-cyclic-wave2",
+   "doi": "10.5281/zenodo.25143748",
+   "page": null
+  },
+  {
    "id": "complete-caps-pg3-pg4",
    "title": "Smallest complete caps in PG(3, q) and PG(4, q) (upper bounds on t_2(N, q))",
    "kind": "geometry",
@@ -16669,6 +16678,148 @@
    "doi": "10.5281/zenodo.25141447"
   },
   {
+   "id": "f2-truncated-t12-t24",
+   "kind": "bilinear-rank",
+   "family": "truncated-cyclic-wave2",
+   "release": "bilinear-rank-truncated-cyclic-wave2",
+   "commit": "ad8f33a89691987afc77395c4d95710239264566",
+   "target": "Bilinear rank of truncated multiplication T_n = F_2[x]/(x^n) over F_2 for n = 12..24, and of cyclic convolution C_16 = F_2[x]/(x^16 − 1)",
+   "ours": "ranks 39, 44, 48, 53, 57, 62, 66, 72, 77, 81, 87, 92, 96 (T_12..T_24); C_16: 57",
+   "points": [
+    "T_12..T_16: ranks 39, 44, 48, 53, 57 (nnz(W) 172, 228, 249, 332, 355)",
+    "T_17..T_20: ranks 62, 66, 72, 77; T_21..T_24: ranks 81, 87, 92, 96 · none symmetric",
+    "Construction: the CRT–boundary-jet method of the T_11 rank-35 release, each rank one below the release's own unmerged CRT count (40, 45, …, 97)",
+    "C_16 = F_2[x]/(x^16 − 1) = F_2[x]/((x + 1)^16) ≅ T_16 via x ↦ x + 1: rank 57, nnz 437/483/462",
+    "All d^2 basis pairs checked for each tensor (proves all 2^(2n) input pairs)"
+   ],
+   "compared_with": [
+    {
+     "text": "C. Wang, arXiv:2603.07280v11 (29 Aug 2026), Table 6, truncated product over F_2: rows stop at N = 11 (upper bound 36 [Cenk & Özbudak 2011]); Table 5, cyclic convolution over F_2: rows stop at N = 10; no bound listed for N = 12..24 or C_16",
+     "source": "https://arxiv.org/abs/2603.07280v11",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "M. Cenk, F. Özbudak, 'Multiplication of polynomials modulo x^n', Theoretical Computer Science 412(29):3451–3462, 2011: gives general recursive upper bounds for F_2[x]/(x^n); the values for n ≥ 12 could not be read (no open full text) and were not compared",
+     "source": "https://doi.org/10.1016/j.tcs.2011.02.031",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "no per-instance published bound for T_12..T_24 or C_16 over F_2 was found; Cenk & Özbudak 2011 bounds for n ≥ 12 were not readable and are not compared, so this is first published, not a claimed improvement. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the algebra definitions, sharing no code with the release) run on all 31 tensor files at commit ad8f33a (= annotated tag v1.0.0), one at a time: SHA256SUMS matched (all 37 files OK) and every file matched its tensors/index.json SHA-256; each modulus checked against its stated algebra (x^n and x^16 − 1 over F_2; (x^2 + 1)^2, (x^3 + 2x + 1)^2, (x^3 + 2x + 1)^3, (x^4 + x + 2)^2, (x^5 + 2x + 1)^2, (x^4 + x^3 + x^2 + x + 1)^3, x^12 + 1, x^15 ∓ 1, x^24 ∓ 1 over F_3; (x^2 − 2)^6, (x^3 + 3x + 3)^4, (x^3 + 3x + 3)^5, (x^4 + 2)^3, x^30 ∓ 1 over F_5), with each base polynomial checked irreducible; for each tensor the contraction sum_r u_r,i v_r,j w_r,k mod q was compared with the reference product e_i · e_j mod M(x) over all d^2 basis pairs, which proves all q^(2d) input pairs by bilinearity, plus 100 random pairs each; ranks (39, 44, 48, 53, 57, 62, 66, 72, 77, 81, 87, 92, 96, 57; 8, 15, 21, 26, 29, 36, 28, 41, 41, 52, 72; 32, 32, 32, 41, 70, 70), U = V and nnz(U)/nnz(V)/nnz(W) recomputed and matched to tensors/index.json; no zero term; a one-entry mutation of W in the last term was caught for every tensor; Zenodo DOI 10.5281/zenodo.25143748 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); arXiv:2603.07280v11 source read: Table 6 (truncated: F_2 rows stop at N = 11, F_3 at N = 10), Table 4 (full product F_3, N = 4: lower and upper bound 9 [Kaminski 1989]), Tables 5 and 7 (cyclic and negacyclic over F_3 stop at N = 9; no F_5 tables). The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25143748",
+   "headline": null
+  },
+  {
+   "id": "f3-f9-t2-rank8",
+   "kind": "bilinear-rank",
+   "family": "truncated-cyclic-wave2",
+   "release": "bilinear-rank-truncated-cyclic-wave2",
+   "commit": "ad8f33a89691987afc77395c4d95710239264566",
+   "target": "Bilinear rank over F_3 of the jet ring F_9[t]/(t^2) ≅ F_3[x]/((x^2 + 1)^2) (4 + 4 in → 4)",
+   "ours": "rank 8",
+   "points": [
+    "F_9[t]/(t^2) ≅ F_3[x]/((x^2 + 1)^2): rank 8 (not symmetric), nnz(U)/nnz(V)/nnz(W) = 22/24/23 · all 64 tensor entries checked (proves all 3^8 input pairs)",
+    "Alder–Strassen lower bound 2 · 4 − 1 = 7; composed bound R_F9(T_2) · R_F3(F_9) = 3 · 3 = 9"
+   ],
+   "compared_with": [
+    {
+     "text": "C. Wang, arXiv:2603.07280v11 (29 Aug 2026), Table 4, full product over F_3, N = 4: R(P_4) = 9 (lower and upper bound 9 [Kaminski 1989]); multiplication modulo any degree-4 polynomial is a quotient of P_4, so 9 bounds this jet ring",
+     "source": "https://arxiv.org/abs/2603.07280v11",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "no bound specific to this algebra was found; the rank is compared with the full-product bound that applies to it, as for the F_8[t]/(t^2) record. The minimal-algorithm classification for G[u]/<Q^l> (Averbuch, Galil & Winograd, TCS 1991) was not read. Interval [7, 8]. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the algebra definitions, sharing no code with the release) run on all 31 tensor files at commit ad8f33a (= annotated tag v1.0.0), one at a time: SHA256SUMS matched (all 37 files OK) and every file matched its tensors/index.json SHA-256; each modulus checked against its stated algebra (x^n and x^16 − 1 over F_2; (x^2 + 1)^2, (x^3 + 2x + 1)^2, (x^3 + 2x + 1)^3, (x^4 + x + 2)^2, (x^5 + 2x + 1)^2, (x^4 + x^3 + x^2 + x + 1)^3, x^12 + 1, x^15 ∓ 1, x^24 ∓ 1 over F_3; (x^2 − 2)^6, (x^3 + 3x + 3)^4, (x^3 + 3x + 3)^5, (x^4 + 2)^3, x^30 ∓ 1 over F_5), with each base polynomial checked irreducible; for each tensor the contraction sum_r u_r,i v_r,j w_r,k mod q was compared with the reference product e_i · e_j mod M(x) over all d^2 basis pairs, which proves all q^(2d) input pairs by bilinearity, plus 100 random pairs each; ranks (39, 44, 48, 53, 57, 62, 66, 72, 77, 81, 87, 92, 96, 57; 8, 15, 21, 26, 29, 36, 28, 41, 41, 52, 72; 32, 32, 32, 41, 70, 70), U = V and nnz(U)/nnz(V)/nnz(W) recomputed and matched to tensors/index.json; no zero term; a one-entry mutation of W in the last term was caught for every tensor; Zenodo DOI 10.5281/zenodo.25143748 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); arXiv:2603.07280v11 source read: Table 6 (truncated: F_2 rows stop at N = 11, F_3 at N = 10), Table 4 (full product F_3, N = 4: lower and upper bound 9 [Kaminski 1989]), Tables 5 and 7 (cyclic and negacyclic over F_3 stop at N = 9; no F_5 tables). The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25143748",
+   "headline": {
+    "metric": "bilinear products",
+    "higher": false,
+    "before": 9,
+    "after": 8,
+    "by": "Kaminski 1989, R(P_4) = 9 over F_3 (per Wang, arXiv:2603.07280v11, Table 4)",
+    "note": "lower bound 7 (Alder–Strassen)",
+    "src": "https://arxiv.org/abs/2603.07280v11"
+   }
+  },
+  {
+   "id": "f3-jet-rings-cyclic-sym",
+   "kind": "bilinear-rank",
+   "family": "truncated-cyclic-wave2",
+   "release": "bilinear-rank-truncated-cyclic-wave2",
+   "commit": "ad8f33a89691987afc77395c4d95710239264566",
+   "target": "Symmetric bilinear rank over F_3 of the jet rings F_27[t]/(t^2), F_81[t]/(t^2), F_27[t]/(t^3), F_243[t]/(t^2), F_81[t]/(t^3) and the CRT algebras C_12^−, C_15, C_15^−, C_24, C_24^−",
+   "ours": "symmetric ranks 15, 21, 26, 29, 36; 28, 41, 41, 52, 72",
+   "points": [
+    "F_27[t]/(t^2) (d = 6): symmetric rank 15 (elliptic curve y^2 = x^3 + x^2 + 1 over F_3); F_81[t]/(t^2) (d = 8): 21 (P^1/F_9 tower)",
+    "F_27[t]/(t^3) (d = 9): symmetric rank 26 and F_243[t]/(t^2) (d = 10): 29, from the genus-2 curve y^2 = x^6 + 2x^4 + x^3 + 2x^2 + 1 over F_3",
+    "F_81[t]/(t^3) (d = 12): symmetric rank 36 (P^1/F_9 tower, 12 · 3)",
+    "CRT: C_12^− ≅ (F_9[t]/(t^3))^2: 28; C_15, C_15^− ≅ T_3 × F_81[t]/(t^3): 41 each; C_24 ≅ T_3^2 × (F_9[t]/(t^3))^3: 52; C_24^− ≅ (F_81[t]/(t^3))^2: 72 · all symmetric (U = V)",
+    "All lower than the composed and P^1-CRT bounds given in the release (e.g. 30 for F_27[t]/(t^3), 50 for C_15); those bounds are derived, not published for these algebras"
+   ],
+   "compared_with": [
+    {
+     "text": "C. Wang, arXiv:2603.07280v11 (29 Aug 2026), Tables 5 and 7, cyclic and negacyclic convolution over F_3: rows stop at N = 9; Table 4, full product over F_3: rows stop at N = 6; no bound listed for these algebras",
+     "source": "https://arxiv.org/abs/2603.07280v11",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "no published bound specific to these algebras was found; ranks are compared only with composed bounds derived in the release. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the algebra definitions, sharing no code with the release) run on all 31 tensor files at commit ad8f33a (= annotated tag v1.0.0), one at a time: SHA256SUMS matched (all 37 files OK) and every file matched its tensors/index.json SHA-256; each modulus checked against its stated algebra (x^n and x^16 − 1 over F_2; (x^2 + 1)^2, (x^3 + 2x + 1)^2, (x^3 + 2x + 1)^3, (x^4 + x + 2)^2, (x^5 + 2x + 1)^2, (x^4 + x^3 + x^2 + x + 1)^3, x^12 + 1, x^15 ∓ 1, x^24 ∓ 1 over F_3; (x^2 − 2)^6, (x^3 + 3x + 3)^4, (x^3 + 3x + 3)^5, (x^4 + 2)^3, x^30 ∓ 1 over F_5), with each base polynomial checked irreducible; for each tensor the contraction sum_r u_r,i v_r,j w_r,k mod q was compared with the reference product e_i · e_j mod M(x) over all d^2 basis pairs, which proves all q^(2d) input pairs by bilinearity, plus 100 random pairs each; ranks (39, 44, 48, 53, 57, 62, 66, 72, 77, 81, 87, 92, 96, 57; 8, 15, 21, 26, 29, 36, 28, 41, 41, 52, 72; 32, 32, 32, 41, 70, 70), U = V and nnz(U)/nnz(V)/nnz(W) recomputed and matched to tensors/index.json; no zero term; a one-entry mutation of W in the last term was caught for every tensor; Zenodo DOI 10.5281/zenodo.25143748 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); arXiv:2603.07280v11 source read: Table 6 (truncated: F_2 rows stop at N = 11, F_3 at N = 10), Table 4 (full product F_3, N = 4: lower and upper bound 9 [Kaminski 1989]), Tables 5 and 7 (cyclic and negacyclic over F_3 stop at N = 9; no F_5 tables). The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25143748",
+   "headline": null
+  },
+  {
+   "id": "f5-jet-rings-cyclic-sym-wave2",
+   "kind": "bilinear-rank",
+   "family": "truncated-cyclic-wave2",
+   "release": "bilinear-rank-truncated-cyclic-wave2",
+   "commit": "ad8f33a89691987afc77395c4d95710239264566",
+   "target": "Symmetric bilinear rank over F_5 of the dimension-12 jet rings F_25[t]/(t^6), F_125[t]/(t^4), F_625[t]/(t^3), of F_125[t]/(t^5), and of the CRT algebras C_30, C_30^−",
+   "ours": "symmetric ranks 32, 32, 32, 41; 70, 70",
+   "points": [
+    "F_25[t]/(t^6), F_125[t]/(t^4), F_625[t]/(t^3) (d = 12): symmetric rank 32 each (nnz(U)/nnz(W) 293/312, 300/313, 295/307), from the genus-2 curve y^2 = x^6 + 2x^4 + 4x^2 + 4 over F_5",
+    "F_125[t]/(t^5) (d = 15): symmetric rank 41, nnz 462/467 (P^1/F_5 evaluation)",
+    "CRT: C_30 = F_5[x]/(x^30 − 1) and C_30^− = F_5[x]/(x^30 + 1) ≅ T_5^2 × (F_25[t]/(t^5))^2: symmetric rank 70 each (10 + 10 + 25 + 25), nnz 1614/1706 and 1686/1756",
+    "All lower than the composed bounds (e.g. 33 for F_25[t]/(t^6), 74 for C_30) given in the release; those bounds are derived, not published for these algebras"
+   ],
+   "compared_with": [
+    {
+     "text": "C. Wang, arXiv:2603.07280v11 (29 Aug 2026): tables cover F_2 and F_3 only; no bound listed for these F_5 algebras",
+     "source": "https://arxiv.org/abs/2603.07280v11",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "explicit Riemann–Roch / CRT tensors realizing general Chudnovsky-type constructions (credited by the release), not improvements on a published bound. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the algebra definitions, sharing no code with the release) run on all 31 tensor files at commit ad8f33a (= annotated tag v1.0.0), one at a time: SHA256SUMS matched (all 37 files OK) and every file matched its tensors/index.json SHA-256; each modulus checked against its stated algebra (x^n and x^16 − 1 over F_2; (x^2 + 1)^2, (x^3 + 2x + 1)^2, (x^3 + 2x + 1)^3, (x^4 + x + 2)^2, (x^5 + 2x + 1)^2, (x^4 + x^3 + x^2 + x + 1)^3, x^12 + 1, x^15 ∓ 1, x^24 ∓ 1 over F_3; (x^2 − 2)^6, (x^3 + 3x + 3)^4, (x^3 + 3x + 3)^5, (x^4 + 2)^3, x^30 ∓ 1 over F_5), with each base polynomial checked irreducible; for each tensor the contraction sum_r u_r,i v_r,j w_r,k mod q was compared with the reference product e_i · e_j mod M(x) over all d^2 basis pairs, which proves all q^(2d) input pairs by bilinearity, plus 100 random pairs each; ranks (39, 44, 48, 53, 57, 62, 66, 72, 77, 81, 87, 92, 96, 57; 8, 15, 21, 26, 29, 36, 28, 41, 41, 52, 72; 32, 32, 32, 41, 70, 70), U = V and nnz(U)/nnz(V)/nnz(W) recomputed and matched to tensors/index.json; no zero term; a one-entry mutation of W in the last term was caught for every tensor; Zenodo DOI 10.5281/zenodo.25143748 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); arXiv:2603.07280v11 source read: Table 6 (truncated: F_2 rows stop at N = 11, F_3 at N = 10), Table 4 (full product F_3, N = 4: lower and upper bound 9 [Kaminski 1989]), Tables 5 and 7 (cyclic and negacyclic over F_3 stop at N = 9; no F_5 tables). The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25143748",
+   "headline": null
+  },
+  {
    "id": "pg4-q17-complete-cap-251",
    "kind": "complete-cap",
    "family": "complete-caps-pg3-pg4",
@@ -18399,6 +18550,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-13",
+   "kind": "published",
+   "text": "Bilinear multiplication, second release: 31 explicit tensors, checked independently over all basis pairs. Over F_2, truncated multiplication T_12 to T_24 in ranks 39 to 96 and C_16 in rank 57. Over F_3, F_9[t]/(t^2) in rank 8, one below the full-product bound 9 (Kaminski 1989, per Wang, arXiv:2603.07280v11), and symmetric tensors for five jet rings and C_12^−, C_15^±, C_24^±. Over F_5, symmetric tensors for four jet rings and C_30^±. Apart from F_9[t]/(t^2), no published bound for these algebras was found, so they are first published; none is claimed optimal.",
+   "link": "/research/#truncated-cyclic-wave2"
+  },
   {
    "date": "2026-12-13",
    "kind": "published",
