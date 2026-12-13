@@ -959,6 +959,15 @@
       "page": null
     },
     {
+      "id": "halving-lines-32-points",
+      "title": "Halving lines of 32 points in the plane: a set with 77 halving lines (h(32) ≥ 77)",
+      "kind": "geometry",
+      "intro": "An explicit set of 32 points with integer coordinates in general position (no three on a line) with 77 halving lines (lines through two of the points with exactly 15 of the other 30 points strictly on each side). So h(32), the maximum number of halving lines of 32 points in the plane, satisfies h(32) ≥ 77. The best published lower bound we found is 74 (J. Rodrigo and M. D. López, Electronic Notes in Discrete Mathematics 68 (2018) 305–310), before it 73 (Ábrego, Cetina, Fernández-Merchant, Leaños and Salazar, arXiv:1102.5065, Table 2); the upper bound 79 from the same table is not reached, so h(32) now lies in 77..79 and 77 is not claimed optimal. The comparison is for straight-line point sets; bounds for halving pseudolines are not compared. Halving lines = number of halving lines (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25168218",
+      "page": null
+    },
+    {
       "id": "fmm-6x16x19",
       "title": "Fast matrix multiplication: <6, 16, 19> with 1152 multiplications (tensor rank)",
       "kind": "tensor",
@@ -25468,6 +25477,57 @@
         "by": "R. Chappell (rcn-records, 2026)",
         "note": "best published upper bound on cr̄(K_55)",
         "src": "https://raw.githubusercontent.com/rhyschappell/rcn-records/main/records/TABLE.md"
+      }
+    },
+    {
+      "id": "halving-lines-32-77",
+      "kind": "geometry",
+      "family": "halving-lines-32-points",
+      "release": "combinatorial-designs",
+      "commit": "97feb37b64bcc0364c5115476cf49811dbd2dd60",
+      "target": "Maximum number of halving lines h(32) of 32 points in the plane (lower bound)",
+      "ours": "32 integer points in general position with 77 halving lines",
+      "points": [
+        "h(32) ≥ 77: 32 distinct integer points, no three collinear, exactly 77 of the C(32, 2) = 496 connecting lines have 15 points strictly on each side · file releases/190-halving-lines-32-points-77/sets/halving_32_points_77_lines.txt",
+        "verifier releases/190-halving-lines-32-points-77/verify_halving_lines.py · prior-art record releases/190-halving-lines-32-points-77/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "J. Rodrigo and M. D. López, An improvement of the lower bound on the maximum number of halving lines in planar sets with 32 points, Electronic Notes in Discrete Mathematics 68 (2018) 305–310: h(32) ≥ 74 (as stated in Symmetry 16(7):936 (2024): '73 ≤ h32 ≤ 79, improved to 74 ≤ h32 ≤ 79'; Axioms 14(1):62 (2025) and Axioms 15(10):771 (2026) still cite it for n = 32)",
+          "source": "https://oa.upm.es/57576/",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "B. M. Ábrego, M. Cetina, S. Fernández-Merchant, J. Leaños and G. Salazar, On ≤k-edges, crossings, and halving lines of geometric drawings of K_n, Discrete Comput. Geom. 48 (2012), arXiv:1102.5065, Table 2: 73 ≤ h(32) ≤ 79",
+          "source": "https://arxiv.org/abs/1102.5065",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "OEIS A076523 (maximal number of halving lines for 2n points in the plane): terms up to 26 points (57), no 32-point term",
+          "source": "https://oeis.org/A076523",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "subdir": "releases/190-halving-lines-32-points-77",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "3 above the published lower bound 74; upper bound 79 not reached, not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent checker (written from the definition, sharing no code with the release) run on releases/190-halving-lines-32-points-77/sets/halving_32_points_77_lines.txt at commit 97feb37 (= tag v1.5.0 of combinatorial-designs): all files' SHA-256 matched releases/190-halving-lines-32-points-77/SHA256SUMS; 32 distinct integer points (|coordinate| < 2^24); all C(32, 3) triples non-collinear (exact integer orientation); for each of the 496 point pairs the other 30 points counted strictly on each side, giving exactly 77 pairs with 15 on each side. Zenodo DOI 10.5281/zenodo.25168218 checked (VerifyHash, version 1.5.0, 2026-12-13, same title, linked to the combinatorial-designs v1.5.0 GitHub release). arXiv:1102.5065 Table 2 read (h(32) ≥ 73, h~(32) ≤ 79); Symmetry 16(7):936 read ('improved to 74 ≤ h32 ≤ 79' by the 2018 ENDM paper); Axioms 15(10):771 read (improves n = 44, 72, 84, 96, 65, 73 and cites the 2018 paper for n = 32); Axioms 14(1):62 cites the same 2018 paper; OEIS A076523 b-file read (last term 57 for 26 points). The 2018 ENDM paper itself was not read (open-access copy returned 403), and a web search found no lower bound of 75 or more for 32 points. The bundled Python verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25168218",
+      "headline": {
+        "metric": "halving lines",
+        "higher": true,
+        "before": 74,
+        "after": 77,
+        "by": "J. Rodrigo and M. D. López (ENDM 68, 2018)",
+        "note": "best published lower bound on h(32)",
+        "src": "https://oa.upm.es/57576/"
       }
     },
     {
