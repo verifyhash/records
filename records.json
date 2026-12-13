@@ -587,6 +587,15 @@
    "page": null
   },
   {
+   "id": "linear-codes-gf3-gf4-gf5-wave7",
+   "title": "Linear error-correcting codes over GF(3), GF(4) and GF(5) (second release)",
+   "kind": "code",
+   "intro": "Linear [n, k, d]_q codes over GF(3) = Z/3Z, GF(4) = GF(2)[w]/(w^2 + w + 1) and GF(5) = Z/5Z, given as explicit k × n generator matrices in reduced row echelon form. Each is a puncturing of an algebraic parent on a published coordinate set: [70, 13, 34]_3 deletes 9 coordinates of the [79, 13, 42]_3 code obtained by shortening the constacyclic-by-2 code [82, 16, 42]_3 at three coordinates; [220, 13, 141]_4, [215, 13, 137]_4, [206, 13, 130]_4 and [202, 13, 127]_4 delete 34, 39, 48 and 52 coordinates of the [254, 13, 172]_4 code obtained by shortening the extended BCH code [256, 15, 172]_4 at two coordinates; [96, 10, 63]_5, [90, 10, 58]_5, [85, 10, 54]_5 and [81, 10, 51]_5 delete 29, 35, 40 and 44 coordinates of the Construction X code [125, 10, 90]_5 from the nested cyclic codes [124, 9, 90]_5 ⊂ [124, 10, 89]_5 and [1, 1, 1]_5. All nine codes are projective. The minimum distance d and the number A_d of nonzero minimum-weight codewords were checked exhaustively over all q^k − 1 nonzero codewords. Puncturing [70, 13, 34]_3 and [202, 13, 127]_4 in one coordinate also gives [69, 13, 33]_3 and [201, 13, 126]_4, one above the codetables.de lower bounds 32 and 125; these follow directly and are listed with their parent codes, not counted separately. Compared with the lower bounds in Markus Grassl's codetables.de (entries last modified 2001–2008). None of the codes is claimed optimal; each stays below the codetables.de upper bound. Length n · dimension k · minimum distance d (higher d is better).",
+   "release": "record-linear-codes-gf3-gf4-gf5-wave7",
+   "doi": "10.5281/zenodo.25145235",
+   "page": null
+  },
+  {
    "id": "hso-gf4-qecc",
    "title": "Quaternary Hermitian self-orthogonal codes and pure binary stabilizer codes",
    "kind": "code",
@@ -16088,6 +16097,353 @@
    }
   },
   {
+   "id": "gf3-n70-k13",
+   "kind": "linear-code",
+   "family": "linear-codes-gf3-gf4-gf5-wave7",
+   "release": "record-linear-codes-gf3-gf4-gf5-wave7",
+   "commit": "e3d43bb9f037fe0a049ef49a6f16af8be32d8447",
+   "target": "[70, 13]_3 linear code over GF(3)",
+   "ours": "[70, 13, 34]_3",
+   "points": [
+    "[70, 13, 34]_3 · A_34 = 846 · all 1,594,322 nonzero codewords checked · shortened constacyclic-by-2 [79, 13, 42]_3 parent punctured in 9 coordinates",
+    "[69, 13, 33]_3 by puncturing one coordinate (every single-coordinate puncturing has d = 33, per the release audit)"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [70, 13]_3 bounds 33..38 (best known code [70, 13, 33]_3, constacyclic-by-2 [82, 16, 42]_3, shortened and punctured, last modified 2001-12-17)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=70&k=13",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [69, 13]_3 bounds 32..38 (best known code [69, 13, 32]_3, constacyclic-by-2 [82, 16, 42]_3, shortened and punctured, last modified 2001-12-17)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=69&k=13",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 34 is one above the codetables.de lower bound 33 and below its upper bound 38; the one-coordinate puncturing [69, 13, 33]_3 is likewise one above the codetables.de lower bound 32 (upper bound 38)",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the field definitions, sharing no code with the release) run on the nine generator-matrix files in codes/ at commit e3d43bb (= tag v1.0.0), one code at a time: all q^k − 1 nonzero codewords enumerated (1,594,322 for [70, 13]_3, 67,108,863 each for the four [n, 13]_4 codes, 9,765,624 each for the four [n, 10]_5 codes); no zero-weight codeword (full rank k), columns pairwise non-proportional (projective), and d and the six-term low-weight spectrum A_d..A_{d+5} matched the release README and codes/index.json for all nine codes ([70, 13, 34]_3 846, 3,098, 8,152, 11,000, 15,496, 18,702; [220, 13, 141]_4 507, 2,631, 8,886, 22,752, 49,167, 86,106; [215, 13, 137]_4 483, 1,872, 6,465, 16,584, 36,246, 66,297; [206, 13, 130]_4 477, 1,572, 4,380, 11,235, 24,333, 45,171; [202, 13, 127]_4 294, 1,257, 4,047, 10,104, 21,477, 41,016; [96, 10, 63]_5 1,056, 4,944, 14,704, 35,472, 65,856, 101,760; [90, 10, 58]_5 696, 3,180, 9,340, 23,384, 47,896, 82,132; [85, 10, 54]_5 524, 2,684, 7,372, 18,864, 40,104, 71,596; [81, 10, 51]_5 696, 2,684, 7,708, 18,600, 38,316, 72,372). SHA256SUMS matched (all 18 files OK); Zenodo DOI 10.5281/zenodo.25145235 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds and constructions fetched live for all eleven entries ([69, 13]_3, [70, 13]_3, [201, 13]_4, [202, 13]_4, [206, 13]_4, [215, 13]_4, [220, 13]_4, [81, 10]_5, [85, 10]_5, [90, 10]_5, [96, 10]_5). The puncturing relation to the stated parent codes was not re-derived, and the bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25145235",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 33,
+    "after": 34,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 38",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=70&k=13"
+   }
+  },
+  {
+   "id": "gf4-n220-k13",
+   "kind": "linear-code",
+   "family": "linear-codes-gf3-gf4-gf5-wave7",
+   "release": "record-linear-codes-gf3-gf4-gf5-wave7",
+   "commit": "e3d43bb9f037fe0a049ef49a6f16af8be32d8447",
+   "target": "[220, 13]_4 linear code over GF(4)",
+   "ours": "[220, 13, 141]_4",
+   "points": [
+    "[220, 13, 141]_4 · A_141 = 507 · all 67,108,863 nonzero codewords checked · shortened extended BCH [254, 13, 172]_4 parent punctured in 34 coordinates"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [220, 13]_4 bounds 140..153 (best known code [220, 13, 140]_4, BCH [255, 14, 172]_4, punctured and shortened via [223, 14, 142]_4, last modified 2008-05-17)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=220&k=13",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 141 is one above the codetables.de lower bound 140 and below its upper bound 153",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the field definitions, sharing no code with the release) run on the nine generator-matrix files in codes/ at commit e3d43bb (= tag v1.0.0), one code at a time: all q^k − 1 nonzero codewords enumerated (1,594,322 for [70, 13]_3, 67,108,863 each for the four [n, 13]_4 codes, 9,765,624 each for the four [n, 10]_5 codes); no zero-weight codeword (full rank k), columns pairwise non-proportional (projective), and d and the six-term low-weight spectrum A_d..A_{d+5} matched the release README and codes/index.json for all nine codes ([70, 13, 34]_3 846, 3,098, 8,152, 11,000, 15,496, 18,702; [220, 13, 141]_4 507, 2,631, 8,886, 22,752, 49,167, 86,106; [215, 13, 137]_4 483, 1,872, 6,465, 16,584, 36,246, 66,297; [206, 13, 130]_4 477, 1,572, 4,380, 11,235, 24,333, 45,171; [202, 13, 127]_4 294, 1,257, 4,047, 10,104, 21,477, 41,016; [96, 10, 63]_5 1,056, 4,944, 14,704, 35,472, 65,856, 101,760; [90, 10, 58]_5 696, 3,180, 9,340, 23,384, 47,896, 82,132; [85, 10, 54]_5 524, 2,684, 7,372, 18,864, 40,104, 71,596; [81, 10, 51]_5 696, 2,684, 7,708, 18,600, 38,316, 72,372). SHA256SUMS matched (all 18 files OK); Zenodo DOI 10.5281/zenodo.25145235 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds and constructions fetched live for all eleven entries ([69, 13]_3, [70, 13]_3, [201, 13]_4, [202, 13]_4, [206, 13]_4, [215, 13]_4, [220, 13]_4, [81, 10]_5, [85, 10]_5, [90, 10]_5, [96, 10]_5). The puncturing relation to the stated parent codes was not re-derived, and the bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25145235",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 140,
+    "after": 141,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 153",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=220&k=13"
+   }
+  },
+  {
+   "id": "gf4-n215-k13",
+   "kind": "linear-code",
+   "family": "linear-codes-gf3-gf4-gf5-wave7",
+   "release": "record-linear-codes-gf3-gf4-gf5-wave7",
+   "commit": "e3d43bb9f037fe0a049ef49a6f16af8be32d8447",
+   "target": "[215, 13]_4 linear code over GF(4)",
+   "ours": "[215, 13, 137]_4",
+   "points": [
+    "[215, 13, 137]_4 · A_137 = 483 · all 67,108,863 nonzero codewords checked · shortened extended BCH [254, 13, 172]_4 parent punctured in 39 coordinates"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [215, 13]_4 bounds 136..149 (best known code [215, 13, 136]_4, BCH [255, 14, 172]_4, punctured and shortened via [223, 14, 142]_4, last modified 2008-05-17)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=215&k=13",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 137 is one above the codetables.de lower bound 136 and below its upper bound 149",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the field definitions, sharing no code with the release) run on the nine generator-matrix files in codes/ at commit e3d43bb (= tag v1.0.0), one code at a time: all q^k − 1 nonzero codewords enumerated (1,594,322 for [70, 13]_3, 67,108,863 each for the four [n, 13]_4 codes, 9,765,624 each for the four [n, 10]_5 codes); no zero-weight codeword (full rank k), columns pairwise non-proportional (projective), and d and the six-term low-weight spectrum A_d..A_{d+5} matched the release README and codes/index.json for all nine codes ([70, 13, 34]_3 846, 3,098, 8,152, 11,000, 15,496, 18,702; [220, 13, 141]_4 507, 2,631, 8,886, 22,752, 49,167, 86,106; [215, 13, 137]_4 483, 1,872, 6,465, 16,584, 36,246, 66,297; [206, 13, 130]_4 477, 1,572, 4,380, 11,235, 24,333, 45,171; [202, 13, 127]_4 294, 1,257, 4,047, 10,104, 21,477, 41,016; [96, 10, 63]_5 1,056, 4,944, 14,704, 35,472, 65,856, 101,760; [90, 10, 58]_5 696, 3,180, 9,340, 23,384, 47,896, 82,132; [85, 10, 54]_5 524, 2,684, 7,372, 18,864, 40,104, 71,596; [81, 10, 51]_5 696, 2,684, 7,708, 18,600, 38,316, 72,372). SHA256SUMS matched (all 18 files OK); Zenodo DOI 10.5281/zenodo.25145235 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds and constructions fetched live for all eleven entries ([69, 13]_3, [70, 13]_3, [201, 13]_4, [202, 13]_4, [206, 13]_4, [215, 13]_4, [220, 13]_4, [81, 10]_5, [85, 10]_5, [90, 10]_5, [96, 10]_5). The puncturing relation to the stated parent codes was not re-derived, and the bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25145235",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 136,
+    "after": 137,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 149",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=215&k=13"
+   }
+  },
+  {
+   "id": "gf4-n206-k13",
+   "kind": "linear-code",
+   "family": "linear-codes-gf3-gf4-gf5-wave7",
+   "release": "record-linear-codes-gf3-gf4-gf5-wave7",
+   "commit": "e3d43bb9f037fe0a049ef49a6f16af8be32d8447",
+   "target": "[206, 13]_4 linear code over GF(4)",
+   "ours": "[206, 13, 130]_4",
+   "points": [
+    "[206, 13, 130]_4 · A_130 = 477 · all 67,108,863 nonzero codewords checked · shortened extended BCH [254, 13, 172]_4 parent punctured in 48 coordinates"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [206, 13]_4 bounds 129..143 (best known code [206, 13, 129]_4, BCH [255, 14, 172]_4, punctured and shortened via [223, 14, 142]_4, last modified 2008-05-17)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=206&k=13",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 130 is one above the codetables.de lower bound 129 and below its upper bound 143",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the field definitions, sharing no code with the release) run on the nine generator-matrix files in codes/ at commit e3d43bb (= tag v1.0.0), one code at a time: all q^k − 1 nonzero codewords enumerated (1,594,322 for [70, 13]_3, 67,108,863 each for the four [n, 13]_4 codes, 9,765,624 each for the four [n, 10]_5 codes); no zero-weight codeword (full rank k), columns pairwise non-proportional (projective), and d and the six-term low-weight spectrum A_d..A_{d+5} matched the release README and codes/index.json for all nine codes ([70, 13, 34]_3 846, 3,098, 8,152, 11,000, 15,496, 18,702; [220, 13, 141]_4 507, 2,631, 8,886, 22,752, 49,167, 86,106; [215, 13, 137]_4 483, 1,872, 6,465, 16,584, 36,246, 66,297; [206, 13, 130]_4 477, 1,572, 4,380, 11,235, 24,333, 45,171; [202, 13, 127]_4 294, 1,257, 4,047, 10,104, 21,477, 41,016; [96, 10, 63]_5 1,056, 4,944, 14,704, 35,472, 65,856, 101,760; [90, 10, 58]_5 696, 3,180, 9,340, 23,384, 47,896, 82,132; [85, 10, 54]_5 524, 2,684, 7,372, 18,864, 40,104, 71,596; [81, 10, 51]_5 696, 2,684, 7,708, 18,600, 38,316, 72,372). SHA256SUMS matched (all 18 files OK); Zenodo DOI 10.5281/zenodo.25145235 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds and constructions fetched live for all eleven entries ([69, 13]_3, [70, 13]_3, [201, 13]_4, [202, 13]_4, [206, 13]_4, [215, 13]_4, [220, 13]_4, [81, 10]_5, [85, 10]_5, [90, 10]_5, [96, 10]_5). The puncturing relation to the stated parent codes was not re-derived, and the bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25145235",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 129,
+    "after": 130,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 143",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=206&k=13"
+   }
+  },
+  {
+   "id": "gf4-n202-k13",
+   "kind": "linear-code",
+   "family": "linear-codes-gf3-gf4-gf5-wave7",
+   "release": "record-linear-codes-gf3-gf4-gf5-wave7",
+   "commit": "e3d43bb9f037fe0a049ef49a6f16af8be32d8447",
+   "target": "[202, 13]_4 linear code over GF(4)",
+   "ours": "[202, 13, 127]_4",
+   "points": [
+    "[202, 13, 127]_4 · A_127 = 294 · all 67,108,863 nonzero codewords checked · shortened extended BCH [254, 13, 172]_4 parent punctured in 52 coordinates",
+    "[201, 13, 126]_4 by puncturing one coordinate (every single-coordinate puncturing has d = 126, per the release audit)"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [202, 13]_4 bounds 126..140 (best known code [202, 13, 126]_4, BCH [255, 14, 172]_4, punctured and shortened via [223, 14, 142]_4, last modified 2003-02-24)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=202&k=13",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Grassl, codetables.de: [201, 13]_4 bounds 125..139 (best known code [201, 13, 125]_4, BCH [255, 14, 172]_4, punctured and shortened via [223, 14, 142]_4, last modified 2003-02-24)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=201&k=13",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 127 is one above the codetables.de lower bound 126 and below its upper bound 140; the one-coordinate puncturing [201, 13, 126]_4 is likewise one above the codetables.de lower bound 125 (upper bound 139)",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the field definitions, sharing no code with the release) run on the nine generator-matrix files in codes/ at commit e3d43bb (= tag v1.0.0), one code at a time: all q^k − 1 nonzero codewords enumerated (1,594,322 for [70, 13]_3, 67,108,863 each for the four [n, 13]_4 codes, 9,765,624 each for the four [n, 10]_5 codes); no zero-weight codeword (full rank k), columns pairwise non-proportional (projective), and d and the six-term low-weight spectrum A_d..A_{d+5} matched the release README and codes/index.json for all nine codes ([70, 13, 34]_3 846, 3,098, 8,152, 11,000, 15,496, 18,702; [220, 13, 141]_4 507, 2,631, 8,886, 22,752, 49,167, 86,106; [215, 13, 137]_4 483, 1,872, 6,465, 16,584, 36,246, 66,297; [206, 13, 130]_4 477, 1,572, 4,380, 11,235, 24,333, 45,171; [202, 13, 127]_4 294, 1,257, 4,047, 10,104, 21,477, 41,016; [96, 10, 63]_5 1,056, 4,944, 14,704, 35,472, 65,856, 101,760; [90, 10, 58]_5 696, 3,180, 9,340, 23,384, 47,896, 82,132; [85, 10, 54]_5 524, 2,684, 7,372, 18,864, 40,104, 71,596; [81, 10, 51]_5 696, 2,684, 7,708, 18,600, 38,316, 72,372). SHA256SUMS matched (all 18 files OK); Zenodo DOI 10.5281/zenodo.25145235 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds and constructions fetched live for all eleven entries ([69, 13]_3, [70, 13]_3, [201, 13]_4, [202, 13]_4, [206, 13]_4, [215, 13]_4, [220, 13]_4, [81, 10]_5, [85, 10]_5, [90, 10]_5, [96, 10]_5). The puncturing relation to the stated parent codes was not re-derived, and the bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25145235",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 126,
+    "after": 127,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 140",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=202&k=13"
+   }
+  },
+  {
+   "id": "gf5-n96-k10",
+   "kind": "linear-code",
+   "family": "linear-codes-gf3-gf4-gf5-wave7",
+   "release": "record-linear-codes-gf3-gf4-gf5-wave7",
+   "commit": "e3d43bb9f037fe0a049ef49a6f16af8be32d8447",
+   "target": "[96, 10]_5 linear code over GF(5)",
+   "ours": "[96, 10, 63]_5",
+   "points": [
+    "[96, 10, 63]_5 · A_63 = 1,056 · all 9,765,624 nonzero codewords checked · Construction X [125, 10, 90]_5 parent punctured in 29 coordinates"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [96, 10]_5 bounds 62..69 (best known code [96, 10, 62]_5, cyclic [124, 10, 89]_5, punctured, last modified 2003-07-10)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=5&n=96&k=10",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 63 is one above the codetables.de lower bound 62 and below its upper bound 69",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the field definitions, sharing no code with the release) run on the nine generator-matrix files in codes/ at commit e3d43bb (= tag v1.0.0), one code at a time: all q^k − 1 nonzero codewords enumerated (1,594,322 for [70, 13]_3, 67,108,863 each for the four [n, 13]_4 codes, 9,765,624 each for the four [n, 10]_5 codes); no zero-weight codeword (full rank k), columns pairwise non-proportional (projective), and d and the six-term low-weight spectrum A_d..A_{d+5} matched the release README and codes/index.json for all nine codes ([70, 13, 34]_3 846, 3,098, 8,152, 11,000, 15,496, 18,702; [220, 13, 141]_4 507, 2,631, 8,886, 22,752, 49,167, 86,106; [215, 13, 137]_4 483, 1,872, 6,465, 16,584, 36,246, 66,297; [206, 13, 130]_4 477, 1,572, 4,380, 11,235, 24,333, 45,171; [202, 13, 127]_4 294, 1,257, 4,047, 10,104, 21,477, 41,016; [96, 10, 63]_5 1,056, 4,944, 14,704, 35,472, 65,856, 101,760; [90, 10, 58]_5 696, 3,180, 9,340, 23,384, 47,896, 82,132; [85, 10, 54]_5 524, 2,684, 7,372, 18,864, 40,104, 71,596; [81, 10, 51]_5 696, 2,684, 7,708, 18,600, 38,316, 72,372). SHA256SUMS matched (all 18 files OK); Zenodo DOI 10.5281/zenodo.25145235 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds and constructions fetched live for all eleven entries ([69, 13]_3, [70, 13]_3, [201, 13]_4, [202, 13]_4, [206, 13]_4, [215, 13]_4, [220, 13]_4, [81, 10]_5, [85, 10]_5, [90, 10]_5, [96, 10]_5). The puncturing relation to the stated parent codes was not re-derived, and the bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25145235",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 62,
+    "after": 63,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 69",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=5&n=96&k=10"
+   }
+  },
+  {
+   "id": "gf5-n90-k10",
+   "kind": "linear-code",
+   "family": "linear-codes-gf3-gf4-gf5-wave7",
+   "release": "record-linear-codes-gf3-gf4-gf5-wave7",
+   "commit": "e3d43bb9f037fe0a049ef49a6f16af8be32d8447",
+   "target": "[90, 10]_5 linear code over GF(5)",
+   "ours": "[90, 10, 58]_5",
+   "points": [
+    "[90, 10, 58]_5 · A_58 = 696 · all 9,765,624 nonzero codewords checked · Construction X [125, 10, 90]_5 parent punctured in 35 coordinates"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [90, 10]_5 bounds 57..64 (best known code [90, 10, 57]_5, cyclic [124, 10, 89]_5, punctured, last modified 2003-07-10)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=5&n=90&k=10",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 58 is one above the codetables.de lower bound 57 and below its upper bound 64",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the field definitions, sharing no code with the release) run on the nine generator-matrix files in codes/ at commit e3d43bb (= tag v1.0.0), one code at a time: all q^k − 1 nonzero codewords enumerated (1,594,322 for [70, 13]_3, 67,108,863 each for the four [n, 13]_4 codes, 9,765,624 each for the four [n, 10]_5 codes); no zero-weight codeword (full rank k), columns pairwise non-proportional (projective), and d and the six-term low-weight spectrum A_d..A_{d+5} matched the release README and codes/index.json for all nine codes ([70, 13, 34]_3 846, 3,098, 8,152, 11,000, 15,496, 18,702; [220, 13, 141]_4 507, 2,631, 8,886, 22,752, 49,167, 86,106; [215, 13, 137]_4 483, 1,872, 6,465, 16,584, 36,246, 66,297; [206, 13, 130]_4 477, 1,572, 4,380, 11,235, 24,333, 45,171; [202, 13, 127]_4 294, 1,257, 4,047, 10,104, 21,477, 41,016; [96, 10, 63]_5 1,056, 4,944, 14,704, 35,472, 65,856, 101,760; [90, 10, 58]_5 696, 3,180, 9,340, 23,384, 47,896, 82,132; [85, 10, 54]_5 524, 2,684, 7,372, 18,864, 40,104, 71,596; [81, 10, 51]_5 696, 2,684, 7,708, 18,600, 38,316, 72,372). SHA256SUMS matched (all 18 files OK); Zenodo DOI 10.5281/zenodo.25145235 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds and constructions fetched live for all eleven entries ([69, 13]_3, [70, 13]_3, [201, 13]_4, [202, 13]_4, [206, 13]_4, [215, 13]_4, [220, 13]_4, [81, 10]_5, [85, 10]_5, [90, 10]_5, [96, 10]_5). The puncturing relation to the stated parent codes was not re-derived, and the bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25145235",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 57,
+    "after": 58,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 64",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=5&n=90&k=10"
+   }
+  },
+  {
+   "id": "gf5-n85-k10",
+   "kind": "linear-code",
+   "family": "linear-codes-gf3-gf4-gf5-wave7",
+   "release": "record-linear-codes-gf3-gf4-gf5-wave7",
+   "commit": "e3d43bb9f037fe0a049ef49a6f16af8be32d8447",
+   "target": "[85, 10]_5 linear code over GF(5)",
+   "ours": "[85, 10, 54]_5",
+   "points": [
+    "[85, 10, 54]_5 · A_54 = 524 · all 9,765,624 nonzero codewords checked · Construction X [125, 10, 90]_5 parent punctured in 40 coordinates"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [85, 10]_5 bounds 53..60 (best known code [85, 10, 53]_5, cyclic [124, 10, 89]_5, punctured, last modified 2003-07-10)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=5&n=85&k=10",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 54 is one above the codetables.de lower bound 53 and below its upper bound 60",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the field definitions, sharing no code with the release) run on the nine generator-matrix files in codes/ at commit e3d43bb (= tag v1.0.0), one code at a time: all q^k − 1 nonzero codewords enumerated (1,594,322 for [70, 13]_3, 67,108,863 each for the four [n, 13]_4 codes, 9,765,624 each for the four [n, 10]_5 codes); no zero-weight codeword (full rank k), columns pairwise non-proportional (projective), and d and the six-term low-weight spectrum A_d..A_{d+5} matched the release README and codes/index.json for all nine codes ([70, 13, 34]_3 846, 3,098, 8,152, 11,000, 15,496, 18,702; [220, 13, 141]_4 507, 2,631, 8,886, 22,752, 49,167, 86,106; [215, 13, 137]_4 483, 1,872, 6,465, 16,584, 36,246, 66,297; [206, 13, 130]_4 477, 1,572, 4,380, 11,235, 24,333, 45,171; [202, 13, 127]_4 294, 1,257, 4,047, 10,104, 21,477, 41,016; [96, 10, 63]_5 1,056, 4,944, 14,704, 35,472, 65,856, 101,760; [90, 10, 58]_5 696, 3,180, 9,340, 23,384, 47,896, 82,132; [85, 10, 54]_5 524, 2,684, 7,372, 18,864, 40,104, 71,596; [81, 10, 51]_5 696, 2,684, 7,708, 18,600, 38,316, 72,372). SHA256SUMS matched (all 18 files OK); Zenodo DOI 10.5281/zenodo.25145235 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds and constructions fetched live for all eleven entries ([69, 13]_3, [70, 13]_3, [201, 13]_4, [202, 13]_4, [206, 13]_4, [215, 13]_4, [220, 13]_4, [81, 10]_5, [85, 10]_5, [90, 10]_5, [96, 10]_5). The puncturing relation to the stated parent codes was not re-derived, and the bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25145235",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 53,
+    "after": 54,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 60",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=5&n=85&k=10"
+   }
+  },
+  {
+   "id": "gf5-n81-k10",
+   "kind": "linear-code",
+   "family": "linear-codes-gf3-gf4-gf5-wave7",
+   "release": "record-linear-codes-gf3-gf4-gf5-wave7",
+   "commit": "e3d43bb9f037fe0a049ef49a6f16af8be32d8447",
+   "target": "[81, 10]_5 linear code over GF(5)",
+   "ours": "[81, 10, 51]_5",
+   "points": [
+    "[81, 10, 51]_5 · A_51 = 696 · all 9,765,624 nonzero codewords checked · Construction X [125, 10, 90]_5 parent punctured in 44 coordinates"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [81, 10]_5 bounds 50..57 (best known code [81, 10, 50]_5, cyclic [124, 10, 89]_5, punctured, last modified 2008-05-17)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=5&n=81&k=10",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 51 is one above the codetables.de lower bound 50 and below its upper bound 57",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the field definitions, sharing no code with the release) run on the nine generator-matrix files in codes/ at commit e3d43bb (= tag v1.0.0), one code at a time: all q^k − 1 nonzero codewords enumerated (1,594,322 for [70, 13]_3, 67,108,863 each for the four [n, 13]_4 codes, 9,765,624 each for the four [n, 10]_5 codes); no zero-weight codeword (full rank k), columns pairwise non-proportional (projective), and d and the six-term low-weight spectrum A_d..A_{d+5} matched the release README and codes/index.json for all nine codes ([70, 13, 34]_3 846, 3,098, 8,152, 11,000, 15,496, 18,702; [220, 13, 141]_4 507, 2,631, 8,886, 22,752, 49,167, 86,106; [215, 13, 137]_4 483, 1,872, 6,465, 16,584, 36,246, 66,297; [206, 13, 130]_4 477, 1,572, 4,380, 11,235, 24,333, 45,171; [202, 13, 127]_4 294, 1,257, 4,047, 10,104, 21,477, 41,016; [96, 10, 63]_5 1,056, 4,944, 14,704, 35,472, 65,856, 101,760; [90, 10, 58]_5 696, 3,180, 9,340, 23,384, 47,896, 82,132; [85, 10, 54]_5 524, 2,684, 7,372, 18,864, 40,104, 71,596; [81, 10, 51]_5 696, 2,684, 7,708, 18,600, 38,316, 72,372). SHA256SUMS matched (all 18 files OK); Zenodo DOI 10.5281/zenodo.25145235 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds and constructions fetched live for all eleven entries ([69, 13]_3, [70, 13]_3, [201, 13]_4, [202, 13]_4, [206, 13]_4, [215, 13]_4, [220, 13]_4, [81, 10]_5, [85, 10]_5, [90, 10]_5, [96, 10]_5). The puncturing relation to the stated parent codes was not re-derived, and the bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25145235",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 50,
+    "after": 51,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 57",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=5&n=81&k=10"
+   }
+  },
+  {
    "id": "hso-gf4-n33-k11",
    "kind": "linear-code",
    "family": "hso-gf4-qecc",
@@ -18711,6 +19067,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-13",
+   "kind": "published",
+   "text": "Linear codes over GF(3), GF(4) and GF(5), second release: nine new codes [70, 13, 34]_3, [220, 13, 141]_4, [215, 13, 137]_4, [206, 13, 130]_4, [202, 13, 127]_4, [96, 10, 63]_5, [90, 10, 58]_5, [85, 10, 54]_5 and [81, 10, 51]_5, each with minimum distance one above the best known lower bound in Grassl's codetables.de (constacyclic, BCH and cyclic constructions last modified 2001–2008; upper bounds 38, 153, 149, 143, 140, 69, 64, 60, 57), checked over all nonzero codewords. Puncturing one coordinate also gives [69, 13, 33]_3 and [201, 13, 126]_4, one above the listed lower bounds 32 and 125.",
+   "link": "/research/#linear-codes-gf3-gf4-gf5-wave7"
+  },
   {
    "date": "2026-12-13",
    "kind": "published",
