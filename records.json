@@ -558,6 +558,15 @@
    "page": null
   },
   {
+   "id": "linear-codes-gf4-k11",
+   "title": "Linear error-correcting codes over GF(4) of dimension 11",
+   "kind": "code",
+   "intro": "Linear [n, 11, d]_4 codes over GF(4) = GF(2)[w]/(w^2 + w + 1), given as explicit 11 × n generator matrices. The parent [256, 11, 176]_4 is the extended narrow-sense BCH code (overall parity-check extension of the cyclic BCH code [255, 11, 175]_4, trace form over GF(2^8) with primitive polynomial x^8 + x^4 + x^3 + x^2 + 1); it is 4-divisible and affine-invariant, ties the codetables.de entry and is not claimed. [232, 11, 154]_4, [227, 11, 150]_4, [222, 11, 146]_4 and [218, 11, 143]_4 are obtained from it by puncturing 24, 29, 34 and 38 coordinates; the puncture sets are published. The minimum distance d and the number A_d of nonzero minimum-weight codewords were checked exhaustively over all 4^11 − 1 = 4,194,303 nonzero codewords. Compared with the lower bounds in Markus Grassl's codetables.de, which come from punctured BCH [255, 11, 175]_4 codes (via Brouwer's table; last modified 2008-05-17). None of the codes is claimed optimal; each stays below the codetables.de upper bound. Length n · dimension k · minimum distance d (higher d is better).",
+   "release": "record-linear-codes-gf4-k11",
+   "doi": "10.5281/zenodo.25140998",
+   "page": null
+  },
+  {
    "id": "f3-negacyclic",
    "title": "Bilinear multiplication in F_3[x]/(x^6 + 1) (tensor rank)",
    "kind": "tensor",
@@ -14899,6 +14908,154 @@
    }
   },
   {
+   "id": "gf4-n232-k11",
+   "kind": "linear-code",
+   "family": "linear-codes-gf4-k11",
+   "release": "record-linear-codes-gf4-k11",
+   "commit": "5c877d12cdc8bb7ad4fa47fe04792a30a701f131",
+   "target": "[232, 11]_4 linear code over GF(4)",
+   "ours": "[232, 11, 154]_4",
+   "points": [
+    "[232, 11, 154]_4 · A_154 = 534 · all 4,194,303 nonzero codewords checked · extended BCH [256, 11, 176]_4 parent punctured in 24 coordinates"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [232, 11]_4 bounds 153..164 (best known code [232, 11, 153]_4, extended punctured BCH [255, 11, 175]_4, last modified 2008-05-17)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=232&k=11",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 154 is one above the codetables.de lower bound 153 and below its upper bound 164",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(4) definition, sharing no code with the release) run on the five generator-matrix files at commit 5c877d1 (= tag v1.0.0), one code at a time: all 4^11 − 1 = 4,194,303 nonzero codewords enumerated (Gray code over the 22 GF(2)-generators G_i, w·G_i); no zero-weight codeword (rank 11), and d, A_d and the six-term low-weight spectrum matched the release README and codes/*.json for all five codes ([232, 11, 154]_4 A_154..A_159 = 534, 2,112, 5,361, 10,656, 18,441, 30,444; [227, 11, 150]_4 A_150..A_155 = 507, 1,647, 3,921, 8,874, 15,093, 25,638; [222, 11, 146]_4 A_146..A_151 = 387, 1,353, 3,135, 6,528, 12,300, 21,717; [218, 11, 143]_4 A_143..A_148 = 405, 1,308, 3,111, 6,585, 11,604, 20,331; [256, 11, 176]_4 parent A_176 = 100,368, A_180 = 443,904, A_184 = 0). Each record matrix equals the parent matrix restricted to the complement of its published puncture set, and the matrices in codes/*.json equal the _G.txt files. SHA256SUMS matched (all 19 files OK); Zenodo DOI 10.5281/zenodo.25140998 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds and constructions fetched live for n = 218, 222, 227, 232, k = 11, q = 4. The bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25140998",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 153,
+    "after": 154,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 164",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=232&k=11"
+   }
+  },
+  {
+   "id": "gf4-n227-k11",
+   "kind": "linear-code",
+   "family": "linear-codes-gf4-k11",
+   "release": "record-linear-codes-gf4-k11",
+   "commit": "5c877d12cdc8bb7ad4fa47fe04792a30a701f131",
+   "target": "[227, 11]_4 linear code over GF(4)",
+   "ours": "[227, 11, 150]_4",
+   "points": [
+    "[227, 11, 150]_4 · A_150 = 507 · all 4,194,303 nonzero codewords checked · extended BCH [256, 11, 176]_4 parent punctured in 29 coordinates"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [227, 11]_4 bounds 149..160 (best known code [227, 11, 149]_4, punctured BCH [255, 11, 175]_4 via [231, 11, 153]_4, last modified 2008-05-17)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=227&k=11",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 150 is one above the codetables.de lower bound 149 and below its upper bound 160",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(4) definition, sharing no code with the release) run on the five generator-matrix files at commit 5c877d1 (= tag v1.0.0), one code at a time: all 4^11 − 1 = 4,194,303 nonzero codewords enumerated (Gray code over the 22 GF(2)-generators G_i, w·G_i); no zero-weight codeword (rank 11), and d, A_d and the six-term low-weight spectrum matched the release README and codes/*.json for all five codes ([232, 11, 154]_4 A_154..A_159 = 534, 2,112, 5,361, 10,656, 18,441, 30,444; [227, 11, 150]_4 A_150..A_155 = 507, 1,647, 3,921, 8,874, 15,093, 25,638; [222, 11, 146]_4 A_146..A_151 = 387, 1,353, 3,135, 6,528, 12,300, 21,717; [218, 11, 143]_4 A_143..A_148 = 405, 1,308, 3,111, 6,585, 11,604, 20,331; [256, 11, 176]_4 parent A_176 = 100,368, A_180 = 443,904, A_184 = 0). Each record matrix equals the parent matrix restricted to the complement of its published puncture set, and the matrices in codes/*.json equal the _G.txt files. SHA256SUMS matched (all 19 files OK); Zenodo DOI 10.5281/zenodo.25140998 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds and constructions fetched live for n = 218, 222, 227, 232, k = 11, q = 4. The bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25140998",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 149,
+    "after": 150,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 160",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=227&k=11"
+   }
+  },
+  {
+   "id": "gf4-n222-k11",
+   "kind": "linear-code",
+   "family": "linear-codes-gf4-k11",
+   "release": "record-linear-codes-gf4-k11",
+   "commit": "5c877d12cdc8bb7ad4fa47fe04792a30a701f131",
+   "target": "[222, 11]_4 linear code over GF(4)",
+   "ours": "[222, 11, 146]_4",
+   "points": [
+    "[222, 11, 146]_4 · A_146 = 387 · all 4,194,303 nonzero codewords checked · extended BCH [256, 11, 176]_4 parent punctured in 34 coordinates"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [222, 11]_4 bounds 145..157 (best known code [222, 11, 145]_4, punctured BCH [255, 11, 175]_4 via [226, 11, 149]_4, last modified 2008-05-17)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=222&k=11",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 146 is one above the codetables.de lower bound 145 and below its upper bound 157",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(4) definition, sharing no code with the release) run on the five generator-matrix files at commit 5c877d1 (= tag v1.0.0), one code at a time: all 4^11 − 1 = 4,194,303 nonzero codewords enumerated (Gray code over the 22 GF(2)-generators G_i, w·G_i); no zero-weight codeword (rank 11), and d, A_d and the six-term low-weight spectrum matched the release README and codes/*.json for all five codes ([232, 11, 154]_4 A_154..A_159 = 534, 2,112, 5,361, 10,656, 18,441, 30,444; [227, 11, 150]_4 A_150..A_155 = 507, 1,647, 3,921, 8,874, 15,093, 25,638; [222, 11, 146]_4 A_146..A_151 = 387, 1,353, 3,135, 6,528, 12,300, 21,717; [218, 11, 143]_4 A_143..A_148 = 405, 1,308, 3,111, 6,585, 11,604, 20,331; [256, 11, 176]_4 parent A_176 = 100,368, A_180 = 443,904, A_184 = 0). Each record matrix equals the parent matrix restricted to the complement of its published puncture set, and the matrices in codes/*.json equal the _G.txt files. SHA256SUMS matched (all 19 files OK); Zenodo DOI 10.5281/zenodo.25140998 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds and constructions fetched live for n = 218, 222, 227, 232, k = 11, q = 4. The bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25140998",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 145,
+    "after": 146,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 157",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=222&k=11"
+   }
+  },
+  {
+   "id": "gf4-n218-k11",
+   "kind": "linear-code",
+   "family": "linear-codes-gf4-k11",
+   "release": "record-linear-codes-gf4-k11",
+   "commit": "5c877d12cdc8bb7ad4fa47fe04792a30a701f131",
+   "target": "[218, 11]_4 linear code over GF(4)",
+   "ours": "[218, 11, 143]_4",
+   "points": [
+    "[218, 11, 143]_4 · A_143 = 405 · all 4,194,303 nonzero codewords checked · extended BCH [256, 11, 176]_4 parent punctured in 38 coordinates"
+   ],
+   "compared_with": [
+    {
+     "text": "Grassl, codetables.de: [218, 11]_4 bounds 142..154 (best known code [218, 11, 142]_4, punctured BCH [255, 11, 175]_4 via [221, 11, 145]_4, last modified 2008-05-17)",
+     "source": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=218&k=11",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "d = 143 is one above the codetables.de lower bound 142 and below its upper bound 154",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent exhaustive evaluator (written from the GF(4) definition, sharing no code with the release) run on the five generator-matrix files at commit 5c877d1 (= tag v1.0.0), one code at a time: all 4^11 − 1 = 4,194,303 nonzero codewords enumerated (Gray code over the 22 GF(2)-generators G_i, w·G_i); no zero-weight codeword (rank 11), and d, A_d and the six-term low-weight spectrum matched the release README and codes/*.json for all five codes ([232, 11, 154]_4 A_154..A_159 = 534, 2,112, 5,361, 10,656, 18,441, 30,444; [227, 11, 150]_4 A_150..A_155 = 507, 1,647, 3,921, 8,874, 15,093, 25,638; [222, 11, 146]_4 A_146..A_151 = 387, 1,353, 3,135, 6,528, 12,300, 21,717; [218, 11, 143]_4 A_143..A_148 = 405, 1,308, 3,111, 6,585, 11,604, 20,331; [256, 11, 176]_4 parent A_176 = 100,368, A_180 = 443,904, A_184 = 0). Each record matrix equals the parent matrix restricted to the complement of its published puncture set, and the matrices in codes/*.json equal the _G.txt files. SHA256SUMS matched (all 19 files OK); Zenodo DOI 10.5281/zenodo.25140998 checked (version 1.0.0, linked to the v1.0.0 GitHub release); codetables.de lower and upper bounds and constructions fetched live for n = 218, 222, 227, 232, k = 11, q = 4. The bundled Python, C++, Sage and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25140998",
+   "headline": {
+    "metric": "d",
+    "higher": true,
+    "before": 142,
+    "after": 143,
+    "by": "Grassl, codetables.de",
+    "note": "upper bound 154",
+    "src": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=218&k=11"
+   }
+  },
+  {
    "id": "f3-cn6-negacyclic-rank14",
    "kind": "bilinear-rank",
    "family": "f3-negacyclic",
@@ -16257,6 +16414,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-13",
+   "kind": "published",
+   "text": "Linear codes over GF(4), dimension 11: four new codes [232, 11, 154]_4, [227, 11, 150]_4, [222, 11, 146]_4 and [218, 11, 143]_4, each with minimum distance one above the best known lower bound in Grassl's codetables.de (punctured BCH codes, last modified 2008-05-17; upper bounds 164, 160, 157, 154), checked over all 4,194,303 nonzero codewords. All four are puncturings of the extended BCH code [256, 11, 176]_4, which ties the listed code and is not counted.",
+   "link": "/research/#linear-codes-gf4-k11"
+  },
   {
    "date": "2026-12-13",
    "kind": "published",
