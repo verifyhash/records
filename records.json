@@ -15,7 +15,8 @@
   "Others only: rows listed at additionchains.com that we track but have no chain for, and circuit targets we audited where a published circuit is the best known and we have published none. Shown for completeness, not counted as ours.",
   "Public elsewhere: a shorter chain we found published outside additionchains.com (e.g. an open pull request). Our chain may still be the listed one there; the row names the holder of the shorter chain and is not counted as ours.",
   "Linear codes: held by VerifyHash when our minimum distance d is higher than the lower bound listed at codetables.de (Markus Grassl) and than every other published code with the same length, dimension and field that we found. Codes that only match a published code are not counted.",
-  "Complete caps: held by VerifyHash when our explicit complete cap in PG(N, q) is smaller than every published complete cap we found for the same space, which lowers the upper bound on t_2(N, q). Caps that only match a published size are not counted."
+  "Complete caps: held by VerifyHash when our explicit complete cap in PG(N, q) is smaller than every published complete cap we found for the same space, which lowers the upper bound on t_2(N, q). Caps that only match a published size are not counted.",
+  "Covering codes: held by VerifyHash when our explicit binary linear code with covering radius R and codimension r is shorter than every published code with the same r and R that we found, which lowers the upper bound on the length function ℓ_2(r, R). Codes that only match a published length are not counted."
  ],
  "families": [
   {
@@ -628,6 +629,15 @@
    "intro": "Second release of explicit complete caps in PG(N, q) (sets of points, no three collinear, such that every other point of the space lies on a secant line); the first release is listed under 'Smallest complete caps in PG(3, q) and PG(4, q)'. Their sizes are upper bounds on t_2(N, q), the smallest size of a complete cap. Five caps, in PG(4, 29), PG(3, 79), PG(3, 83), PG(3, 97) and PG(3, 101), are smaller than the randomized-greedy caps in the tables of Bartoli, Davydov, Kreshchuk, Marcugini and Pambianco (arXiv:1610.09656, Tables 2 and 4; Ars Combinatoria 147, 2019), which we found to be the smallest published for these q. Each cap is also the parity-check matrix of a quasi-perfect [n, n − N − 1, 4]_q code with covering radius 2. None is claimed optimal. Size = number of points (lower is better).",
    "release": "smallest-complete-caps-pg3-pg4-wave2",
    "doi": "10.5281/zenodo.25142426",
+   "page": null
+  },
+  {
+   "id": "binary-covering-codes-r12",
+   "title": "Binary linear covering code of covering radius 2 and codimension 12 (upper bound on ℓ_2(12, 2) = s_2(11, 1))",
+   "kind": "code",
+   "intro": "An explicit 12 × 105 binary parity-check matrix of a [105, 93, 3]_2 linear code with covering radius 2: every nonzero syndrome in F_2^12 is a column or the sum of two columns. Equivalently, the 105 columns form a 1-saturating set in PG(11, 2), so ℓ_2(12, 2) = s_2(11, 1) ≤ 105. The best published value we found is 107, from Davydov and Drozhzhina-Labinskaya (IEEE Trans. Inf. Theory 40(4), 1994), which is still the r = 12 entry in the tables of best known binary covering codes of radius 2 in Davydov, Marcugini and Pambianco (arXiv:2511.02542) and Davydov, Marcugini, Pambianco and Wu (arXiv:2609.16078 v2, October 2026). The code is locally optimal (deleting any column leaves a syndrome uncovered) and invariant under an order-5 linear map. The sphere-covering bound gives ℓ_2(12, 2) ≥ 91; 105 is not claimed optimal. Length n = number of columns (lower is better).",
+   "release": "record-binary-linear-covering-code-r12",
+   "doi": "10.5281/zenodo.25143376",
    "page": null
   },
   {
@@ -16882,6 +16892,44 @@
    }
   },
   {
+   "id": "binary-covering-code-r12-R2-n105",
+   "kind": "covering-code",
+   "family": "binary-covering-codes-r12",
+   "release": "record-binary-linear-covering-code-r12",
+   "commit": "0ac9df37300e31be439f4de367bae4483a98f0e6",
+   "target": "Shortest binary linear covering code with codimension r = 12 and covering radius R = 2, ℓ_2(12, 2) = s_2(11, 1)",
+   "ours": "[105, 93, 3]_2 code, covering radius 2",
+   "points": [
+    "[105, 93, 3]_2 code with covering radius 2: rank 12, all 4,095 nonzero syndromes covered by at most two columns, 30 codewords of weight 3 · file codes/H_r12_R2_n105.txt",
+    "minimal 1-saturating 105-set in PG(11, 2) (locally optimal) · covering density 5566/4096 ≈ 1.358887 (was 5779/4096 ≈ 1.410889)"
+   ],
+   "compared_with": [
+    {
+     "text": "Davydov, Drozhzhina-Labinskaya, IEEE Trans. Inf. Theory 40(4) (1994) 1270–1279: [107, 95]_2 2 code, ℓ_2(12, 2) ≤ 107; still listed as best known for r = 12 in arXiv:2609.16078 v2 (2026) and arXiv:2511.02542 (2025)",
+     "source": "https://arxiv.org/abs/2609.16078",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "105 is 2 below the published upper bound 107; ℓ_2(12, 2) = s_2(11, 1) ≤ 105. Not claimed optimal (sphere-covering bound 91)",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the column file at commit 0ac9df3 (= tag v1.0.0): SHA256SUMS matched (all 8 files OK); 105 distinct nonzero 12-bit columns, identical to the 12 × 105 matrix file; GF(2) rank 12; every one of the 4,095 nonzero syndromes is a column or a sum of two columns (0 uncovered), multiplicity histogram matched codes/index.json; 30 weight-3 codewords; deleting any single column leaves a syndrome uncovered (locally optimal); the column set is invariant under the order-5 map x, y ↦ 8x, 8y in GF(16) = GF(2)[t]/(t^4 + t + 1); density (1 + 105 + 5460)/4096 = 5566/4096. Zenodo DOI 10.5281/zenodo.25143376 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release). arXiv sources read: 2609.16078 v2 and 2511.02542 list r = 12 → 107 (1.41089, Davydov and Drozhzhina-Labinskaya 1994), and their families 26·2^(r/2−4)−1 and 51·2^(r/2−5)−1 are stated only for r = 10, 18, 20 and r ≥ 28; arXiv:2608.27494 (S. Wu) excludes r = 12 from its scope; a web search found nothing shorter. The bundled Python verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25143376",
+   "headline": {
+    "metric": "columns",
+    "higher": false,
+    "before": 107,
+    "after": 105,
+    "by": "Davydov & Drozhzhina-Labinskaya 1994, as listed in arXiv:2609.16078 v2",
+    "note": "best known for r = 12, R = 2",
+    "src": "https://arxiv.org/abs/2609.16078"
+   }
+  },
+  {
    "id": "gf2m-rs-gf256-11d-mul",
    "kind": "circuit",
    "family": "gf2m-rs",
@@ -18194,6 +18242,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-13",
+   "kind": "published",
+   "text": "Binary covering codes: an explicit [105, 93, 3]_2 linear code with covering radius 2 and codimension 12 (a minimal 1-saturating 105-set in PG(11, 2)), two columns shorter than the [107, 95]_2 code of Davydov and Drozhzhina-Labinskaya (1994), which is still the best known in the 2025–2026 tables of Davydov, Marcugini, Pambianco and Wu (arXiv:2511.02542, arXiv:2609.16078). So ℓ_2(12, 2) = s_2(11, 1) ≤ 105. Every syndrome was checked independently.",
+   "link": "/research/#binary-covering-codes-r12"
+  },
   {
    "date": "2026-12-13",
    "kind": "published",
