@@ -18,7 +18,8 @@
     "Complete caps: held by VerifyHash when our explicit complete cap in PG(N, q) is smaller than every published complete cap we found for the same space, which lowers the upper bound on t_2(N, q). Caps that only match a published size are not counted.",
     "Covering codes: held by VerifyHash when our explicit binary linear code with covering radius R and codimension r is shorter than every published code with the same r and R that we found, which lowers the upper bound on the length function ℓ_2(r, R). Codes that only match a published length are not counted.",
     "Large caps: held by VerifyHash when our explicit cap in PG(N, q) is larger than the lower bound on m_2(N, q) in Yves Edel's cap table and than every other published cap we found for the same space. Bounds that follow from it by a published recursive construction are listed with the cap, not counted separately.",
-    "Covering arrays: held by VerifyHash when our explicit covering array CA(N; t, k, v) has fewer rows than the best upper bound on CAN(t, k, v) in the ca-tools catalogue (which includes Colbourn's covering array tables) and than every other published result we found. Bounds for fewer columns that follow by deleting columns are listed with the array, not counted separately. Arrays that only match a published size are not counted."
+    "Covering arrays: held by VerifyHash when our explicit covering array CA(N; t, k, v) has fewer rows than the best upper bound on CAN(t, k, v) in the ca-tools catalogue (which includes Colbourn's covering array tables) and than every other published result we found. Bounds for fewer columns that follow by deleting columns are listed with the array, not counted separately. Arrays that only match a published size are not counted.",
+    "Constant-weight codes: held by VerifyHash when our explicit binary code with length n, minimum distance d and weight w has more codewords than the lower bound on A(n, d, w) in A. E. Brouwer's table of constant weight codes and than every other published code with the same parameters that we found. Codes that only match a published size are not counted."
   ],
   "families": [
     {
@@ -1000,6 +1001,15 @@
       "intro": "Fifth release of explicit covering arrays CA(N; t, k, v) (N × k arrays over {0, …, v − 1} in which every set of t columns contains every t-tuple of symbols at least once, so CAN(t, k, v) ≤ N); the earlier releases are listed under 'Covering arrays: new upper bounds on CAN(4, k, 4) for 34 ≤ k ≤ 45 and CAN(5, 15, 3)' and its second, third and fourth releases. Five strength-4 arrays over GF(9) = F_3[i]/(i^2 + 1) and GF(8) = F_2[u]/(u^3 + u + 1), built from 3-row covering perfect hash families on the affine elliptic quadric (ovoid) in AG(3, q) and given as AGL(1, F_q) starter rows, give CAN(4, 47, 9) ≤ 19665, CAN(4, k, 9) ≤ 24273 for k = 48, 49, CAN(4, 43, 8) ≤ 15016, CAN(4, k, 8) ≤ 15128 for k = 44, 45 and CAN(4, 46, 8) ≤ 15240. The v = 9, k = 47 array comes from an exact CPHF(3; 47, 9, 4) (no 4-subset of columns coplanar in all three rows), one column more than the SCPHF(3; 46, 9, 4) of K. Hashimoto (Zenodo, doi:10.5281/zenodo.24707785, December 2026), which gives CA(19665; 4, 46, 9); the other four add residual starter rows to near-CPHFs. Each is 112 to 5112 rows below the best value in the ca-tools covering array catalogue (chrispbsmolen/ca-tools, table/ca_frame.csv, generated 2026-12-13): 24777 for v = 9 and 15352 for v = 8 with at least these many columns, both 3,3-restricted SCPHF bounds of Colbourn and Lanus (2018); no catalogue entry with more columns is smaller, and Hashimoto's table of improved bounds has no v = 8, 9 entry at these k. Every array is invariant under AGL(1, F_q) and contains all q constant rows. The catalogue's lower bounds are 6804 for CAN(4, k, 9) and 4288 for CAN(4, k, 8); none of the arrays is claimed optimal. N = number of rows (lower is better).",
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25160383",
+      "page": null
+    },
+    {
+      "id": "constant-weight-code-a28-8-11",
+      "title": "Constant-weight binary code: A(28, 8, 11) ≥ 3879",
+      "kind": "code",
+      "intro": "An explicit binary constant-weight code of length 28, minimum Hamming distance 8 and weight 11 with 3,879 codewords, so A(28, 8, 11) ≥ 3879. The best lower bound listed in A. E. Brouwer's table of bounds for constant weight codes is 3842 (T. Francony, 2026-12-07); the listed upper bound is 11896 (Kim and Toan, semidefinite programming, arXiv:1212.3467). The code is a union of 44 orbits under a permutation group of order 192 that acts transitively on coordinates 0 to 23 and fixes coordinates 24 to 27. Not claimed optimal. M = number of codewords (higher is better).",
+      "release": "coding-theory-records",
+      "doi": "10.5281/zenodo.25165278",
       "page": null
     },
     {
@@ -28048,10 +28058,67 @@
         "note": "best catalogued upper bound",
         "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
       }
+    },
+    {
+      "id": "constant-weight-code-a28-8-11-3879",
+      "kind": "constant-weight-code",
+      "family": "constant-weight-code-a28-8-11",
+      "release": "coding-theory-records",
+      "commit": "d745ebe2dd8206c847abd1e78d760598918327c4",
+      "target": "Constant-weight code size A(28, 8, 11) (n = 28, d = 8, w = 11)",
+      "ours": "(28, 8, 11) constant-weight code, 3879 codewords",
+      "points": [
+        "3,879 distinct binary words of length 28 and weight 11, minimum distance 8 over all 7,521,381 pairs (distance spectrum 8: 425,868, 10: 811,056, 12: 2,038,416, 14: 2,367,648, 16: 1,310,961, 18: 485,976, 20: 78,240, 22: 3,216) · file releases/185-record-constant-weight-code-a28-8-11-3879/codes/a28_8_11_3879.txt",
+        "A(28, 8, 11) ≥ 3879 · invariant under a permutation group G of order 192 generated by (0,4,8,12,17,20)(1,5,9,13,16,21)(2,6,10,15,18,22)(3,7,11,14,19,23) and (0,22)(1,23)(2,4)(3,5)(6,7)(8,9)(14,15)(16,17); 44 orbits of sizes 3 (1), 6 (2), 24 (13), 48 (6), 96 (10), 192 (12) · file releases/185-record-constant-weight-code-a28-8-11-3879/codes/a28_8_11_3879_orbits.json"
+      ],
+      "compared_with": [
+        {
+          "text": "A. E. Brouwer, Bounds for constant weight codes (live table, checked 2026-12-13): 3842 ≤ A(28, 8, 11) ≤ 11896; lower bound 3842 by T. Francony (email 2026-12-07), upper bound by Kim and Toan",
+          "source": "https://www.win.tue.nl/~aeb/codes/Andw.html",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "H. K. Kim, P. T. Toan, Improved semidefinite programming bound on sizes of codes, arXiv:1212.3467: A(28, 8, 11) ≤ 11896",
+          "source": "https://arxiv.org/abs/1212.3467",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "Recent constant-weight code papers with no value for (28, 8, 11): C. D. Rosin, arXiv:2603.00174; W. Echols, arXiv:2608.13906; C. Dzoba, arXiv:2610.24025 (d = 6 only); P. R. A. Iskandar, arXiv:2611.24958 (d ≤ 6 only) (as listed in the release's prior-art record)",
+          "source": "https://arxiv.org/abs/2608.13906",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "subdir": "releases/185-record-constant-weight-code-a28-8-11-3879",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "37 codewords above the listed lower bound 3842; a lower bound, not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written from the definitions, sharing no code with the release) run on releases/185-record-constant-weight-code-a28-8-11-3879/codes/a28_8_11_3879.txt and codes/a28_8_11_3879_orbits.json at commit d745ebe (= tag v1.2.0): file SHA-256 matched releases/185-record-constant-weight-code-a28-8-11-3879/SHA256SUMS; 3,879 distinct words of length 28, all of weight 11; all 7,521,381 pairwise distances computed: minimum 8, spectrum identical to the release README; the two listed generators generate a group of order 192, the code is closed under both, and it splits into 44 orbits with the stated size histogram. Zenodo DOI 10.5281/zenodo.25165278 checked (VerifyHash, version 1.2.0, 2026-12-13, linked to the coding-theory-records v1.2.0 release). Brouwer's table fetched live: entry for n = 28, d = 8, w = 11 is 3842 (Fra) to 11896 (KT); the arXiv records of 2603.00174, 2608.13906, 2610.24025, 2611.24958 and 1212.3467 were checked to exist with the cited authors, their contents were not re-read. The maximality claim (no weight-11 word can be added) was not checked, and the bundled Python and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25165278",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 3842,
+        "after": 3879,
+        "by": "A. E. Brouwer, table of constant weight codes",
+        "note": "best listed lower bound",
+        "src": "https://www.win.tue.nl/~aeb/codes/Andw.html"
+      }
     }
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-13",
+      "kind": "published",
+      "text": "Constant-weight codes: an explicit binary code of length 28, minimum distance 8 and weight 11 with 3,879 codewords, so A(28, 8, 11) ≥ 3879 (was 3842, T. Francony, in A. E. Brouwer's table). It is a union of 44 orbits under a permutation group of order 192. All 7,521,381 pairwise distances were recomputed independently. Not claimed optimal.",
+      "link": "/research/#constant-weight-code-a28-8-11"
+    },
     {
       "date": "2026-12-13",
       "kind": "published",
