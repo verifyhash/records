@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**102 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 11:00 UTC`).
+**103 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-13 11:15 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -10,6 +10,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `162` | `2026-12-13 11:05:35 UTC` | [**`record-covering-arrays-can`**](https://github.com/verifyhash/record-covering-arrays-can/releases/tag/v1.0.0) | [`10.5281/zenodo.25151758`](https://doi.org/10.5281/zenodo.25151758) | [`.ots`](https://github.com/verifyhash/record-covering-arrays-can/blob/main/SHA256SUMS.ots) | 13 new CAN(t, k, v) upper bounds: CAN(4, 34..45, 4) reduced by 9..46 rows (down to N=1120..1240, AGL(1,F_4)-invariant, 4 constant rows) and CAN(5… |
 | `156` | `2026-12-13 09:40:04 UTC` | [**`record-m3-4general-sets-d5-codes`**](https://github.com/verifyhash/record-m3-4general-sets-d5-codes/releases/tag/v1.0.0) | [`10.5281/zenodo.25150070`](https://doi.org/10.5281/zenodo.25150070) | [`.ots`](https://github.com/verifyhash/record-m3-4general-sets-d5-codes/blob/main/SHA256SUMS.ots) | m_3(6,5)>=46 ([46,39,5]_5, +2 vs codetables.de 44); m_3(4,9)>=21 ([21,16,5]_9, +1 vs codetables.de 20); PG(4,7) n=20 ([20,15,5]_7, +2 vs codetabl… |
 | `154` | `2026-12-13 09:47:38 UTC` | [**`record-subspace-code-a2-8-4-4-5005`**](https://github.com/verifyhash/record-subspace-code-a2-8-4-4-5005/releases/tag/v1.0.0) | [`10.5281/zenodo.25150216`](https://doi.org/10.5281/zenodo.25150216) | [`.ots`](https://github.com/verifyhash/record-subspace-code-a2-8-4-4-5005/blob/main/SHA256SUMS.ots) | A_2(8, 4; 4) >= 5,005 (+203 over 4,802; 75,075/97,155 distinct 3-subspaces packed; 4,846 invariant core + 159 complement) |
 | `152` | `2026-12-13 09:07:37 UTC` | [**`record-largest-caps-m2-wave2`**](https://github.com/verifyhash/record-largest-caps-m2-wave2/releases/tag/v1.0.0) | [`10.5281/zenodo.25149488`](https://doi.org/10.5281/zenodo.25149488) | [`.ots`](https://github.com/verifyhash/record-largest-caps-m2-wave2/blob/main/SHA256SUMS.ots) | m_2(10, 3) >= 2,791 (+32 vs Canli 2026); m_2(4, 13) >= 390 (+2 vs Edel & Bierbrauer 2001); C_4(13) >= 388 (+1 vs Edel slice) |

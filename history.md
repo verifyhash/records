@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-13
 
-**27 verified release(s) published.**
+**28 verified release(s) published.**
 
+- **[`162` — New Upper Bounds for Covering Arrays CAN(4, k, 4) (34 <= k <= 45) and CAN(5, 15, 3)](https://github.com/verifyhash/record-covering-arrays-can/releases/tag/v1.0.0)** · `2026-12-13T11:05:35Z` — DOI [`10.5281/zenodo.25151758`](https://doi.org/10.5281/zenodo.25151758) — [`.ots`](https://github.com/verifyhash/record-covering-arrays-can/blob/main/SHA256SUMS.ots)
+  - 13 new CAN(t, k, v) upper bounds: CAN(4, 34..45, 4) reduced by 9..46 rows (down to N=1120..1240, AGL(1,F_4)-invariant, 4 constant rows) and CAN(5, 15, 3) <= 831 (vs. 842, AGL(1,F_3)-invariant, 3 constant rows)
+  - Prior best beaten: The live ca-tools table (chrispbsmolen/ca-tools, table/ca_frame.csv, generated 2026-12-13) gives the best-known values. For CAN(4,k,4): 1129 for k≤36 (CPHF 3-stage, IM-TJ-AJ-AG 2018); 1170 for k=37–39… ([GitHub ca-tools](https://github.com/chrispbsmolen/ca-tools), [GitHub ca-tools](https://github.com/chrispbsmolen/ca-tools/pull/225), [GitHub ca-tools](https://github.com/chrispbsmolen/ca-tools/pull/87))
 - **[`163` — Constant-Time Addition Chains for BLS12-381 (p - 11)/16, SM2 (sm2p256v1), and NIST P-192 / P-224 / P-521 Scalar Inversion](https://github.com/verifyhash/ecc-addition-chains-sm2-nist-bls381/releases/tag/v1.0.0)** · `2026-12-13T11:00:09Z` — DOI [`10.5281/zenodo.25151653`](https://doi.org/10.5281/zenodo.25151653) — [`.ots`](https://github.com/verifyhash/ecc-addition-chains-sm2-nist-bls381/blob/main/SHA256SUMS.ots)
   - BLS12-381 (p-11)/16: 440 (376S+64M vs addchain 446); SM2 n-2: 290 (255S+35M vs addchain 294); P-192 n-2: 219 (191S+28M vs addchain 221); P-224 n-2: 252 (222S+30M vs addchain 255); companion P-521 n-2: 565 (517S+48M vs addchain 583; Brian Smith 563 cited)
   - Prior best beaten: mmcloughlin/addchain v0.4.0 (`addchain search`, re-run locally): SM2 n-2 = 294 (253S+41M, also shipped in emmansun/gmsm); P-192 n-2 = 221; P-224 n-2 = 255; BLS12-381 (p-11)/16 = 446 (372S+74M; README … ([additionchains.com](https://additionchains.com/LargeChains.html), [additionchains.com](https://additionchains.com/LargeChains/additional-exponents.csv), [briansmith.org](https://briansmith.org/ecc-inversion-addition-chains-01))
