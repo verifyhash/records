@@ -723,6 +723,15 @@
    "page": null
   },
   {
+   "id": "large-caps-m2-wave2",
+   "title": "Large caps in PG(10, 3) and PG(4, 13) (lower bounds on m_2(10, 3) and m_2(4, 13))",
+   "kind": "geometry",
+   "intro": "Two explicit complete caps: a 2,791-cap in PG(10, 3) and a 390-cap in PG(4, 13) (sets of points, no three collinear, every other point of the space on a secant line). Their sizes are lower bounds on m_2(10, 3) and m_2(4, 13), the largest size of a cap; the best listed in Yves Edel's cap table (last changed Nov. 26, 2026) are 2,759, the cap of A. Canli (Quantavane, 2026; before it the 2,744-cap of Edel and Bierbrauer), and 388, the cap of Edel and Bierbrauer (Large caps in small spaces, Des. Codes Cryptogr. 23, 2001). The hyperplane x_10 = 0 meets the 2,791-cap in 534 points, leaving a 2,257-cap in AG(10, 3); the hyperplane x_4 = 0 meets the 390-cap in 2 points, leaving a 388-cap in AG(4, 13), one more than the largest affine part (387) of the 388-cap. The caps are also the parity-check matrices of [2791, 2780, 4]_3 and [390, 385, 4]_13 codes. Bounds in larger spaces from the recursive construction of Edel and Bierbrauer (Theorem 8) are listed with the caps, not counted separately. Not claimed optimal. Size = number of points (higher is better).",
+   "release": "record-largest-caps-m2-wave2",
+   "doi": "10.5281/zenodo.25149488",
+   "page": null
+  },
+  {
    "id": "binary-covering-codes-r12",
    "title": "Binary linear covering code of covering radius 2 and codimension 12 (upper bound on ℓ_2(12, 2) = s_2(11, 1))",
    "kind": "code",
@@ -19279,6 +19288,102 @@
    }
   },
   {
+   "id": "pg10-q3-cap-2791",
+   "kind": "large-cap",
+   "family": "large-caps-m2-wave2",
+   "release": "record-largest-caps-m2-wave2",
+   "commit": "7c198a124acdc0b5a9674999c9ab5bdca32657fd",
+   "target": "Largest cap m_2(10, 3) in PG(10, 3) (88,573 points)",
+   "ours": "complete 2,791-cap",
+   "points": [
+    "complete 2,791-cap in PG(10, 3): no three collinear, all 85,782 other points on at least 2 secants · file caps/pg10_3_2791.txt",
+    "[2791, 2780, 4]_3 code (parity-check matrix of rank 11) · hyperplane x_10 = 0 meets the cap in 534 points, leaving a 2,257-cap in AG(10, 3) (file caps/ag10_3_2257.txt)",
+    "Edel–Bierbrauer Theorem 8 with the 2,791-cap, as stated by the release: 25,120-cap in PG(13, 3), 55,820 in PG(14, 3), 125,606 in PG(15, 3) and 312,592 in PG(16, 3); listed here, not counted separately"
+   ],
+   "compared_with": [
+    {
+     "text": "Y. Edel, cap table (last changed Nov. 26, 2026): m_2(10, 3) ≥ 2,759 (A. Canli, 2026), m_2(4, 13) ≥ 388; no affine-cap entries",
+     "source": "https://www.yvesedel.de/Matritzen/CAPs/CAPMatIndex.html",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "A. Canli, Caps in PG(8,3), PG(10,3), PG(12,3), PG(9,5), PG(5,7), PG(8,7) and PG(4,16), Quantavane (2026): 2,759-cap in PG(10, 3)",
+     "source": "https://github.com/arhancanli/quantavane-caps",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "J. Bierbrauer, Y. Edel, Large caps in projective Galois spaces (survey, 2012): 2,744-cap in PG(10, 3)",
+     "source": "https://www.mathi.uni-heidelberg.de/~yves/Papers/CapSurvey.pdf",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "2,791 is 32 above the listed lower bound 2,759 (Canli) and 47 above the 2,744-cap of Edel and Bierbrauer; m_2(10, 3) ≥ 2,791. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the four cap files at commit 7c198a1 (= tag v1.0.0), one cap at a time: SHA256SUMS matched (all 11 files OK); entries in F_q (q prime), each column normalized with last nonzero coordinate 1, all columns distinct, rank N + 1; for every pair of cap points all q − 1 further points of the secant line were enumerated and normalized: none is a cap point (no three collinear) and together they cover every point of the space outside the cap (complete; secants per outside point 2–534 in PG(10, 3) and 1–178 in PG(4, 13), as in caps/index.json); the columns with x_N ≠ 0 equal the affine cap files (534 + 2,257 and 2 + 388 points); the dual weight distributions were enumerated over all codewords (PG(10, 3): 171 distinct nonzero weights, 1,729 to 2,257; PG(4, 13): 48, 250 to 388), matching caps/index.json; the Theorem 8 arithmetic was recomputed. Zenodo DOI 10.5281/zenodo.25149488 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); Edel's cap table fetched live (PG(10, 3) = 2,759 [Canli], PG(4, 13) = 388; generator matrices listed for the 2,744-cap in PG(10, 3) and the 388-cap in PG(4, 13)); github.com/arhancanli/quantavane-caps read (2,759-cap in PG(10, 3), no PG(4, 13) cap); a web search found no larger published cap in either space. The hypotheses of Theorem 8 for the corollaries were not rechecked, and the bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25149488",
+   "headline": {
+    "metric": "points",
+    "higher": true,
+    "before": 2759,
+    "after": 2791,
+    "by": "A. Canli 2026 (Edel cap table)",
+    "note": "",
+    "src": "https://www.yvesedel.de/Matritzen/CAPs/CAPMatIndex.html"
+   }
+  },
+  {
+   "id": "pg4-q13-cap-390",
+   "kind": "large-cap",
+   "family": "large-caps-m2-wave2",
+   "release": "record-largest-caps-m2-wave2",
+   "commit": "7c198a124acdc0b5a9674999c9ab5bdca32657fd",
+   "target": "Largest cap m_2(4, 13) in PG(4, 13) (30,941 points)",
+   "ours": "complete 390-cap",
+   "points": [
+    "complete 390-cap in PG(4, 13): no three collinear, all 30,551 other points on a secant · file caps/pg4_13_390.txt",
+    "[390, 385, 4]_13 code (parity-check matrix of rank 5) · hyperplane x_4 = 0 meets the cap in 2 points, leaving a 388-cap in AG(4, 13) (file caps/ag4_13_388.txt; 387 from the Edel–Bierbrauer 388-cap; no published affine table entry found, so not counted)",
+    "Edel–Bierbrauer Theorem 8 with w = 388, s = 2, as stated by the release: 388 · 170 + 2 = 65,962-cap in PG(7, 13) and 388 · 390 + 2 = 151,322-cap in PG(8, 13); listed here, not counted separately"
+   ],
+   "compared_with": [
+    {
+     "text": "Y. Edel, cap table (last changed Nov. 26, 2026): m_2(10, 3) ≥ 2,759 (A. Canli, 2026), m_2(4, 13) ≥ 388; no affine-cap entries",
+     "source": "https://www.yvesedel.de/Matritzen/CAPs/CAPMatIndex.html",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "Y. Edel, J. Bierbrauer, Large caps in small spaces, Des. Codes Cryptogr. 23 (2001) 197–212: 388-cap in PG(4, 13)",
+     "source": "https://www.yvesedel.de/Matritzen/CAPs/CAPMatIndex.html",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "390 is 2 above the listed lower bound 388; m_2(4, 13) ≥ 390. Not claimed optimal",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the four cap files at commit 7c198a1 (= tag v1.0.0), one cap at a time: SHA256SUMS matched (all 11 files OK); entries in F_q (q prime), each column normalized with last nonzero coordinate 1, all columns distinct, rank N + 1; for every pair of cap points all q − 1 further points of the secant line were enumerated and normalized: none is a cap point (no three collinear) and together they cover every point of the space outside the cap (complete; secants per outside point 2–534 in PG(10, 3) and 1–178 in PG(4, 13), as in caps/index.json); the columns with x_N ≠ 0 equal the affine cap files (534 + 2,257 and 2 + 388 points); the dual weight distributions were enumerated over all codewords (PG(10, 3): 171 distinct nonzero weights, 1,729 to 2,257; PG(4, 13): 48, 250 to 388), matching caps/index.json; the Theorem 8 arithmetic was recomputed. Zenodo DOI 10.5281/zenodo.25149488 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); Edel's cap table fetched live (PG(10, 3) = 2,759 [Canli], PG(4, 13) = 388; generator matrices listed for the 2,744-cap in PG(10, 3) and the 388-cap in PG(4, 13)); github.com/arhancanli/quantavane-caps read (2,759-cap in PG(10, 3), no PG(4, 13) cap); a web search found no larger published cap in either space. The hypotheses of Theorem 8 for the corollaries were not rechecked, and the bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25149488",
+   "headline": {
+    "metric": "points",
+    "higher": true,
+    "before": 388,
+    "after": 390,
+    "by": "Edel & Bierbrauer 2001 (Edel cap table)",
+    "note": "",
+    "src": "https://www.yvesedel.de/Matritzen/CAPs/CAPMatIndex.html"
+   }
+  },
+  {
    "id": "binary-covering-code-r12-R2-n105",
    "kind": "covering-code",
    "family": "binary-covering-codes-r12",
@@ -20629,6 +20734,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-13",
+   "kind": "published",
+   "text": "Large caps, second release: an explicit complete 2,791-cap in PG(10, 3) and an explicit complete 390-cap in PG(4, 13), above the lower bounds 2,759 (A. Canli, 2026) and 388 (Edel and Bierbrauer, 2001) in Yves Edel's cap table. So m_2(10, 3) ≥ 2,791 and m_2(4, 13) ≥ 390. Deleting a hyperplane gives a 2,257-cap in AG(10, 3) and a 388-cap in AG(4, 13). The cap property and completeness were checked independently over every point of each space.",
+   "link": "/research/#large-caps-m2-wave2"
+  },
   {
    "date": "2026-12-13",
    "kind": "published",
