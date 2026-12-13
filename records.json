@@ -741,6 +741,15 @@
    "page": null
   },
   {
+   "id": "subspace-codes-a2-8-4-4",
+   "title": "Binary constant-dimension subspace code A_2(8, 4; 4)",
+   "kind": "code",
+   "intro": "An explicit set of 5,005 four-dimensional subspaces of F_2^8 (each given by a 4 × 8 generator matrix in reduced row echelon form) with minimum subspace distance 4: any two distinct codewords meet in a subspace of dimension at most 2, equivalently no 3-dimensional subspace lies in two codewords. So A_2(8, 4; 4) ≥ 5,005. The best published lower bound we found is 4,802 (Zhou, Chen, Zhang, Shi and He, WASA 2021, as cited in S. Kurz, 'Constructions and bounds for subspace codes', arXiv:2112.11766), which extends the 4,801-codeword code of Braun, Östergård and Wassermann (Exp. Math. 27(2), 2018). 4,846 of the codewords form a subcode invariant under a group (C_15 × C_15) ⋊ C_2 of order 450 (18 orbits); the other 159 are direct sums of 2-subspaces of the two halves (144) or meet the right half in a 3-subspace (15). The anticode bound gives A_2(8, 4; 4) ≤ 6,477; 5,005 is not claimed optimal. Cardinality (higher is better).",
+   "release": "record-subspace-code-a2-8-4-4-5005",
+   "doi": "10.5281/zenodo.25150216",
+   "page": null
+  },
+  {
    "id": "m3-4general-sets-d5",
    "title": "Large 4-general sets in PG(6, 5), PG(4, 9) and PG(4, 7) (lower bounds on m_3(N, q)) and distance-5 linear codes",
    "kind": "geometry",
@@ -19464,6 +19473,57 @@
     "by": "Davydov & Drozhzhina-Labinskaya 1994, as listed in arXiv:2609.16078 v2",
     "note": "best known for r = 12, R = 2",
     "src": "https://arxiv.org/abs/2609.16078"
+   }
+  },
+  {
+   "id": "a2-8-4-4-5005",
+   "kind": "subspace-code",
+   "family": "subspace-codes-a2-8-4-4",
+   "release": "record-subspace-code-a2-8-4-4-5005",
+   "commit": "59d6c748b45bb7c9efad0473b48cb7d93704dafb",
+   "target": "Largest binary constant-dimension subspace code of 4-subspaces of F_2^8 with minimum subspace distance 4, A_2(8, 4; 4)",
+   "ours": "(8, 5005, 4; 4)_2 code",
+   "points": [
+    "(8, 5,005, 4; 4)_2 constant-dimension code: 5,005 distinct 4-subspaces of F_2^8, every pair meeting in dimension ≤ 2 (subspace distance ≥ 4) · file codes/a2_8_4_4_5005.txt",
+    "3-subspace packing: 5,005 · 15 = 75,075 distinct 3-subspaces of the 97,155 in F_2^8, none shared · pair distance distribution over all 12,522,510 pairs: d = 4: 1,374,693, d = 6: 6,959,110, d = 8: 4,188,707",
+    "4,846 codewords with dim(U ∩ A_4) ≤ 1 form a subcode invariant under (C_15 × C_15) ⋊ C_2 (order 450, 18 orbits); 159 further codewords (144 with dim(U ∩ A_4) = 2, 15 with dim(U ∩ A_4) = 3)"
+   ],
+   "compared_with": [
+    {
+     "text": "S. Kurz, Constructions and bounds for subspace codes, arXiv:2112.11766: A_2(8, 4; 4) ≥ 4802 (Zhou, Chen, Zhang, Shi, He, A construction for constant dimension codes from the known codes, WASA 2021, Springer LNCS, pp. 253–262, extending the 4801 code of Braun, Östergård, Wassermann) and A_2(8, 4; 4) ≤ 6477 (anticode bound)",
+     "source": "https://arxiv.org/abs/2112.11766",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "M. Braun, P. R. J. Östergård, A. Wassermann, New lower bounds for binary constant-dimension subspace codes, Experimental Mathematics 27(2) (2018) 179–183: A_2(8, 4; 4) ≥ 4801",
+     "source": "https://research.aalto.fi/en/publications/new-lower-bounds-for-binary-constant-dimension-subspace-codes/",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "D. Heinlein, S. Kurz, Binary subspace codes in small ambient spaces, arXiv:1804.02219: 4801 ≤ A_2(8, 4; 4) ≤ 6477",
+     "source": "https://arxiv.org/abs/1804.02219",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "203 above the published lower bound 4,802; A_2(8, 4; 4) ≥ 5,005. Not claimed optimal (anticode bound 6,477)",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator (written from the definitions, sharing no code with the release) run on codes/a2_8_4_4_5005.txt at commit 59d6c74 (HEAD; the code file is unchanged since release tag v1.0.0 = 5985083, only SHA256SUMS.ots differs): file SHA-256 matched SHA256SUMS; 5,005 lines of four 8-bit rows, each spanning a 4-dimensional subspace (16 vectors), all 5,005 distinct; the 15 hyperplanes (3-subspaces) of every codeword enumerated: 75,075 distinct, so no 3-subspace lies in two codewords and the minimum subspace distance is 4; intersection sizes of all 12,522,510 pairs recomputed (dim 2: 1,374,693, dim 1: 6,959,110, dim 0: 4,188,707, none of dim ≥ 3), and the S_4 / A_4 intersection profiles (3210/1125/669/0/1 and 1471/3375/144/15/0) matched codes/index.json. Zenodo DOI 10.5281/zenodo.25150216 checked (VerifyHash, 2026-12-13, same title, linked to the v1.0.0 release). arXiv:2112.11766 read (A_2(8, 4; 4) ≥ 4802 from reference [235], Zhou et al. 2021, extending the 4801 code of Braun, Östergård and Wassermann; ≤ 6477); a web search found no larger published lower bound. The group invariance and the non-extendability claim were not re-checked, and the bundled Python and Magma verifiers were not run"
+   },
+   "doi": "10.5281/zenodo.25150216",
+   "headline": {
+    "metric": "codewords",
+    "higher": true,
+    "before": 4802,
+    "after": 5005,
+    "by": "Zhou et al. 2021, as cited in Kurz, arXiv:2112.11766",
+    "note": "best published lower bound",
+    "src": "https://arxiv.org/abs/2112.11766"
    }
   },
   {
