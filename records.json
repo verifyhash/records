@@ -715,6 +715,15 @@
       "page": null
     },
     {
+      "id": "hso-gf49-septenary-qecc",
+      "title": "GF(49)-linear Hermitian self-orthogonal codes and pure septenary stabilizer codes [[n, k, d]]_7",
+      "kind": "code",
+      "intro": "Linear [n, r]_49 codes C over GF(49) = GF(7)[ω]/(ω^2 + 6ω + 3) that are Hermitian self-orthogonal for the involution x ↦ x^7 (C ⊆ C^⊥H: G·G^(7)T = 0), given as explicit r × n generator matrices in bordered 2-quasi-cyclic form (n = 2m + 1: two cyclic blocks of length m and one fixed border coordinate). By the Hermitian construction of Ashikhmin–Knill and Ketkar–Klappenecker–Kumar–Sarvepalli each yields a pure septenary (q = 7) stabilizer code [[n, n − 2r, d]]_7 with d = d(C^⊥H): [[13, 3, 6]]_7, [[21, 5, 8]]_7, [[33, 15, 8]]_7 and [[35, 17, 8]]_7. Hermitian self-orthogonality, rank, quasi-cyclic invariance and the exact Hermitian dual distance (no d − 1 columns of G linearly dependent, some d columns dependent) were checked independently by exhaustive search. Compared with the q = 49 ([[n, k]]_7 over GF(7^2)) quantum-code bounds in Markus Grassl's codetables.de (tables last changed 23.05.2024) and with M. Grassl and M. Rötteler, Quantum MDS codes over small fields, ISIT 2015 (arXiv:1502.05267). Each of the 4 raises the codetables.de lower bound by one; [[13, 3, 6]]_7 meets the quantum Singleton bound n − k = 2(d − 1) and the codetables.de upper bound 6, so it is a quantum MDS code and that entry is closed. The others are not claimed optimal. By lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] the [[21, 5, 8]]_7 code also gives [[22, 5, 8]]_7, one above the listed lower bound; it is listed with its parent code, not counted separately. The release is in releases/180-record-septenary-quantum-gf49-hso of the boolean-circuits repository. Length n · dimension k · minimum distance d (higher d is better).",
+      "release": "boolean-circuits",
+      "doi": "10.5281/zenodo.25162018",
+      "page": null
+    },
+    {
       "id": "f3-negacyclic",
       "title": "Bilinear multiplication in F_3[x]/(x^6 + 1) (tensor rank)",
       "kind": "tensor",
@@ -20358,6 +20367,170 @@
         "by": "Grassl, codetables.de",
         "note": "upper bound 10",
         "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=72&k=52"
+      }
+    },
+    {
+      "id": "hso-gf49-n13-k3-d6",
+      "kind": "linear-code",
+      "family": "hso-gf49-septenary-qecc",
+      "release": "boolean-circuits",
+      "subdir": "releases/180-record-septenary-quantum-gf49-hso",
+      "commit": "1b4ec8f530dbadc244f4637180f181d8f565d916",
+      "target": "[[13, 3]]_7 septenary stabilizer code from a Hermitian self-orthogonal [13, 5]_49 code",
+      "ours": "[[13, 3, 6]]_7",
+      "points": [
+        "[13, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [13, 8, 6]_49 · pure [[13, 3, 6]]_7",
+        "bordered 2-quasi-cyclic, m = 6, one border coordinate",
+        "quantum MDS (n − k = 2(d − 1) = 10); meets the quantum Singleton bound"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[13, 3]]_7 bounds 5..6",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=13&k=3",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "M. Grassl and M. Rötteler, Quantum MDS codes over small fields, ISIT 2015 (arXiv:1502.05267): septenary d = 6 QMDS lengths 13, 15 and 17 left open (as stated in the release; not re-read by us)",
+          "source": "https://arxiv.org/abs/1502.05267",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and equals its upper bound 6 (quantum Singleton bound), so the entry is closed: [[13, 3, 6]]_7 is quantum MDS",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in C from the GF(49) = GF(7)[ω]/(ω^2 + 6ω + 3) definition, field axioms, primitivity of ω (order 48) and the conjugation x ↦ x^7 (ω ↦ 1 − ω) checked, sharing no code with the release) run on the 4 generator-matrix files in releases/180-record-septenary-quantum-gf49-hso/codes/ at commit 1b4ec8f (= tag v1.7.0), one code at a time: rank_F49(G) = r, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), invariance of the row space under the simultaneous cyclic shift of the two length-m blocks with the border coordinate fixed, the bundled weight-d witness lies in C^⊥H, and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G (a vector of C^⊥H of weight w is a linear dependency among w columns of G up to conjugation): no d − 1 columns are linearly dependent over GF(49) (all 8,731,847 subsets of at most 7 columns for the [35, 9]_49 code), so d(C^⊥H) = d for all 4 (negative control: changing one entry of the [13, 5]_49 matrix breaks self-orthogonality, rank-space invariance and the witness, and gives dependencies among 5 columns). Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. Code files, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25162018 checked (version 1.7.0, published 2026-12-13, linked to the boolean-circuits v1.7.0 GitHub release); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) bounds fetched live on 2026-12-13 for all 4 primary parameters and [[22, 5]] (table footer last change 23.05.2024) and matched the release README. The literature named in the release (arXiv:1502.05267, 2106.10180, 2405.15057, 2412.13613) was not re-read by us beyond the arXiv:1502.05267 abstract; the corollary follows from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25162018",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 6 reached (quantum MDS)",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=13&k=3"
+      }
+    },
+    {
+      "id": "hso-gf49-n21-k5-d8",
+      "kind": "linear-code",
+      "family": "hso-gf49-septenary-qecc",
+      "release": "boolean-circuits",
+      "subdir": "releases/180-record-septenary-quantum-gf49-hso",
+      "commit": "1b4ec8f530dbadc244f4637180f181d8f565d916",
+      "target": "[[21, 5]]_7 septenary stabilizer code from a Hermitian self-orthogonal [21, 8]_49 code",
+      "ours": "[[21, 5, 8]]_7",
+      "points": [
+        "[21, 8]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [21, 13, 8]_49 · pure [[21, 5, 8]]_7",
+        "bordered 2-quasi-cyclic, m = 10, one border coordinate",
+        "also [[22, 5, 8]]_7 by lengthening (codetables.de 7..9)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[21, 5]]_7 bounds 7..9; [[22, 5]] 7..9",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=21&k=5",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 8 is one above the codetables.de lower bound 7 and below its upper bound 9; not claimed optimal; [[22, 5, 8]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in C from the GF(49) = GF(7)[ω]/(ω^2 + 6ω + 3) definition, field axioms, primitivity of ω (order 48) and the conjugation x ↦ x^7 (ω ↦ 1 − ω) checked, sharing no code with the release) run on the 4 generator-matrix files in releases/180-record-septenary-quantum-gf49-hso/codes/ at commit 1b4ec8f (= tag v1.7.0), one code at a time: rank_F49(G) = r, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), invariance of the row space under the simultaneous cyclic shift of the two length-m blocks with the border coordinate fixed, the bundled weight-d witness lies in C^⊥H, and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G (a vector of C^⊥H of weight w is a linear dependency among w columns of G up to conjugation): no d − 1 columns are linearly dependent over GF(49) (all 8,731,847 subsets of at most 7 columns for the [35, 9]_49 code), so d(C^⊥H) = d for all 4 (negative control: changing one entry of the [13, 5]_49 matrix breaks self-orthogonality, rank-space invariance and the witness, and gives dependencies among 5 columns). Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. Code files, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25162018 checked (version 1.7.0, published 2026-12-13, linked to the boolean-circuits v1.7.0 GitHub release); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) bounds fetched live on 2026-12-13 for all 4 primary parameters and [[22, 5]] (table footer last change 23.05.2024) and matched the release README. The literature named in the release (arXiv:1502.05267, 2106.10180, 2405.15057, 2412.13613) was not re-read by us beyond the arXiv:1502.05267 abstract; the corollary follows from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25162018",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 7,
+        "after": 8,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 9",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=21&k=5"
+      }
+    },
+    {
+      "id": "hso-gf49-n33-k15-d8",
+      "kind": "linear-code",
+      "family": "hso-gf49-septenary-qecc",
+      "release": "boolean-circuits",
+      "subdir": "releases/180-record-septenary-quantum-gf49-hso",
+      "commit": "1b4ec8f530dbadc244f4637180f181d8f565d916",
+      "target": "[[33, 15]]_7 septenary stabilizer code from a Hermitian self-orthogonal [33, 9]_49 code",
+      "ours": "[[33, 15, 8]]_7",
+      "points": [
+        "[33, 9]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [33, 24, 8]_49 · pure [[33, 15, 8]]_7",
+        "bordered 2-quasi-cyclic, m = 16, one border coordinate"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[33, 15]]_7 bounds 7..10",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=33&k=15",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 8 is one above the codetables.de lower bound 7 and below its upper bound 10; not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in C from the GF(49) = GF(7)[ω]/(ω^2 + 6ω + 3) definition, field axioms, primitivity of ω (order 48) and the conjugation x ↦ x^7 (ω ↦ 1 − ω) checked, sharing no code with the release) run on the 4 generator-matrix files in releases/180-record-septenary-quantum-gf49-hso/codes/ at commit 1b4ec8f (= tag v1.7.0), one code at a time: rank_F49(G) = r, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), invariance of the row space under the simultaneous cyclic shift of the two length-m blocks with the border coordinate fixed, the bundled weight-d witness lies in C^⊥H, and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G (a vector of C^⊥H of weight w is a linear dependency among w columns of G up to conjugation): no d − 1 columns are linearly dependent over GF(49) (all 8,731,847 subsets of at most 7 columns for the [35, 9]_49 code), so d(C^⊥H) = d for all 4 (negative control: changing one entry of the [13, 5]_49 matrix breaks self-orthogonality, rank-space invariance and the witness, and gives dependencies among 5 columns). Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. Code files, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25162018 checked (version 1.7.0, published 2026-12-13, linked to the boolean-circuits v1.7.0 GitHub release); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) bounds fetched live on 2026-12-13 for all 4 primary parameters and [[22, 5]] (table footer last change 23.05.2024) and matched the release README. The literature named in the release (arXiv:1502.05267, 2106.10180, 2405.15057, 2412.13613) was not re-read by us beyond the arXiv:1502.05267 abstract; the corollary follows from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25162018",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 7,
+        "after": 8,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 10",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=33&k=15"
+      }
+    },
+    {
+      "id": "hso-gf49-n35-k17-d8",
+      "kind": "linear-code",
+      "family": "hso-gf49-septenary-qecc",
+      "release": "boolean-circuits",
+      "subdir": "releases/180-record-septenary-quantum-gf49-hso",
+      "commit": "1b4ec8f530dbadc244f4637180f181d8f565d916",
+      "target": "[[35, 17]]_7 septenary stabilizer code from a Hermitian self-orthogonal [35, 9]_49 code",
+      "ours": "[[35, 17, 8]]_7",
+      "points": [
+        "[35, 9]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [35, 26, 8]_49 · pure [[35, 17, 8]]_7",
+        "bordered 2-quasi-cyclic, m = 17, one border coordinate"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[35, 17]]_7 bounds 7..10",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=35&k=17",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 8 is one above the codetables.de lower bound 7 and below its upper bound 10; not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written in C from the GF(49) = GF(7)[ω]/(ω^2 + 6ω + 3) definition, field axioms, primitivity of ω (order 48) and the conjugation x ↦ x^7 (ω ↦ 1 − ω) checked, sharing no code with the release) run on the 4 generator-matrix files in releases/180-record-septenary-quantum-gf49-hso/codes/ at commit 1b4ec8f (= tag v1.7.0), one code at a time: rank_F49(G) = r, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), invariance of the row space under the simultaneous cyclic shift of the two length-m blocks with the border coordinate fixed, the bundled weight-d witness lies in C^⊥H, and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G (a vector of C^⊥H of weight w is a linear dependency among w columns of G up to conjugation): no d − 1 columns are linearly dependent over GF(49) (all 8,731,847 subsets of at most 7 columns for the [35, 9]_49 code), so d(C^⊥H) = d for all 4 (negative control: changing one entry of the [13, 5]_49 matrix breaks self-orthogonality, rank-space invariance and the witness, and gives dependencies among 5 columns). Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. Code files, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25162018 checked (version 1.7.0, published 2026-12-13, linked to the boolean-circuits v1.7.0 GitHub release); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) bounds fetched live on 2026-12-13 for all 4 primary parameters and [[22, 5]] (table footer last change 23.05.2024) and matched the release README. The literature named in the release (arXiv:1502.05267, 2106.10180, 2405.15057, 2412.13613) was not re-read by us beyond the arXiv:1502.05267 abstract; the corollary follows from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25162018",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 7,
+        "after": 8,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 10",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=35&k=17"
       }
     },
     {
