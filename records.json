@@ -497,6 +497,15 @@
    "page": null
   },
   {
+   "id": "tinyjambu-grain",
+   "title": "TinyJAMBU and Grain-128AEADv2 circuits (TinyJAMBU-128/192/256 keyed permutations and key + nonce initializations, Grain-128AEADv2 initialization and NORMAL-mode blocks)",
+   "kind": "circuit",
+   "intro": "Wu and Huang's TinyJAMBU (128-bit NLFSR keyed permutation) and Hell, Johansson, Meier, Sönnerup and Yoshida's Grain-128AEADv2 (LFSR + NFSR stream cipher), both NIST lightweight-cryptography finalists, as flat circuits over {AND, XOR, XNOR}, no NOT gates, no dead gates. TinyJAMBU's NAND is folded into an XNOR (5 gates per step); Grain's NFSR feedback and pre-output filter are factored to share AND gates (7,642 AND for the 512-clock initialization instead of 10,240 term by term). LSB-first bit order within each 32-bit word for TinyJAMBU and spec bit indices for Grain. The TinyJAMBU-128 v1 initialization is compared against Mandal's published CBMC-GC circuit; no gate-level circuit was found for the v2 initializations, the keyed permutations or Grain-128AEAD(v2), so those rows are first published. Gates · AND gates · gate depth · AND-depth.",
+   "release": "tinyjambu-grain128aead-boolean-circuits",
+   "doi": "10.5281/zenodo.25145267",
+   "page": null
+  },
+  {
    "id": "linear-codes",
    "title": "Linear error-correcting codes over GF(8) and GF(9)",
    "kind": "code",
@@ -13476,6 +13485,316 @@
    "doi": "10.5281/zenodo.25140696"
   },
   {
+   "id": "tinyjambu128-v1-init",
+   "kind": "circuit",
+   "family": "tinyjambu-grain",
+   "release": "tinyjambu-grain128aead-boolean-circuits",
+   "commit": "7b2e47a335d6ddd858625e129f0b1defbb14d753",
+   "target": "TinyJAMBU-128 v1 initialization, key + nonce setup (2,176 steps; 224 in → 128)",
+   "ours": "10,599 gates · 2,118 AND",
+   "points": [
+    "10,599 g · 2,118 AND · GD 120 · AD 50",
+    "12,990 g · 2,118 AND · GD 104 · AD 50"
+   ],
+   "compared_with": [
+    {
+     "text": "Mandal (UNB, Boolean circuits for NIST LWC candidates, CBMC-GC) tinyjambu128_init_circ.txt: 11,696 g (2,118 AND + 8,422 XOR + 1,156 INV) · GD 277 (248 with INV free) · AD 50; all-zero key and nonce give the same state as our reference",
+     "source": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/tinyjambu128_init_circ.txt",
+     "recounted": true,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "No other published gate-level TinyJAMBU circuit found (NIST Circuit Complexity collection; Bristol Fashion MPC circuits; Mandal's UNB collection, which has the TinyJAMBU-128 v1 initialization only; ePrint and web searches). Abidin, Pohle and Preneel (ePrint 2023/1426) exclude TinyJAMBU. Context only.",
+     "source": "https://github.com/usnistgov/Circuits",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "ahead",
+   "holder": "VerifyHash",
+   "note": "10,599 g at GD 120 beats Mandal's circuit on total gates and gate depth together at the same 2,118 AND and AND-depth 50; 12,990 g at GD 104 is shallower still but has more gates. Gate totals count Mandal's INV gates, as in our other Bristol comparisons; without them his circuit has 10,540 AND/XOR gates, 59 fewer than 10,599, so the gate saving comes from removing the NOT gates, while gate depth is lower either way (120 vs 248)",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 20 gate lists at commit 7b2e47a (= tag v1.0.0), one circuit at a time: reference TinyJAMBU keyed permutation and key/nonce initialization (v1: P_1024 + 3 × P_384; v2: P_1024/1152/1280 + 3 × P_640, FrameBits 0x10) and Grain-128AEADv2 clocking (NORMAL mode, 320 INIT clocks with pre-output fed back, 64 ADDKEY clocks, 64 + 64 clocks filling the accumulator and shift register) written from the specifications; TinyJAMBU reference anchored by running Mandal's published tinyjambu128_init_circ.txt through the same evaluator (all-zero key and nonce give the same 128-bit state; 11,696 g = 2,118 AND + 8,422 XOR + 1,156 INV, GD 277 with INV counted / 248 without, AD 50 recounted); each circuit evaluated bitsliced on 64 vectors (all-zero, all-one and 62 random) against the reference: 64/64 matched for all 20, and a last-gate mutation changed the outputs of every circuit. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25145267 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The Grain-128AEADv2 reference was not anchored to the NIST KATs, and the bundled verifier was not run"
+   },
+   "headline": {
+    "metric": "gates",
+    "before": 11696,
+    "after": 10599,
+    "by": "Mandal (UNB) tinyjambu128_init_circ.txt",
+    "note": "also gate depth 277 → 120 (or 104 at 12,990 g) at the same 2,118 AND and AND-depth 50, and no NOT gates (1,156 INV → 0)",
+    "src": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/tinyjambu128_init_circ.txt"
+   },
+   "doi": "10.5281/zenodo.25145267"
+  },
+  {
+   "id": "tinyjambu128-v2-init",
+   "kind": "circuit",
+   "family": "tinyjambu-grain",
+   "release": "tinyjambu-grain128aead-boolean-circuits",
+   "commit": "7b2e47a335d6ddd858625e129f0b1defbb14d753",
+   "target": "TinyJAMBU-128 v2 initialization, key + nonce setup (2,944 steps; 224 in → 128)",
+   "ours": "14,439 gates · 2,886 AND",
+   "points": [
+    "14,439 g · 2,886 AND · GD 161 · AD 68",
+    "17,878 g · 2,886 AND · GD 140 · AD 68"
+   ],
+   "compared_with": [
+    {
+     "text": "Mandal's UNB collection has the TinyJAMBU-128 v1 initialization (2,176 steps) only; no gate-level v2 initialization found. Context only.",
+     "source": "https://www.cs.unb.ca/~kmandal/nistlwc/lwc_circuit.html",
+     "recounted": false,
+     "checked": "2026-12-13"
+    },
+    {
+     "text": "No other published gate-level TinyJAMBU circuit found (NIST Circuit Complexity collection; Bristol Fashion MPC circuits; Mandal's UNB collection, which has the TinyJAMBU-128 v1 initialization only; ePrint and web searches). Abidin, Pohle and Preneel (ePrint 2023/1426) exclude TinyJAMBU. Context only.",
+     "source": "https://github.com/usnistgov/Circuits",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 20 gate lists at commit 7b2e47a (= tag v1.0.0), one circuit at a time: reference TinyJAMBU keyed permutation and key/nonce initialization (v1: P_1024 + 3 × P_384; v2: P_1024/1152/1280 + 3 × P_640, FrameBits 0x10) and Grain-128AEADv2 clocking (NORMAL mode, 320 INIT clocks with pre-output fed back, 64 ADDKEY clocks, 64 + 64 clocks filling the accumulator and shift register) written from the specifications; TinyJAMBU reference anchored by running Mandal's published tinyjambu128_init_circ.txt through the same evaluator (all-zero key and nonce give the same 128-bit state; 11,696 g = 2,118 AND + 8,422 XOR + 1,156 INV, GD 277 with INV counted / 248 without, AD 50 recounted); each circuit evaluated bitsliced on 64 vectors (all-zero, all-one and 62 random) against the reference: 64/64 matched for all 20, and a last-gate mutation changed the outputs of every circuit. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25145267 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The Grain-128AEADv2 reference was not anchored to the NIST KATs, and the bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25145267"
+  },
+  {
+   "id": "tinyjambu192-v2-init",
+   "kind": "circuit",
+   "family": "tinyjambu-grain",
+   "release": "tinyjambu-grain128aead-boolean-circuits",
+   "commit": "7b2e47a335d6ddd858625e129f0b1defbb14d753",
+   "target": "TinyJAMBU-192 v2 initialization, key + nonce setup (3,072 steps; 288 in → 128)",
+   "ours": "15,153 gates · 3,014 AND",
+   "points": [
+    "15,153 g · 3,014 AND · GD 168 · AD 71"
+   ],
+   "compared_with": [
+    {
+     "text": "No other published gate-level TinyJAMBU circuit found (NIST Circuit Complexity collection; Bristol Fashion MPC circuits; Mandal's UNB collection, which has the TinyJAMBU-128 v1 initialization only; ePrint and web searches). Abidin, Pohle and Preneel (ePrint 2023/1426) exclude TinyJAMBU. Context only.",
+     "source": "https://github.com/usnistgov/Circuits",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 20 gate lists at commit 7b2e47a (= tag v1.0.0), one circuit at a time: reference TinyJAMBU keyed permutation and key/nonce initialization (v1: P_1024 + 3 × P_384; v2: P_1024/1152/1280 + 3 × P_640, FrameBits 0x10) and Grain-128AEADv2 clocking (NORMAL mode, 320 INIT clocks with pre-output fed back, 64 ADDKEY clocks, 64 + 64 clocks filling the accumulator and shift register) written from the specifications; TinyJAMBU reference anchored by running Mandal's published tinyjambu128_init_circ.txt through the same evaluator (all-zero key and nonce give the same 128-bit state; 11,696 g = 2,118 AND + 8,422 XOR + 1,156 INV, GD 277 with INV counted / 248 without, AD 50 recounted); each circuit evaluated bitsliced on 64 vectors (all-zero, all-one and 62 random) against the reference: 64/64 matched for all 20, and a last-gate mutation changed the outputs of every circuit. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25145267 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The Grain-128AEADv2 reference was not anchored to the NIST KATs, and the bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25145267"
+  },
+  {
+   "id": "tinyjambu256-v2-init",
+   "kind": "circuit",
+   "family": "tinyjambu-grain",
+   "release": "tinyjambu-grain128aead-boolean-circuits",
+   "commit": "7b2e47a335d6ddd858625e129f0b1defbb14d753",
+   "target": "TinyJAMBU-256 v2 initialization, key + nonce setup (3,200 steps; 352 in → 128)",
+   "ours": "15,793 gates · 3,142 AND",
+   "points": [
+    "15,793 g · 3,142 AND · GD 175 · AD 74"
+   ],
+   "compared_with": [
+    {
+     "text": "No other published gate-level TinyJAMBU circuit found (NIST Circuit Complexity collection; Bristol Fashion MPC circuits; Mandal's UNB collection, which has the TinyJAMBU-128 v1 initialization only; ePrint and web searches). Abidin, Pohle and Preneel (ePrint 2023/1426) exclude TinyJAMBU. Context only.",
+     "source": "https://github.com/usnistgov/Circuits",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 20 gate lists at commit 7b2e47a (= tag v1.0.0), one circuit at a time: reference TinyJAMBU keyed permutation and key/nonce initialization (v1: P_1024 + 3 × P_384; v2: P_1024/1152/1280 + 3 × P_640, FrameBits 0x10) and Grain-128AEADv2 clocking (NORMAL mode, 320 INIT clocks with pre-output fed back, 64 ADDKEY clocks, 64 + 64 clocks filling the accumulator and shift register) written from the specifications; TinyJAMBU reference anchored by running Mandal's published tinyjambu128_init_circ.txt through the same evaluator (all-zero key and nonce give the same 128-bit state; 11,696 g = 2,118 AND + 8,422 XOR + 1,156 INV, GD 277 with INV counted / 248 without, AD 50 recounted); each circuit evaluated bitsliced on 64 vectors (all-zero, all-one and 62 random) against the reference: 64/64 matched for all 20, and a last-gate mutation changed the outputs of every circuit. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25145267 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The Grain-128AEADv2 reference was not anchored to the NIST KATs, and the bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25145267"
+  },
+  {
+   "id": "tinyjambu128-perm",
+   "kind": "circuit",
+   "family": "tinyjambu-grain",
+   "release": "tinyjambu-grain128aead-boolean-circuits",
+   "commit": "7b2e47a335d6ddd858625e129f0b1defbb14d753",
+   "target": "TinyJAMBU-128 keyed permutations P_640 and P_1024 (256 in → 128)",
+   "ours": "5,120 gates · 1,024 AND (P_1024)",
+   "points": [
+    "P_1024: 5,120 g · 1,024 AND · GD 57 · AD 24",
+    "P_1024: 5,284 g · 1,024 AND · GD 53 · AD 24",
+    "P_640: 3,200 g · 640 AND · GD 37 · AD 15",
+    "P_640: 3,309 g · 640 AND · GD 33 · AD 15"
+   ],
+   "compared_with": [
+    {
+     "text": "No other published gate-level TinyJAMBU circuit found (NIST Circuit Complexity collection; Bristol Fashion MPC circuits; Mandal's UNB collection, which has the TinyJAMBU-128 v1 initialization only; ePrint and web searches). Abidin, Pohle and Preneel (ePrint 2023/1426) exclude TinyJAMBU. Context only.",
+     "source": "https://github.com/usnistgov/Circuits",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "the fewest-gate profiles are the direct 5 gates per step (1 AND, 3 XOR, 1 XNOR), with the NAND complement folded into an XNOR",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 20 gate lists at commit 7b2e47a (= tag v1.0.0), one circuit at a time: reference TinyJAMBU keyed permutation and key/nonce initialization (v1: P_1024 + 3 × P_384; v2: P_1024/1152/1280 + 3 × P_640, FrameBits 0x10) and Grain-128AEADv2 clocking (NORMAL mode, 320 INIT clocks with pre-output fed back, 64 ADDKEY clocks, 64 + 64 clocks filling the accumulator and shift register) written from the specifications; TinyJAMBU reference anchored by running Mandal's published tinyjambu128_init_circ.txt through the same evaluator (all-zero key and nonce give the same 128-bit state; 11,696 g = 2,118 AND + 8,422 XOR + 1,156 INV, GD 277 with INV counted / 248 without, AD 50 recounted); each circuit evaluated bitsliced on 64 vectors (all-zero, all-one and 62 random) against the reference: 64/64 matched for all 20, and a last-gate mutation changed the outputs of every circuit. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25145267 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The Grain-128AEADv2 reference was not anchored to the NIST KATs, and the bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25145267"
+  },
+  {
+   "id": "tinyjambu192-perm",
+   "kind": "circuit",
+   "family": "tinyjambu-grain",
+   "release": "tinyjambu-grain128aead-boolean-circuits",
+   "commit": "7b2e47a335d6ddd858625e129f0b1defbb14d753",
+   "target": "TinyJAMBU-192 keyed permutations P_640 and P_1152 (320 in → 128)",
+   "ours": "5,760 gates · 1,152 AND (P_1152)",
+   "points": [
+    "P_1152: 5,760 g · 1,152 AND · GD 64 · AD 27",
+    "P_1152: 5,942 g · 1,152 AND · GD 59 · AD 27",
+    "P_640: 3,200 g · 640 AND · GD 37 · AD 15"
+   ],
+   "compared_with": [
+    {
+     "text": "No other published gate-level TinyJAMBU circuit found (NIST Circuit Complexity collection; Bristol Fashion MPC circuits; Mandal's UNB collection, which has the TinyJAMBU-128 v1 initialization only; ePrint and web searches). Abidin, Pohle and Preneel (ePrint 2023/1426) exclude TinyJAMBU. Context only.",
+     "source": "https://github.com/usnistgov/Circuits",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "the fewest-gate profiles are the direct 5 gates per step (1 AND, 3 XOR, 1 XNOR), with the NAND complement folded into an XNOR",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 20 gate lists at commit 7b2e47a (= tag v1.0.0), one circuit at a time: reference TinyJAMBU keyed permutation and key/nonce initialization (v1: P_1024 + 3 × P_384; v2: P_1024/1152/1280 + 3 × P_640, FrameBits 0x10) and Grain-128AEADv2 clocking (NORMAL mode, 320 INIT clocks with pre-output fed back, 64 ADDKEY clocks, 64 + 64 clocks filling the accumulator and shift register) written from the specifications; TinyJAMBU reference anchored by running Mandal's published tinyjambu128_init_circ.txt through the same evaluator (all-zero key and nonce give the same 128-bit state; 11,696 g = 2,118 AND + 8,422 XOR + 1,156 INV, GD 277 with INV counted / 248 without, AD 50 recounted); each circuit evaluated bitsliced on 64 vectors (all-zero, all-one and 62 random) against the reference: 64/64 matched for all 20, and a last-gate mutation changed the outputs of every circuit. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25145267 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The Grain-128AEADv2 reference was not anchored to the NIST KATs, and the bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25145267"
+  },
+  {
+   "id": "tinyjambu256-perm",
+   "kind": "circuit",
+   "family": "tinyjambu-grain",
+   "release": "tinyjambu-grain128aead-boolean-circuits",
+   "commit": "7b2e47a335d6ddd858625e129f0b1defbb14d753",
+   "target": "TinyJAMBU-256 keyed permutations P_640 and P_1280 (384 in → 128)",
+   "ours": "6,400 gates · 1,280 AND (P_1280)",
+   "points": [
+    "P_1280: 6,400 g · 1,280 AND · GD 71 · AD 30",
+    "P_1280: 6,605 g · 1,280 AND · GD 65 · AD 30",
+    "P_640: 3,200 g · 640 AND · GD 37 · AD 15"
+   ],
+   "compared_with": [
+    {
+     "text": "No other published gate-level TinyJAMBU circuit found (NIST Circuit Complexity collection; Bristol Fashion MPC circuits; Mandal's UNB collection, which has the TinyJAMBU-128 v1 initialization only; ePrint and web searches). Abidin, Pohle and Preneel (ePrint 2023/1426) exclude TinyJAMBU. Context only.",
+     "source": "https://github.com/usnistgov/Circuits",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": "the fewest-gate profiles are the direct 5 gates per step (1 AND, 3 XOR, 1 XNOR), with the NAND complement folded into an XNOR",
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 20 gate lists at commit 7b2e47a (= tag v1.0.0), one circuit at a time: reference TinyJAMBU keyed permutation and key/nonce initialization (v1: P_1024 + 3 × P_384; v2: P_1024/1152/1280 + 3 × P_640, FrameBits 0x10) and Grain-128AEADv2 clocking (NORMAL mode, 320 INIT clocks with pre-output fed back, 64 ADDKEY clocks, 64 + 64 clocks filling the accumulator and shift register) written from the specifications; TinyJAMBU reference anchored by running Mandal's published tinyjambu128_init_circ.txt through the same evaluator (all-zero key and nonce give the same 128-bit state; 11,696 g = 2,118 AND + 8,422 XOR + 1,156 INV, GD 277 with INV counted / 248 without, AD 50 recounted); each circuit evaluated bitsliced on 64 vectors (all-zero, all-one and 62 random) against the reference: 64/64 matched for all 20, and a last-gate mutation changed the outputs of every circuit. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25145267 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The Grain-128AEADv2 reference was not anchored to the NIST KATs, and the bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25145267"
+  },
+  {
+   "id": "grain128aeadv2-init",
+   "kind": "circuit",
+   "family": "tinyjambu-grain",
+   "release": "tinyjambu-grain128aead-boolean-circuits",
+   "commit": "7b2e47a335d6ddd858625e129f0b1defbb14d753",
+   "target": "Grain-128AEADv2 initialization, 512 clocks: 320 INIT + 64 ADDKEY + 128 filling accumulator and shift register (224 in → 384)",
+   "ours": "23,769 gates · 7,642 AND",
+   "points": [
+    "23,769 g · 7,642 AND · GD 74 · AD 32",
+    "24,530 g · 7,642 AND · GD 67 · AD 32"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level Grain-128AEAD(v2) circuit found (NIST Circuit Complexity collection; Bristol Fashion MPC circuits; Mandal's UNB collection; the official Grain-128AEAD resources, which give hardware/VHDL only; ePrint 2020/659 and arXiv 2511.12981, which give software benchmarks and hardware gate estimates, not netlists). The release's 7,642 AND (−25.4%) is against direct term-by-term evaluation of the specification (20 AND per clock), not against a published circuit. Context only.",
+     "source": "https://grain-128aead.github.io",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 20 gate lists at commit 7b2e47a (= tag v1.0.0), one circuit at a time: reference TinyJAMBU keyed permutation and key/nonce initialization (v1: P_1024 + 3 × P_384; v2: P_1024/1152/1280 + 3 × P_640, FrameBits 0x10) and Grain-128AEADv2 clocking (NORMAL mode, 320 INIT clocks with pre-output fed back, 64 ADDKEY clocks, 64 + 64 clocks filling the accumulator and shift register) written from the specifications; TinyJAMBU reference anchored by running Mandal's published tinyjambu128_init_circ.txt through the same evaluator (all-zero key and nonce give the same 128-bit state; 11,696 g = 2,118 AND + 8,422 XOR + 1,156 INV, GD 277 with INV counted / 248 without, AD 50 recounted); each circuit evaluated bitsliced on 64 vectors (all-zero, all-one and 62 random) against the reference: 64/64 matched for all 20, and a last-gate mutation changed the outputs of every circuit. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25145267 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The Grain-128AEADv2 reference was not anchored to the NIST KATs, and the bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25145267"
+  },
+  {
+   "id": "grain128aeadv2-step128",
+   "kind": "circuit",
+   "family": "tinyjambu-grain",
+   "release": "tinyjambu-grain128aead-boolean-circuits",
+   "commit": "7b2e47a335d6ddd858625e129f0b1defbb14d753",
+   "target": "Grain-128AEADv2 NORMAL mode, 128 clocks: new LFSR, NFSR and 128 pre-output bits (256 in → 384)",
+   "ours": "6,015 gates · 2,036 AND",
+   "points": [
+    "6,015 g · 2,036 AND · GD 17 · AD 8"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level Grain-128AEAD(v2) circuit found (NIST Circuit Complexity collection; Bristol Fashion MPC circuits; Mandal's UNB collection; the official Grain-128AEAD resources, which give hardware/VHDL only; ePrint 2020/659 and arXiv 2511.12981, which give software benchmarks and hardware gate estimates, not netlists). The release's 7,642 AND (−25.4%) is against direct term-by-term evaluation of the specification (20 AND per clock), not against a published circuit. Context only.",
+     "source": "https://grain-128aead.github.io",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 20 gate lists at commit 7b2e47a (= tag v1.0.0), one circuit at a time: reference TinyJAMBU keyed permutation and key/nonce initialization (v1: P_1024 + 3 × P_384; v2: P_1024/1152/1280 + 3 × P_640, FrameBits 0x10) and Grain-128AEADv2 clocking (NORMAL mode, 320 INIT clocks with pre-output fed back, 64 ADDKEY clocks, 64 + 64 clocks filling the accumulator and shift register) written from the specifications; TinyJAMBU reference anchored by running Mandal's published tinyjambu128_init_circ.txt through the same evaluator (all-zero key and nonce give the same 128-bit state; 11,696 g = 2,118 AND + 8,422 XOR + 1,156 INV, GD 277 with INV counted / 248 without, AD 50 recounted); each circuit evaluated bitsliced on 64 vectors (all-zero, all-one and 62 random) against the reference: 64/64 matched for all 20, and a last-gate mutation changed the outputs of every circuit. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25145267 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The Grain-128AEADv2 reference was not anchored to the NIST KATs, and the bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25145267"
+  },
+  {
+   "id": "grain128aeadv2-step32",
+   "kind": "circuit",
+   "family": "tinyjambu-grain",
+   "release": "tinyjambu-grain128aead-boolean-circuits",
+   "commit": "7b2e47a335d6ddd858625e129f0b1defbb14d753",
+   "target": "Grain-128AEADv2 NORMAL mode, 32 clocks: 32 new LFSR and NFSR bits and 32 pre-output bits (256 in → 96)",
+   "ours": "1,549 gates · 546 AND",
+   "points": [
+    "1,549 g · 546 AND · GD 5 · AD 2"
+   ],
+   "compared_with": [
+    {
+     "text": "No published gate-level Grain-128AEAD(v2) circuit found (NIST Circuit Complexity collection; Bristol Fashion MPC circuits; Mandal's UNB collection; the official Grain-128AEAD resources, which give hardware/VHDL only; ePrint 2020/659 and arXiv 2511.12981, which give software benchmarks and hardware gate estimates, not netlists). The release's 7,642 AND (−25.4%) is against direct term-by-term evaluation of the specification (20 AND per clock), not against a published circuit. Context only.",
+     "source": "https://grain-128aead.github.io",
+     "recounted": false,
+     "checked": "2026-12-13"
+    }
+   ],
+   "standing": "first-published",
+   "holder": "VerifyHash",
+   "note": null,
+   "verified": {
+    "date": "2026-12-13",
+    "how": "independent evaluator run on all 20 gate lists at commit 7b2e47a (= tag v1.0.0), one circuit at a time: reference TinyJAMBU keyed permutation and key/nonce initialization (v1: P_1024 + 3 × P_384; v2: P_1024/1152/1280 + 3 × P_640, FrameBits 0x10) and Grain-128AEADv2 clocking (NORMAL mode, 320 INIT clocks with pre-output fed back, 64 ADDKEY clocks, 64 + 64 clocks filling the accumulator and shift register) written from the specifications; TinyJAMBU reference anchored by running Mandal's published tinyjambu128_init_circ.txt through the same evaluator (all-zero key and nonce give the same 128-bit state; 11,696 g = 2,118 AND + 8,422 XOR + 1,156 INV, GD 277 with INV counted / 248 without, AD 50 recounted); each circuit evaluated bitsliced on 64 vectors (all-zero, all-one and 62 random) against the reference: 64/64 matched for all 20, and a last-gate mutation changed the outputs of every circuit. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25145267 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The Grain-128AEADv2 reference was not anchored to the NIST KATs, and the bundled verifier was not run"
+   },
+   "doi": "10.5281/zenodo.25145267"
+  },
+  {
    "id": "gf8-n86-k8",
    "kind": "linear-code",
    "family": "linear-codes",
@@ -19067,6 +19386,12 @@
  ],
  "repository": "https://github.com/verifyhash/records",
  "changes": [
+  {
+   "date": "2026-12-13",
+   "kind": "published",
+   "text": "TinyJAMBU and Grain-128AEADv2: 20 circuits with no NOT gates. The TinyJAMBU-128 v1 initialization takes 10,599 gates at gate depth 120 (or gate depth 104) against 11,696 gates (1,156 INV) at gate depth 277 in Mandal's published circuit, at the same 2,118 AND and AND-depth 50. First published Boolean circuits for the TinyJAMBU v2 initializations and keyed permutations and for Grain-128AEADv2 (512-clock initialization in 7,642 AND at AND-depth 32 and gate depth 67; 32 clocks at AND-depth 2 and gate depth 5).",
+   "link": "/research/#tinyjambu-grain"
+  },
   {
    "date": "2026-12-13",
    "kind": "published",
