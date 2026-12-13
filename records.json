@@ -958,6 +958,15 @@
       "page": null
     },
     {
+      "id": "covering-arrays-cphf-wave5",
+      "title": "Covering arrays, fifth release: new upper bounds on CAN(4, k, 9) for 47 ≤ k ≤ 49 and CAN(4, k, 8) for 43 ≤ k ≤ 46",
+      "kind": "code",
+      "intro": "Fifth release of explicit covering arrays CA(N; t, k, v) (N × k arrays over {0, …, v − 1} in which every set of t columns contains every t-tuple of symbols at least once, so CAN(t, k, v) ≤ N); the earlier releases are listed under 'Covering arrays: new upper bounds on CAN(4, k, 4) for 34 ≤ k ≤ 45 and CAN(5, 15, 3)' and its second, third and fourth releases. Five strength-4 arrays over GF(9) = F_3[i]/(i^2 + 1) and GF(8) = F_2[u]/(u^3 + u + 1), built from 3-row covering perfect hash families on the affine elliptic quadric (ovoid) in AG(3, q) and given as AGL(1, F_q) starter rows, give CAN(4, 47, 9) ≤ 19665, CAN(4, k, 9) ≤ 24273 for k = 48, 49, CAN(4, 43, 8) ≤ 15016, CAN(4, k, 8) ≤ 15128 for k = 44, 45 and CAN(4, 46, 8) ≤ 15240. The v = 9, k = 47 array comes from an exact CPHF(3; 47, 9, 4) (no 4-subset of columns coplanar in all three rows), one column more than the SCPHF(3; 46, 9, 4) of K. Hashimoto (Zenodo, doi:10.5281/zenodo.24707785, December 2026), which gives CA(19665; 4, 46, 9); the other four add residual starter rows to near-CPHFs. Each is 112 to 5112 rows below the best value in the ca-tools covering array catalogue (chrispbsmolen/ca-tools, table/ca_frame.csv, generated 2026-12-13): 24777 for v = 9 and 15352 for v = 8 with at least these many columns, both 3,3-restricted SCPHF bounds of Colbourn and Lanus (2018); no catalogue entry with more columns is smaller, and Hashimoto's table of improved bounds has no v = 8, 9 entry at these k. Every array is invariant under AGL(1, F_q) and contains all q constant rows. The catalogue's lower bounds are 6804 for CAN(4, k, 9) and 4288 for CAN(4, k, 8); none of the arrays is claimed optimal. N = number of rows (lower is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25160383",
+      "page": null
+    },
+    {
       "id": "gf2m-rs",
       "title": "Polynomial-basis binary-field multipliers: GF(2^8)/0x11D (Reed–Solomon), GF(2^14), GF(2^15), GF(2^16)",
       "kind": "circuit",
@@ -25765,6 +25774,237 @@
         "higher": false,
         "before": 71865,
         "after": 69785,
+        "by": "ca-tools covering array catalogue",
+        "note": "best catalogued upper bound",
+        "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+      }
+    },
+    {
+      "id": "covering-array-ca-19665-4-47-9",
+      "kind": "covering-array",
+      "family": "covering-arrays-cphf-wave5",
+      "release": "combinatorial-designs",
+      "commit": "856426f8991fe3bc24350f9551e83ce85028bec9",
+      "target": "Covering array number CAN(4, 47, 9)",
+      "ours": "CA(19665; 4, 47, 9), 19665 rows",
+      "points": [
+        "CA(19665; 4, 47, 9): 19665 × 47 array over {0, …, 8} (273 AGL(1, F_9) starter rows: 273 base + 0 residual, plus 9 constant rows), all 178,365 column 4-subsets × 6,561 tuples = 1,170,252,765 4-tuples covered · file releases/176-record-covering-arrays-cphf-wave5/arrays/CA_19665_4_47_9.txt",
+        "CAN(4, 47, 9) ≤ 19665 (fewer columns by column deletion) · exact 3-row affine elliptic-quadric ovoid CPHF(3; 47, 9, 4) (0 residual coplanar 4-subsets) · certificate releases/176-record-covering-arrays-cphf-wave5/cphf/CPHF_3_47_9_4.txt · 9 constant rows, no repeated rows, invariant under AGL(1, F_9)"
+      ],
+      "compared_with": [
+        {
+          "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, main commit 6a59dd0, generated 2026-12-13): best bound with at least 47 columns is CA(24777; 4, 60, 9), 3,3-restricted SCPHF (Colbourn and Lanus 2018), inherited by k = 47; ca-tools also lists CA(19665; 4, 46, 9), the tangent-plane Sherwood SCPHF(3; 46, 9, 4) of K. Hashimoto (entered 2026-12-01), which covers only k ≤ 46; smallest archived explicit array 26217 rows (CA(26217; 4, 87, 9)); lower bound 6804",
+          "source": "https://github.com/chrispbsmolen/ca-tools",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "K. Hashimoto, Tangent-Plane Sherwoodization, Coset-Affine Singer Ovoids, and Covering Perfect Hash Families (Zenodo, 2026-12-01), Tables 2 and 3: 3-row sub-ovoid SCPHF(3; 42, 8, 4) and SCPHF(3; 46, 9, 4) (CA(12272; 4, 42, 8), CA(19665; 4, 46, 9)) and 4-row full-ovoid ACM(4, 8), ACM(4, 9) (CA(16360; 4, 64, 8), CA(26217; 4, 81, 9)); no smaller v = 8, 9 bound at these k",
+          "source": "https://doi.org/10.5281/zenodo.24707785",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "K. Shokri, L. Moura and B. Stevens, arXiv:2510.13122: half-ovoid CA(3q^4 − 2; 4, (q^2 + 1)/2, q) = CA(19681; 4, 41, 9) (k ≤ 41 only) and full-ovoid CA(5q^4 − 4q^3 − q^2 + 2q; 4, q^2 + 1, q) = CA(29826; 4, 82, 9)",
+          "source": "https://arxiv.org/abs/2510.13122",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "subdir": "releases/176-record-covering-arrays-cphf-wave5",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "5112 rows below the best catalogued bound 24777; an upper bound, not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written from the covering array definition, with its own GF(9) arithmetic, sharing no code with the release) run on releases/176-record-covering-arrays-cphf-wave5/arrays/CA_19665_4_47_9.txt at commit 856426f (= tag v1.3.0): file SHA-256 matched releases/176-record-covering-arrays-cphf-wave5/SHA256SUMS; the 273 starter rows (symbols in 0..8) were expanded under all maps x ↦ ax + b over F_9 plus the 9 constant rows to 19665 rows × 47 columns, no repeated rows; every one of the 178,365 4-subsets of columns contains all 6,561 4-tuples (0 uncovered); a mutation control (one starter row deleted) reported uncovered tuples. Zenodo DOI 10.5281/zenodo.25160383 checked (VerifyHash, 2026-12-13, same title, linked to the combinatorial-designs v1.3.0 release). ca-tools table/ca_frame.csv read at main commit 6a59dd0 (2026-12-13; the release cites ca04425): minimum N over all t = 4, v = 9 entries with at least 47 columns is 24777; ca-tools open pull requests checked (#260, t = 3, v = 15 only). Hashimoto's Zenodo preprint (doi:10.5281/zenodo.24707785) read: its v = 8, 9 improvements stop at k = 42 and k = 46. The bundled Python and C++ verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25160383",
+      "headline": {
+        "metric": "rows",
+        "higher": false,
+        "before": 24777,
+        "after": 19665,
+        "by": "ca-tools covering array catalogue",
+        "note": "best catalogued upper bound",
+        "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+      }
+    },
+    {
+      "id": "covering-array-ca-24273-4-49-9",
+      "kind": "covering-array",
+      "family": "covering-arrays-cphf-wave5",
+      "release": "combinatorial-designs",
+      "commit": "856426f8991fe3bc24350f9551e83ce85028bec9",
+      "target": "Covering array number CAN(4, 49, 9) (and CAN(4, k, 9) for k = 48, …, 49)",
+      "ours": "CA(24273; 4, 49, 9), 24273 rows",
+      "points": [
+        "CA(24273; 4, 49, 9): 24273 × 49 array over {0, …, 8} (337 AGL(1, F_9) starter rows: 273 base + 64 residual, plus 9 constant rows), all 211,876 column 4-subsets × 6,561 tuples = 1,390,118,436 4-tuples covered · file releases/176-record-covering-arrays-cphf-wave5/arrays/CA_24273_4_49_9.txt",
+        "CAN(4, k, 9) ≤ 24273 for k = 48, …, 49 (fewer columns by column deletion) · 3-row affine elliptic-quadric ovoid near-CPHF plus 64 residual starter rows · certificate releases/176-record-covering-arrays-cphf-wave5/cphf/near_CPHF_3_49_9_4.txt · 9 constant rows, no repeated rows, invariant under AGL(1, F_9)"
+      ],
+      "compared_with": [
+        {
+          "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, main commit 6a59dd0, generated 2026-12-13): best bound with at least 48 columns is CA(24777; 4, 60, 9), 3,3-restricted SCPHF (Colbourn and Lanus 2018), inherited by k = 48, 49; ca-tools also lists CA(19665; 4, 46, 9), the tangent-plane Sherwood SCPHF(3; 46, 9, 4) of K. Hashimoto (entered 2026-12-01), which covers only k ≤ 46; smallest archived explicit array 26217 rows (CA(26217; 4, 87, 9)); lower bound 6804",
+          "source": "https://github.com/chrispbsmolen/ca-tools",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "K. Hashimoto, Tangent-Plane Sherwoodization, Coset-Affine Singer Ovoids, and Covering Perfect Hash Families (Zenodo, 2026-12-01), Tables 2 and 3: 3-row sub-ovoid SCPHF(3; 42, 8, 4) and SCPHF(3; 46, 9, 4) (CA(12272; 4, 42, 8), CA(19665; 4, 46, 9)) and 4-row full-ovoid ACM(4, 8), ACM(4, 9) (CA(16360; 4, 64, 8), CA(26217; 4, 81, 9)); no smaller v = 8, 9 bound at these k",
+          "source": "https://doi.org/10.5281/zenodo.24707785",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "subdir": "releases/176-record-covering-arrays-cphf-wave5",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "504 rows below the best catalogued bound 24777; an upper bound, not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written from the covering array definition, with its own GF(9) arithmetic, sharing no code with the release) run on releases/176-record-covering-arrays-cphf-wave5/arrays/CA_24273_4_49_9.txt at commit 856426f (= tag v1.3.0): file SHA-256 matched releases/176-record-covering-arrays-cphf-wave5/SHA256SUMS; the 337 starter rows (symbols in 0..8) were expanded under all maps x ↦ ax + b over F_9 plus the 9 constant rows to 24273 rows × 49 columns, no repeated rows; every one of the 211,876 4-subsets of columns contains all 6,561 4-tuples (0 uncovered); a mutation control (one starter row deleted) reported uncovered tuples. Zenodo DOI 10.5281/zenodo.25160383 checked (VerifyHash, 2026-12-13, same title, linked to the combinatorial-designs v1.3.0 release). ca-tools table/ca_frame.csv read at main commit 6a59dd0 (2026-12-13; the release cites ca04425): minimum N over all t = 4, v = 9 entries with at least 48 columns is 24777; ca-tools open pull requests checked (#260, t = 3, v = 15 only). Hashimoto's Zenodo preprint (doi:10.5281/zenodo.24707785) read: its v = 8, 9 improvements stop at k = 42 and k = 46. The bundled Python and C++ verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25160383",
+      "headline": {
+        "metric": "rows",
+        "higher": false,
+        "before": 24777,
+        "after": 24273,
+        "by": "ca-tools covering array catalogue",
+        "note": "best catalogued upper bound",
+        "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+      }
+    },
+    {
+      "id": "covering-array-ca-15016-4-43-8",
+      "kind": "covering-array",
+      "family": "covering-arrays-cphf-wave5",
+      "release": "combinatorial-designs",
+      "commit": "856426f8991fe3bc24350f9551e83ce85028bec9",
+      "target": "Covering array number CAN(4, 43, 8)",
+      "ours": "CA(15016; 4, 43, 8), 15016 rows",
+      "points": [
+        "CA(15016; 4, 43, 8): 15016 × 43 array over {0, …, 7} (268 AGL(1, F_8) starter rows: 219 base + 49 residual, plus 8 constant rows), all 123,410 column 4-subsets × 4,096 tuples = 505,487,360 4-tuples covered · file releases/176-record-covering-arrays-cphf-wave5/arrays/CA_15016_4_43_8.txt",
+        "CAN(4, 43, 8) ≤ 15016 (fewer columns by column deletion) · 3-row affine elliptic-quadric ovoid near-CPHF plus 49 residual starter rows · certificate releases/176-record-covering-arrays-cphf-wave5/cphf/near_CPHF_3_43_8_4.txt · 8 constant rows, no repeated rows, invariant under AGL(1, F_8)"
+      ],
+      "compared_with": [
+        {
+          "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, main commit 6a59dd0, generated 2026-12-13): best bound with at least 43 columns is CA(15352; 4, 53, 8), 3,3-restricted SCPHF (Colbourn and Lanus 2018), inherited by k = 43; ca-tools also lists CA(12272; 4, 42, 8), the SCPHF(3; 42, 8, 4) of K. Hashimoto (entered 2026-12-01), which covers only k ≤ 42; smallest archived explicit array 16360 rows (CA(16360; 4, 74, 8)); lower bound 4288",
+          "source": "https://github.com/chrispbsmolen/ca-tools",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "K. Hashimoto, Tangent-Plane Sherwoodization, Coset-Affine Singer Ovoids, and Covering Perfect Hash Families (Zenodo, 2026-12-01), Tables 2 and 3: 3-row sub-ovoid SCPHF(3; 42, 8, 4) and SCPHF(3; 46, 9, 4) (CA(12272; 4, 42, 8), CA(19665; 4, 46, 9)) and 4-row full-ovoid ACM(4, 8), ACM(4, 9) (CA(16360; 4, 64, 8), CA(26217; 4, 81, 9)); no smaller v = 8, 9 bound at these k",
+          "source": "https://doi.org/10.5281/zenodo.24707785",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "subdir": "releases/176-record-covering-arrays-cphf-wave5",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "336 rows below the best catalogued bound 15352; an upper bound, not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written from the covering array definition, with its own GF(8) arithmetic, sharing no code with the release) run on releases/176-record-covering-arrays-cphf-wave5/arrays/CA_15016_4_43_8.txt at commit 856426f (= tag v1.3.0): file SHA-256 matched releases/176-record-covering-arrays-cphf-wave5/SHA256SUMS; the 268 starter rows (symbols in 0..7) were expanded under all maps x ↦ ax + b over F_8 plus the 8 constant rows to 15016 rows × 43 columns, no repeated rows; every one of the 123,410 4-subsets of columns contains all 4,096 4-tuples (0 uncovered); a mutation control (one starter row deleted) reported uncovered tuples. Zenodo DOI 10.5281/zenodo.25160383 checked (VerifyHash, 2026-12-13, same title, linked to the combinatorial-designs v1.3.0 release). ca-tools table/ca_frame.csv read at main commit 6a59dd0 (2026-12-13; the release cites ca04425): minimum N over all t = 4, v = 8 entries with at least 43 columns is 15352; ca-tools open pull requests checked (#260, t = 3, v = 15 only). Hashimoto's Zenodo preprint (doi:10.5281/zenodo.24707785) read: its v = 8, 9 improvements stop at k = 42 and k = 46. The bundled Python and C++ verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25160383",
+      "headline": {
+        "metric": "rows",
+        "higher": false,
+        "before": 15352,
+        "after": 15016,
+        "by": "ca-tools covering array catalogue",
+        "note": "best catalogued upper bound",
+        "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+      }
+    },
+    {
+      "id": "covering-array-ca-15128-4-45-8",
+      "kind": "covering-array",
+      "family": "covering-arrays-cphf-wave5",
+      "release": "combinatorial-designs",
+      "commit": "856426f8991fe3bc24350f9551e83ce85028bec9",
+      "target": "Covering array number CAN(4, 45, 8) (and CAN(4, k, 8) for k = 44, …, 45)",
+      "ours": "CA(15128; 4, 45, 8), 15128 rows",
+      "points": [
+        "CA(15128; 4, 45, 8): 15128 × 45 array over {0, …, 7} (270 AGL(1, F_8) starter rows: 219 base + 51 residual, plus 8 constant rows), all 148,995 column 4-subsets × 4,096 tuples = 610,283,520 4-tuples covered · file releases/176-record-covering-arrays-cphf-wave5/arrays/CA_15128_4_45_8.txt",
+        "CAN(4, k, 8) ≤ 15128 for k = 44, …, 45 (fewer columns by column deletion) · 3-row affine elliptic-quadric ovoid near-CPHF plus 51 residual starter rows · certificate releases/176-record-covering-arrays-cphf-wave5/cphf/near_CPHF_3_45_8_4.txt · 8 constant rows, no repeated rows, invariant under AGL(1, F_8)"
+      ],
+      "compared_with": [
+        {
+          "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, main commit 6a59dd0, generated 2026-12-13): best bound with at least 44 columns is CA(15352; 4, 53, 8), 3,3-restricted SCPHF (Colbourn and Lanus 2018), inherited by k = 44, 45; ca-tools also lists CA(12272; 4, 42, 8), the SCPHF(3; 42, 8, 4) of K. Hashimoto (entered 2026-12-01), which covers only k ≤ 42; smallest archived explicit array 16360 rows (CA(16360; 4, 74, 8)); lower bound 4288",
+          "source": "https://github.com/chrispbsmolen/ca-tools",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "K. Hashimoto, Tangent-Plane Sherwoodization, Coset-Affine Singer Ovoids, and Covering Perfect Hash Families (Zenodo, 2026-12-01), Tables 2 and 3: 3-row sub-ovoid SCPHF(3; 42, 8, 4) and SCPHF(3; 46, 9, 4) (CA(12272; 4, 42, 8), CA(19665; 4, 46, 9)) and 4-row full-ovoid ACM(4, 8), ACM(4, 9) (CA(16360; 4, 64, 8), CA(26217; 4, 81, 9)); no smaller v = 8, 9 bound at these k",
+          "source": "https://doi.org/10.5281/zenodo.24707785",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "subdir": "releases/176-record-covering-arrays-cphf-wave5",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "224 rows below the best catalogued bound 15352; an upper bound, not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written from the covering array definition, with its own GF(8) arithmetic, sharing no code with the release) run on releases/176-record-covering-arrays-cphf-wave5/arrays/CA_15128_4_45_8.txt at commit 856426f (= tag v1.3.0): file SHA-256 matched releases/176-record-covering-arrays-cphf-wave5/SHA256SUMS; the 270 starter rows (symbols in 0..7) were expanded under all maps x ↦ ax + b over F_8 plus the 8 constant rows to 15128 rows × 45 columns, no repeated rows; every one of the 148,995 4-subsets of columns contains all 4,096 4-tuples (0 uncovered); a mutation control (one starter row deleted) reported uncovered tuples. Zenodo DOI 10.5281/zenodo.25160383 checked (VerifyHash, 2026-12-13, same title, linked to the combinatorial-designs v1.3.0 release). ca-tools table/ca_frame.csv read at main commit 6a59dd0 (2026-12-13; the release cites ca04425): minimum N over all t = 4, v = 8 entries with at least 44 columns is 15352; ca-tools open pull requests checked (#260, t = 3, v = 15 only). Hashimoto's Zenodo preprint (doi:10.5281/zenodo.24707785) read: its v = 8, 9 improvements stop at k = 42 and k = 46. The bundled Python and C++ verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25160383",
+      "headline": {
+        "metric": "rows",
+        "higher": false,
+        "before": 15352,
+        "after": 15128,
+        "by": "ca-tools covering array catalogue",
+        "note": "best catalogued upper bound",
+        "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+      }
+    },
+    {
+      "id": "covering-array-ca-15240-4-46-8",
+      "kind": "covering-array",
+      "family": "covering-arrays-cphf-wave5",
+      "release": "combinatorial-designs",
+      "commit": "856426f8991fe3bc24350f9551e83ce85028bec9",
+      "target": "Covering array number CAN(4, 46, 8)",
+      "ours": "CA(15240; 4, 46, 8), 15240 rows",
+      "points": [
+        "CA(15240; 4, 46, 8): 15240 × 46 array over {0, …, 7} (272 AGL(1, F_8) starter rows: 219 base + 53 residual, plus 8 constant rows), all 163,185 column 4-subsets × 4,096 tuples = 668,405,760 4-tuples covered · file releases/176-record-covering-arrays-cphf-wave5/arrays/CA_15240_4_46_8.txt",
+        "CAN(4, 46, 8) ≤ 15240 (fewer columns by column deletion) · 3-row affine elliptic-quadric ovoid near-CPHF plus 53 residual starter rows · certificate releases/176-record-covering-arrays-cphf-wave5/cphf/near_CPHF_3_46_8_4.txt · 8 constant rows, no repeated rows, invariant under AGL(1, F_8)"
+      ],
+      "compared_with": [
+        {
+          "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, main commit 6a59dd0, generated 2026-12-13): best bound with at least 46 columns is CA(15352; 4, 53, 8), 3,3-restricted SCPHF (Colbourn and Lanus 2018), inherited by k = 46; ca-tools also lists CA(12272; 4, 42, 8), the SCPHF(3; 42, 8, 4) of K. Hashimoto (entered 2026-12-01), which covers only k ≤ 42; smallest archived explicit array 16360 rows (CA(16360; 4, 74, 8)); lower bound 4288",
+          "source": "https://github.com/chrispbsmolen/ca-tools",
+          "recounted": false,
+          "checked": "2026-12-13"
+        },
+        {
+          "text": "K. Hashimoto, Tangent-Plane Sherwoodization, Coset-Affine Singer Ovoids, and Covering Perfect Hash Families (Zenodo, 2026-12-01), Tables 2 and 3: 3-row sub-ovoid SCPHF(3; 42, 8, 4) and SCPHF(3; 46, 9, 4) (CA(12272; 4, 42, 8), CA(19665; 4, 46, 9)) and 4-row full-ovoid ACM(4, 8), ACM(4, 9) (CA(16360; 4, 64, 8), CA(26217; 4, 81, 9)); no smaller v = 8, 9 bound at these k",
+          "source": "https://doi.org/10.5281/zenodo.24707785",
+          "recounted": false,
+          "checked": "2026-12-13"
+        }
+      ],
+      "subdir": "releases/176-record-covering-arrays-cphf-wave5",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "112 rows below the best catalogued bound 15352; an upper bound, not claimed optimal",
+      "verified": {
+        "date": "2026-12-13",
+        "how": "independent evaluator (written from the covering array definition, with its own GF(8) arithmetic, sharing no code with the release) run on releases/176-record-covering-arrays-cphf-wave5/arrays/CA_15240_4_46_8.txt at commit 856426f (= tag v1.3.0): file SHA-256 matched releases/176-record-covering-arrays-cphf-wave5/SHA256SUMS; the 272 starter rows (symbols in 0..7) were expanded under all maps x ↦ ax + b over F_8 plus the 8 constant rows to 15240 rows × 46 columns, no repeated rows; every one of the 163,185 4-subsets of columns contains all 4,096 4-tuples (0 uncovered); a mutation control (one starter row deleted) reported uncovered tuples. Zenodo DOI 10.5281/zenodo.25160383 checked (VerifyHash, 2026-12-13, same title, linked to the combinatorial-designs v1.3.0 release). ca-tools table/ca_frame.csv read at main commit 6a59dd0 (2026-12-13; the release cites ca04425): minimum N over all t = 4, v = 8 entries with at least 46 columns is 15352; ca-tools open pull requests checked (#260, t = 3, v = 15 only). Hashimoto's Zenodo preprint (doi:10.5281/zenodo.24707785) read: its v = 8, 9 improvements stop at k = 42 and k = 46. The bundled Python and C++ verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25160383",
+      "headline": {
+        "metric": "rows",
+        "higher": false,
+        "before": 15352,
+        "after": 15240,
         "by": "ca-tools covering array catalogue",
         "note": "best catalogued upper bound",
         "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
