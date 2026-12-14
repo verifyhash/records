@@ -716,6 +716,15 @@
       "page": null
     },
     {
+      "id": "hso-gf4-qecc-wave5",
+      "title": "Quaternary Hermitian self-orthogonal codes and pure binary stabilizer codes (wave 5)",
+      "kind": "code",
+      "intro": "Fifth release of linear [n, r]_4 codes C over GF(4) = GF(2)[w]/(w^2 + w + 1) that are Hermitian self-orthogonal (C ⊆ C^⊥H: G·conj(G)^T = 0), given as explicit r × n generator matrices in bordered ℓ-quasi-cyclic form; by the Calderbank–Rains–Shor–Sloane construction each yields a pure binary stabilizer code [[n, n − 2r, d]]_2 with d = d(C^⊥H). The release counts 11 lower-bound improvements over Markus Grassl's codetables.de (8 explicit codes and 3 one-step lengthening or subcode corollaries). It also derives [[62, 33, 7]]_2 from its pure [[62, 34, 7]]_2 code by the subcode rule, but M. Girard published an explicit [[62, 33, 7]]_2 code earlier (arXiv:2611.08744, November 2026), so that cell is credited to Girard; the release itself excludes it from its count and cites Girard. Only that cell is listed here so far. The release is in releases/241-record-binary-qubit-quantum-gf4-hso-wave5 of the coding-theory-records repository. Length n · dimension k · minimum distance d (higher d is better).",
+      "release": "coding-theory-records",
+      "doi": "10.5281/zenodo.25196052",
+      "page": null
+    },
+    {
       "id": "hso-gf16-quaternary-qecc",
       "title": "GF(16)-linear Hermitian self-orthogonal codes and pure quaternary stabilizer codes [[n, k, d]]_4",
       "kind": "code",
@@ -49995,6 +50004,52 @@
         "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 27 gate lists in releases/207-faest-v2-rijndael-haraka-low-and-circuits at commit 2912862 (= tag v1.24.0): all 28 circuit files (27 .slp plus circuits/index.json) matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 27. Reference models written by us: Rijndael with 128-, 192- and 256-bit blocks (S-box derived from GF(2^8) inversion), checked against FIPS-197 Appendix C, OpenSSL AES-128 on 20 random pairs and all 450 Gladman extended-Rijndael variable-key vectors for 192/192 and 256/256 (ecbvk66, ecbvk88); FAEST-EM as Rijndael under the public input applied to the secret, XOR the secret, as in faest-sign/faest-ref owf.c; Haraka-256 v2 and Haraka-512 v2 ported from kste/haraka code/python/ref.py at commit 74d7f4e (40 round constants parsed from that file), reproducing the Haraka v2 test vectors 8027ccb8…2c1c and be7f723b…e2aa. Function: each FAEST-EM circuit on 1,024 random secrets with independent random round keys plus 16 with genuine key schedules; each Rijndael-192/256 circuit on all 193 / 257 Gladman variable-key vectors plus 1,024 random key/plaintext pairs; each Haraka circuit on its test vector plus 1,024 random messages; the Half-MixColumns block on the zero vector, all 32 unit vectors and 1,024 random columns (exact, since it is XOR-only); 0 mismatches for all 27, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25192123 checked (VerifyHash, 2026-12-14, version 1.24.0, same title, linked to the boolean-circuits v1.24.0 GitHub release). usnistgov/Circuits data/slp (aes, gf, n6, polymult, sha, 2021-linearmaps) has no FAEST, Rijndael wide-block or Haraka circuit; its aes-cipher list (AES-128/192/256 with round keys as inputs) read on 2026-12-14. GitHub code search found no other FAEST-EM, wide-block Rijndael or Haraka gate list. The bundled verifier was not run"
       },
       "doi": "10.5281/zenodo.25192123"
+    },
+    {
+      "id": "hso-gf4-n62-k33-d7",
+      "kind": "linear-code",
+      "family": "hso-gf4-qecc-wave5",
+      "release": "coding-theory-records",
+      "subdir": "releases/241-record-binary-qubit-quantum-gf4-hso-wave5",
+      "commit": "cd2d81f2b1c0cd140ae7f8313133f0cc48754deb",
+      "target": "[[62, 33]]_2 binary stabilizer code",
+      "ours": "[[62, 33, 7]]_2 (derived)",
+      "points": [
+        "[[62, 33, 7]]_2 by the subcode rule [[n, k, d]] → [[n, k − 1, ≥ d]] from the release's pure [[62, 34, 7]]_2 code ([62, 14]_4 Hermitian self-orthogonal, bordered 4-quasi-cyclic, m = 15, b = 2)",
+        "ties, does not beat, M. Girard's explicit [[62, 33, 7]]_2 code round2-003 (arXiv:2611.08744, 5 November 2026)"
+      ],
+      "compared_with": [
+        {
+          "text": "M. Girard, Random encoders and expurgation improve 1,873 entries of the Grassl qubit code tables, arXiv:2611.08744 (v1 5 Nov 2026, v2 10 Nov 2026): explicit [[62, 33, 7]]_2 code round2-003 (codes/codes.csv, codes/stabilizers/n062_k033_d07.txt) and raised entry (62, 33): 6 → 7 (comparison/raised_entries.csv); re-checked by us: d ≥ 7",
+          "source": "https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026/blob/1dfc1a45364bfafeb5226227761ee0c335dce39e/comparison/raised_entries.csv",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Grassl, codetables.de: [[62, 33]]_2 qubit-code bounds 6..10 (last change 10.06.2024)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=62&k=33",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "other-public",
+      "holder": "M. Girard (arXiv:2611.08744)",
+      "better": {
+        "name": "M. Girard",
+        "summary": "[[62, 33, 7]]_2: explicit binary stabilizer code round2-003 (random Clifford encoder plus expurgation, 29 stabilizer generators), one above the codetables.de lower bound 6, published 5 November 2026 in arXiv:2611.08744, before the VerifyHash wave-5 release, whose derived [[62, 33, 7]]_2 ties it",
+        "where": "M. Girard, arXiv:2611.08744 (2026); GitHub MarinAndreGirard/qubit-stabilizer-codes-2026, codes/stabilizers/n062_k033_d07.txt",
+        "url": "https://arxiv.org/abs/2611.08744",
+        "file": "https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026/blob/1dfc1a45364bfafeb5226227761ee0c335dce39e/codes/stabilizers/n062_k033_d07.txt",
+        "verified": "2026-12-14",
+        "how": "stabilizer file fetched at commit 1dfc1a4 (SHA-256 0f0506bc…ee19, matching codes/codes.csv); independent checker (written from the symplectic definition, sharing no code with Girard's repository): the 29 generators pairwise commute and have GF(2) rank 29, so k = 33; the syndromes of all 1,038,346 Pauli errors of weight ≤ 3 (including the identity) are pairwise distinct, so no nonzero Pauli of weight ≤ 6 commutes with every stabilizer and the code is pure with d ≥ 7. The weight-7 upper bound was not re-checked (d ≥ 7 is the claim that matters here). Girard's raised_entries.csv row 62,33,6,7,10,1,round2-003 read; arXiv:2611.08744 listing confirmed (v2 10 Nov 2026)"
+      },
+      "note": "ties, does not beat: M. Girard published an explicit [[62, 33, 7]]_2 code on 5 November 2026, before the VerifyHash wave-5 release; the release derives the same parameters from its [[62, 34, 7]]_2 code, excludes this cell from its 11 counted improvements and cites Girard. Not counted as ours",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "release read at coding-theory-records commit cd2d81f (README, .zenodo.json, CITATION.cff and PRIOR_ART_PROOF.json all state 11 improvements and exclude [[62, 33, 7]]_2, crediting Girard); codes/gf4_hso_62_34_d7.txt matched its SHA256SUMS entry; independent GF(4) checker (sharing no code with the release): G·conj(G)^T = 0, rank_F4(G) = 14, and the 1,038,346 combinations of at most 3 columns of G with nonzero GF(4) coefficients give pairwise distinct (and nonzero) sums, so no 6 or fewer columns are dependent and d(C^⊥H) ≥ 7, giving a pure [[62, 34, ≥ 7]]_2 code and by the subcode rule [[62, 33, ≥ 7]]_2. Zenodo DOI 10.5281/zenodo.25196052 checked (version 1.20.0, linked to the coding-theory-records v1.20.0 GitHub release); codetables.de [[62, 33]] page fetched live (6..10). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25196052",
+      "headline": null
     }
   ],
   "repository": "https://github.com/verifyhash/records",
