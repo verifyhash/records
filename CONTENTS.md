@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**149 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-14 06:18 UTC`).
+**150 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-14 06:32 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -116,6 +116,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `224` | `2026-12-14 06:28:59 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.18.0) | [`10.5281/zenodo.25179233`](https://doi.org/10.5281/zenodo.25179233) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/SHA256SUMS.ots) | 50/50 verified zero-NOT circuits: LEA-128 AD=120 (RK) / 125 (full), HIGHT AD=99 (RK & full), NOEKEON AD=32 (direct) / 64 (indirect), RECTANGLE AD… |
 | `223` | `2026-12-14 06:15:16 UTC` | [**`finite-geometry-records`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.5.0) | [`10.5281/zenodo.25178905`](https://doi.org/10.5281/zenodo.25178905) | [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/223-record-m5-m6-gf5-gf7-d7-d8-codes/SHA256SUMS.ots) | [34, 24, 7]_5 (m_5(PG(9,5))>=34, CT 33->34, MinT 33->34) and [25, 15, 8]_7 (m_6(PG(9,7))>=25, CT 24->25, MinT 22->25) |
 | `220` | `2026-12-14 05:58:45 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.17.0) | [`10.5281/zenodo.25178400`](https://doi.org/10.5281/zenodo.25178400) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/220-fhe-mpc-kreyvium-trivium-lowmc-qarma-princev2-circuits/SHA256SUMS.ots) | 35 zero-NOT circuits verified (Kreyvium 3,322A/3,573A; Trivium -393A; LowMC Picnic3-L1 516A@AD4 2.75x smaller; PRINCEv2 960A@AD36 / 1,152A@AD24; … |
 | `216` | `2026-12-14 04:21:40 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.13.0) | [`10.5281/zenodo.25176158`](https://doi.org/10.5281/zenodo.25176158) | [`#980084`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/216-record-binary-linear-codes-gf2-wave4/SHA256SUMS.ots) | 18 new live codetables.de GF(2) lower-bound records (k in {15,16,17,18}, n in [180,244]), 100% exhaustively verified over all 2^k-1 codewords |

@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**19 verified release(s) published.**
+**20 verified release(s) published.**
 
+- **[`224` — Zero-NOT Low-AND & Low-Depth Boolean Circuits for ISO/IEC 29192-2 (LEA-128, HIGHT) and Lightweight 4-Bit S-Box Ciphers (RECTANGLE, TWINE, LBlock, NOEKEON, Piccolo)](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.18.0)** · `2026-12-14T06:28:59Z` — DOI [`10.5281/zenodo.25179233`](https://doi.org/10.5281/zenodo.25179233) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/SHA256SUMS.ots)
+  - 50/50 verified zero-NOT circuits: LEA-128 AD=120 (RK) / 125 (full), HIGHT AD=99 (RK & full), NOEKEON AD=32 (direct) / 64 (indirect), RECTANGLE AD=50, LBlock AD=64, TWINE 1785-2346 AND @ AD=72-73, Piccolo AD=88/109
+  - Prior best beaten: No published classical {AND,XOR,XNOR} gate-level netlist with exact AND-count, AND-depth and gate-depth was found for full LEA-128, HIGHT, RECTANGLE, TWINE, LBlock, NOEKEON or Piccolo. The closest rel… ([ePrint 2024/1221](https://eprint.iacr.org/2024/1221), [ePrint 2020/640](https://eprint.iacr.org/2020/640), [core.ac.uk](https://core.ac.uk/works/154732041))
 - **[`223` — New Best-Known Linear Codes [34, 24, 7]_5 and [25, 15, 8]_7 (Record 6-General Set in PG(9, 5) and 7-General Set in PG(9, 7))](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.5.0)** · `2026-12-14T06:15:16Z` — DOI [`10.5281/zenodo.25178905`](https://doi.org/10.5281/zenodo.25178905) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/223-record-m5-m6-gf5-gf7-d7-d8-codes/SHA256SUMS.ots)
   - [34, 24, 7]_5 (m_5(PG(9,5))>=34, CT 33->34, MinT 33->34) and [25, 15, 8]_7 (m_6(PG(9,7))>=25, CT 24->25, MinT 22->25)
   - Prior best beaten: CodeTables.de (M. Grassl), checked live: [34,24]_5 has d LB=6 / UB=8 (via R. N. Daskalov's [62,53,6]_5/[46,37,6]_5 shortening and subcode chain), and [25,15]_7 has d LB=7 / UB=9 (cyclic [50,38,8]_7 → … ([codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=5&n=34&k=24), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=7&n=25&k=15), [arXiv:2611.14433](https://arxiv.org/pdf/2611.14433))
