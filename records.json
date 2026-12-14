@@ -1211,6 +1211,15 @@
       "page": null
     },
     {
+      "id": "mlkem-mldsa-gadgets",
+      "title": "ML-KEM (FIPS 203) and ML-DSA (FIPS 204) coefficient gadgets, pure-{AND, XOR} circuits (CBD, Compress_d, Power2Round, HighBits, Decompose)",
+      "kind": "circuit",
+      "intro": "18 unmasked circuits over {AND, XOR} only (no XNOR, no NOT, no dead gates) for the non-linear per-coefficient steps of ML-KEM (q = 3329) and ML-DSA (q = 8380417) on canonical Boolean inputs: the signed centered binomial samplers CBD_2 and CBD_3, Compress_1, Compress_4 and Compress_5, Power2Round, HighBits and Decompose for ML-DSA-65/87 and HighBits for ML-DSA-44, meant as the Boolean core of masked, MPC or FHE implementations. All 18 were checked by us on every canonical input (16, 64, 3,329 or all 8,380,417). The only published gate-level circuit we found for any of these functions is the bitsliced masked_cbd in simple-crypto/pqm4_masked (the code accompanying Bronchain and Cassiers, TCHES 2022(4)), which we transcribed and counted ourselves at 3 AND (η = 2) and 4 AND (η = 3), both at AND-depth 2; the two CBD circuits here have the same AND count and AND-depth, so they are not counted as records. For the other seven targets we found no published gate list or AND count by others, so they are listed as first published; the earlier circuits for six of them are VerifyHash's own ML-KEM and ML-DSA releases listed above, which these improve in AND gates and AND-depth (for example Compress_1 from 20 AND to 10 AND, or 13 AND at AND-depth 4; Decompose for ML-DSA-65/87 from 62 to 44 AND), with two exceptions noted in the rows (the earlier 73-AND Compress_4 circuit at AND-depth 7 and the earlier 26-AND Power2Round circuit at AND-depth 10 are not beaten). The percentages in the release (for example 85.3% fewer AND for Compress_1) are measured against the release's own gate-level lowering of the pq-crystals reference C code, which is not a published circuit and was not reproduced by us, so they are not used here. The release's lower bounds (10 AND and AND-depth 4 for Compress_1, 21 AND and AND-depth 5 for Power2Round, AND-depth 5 for HighBits 65/87, 3 AND and AND-depth 2 for CBD_2, AND-depth 2 for CBD_3) follow from the algebraic degree of the function on a subcube of canonical inputs; we recomputed the parities and degrees they rest on, and the circuits named meet them. No masking-security proof is claimed, and no optimality for the other circuits. LSB-first bit order. Gates · AND gates · gate depth · AND-depth.",
+      "release": "boolean-circuits",
+      "doi": "10.5281/zenodo.25174112",
+      "page": null
+    },
+    {
       "id": "sbox",
       "title": "S-box circuits",
       "kind": "circuit",
@@ -4080,7 +4089,7 @@
       "compared_with": [],
       "standing": "first-published",
       "holder": "VerifyHash",
-      "note": null,
+      "note": "the fewest-AND profile is superseded by mlkem-mldsa-gadgets-power2round (52 g · 21 AND · GD 22 · AD 13, doi:10.5281/zenodo.25174112; the same AND count with fewer gates and lower depth); the 26-AND profile at AND-depth 10 is still held (the later AND-depth-5 circuit needs 35 AND)",
       "verified": {
         "date": "2026-12-12",
         "how": "independent evaluator run on all 18 gate lists: exhaustive over all 8,380,417 inputs in Z_q for Power2Round / HighBits / Decompose against FIPS 204 Alg. 35-37, 300,000 random plus edge-case vectors for modular add / sub / mul and the NTT butterfly; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
@@ -4107,9 +4116,9 @@
           "checked": "2026-12-12"
         }
       ],
-      "standing": "first-published",
+      "standing": "not-a-record",
       "holder": "VerifyHash",
-      "note": null,
+      "note": "superseded by VerifyHash's later pure-{AND, XOR} release (mlkem-mldsa-gadgets-highbits-65-87, doi:10.5281/zenodo.25174112), whose 21-AND and 31-AND circuits are each smaller in gates, AND gates, gate depth and AND-depth than the corresponding profile here; kept as the earlier result",
       "verified": {
         "date": "2026-12-12",
         "how": "independent evaluator run on all 18 gate lists: exhaustive over all 8,380,417 inputs in Z_q for Power2Round / HighBits / Decompose against FIPS 204 Alg. 35-37, 300,000 random plus edge-case vectors for modular add / sub / mul and the NTT butterfly; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
@@ -4136,9 +4145,9 @@
           "checked": "2026-12-12"
         }
       ],
-      "standing": "first-published",
+      "standing": "not-a-record",
       "holder": "VerifyHash",
-      "note": null,
+      "note": "superseded by VerifyHash's later pure-{AND, XOR} release (mlkem-mldsa-gadgets-decompose-65-87, doi:10.5281/zenodo.25174112), whose two profiles are each smaller in gates, AND gates, gate depth and AND-depth than the corresponding profile here; kept as the earlier result",
       "verified": {
         "date": "2026-12-12",
         "how": "independent evaluator run on all 18 gate lists: exhaustive over all 8,380,417 inputs in Z_q for Power2Round / HighBits / Decompose against FIPS 204 Alg. 35-37, 300,000 random plus edge-case vectors for modular add / sub / mul and the NTT butterfly; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
@@ -4167,7 +4176,7 @@
       ],
       "standing": "first-published",
       "holder": "VerifyHash",
-      "note": null,
+      "note": "the fewest-AND profile is superseded by mlkem-mldsa-gadgets-highbits-44 (216 g · 62 AND · GD 81 · AD 27, doi:10.5281/zenodo.25174112); the later low-depth circuit (557 g · 163 AND · GD 34 · AD 12) has lower AND-depth and two AND fewer than the AND-depth-15 profile here, which keeps fewer gates and gate depth 33",
       "verified": {
         "date": "2026-12-12",
         "how": "independent evaluator run on all 18 gate lists: exhaustive over all 8,380,417 inputs in Z_q for Power2Round / HighBits / Decompose against FIPS 204 Alg. 35-37, 300,000 random plus edge-case vectors for modular add / sub / mul and the NTT butterfly; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
@@ -4354,7 +4363,7 @@
       ],
       "standing": "first-published",
       "holder": "VerifyHash",
-      "note": null,
+      "note": "VerifyHash's later pure-{AND, XOR} release (mlkem-mldsa-gadgets-compress-1, doi:10.5281/zenodo.25174112) has 10 AND at AND-depth 8 and 32 g · 13 AND · GD 11 · AD 4, fewer gates and AND gates and lower AND-depth than this circuit; only its gate depth (10 against 11) is still the lowest",
       "verified": {
         "date": "2026-12-12",
         "how": "independent evaluator run on all 20 gate lists: exhaustive over the full input domain for CBD_2 / CBD_3 (16 / 64 inputs), Compress_1/4/10 (all 3,329 inputs in Z_q) and Decompress_4/10 (16 / 1,024 inputs) against FIPS 203 Alg. 8 and Sec. 4.2.1, 60,000 random plus edge-case vectors in [0, 3328] for modular add / sub / mul, the NTT butterfly and BaseCaseMultiply (FIPS 203 Alg. 12); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
@@ -4383,7 +4392,7 @@
       ],
       "standing": "first-published",
       "holder": "VerifyHash",
-      "note": null,
+      "note": "the fewest-AND profile is superseded by mlkem-mldsa-gadgets-compress-4 (94 g · 23 AND · GD 41 · AD 13, doi:10.5281/zenodo.25174112); the AND-depth-7 profile is still held (lower AND-depth and fewer AND gates than the later AND-depth-8 circuit)",
       "verified": {
         "date": "2026-12-12",
         "how": "independent evaluator run on all 20 gate lists: exhaustive over the full input domain for CBD_2 / CBD_3 (16 / 64 inputs), Compress_1/4/10 (all 3,329 inputs in Z_q) and Decompress_4/10 (16 / 1,024 inputs) against FIPS 203 Alg. 8 and Sec. 4.2.1, 60,000 random plus edge-case vectors in [0, 3328] for modular add / sub / mul, the NTT butterfly and BaseCaseMultiply (FIPS 203 Alg. 12); gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json"
@@ -33395,6 +33404,354 @@
         "src": "https://github.com/RustCrypto/block-ciphers/blob/d02f2605735053d7db2ae67ccbc71ee8b1d9f782/serpent/src/bitslice.rs"
       },
       "doi": "10.5281/zenodo.25173864"
+    },
+    {
+      "id": "mlkem-mldsa-gadgets-cbd2",
+      "kind": "circuit",
+      "family": "mlkem-mldsa-gadgets",
+      "release": "boolean-circuits",
+      "subdir": "releases/205-pqc-mlkem-mldsa-masked-gadget-circuits",
+      "commit": "16a940ae18d4684dd86db7d540e12b203cf2f9af",
+      "target": "ML-KEM CBD_2, signed: HW(a) − HW(b) from −2 to 2 as 3-bit two's complement, pure {AND, XOR} (4 → 3 bits)",
+      "ours": "13 gates · 3 AND · GD 7",
+      "points": [
+        "13 g · 3 AND · GD 7 · AD 2 · file releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/circuits/mlkem_cbd2_signed_a3_ad2_g13_gd7.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "masked_cbd with η = 2 (3 calls of the one-AND full adder secfulladd and 2 complemented inputs) in simple-crypto/pqm4_masked, crypto_kem/kyber768/m4fspeed_masked/gadgets.c, the code accompanying O. Bronchain and G. Cassiers, Bitslicing Arithmetic/Boolean Masking Conversions for Fun and Profit (TCHES 2022(4), ePrint 2022/158): 3 AND + 12 XOR + 2 NOT = 17 operations per masked bit, AND-depth 2, gate depth 9 as written, for the shifted sum HW(a) − HW(b) + 2 in [0, 4]. Counted from the C source; the paper gives no such count that we know of",
+          "source": "https://github.com/simple-crypto/pqm4_masked",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "ties the published masked_cbd of Bronchain and Cassiers on AND gates (3) and AND-depth (2), so it is not counted as a record. The differences are a signed instead of a shifted output (an affine re-encoding), no NOT gates, and 13 gates against 17 operations, of which the published code spends two XOR on a constant-zero carry. 3 AND and AND-depth 2 are the minimum for this function (its top output bit has degree 4, recomputed by us)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 18 gate lists in releases/205-pqc-mlkem-mldsa-masked-gadget-circuits at commit 16a940a (= tag v1.14.0), one circuit at a time: all 25 files listed in releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/SHA256SUMS (the 18 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, gate depth, AND-depth, {AND, XOR}-only basis, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked exhaustively against Python integer arithmetic written from FIPS 203 (SamplePolyCBD difference HW(a) − HW(b) as 3-bit two's complement; Compress_d, Sec. 4.2.1) and FIPS 204 (Power2Round, Decompose, HighBits), bits LSB-first: all 16 and 64 inputs for CBD_2 and CBD_3, all 3,329 inputs in [0, 3328] for the 7 Compress circuits, all 8,380,417 inputs in [0, q − 1] for each of the 9 ML-DSA circuits; 0 mismatches. Control: replacing any single AND gate by XOR was detected for every AND gate in 16 of the 18 circuits; in mlkem_compress4_a79_ad8_g252_gd24 one of the 79 AND gates, and in mldsa_highbits44_a163_ad12_g557_gd34 18 of the 163, can each be replaced by XOR without changing any output on the canonical inputs, so those two low-depth circuits are not AND-minimal (the release does not claim they are). Inputs at or above the modulus were not checked and are not claimed by the release. Lower bounds: we recomputed that Compress_1 takes the value 1 on 1,215 of the inputs 0..2047, that bit 9 of r1 in Power2Round is 1 on 4,095 of the inputs below 2^22, that bit 3 of r1 in HighBits 65/87 is 1 on 3,839 of the 2^21 inputs with r22 = r18 = 0 (all odd, so the degree is at least 11, 22 and 21 for every completion outside the canonical range), and that the top output bit of signed CBD_2 and CBD_3 has algebraic degree 4; with the standard bounds (AND count at least degree − 1, AND-depth at least log2 of the degree) these give the release's lower bounds. Prior art recounted by us: masked_cbd and secfulladd in crypto_kem/kyber768/m4fspeed_masked/gadgets.c of simple-crypto/pqm4_masked (commit cc1af2a) were transcribed one masked operation per gate and evaluated: 3 AND + 12 XOR + 2 NOT = 17 operations at AND-depth 2 for η = 2 and 4 AND + 16 XOR + 3 NOT = 23 operations at AND-depth 2 for η = 3, equal to the release's baseline, and the transcription returned HW(a) − HW(b) + η on all inputs; its gate depth as written is 9 and 11 (the release gives 6, which we did not reproduce; two of the XOR in each are with a constant-zero carry or repeat an earlier XOR). That repository calls masked_cbd with η = 2 only. Not checked by us: the release's lowering of the pq-crystals reference C code (kyber commit 3edd5af, dilithium commit d35ba3f; both commits exist) to 68, 83, 81, 21, 39, 94 and 149 AND, for which no gate list is published; the cited masking papers, of which only titles and authors were checked at ePrint (2021/483, 2021/1615, 2022/158, 2022/1406, 2023/896, 2023/1340, 2024/1149, 2019/910); and the release's claim that no other published circuit exists. Zenodo DOI 10.5281/zenodo.25174112 checked (VerifyHash, 2026-12-14, version 1.14.0, same title, linked to the boolean-circuits v1.14.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25174112"
+    },
+    {
+      "id": "mlkem-mldsa-gadgets-cbd3",
+      "kind": "circuit",
+      "family": "mlkem-mldsa-gadgets",
+      "release": "boolean-circuits",
+      "subdir": "releases/205-pqc-mlkem-mldsa-masked-gadget-circuits",
+      "commit": "16a940ae18d4684dd86db7d540e12b203cf2f9af",
+      "target": "ML-KEM CBD_3, signed: HW(a) − HW(b) from −3 to 3 as 3-bit two's complement, pure {AND, XOR} (6 → 3 bits)",
+      "ours": "18 gates · 4 AND · GD 7",
+      "points": [
+        "18 g · 4 AND · GD 7 · AD 2 · file releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/circuits/mlkem_cbd3_signed_a4_ad2_g18_gd7.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "masked_cbd with η = 3 (4 calls of the one-AND full adder secfulladd and 3 complemented inputs) in simple-crypto/pqm4_masked, crypto_kem/kyber768/m4fspeed_masked/gadgets.c, the code accompanying O. Bronchain and G. Cassiers, Bitslicing Arithmetic/Boolean Masking Conversions for Fun and Profit (TCHES 2022(4), ePrint 2022/158): 4 AND + 16 XOR + 3 NOT = 23 operations per masked bit, AND-depth 2, gate depth 11 as written, for the shifted sum HW(a) − HW(b) + 3 in [0, 6]. Counted from the C source; the paper gives no such count that we know of; the repository only calls the function with η = 2",
+          "source": "https://github.com/simple-crypto/pqm4_masked",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "ties the published masked_cbd of Bronchain and Cassiers on AND gates (4) and AND-depth (2), so it is not counted as a record. The differences are a signed instead of a shifted output (an affine re-encoding), no NOT gates, and 18 gates against 23 operations. AND-depth 2 is the minimum (the top output bit has degree 4, recomputed by us); 4 AND is not claimed to be minimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 18 gate lists in releases/205-pqc-mlkem-mldsa-masked-gadget-circuits at commit 16a940a (= tag v1.14.0), one circuit at a time: all 25 files listed in releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/SHA256SUMS (the 18 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, gate depth, AND-depth, {AND, XOR}-only basis, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked exhaustively against Python integer arithmetic written from FIPS 203 (SamplePolyCBD difference HW(a) − HW(b) as 3-bit two's complement; Compress_d, Sec. 4.2.1) and FIPS 204 (Power2Round, Decompose, HighBits), bits LSB-first: all 16 and 64 inputs for CBD_2 and CBD_3, all 3,329 inputs in [0, 3328] for the 7 Compress circuits, all 8,380,417 inputs in [0, q − 1] for each of the 9 ML-DSA circuits; 0 mismatches. Control: replacing any single AND gate by XOR was detected for every AND gate in 16 of the 18 circuits; in mlkem_compress4_a79_ad8_g252_gd24 one of the 79 AND gates, and in mldsa_highbits44_a163_ad12_g557_gd34 18 of the 163, can each be replaced by XOR without changing any output on the canonical inputs, so those two low-depth circuits are not AND-minimal (the release does not claim they are). Inputs at or above the modulus were not checked and are not claimed by the release. Lower bounds: we recomputed that Compress_1 takes the value 1 on 1,215 of the inputs 0..2047, that bit 9 of r1 in Power2Round is 1 on 4,095 of the inputs below 2^22, that bit 3 of r1 in HighBits 65/87 is 1 on 3,839 of the 2^21 inputs with r22 = r18 = 0 (all odd, so the degree is at least 11, 22 and 21 for every completion outside the canonical range), and that the top output bit of signed CBD_2 and CBD_3 has algebraic degree 4; with the standard bounds (AND count at least degree − 1, AND-depth at least log2 of the degree) these give the release's lower bounds. Prior art recounted by us: masked_cbd and secfulladd in crypto_kem/kyber768/m4fspeed_masked/gadgets.c of simple-crypto/pqm4_masked (commit cc1af2a) were transcribed one masked operation per gate and evaluated: 3 AND + 12 XOR + 2 NOT = 17 operations at AND-depth 2 for η = 2 and 4 AND + 16 XOR + 3 NOT = 23 operations at AND-depth 2 for η = 3, equal to the release's baseline, and the transcription returned HW(a) − HW(b) + η on all inputs; its gate depth as written is 9 and 11 (the release gives 6, which we did not reproduce; two of the XOR in each are with a constant-zero carry or repeat an earlier XOR). That repository calls masked_cbd with η = 2 only. Not checked by us: the release's lowering of the pq-crystals reference C code (kyber commit 3edd5af, dilithium commit d35ba3f; both commits exist) to 68, 83, 81, 21, 39, 94 and 149 AND, for which no gate list is published; the cited masking papers, of which only titles and authors were checked at ePrint (2021/483, 2021/1615, 2022/158, 2022/1406, 2023/896, 2023/1340, 2024/1149, 2019/910); and the release's claim that no other published circuit exists. Zenodo DOI 10.5281/zenodo.25174112 checked (VerifyHash, 2026-12-14, version 1.14.0, same title, linked to the boolean-circuits v1.14.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25174112"
+    },
+    {
+      "id": "mlkem-mldsa-gadgets-compress-1",
+      "kind": "circuit",
+      "family": "mlkem-mldsa-gadgets",
+      "release": "boolean-circuits",
+      "subdir": "releases/205-pqc-mlkem-mldsa-masked-gadget-circuits",
+      "commit": "16a940ae18d4684dd86db7d540e12b203cf2f9af",
+      "target": "ML-KEM Compress_1 on x ≤ 3328, pure {AND, XOR} (12 → 1 bit)",
+      "ours": "31 gates · 10 AND · GD 23",
+      "points": [
+        "31 g · 10 AND · GD 23 · AD 8 · file releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/circuits/mlkem_compress1_a10_ad8_g31_gd23.slp",
+        "32 g · 13 AND · GD 11 · AD 4 · file releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/circuits/mlkem_compress1_a13_ad4_g32_gd11.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Earlier VerifyHash circuits for the same function (mlkem-compress-1 above, over {AND, XOR, XNOR}): 44 g · 20 AND · GD 10 · AD 5. Both circuits here use fewer AND gates and fewer gates; the 13-AND circuit also has lower AND-depth (4 against 5), at gate depth 11 against 10.",
+          "source": "https://github.com/verifyhash/records",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "The release's own gate-level lowering of poly_tomsg in the pq-crystals/kyber reference C code: 68 AND + 266 XOR = 334 gates, AND-depth 25, gate depth 114. No gate list for it is published and the count depends on how the integer arithmetic is lowered; figure taken from the release, not checked by us, and not a published circuit. Context only.",
+          "source": "https://github.com/pq-crystals/kyber",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Closest prior work by others: masked compression gadgets working from arithmetic shares, J. W. Bos, M. Gourjon, J. Renes, T. Schneider, C. van Vredendaal, Masking Kyber: First- and Higher-Order Implementations (TCHES 2021(4), ePrint 2021/483); J.-S. Coron, F. Gérard, S. Montoya, R. Zeitoun, High-order Polynomial Comparison and Masking Lattice-based Encryption (ePrint 2021/1615); O. Bronchain and G. Cassiers (TCHES 2022(4), ePrint 2022/158). As described by the release these combine arithmetic-to-Boolean conversion with rounding and give no gate list or AND count for the function on canonical Boolean inputs. Papers not read by us. Context only.",
+          "source": "https://eprint.iacr.org/2021/483",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "The fewest AND gates and the lowest AND-depth are different circuits: 10 AND comes at AND-depth 8, and AND-depth 4 costs 13 AND. Both figures are the minimum for this function on canonical inputs: its degree is at least 11 however the inputs above 3328 are completed (Compress_1 is 1 on an odd number, 1,215, of the inputs 0..2047; recomputed by us), which gives at least 10 AND and AND-depth at least 4. No single circuit reaching both is given. The earlier comparison is with VerifyHash's own 20-AND circuit; the release's 85.3% is against its own unpublished lowering of the reference code",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 18 gate lists in releases/205-pqc-mlkem-mldsa-masked-gadget-circuits at commit 16a940a (= tag v1.14.0), one circuit at a time: all 25 files listed in releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/SHA256SUMS (the 18 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, gate depth, AND-depth, {AND, XOR}-only basis, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked exhaustively against Python integer arithmetic written from FIPS 203 (SamplePolyCBD difference HW(a) − HW(b) as 3-bit two's complement; Compress_d, Sec. 4.2.1) and FIPS 204 (Power2Round, Decompose, HighBits), bits LSB-first: all 16 and 64 inputs for CBD_2 and CBD_3, all 3,329 inputs in [0, 3328] for the 7 Compress circuits, all 8,380,417 inputs in [0, q − 1] for each of the 9 ML-DSA circuits; 0 mismatches. Control: replacing any single AND gate by XOR was detected for every AND gate in 16 of the 18 circuits; in mlkem_compress4_a79_ad8_g252_gd24 one of the 79 AND gates, and in mldsa_highbits44_a163_ad12_g557_gd34 18 of the 163, can each be replaced by XOR without changing any output on the canonical inputs, so those two low-depth circuits are not AND-minimal (the release does not claim they are). Inputs at or above the modulus were not checked and are not claimed by the release. Lower bounds: we recomputed that Compress_1 takes the value 1 on 1,215 of the inputs 0..2047, that bit 9 of r1 in Power2Round is 1 on 4,095 of the inputs below 2^22, that bit 3 of r1 in HighBits 65/87 is 1 on 3,839 of the 2^21 inputs with r22 = r18 = 0 (all odd, so the degree is at least 11, 22 and 21 for every completion outside the canonical range), and that the top output bit of signed CBD_2 and CBD_3 has algebraic degree 4; with the standard bounds (AND count at least degree − 1, AND-depth at least log2 of the degree) these give the release's lower bounds. Prior art recounted by us: masked_cbd and secfulladd in crypto_kem/kyber768/m4fspeed_masked/gadgets.c of simple-crypto/pqm4_masked (commit cc1af2a) were transcribed one masked operation per gate and evaluated: 3 AND + 12 XOR + 2 NOT = 17 operations at AND-depth 2 for η = 2 and 4 AND + 16 XOR + 3 NOT = 23 operations at AND-depth 2 for η = 3, equal to the release's baseline, and the transcription returned HW(a) − HW(b) + η on all inputs; its gate depth as written is 9 and 11 (the release gives 6, which we did not reproduce; two of the XOR in each are with a constant-zero carry or repeat an earlier XOR). That repository calls masked_cbd with η = 2 only. Not checked by us: the release's lowering of the pq-crystals reference C code (kyber commit 3edd5af, dilithium commit d35ba3f; both commits exist) to 68, 83, 81, 21, 39, 94 and 149 AND, for which no gate list is published; the cited masking papers, of which only titles and authors were checked at ePrint (2021/483, 2021/1615, 2022/158, 2022/1406, 2023/896, 2023/1340, 2024/1149, 2019/910); and the release's claim that no other published circuit exists. Zenodo DOI 10.5281/zenodo.25174112 checked (VerifyHash, 2026-12-14, version 1.14.0, same title, linked to the boolean-circuits v1.14.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25174112"
+    },
+    {
+      "id": "mlkem-mldsa-gadgets-compress-4",
+      "kind": "circuit",
+      "family": "mlkem-mldsa-gadgets",
+      "release": "boolean-circuits",
+      "subdir": "releases/205-pqc-mlkem-mldsa-masked-gadget-circuits",
+      "commit": "16a940ae18d4684dd86db7d540e12b203cf2f9af",
+      "target": "ML-KEM Compress_4 on x ≤ 3328, pure {AND, XOR} (12 → 4 bits)",
+      "ours": "94 gates · 23 AND · GD 41",
+      "points": [
+        "94 g · 23 AND · GD 41 · AD 13 · file releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/circuits/mlkem_compress4_a23_ad13_g94_gd41.slp",
+        "107 g · 38 AND · GD 25 · AD 9 · file releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/circuits/mlkem_compress4_a38_ad9_g107_gd25.slp",
+        "252 g · 79 AND · GD 24 · AD 8 · file releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/circuits/mlkem_compress4_a79_ad8_g252_gd24.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Earlier VerifyHash circuits for the same function (mlkem-compress-4 above, over {AND, XOR, XNOR}): 152 g · 36 AND · GD 58 · AD 18 and 202 g · 73 AND · GD 16 · AD 7. The 23-AND and 38-AND circuits here are smaller than the first on every count; the earlier 73-AND circuit at AND-depth 7 is not beaten, and it is better on every count than the 79-AND circuit at AND-depth 8 here.",
+          "source": "https://github.com/verifyhash/records",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "The release's own gate-level lowering of poly_compress (d = 4) in the pq-crystals/kyber reference C code: 83 AND + 284 XOR = 367 gates, AND-depth 25, gate depth 108. No gate list for it is published and the count depends on how the integer arithmetic is lowered; figure taken from the release, not checked by us, and not a published circuit. Context only.",
+          "source": "https://github.com/pq-crystals/kyber",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Closest prior work by others: masked compression gadgets working from arithmetic shares, J. W. Bos, M. Gourjon, J. Renes, T. Schneider, C. van Vredendaal, Masking Kyber: First- and Higher-Order Implementations (TCHES 2021(4), ePrint 2021/483); J.-S. Coron, F. Gérard, S. Montoya, R. Zeitoun, High-order Polynomial Comparison and Masking Lattice-based Encryption (ePrint 2021/1615); O. Bronchain and G. Cassiers (TCHES 2022(4), ePrint 2022/158). As described by the release these combine arithmetic-to-Boolean conversion with rounding and give no gate list or AND count for the function on canonical Boolean inputs. Papers not read by us. Context only.",
+          "source": "https://eprint.iacr.org/2021/483",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "23 AND at AND-depth 13 and 38 AND at AND-depth 9 are the new points. The third circuit (79 AND, AND-depth 8) is beaten on every count by VerifyHash's earlier 73-AND circuit at AND-depth 7, which uses XNOR, so the lowest AND-depth for this target is still the earlier one; in addition, one of its 79 AND gates can be replaced by XOR without changing the function on canonical inputs (found by our mutation control). No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 18 gate lists in releases/205-pqc-mlkem-mldsa-masked-gadget-circuits at commit 16a940a (= tag v1.14.0), one circuit at a time: all 25 files listed in releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/SHA256SUMS (the 18 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, gate depth, AND-depth, {AND, XOR}-only basis, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked exhaustively against Python integer arithmetic written from FIPS 203 (SamplePolyCBD difference HW(a) − HW(b) as 3-bit two's complement; Compress_d, Sec. 4.2.1) and FIPS 204 (Power2Round, Decompose, HighBits), bits LSB-first: all 16 and 64 inputs for CBD_2 and CBD_3, all 3,329 inputs in [0, 3328] for the 7 Compress circuits, all 8,380,417 inputs in [0, q − 1] for each of the 9 ML-DSA circuits; 0 mismatches. Control: replacing any single AND gate by XOR was detected for every AND gate in 16 of the 18 circuits; in mlkem_compress4_a79_ad8_g252_gd24 one of the 79 AND gates, and in mldsa_highbits44_a163_ad12_g557_gd34 18 of the 163, can each be replaced by XOR without changing any output on the canonical inputs, so those two low-depth circuits are not AND-minimal (the release does not claim they are). Inputs at or above the modulus were not checked and are not claimed by the release. Lower bounds: we recomputed that Compress_1 takes the value 1 on 1,215 of the inputs 0..2047, that bit 9 of r1 in Power2Round is 1 on 4,095 of the inputs below 2^22, that bit 3 of r1 in HighBits 65/87 is 1 on 3,839 of the 2^21 inputs with r22 = r18 = 0 (all odd, so the degree is at least 11, 22 and 21 for every completion outside the canonical range), and that the top output bit of signed CBD_2 and CBD_3 has algebraic degree 4; with the standard bounds (AND count at least degree − 1, AND-depth at least log2 of the degree) these give the release's lower bounds. Prior art recounted by us: masked_cbd and secfulladd in crypto_kem/kyber768/m4fspeed_masked/gadgets.c of simple-crypto/pqm4_masked (commit cc1af2a) were transcribed one masked operation per gate and evaluated: 3 AND + 12 XOR + 2 NOT = 17 operations at AND-depth 2 for η = 2 and 4 AND + 16 XOR + 3 NOT = 23 operations at AND-depth 2 for η = 3, equal to the release's baseline, and the transcription returned HW(a) − HW(b) + η on all inputs; its gate depth as written is 9 and 11 (the release gives 6, which we did not reproduce; two of the XOR in each are with a constant-zero carry or repeat an earlier XOR). That repository calls masked_cbd with η = 2 only. Not checked by us: the release's lowering of the pq-crystals reference C code (kyber commit 3edd5af, dilithium commit d35ba3f; both commits exist) to 68, 83, 81, 21, 39, 94 and 149 AND, for which no gate list is published; the cited masking papers, of which only titles and authors were checked at ePrint (2021/483, 2021/1615, 2022/158, 2022/1406, 2023/896, 2023/1340, 2024/1149, 2019/910); and the release's claim that no other published circuit exists. Zenodo DOI 10.5281/zenodo.25174112 checked (VerifyHash, 2026-12-14, version 1.14.0, same title, linked to the boolean-circuits v1.14.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25174112"
+    },
+    {
+      "id": "mlkem-mldsa-gadgets-compress-5",
+      "kind": "circuit",
+      "family": "mlkem-mldsa-gadgets",
+      "release": "boolean-circuits",
+      "subdir": "releases/205-pqc-mlkem-mldsa-masked-gadget-circuits",
+      "commit": "16a940ae18d4684dd86db7d540e12b203cf2f9af",
+      "target": "ML-KEM Compress_5 on x ≤ 3328, pure {AND, XOR} (12 → 5 bits)",
+      "ours": "139 gates · 34 AND · GD 47",
+      "points": [
+        "139 g · 34 AND · GD 47 · AD 15 · file releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/circuits/mlkem_compress5_a34_ad15_g139_gd47.slp",
+        "290 g · 89 AND · GD 24 · AD 8 · file releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/circuits/mlkem_compress5_a89_ad8_g290_gd24.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "The release's own gate-level lowering of poly_compress (d = 5) in the pq-crystals/kyber reference C code: 81 AND + 252 XOR = 333 gates, AND-depth 24, gate depth 89. No gate list for it is published and the count depends on how the integer arithmetic is lowered; figure taken from the release, not checked by us, and not a published circuit. Context only.",
+          "source": "https://github.com/pq-crystals/kyber",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Closest prior work by others: masked compression gadgets working from arithmetic shares, J. W. Bos, M. Gourjon, J. Renes, T. Schneider, C. van Vredendaal, Masking Kyber: First- and Higher-Order Implementations (TCHES 2021(4), ePrint 2021/483); J.-S. Coron, F. Gérard, S. Montoya, R. Zeitoun, High-order Polynomial Comparison and Masking Lattice-based Encryption (ePrint 2021/1615); O. Bronchain and G. Cassiers (TCHES 2022(4), ePrint 2022/158). As described by the release these combine arithmetic-to-Boolean conversion with rounding and give no gate list or AND count for the function on canonical Boolean inputs. Papers not read by us. Context only.",
+          "source": "https://eprint.iacr.org/2021/483",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "No earlier VerifyHash circuit for Compress_5 (the earlier ML-KEM release has d = 1, 4 and 10). The fewest AND gates and the lowest AND-depth are different circuits. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 18 gate lists in releases/205-pqc-mlkem-mldsa-masked-gadget-circuits at commit 16a940a (= tag v1.14.0), one circuit at a time: all 25 files listed in releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/SHA256SUMS (the 18 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, gate depth, AND-depth, {AND, XOR}-only basis, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked exhaustively against Python integer arithmetic written from FIPS 203 (SamplePolyCBD difference HW(a) − HW(b) as 3-bit two's complement; Compress_d, Sec. 4.2.1) and FIPS 204 (Power2Round, Decompose, HighBits), bits LSB-first: all 16 and 64 inputs for CBD_2 and CBD_3, all 3,329 inputs in [0, 3328] for the 7 Compress circuits, all 8,380,417 inputs in [0, q − 1] for each of the 9 ML-DSA circuits; 0 mismatches. Control: replacing any single AND gate by XOR was detected for every AND gate in 16 of the 18 circuits; in mlkem_compress4_a79_ad8_g252_gd24 one of the 79 AND gates, and in mldsa_highbits44_a163_ad12_g557_gd34 18 of the 163, can each be replaced by XOR without changing any output on the canonical inputs, so those two low-depth circuits are not AND-minimal (the release does not claim they are). Inputs at or above the modulus were not checked and are not claimed by the release. Lower bounds: we recomputed that Compress_1 takes the value 1 on 1,215 of the inputs 0..2047, that bit 9 of r1 in Power2Round is 1 on 4,095 of the inputs below 2^22, that bit 3 of r1 in HighBits 65/87 is 1 on 3,839 of the 2^21 inputs with r22 = r18 = 0 (all odd, so the degree is at least 11, 22 and 21 for every completion outside the canonical range), and that the top output bit of signed CBD_2 and CBD_3 has algebraic degree 4; with the standard bounds (AND count at least degree − 1, AND-depth at least log2 of the degree) these give the release's lower bounds. Prior art recounted by us: masked_cbd and secfulladd in crypto_kem/kyber768/m4fspeed_masked/gadgets.c of simple-crypto/pqm4_masked (commit cc1af2a) were transcribed one masked operation per gate and evaluated: 3 AND + 12 XOR + 2 NOT = 17 operations at AND-depth 2 for η = 2 and 4 AND + 16 XOR + 3 NOT = 23 operations at AND-depth 2 for η = 3, equal to the release's baseline, and the transcription returned HW(a) − HW(b) + η on all inputs; its gate depth as written is 9 and 11 (the release gives 6, which we did not reproduce; two of the XOR in each are with a constant-zero carry or repeat an earlier XOR). That repository calls masked_cbd with η = 2 only. Not checked by us: the release's lowering of the pq-crystals reference C code (kyber commit 3edd5af, dilithium commit d35ba3f; both commits exist) to 68, 83, 81, 21, 39, 94 and 149 AND, for which no gate list is published; the cited masking papers, of which only titles and authors were checked at ePrint (2021/483, 2021/1615, 2022/158, 2022/1406, 2023/896, 2023/1340, 2024/1149, 2019/910); and the release's claim that no other published circuit exists. Zenodo DOI 10.5281/zenodo.25174112 checked (VerifyHash, 2026-12-14, version 1.14.0, same title, linked to the boolean-circuits v1.14.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25174112"
+    },
+    {
+      "id": "mlkem-mldsa-gadgets-power2round",
+      "kind": "circuit",
+      "family": "mlkem-mldsa-gadgets",
+      "release": "boolean-circuits",
+      "subdir": "releases/205-pqc-mlkem-mldsa-masked-gadget-circuits",
+      "commit": "16a940ae18d4684dd86db7d540e12b203cf2f9af",
+      "target": "ML-DSA Power2Round, d = 13, on r < q, pure {AND, XOR} (23 → 10-bit r1 + sign bit of r0; the low 13 bits of r0 are input bits)",
+      "ours": "52 gates · 21 AND · GD 22",
+      "points": [
+        "52 g · 21 AND · GD 22 · AD 13 · file releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/circuits/mldsa_power2round_a21_ad13_g52_gd22.slp",
+        "67 g · 35 AND · GD 14 · AD 5 · file releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/circuits/mldsa_power2round_a35_ad5_g67_gd14.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Earlier VerifyHash circuits for the same function (mldsa-power2round above, over {AND, XOR, XNOR}): 77 g · 21 AND · GD 35 · AD 14 and 64 g · 26 AND · GD 13 · AD 10, with all 14 bits of r0 as outputs. The 21-AND circuit here is smaller than the earlier 21-AND one in gates, gate depth and AND-depth; the earlier 26-AND circuit at AND-depth 10 is not beaten (the AND-depth-5 circuit here needs 35 AND).",
+          "source": "https://github.com/verifyhash/records",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "The release's own gate-level lowering of power2round in the pq-crystals/dilithium reference C code: 21 AND + 33 XOR = 54 gates, AND-depth 21, gate depth 44. No gate list for it is published and the count depends on how the integer arithmetic is lowered; figure taken from the release, not checked by us, and not a published circuit. Context only.",
+          "source": "https://github.com/pq-crystals/dilithium",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Closest prior work by others: masked Decompose / Power2Round gadgets working from arithmetic shares, M. Azouaoui et al., Protecting Dilithium against Leakage: Revisited Sensitivity Analysis and Improved Implementations (TCHES 2023(4), ePrint 2022/1406); J.-S. Coron, F. Gérard, M. Trannoy, R. Zeitoun, Improved Gadgets for the High-Order Masking of Dilithium (TCHES 2023(4), ePrint 2023/896). As described by the release these combine arithmetic-to-Boolean conversion with rounding and give no gate list or AND count for the function on canonical Boolean inputs. Papers not read by us. Context only.",
+          "source": "https://eprint.iacr.org/2023/896",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "The fewest AND gates and the lowest AND-depth are different circuits: 21 AND comes at AND-depth 13, and AND-depth 5 costs 35 AND. Both figures are the minimum for this function on canonical inputs: bit 9 of r1 has degree at least 22 however the inputs from q upwards are completed (it is 1 on an odd number, 4,095, of the inputs below 2^22; recomputed by us), which gives at least 21 AND and AND-depth at least 5. 21 AND is the same count as VerifyHash's earlier circuit and as the release's ripple lowering of the reference code, so the gain there is in depth only",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 18 gate lists in releases/205-pqc-mlkem-mldsa-masked-gadget-circuits at commit 16a940a (= tag v1.14.0), one circuit at a time: all 25 files listed in releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/SHA256SUMS (the 18 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, gate depth, AND-depth, {AND, XOR}-only basis, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked exhaustively against Python integer arithmetic written from FIPS 203 (SamplePolyCBD difference HW(a) − HW(b) as 3-bit two's complement; Compress_d, Sec. 4.2.1) and FIPS 204 (Power2Round, Decompose, HighBits), bits LSB-first: all 16 and 64 inputs for CBD_2 and CBD_3, all 3,329 inputs in [0, 3328] for the 7 Compress circuits, all 8,380,417 inputs in [0, q − 1] for each of the 9 ML-DSA circuits; 0 mismatches. Control: replacing any single AND gate by XOR was detected for every AND gate in 16 of the 18 circuits; in mlkem_compress4_a79_ad8_g252_gd24 one of the 79 AND gates, and in mldsa_highbits44_a163_ad12_g557_gd34 18 of the 163, can each be replaced by XOR without changing any output on the canonical inputs, so those two low-depth circuits are not AND-minimal (the release does not claim they are). Inputs at or above the modulus were not checked and are not claimed by the release. Lower bounds: we recomputed that Compress_1 takes the value 1 on 1,215 of the inputs 0..2047, that bit 9 of r1 in Power2Round is 1 on 4,095 of the inputs below 2^22, that bit 3 of r1 in HighBits 65/87 is 1 on 3,839 of the 2^21 inputs with r22 = r18 = 0 (all odd, so the degree is at least 11, 22 and 21 for every completion outside the canonical range), and that the top output bit of signed CBD_2 and CBD_3 has algebraic degree 4; with the standard bounds (AND count at least degree − 1, AND-depth at least log2 of the degree) these give the release's lower bounds. Prior art recounted by us: masked_cbd and secfulladd in crypto_kem/kyber768/m4fspeed_masked/gadgets.c of simple-crypto/pqm4_masked (commit cc1af2a) were transcribed one masked operation per gate and evaluated: 3 AND + 12 XOR + 2 NOT = 17 operations at AND-depth 2 for η = 2 and 4 AND + 16 XOR + 3 NOT = 23 operations at AND-depth 2 for η = 3, equal to the release's baseline, and the transcription returned HW(a) − HW(b) + η on all inputs; its gate depth as written is 9 and 11 (the release gives 6, which we did not reproduce; two of the XOR in each are with a constant-zero carry or repeat an earlier XOR). That repository calls masked_cbd with η = 2 only. Not checked by us: the release's lowering of the pq-crystals reference C code (kyber commit 3edd5af, dilithium commit d35ba3f; both commits exist) to 68, 83, 81, 21, 39, 94 and 149 AND, for which no gate list is published; the cited masking papers, of which only titles and authors were checked at ePrint (2021/483, 2021/1615, 2022/158, 2022/1406, 2023/896, 2023/1340, 2024/1149, 2019/910); and the release's claim that no other published circuit exists. Zenodo DOI 10.5281/zenodo.25174112 checked (VerifyHash, 2026-12-14, version 1.14.0, same title, linked to the boolean-circuits v1.14.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25174112"
+    },
+    {
+      "id": "mlkem-mldsa-gadgets-highbits-65-87",
+      "kind": "circuit",
+      "family": "mlkem-mldsa-gadgets",
+      "release": "boolean-circuits",
+      "subdir": "releases/205-pqc-mlkem-mldsa-masked-gadget-circuits",
+      "commit": "16a940ae18d4684dd86db7d540e12b203cf2f9af",
+      "target": "ML-DSA-65/87 HighBits, γ2 = 261888, on r < q, pure {AND, XOR} (23 → 4-bit r1)",
+      "ours": "52 gates · 21 AND · GD 31",
+      "points": [
+        "52 g · 21 AND · GD 31 · AD 13 · file releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/circuits/mldsa_highbits65_a21_ad13_g52_gd31.slp",
+        "58 g · 31 AND · GD 15 · AD 6 · file releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/circuits/mldsa_highbits65_a31_ad6_g58_gd15.slp",
+        "70 g · 40 AND · GD 14 · AD 5 · file releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/circuits/mldsa_highbits65_a40_ad5_g70_gd14.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Earlier VerifyHash circuits for the same function (mldsa-highbits-65-87 above, over {AND, XOR, XNOR}): 136 g · 35 AND · GD 96 · AD 31 and 177 g · 81 AND · GD 22 · AD 10. The 21-AND circuit here is smaller than the first and the 31-AND circuit smaller than the second on every count.",
+          "source": "https://github.com/verifyhash/records",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "The release's own gate-level lowering of decompose (HighBits, γ2 = 261888) in the pq-crystals/dilithium reference C code: 39 AND + 52 XOR = 91 gates, AND-depth 31, gate depth 56. No gate list for it is published and the count depends on how the integer arithmetic is lowered; figure taken from the release, not checked by us, and not a published circuit. Context only.",
+          "source": "https://github.com/pq-crystals/dilithium",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Closest prior work by others: masked Decompose / Power2Round gadgets working from arithmetic shares, M. Azouaoui et al., Protecting Dilithium against Leakage: Revisited Sensitivity Analysis and Improved Implementations (TCHES 2023(4), ePrint 2022/1406); J.-S. Coron, F. Gérard, M. Trannoy, R. Zeitoun, Improved Gadgets for the High-Order Masking of Dilithium (TCHES 2023(4), ePrint 2023/896). As described by the release these combine arithmetic-to-Boolean conversion with rounding and give no gate list or AND count for the function on canonical Boolean inputs. Papers not read by us. Context only.",
+          "source": "https://eprint.iacr.org/2023/896",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "AND-depth 5 (at 40 AND) is the minimum for this function on canonical inputs: bit 3 of r1 has degree at least 21 (it is 1 on an odd number, 3,839, of the 2^21 inputs with r22 = r18 = 0; recomputed by us). The same bound gives at least 20 AND, one below the 21-AND circuit, so 21 AND is not shown to be minimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 18 gate lists in releases/205-pqc-mlkem-mldsa-masked-gadget-circuits at commit 16a940a (= tag v1.14.0), one circuit at a time: all 25 files listed in releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/SHA256SUMS (the 18 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, gate depth, AND-depth, {AND, XOR}-only basis, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked exhaustively against Python integer arithmetic written from FIPS 203 (SamplePolyCBD difference HW(a) − HW(b) as 3-bit two's complement; Compress_d, Sec. 4.2.1) and FIPS 204 (Power2Round, Decompose, HighBits), bits LSB-first: all 16 and 64 inputs for CBD_2 and CBD_3, all 3,329 inputs in [0, 3328] for the 7 Compress circuits, all 8,380,417 inputs in [0, q − 1] for each of the 9 ML-DSA circuits; 0 mismatches. Control: replacing any single AND gate by XOR was detected for every AND gate in 16 of the 18 circuits; in mlkem_compress4_a79_ad8_g252_gd24 one of the 79 AND gates, and in mldsa_highbits44_a163_ad12_g557_gd34 18 of the 163, can each be replaced by XOR without changing any output on the canonical inputs, so those two low-depth circuits are not AND-minimal (the release does not claim they are). Inputs at or above the modulus were not checked and are not claimed by the release. Lower bounds: we recomputed that Compress_1 takes the value 1 on 1,215 of the inputs 0..2047, that bit 9 of r1 in Power2Round is 1 on 4,095 of the inputs below 2^22, that bit 3 of r1 in HighBits 65/87 is 1 on 3,839 of the 2^21 inputs with r22 = r18 = 0 (all odd, so the degree is at least 11, 22 and 21 for every completion outside the canonical range), and that the top output bit of signed CBD_2 and CBD_3 has algebraic degree 4; with the standard bounds (AND count at least degree − 1, AND-depth at least log2 of the degree) these give the release's lower bounds. Prior art recounted by us: masked_cbd and secfulladd in crypto_kem/kyber768/m4fspeed_masked/gadgets.c of simple-crypto/pqm4_masked (commit cc1af2a) were transcribed one masked operation per gate and evaluated: 3 AND + 12 XOR + 2 NOT = 17 operations at AND-depth 2 for η = 2 and 4 AND + 16 XOR + 3 NOT = 23 operations at AND-depth 2 for η = 3, equal to the release's baseline, and the transcription returned HW(a) − HW(b) + η on all inputs; its gate depth as written is 9 and 11 (the release gives 6, which we did not reproduce; two of the XOR in each are with a constant-zero carry or repeat an earlier XOR). That repository calls masked_cbd with η = 2 only. Not checked by us: the release's lowering of the pq-crystals reference C code (kyber commit 3edd5af, dilithium commit d35ba3f; both commits exist) to 68, 83, 81, 21, 39, 94 and 149 AND, for which no gate list is published; the cited masking papers, of which only titles and authors were checked at ePrint (2021/483, 2021/1615, 2022/158, 2022/1406, 2023/896, 2023/1340, 2024/1149, 2019/910); and the release's claim that no other published circuit exists. Zenodo DOI 10.5281/zenodo.25174112 checked (VerifyHash, 2026-12-14, version 1.14.0, same title, linked to the boolean-circuits v1.14.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25174112"
+    },
+    {
+      "id": "mlkem-mldsa-gadgets-decompose-65-87",
+      "kind": "circuit",
+      "family": "mlkem-mldsa-gadgets",
+      "release": "boolean-circuits",
+      "subdir": "releases/205-pqc-mlkem-mldsa-masked-gadget-circuits",
+      "commit": "16a940ae18d4684dd86db7d540e12b203cf2f9af",
+      "target": "ML-DSA-65/87 Decompose, γ2 = 261888, on r < q, pure {AND, XOR} (23 → 4-bit r1 + 19-bit r0)",
+      "ours": "110 gates · 44 AND · GD 37",
+      "points": [
+        "110 g · 44 AND · GD 37 · AD 20 · file releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/circuits/mldsa_decompose65_a44_ad20_g110_gd37.slp",
+        "155 g · 76 AND · GD 19 · AD 7 · file releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/circuits/mldsa_decompose65_a76_ad7_g155_gd19.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Earlier VerifyHash circuits for the same function (mldsa-decompose-65-87 above, over {AND, XOR, XNOR}): 274 g · 62 AND · GD 153 · AD 50 and 356 g · 162 AND · GD 35 · AD 16. The 44-AND circuit here is smaller than the first and the 76-AND circuit smaller than the second on every count.",
+          "source": "https://github.com/verifyhash/records",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "The release's own gate-level lowering of decompose (γ2 = 261888) in the pq-crystals/dilithium reference C code: 94 AND + 226 XOR = 320 gates, AND-depth 61, gate depth 168. No gate list for it is published and the count depends on how the integer arithmetic is lowered; figure taken from the release, not checked by us, and not a published circuit. Context only.",
+          "source": "https://github.com/pq-crystals/dilithium",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Closest prior work by others: masked Decompose / Power2Round gadgets working from arithmetic shares, M. Azouaoui et al., Protecting Dilithium against Leakage: Revisited Sensitivity Analysis and Improved Implementations (TCHES 2023(4), ePrint 2022/1406); J.-S. Coron, F. Gérard, M. Trannoy, R. Zeitoun, Improved Gadgets for the High-Order Masking of Dilithium (TCHES 2023(4), ePrint 2023/896). As described by the release these combine arithmetic-to-Boolean conversion with rounding and give no gate list or AND count for the function on canonical Boolean inputs. Papers not read by us. Context only.",
+          "source": "https://eprint.iacr.org/2023/896",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "The fewest AND gates and the lowest AND-depth are different circuits. r0 is a 19-bit two's complement value. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 18 gate lists in releases/205-pqc-mlkem-mldsa-masked-gadget-circuits at commit 16a940a (= tag v1.14.0), one circuit at a time: all 25 files listed in releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/SHA256SUMS (the 18 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, gate depth, AND-depth, {AND, XOR}-only basis, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked exhaustively against Python integer arithmetic written from FIPS 203 (SamplePolyCBD difference HW(a) − HW(b) as 3-bit two's complement; Compress_d, Sec. 4.2.1) and FIPS 204 (Power2Round, Decompose, HighBits), bits LSB-first: all 16 and 64 inputs for CBD_2 and CBD_3, all 3,329 inputs in [0, 3328] for the 7 Compress circuits, all 8,380,417 inputs in [0, q − 1] for each of the 9 ML-DSA circuits; 0 mismatches. Control: replacing any single AND gate by XOR was detected for every AND gate in 16 of the 18 circuits; in mlkem_compress4_a79_ad8_g252_gd24 one of the 79 AND gates, and in mldsa_highbits44_a163_ad12_g557_gd34 18 of the 163, can each be replaced by XOR without changing any output on the canonical inputs, so those two low-depth circuits are not AND-minimal (the release does not claim they are). Inputs at or above the modulus were not checked and are not claimed by the release. Lower bounds: we recomputed that Compress_1 takes the value 1 on 1,215 of the inputs 0..2047, that bit 9 of r1 in Power2Round is 1 on 4,095 of the inputs below 2^22, that bit 3 of r1 in HighBits 65/87 is 1 on 3,839 of the 2^21 inputs with r22 = r18 = 0 (all odd, so the degree is at least 11, 22 and 21 for every completion outside the canonical range), and that the top output bit of signed CBD_2 and CBD_3 has algebraic degree 4; with the standard bounds (AND count at least degree − 1, AND-depth at least log2 of the degree) these give the release's lower bounds. Prior art recounted by us: masked_cbd and secfulladd in crypto_kem/kyber768/m4fspeed_masked/gadgets.c of simple-crypto/pqm4_masked (commit cc1af2a) were transcribed one masked operation per gate and evaluated: 3 AND + 12 XOR + 2 NOT = 17 operations at AND-depth 2 for η = 2 and 4 AND + 16 XOR + 3 NOT = 23 operations at AND-depth 2 for η = 3, equal to the release's baseline, and the transcription returned HW(a) − HW(b) + η on all inputs; its gate depth as written is 9 and 11 (the release gives 6, which we did not reproduce; two of the XOR in each are with a constant-zero carry or repeat an earlier XOR). That repository calls masked_cbd with η = 2 only. Not checked by us: the release's lowering of the pq-crystals reference C code (kyber commit 3edd5af, dilithium commit d35ba3f; both commits exist) to 68, 83, 81, 21, 39, 94 and 149 AND, for which no gate list is published; the cited masking papers, of which only titles and authors were checked at ePrint (2021/483, 2021/1615, 2022/158, 2022/1406, 2023/896, 2023/1340, 2024/1149, 2019/910); and the release's claim that no other published circuit exists. Zenodo DOI 10.5281/zenodo.25174112 checked (VerifyHash, 2026-12-14, version 1.14.0, same title, linked to the boolean-circuits v1.14.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25174112"
+    },
+    {
+      "id": "mlkem-mldsa-gadgets-highbits-44",
+      "kind": "circuit",
+      "family": "mlkem-mldsa-gadgets",
+      "release": "boolean-circuits",
+      "subdir": "releases/205-pqc-mlkem-mldsa-masked-gadget-circuits",
+      "commit": "16a940ae18d4684dd86db7d540e12b203cf2f9af",
+      "target": "ML-DSA-44 HighBits, γ2 = 95232, on r < q, pure {AND, XOR} (23 → 6-bit r1)",
+      "ours": "216 gates · 62 AND · GD 81",
+      "points": [
+        "216 g · 62 AND · GD 81 · AD 27 · file releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/circuits/mldsa_highbits44_a62_ad27_g216_gd81.slp",
+        "557 g · 163 AND · GD 34 · AD 12 · file releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/circuits/mldsa_highbits44_a163_ad12_g557_gd34.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Earlier VerifyHash circuits for the same function (mldsa-highbits-44 above, over {AND, XOR, XNOR}): 370 g · 89 AND · GD 108 · AD 34 and 445 g · 165 AND · GD 33 · AD 15. The 62-AND circuit here is smaller than the first on every count; the 163-AND circuit has lower AND-depth (12 against 15) and two AND fewer than the second, with more gates (557 against 445) and gate depth 34 against 33.",
+          "source": "https://github.com/verifyhash/records",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "The release's own gate-level lowering of decompose (HighBits, γ2 = 95232) in the pq-crystals/dilithium reference C code: 149 AND + 499 XOR = 648 gates, AND-depth 37, gate depth 166. No gate list for it is published and the count depends on how the integer arithmetic is lowered; figure taken from the release, not checked by us, and not a published circuit. Context only.",
+          "source": "https://github.com/pq-crystals/dilithium",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Closest prior work by others: masked Decompose / Power2Round gadgets working from arithmetic shares, M. Azouaoui et al., Protecting Dilithium against Leakage: Revisited Sensitivity Analysis and Improved Implementations (TCHES 2023(4), ePrint 2022/1406); J.-S. Coron, F. Gérard, M. Trannoy, R. Zeitoun, Improved Gadgets for the High-Order Masking of Dilithium (TCHES 2023(4), ePrint 2023/896). As described by the release these combine arithmetic-to-Boolean conversion with rounding and give no gate list or AND count for the function on canonical Boolean inputs. Papers not read by us. Context only.",
+          "source": "https://eprint.iacr.org/2023/896",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "The fewest AND gates and the lowest AND-depth are different circuits. In the 163-AND circuit, 18 of the AND gates can each be replaced by XOR without changing the function on canonical inputs (found by our mutation control), so it is not AND-minimal at its depth. No Decompose circuit for ML-DSA-44 is in this release. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 18 gate lists in releases/205-pqc-mlkem-mldsa-masked-gadget-circuits at commit 16a940a (= tag v1.14.0), one circuit at a time: all 25 files listed in releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/SHA256SUMS (the 18 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, gate depth, AND-depth, {AND, XOR}-only basis, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked exhaustively against Python integer arithmetic written from FIPS 203 (SamplePolyCBD difference HW(a) − HW(b) as 3-bit two's complement; Compress_d, Sec. 4.2.1) and FIPS 204 (Power2Round, Decompose, HighBits), bits LSB-first: all 16 and 64 inputs for CBD_2 and CBD_3, all 3,329 inputs in [0, 3328] for the 7 Compress circuits, all 8,380,417 inputs in [0, q − 1] for each of the 9 ML-DSA circuits; 0 mismatches. Control: replacing any single AND gate by XOR was detected for every AND gate in 16 of the 18 circuits; in mlkem_compress4_a79_ad8_g252_gd24 one of the 79 AND gates, and in mldsa_highbits44_a163_ad12_g557_gd34 18 of the 163, can each be replaced by XOR without changing any output on the canonical inputs, so those two low-depth circuits are not AND-minimal (the release does not claim they are). Inputs at or above the modulus were not checked and are not claimed by the release. Lower bounds: we recomputed that Compress_1 takes the value 1 on 1,215 of the inputs 0..2047, that bit 9 of r1 in Power2Round is 1 on 4,095 of the inputs below 2^22, that bit 3 of r1 in HighBits 65/87 is 1 on 3,839 of the 2^21 inputs with r22 = r18 = 0 (all odd, so the degree is at least 11, 22 and 21 for every completion outside the canonical range), and that the top output bit of signed CBD_2 and CBD_3 has algebraic degree 4; with the standard bounds (AND count at least degree − 1, AND-depth at least log2 of the degree) these give the release's lower bounds. Prior art recounted by us: masked_cbd and secfulladd in crypto_kem/kyber768/m4fspeed_masked/gadgets.c of simple-crypto/pqm4_masked (commit cc1af2a) were transcribed one masked operation per gate and evaluated: 3 AND + 12 XOR + 2 NOT = 17 operations at AND-depth 2 for η = 2 and 4 AND + 16 XOR + 3 NOT = 23 operations at AND-depth 2 for η = 3, equal to the release's baseline, and the transcription returned HW(a) − HW(b) + η on all inputs; its gate depth as written is 9 and 11 (the release gives 6, which we did not reproduce; two of the XOR in each are with a constant-zero carry or repeat an earlier XOR). That repository calls masked_cbd with η = 2 only. Not checked by us: the release's lowering of the pq-crystals reference C code (kyber commit 3edd5af, dilithium commit d35ba3f; both commits exist) to 68, 83, 81, 21, 39, 94 and 149 AND, for which no gate list is published; the cited masking papers, of which only titles and authors were checked at ePrint (2021/483, 2021/1615, 2022/158, 2022/1406, 2023/896, 2023/1340, 2024/1149, 2019/910); and the release's claim that no other published circuit exists. Zenodo DOI 10.5281/zenodo.25174112 checked (VerifyHash, 2026-12-14, version 1.14.0, same title, linked to the boolean-circuits v1.14.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25174112"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
