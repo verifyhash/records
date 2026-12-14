@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**183 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-14 16:51 UTC`).
+**184 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-14 16:55 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -122,6 +122,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `258` | `2026-12-14 16:54:26 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.20.0) | [`10.5281/zenodo.25203158`](https://doi.org/10.5281/zenodo.25203158) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/258-record-t3-composite-covering-arrays-pgl-brca/SHA256SUMS.ots) | 8 Pareto-frontier explicit arrays beating 20 live CA(N; 3, k, v) records: CA(2080;3,16,10) -35; CA(3697;3,20,12) -65; CA(3763;3,22,12) -65; CA(58… |
 | `257` | `2026-12-14 16:50:15 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.36.0) | [`10.5281/zenodo.25203019`](https://doi.org/10.5281/zenodo.25203019) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/257-telecom-3gpp-zuc-snow3g-estream-rc6-cast256-circuits/SHA256SUMS.ots) | 47 zero-NOT SLP circuits (13 pure {AND,XOR}, 34 {AND,XOR,XNOR}, 0 NOT, 0 dead); ZUC S0 13A/AD5 & step 411A/AD10; SNOW 3G SQ 80A/AD4 & step 494A/A… |
 | `256` | `2026-12-14 16:22:43 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.19.0) | [`10.5281/zenodo.25202168`](https://doi.org/10.5281/zenodo.25202168) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/256-circles-in-circular-quadrant-5-cells/SHA256SUMS.ots) | 5 improved Packomania ccq cells (n=245..413), gains +4.173e-08 to +2.120e-06, exact integer certified at S=10^12 |
 | `255` | `2026-12-14 16:31:31 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.35.0) | [`10.5281/zenodo.25202462`](https://doi.org/10.5281/zenodo.25202462) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/255-pqc-bat-hufu-biscuit-rollo-rqc-masked-circuits/SHA256SUMS.ots) | 64 pure-{AND,XOR} circuits: ROLLO/RQC GF(2^79/83/97/127) 402/426/510/690 AND (AD=1); HuFu 72b BaseSample 283 AND / AD=8; BAT-257 mul 192 AND; Bis… |

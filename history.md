@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**53 verified release(s) published.**
+**54 verified release(s) published.**
 
+- **[`258` — New Strength-3 Composite-Alphabet Covering Array Records for v in {10, 12, 14, 20}](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.20.0)** · `2026-12-14T16:54:26Z` — DOI [`10.5281/zenodo.25203158`](https://doi.org/10.5281/zenodo.25203158) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/258-record-t3-composite-covering-arrays-pgl-brca/SHA256SUMS.ots)
+  - 8 Pareto-frontier explicit arrays beating 20 live CA(N; 3, k, v) records: CA(2080;3,16,10) -35; CA(3697;3,20,12) -65; CA(3763;3,22,12) -65; CA(5825;3,20,14) -90; CA(5916;3,22,14) -90; CA(6020;3,24,14) -77; CA(17480;3,32,20) -380; CA(17880;3,38,20) -360
+  - Prior best beaten: Smolen ca-tools live table (commit 6fdca7ea, 2026-12-14), source S7 two-orbit PGL(2,q) + binary-core construction, e.g. CA(2115;3,16,10) = 1440 + 15×45; CA(3762;3,20,12), CA(5915;3,20,14), CA(6097;3,2… ([GitHub ca-tools](https://github.com/chrispbsmolen/ca-tools), [stat.ethz.ch](https://stat.ethz.ch/CRAN/web/packages/caverify/index.html), [DOI Source](https://doi.org/10.1023%2FA%3A1008379710317))
 - **[`257` — 3GPP Telecom (ZUC-128/256, SNOW 3G), eSTREAM (SOSEMANUK, Rabbit), and AES-Finalist (RC6-32/20, CAST-256) Zero-NOT Boolean Circuits](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.36.0)** · `2026-12-14T16:50:15Z` — DOI [`10.5281/zenodo.25203019`](https://doi.org/10.5281/zenodo.25203019) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/257-telecom-3gpp-zuc-snow3g-estream-rc6-cast256-circuits/SHA256SUMS.ots)
   - 47 zero-NOT SLP circuits (13 pure {AND,XOR}, 34 {AND,XOR,XNOR}, 0 NOT, 0 dead); ZUC S0 13A/AD5 & step 411A/AD10; SNOW 3G SQ 80A/AD4 & step 494A/AD6; SOSEMANUK block4 1101A/AD35; Rabbit round 8592A/AD32; RC6-32/20 20r full 25684A/AD426; CAST-256 S1..S4 154A/AD2 & Q_i 3381A/AD85 / QBAR_i 3381A/AD45; all 6 official KAT suites verified via .slp
   - Prior best beaten: I found no published gate-level {AND,XOR(,XNOR)} netlist, and no exact AND/AND-depth figure, for any full working-mode step or round of ZUC, SNOW 3G, SOSEMANUK, Rabbit, RC6-32/20 or CAST-256. The clos… ([GitHub Circuits](https://github.com/usnistgov/Circuits), [nigelsmart.github.io](https://nigelsmart.github.io/MPC-Circuits/), [tches.iacr.org](https://tches.iacr.org/index.php/TCHES/article/view/11687))
