@@ -878,6 +878,15 @@
       "page": null
     },
     {
+      "id": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "title": "Hermitian self-orthogonal codes over GF(16), GF(25), GF(49) and GF(64): genus-3 AG codes [[100, 82, 7]]_8 and [[100, 80, 8]]_8 (maximal curve y^4 + y = x^3) and 20 optimal distance-5 codes [[n, n − 10, 5]]_q beyond the elliptic point bound",
+      "kind": "code",
+      "intro": "22 linear [n, r]_{q^2} codes C over GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) that are Hermitian self-orthogonal for the involution x ↦ x^q (C ⊆ C^⊥H: G·G^(q)T = 0), given as explicit r × n generator matrices. By the Hermitian construction of Ashikhmin–Knill and Ketkar–Klappenecker–Kumar–Sarvepalli each yields a pure stabilizer code [[n, n − 2r, d]]_q with d = d(C^⊥H). Two are scaled one-point AG codes on the maximal genus-3 curve X_3: y^4 + y = x^3 over GF(64) (113 rational points, more than the 97 of the maximal genus-2 curve used in the release listed under 'Hermitian self-orthogonal genus-2 AG codes over GF(49) and GF(64)'): L(11·P_inf) and L(12·P_inf) evaluated at 100 affine points give [[100, 82, 7]]_8 (codetables.de 6..9) and [[100, 80, 8]]_8 (codetables.de 6..10), raising the lower bound by one and two. The other 20 are 5 × n matrices with every 4 columns independent, made Hermitian self-orthogonal by column scaling (the release's residue-scaled lifting), giving [[n, n − 10, 5]]_q for n = 28, 29, 32 (q = 4), 42..47 and 50 (q = 5), 67..71 (q = 7) and 82..86 (q = 8), all above (q + 1)^2 = 25, 36, 64, 81, the largest number of rational points of an elliptic curve over GF(q^2); each raises the codetables.de lower bound from 4 to the upper bound 5, so d = 5 is optimal for all 20. By lengthening, [[28, 18, 5]]_4 and [[32, 22, 5]]_4 also give [[29, 18, ≥ 5]]_4 and [[33, 22, ≥ 5]]_4 (codetables.de 4..6); the release counts these 2 corollaries in its 24 improvements, here they are listed with their parent codes. We checked independently that every matrix is Hermitian self-orthogonal of rank r with a weight-d witness in C^⊥H \\ C, that the two genus-3 matrices span the stated curve codes (so d(C^⊥H) ≥ deg G − 4 by the Goppa bound), and that every 4 columns of the 20 distance-5 matrices are independent. Compared with the q = 16, 25, 49 and 64 quantum-code bounds in Markus Grassl's codetables.de (per-cell pages last changed 10.06.2024). None of the 24 cells overlaps the earlier releases or follows from them by lengthening and subcode. The release is in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64 of the coding-theory-records repository. Length n · dimension k · minimum distance d (higher d is better).",
+      "release": "coding-theory-records",
+      "doi": "10.5281/zenodo.25194979",
+      "page": null
+    },
+    {
       "id": "hso-gf9-gf16-qecc-wave3",
       "title": "GF(9)- and GF(16)-linear Hermitian self-orthogonal codes and pure ternary and quaternary stabilizer codes [[n, k, d]]_3 and [[n, k, d]]_4 (third release)",
       "kind": "code",
@@ -29764,6 +29773,878 @@
       }
     },
     {
+      "id": "hso-g3-gf64-n100-k80-d8",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[100, 80]]_8 octonary stabilizer code from a Hermitian self-orthogonal [100, 10]_64 code",
+      "ours": "[[100, 80, 8]]_8",
+      "points": [
+        "[100, 10]_64 Hermitian self-orthogonal (G·G^(8)T = 0) · Hermitian dual [100, 90, 8]_64 · pure [[100, 80, 8]]_8",
+        "genus-3 maximal-curve AG code on X_3: y^4 + y = x^3 over GF(64) (113 rational points), G = 12·P_inf on 100 affine points · d(C^⊥H) ≥ 12 − 4 = 8 by the Goppa bound · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf64_g3_100_80_d8.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[100, 80]]_8 bounds 6..10 (from [[94, 80, 6]] (quantum twisted code [[511, 497, 6]]_8) extended by 6)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=64&n=100&k=80",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 8 is two above the codetables.de lower bound 6 and below its upper bound 10; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 8,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 10",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=64&n=100&k=80"
+      }
+    },
+    {
+      "id": "hso-g3-gf64-n100-k82-d7",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[100, 82]]_8 octonary stabilizer code from a Hermitian self-orthogonal [100, 9]_64 code",
+      "ours": "[[100, 82, 7]]_8",
+      "points": [
+        "[100, 9]_64 Hermitian self-orthogonal (G·G^(8)T = 0) · Hermitian dual [100, 91, 7]_64 · pure [[100, 82, 7]]_8",
+        "genus-3 maximal-curve AG code on X_3: y^4 + y = x^3 over GF(64) (113 rational points), G = 11·P_inf on 100 affine points · d(C^⊥H) ≥ 11 − 4 = 7 by the Goppa bound · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf64_g3_100_82_d7.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[100, 82]]_8 bounds 6..9 (from [[96, 82, 6]] (quantum twisted code [[511, 497, 6]]_8) extended by 4)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=64&n=100&k=82",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and below its upper bound 9; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 9",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=64&n=100&k=82"
+      }
+    },
+    {
+      "id": "hso-gf16-n28-k18-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[28, 18]]_4 quaternary stabilizer code from a Hermitian self-orthogonal [28, 5]_16 code",
+      "ours": "[[28, 18, 5]]_4",
+      "points": [
+        "[28, 5]_16 Hermitian self-orthogonal (G·G^(4)T = 0) · Hermitian dual [28, 23, 5]_16 · pure [[28, 18, 5]]_4",
+        "residue-scaled lifting of a 5 × 28 matrix with every 4 columns independent · n = 28 > (q + 1)^2 = 25 · all 20,475 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf16_amds_28_18_d5.txt",
+        "gives [[29, 18, ≥ 5]]_4 by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] (Ketkar–Klappenecker–Kumar–Sarvepalli 2006, Lemma 69); codetables.de [[29, 18]]_4 bounds 4..6, so one above the lower bound and below the upper bound 6"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[28, 18]]_4 bounds 4..5 (lower bound from stored [[28, 18, 4]] matrix)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=16&n=28&k=18",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Grassl, codetables.de: [[29, 18]]_4 bounds 4..6 (corollary cell)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=16&n=29&k=18",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[28, 18]]_4 code (optimal); the corollary [[29, 18, ≥ 5]]_4 is listed here, not separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=16&n=28&k=18"
+      }
+    },
+    {
+      "id": "hso-gf16-n29-k19-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[29, 19]]_4 quaternary stabilizer code from a Hermitian self-orthogonal [29, 5]_16 code",
+      "ours": "[[29, 19, 5]]_4",
+      "points": [
+        "[29, 5]_16 Hermitian self-orthogonal (G·G^(4)T = 0) · Hermitian dual [29, 24, 5]_16 · pure [[29, 19, 5]]_4",
+        "residue-scaled lifting of a 5 × 29 matrix with every 4 columns independent · n = 29 > (q + 1)^2 = 25 · all 23,751 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf16_amds_29_19_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[29, 19]]_4 bounds 4..5 (lower bound from stored [[29, 19, 4]] matrix)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=16&n=29&k=19",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[29, 19]]_4 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=16&n=29&k=19"
+      }
+    },
+    {
+      "id": "hso-gf16-n32-k22-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[32, 22]]_4 quaternary stabilizer code from a Hermitian self-orthogonal [32, 5]_16 code",
+      "ours": "[[32, 22, 5]]_4",
+      "points": [
+        "[32, 5]_16 Hermitian self-orthogonal (G·G^(4)T = 0) · Hermitian dual [32, 27, 5]_16 · pure [[32, 22, 5]]_4",
+        "residue-scaled lifting of a 5 × 32 matrix with every 4 columns independent · n = 32 > (q + 1)^2 = 25 · all 35,960 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf16_amds_32_22_d5.txt",
+        "gives [[33, 22, ≥ 5]]_4 by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] (Ketkar–Klappenecker–Kumar–Sarvepalli 2006, Lemma 69); codetables.de [[33, 22]]_4 bounds 4..6, so one above the lower bound and below the upper bound 6"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[32, 22]]_4 bounds 4..5 (lower bound from stored [[32, 22, 4]] matrix)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=16&n=32&k=22",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Grassl, codetables.de: [[33, 22]]_4 bounds 4..6 (corollary cell)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=16&n=33&k=22",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[32, 22]]_4 code (optimal); the corollary [[33, 22, ≥ 5]]_4 is listed here, not separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=16&n=32&k=22"
+      }
+    },
+    {
+      "id": "hso-gf25-n42-k32-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[42, 32]]_5 quinary stabilizer code from a Hermitian self-orthogonal [42, 5]_25 code",
+      "ours": "[[42, 32, 5]]_5",
+      "points": [
+        "[42, 5]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [42, 37, 5]_25 · pure [[42, 32, 5]]_5",
+        "residue-scaled lifting of a 5 × 42 matrix with every 4 columns independent · n = 42 > (q + 1)^2 = 36 · all 111,930 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf25_amds_42_32_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[42, 32]]_5 bounds 4..5 (lower bound from stored [[42, 32, 4]] matrix)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=42&k=32",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[42, 32]]_5 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=42&k=32"
+      }
+    },
+    {
+      "id": "hso-gf25-n43-k33-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[43, 33]]_5 quinary stabilizer code from a Hermitian self-orthogonal [43, 5]_25 code",
+      "ours": "[[43, 33, 5]]_5",
+      "points": [
+        "[43, 5]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [43, 38, 5]_25 · pure [[43, 33, 5]]_5",
+        "residue-scaled lifting of a 5 × 43 matrix with every 4 columns independent · n = 43 > (q + 1)^2 = 36 · all 123,410 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf25_amds_43_33_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[43, 33]]_5 bounds 4..5 (lower bound from stored [[43, 33, 4]] matrix)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=43&k=33",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[43, 33]]_5 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=43&k=33"
+      }
+    },
+    {
+      "id": "hso-gf25-n44-k34-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[44, 34]]_5 quinary stabilizer code from a Hermitian self-orthogonal [44, 5]_25 code",
+      "ours": "[[44, 34, 5]]_5",
+      "points": [
+        "[44, 5]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [44, 39, 5]_25 · pure [[44, 34, 5]]_5",
+        "residue-scaled lifting of a 5 × 44 matrix with every 4 columns independent · n = 44 > (q + 1)^2 = 36 · all 135,751 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf25_amds_44_34_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[44, 34]]_5 bounds 4..5 (lower bound from stored [[44, 34, 4]] matrix)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=44&k=34",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[44, 34]]_5 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=44&k=34"
+      }
+    },
+    {
+      "id": "hso-gf25-n45-k35-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[45, 35]]_5 quinary stabilizer code from a Hermitian self-orthogonal [45, 5]_25 code",
+      "ours": "[[45, 35, 5]]_5",
+      "points": [
+        "[45, 5]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [45, 40, 5]_25 · pure [[45, 35, 5]]_5",
+        "residue-scaled lifting of a 5 × 45 matrix with every 4 columns independent · n = 45 > (q + 1)^2 = 36 · all 148,995 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf25_amds_45_35_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[45, 35]]_5 bounds 4..5 (lower bound from stored [[45, 35, 4]] matrix)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=45&k=35",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[45, 35]]_5 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=45&k=35"
+      }
+    },
+    {
+      "id": "hso-gf25-n46-k36-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[46, 36]]_5 quinary stabilizer code from a Hermitian self-orthogonal [46, 5]_25 code",
+      "ours": "[[46, 36, 5]]_5",
+      "points": [
+        "[46, 5]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [46, 41, 5]_25 · pure [[46, 36, 5]]_5",
+        "residue-scaled lifting of a 5 × 46 matrix with every 4 columns independent · n = 46 > (q + 1)^2 = 36 · all 163,185 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf25_amds_46_36_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[46, 36]]_5 bounds 4..5 (lower bound from stored [[46, 36, 4]] matrix)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=46&k=36",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[46, 36]]_5 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=46&k=36"
+      }
+    },
+    {
+      "id": "hso-gf25-n47-k37-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[47, 37]]_5 quinary stabilizer code from a Hermitian self-orthogonal [47, 5]_25 code",
+      "ours": "[[47, 37, 5]]_5",
+      "points": [
+        "[47, 5]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [47, 42, 5]_25 · pure [[47, 37, 5]]_5",
+        "residue-scaled lifting of a 5 × 47 matrix with every 4 columns independent · n = 47 > (q + 1)^2 = 36 · all 178,365 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf25_amds_47_37_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[47, 37]]_5 bounds 4..5 (lower bound from stored [[47, 37, 4]] matrix)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=47&k=37",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[47, 37]]_5 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=47&k=37"
+      }
+    },
+    {
+      "id": "hso-gf25-n50-k40-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[50, 40]]_5 quinary stabilizer code from a Hermitian self-orthogonal [50, 5]_25 code",
+      "ours": "[[50, 40, 5]]_5",
+      "points": [
+        "[50, 5]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [50, 45, 5]_25 · pure [[50, 40, 5]]_5",
+        "residue-scaled lifting of a 5 × 50 matrix with every 4 columns independent · n = 50 > (q + 1)^2 = 36 · all 230,300 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf25_amds_50_40_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[50, 40]]_5 bounds 4..5 (lower bound from stored [[50, 40, 4]] matrix)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=50&k=40",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[50, 40]]_5 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=50&k=40"
+      }
+    },
+    {
+      "id": "hso-gf49-n67-k57-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[67, 57]]_7 septenary stabilizer code from a Hermitian self-orthogonal [67, 5]_49 code",
+      "ours": "[[67, 57, 5]]_7",
+      "points": [
+        "[67, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [67, 62, 5]_49 · pure [[67, 57, 5]]_7",
+        "residue-scaled lifting of a 5 × 67 matrix with every 4 columns independent · n = 67 > (q + 1)^2 = 64 · all 766,480 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf49_amds_67_57_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[67, 57]]_7 bounds 4..5 (lower bound from [[65, 57, 4]] extended by 2)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=67&k=57",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[67, 57]]_7 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=67&k=57"
+      }
+    },
+    {
+      "id": "hso-gf49-n68-k58-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[68, 58]]_7 septenary stabilizer code from a Hermitian self-orthogonal [68, 5]_49 code",
+      "ours": "[[68, 58, 5]]_7",
+      "points": [
+        "[68, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [68, 63, 5]_49 · pure [[68, 58, 5]]_7",
+        "residue-scaled lifting of a 5 × 68 matrix with every 4 columns independent · n = 68 > (q + 1)^2 = 64 · all 814,385 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf49_amds_68_58_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[68, 58]]_7 bounds 4..5 (lower bound from [[66, 58, 4]] extended by 2)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=68&k=58",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[68, 58]]_7 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=68&k=58"
+      }
+    },
+    {
+      "id": "hso-gf49-n69-k59-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[69, 59]]_7 septenary stabilizer code from a Hermitian self-orthogonal [69, 5]_49 code",
+      "ours": "[[69, 59, 5]]_7",
+      "points": [
+        "[69, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [69, 64, 5]_49 · pure [[69, 59, 5]]_7",
+        "residue-scaled lifting of a 5 × 69 matrix with every 4 columns independent · n = 69 > (q + 1)^2 = 64 · all 864,501 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf49_amds_69_59_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[69, 59]]_7 bounds 4..5 (lower bound from [[67, 59, 4]] extended by 2)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=69&k=59",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[69, 59]]_7 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=69&k=59"
+      }
+    },
+    {
+      "id": "hso-gf49-n70-k60-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[70, 60]]_7 septenary stabilizer code from a Hermitian self-orthogonal [70, 5]_49 code",
+      "ours": "[[70, 60, 5]]_7",
+      "points": [
+        "[70, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [70, 65, 5]_49 · pure [[70, 60, 5]]_7",
+        "residue-scaled lifting of a 5 × 70 matrix with every 4 columns independent · n = 70 > (q + 1)^2 = 64 · all 916,895 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf49_amds_70_60_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[70, 60]]_7 bounds 4..5 (lower bound from [[68, 60, 4]] extended by 2)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=70&k=60",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[70, 60]]_7 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=70&k=60"
+      }
+    },
+    {
+      "id": "hso-gf49-n71-k61-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[71, 61]]_7 septenary stabilizer code from a Hermitian self-orthogonal [71, 5]_49 code",
+      "ours": "[[71, 61, 5]]_7",
+      "points": [
+        "[71, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [71, 66, 5]_49 · pure [[71, 61, 5]]_7",
+        "residue-scaled lifting of a 5 × 71 matrix with every 4 columns independent · n = 71 > (q + 1)^2 = 64 · all 971,635 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf49_amds_71_61_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[71, 61]]_7 bounds 4..5 (lower bound from [[69, 61, 4]] extended by 2)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=71&k=61",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[71, 61]]_7 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=71&k=61"
+      }
+    },
+    {
+      "id": "hso-gf64-n82-k72-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[82, 72]]_8 octonary stabilizer code from a Hermitian self-orthogonal [82, 5]_64 code",
+      "ours": "[[82, 72, 5]]_8",
+      "points": [
+        "[82, 5]_64 Hermitian self-orthogonal (G·G^(8)T = 0) · Hermitian dual [82, 77, 5]_64 · pure [[82, 72, 5]]_8",
+        "residue-scaled lifting of a 5 × 82 matrix with every 4 columns independent · n = 82 > (q + 1)^2 = 81 · all 1,749,060 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf64_amds_82_72_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[82, 72]]_8 bounds 4..5 (lower bound from stored [[82, 72, 4]] matrix (quantum twisted code [[105, 94, 4]]_8))",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=64&n=82&k=72",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[82, 72]]_8 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=64&n=82&k=72"
+      }
+    },
+    {
+      "id": "hso-gf64-n83-k73-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[83, 73]]_8 octonary stabilizer code from a Hermitian self-orthogonal [83, 5]_64 code",
+      "ours": "[[83, 73, 5]]_8",
+      "points": [
+        "[83, 5]_64 Hermitian self-orthogonal (G·G^(8)T = 0) · Hermitian dual [83, 78, 5]_64 · pure [[83, 73, 5]]_8",
+        "residue-scaled lifting of a 5 × 83 matrix with every 4 columns independent · n = 83 > (q + 1)^2 = 81 · all 1,837,620 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf64_amds_83_73_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[83, 73]]_8 bounds 4..5 (lower bound from stored [[83, 73, 4]] matrix (quantum twisted code [[105, 94, 4]]_8))",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=64&n=83&k=73",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[83, 73]]_8 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=64&n=83&k=73"
+      }
+    },
+    {
+      "id": "hso-gf64-n84-k74-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[84, 74]]_8 octonary stabilizer code from a Hermitian self-orthogonal [84, 5]_64 code",
+      "ours": "[[84, 74, 5]]_8",
+      "points": [
+        "[84, 5]_64 Hermitian self-orthogonal (G·G^(8)T = 0) · Hermitian dual [84, 79, 5]_64 · pure [[84, 74, 5]]_8",
+        "residue-scaled lifting of a 5 × 84 matrix with every 4 columns independent · n = 84 > (q + 1)^2 = 81 · all 1,929,501 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf64_amds_84_74_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[84, 74]]_8 bounds 4..5 (lower bound from stored [[84, 74, 4]] matrix (quantum twisted code [[105, 94, 4]]_8))",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=64&n=84&k=74",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[84, 74]]_8 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=64&n=84&k=74"
+      }
+    },
+    {
+      "id": "hso-gf64-n85-k75-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[85, 75]]_8 octonary stabilizer code from a Hermitian self-orthogonal [85, 5]_64 code",
+      "ours": "[[85, 75, 5]]_8",
+      "points": [
+        "[85, 5]_64 Hermitian self-orthogonal (G·G^(8)T = 0) · Hermitian dual [85, 80, 5]_64 · pure [[85, 75, 5]]_8",
+        "residue-scaled lifting of a 5 × 85 matrix with every 4 columns independent · n = 85 > (q + 1)^2 = 81 · all 2,024,785 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf64_amds_85_75_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[85, 75]]_8 bounds 4..5 (lower bound from stored [[85, 75, 4]] matrix (quantum twisted code [[105, 94, 4]]_8))",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=64&n=85&k=75",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[85, 75]]_8 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=64&n=85&k=75"
+      }
+    },
+    {
+      "id": "hso-gf64-n86-k76-d5",
+      "kind": "linear-code",
+      "family": "hso-genus3-beyond-elliptic-gf16-gf64-qecc",
+      "release": "coding-theory-records",
+      "subdir": "releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64",
+      "commit": "b327bbe093e073195b063a098fefd49dfba96b7e",
+      "target": "[[86, 76]]_8 octonary stabilizer code from a Hermitian self-orthogonal [86, 5]_64 code",
+      "ours": "[[86, 76, 5]]_8",
+      "points": [
+        "[86, 5]_64 Hermitian self-orthogonal (G·G^(8)T = 0) · Hermitian dual [86, 81, 5]_64 · pure [[86, 76, 5]]_8",
+        "residue-scaled lifting of a 5 × 86 matrix with every 4 columns independent · n = 86 > (q + 1)^2 = 81 · all 2,123,555 four-column sets independent · file releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/gf64_amds_86_76_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[86, 76]]_8 bounds 4..5 (lower bound from stored [[86, 76, 4]] matrix (quantum twisted code [[105, 94, 4]]_8))",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=64&n=86&k=76",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[86, 76]]_8 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(16) = GF(2)[α]/(α^4 + α + 1), GF(25) = GF(5)[α]/(α^2 − 2), GF(49) = GF(7)[α]/(α^2 − 3) and GF(64) = GF(2)[α]/(α^6 + α + 1) arithmetic written from the definitions in Python, with inverses and the conjugation x ↦ x^q checked, sharing no code with the release) run one code at a time on the 22 generator-matrix files in releases/243-record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64/codes/ at commit b327bbe (= annotated tag v1.19.0): all 31 files listed in SHA256SUMS matched; for every matrix r rows of length n, n − 2r = k, rank r, no zero columns and G·G^(q)T = 0 (Hermitian self-orthogonal for x ↦ x^q), and the weight-d witness from codes/index.json lies in C^⊥H and not in C, so d(C^⊥H) ≤ d. Genus-3 codes: the 112 affine points of X_3: y^4 + y = x^3 over GF(64) enumerated from scratch (113 rational points with P_inf, the Hasse–Weil maximum 64 + 1 + 2·3·8); the 100 points in codes/index.json are distinct curve points, and with v = row 0 of the file matrix (all entries nonzero) the row space of G·diag(v)^−1 equals the evaluation code of L(m·P_inf) (basis x^a y^b, b ≤ 3, 4a + 3b ≤ m; m = 11: 9 functions, m = 12: 10). The curve is defined over GF(2), so G^(q) is the evaluation code of L(m·P_inf) at the Frobenius images of the 100 points, and the Euclidean dual is a (scaled) differential AG code on a genus-3 curve: d(C^⊥H) ≥ m − (2g − 2) = m − 4, i.e. ≥ 7 for m = 11 and ≥ 8 for m = 12; with the witnesses, d = 7 and d = 8 exactly. Since C ⊆ C^⊥H and d(C) ≥ n − m > d, both codes are pure. The release's 17,214,783,739-subset exhaustive column search was not repeated (the Goppa bound replaces it for the genus-3 codes, the meet-in-the-middle test for the others). Dual distance d(C^⊥H) ≥ 5 (every 4 columns of G linearly independent; a vector of C^⊥H of weight w is a dependency among w columns of G^(q), equivalently of G) checked exhaustively by a meet-in-the-middle test: the projective classes of all single columns and of all sums c_i + b·c_j (i < j, b ≠ 0) are nonzero and pairwise distinct, which excludes every dependency among at most 4 columns (no symmetry used). Controls: a single-entry mutation breaks self-orthogonality, and a matrix with one column replaced by a multiple of another is rejected. Since C ⊆ C^⊥H, each [[n, n − 10, 5]]_q code is pure. Zenodo DOI 10.5281/zenodo.25194979 checked (VerifyHash, version 1.19.0, publication date 2026-12-14, linked to the coding-theory-records v1.19.0 GitHub release; its metadata also links a repository named record-genus3-and-beyond-elliptic-quantum-hso-gf16-gf64, which we did not use); codetables.de q = 16, 25, 49 and 64 pages fetched live on 2026-12-14 for all 22 primary and both corollary cells, each matching prior_lo..prior_hi in codes/index.json and the README (per-cell footer last change 10.06.2024; the README quotes 23.05.2024). None of the 24 cells is in this file already or follows from a code in it by lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]]. The literature named in the release and ticket (arXiv:1311.2705, 2501.16343, 2506.00994, 2110.00769, 0905.1059, 2405.15057, 2609.09943, 1308.3575, 1604.07193, 2412.13613) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25194979",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=64&n=86&k=76"
+      }
+    },
+    {
       "id": "hso-gf9-n23-k3-d8",
       "kind": "linear-code",
       "family": "hso-gf9-gf16-qecc-wave3",
@@ -51830,6 +52711,12 @@
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-14",
+      "kind": "published",
+      "text": "22 quantum codes over GF(16), GF(25), GF(49) and GF(64). Two come from the maximal genus-3 curve y^4 + y = x^3 over GF(64) (113 rational points): [[100, 82, 7]]_8 and [[100, 80, 8]]_8, where codetables.de listed d = 6 for both. The other 20 are distance-5 codes [[n, n − 10, 5]]_q at lengths beyond any elliptic curve (n = 28 to 32 over GF(16), 42 to 50 over GF(25), 67 to 71 over GF(49), 82 to 86 over GF(64)); each raises the listed lower bound from 4 to the upper bound 5, so all 20 are optimal. Two more cells, [[29, 18, ≥ 5]]_4 and [[33, 22, ≥ 5]]_4, follow by lengthening. All are Hermitian self-orthogonal; the genus-3 matrices were checked to span the stated curve codes and the distance-5 matrices on every set of 4 columns, with a weight-d witness for exactness.",
+      "link": "/research/#hso-genus3-beyond-elliptic-gf16-gf64-qecc"
+    },
     {
       "date": "2026-12-14",
       "kind": "published",
