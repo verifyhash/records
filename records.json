@@ -1643,6 +1643,15 @@
       "release": "boolean-circuits",
       "doi": "10.5281/zenodo.25198845",
       "page": null
+    },
+    {
+      "id": "circles-in-circular-quadrant-5-cells",
+      "title": "Equal circles in a unit circular quadrant: 5 table cells improved (n = 245, 284, 350, 399, 413)",
+      "kind": "geometry",
+      "intro": "For n = 245, 284, 350, 399 and 413, an explicit packing of n equal non-overlapping circles in the unit circular quadrant {x ≥ 0, y ≥ 0, x² + y² ≤ 1} whose common radius is larger than the best radius listed in E. Specht's Packomania table of equal circles in a circular quadrant (https://www.packomania.com/ccq/, last update 04-Jul-2011) and than its monotone closure max_(m ≥ n) r(m); for these n the closure equals the listed value. The listed packings are credited to D. W. Cantrell (n = 284) and E. Specht (the other 4). The gains range from 4.173 × 10^−8 (n = 413) to 2.120 × 10^−6 (n = 245); the 5 radii are strictly decreasing in n. Every centre and the radius are exact multiples of 10^−12, so containment and non-overlap are certified in exact integer arithmetic. No later or larger published value was found for these 5 n; the Packomania pending-requests page lists unverified range-only ccq submissions without per-n values. The release is in releases/256-circles-in-circular-quadrant-5-cells of the combinatorial-designs repository. Lower bounds on the optimal radius only; not claimed optimal. Radius = common circle radius in the unit circular quadrant (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25202168",
+      "page": null
     }
   ],
   "records": [
@@ -64180,6 +64189,201 @@
         "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 23 gate lists in releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits at commit e280dd0 (= tag v1.33.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 23. Zenodo DOI 10.5281/zenodo.25198845 checked through the Zenodo API (VerifyHash, version 1.33.0, 2026-12-14, same title, supplement to the boolean-circuits v1.33.0 GitHub release). The bundled verifier was not run and no optimality claim was checked. Function, 0 mismatches: libtomcrypt (develop, with LTC_ANUBIS_TWEAK) compiled and run, after its own self-tests for Khazad, Anubis, Skipjack and IDEA passed; not written from scratch: 4,096 inputs per circuit, including the vector B1F5F7F87901370F (key 80 00 … 00), corners and random"
       },
       "doi": "10.5281/zenodo.25198845"
+    },
+    {
+      "id": "ccq-245-029436421124",
+      "kind": "geometry",
+      "family": "circles-in-circular-quadrant-5-cells",
+      "release": "combinatorial-designs",
+      "commit": "8013fb70e3c3b1bf67adf124c077c523d09bc760",
+      "target": "Largest radius of 245 equal circles packed in the unit circular quadrant (lower bound)",
+      "ours": "245 equal circles in the unit circular quadrant with radius 0.029436421124",
+      "points": [
+        "r(245) ≥ 0.029436421124: 245 equal circles of radius 0.029436421124 inside the unit circular quadrant, no two overlapping · file releases/256-circles-in-circular-quadrant-5-cells/sets/ccq_245.txt",
+        "verifier releases/256-circles-in-circular-quadrant-5-cells/verify_circles_in_quadrant.py · prior-art record releases/256-circles-in-circular-quadrant-5-cells/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "E. Specht, Packomania, equal circles in a circular quadrant (table last updated 04-Jul-2011), radius list: N = 245, radius 0.029434301223 (credited to E. Specht)",
+          "source": "https://www.packomania.com/ccq/txt/radius.txt",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/256-circles-in-circular-quadrant-5-cells",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "radius 0.029434301223 → 0.029436421124 (+2.120e-06) over the live Packomania value; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the definition, sharing no code with the release) run on the 5 coordinate files in releases/256-circles-in-circular-quadrant-5-cells/sets at commit 8013fb7 (= tag v1.19.0 of combinatorial-designs), one packing at a time: SHA-256 of all 12 files listed in releases/256-circles-in-circular-quadrant-5-cells/SHA256SUMS matched (README.md, PRIOR_ART_PROOF.json and sets/index.json included); every coordinate and the radius from sets/index.json read as an exact multiple of 10^−12; exactly n distinct centres per file; x_i ≥ r, y_i ≥ r and |c_i|^2 ≤ (1 − r)^2 for every centre and |c_i − c_j|^2 ≥ (2r)^2 for every pair (exact integer arithmetic, x-sorted sweep over all pairs closer than 2r in x), all 5 packings valid; the 5 radii are strictly decreasing in n. Packomania ccq radius list (https://www.packomania.com/ccq/txt/radius.txt) fetched live on 2026-12-14 (600 entries, ccq table page 'Last update: 04-Jul-2011'); the live value and the monotone closure max_(m ≥ n) r(m) recomputed from it equal the release's live_radius and prior_radius for all 5 n, and every new radius exceeds the closure (gains +2.120e-06, +1.838e-07, +2.021e-06, +2.263e-07, +4.173e-08 reproduced); the table page credits n = 284 to D. W. Cantrell and n = 245, 350, 399, 413 to E. Specht. Zenodo DOI 10.5281/zenodo.25202168 checked through the Zenodo API (VerifyHash, version 1.19.0, 2026-12-14, same title, supplement to the combinatorial-designs v1.19.0 GitHub release); the v1.19.0 tag resolves to commit 8013fb7. The other sources named in the release's prior-art file (arXiv:2303.02650, arXiv:1611.02323, arXiv:2212.12287, the sci.math Cantrell thread) and the Packomania pending-requests page were not re-read and no separate literature search was run. The bundled Python verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25202168",
+      "headline": {
+        "metric": "radius",
+        "higher": true,
+        "before": 0.029434301223,
+        "after": 0.029436421124,
+        "by": "E. Specht, Packomania (ccq table, 04-Jul-2011)",
+        "note": "best listed radius for n = 245",
+        "src": "https://www.packomania.com/ccq/txt/radius.txt"
+      }
+    },
+    {
+      "id": "ccq-284-027378805475",
+      "kind": "geometry",
+      "family": "circles-in-circular-quadrant-5-cells",
+      "release": "combinatorial-designs",
+      "commit": "8013fb70e3c3b1bf67adf124c077c523d09bc760",
+      "target": "Largest radius of 284 equal circles packed in the unit circular quadrant (lower bound)",
+      "ours": "284 equal circles in the unit circular quadrant with radius 0.027378805475",
+      "points": [
+        "r(284) ≥ 0.027378805475: 284 equal circles of radius 0.027378805475 inside the unit circular quadrant, no two overlapping · file releases/256-circles-in-circular-quadrant-5-cells/sets/ccq_284.txt",
+        "verifier releases/256-circles-in-circular-quadrant-5-cells/verify_circles_in_quadrant.py · prior-art record releases/256-circles-in-circular-quadrant-5-cells/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "E. Specht, Packomania, equal circles in a circular quadrant (table last updated 04-Jul-2011), radius list: N = 284, radius 0.027378621660 (credited to D. W. Cantrell)",
+          "source": "https://www.packomania.com/ccq/txt/radius.txt",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/256-circles-in-circular-quadrant-5-cells",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "radius 0.027378621660 → 0.027378805475 (+1.838e-07) over the live Packomania value; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the definition, sharing no code with the release) run on the 5 coordinate files in releases/256-circles-in-circular-quadrant-5-cells/sets at commit 8013fb7 (= tag v1.19.0 of combinatorial-designs), one packing at a time: SHA-256 of all 12 files listed in releases/256-circles-in-circular-quadrant-5-cells/SHA256SUMS matched (README.md, PRIOR_ART_PROOF.json and sets/index.json included); every coordinate and the radius from sets/index.json read as an exact multiple of 10^−12; exactly n distinct centres per file; x_i ≥ r, y_i ≥ r and |c_i|^2 ≤ (1 − r)^2 for every centre and |c_i − c_j|^2 ≥ (2r)^2 for every pair (exact integer arithmetic, x-sorted sweep over all pairs closer than 2r in x), all 5 packings valid; the 5 radii are strictly decreasing in n. Packomania ccq radius list (https://www.packomania.com/ccq/txt/radius.txt) fetched live on 2026-12-14 (600 entries, ccq table page 'Last update: 04-Jul-2011'); the live value and the monotone closure max_(m ≥ n) r(m) recomputed from it equal the release's live_radius and prior_radius for all 5 n, and every new radius exceeds the closure (gains +2.120e-06, +1.838e-07, +2.021e-06, +2.263e-07, +4.173e-08 reproduced); the table page credits n = 284 to D. W. Cantrell and n = 245, 350, 399, 413 to E. Specht. Zenodo DOI 10.5281/zenodo.25202168 checked through the Zenodo API (VerifyHash, version 1.19.0, 2026-12-14, same title, supplement to the combinatorial-designs v1.19.0 GitHub release); the v1.19.0 tag resolves to commit 8013fb7. The other sources named in the release's prior-art file (arXiv:2303.02650, arXiv:1611.02323, arXiv:2212.12287, the sci.math Cantrell thread) and the Packomania pending-requests page were not re-read and no separate literature search was run. The bundled Python verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25202168",
+      "headline": {
+        "metric": "radius",
+        "higher": true,
+        "before": 0.02737862166,
+        "after": 0.027378805475,
+        "by": "D. W. Cantrell, Packomania (ccq table, 04-Jul-2011)",
+        "note": "best listed radius for n = 284",
+        "src": "https://www.packomania.com/ccq/txt/radius.txt"
+      }
+    },
+    {
+      "id": "ccq-350-024715761115",
+      "kind": "geometry",
+      "family": "circles-in-circular-quadrant-5-cells",
+      "release": "combinatorial-designs",
+      "commit": "8013fb70e3c3b1bf67adf124c077c523d09bc760",
+      "target": "Largest radius of 350 equal circles packed in the unit circular quadrant (lower bound)",
+      "ours": "350 equal circles in the unit circular quadrant with radius 0.024715761115",
+      "points": [
+        "r(350) ≥ 0.024715761115: 350 equal circles of radius 0.024715761115 inside the unit circular quadrant, no two overlapping · file releases/256-circles-in-circular-quadrant-5-cells/sets/ccq_350.txt",
+        "verifier releases/256-circles-in-circular-quadrant-5-cells/verify_circles_in_quadrant.py · prior-art record releases/256-circles-in-circular-quadrant-5-cells/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "E. Specht, Packomania, equal circles in a circular quadrant (table last updated 04-Jul-2011), radius list: N = 350, radius 0.024713739851 (credited to E. Specht)",
+          "source": "https://www.packomania.com/ccq/txt/radius.txt",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/256-circles-in-circular-quadrant-5-cells",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "radius 0.024713739851 → 0.024715761115 (+2.021e-06) over the live Packomania value; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the definition, sharing no code with the release) run on the 5 coordinate files in releases/256-circles-in-circular-quadrant-5-cells/sets at commit 8013fb7 (= tag v1.19.0 of combinatorial-designs), one packing at a time: SHA-256 of all 12 files listed in releases/256-circles-in-circular-quadrant-5-cells/SHA256SUMS matched (README.md, PRIOR_ART_PROOF.json and sets/index.json included); every coordinate and the radius from sets/index.json read as an exact multiple of 10^−12; exactly n distinct centres per file; x_i ≥ r, y_i ≥ r and |c_i|^2 ≤ (1 − r)^2 for every centre and |c_i − c_j|^2 ≥ (2r)^2 for every pair (exact integer arithmetic, x-sorted sweep over all pairs closer than 2r in x), all 5 packings valid; the 5 radii are strictly decreasing in n. Packomania ccq radius list (https://www.packomania.com/ccq/txt/radius.txt) fetched live on 2026-12-14 (600 entries, ccq table page 'Last update: 04-Jul-2011'); the live value and the monotone closure max_(m ≥ n) r(m) recomputed from it equal the release's live_radius and prior_radius for all 5 n, and every new radius exceeds the closure (gains +2.120e-06, +1.838e-07, +2.021e-06, +2.263e-07, +4.173e-08 reproduced); the table page credits n = 284 to D. W. Cantrell and n = 245, 350, 399, 413 to E. Specht. Zenodo DOI 10.5281/zenodo.25202168 checked through the Zenodo API (VerifyHash, version 1.19.0, 2026-12-14, same title, supplement to the combinatorial-designs v1.19.0 GitHub release); the v1.19.0 tag resolves to commit 8013fb7. The other sources named in the release's prior-art file (arXiv:2303.02650, arXiv:1611.02323, arXiv:2212.12287, the sci.math Cantrell thread) and the Packomania pending-requests page were not re-read and no separate literature search was run. The bundled Python verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25202168",
+      "headline": {
+        "metric": "radius",
+        "higher": true,
+        "before": 0.024713739851,
+        "after": 0.024715761115,
+        "by": "E. Specht, Packomania (ccq table, 04-Jul-2011)",
+        "note": "best listed radius for n = 350",
+        "src": "https://www.packomania.com/ccq/txt/radius.txt"
+      }
+    },
+    {
+      "id": "ccq-399-023177125970",
+      "kind": "geometry",
+      "family": "circles-in-circular-quadrant-5-cells",
+      "release": "combinatorial-designs",
+      "commit": "8013fb70e3c3b1bf67adf124c077c523d09bc760",
+      "target": "Largest radius of 399 equal circles packed in the unit circular quadrant (lower bound)",
+      "ours": "399 equal circles in the unit circular quadrant with radius 0.023177125970",
+      "points": [
+        "r(399) ≥ 0.023177125970: 399 equal circles of radius 0.023177125970 inside the unit circular quadrant, no two overlapping · file releases/256-circles-in-circular-quadrant-5-cells/sets/ccq_399.txt",
+        "verifier releases/256-circles-in-circular-quadrant-5-cells/verify_circles_in_quadrant.py · prior-art record releases/256-circles-in-circular-quadrant-5-cells/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "E. Specht, Packomania, equal circles in a circular quadrant (table last updated 04-Jul-2011), radius list: N = 399, radius 0.023176899634 (credited to E. Specht)",
+          "source": "https://www.packomania.com/ccq/txt/radius.txt",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/256-circles-in-circular-quadrant-5-cells",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "radius 0.023176899634 → 0.023177125970 (+2.263e-07) over the live Packomania value; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the definition, sharing no code with the release) run on the 5 coordinate files in releases/256-circles-in-circular-quadrant-5-cells/sets at commit 8013fb7 (= tag v1.19.0 of combinatorial-designs), one packing at a time: SHA-256 of all 12 files listed in releases/256-circles-in-circular-quadrant-5-cells/SHA256SUMS matched (README.md, PRIOR_ART_PROOF.json and sets/index.json included); every coordinate and the radius from sets/index.json read as an exact multiple of 10^−12; exactly n distinct centres per file; x_i ≥ r, y_i ≥ r and |c_i|^2 ≤ (1 − r)^2 for every centre and |c_i − c_j|^2 ≥ (2r)^2 for every pair (exact integer arithmetic, x-sorted sweep over all pairs closer than 2r in x), all 5 packings valid; the 5 radii are strictly decreasing in n. Packomania ccq radius list (https://www.packomania.com/ccq/txt/radius.txt) fetched live on 2026-12-14 (600 entries, ccq table page 'Last update: 04-Jul-2011'); the live value and the monotone closure max_(m ≥ n) r(m) recomputed from it equal the release's live_radius and prior_radius for all 5 n, and every new radius exceeds the closure (gains +2.120e-06, +1.838e-07, +2.021e-06, +2.263e-07, +4.173e-08 reproduced); the table page credits n = 284 to D. W. Cantrell and n = 245, 350, 399, 413 to E. Specht. Zenodo DOI 10.5281/zenodo.25202168 checked through the Zenodo API (VerifyHash, version 1.19.0, 2026-12-14, same title, supplement to the combinatorial-designs v1.19.0 GitHub release); the v1.19.0 tag resolves to commit 8013fb7. The other sources named in the release's prior-art file (arXiv:2303.02650, arXiv:1611.02323, arXiv:2212.12287, the sci.math Cantrell thread) and the Packomania pending-requests page were not re-read and no separate literature search was run. The bundled Python verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25202168",
+      "headline": {
+        "metric": "radius",
+        "higher": true,
+        "before": 0.023176899634,
+        "after": 0.02317712597,
+        "by": "E. Specht, Packomania (ccq table, 04-Jul-2011)",
+        "note": "best listed radius for n = 399",
+        "src": "https://www.packomania.com/ccq/txt/radius.txt"
+      }
+    },
+    {
+      "id": "ccq-413-022793318818",
+      "kind": "geometry",
+      "family": "circles-in-circular-quadrant-5-cells",
+      "release": "combinatorial-designs",
+      "commit": "8013fb70e3c3b1bf67adf124c077c523d09bc760",
+      "target": "Largest radius of 413 equal circles packed in the unit circular quadrant (lower bound)",
+      "ours": "413 equal circles in the unit circular quadrant with radius 0.022793318818",
+      "points": [
+        "r(413) ≥ 0.022793318818: 413 equal circles of radius 0.022793318818 inside the unit circular quadrant, no two overlapping · file releases/256-circles-in-circular-quadrant-5-cells/sets/ccq_413.txt",
+        "verifier releases/256-circles-in-circular-quadrant-5-cells/verify_circles_in_quadrant.py · prior-art record releases/256-circles-in-circular-quadrant-5-cells/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "E. Specht, Packomania, equal circles in a circular quadrant (table last updated 04-Jul-2011), radius list: N = 413, radius 0.022793277083 (credited to E. Specht)",
+          "source": "https://www.packomania.com/ccq/txt/radius.txt",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/256-circles-in-circular-quadrant-5-cells",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "radius 0.022793277083 → 0.022793318818 (+4.173e-08) over the live Packomania value; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the definition, sharing no code with the release) run on the 5 coordinate files in releases/256-circles-in-circular-quadrant-5-cells/sets at commit 8013fb7 (= tag v1.19.0 of combinatorial-designs), one packing at a time: SHA-256 of all 12 files listed in releases/256-circles-in-circular-quadrant-5-cells/SHA256SUMS matched (README.md, PRIOR_ART_PROOF.json and sets/index.json included); every coordinate and the radius from sets/index.json read as an exact multiple of 10^−12; exactly n distinct centres per file; x_i ≥ r, y_i ≥ r and |c_i|^2 ≤ (1 − r)^2 for every centre and |c_i − c_j|^2 ≥ (2r)^2 for every pair (exact integer arithmetic, x-sorted sweep over all pairs closer than 2r in x), all 5 packings valid; the 5 radii are strictly decreasing in n. Packomania ccq radius list (https://www.packomania.com/ccq/txt/radius.txt) fetched live on 2026-12-14 (600 entries, ccq table page 'Last update: 04-Jul-2011'); the live value and the monotone closure max_(m ≥ n) r(m) recomputed from it equal the release's live_radius and prior_radius for all 5 n, and every new radius exceeds the closure (gains +2.120e-06, +1.838e-07, +2.021e-06, +2.263e-07, +4.173e-08 reproduced); the table page credits n = 284 to D. W. Cantrell and n = 245, 350, 399, 413 to E. Specht. Zenodo DOI 10.5281/zenodo.25202168 checked through the Zenodo API (VerifyHash, version 1.19.0, 2026-12-14, same title, supplement to the combinatorial-designs v1.19.0 GitHub release); the v1.19.0 tag resolves to commit 8013fb7. The other sources named in the release's prior-art file (arXiv:2303.02650, arXiv:1611.02323, arXiv:2212.12287, the sci.math Cantrell thread) and the Packomania pending-requests page were not re-read and no separate literature search was run. The bundled Python verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25202168",
+      "headline": {
+        "metric": "radius",
+        "higher": true,
+        "before": 0.022793277083,
+        "after": 0.022793318818,
+        "by": "E. Specht, Packomania (ccq table, 04-Jul-2011)",
+        "note": "best listed radius for n = 413",
+        "src": "https://www.packomania.com/ccq/txt/radius.txt"
+      }
     }
   ],
   "repository": "https://github.com/verifyhash/records",
