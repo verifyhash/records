@@ -824,6 +824,15 @@
       "page": null
     },
     {
+      "id": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "title": "GF(49)-linear Hermitian self-orthogonal elliptic AG codes and pure septenary stabilizer codes [[n, k, d]]_7 (fourth release, curve y^2 = x^3 − x)",
+      "kind": "code",
+      "intro": "Linear [n, r]_49 codes C over GF(49) = GF(7)[i]/(i^2 + 1) that are Hermitian self-orthogonal for the involution x ↦ x^7 (C ⊆ C^⊥H: G·G^(7)T = 0), built as scaled one-point and two-place elliptic algebraic-geometry evaluation codes on the maximal curve E: y^2 = x^3 − x (64 rational points over GF(49)); the earlier GF(49) releases are listed under 'GF(49)-linear Hermitian self-orthogonal codes and pure septenary stabilizer codes [[n, k, d]]_7' and its second and third releases. 33 codes evaluate L(r·P_inf), r ∈ {5, 6, 7}, at 53 to 63 affine points; 4 codes evaluate L(G) at all 64 rational points with G = D2 + D3, 3·D2, 2·D2 + D3 and 4·D2 (r = 5 to 8), where D2 = (x − (1 + i))_0 and D3 = (y − 3)_0 are rational divisors of degree 2 and 3 with no rational point in their support. Each is given as an explicit r × n generator matrix with its point list and scaling vector. By the Hermitian construction of Ashikhmin–Knill and Ketkar–Klappenecker–Kumar–Sarvepalli each yields a pure septenary stabilizer code [[n, n − 2r, r]]_7: 37 codes with 53 ≤ n ≤ 64 and d = r ∈ {5, 6, 7, 8}, headed by [[64, 48, 8]]_7 (codetables.de 6..8). We checked independently that each matrix spans the stated AG code (so d(C^⊥H) ≥ r by the Goppa bound on a genus-1 curve), is Hermitian self-orthogonal of rank r, and has a weight-r witness in C^⊥H \\ C. Compared with the q = 49 ([[n, k]]_7 over GF(7^2)) quantum-code bounds in Markus Grassl's codetables.de (per-cell pages last changed 10.06.2024): each of the 37 raises the lower bound, by one (36 codes) or two ([[64, 48, 8]]_7), and 31 of them reach the codetables.de upper bound, so d is optimal at those parameters; the other 6 are not claimed optimal. By lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] they also give 26 further cells one above the listed lower bound (none reaching the upper bound); these follow directly and are listed with their parent codes, not counted separately. None of the 63 cells overlaps the earlier releases. The release is in releases/227-record-septenary-quantum-gf49-elliptic-wave4 of the coding-theory-records repository. Length n · dimension k · minimum distance d (higher d is better).",
+      "release": "coding-theory-records",
+      "doi": "10.5281/zenodo.25189402",
+      "page": null
+    },
+    {
       "id": "hso-gf25-quinary-qecc-wave2",
       "title": "GF(25)-linear Hermitian self-orthogonal codes and pure quinary stabilizer codes [[n, k, d]]_5 (second release)",
       "kind": "code",
@@ -25005,6 +25014,1474 @@
       }
     },
     {
+      "id": "hso-gf49-elliptic-n53-k43-d5",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[53, 43]]_7 septenary stabilizer code from a Hermitian self-orthogonal [53, 5]_49 code",
+      "ours": "[[53, 43, 5]]_7",
+      "points": [
+        "[53, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [53, 48, 5]_49 · pure [[53, 43, 5]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 5·P_inf on 53 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_53_43_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[53, 43]]_7 bounds 4..6",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=53&k=43",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and below its upper bound 6; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 6",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=53&k=43"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n54-k44-d5",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[54, 44]]_7 septenary stabilizer code from a Hermitian self-orthogonal [54, 5]_49 code",
+      "ours": "[[54, 44, 5]]_7",
+      "points": [
+        "[54, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [54, 49, 5]_49 · pure [[54, 44, 5]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 5·P_inf on 54 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_54_44_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[54, 44]]_7 bounds 4..5",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=54&k=44",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[54, 44]]_7 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=54&k=44"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n55-k45-d5",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[55, 45]]_7 septenary stabilizer code from a Hermitian self-orthogonal [55, 5]_49 code",
+      "ours": "[[55, 45, 5]]_7",
+      "points": [
+        "[55, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [55, 50, 5]_49 · pure [[55, 45, 5]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 5·P_inf on 55 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_55_45_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[55, 45]]_7 bounds 4..5",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=55&k=45",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[55, 45]]_7 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=55&k=45"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n56-k46-d5",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[56, 46]]_7 septenary stabilizer code from a Hermitian self-orthogonal [56, 5]_49 code",
+      "ours": "[[56, 46, 5]]_7",
+      "points": [
+        "[56, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [56, 51, 5]_49 · pure [[56, 46, 5]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 5·P_inf on 56 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_56_46_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[56, 46]]_7 bounds 4..5",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=56&k=46",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[56, 46]]_7 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=56&k=46"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n57-k47-d5",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[57, 47]]_7 septenary stabilizer code from a Hermitian self-orthogonal [57, 5]_49 code",
+      "ours": "[[57, 47, 5]]_7",
+      "points": [
+        "[57, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [57, 52, 5]_49 · pure [[57, 47, 5]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 5·P_inf on 57 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_57_47_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[57, 47]]_7 bounds 4..5",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=57&k=47",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[57, 47]]_7 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=57&k=47"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n58-k48-d5",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[58, 48]]_7 septenary stabilizer code from a Hermitian self-orthogonal [58, 5]_49 code",
+      "ours": "[[58, 48, 5]]_7",
+      "points": [
+        "[58, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [58, 53, 5]_49 · pure [[58, 48, 5]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 5·P_inf on 58 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_58_48_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[58, 48]]_7 bounds 4..5",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=58&k=48",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[58, 48]]_7 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=58&k=48"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n59-k49-d5",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[59, 49]]_7 septenary stabilizer code from a Hermitian self-orthogonal [59, 5]_49 code",
+      "ours": "[[59, 49, 5]]_7",
+      "points": [
+        "[59, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [59, 54, 5]_49 · pure [[59, 49, 5]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 5·P_inf on 59 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_59_49_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[59, 49]]_7 bounds 4..5",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=59&k=49",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[59, 49]]_7 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=59&k=49"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n60-k50-d5",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[60, 50]]_7 septenary stabilizer code from a Hermitian self-orthogonal [60, 5]_49 code",
+      "ours": "[[60, 50, 5]]_7",
+      "points": [
+        "[60, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [60, 55, 5]_49 · pure [[60, 50, 5]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 5·P_inf on 60 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_60_50_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[60, 50]]_7 bounds 4..5",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=60&k=50",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[60, 50]]_7 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=60&k=50"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n61-k51-d5",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[61, 51]]_7 septenary stabilizer code from a Hermitian self-orthogonal [61, 5]_49 code",
+      "ours": "[[61, 51, 5]]_7",
+      "points": [
+        "[61, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [61, 56, 5]_49 · pure [[61, 51, 5]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 5·P_inf on 61 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_61_51_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[61, 51]]_7 bounds 4..5",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=61&k=51",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[61, 51]]_7 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=61&k=51"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n62-k52-d5",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[62, 52]]_7 septenary stabilizer code from a Hermitian self-orthogonal [62, 5]_49 code",
+      "ours": "[[62, 52, 5]]_7",
+      "points": [
+        "[62, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [62, 57, 5]_49 · pure [[62, 52, 5]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 5·P_inf on 62 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_62_52_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[62, 52]]_7 bounds 4..5",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=62&k=52",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[62, 52]]_7 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=62&k=52"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n63-k53-d5",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[63, 53]]_7 septenary stabilizer code from a Hermitian self-orthogonal [63, 5]_49 code",
+      "ours": "[[63, 53, 5]]_7",
+      "points": [
+        "[63, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [63, 58, 5]_49 · pure [[63, 53, 5]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 5·P_inf on 63 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_63_53_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[63, 53]]_7 bounds 4..5",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=63&k=53",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[63, 53]]_7 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=63&k=53"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n64-k54-d5",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[64, 54]]_7 septenary stabilizer code from a Hermitian self-orthogonal [64, 5]_49 code",
+      "ours": "[[64, 54, 5]]_7",
+      "points": [
+        "[64, 5]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [64, 59, 5]_49 · pure [[64, 54, 5]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = D2 + D3 on all 64 rational points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_64_54_d5.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[64, 54]]_7 bounds 4..5",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=64&k=54",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the codetables.de lower bound 4 and equals its upper bound 5, so 5 is the largest possible minimum distance of an [[64, 54]]_7 code (optimal)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 5",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=64&k=54"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n53-k41-d6",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[53, 41]]_7 septenary stabilizer code from a Hermitian self-orthogonal [53, 6]_49 code",
+      "ours": "[[53, 41, 6]]_7",
+      "points": [
+        "[53, 6]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [53, 47, 6]_49 · pure [[53, 41, 6]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 6·P_inf on 53 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_53_41_d6.txt",
+        "also [[54, 41, ≥ 6]]_7 by lengthening (codetables.de 5..7)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[53, 41]]_7 bounds 5..7; [[54, 41]]_7 bounds 5..7",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=53&k=41",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and below its upper bound 7; not claimed optimal; [[54, 41, ≥ 6]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 7",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=53&k=41"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n54-k42-d6",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[54, 42]]_7 septenary stabilizer code from a Hermitian self-orthogonal [54, 6]_49 code",
+      "ours": "[[54, 42, 6]]_7",
+      "points": [
+        "[54, 6]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [54, 48, 6]_49 · pure [[54, 42, 6]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 6·P_inf on 54 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_54_42_d6.txt",
+        "also [[55, 42, ≥ 6]]_7 by lengthening (codetables.de 5..7)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[54, 42]]_7 bounds 5..7; [[55, 42]]_7 bounds 5..7",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=54&k=42",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and below its upper bound 7; not claimed optimal; [[55, 42, ≥ 6]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 7",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=54&k=42"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n55-k43-d6",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[55, 43]]_7 septenary stabilizer code from a Hermitian self-orthogonal [55, 6]_49 code",
+      "ours": "[[55, 43, 6]]_7",
+      "points": [
+        "[55, 6]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [55, 49, 6]_49 · pure [[55, 43, 6]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 6·P_inf on 55 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_55_43_d6.txt",
+        "also [[56, 43, ≥ 6]]_7 by lengthening (codetables.de 5..7)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[55, 43]]_7 bounds 5..6; [[56, 43]]_7 bounds 5..7",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=55&k=43",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and equals its upper bound 6, so 6 is the largest possible minimum distance of an [[55, 43]]_7 code (optimal); [[56, 43, ≥ 6]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 6",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=55&k=43"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n56-k44-d6",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[56, 44]]_7 septenary stabilizer code from a Hermitian self-orthogonal [56, 6]_49 code",
+      "ours": "[[56, 44, 6]]_7",
+      "points": [
+        "[56, 6]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [56, 50, 6]_49 · pure [[56, 44, 6]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 6·P_inf on 56 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_56_44_d6.txt",
+        "also [[57, 44, ≥ 6]]_7 by lengthening (codetables.de 5..7)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[56, 44]]_7 bounds 5..6; [[57, 44]]_7 bounds 5..7",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=56&k=44",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and equals its upper bound 6, so 6 is the largest possible minimum distance of an [[56, 44]]_7 code (optimal); [[57, 44, ≥ 6]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 6",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=56&k=44"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n57-k45-d6",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[57, 45]]_7 septenary stabilizer code from a Hermitian self-orthogonal [57, 6]_49 code",
+      "ours": "[[57, 45, 6]]_7",
+      "points": [
+        "[57, 6]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [57, 51, 6]_49 · pure [[57, 45, 6]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 6·P_inf on 57 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_57_45_d6.txt",
+        "also [[58, 45, ≥ 6]]_7 by lengthening (codetables.de 5..7)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[57, 45]]_7 bounds 5..6; [[58, 45]]_7 bounds 5..7",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=57&k=45",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and equals its upper bound 6, so 6 is the largest possible minimum distance of an [[57, 45]]_7 code (optimal); [[58, 45, ≥ 6]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 6",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=57&k=45"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n58-k46-d6",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[58, 46]]_7 septenary stabilizer code from a Hermitian self-orthogonal [58, 6]_49 code",
+      "ours": "[[58, 46, 6]]_7",
+      "points": [
+        "[58, 6]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [58, 52, 6]_49 · pure [[58, 46, 6]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 6·P_inf on 58 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_58_46_d6.txt",
+        "also [[59, 46, ≥ 6]]_7 by lengthening (codetables.de 5..7)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[58, 46]]_7 bounds 5..6; [[59, 46]]_7 bounds 5..7",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=58&k=46",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and equals its upper bound 6, so 6 is the largest possible minimum distance of an [[58, 46]]_7 code (optimal); [[59, 46, ≥ 6]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 6",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=58&k=46"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n59-k47-d6",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[59, 47]]_7 septenary stabilizer code from a Hermitian self-orthogonal [59, 6]_49 code",
+      "ours": "[[59, 47, 6]]_7",
+      "points": [
+        "[59, 6]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [59, 53, 6]_49 · pure [[59, 47, 6]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 6·P_inf on 59 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_59_47_d6.txt",
+        "also [[60, 47, ≥ 6]]_7 by lengthening (codetables.de 5..7)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[59, 47]]_7 bounds 5..6; [[60, 47]]_7 bounds 5..7",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=59&k=47",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and equals its upper bound 6, so 6 is the largest possible minimum distance of an [[59, 47]]_7 code (optimal); [[60, 47, ≥ 6]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 6",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=59&k=47"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n60-k48-d6",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[60, 48]]_7 septenary stabilizer code from a Hermitian self-orthogonal [60, 6]_49 code",
+      "ours": "[[60, 48, 6]]_7",
+      "points": [
+        "[60, 6]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [60, 54, 6]_49 · pure [[60, 48, 6]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 6·P_inf on 60 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_60_48_d6.txt",
+        "also [[61, 48, ≥ 6]]_7 by lengthening (codetables.de 5..7)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[60, 48]]_7 bounds 5..6; [[61, 48]]_7 bounds 5..7",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=60&k=48",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and equals its upper bound 6, so 6 is the largest possible minimum distance of an [[60, 48]]_7 code (optimal); [[61, 48, ≥ 6]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 6",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=60&k=48"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n61-k49-d6",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[61, 49]]_7 septenary stabilizer code from a Hermitian self-orthogonal [61, 6]_49 code",
+      "ours": "[[61, 49, 6]]_7",
+      "points": [
+        "[61, 6]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [61, 55, 6]_49 · pure [[61, 49, 6]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 6·P_inf on 61 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_61_49_d6.txt",
+        "also [[62, 49, ≥ 6]]_7 by lengthening (codetables.de 5..7)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[61, 49]]_7 bounds 5..6; [[62, 49]]_7 bounds 5..7",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=61&k=49",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and equals its upper bound 6, so 6 is the largest possible minimum distance of an [[61, 49]]_7 code (optimal); [[62, 49, ≥ 6]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 6",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=61&k=49"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n62-k50-d6",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[62, 50]]_7 septenary stabilizer code from a Hermitian self-orthogonal [62, 6]_49 code",
+      "ours": "[[62, 50, 6]]_7",
+      "points": [
+        "[62, 6]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [62, 56, 6]_49 · pure [[62, 50, 6]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 6·P_inf on 62 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_62_50_d6.txt",
+        "also [[63, 50, ≥ 6]]_7 by lengthening (codetables.de 5..7)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[62, 50]]_7 bounds 5..6; [[63, 50]]_7 bounds 5..7",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=62&k=50",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and equals its upper bound 6, so 6 is the largest possible minimum distance of an [[62, 50]]_7 code (optimal); [[63, 50, ≥ 6]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 6",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=62&k=50"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n63-k51-d6",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[63, 51]]_7 septenary stabilizer code from a Hermitian self-orthogonal [63, 6]_49 code",
+      "ours": "[[63, 51, 6]]_7",
+      "points": [
+        "[63, 6]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [63, 57, 6]_49 · pure [[63, 51, 6]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 6·P_inf on 63 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_63_51_d6.txt",
+        "also [[64, 51, ≥ 6]]_7 by lengthening (codetables.de 5..7)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[63, 51]]_7 bounds 5..6; [[64, 51]]_7 bounds 5..7",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=63&k=51",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and equals its upper bound 6, so 6 is the largest possible minimum distance of an [[63, 51]]_7 code (optimal); [[64, 51, ≥ 6]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 6",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=63&k=51"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n64-k52-d6",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[64, 52]]_7 septenary stabilizer code from a Hermitian self-orthogonal [64, 6]_49 code",
+      "ours": "[[64, 52, 6]]_7",
+      "points": [
+        "[64, 6]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [64, 58, 6]_49 · pure [[64, 52, 6]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 3·D2 on all 64 rational points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_64_52_d6.txt",
+        "also [[65, 52, ≥ 6]]_7 by lengthening (codetables.de 5..7)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[64, 52]]_7 bounds 5..6; [[65, 52]]_7 bounds 5..7",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=64&k=52",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and equals its upper bound 6, so 6 is the largest possible minimum distance of an [[64, 52]]_7 code (optimal); [[65, 52, ≥ 6]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 6",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=64&k=52"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n53-k39-d7",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[53, 39]]_7 septenary stabilizer code from a Hermitian self-orthogonal [53, 7]_49 code",
+      "ours": "[[53, 39, 7]]_7",
+      "points": [
+        "[53, 7]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [53, 46, 7]_49 · pure [[53, 39, 7]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 7·P_inf on 53 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_53_39_d7.txt",
+        "also [[54, 39, ≥ 7]]_7 by lengthening (codetables.de 6..8)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[53, 39]]_7 bounds 6..8; [[54, 39]]_7 bounds 6..8",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=53&k=39",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and below its upper bound 8; not claimed optimal; [[54, 39, ≥ 7]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 8",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=53&k=39"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n54-k40-d7",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[54, 40]]_7 septenary stabilizer code from a Hermitian self-orthogonal [54, 7]_49 code",
+      "ours": "[[54, 40, 7]]_7",
+      "points": [
+        "[54, 7]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [54, 47, 7]_49 · pure [[54, 40, 7]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 7·P_inf on 54 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_54_40_d7.txt",
+        "also [[55, 40, ≥ 7]]_7 by lengthening (codetables.de 6..8)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[54, 40]]_7 bounds 6..8; [[55, 40]]_7 bounds 6..8",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=54&k=40",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and below its upper bound 8; not claimed optimal; [[55, 40, ≥ 7]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 8",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=54&k=40"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n55-k41-d7",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[55, 41]]_7 septenary stabilizer code from a Hermitian self-orthogonal [55, 7]_49 code",
+      "ours": "[[55, 41, 7]]_7",
+      "points": [
+        "[55, 7]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [55, 48, 7]_49 · pure [[55, 41, 7]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 7·P_inf on 55 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_55_41_d7.txt",
+        "also [[56, 41, ≥ 7]]_7 by lengthening (codetables.de 6..8)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[55, 41]]_7 bounds 6..8; [[56, 41]]_7 bounds 6..8",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=55&k=41",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and below its upper bound 8; not claimed optimal; [[56, 41, ≥ 7]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 8",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=55&k=41"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n56-k42-d7",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[56, 42]]_7 septenary stabilizer code from a Hermitian self-orthogonal [56, 7]_49 code",
+      "ours": "[[56, 42, 7]]_7",
+      "points": [
+        "[56, 7]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [56, 49, 7]_49 · pure [[56, 42, 7]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 7·P_inf on 56 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_56_42_d7.txt",
+        "also [[57, 42, ≥ 7]]_7 by lengthening (codetables.de 6..8)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[56, 42]]_7 bounds 6..7; [[57, 42]]_7 bounds 6..8",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=56&k=42",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and equals its upper bound 7, so 7 is the largest possible minimum distance of an [[56, 42]]_7 code (optimal); [[57, 42, ≥ 7]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 7",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=56&k=42"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n57-k43-d7",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[57, 43]]_7 septenary stabilizer code from a Hermitian self-orthogonal [57, 7]_49 code",
+      "ours": "[[57, 43, 7]]_7",
+      "points": [
+        "[57, 7]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [57, 50, 7]_49 · pure [[57, 43, 7]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 7·P_inf on 57 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_57_43_d7.txt",
+        "also [[58, 43, ≥ 7]]_7 by lengthening (codetables.de 6..8)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[57, 43]]_7 bounds 6..7; [[58, 43]]_7 bounds 6..8",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=57&k=43",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and equals its upper bound 7, so 7 is the largest possible minimum distance of an [[57, 43]]_7 code (optimal); [[58, 43, ≥ 7]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 7",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=57&k=43"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n58-k44-d7",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[58, 44]]_7 septenary stabilizer code from a Hermitian self-orthogonal [58, 7]_49 code",
+      "ours": "[[58, 44, 7]]_7",
+      "points": [
+        "[58, 7]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [58, 51, 7]_49 · pure [[58, 44, 7]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 7·P_inf on 58 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_58_44_d7.txt",
+        "also [[59, 44, ≥ 7]]_7 by lengthening (codetables.de 6..8)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[58, 44]]_7 bounds 6..7; [[59, 44]]_7 bounds 6..8",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=58&k=44",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and equals its upper bound 7, so 7 is the largest possible minimum distance of an [[58, 44]]_7 code (optimal); [[59, 44, ≥ 7]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 7",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=58&k=44"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n59-k45-d7",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[59, 45]]_7 septenary stabilizer code from a Hermitian self-orthogonal [59, 7]_49 code",
+      "ours": "[[59, 45, 7]]_7",
+      "points": [
+        "[59, 7]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [59, 52, 7]_49 · pure [[59, 45, 7]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 7·P_inf on 59 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_59_45_d7.txt",
+        "also [[60, 45, ≥ 7]]_7 by lengthening (codetables.de 6..8)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[59, 45]]_7 bounds 6..7; [[60, 45]]_7 bounds 6..8",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=59&k=45",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and equals its upper bound 7, so 7 is the largest possible minimum distance of an [[59, 45]]_7 code (optimal); [[60, 45, ≥ 7]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 7",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=59&k=45"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n60-k46-d7",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[60, 46]]_7 septenary stabilizer code from a Hermitian self-orthogonal [60, 7]_49 code",
+      "ours": "[[60, 46, 7]]_7",
+      "points": [
+        "[60, 7]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [60, 53, 7]_49 · pure [[60, 46, 7]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 7·P_inf on 60 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_60_46_d7.txt",
+        "also [[61, 46, ≥ 7]]_7 by lengthening (codetables.de 6..8)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[60, 46]]_7 bounds 6..7; [[61, 46]]_7 bounds 6..8",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=60&k=46",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and equals its upper bound 7, so 7 is the largest possible minimum distance of an [[60, 46]]_7 code (optimal); [[61, 46, ≥ 7]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 7",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=60&k=46"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n61-k47-d7",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[61, 47]]_7 septenary stabilizer code from a Hermitian self-orthogonal [61, 7]_49 code",
+      "ours": "[[61, 47, 7]]_7",
+      "points": [
+        "[61, 7]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [61, 54, 7]_49 · pure [[61, 47, 7]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 7·P_inf on 61 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_61_47_d7.txt",
+        "also [[62, 47, ≥ 7]]_7 by lengthening (codetables.de 6..8)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[61, 47]]_7 bounds 6..7; [[62, 47]]_7 bounds 6..8",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=61&k=47",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and equals its upper bound 7, so 7 is the largest possible minimum distance of an [[61, 47]]_7 code (optimal); [[62, 47, ≥ 7]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 7",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=61&k=47"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n62-k48-d7",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[62, 48]]_7 septenary stabilizer code from a Hermitian self-orthogonal [62, 7]_49 code",
+      "ours": "[[62, 48, 7]]_7",
+      "points": [
+        "[62, 7]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [62, 55, 7]_49 · pure [[62, 48, 7]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 7·P_inf on 62 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_62_48_d7.txt",
+        "also [[63, 48, ≥ 7]]_7 by lengthening (codetables.de 6..8)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[62, 48]]_7 bounds 6..7; [[63, 48]]_7 bounds 6..8",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=62&k=48",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and equals its upper bound 7, so 7 is the largest possible minimum distance of an [[62, 48]]_7 code (optimal); [[63, 48, ≥ 7]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 7",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=62&k=48"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n63-k49-d7",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[63, 49]]_7 septenary stabilizer code from a Hermitian self-orthogonal [63, 7]_49 code",
+      "ours": "[[63, 49, 7]]_7",
+      "points": [
+        "[63, 7]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [63, 56, 7]_49 · pure [[63, 49, 7]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 7·P_inf on 63 affine points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_63_49_d7.txt",
+        "also [[64, 49, ≥ 7]]_7 by lengthening (codetables.de 6..8)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[63, 49]]_7 bounds 6..7; [[64, 49]]_7 bounds 6..8",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=63&k=49",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and equals its upper bound 7, so 7 is the largest possible minimum distance of an [[63, 49]]_7 code (optimal); [[64, 49, ≥ 7]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 7",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=63&k=49"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n64-k50-d7",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[64, 50]]_7 septenary stabilizer code from a Hermitian self-orthogonal [64, 7]_49 code",
+      "ours": "[[64, 50, 7]]_7",
+      "points": [
+        "[64, 7]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [64, 57, 7]_49 · pure [[64, 50, 7]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 2·D2 + D3 on all 64 rational points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_64_50_d7.txt",
+        "also [[65, 50, ≥ 7]]_7 by lengthening (codetables.de 6..8)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[64, 50]]_7 bounds 6..7; [[65, 50]]_7 bounds 6..8",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=64&k=50",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and equals its upper bound 7, so 7 is the largest possible minimum distance of an [[64, 50]]_7 code (optimal); [[65, 50, ≥ 7]]_7 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 7",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=64&k=50"
+      }
+    },
+    {
+      "id": "hso-gf49-elliptic-n64-k48-d8",
+      "kind": "linear-code",
+      "family": "hso-gf49-elliptic-septenary-qecc-wave4",
+      "release": "coding-theory-records",
+      "subdir": "releases/227-record-septenary-quantum-gf49-elliptic-wave4",
+      "commit": "b8dc8173a9e0f94add68a855312350b04c4b9d22",
+      "target": "[[64, 48]]_7 septenary stabilizer code from a Hermitian self-orthogonal [64, 8]_49 code",
+      "ours": "[[64, 48, 8]]_7",
+      "points": [
+        "[64, 8]_49 Hermitian self-orthogonal (G·G^(7)T = 0) · Hermitian dual [64, 56, 8]_49 · pure [[64, 48, 8]]_7",
+        "elliptic AG code on E: y^2 = x^3 − x, G = 4·D2 on all 64 rational points · file releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/gf49_elliptic_64_48_d8.txt",
+        "also [[64, 47, ≥ 8]]_7 by subcode (codetables.de 7..9); [[65, 48, ≥ 8]]_7 by lengthening (codetables.de 7..9)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[64, 48]]_7 bounds 6..8; [[64, 47]]_7 bounds 7..9; [[65, 48]]_7 bounds 7..9",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=49&n=64&k=48",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 8 is two above the codetables.de lower bound 6 and equals its upper bound 8, so 8 is the largest possible minimum distance of an [[64, 48]]_7 code (optimal); [[64, 47, ≥ 8]]_7, [[65, 48, ≥ 8]]_7 are listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(49) = GF(7)[i]/(i^2 + 1) arithmetic written from the definition in Python, with commutativity, distributivity, inverses and the conjugation x ↦ x^7 (a0 + a1·i ↦ a0 − a1·i, an involution) checked, sharing no code with the release) run on the 37 generator-matrix files in releases/227-record-septenary-quantum-gf49-elliptic-wave4/codes/ at commit b8dc817 (= tag v1.17.0), one code at a time: the 63 affine points of E: y^2 = x^3 − x over GF(49) enumerated from scratch (64 rational points with P_inf, the Hasse–Weil maximum 49 + 1 + 2·7); x0 = 1 + i has no rational point above it (x0^3 − x0 is a non-square) and x^3 − x − 9 has no root in GF(49), so D2 = (x − x0)_0 (degree 2) and D3 = (y − 3)_0 (degree 3) are rational divisors disjoint from E(GF(49)); for every code the point list and scaling vector v (all entries nonzero) in codes/index.json are distinct curve points (53 to 63 affine points for G = r·P_inf, all 64 rational points for the four n = 64 codes), and the row space of the file matrix equals the scaled evaluation code {(v_j f(P_j))} of L(G) (basis x^i·y^j with 2i + 3j ≤ r for G = r·P_inf, divided by (x − x0)^a (y − 3)^b for G = a·D2 + b·D3, value at P_inf from the pole orders), so the Euclidean dual is a scaled differential AG code on a genus-1 curve and d(C^⊥H) ≥ deg G − 2g + 2 = r = d; n − 2r = k, rank_F49(G) = r, no zero columns, G·G^(7)T = 0 (Hermitian self-orthogonal for x ↦ x^7), and the bundled weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d exactly; control: 5 random single-entry mutations of every matrix are each rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_7 code is pure. The release's 1,228,295,275-subset exhaustive column search was not repeated (the Goppa bound replaces it). All 46 files in SHA256SUMS matched; Zenodo DOI 10.5281/zenodo.25189402 checked (VerifyHash, version 1.17.0, publication date 2026-12-14, linked to the coding-theory-records v1.17.0 GitHub release; its metadata also links a repository named record-septenary-quantum-gf49-elliptic-wave4, which we did not use); codetables.de q = 49 ([[n, k]]_7 over GF(7^2)) pages fetched live on 2026-12-14 for all 37 primary and all 26 corollary cells, each matching the prior bounds in codes/index.json and the README (per-cell footer last change 10.06.2024): every claimed d is above the listed lower bound (by two for [[64, 48, 8]]_7, by one otherwise) and at most the upper bound, and 31 of the 37 primary codes equal it. The corollaries follow from lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and subcode [[n, k, d]] → [[n, k − 1, ≥ d]] (Ketkar, Klappenecker, Kumar and Sarvepalli 2006, Lemma 69). The literature named in the release and ticket (arXiv:2405.15057, 2412.13613, 2607.12242, 2606.14253, 2604.11350, 2110.00769, 1308.3575, 2105.00513, 2501.16343, math/0211107, 2012.11998) was not re-read by us. The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25189402",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 8,
+        "by": "Grassl, codetables.de",
+        "note": "optimal: equals the codetables.de upper bound 8",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=49&n=64&k=48"
+      }
+    },
+    {
       "id": "hso-gf25-n19-k5-d7",
       "kind": "linear-code",
       "family": "hso-gf25-quinary-qecc-wave2",
@@ -44806,6 +46283,12 @@
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-14",
+      "kind": "published",
+      "text": "37 septenary quantum codes from the maximal elliptic curve y^2 = x^3 − x over GF(49): scaled elliptic algebraic-geometry codes that are Hermitian self-orthogonal give pure stabilizer codes [[n, n − 2r, r]]_7 for 53 ≤ n ≤ 64 and r = 5 to 8, headed by [[64, 48, 8]]_7 (codetables.de listed d = 6 with upper bound 8). Each raises the codetables.de lower bound by one or two, and 31 reach the upper bound and are optimal; 26 further cells follow by lengthening and subcode. Each matrix was checked to span the stated curve code, which bounds the dual distance, with a weight-d witness for exactness.",
+      "link": "/research/#hso-gf49-elliptic-septenary-qecc-wave4"
+    },
     {
       "date": "2026-12-14",
       "kind": "published",
