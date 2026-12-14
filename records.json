@@ -719,7 +719,7 @@
       "id": "hso-gf4-qecc-wave5",
       "title": "Quaternary Hermitian self-orthogonal codes and pure binary stabilizer codes (wave 5)",
       "kind": "code",
-      "intro": "Fifth release of linear [n, r]_4 codes C over GF(4) = GF(2)[w]/(w^2 + w + 1) that are Hermitian self-orthogonal (C ⊆ C^⊥H: G·conj(G)^T = 0), given as explicit r × n generator matrices in bordered ℓ-quasi-cyclic form; by the Calderbank–Rains–Shor–Sloane construction each yields a pure binary stabilizer code [[n, n − 2r, d]]_2 with d = d(C^⊥H). The release counts 11 lower-bound improvements over Markus Grassl's codetables.de (8 explicit codes and 3 one-step lengthening or subcode corollaries). It also derives [[62, 33, 7]]_2 from its pure [[62, 34, 7]]_2 code by the subcode rule, but M. Girard published an explicit [[62, 33, 7]]_2 code earlier (arXiv:2611.08744, November 2026), so that cell is credited to Girard; the release itself excludes it from its count and cites Girard. Only that cell is listed here so far. The release is in releases/241-record-binary-qubit-quantum-gf4-hso-wave5 of the coding-theory-records repository. Length n · dimension k · minimum distance d (higher d is better).",
+      "intro": "Fifth release of linear [n, r]_4 codes C over GF(4) = GF(2)[w]/(w^2 + w + 1) that are Hermitian self-orthogonal (C ⊆ C^⊥H: G·conj(G)^T = 0), given as explicit r × n generator matrices in bordered ℓ-quasi-cyclic form; by the Calderbank–Rains–Shor–Sloane construction each yields a pure binary stabilizer code [[n, n − 2r, d]]_2 with d = d(C^⊥H). The release counts 11 lower-bound improvements over Markus Grassl's codetables.de (8 explicit codes and 3 one-step lengthening or subcode corollaries). It also derives [[62, 33, 7]]_2 from its pure [[62, 34, 7]]_2 code by the subcode rule, but M. Girard published an explicit [[62, 33, 7]]_2 code earlier (arXiv:2611.08744, November 2026), so that cell is credited to Girard; the release itself excludes it from its count and cites Girard. The 8 explicit codes are [[38, 6, 9]]_2, [[38, 14, 7]]_2, [[44, 12, 9]]_2, [[47, 27, 6]]_2, [[58, 36, 6]]_2, [[59, 37, 6]]_2, [[61, 39, 6]]_2 and [[62, 34, 7]]_2; rank, Hermitian self-orthogonality and the exact Hermitian dual distance (no d − 1 columns of G linearly dependent, plus a weight-d witness in C^⊥H \\ C) were checked independently by exhaustive search. The 3 corollaries [[44, 11, 9]]_2, [[45, 12, 9]]_2 and [[59, 36, 6]]_2 follow by the pure subcode rule [[n, k, d]] → [[n, k − 1, ≥ d]] and lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and are listed with their parent codes. Each of the 11 cells is one above the codetables.de lower bound (footer last change 10.06.2024) and below the upper bound; none is claimed optimal. No cell overlaps the earlier releases, and none of the 11 is tied or beaten by Girard's 1,873 raised entries. The release is in releases/241-record-binary-qubit-quantum-gf4-hso-wave5 of the coding-theory-records repository. Length n · dimension k · minimum distance d (higher d is better).",
       "release": "coding-theory-records",
       "doi": "10.5281/zenodo.25196052",
       "page": null
@@ -51746,6 +51746,388 @@
       "doi": "10.5281/zenodo.25192123"
     },
     {
+      "id": "hso-gf4-n38-k6-d9",
+      "kind": "linear-code",
+      "family": "hso-gf4-qecc-wave5",
+      "release": "coding-theory-records",
+      "subdir": "releases/241-record-binary-qubit-quantum-gf4-hso-wave5",
+      "commit": "cd2d81f2b1c0cd140ae7f8313133f0cc48754deb",
+      "target": "[[38, 6]]_2 binary stabilizer code from a Hermitian self-orthogonal [38, 16]_4 code",
+      "ours": "[[38, 6, 9]]_2",
+      "points": [
+        "[38, 16]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · Hermitian dual [38, 22, 9]_4 · pure [[38, 6, 9]]_2",
+        "bordered 4-quasi-cyclic, m = 9, 2 border coordinates · file releases/241-record-binary-qubit-quantum-gf4-hso-wave5/codes/gf4_hso_38_6_d9.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[38, 6]]_2 qubit-code bounds 8..12 (last change 10.06.2024)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=38&k=6",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "M. Girard, arXiv:2611.08744 (2026), raised_entries.csv: none of the 1,873 raised entries is at or dominates this (n, k)",
+          "source": "https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026/blob/1dfc1a45364bfafeb5226227761ee0c335dce39e/comparison/raised_entries.csv",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 9 is one above the codetables.de lower bound 8 and below its upper bound 12; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "release read at coding-theory-records commit cd2d81f (= tag v1.20.0): README.md, PRIOR_ART_PROOF.json, .zenodo.json and codes/index.json; the 8 generator-matrix files and codes/index.json matched SHA256SUMS. Independent GF(4) checker (written from the definition, GF(4) = GF(2)[w]/(w^2 + w + 1), sharing no code with the release) run on the 8 matrices one code at a time: n − 2r = k, rank_F4(G) = r, G·conj(G)^T = 0 (Hermitian self-orthogonal), and with t = ⌊(d − 1)/2⌋ all sums of at most t columns of G with nonzero GF(4) coefficients are pairwise distinct (and, for d = 6, no sum of 3 columns equals one of at most 2), so no d − 1 or fewer columns are dependent and d(C^⊥H) ≥ d (6,213,229 sums of at most t columns for this code); the release's weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d and the code is pure. Zenodo DOI 10.5281/zenodo.25196052 checked (VerifyHash, version 1.20.0, published 2026-12-14, linked to the coding-theory-records v1.20.0 GitHub release); codetables.de q = 4 bounds fetched live on 2026-12-14 for all 11 counted cells (footer last change 10.06.2024), each exactly one below the claimed d; M. Girard's raised_entries.csv (arXiv:2611.08744, 1,873 entries, smallest n = 53, at commit 1dfc1a4) searched: no entry ties or dominates any of the 11 cells. The other literature in the release's prior-art list was not re-read by us. The A_d(C^⊥H) counts in the release were not re-checked, and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25196052",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 8,
+        "after": 9,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 12",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=38&k=6"
+      }
+    },
+    {
+      "id": "hso-gf4-n38-k14-d7",
+      "kind": "linear-code",
+      "family": "hso-gf4-qecc-wave5",
+      "release": "coding-theory-records",
+      "subdir": "releases/241-record-binary-qubit-quantum-gf4-hso-wave5",
+      "commit": "cd2d81f2b1c0cd140ae7f8313133f0cc48754deb",
+      "target": "[[38, 14]]_2 binary stabilizer code from a Hermitian self-orthogonal [38, 12]_4 code",
+      "ours": "[[38, 14, 7]]_2",
+      "points": [
+        "[38, 12]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · Hermitian dual [38, 26, 7]_4 · pure [[38, 14, 7]]_2",
+        "bordered 4-quasi-cyclic, m = 9, 2 border coordinates · file releases/241-record-binary-qubit-quantum-gf4-hso-wave5/codes/gf4_hso_38_14_d7.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[38, 14]]_2 qubit-code bounds 6..9 (last change 10.06.2024)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=38&k=14",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "M. Girard, arXiv:2611.08744 (2026), raised_entries.csv: none of the 1,873 raised entries is at or dominates this (n, k)",
+          "source": "https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026/blob/1dfc1a45364bfafeb5226227761ee0c335dce39e/comparison/raised_entries.csv",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and below its upper bound 9; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "release read at coding-theory-records commit cd2d81f (= tag v1.20.0): README.md, PRIOR_ART_PROOF.json, .zenodo.json and codes/index.json; the 8 generator-matrix files and codes/index.json matched SHA256SUMS. Independent GF(4) checker (written from the definition, GF(4) = GF(2)[w]/(w^2 + w + 1), sharing no code with the release) run on the 8 matrices one code at a time: n − 2r = k, rank_F4(G) = r, G·conj(G)^T = 0 (Hermitian self-orthogonal), and with t = ⌊(d − 1)/2⌋ all sums of at most t columns of G with nonzero GF(4) coefficients are pairwise distinct (and, for d = 6, no sum of 3 columns equals one of at most 2), so no d − 1 or fewer columns are dependent and d(C^⊥H) ≥ d (234,214 sums of at most t columns for this code); the release's weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d and the code is pure. Zenodo DOI 10.5281/zenodo.25196052 checked (VerifyHash, version 1.20.0, published 2026-12-14, linked to the coding-theory-records v1.20.0 GitHub release); codetables.de q = 4 bounds fetched live on 2026-12-14 for all 11 counted cells (footer last change 10.06.2024), each exactly one below the claimed d; M. Girard's raised_entries.csv (arXiv:2611.08744, 1,873 entries, smallest n = 53, at commit 1dfc1a4) searched: no entry ties or dominates any of the 11 cells. The other literature in the release's prior-art list was not re-read by us. The A_d(C^⊥H) counts in the release were not re-checked, and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25196052",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 9",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=38&k=14"
+      }
+    },
+    {
+      "id": "hso-gf4-n44-k12-d9",
+      "kind": "linear-code",
+      "family": "hso-gf4-qecc-wave5",
+      "release": "coding-theory-records",
+      "subdir": "releases/241-record-binary-qubit-quantum-gf4-hso-wave5",
+      "commit": "cd2d81f2b1c0cd140ae7f8313133f0cc48754deb",
+      "target": "[[44, 12]]_2 binary stabilizer code from a Hermitian self-orthogonal [44, 16]_4 code",
+      "ours": "[[44, 12, 9]]_2",
+      "points": [
+        "[44, 16]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · Hermitian dual [44, 28, 9]_4 · pure [[44, 12, 9]]_2",
+        "bordered 2-quasi-cyclic, m = 21, 2 border coordinates · file releases/241-record-binary-qubit-quantum-gf4-hso-wave5/codes/gf4_hso_44_12_d9.txt",
+        "also gives [[44, 11, 9]]_2 by pure subcode (codetables.de bounds 8..12), one above the listed lower bound; counted in the release's 11 improvements",
+        "also gives [[45, 12, 9]]_2 by lengthening (codetables.de bounds 8..12), one above the listed lower bound; counted in the release's 11 improvements"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[44, 12]]_2 qubit-code bounds 8..12 (last change 10.06.2024)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=44&k=12",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Grassl, codetables.de: [[44, 11]]_2 qubit-code bounds 8..12 (last change 10.06.2024)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=44&k=11",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Grassl, codetables.de: [[45, 12]]_2 qubit-code bounds 8..12 (last change 10.06.2024)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=45&k=12",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "M. Girard, arXiv:2611.08744 (2026), raised_entries.csv: none of the 1,873 raised entries is at or dominates this (n, k)",
+          "source": "https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026/blob/1dfc1a45364bfafeb5226227761ee0c335dce39e/comparison/raised_entries.csv",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 9 is one above the codetables.de lower bound 8 and below its upper bound 12; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "release read at coding-theory-records commit cd2d81f (= tag v1.20.0): README.md, PRIOR_ART_PROOF.json, .zenodo.json and codes/index.json; the 8 generator-matrix files and codes/index.json matched SHA256SUMS. Independent GF(4) checker (written from the definition, GF(4) = GF(2)[w]/(w^2 + w + 1), sharing no code with the release) run on the 8 matrices one code at a time: n − 2r = k, rank_F4(G) = r, G·conj(G)^T = 0 (Hermitian self-orthogonal), and with t = ⌊(d − 1)/2⌋ all sums of at most t columns of G with nonzero GF(4) coefficients are pairwise distinct (and, for d = 6, no sum of 3 columns equals one of at most 2), so no d − 1 or fewer columns are dependent and d(C^⊥H) ≥ d (11,362,066 sums of at most t columns for this code); the release's weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d and the code is pure. Zenodo DOI 10.5281/zenodo.25196052 checked (VerifyHash, version 1.20.0, published 2026-12-14, linked to the coding-theory-records v1.20.0 GitHub release); codetables.de q = 4 bounds fetched live on 2026-12-14 for all 11 counted cells (footer last change 10.06.2024), each exactly one below the claimed d; M. Girard's raised_entries.csv (arXiv:2611.08744, 1,873 entries, smallest n = 53, at commit 1dfc1a4) searched: no entry ties or dominates any of the 11 cells. The other literature in the release's prior-art list was not re-read by us. The A_d(C^⊥H) counts in the release were not re-checked, and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25196052",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 8,
+        "after": 9,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 12",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=44&k=12"
+      }
+    },
+    {
+      "id": "hso-gf4-n47-k27-d6",
+      "kind": "linear-code",
+      "family": "hso-gf4-qecc-wave5",
+      "release": "coding-theory-records",
+      "subdir": "releases/241-record-binary-qubit-quantum-gf4-hso-wave5",
+      "commit": "cd2d81f2b1c0cd140ae7f8313133f0cc48754deb",
+      "target": "[[47, 27]]_2 binary stabilizer code from a Hermitian self-orthogonal [47, 10]_4 code",
+      "ours": "[[47, 27, 6]]_2",
+      "points": [
+        "[47, 10]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · Hermitian dual [47, 37, 6]_4 · pure [[47, 27, 6]]_2",
+        "bordered 3-quasi-cyclic, m = 15, 2 border coordinates · file releases/241-record-binary-qubit-quantum-gf4-hso-wave5/codes/gf4_hso_47_27_d6.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[47, 27]]_2 qubit-code bounds 5..7 (last change 10.06.2024)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=47&k=27",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "M. Girard, arXiv:2611.08744 (2026), raised_entries.csv: none of the 1,873 raised entries is at or dominates this (n, k)",
+          "source": "https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026/blob/1dfc1a45364bfafeb5226227761ee0c335dce39e/comparison/raised_entries.csv",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and below its upper bound 7; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "release read at coding-theory-records commit cd2d81f (= tag v1.20.0): README.md, PRIOR_ART_PROOF.json, .zenodo.json and codes/index.json; the 8 generator-matrix files and codes/index.json matched SHA256SUMS. Independent GF(4) checker (written from the definition, GF(4) = GF(2)[w]/(w^2 + w + 1), sharing no code with the release) run on the 8 matrices one code at a time: n − 2r = k, rank_F4(G) = r, G·conj(G)^T = 0 (Hermitian self-orthogonal), and with t = ⌊(d − 1)/2⌋ all sums of at most t columns of G with nonzero GF(4) coefficients are pairwise distinct (and, for d = 6, no sum of 3 columns equals one of at most 2), so no d − 1 or fewer columns are dependent and d(C^⊥H) ≥ d (9,871 sums of at most t columns for this code); the release's weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d and the code is pure. Zenodo DOI 10.5281/zenodo.25196052 checked (VerifyHash, version 1.20.0, published 2026-12-14, linked to the coding-theory-records v1.20.0 GitHub release); codetables.de q = 4 bounds fetched live on 2026-12-14 for all 11 counted cells (footer last change 10.06.2024), each exactly one below the claimed d; M. Girard's raised_entries.csv (arXiv:2611.08744, 1,873 entries, smallest n = 53, at commit 1dfc1a4) searched: no entry ties or dominates any of the 11 cells. The other literature in the release's prior-art list was not re-read by us. The A_d(C^⊥H) counts in the release were not re-checked, and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25196052",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 7",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=47&k=27"
+      }
+    },
+    {
+      "id": "hso-gf4-n58-k36-d6",
+      "kind": "linear-code",
+      "family": "hso-gf4-qecc-wave5",
+      "release": "coding-theory-records",
+      "subdir": "releases/241-record-binary-qubit-quantum-gf4-hso-wave5",
+      "commit": "cd2d81f2b1c0cd140ae7f8313133f0cc48754deb",
+      "target": "[[58, 36]]_2 binary stabilizer code from a Hermitian self-orthogonal [58, 11]_4 code",
+      "ours": "[[58, 36, 6]]_2",
+      "points": [
+        "[58, 11]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · Hermitian dual [58, 47, 6]_4 · pure [[58, 36, 6]]_2",
+        "bordered 3-quasi-cyclic, m = 19, 1 border coordinate · file releases/241-record-binary-qubit-quantum-gf4-hso-wave5/codes/gf4_hso_58_36_d6.txt",
+        "also gives [[59, 36, 6]]_2 by lengthening (codetables.de bounds 5..8), one above the listed lower bound; counted in the release's 11 improvements"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[58, 36]]_2 qubit-code bounds 5..8 (last change 10.06.2024)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=58&k=36",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Grassl, codetables.de: [[59, 36]]_2 qubit-code bounds 5..8 (last change 10.06.2024)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=59&k=36",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "M. Girard, arXiv:2611.08744 (2026), raised_entries.csv: none of the 1,873 raised entries is at or dominates this (n, k)",
+          "source": "https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026/blob/1dfc1a45364bfafeb5226227761ee0c335dce39e/comparison/raised_entries.csv",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and below its upper bound 8; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "release read at coding-theory-records commit cd2d81f (= tag v1.20.0): README.md, PRIOR_ART_PROOF.json, .zenodo.json and codes/index.json; the 8 generator-matrix files and codes/index.json matched SHA256SUMS. Independent GF(4) checker (written from the definition, GF(4) = GF(2)[w]/(w^2 + w + 1), sharing no code with the release) run on the 8 matrices one code at a time: n − 2r = k, rank_F4(G) = r, G·conj(G)^T = 0 (Hermitian self-orthogonal), and with t = ⌊(d − 1)/2⌋ all sums of at most t columns of G with nonzero GF(4) coefficients are pairwise distinct (and, for d = 6, no sum of 3 columns equals one of at most 2), so no d − 1 or fewer columns are dependent and d(C^⊥H) ≥ d (15,052 sums of at most t columns for this code); the release's weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d and the code is pure. Zenodo DOI 10.5281/zenodo.25196052 checked (VerifyHash, version 1.20.0, published 2026-12-14, linked to the coding-theory-records v1.20.0 GitHub release); codetables.de q = 4 bounds fetched live on 2026-12-14 for all 11 counted cells (footer last change 10.06.2024), each exactly one below the claimed d; M. Girard's raised_entries.csv (arXiv:2611.08744, 1,873 entries, smallest n = 53, at commit 1dfc1a4) searched: no entry ties or dominates any of the 11 cells. The other literature in the release's prior-art list was not re-read by us. The A_d(C^⊥H) counts in the release were not re-checked, and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25196052",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 8",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=58&k=36"
+      }
+    },
+    {
+      "id": "hso-gf4-n59-k37-d6",
+      "kind": "linear-code",
+      "family": "hso-gf4-qecc-wave5",
+      "release": "coding-theory-records",
+      "subdir": "releases/241-record-binary-qubit-quantum-gf4-hso-wave5",
+      "commit": "cd2d81f2b1c0cd140ae7f8313133f0cc48754deb",
+      "target": "[[59, 37]]_2 binary stabilizer code from a Hermitian self-orthogonal [59, 11]_4 code",
+      "ours": "[[59, 37, 6]]_2",
+      "points": [
+        "[59, 11]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · Hermitian dual [59, 48, 6]_4 · pure [[59, 37, 6]]_2",
+        "bordered 3-quasi-cyclic, m = 19, 2 border coordinates · file releases/241-record-binary-qubit-quantum-gf4-hso-wave5/codes/gf4_hso_59_37_d6.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[59, 37]]_2 qubit-code bounds 5..8 (last change 10.06.2024)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=59&k=37",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "M. Girard, arXiv:2611.08744 (2026), raised_entries.csv: none of the 1,873 raised entries is at or dominates this (n, k)",
+          "source": "https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026/blob/1dfc1a45364bfafeb5226227761ee0c335dce39e/comparison/raised_entries.csv",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and below its upper bound 8; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "release read at coding-theory-records commit cd2d81f (= tag v1.20.0): README.md, PRIOR_ART_PROOF.json, .zenodo.json and codes/index.json; the 8 generator-matrix files and codes/index.json matched SHA256SUMS. Independent GF(4) checker (written from the definition, GF(4) = GF(2)[w]/(w^2 + w + 1), sharing no code with the release) run on the 8 matrices one code at a time: n − 2r = k, rank_F4(G) = r, G·conj(G)^T = 0 (Hermitian self-orthogonal), and with t = ⌊(d − 1)/2⌋ all sums of at most t columns of G with nonzero GF(4) coefficients are pairwise distinct (and, for d = 6, no sum of 3 columns equals one of at most 2), so no d − 1 or fewer columns are dependent and d(C^⊥H) ≥ d (15,577 sums of at most t columns for this code); the release's weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d and the code is pure. Zenodo DOI 10.5281/zenodo.25196052 checked (VerifyHash, version 1.20.0, published 2026-12-14, linked to the coding-theory-records v1.20.0 GitHub release); codetables.de q = 4 bounds fetched live on 2026-12-14 for all 11 counted cells (footer last change 10.06.2024), each exactly one below the claimed d; M. Girard's raised_entries.csv (arXiv:2611.08744, 1,873 entries, smallest n = 53, at commit 1dfc1a4) searched: no entry ties or dominates any of the 11 cells. The other literature in the release's prior-art list was not re-read by us. The A_d(C^⊥H) counts in the release were not re-checked, and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25196052",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 8",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=59&k=37"
+      }
+    },
+    {
+      "id": "hso-gf4-n61-k39-d6",
+      "kind": "linear-code",
+      "family": "hso-gf4-qecc-wave5",
+      "release": "coding-theory-records",
+      "subdir": "releases/241-record-binary-qubit-quantum-gf4-hso-wave5",
+      "commit": "cd2d81f2b1c0cd140ae7f8313133f0cc48754deb",
+      "target": "[[61, 39]]_2 binary stabilizer code from a Hermitian self-orthogonal [61, 11]_4 code",
+      "ours": "[[61, 39, 6]]_2",
+      "points": [
+        "[61, 11]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · Hermitian dual [61, 50, 6]_4 · pure [[61, 39, 6]]_2",
+        "bordered 4-quasi-cyclic, m = 15, 1 border coordinate · file releases/241-record-binary-qubit-quantum-gf4-hso-wave5/codes/gf4_hso_61_39_d6.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[61, 39]]_2 qubit-code bounds 5..7 (last change 10.06.2024)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=61&k=39",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "M. Girard, arXiv:2611.08744 (2026), raised_entries.csv: none of the 1,873 raised entries is at or dominates this (n, k)",
+          "source": "https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026/blob/1dfc1a45364bfafeb5226227761ee0c335dce39e/comparison/raised_entries.csv",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the codetables.de lower bound 5 and below its upper bound 7; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "release read at coding-theory-records commit cd2d81f (= tag v1.20.0): README.md, PRIOR_ART_PROOF.json, .zenodo.json and codes/index.json; the 8 generator-matrix files and codes/index.json matched SHA256SUMS. Independent GF(4) checker (written from the definition, GF(4) = GF(2)[w]/(w^2 + w + 1), sharing no code with the release) run on the 8 matrices one code at a time: n − 2r = k, rank_F4(G) = r, G·conj(G)^T = 0 (Hermitian self-orthogonal), and with t = ⌊(d − 1)/2⌋ all sums of at most t columns of G with nonzero GF(4) coefficients are pairwise distinct (and, for d = 6, no sum of 3 columns equals one of at most 2), so no d − 1 or fewer columns are dependent and d(C^⊥H) ≥ d (16,654 sums of at most t columns for this code); the release's weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d and the code is pure. Zenodo DOI 10.5281/zenodo.25196052 checked (VerifyHash, version 1.20.0, published 2026-12-14, linked to the coding-theory-records v1.20.0 GitHub release); codetables.de q = 4 bounds fetched live on 2026-12-14 for all 11 counted cells (footer last change 10.06.2024), each exactly one below the claimed d; M. Girard's raised_entries.csv (arXiv:2611.08744, 1,873 entries, smallest n = 53, at commit 1dfc1a4) searched: no entry ties or dominates any of the 11 cells. The other literature in the release's prior-art list was not re-read by us. The A_d(C^⊥H) counts in the release were not re-checked, and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25196052",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 7",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=61&k=39"
+      }
+    },
+    {
+      "id": "hso-gf4-n62-k34-d7",
+      "kind": "linear-code",
+      "family": "hso-gf4-qecc-wave5",
+      "release": "coding-theory-records",
+      "subdir": "releases/241-record-binary-qubit-quantum-gf4-hso-wave5",
+      "commit": "cd2d81f2b1c0cd140ae7f8313133f0cc48754deb",
+      "target": "[[62, 34]]_2 binary stabilizer code from a Hermitian self-orthogonal [62, 14]_4 code",
+      "ours": "[[62, 34, 7]]_2",
+      "points": [
+        "[62, 14]_4 Hermitian self-orthogonal (G·conj(G)^T = 0) · Hermitian dual [62, 48, 7]_4 · pure [[62, 34, 7]]_2",
+        "bordered 4-quasi-cyclic, m = 15, 2 border coordinates · file releases/241-record-binary-qubit-quantum-gf4-hso-wave5/codes/gf4_hso_62_34_d7.txt",
+        "its pure-subcode corollary [[62, 33, 7]]_2 ties M. Girard's earlier explicit code and is listed separately, credited to Girard"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[62, 34]]_2 qubit-code bounds 6..10 (last change 10.06.2024)",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=4&n=62&k=34",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "M. Girard, arXiv:2611.08744 (2026), raised_entries.csv: none of the 1,873 raised entries is at or dominates this (n, k)",
+          "source": "https://github.com/MarinAndreGirard/qubit-stabilizer-codes-2026/blob/1dfc1a45364bfafeb5226227761ee0c335dce39e/comparison/raised_entries.csv",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and below its upper bound 10; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "release read at coding-theory-records commit cd2d81f (= tag v1.20.0): README.md, PRIOR_ART_PROOF.json, .zenodo.json and codes/index.json; the 8 generator-matrix files and codes/index.json matched SHA256SUMS. Independent GF(4) checker (written from the definition, GF(4) = GF(2)[w]/(w^2 + w + 1), sharing no code with the release) run on the 8 matrices one code at a time: n − 2r = k, rank_F4(G) = r, G·conj(G)^T = 0 (Hermitian self-orthogonal), and with t = ⌊(d − 1)/2⌋ all sums of at most t columns of G with nonzero GF(4) coefficients are pairwise distinct (and, for d = 6, no sum of 3 columns equals one of at most 2), so no d − 1 or fewer columns are dependent and d(C^⊥H) ≥ d (1,038,346 sums of at most t columns for this code); the release's weight-d witness lies in C^⊥H and not in C, so d(C^⊥H) = d and the code is pure. Zenodo DOI 10.5281/zenodo.25196052 checked (VerifyHash, version 1.20.0, published 2026-12-14, linked to the coding-theory-records v1.20.0 GitHub release); codetables.de q = 4 bounds fetched live on 2026-12-14 for all 11 counted cells (footer last change 10.06.2024), each exactly one below the claimed d; M. Girard's raised_entries.csv (arXiv:2611.08744, 1,873 entries, smallest n = 53, at commit 1dfc1a4) searched: no entry ties or dominates any of the 11 cells. The other literature in the release's prior-art list was not re-read by us. The A_d(C^⊥H) counts in the release were not re-checked, and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25196052",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 10",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=4&n=62&k=34"
+      }
+    },
+    {
       "id": "hso-gf4-n62-k33-d7",
       "kind": "linear-code",
       "family": "hso-gf4-qecc-wave5",
@@ -54574,6 +54956,12 @@
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-14",
+      "kind": "published",
+      "text": "8 binary qubit stabilizer codes from Hermitian self-orthogonal codes over GF(4): [[38, 6, 9]]_2 and [[44, 12, 9]]_2 (codetables.de listed d = 8), [[38, 14, 7]]_2 and [[62, 34, 7]]_2 (d = 6), and [[47, 27, 6]]_2, [[58, 36, 6]]_2, [[59, 37, 6]]_2 and [[61, 39, 6]]_2 (d = 5). Three more cells, [[44, 11, 9]]_2, [[45, 12, 9]]_2 and [[59, 36, 6]]_2, follow by subcode or lengthening. All are pure; we checked every set of up to d − 1 columns of each generator matrix, with a weight-d witness for exactness. The derived [[62, 33, 7]]_2 only ties M. Girard's earlier code and stays credited to Girard.",
+      "link": "/research/#hso-gf4-qecc-wave5"
+    },
     {
       "date": "2026-12-14",
       "kind": "published",
