@@ -10108,10 +10108,16 @@
       ],
       "compared_with": [
         {
-          "text": "Boyar and Peralta (SEA 2010) give a 32-AND inversion in the AES field GF(2^8)/0x11B; through the 0x11D ↔ 0x11B isomorphism our 32-AND point equals that count and is not claimed as an improvement (credited in the release). Their low-depth AES S-box (IFIP SEC 2012) uses 34 AND gates. We did not establish whether a published AES-field inversion reaches AND-depth 4 with 33 or fewer AND gates, so no lead is claimed for the 33-AND, AND-depth-4 point.",
-          "source": "https://www.cs.yale.edu/homes/peralta/CircuitStuff/CMT.html",
+          "text": "Milad Nasr, contributed to the NIST Circuit Complexity Project (usnistgov/Circuits, 2026-09-24), and NIST's derived variants: AES S-box circuits with 28 AND at AND-depth 4 (aes-sbox-a28-ad4-g134-gd20: 134 g · GD 20; also g141-gd16, g153-gd15) and 35 AND at AND-depth 3 (aes-sbox-a35-ad3-g139-gd27: 139 g · GD 27; down to GD 15). GF(2^8)/0x11D inversion is φ^−1 ∘ A^−1(S(φ(x)) + 0x63) with φ the linear field isomorphism to 0x11B (x ↦ β, β = 0x03 a root of x^8 + x^4 + x^3 + x^2 + 1 in GF(2^8)/0x11B) and A the S-box's linear part, so it follows at the same AND count and AND-depth with only XOR changes: 28 AND · AD 4 and 35 AND · AD 3 as pure {AND, XOR}, against our 32 AND (AD 7) and 33 AND (AD 4)",
+          "source": "https://github.com/usnistgov/Circuits/blob/12030e3187853d670158608d986568416b425307/data/slp/aes/README.md",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Boyar and Peralta (SEA 2010, ePrint 2009/191) give a 32-AND AES S-box, listed by NIST at AND-depth 6; their low-depth S-box (IFIP SEC 2012, ePrint 2011/332) uses 34 AND at AND-depth 4. Through the 0x11D ↔ 0x11B isomorphism our 32-AND point equals the SEA 2010 count (credited in the release). Both are superseded by the circuits above.",
+          "source": "https://eprint.iacr.org/2009/191",
           "recounted": false,
-          "checked": "2026-12-12"
+          "checked": "2026-12-14"
         },
         {
           "text": "No published gate-level AND/XOR netlist with AND count and AND-depth for HQC's GF(2^8)/0x11D Reed–Solomon arithmetic found; HQC masking, hardware and MPC work (ePrint 2025/1344, 2026/2509, 2026/946, 2026/764) is not at gate level. Context only.",
@@ -10120,14 +10126,23 @@
           "checked": "2026-12-12"
         }
       ],
-      "standing": "first-published",
-      "holder": "VerifyHash",
-      "note": null,
+      "standing": "other-public",
+      "holder": "Milad Nasr (via the NIST Circuit Complexity Project)",
+      "note": "the record for 0x11D inversion goes to Nasr's AES S-box circuits through the 0x11D ↔ 0x11B isomorphism: 28 AND at AND-depth 4 and 35 AND at AND-depth 3, both fewer AND gates than either VerifyHash point here (see GF(2^8) inversion at AND-depth 4 for the 0x11B row). The earlier comparison that no published AES-field inversion reaches AND-depth 4 with 33 or fewer AND gates was wrong",
       "verified": {
-        "date": "2026-12-12",
-        "how": "independent evaluator run on all 17 gate lists at commit 554fbc8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: GF(2^8)/0x11D multiply, inverse, divide (b = 0 → 0), x^3, x^5 and zero test checked on every input (65,536 or 256 vectors); multiply-accumulate on 65,536 (a, b) pairs with random c; Estrin evaluation c0 + c1·x + c2·x^2 + c3·x^3 on 4,096 random vectors; RM(1, 7) encoder on all 256 messages; each RM(1, 7) decoder on 576 to 1,152 vectors (codewords with 15%, 35% and 45% bit noise per copy, random words, and exact two-codeword ties) against a reference fast Hadamard transform with T[0] −= 64m and smaller-k tie-break; 0 mismatches. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked"
+        "date": "2026-12-14",
+        "how": "independent evaluator run on all 17 gate lists at commit 554fbc8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: GF(2^8)/0x11D multiply, inverse, divide (b = 0 → 0), x^3, x^5 and zero test checked on every input (65,536 or 256 vectors); multiply-accumulate on 65,536 (a, b) pairs with random c; Estrin evaluation c0 + c1·x + c2·x^2 + c3·x^3 on 4,096 random vectors; RM(1, 7) encoder on all 256 messages; each RM(1, 7) decoder on 576 to 1,152 vectors (codewords with 15%, 35% and 45% bit noise per copy, random words, and exact two-codeword ties) against a reference fast Hadamard transform with T[0] −= 64m and smaller-k tie-break; 0 mismatches. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked; on 2026-12-14 the NIST aes README at usnistgov/Circuits commit 12030e3 was re-read and Nasr's 28-AND (AD 4) and 35-AND (AD 3) circuits were checked as 0x11D inverters (see better.how)"
       },
-      "doi": "10.5281/zenodo.25113421"
+      "doi": "10.5281/zenodo.25113421",
+      "better": {
+        "name": "Milad Nasr",
+        "summary": "28 AND · AD 4 AES S-box (NIST variant aes-sbox-a28-ad4-g134-gd20: 134 g · GD 20) and 35 AND · AD 3 (aes-sbox-a35-ad3-g139-gd27: 139 g · GD 27); conjugated by the linear 0x11D ↔ 0x11B isomorphism and the inverse affine map they give GF(2^8)/0x11D inversion (0 → 0) at 28 AND · AD 4 and 35 AND · AD 3 as pure {AND, XOR}, 4 AND fewer than our 32-AND circuit",
+        "where": "NIST Circuit Complexity Project, usnistgov/Circuits, data/slp/aes/aes-sbox (contributed 2026-09-24)",
+        "url": "https://github.com/usnistgov/Circuits/blob/12030e3187853d670158608d986568416b425307/data/slp/aes/README.md",
+        "file": "https://github.com/usnistgov/Circuits/blob/12030e3187853d670158608d986568416b425307/data/slp/aes/aes-sbox/aes-sbox-a28-ad4-g134-gd20-xx106-41.circ.txt",
+        "verified": "2026-12-14",
+        "how": "aes-sbox-a28-ad4-g134-gd20 and aes-sbox-a35-ad3-g139-gd27 fetched from usnistgov/Circuits at commit 12030e3 and evaluated on all 256 inputs against the FIPS 197 S-box (U0/S0 = most significant bit); 134 g · 28 AND · 41 XNOR · AD 4 and 139 g · 35 AND · 38 XNOR · AD 3 recomputed. Each was then rewritten as pure {AND, XOR} (XNOR constants pushed through the AND gates as extra XOR, no extra AND), composed with φ (0x11D → 0x11B, β = 0x03) on the inputs and with the inverse affine map and φ^−1 on the outputs, and matched x^254 in GF(2^8)/0x11D (0 → 0) on all 256 inputs with 28 AND · AD 4 and 35 AND · AD 3 and no constant left on any output"
+      }
     },
     {
       "id": "hqc-gf256-div",
@@ -10143,10 +10158,10 @@
       ],
       "compared_with": [
         {
-          "text": "Boyar and Peralta (SEA 2010) give a 32-AND inversion in the AES field GF(2^8)/0x11B; through the 0x11D ↔ 0x11B isomorphism our 32-AND point equals that count and is not claimed as an improvement (credited in the release). Their low-depth AES S-box (IFIP SEC 2012) uses 34 AND gates. We did not establish whether a published AES-field inversion reaches AND-depth 4 with 33 or fewer AND gates, so no lead is claimed for the 33-AND, AND-depth-4 point.",
-          "source": "https://www.cs.yale.edu/homes/peralta/CircuitStuff/CMT.html",
+          "text": "No published gate-level GF(2^8) division circuit found. Composing Milad Nasr's 28-AND (AND-depth 4) inversion from usnistgov/Circuits (via the 0x11D ↔ 0x11B isomorphism) with a 24-AND multiplier would take 52 AND at AND-depth 5; a composition, not a published circuit. Boyar and Peralta's 32-AND inversion (SEA 2010) is the count our 56-AND point builds on (credited in the release)",
+          "source": "https://github.com/usnistgov/Circuits/blob/12030e3187853d670158608d986568416b425307/data/slp/aes/README.md",
           "recounted": false,
-          "checked": "2026-12-12"
+          "checked": "2026-12-14"
         },
         {
           "text": "No published gate-level AND/XOR netlist with AND count and AND-depth for HQC's GF(2^8)/0x11D Reed–Solomon arithmetic found; HQC masking, hardware and MPC work (ePrint 2025/1344, 2026/2509, 2026/946, 2026/764) is not at gate level. Context only.",
@@ -10157,7 +10172,7 @@
       ],
       "standing": "first-published",
       "holder": "VerifyHash",
-      "note": null,
+      "note": "a composition of published parts (Nasr's 28-AND inversion with a 24-AND multiplier) would need 52 AND, 4 fewer than ours; no such circuit is published, so the row stays first published",
       "verified": {
         "date": "2026-12-12",
         "how": "independent evaluator run on all 17 gate lists at commit 554fbc8 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors: GF(2^8)/0x11D multiply, inverse, divide (b = 0 → 0), x^3, x^5 and zero test checked on every input (65,536 or 256 vectors); multiply-accumulate on 65,536 (a, b) pairs with random c; Estrin evaluation c0 + c1·x + c2·x^2 + c3·x^3 on 4,096 random vectors; RM(1, 7) encoder on all 256 messages; each RM(1, 7) decoder on 576 to 1,152 vectors (codewords with 15%, 35% and 45% bit noise per copy, random words, and exact two-codeword ties) against a reference fast Hadamard transform with T[0] −= 64m and smaller-k tie-break; 0 mismatches. AND/XOR/XNOR counts, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS and Zenodo DOI checked"
@@ -45474,6 +45489,12 @@
       "kind": "listed",
       "text": "NIST P-384 scalar inversion: our 418-step chain was listed at additionchains.com, one step shorter than the previous best (419, Brian Smith).",
       "link": "/research/#p384"
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "lost",
+      "text": "HQC GF(2^8)/0x11D inversion: Milad Nasr's AES S-box circuits in the NIST Circuit Complexity Project (28 AND at AND-depth 4, 35 AND at AND-depth 3, contributed 2026-09-24) carry over to 0x11D inversion through the field isomorphism with XOR-only changes, beating our 32-AND and 33-AND (AND-depth 4) circuits. We checked both on all 256 inputs.",
+      "link": "/research/#hqc"
     }
   ]
 }
