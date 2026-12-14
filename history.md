@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**21 verified release(s) published.**
+**22 verified release(s) published.**
 
+- **[`226` — New Record Quinary Quantum Stabilizer Codes over GF(25) — Wave 3](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.14.0)** · `2026-12-14T06:56:40Z` — DOI [`10.5281/zenodo.25180332`](https://doi.org/10.5281/zenodo.25180332) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/226-record-quinary-quantum-gf25-hso-wave3/SHA256SUMS.ots)
+  - 16 new live codetables.de quinary quantum stabilizer code records (14 explicit GF(25) HSO + 2 single-step corollaries; 4 exact UB closures)
+  - Prior best beaten: The strongest prior results are the live entries in Grassl's codetables.de q=25 (quinary) tables. I fetched two of them: [[39,29,4]]_5 with upper bound 5 (stored generator matrix) and [[32,10,8]]_5 (s… ([codetables.de](https://www.codetables.de/QECC/QECC.php?q=25&n=39&k=29), [codetables.de](https://www.codetables.de/QECC/QECC.php?q=25&n=32&k=10), [arXiv:2210.08716](https://arxiv.org/abs/2210.08716))
 - **[`225` — Pure-{AND, XOR} Masked Boolean Circuits for NIST PQC Round-3 Finalists SDitH, UOV, and MAYO](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.19.0)** · `2026-12-14T06:47:29Z` — DOI [`10.5281/zenodo.25179778`](https://doi.org/10.5281/zenodo.25179778) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/225-pqc-r3-sdith-mayo-uov-masked-circuits/SHA256SUMS.ots)
   - SDitH F_251 inv 60A (-94.2% vs Fermat) & 91A@AD3, inv_nz 61A; UOV GF(256) inv 28A@AD4 (-12.5% vs Boyar-Peralta) & inv_nz 29A@AD4 (-25.6% vs BP+COSIC); MAYO GF(16) inv 5A@AD3 & 6A@AD2, polar forms -25% to -37.5%
   - Prior best beaten: For the headline GF(2^8) inversion: Boyar–Peralta (SEA 2010, ePrint 2009/191), 32 AND gates, still described as the best-known multiplicative-complexity upper bound for the AES S-box/inversion (CHES 2… ([ePrint 2009/191](https://eprint.iacr.org/2009/191), [ePrint 2011/332](https://eprint.iacr.org/2011/332), [ePrint 2016/557](https://eprint.iacr.org/2016/557.pdf))
