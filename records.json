@@ -36451,6 +36451,46 @@
       "doi": "10.5281/zenodo.25095209"
     },
     {
+      "id": "sm4-aria-camellia-clefia-low-and",
+      "kind": "circuit",
+      "family": "sbox",
+      "release": null,
+      "commit": null,
+      "target": "SM4, ARIA S2, ARIA S2^-1, Camellia S1 and CLEFIA S1 S-boxes at 28 AND (AND-depth 4 and 5) and 35 AND (AND-depth 3), zero-NOT {AND, XOR, XNOR}",
+      "ours": null,
+      "points": [],
+      "compared_with": [
+        {
+          "text": "Eugene Volokitin, jeckside/crypto-circuit-records v2.0.0 (2026-12-13; 28-AND and 35-AND circuits first added 2026-12-11 in v1.0.0), A/AD/G/GD: SM4 28/4/134/20, 28/4/139/18, 28/5/130/26, 35/3/143/27; ARIA S2 28/5/129/27, 28/4/134/24, 35/3/140/31, 35/3/157/17; ARIA S2^-1 28/5/131/25, 28/4/132/23, 35/3/142/25, 35/3/162/17; Camellia S1 28/5/128/25, 28/4/132/24, 35/3/143/25, 35/3/156/17; CLEFIA S1 28/5/128/26, 28/4/131/23, 35/3/142/27, 35/3/154/16",
+          "source": "https://github.com/jeckside/crypto-circuit-records",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Milad Nasr, NIST Circuit Complexity Project (usnistgov/Circuits, 2026-09-24): 28-AND (AND-depth 4 and 5) and 35-AND (AND-depth 3) AES S-box and inverse S-box circuits; affine equivalence carries the AND count and AND-depth to every S-box here. ARIA X1 = S1^-1 is the AES inverse S-box: aes-invsbox a28-ad5-g131-gd20, a28-ad4-g135-gd20, a35-ad3-g157-gd15 (among others; counts from the file names)",
+          "source": "https://github.com/usnistgov/Circuits/tree/12030e3187853d670158608d986568416b425307/data/slp/aes/aes-invsbox",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "others-only",
+      "holder": "Eugene Volokitin (jeckside/crypto-circuit-records)",
+      "note": "VerifyHash has published no circuit for this target. An unreleased VerifyHash bundle (28 AND at AND-depth 4 and 5, 35 AND at AND-depth 3 for the same S-boxes) was audited before release: its AND counts tie Volokitin's published circuits, and most of its points are beaten on gates and gate depth, so it is not counted. CLEFIA S0 is not part of this row: no published AND-count circuit was found for it.",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "cloned jeckside/crypto-circuit-records at 9005373c3e3d852253c263c663f3ff757ccac158 (tag v2.0.0 = 4c462fc plus one commit); 21 .slp circuits evaluated on all 256 inputs by an independent evaluator (x0/y0 = most significant bit), every one correct with exactly the A/AD/G/GD in its file name and 0 NOT gates. Reference tables: SM4 checked by a full SM4 implementation against the GB/T 32907 test vector and 50 random OpenSSL encryptions; ARIA S2 checked to be an affine map of x^247 in GF(2^8)/0x11b, S2^-1 its inverse; Camellia S1 (first 32 entries, RFC 3713) and CLEFIA S1 (first 16 entries, RFC 6114) checked against the standards, both permutations with differential uniformity 4"
+      },
+      "better": {
+        "name": "Eugene Volokitin",
+        "summary": "28 AND at AND-depth 4 and 5 and 35 AND at AND-depth 3 for SM4, ARIA S2, ARIA S2^-1, Camellia S1 and CLEFIA S1, zero NOT gates; e.g. SM4 28 AND · AD 4 · 134 g · GD 20, CLEFIA S1 28 AND · AD 5 · 128 g · GD 26, Camellia S1 28 AND · AD 5 · 128 g · GD 25, ARIA S2 35 AND · AD 3 · 140 g · GD 31",
+        "where": "jeckside/crypto-circuit-records v2.0.0 (GitHub, 2026-12-13), circuits/ and v2_xorflux_collab/",
+        "url": "https://github.com/jeckside/crypto-circuit-records",
+        "file": "https://github.com/jeckside/crypto-circuit-records/blob/9005373c3e3d852253c263c663f3ff757ccac158/circuits/sm4-sbox-a28-ad4-g134-gd20.slp",
+        "verified": "2026-12-14",
+        "how": "all 21 listed circuits evaluated exhaustively (256/256 inputs) against independently checked S-box tables; AND count, AND-depth, gate count and gate depth recomputed and equal to the file names"
+      }
+    },
+    {
       "id": "skinny8-ad3",
       "kind": "circuit",
       "family": "sbox",
