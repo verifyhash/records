@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**28 verified release(s) published.**
+**29 verified release(s) published.**
 
+- **[`234` — Explicit 6-General Sets in PG(11, 4), PG(9, 4), and PG(12, 3): Five Improved Distance-7 Classical Linear Codes and Linear Strength-6 Orthogonal Arrays](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.7.0)** · `2026-12-14T08:51:57Z` — DOI [`10.5281/zenodo.25183897`](https://doi.org/10.5281/zenodo.25183897) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes/SHA256SUMS.ots)
+  - 5 new distance-7 linear codes over GF(4) & GF(3): m_5(PG(11,4))>=49 (+3 CT, +14 MinT), m_5(PG(9,4))>=27 (+1), m_5(PG(12,3))>=43 (+1)
+  - Prior best beaten: CodeTables.de (M. Grassl), checked live 2026-12-14: the best known lower bound is d=6 (upper bound 8 or 9) for [47,35]_4, [48,36]_4, [49,37]_4, [27,17]_4 and [43,30]_3. Each comes from a subcode of a … ([codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=4&n=49&k=37), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=4&n=48&k=36), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=4&n=47&k=35))
 - **[`232` — Eight Beyond-Elliptic Almost-QMDS Permanent Optimality Closures (LB == UB) over GF(16), GF(25), and GF(49)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.16.0)** · `2026-12-14T08:03:00Z` — DOI [`10.5281/zenodo.25182227`](https://doi.org/10.5281/zenodo.25182227) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/232-beyond-elliptic-quantum-almost-mds-closures/SHA256SUMS.ots)
   - 8 permanent exact upper-bound closures (4-5 -> 5, LB == UB) strictly beyond the Hasse-Weil elliptic ceiling (q+1)^2: [[27,17,5]]_4, [[41,31,5]]_5, [[48,38,5]]_5, [[49,39,5]]_5, [[65,55,5]]_7, [[66,56,5]]_7, [[72,62,5]]_7, [[74,64,5]]_7
   - Prior best beaten: Grassl, codetables.de (live, footer 'Last change: 10.06.2024'): lower bound d=4 / upper bound d=5 for all checked parameters, e.g. [[27,17,4]]_4 (stored matrix, 2010), [[48,38,4]]_5 (stored matrix, 20… ([codetables.de](https://www.codetables.de/QECC/QECC.php?q=16&n=27&k=17), [codetables.de](https://www.codetables.de/QECC/QECC.php?q=25&n=48&k=38), [codetables.de](https://www.codetables.de/QECC/QECC.php?q=49&n=74&k=64))
