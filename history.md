@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**51 verified release(s) published.**
+**52 verified release(s) published.**
 
+- **[`255` — Pure-{AND, XOR} Masked Boolean Arithmetic & Sampler Circuits for BAT, HuFu, Biscuit, ROLLO, and RQC](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.35.0)** · `2026-12-14T16:31:31Z` — DOI [`10.5281/zenodo.25202462`](https://doi.org/10.5281/zenodo.25202462) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/255-pqc-bat-hufu-biscuit-rollo-rqc-masked-circuits/SHA256SUMS.ots)
+  - 64 pure-{AND,XOR} circuits: ROLLO/RQC GF(2^79/83/97/127) 402/426/510/690 AND (AD=1); HuFu 72b BaseSample 283 AND / AD=8; BAT-257 mul 192 AND; Biscuit GF(256) 0x11d dot8 -27.3% XOR
+  - Prior best beaten: The closest published comparable results are the bilinear-complexity bounds μ2(4)=9 and μ2(8)≤24 (Cenk & Özbudak, J. Complexity 26(2), 2010). The Biscuit GF(16)/GF(256) single multipliers only MATCH t… ([arXiv:1303.7082](https://arxiv.org/pdf/1303.7082), [arXiv:1003.1864](https://arxiv.org/pdf/1003.1864), [ePrint 2018/091](https://eprint.iacr.org/2018/091))
 - **[`256` — Equal circles in a unit circular quadrant: 5 improved Packomania ccq packings (n = 245 to 413)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.19.0)** · `2026-12-14T16:22:43Z` — DOI [`10.5281/zenodo.25202168`](https://doi.org/10.5281/zenodo.25202168) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/256-circles-in-circular-quadrant-5-cells/SHA256SUMS.ots)
   - 5 improved Packomania ccq cells (n=245..413), gains +4.173e-08 to +2.120e-06, exact integer certified at S=10^12
   - Prior best beaten: The strongest published prior result is the Packomania ccq table (E. Specht; N=284 credited to D. W. Cantrell), https://www.packomania.com/ccq/txt/radius.txt. Its values are r(245)=0.02943430122329786… ([packomania.com](https://www.packomania.com/ccq/txt/radius.txt), [packomania.com](https://www.packomania.com/ccq/ccq.html), [packomania.com](https://www.packomania.com/pending-requests.html))
