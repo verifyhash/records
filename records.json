@@ -140,6 +140,15 @@
       "page": null
     },
     {
+      "id": "zk-stark-field-addition-chains",
+      "title": "BLS12-381 Fp / Fp2 / Fr, Goldilocks, KoalaBear and BabyBear exponents",
+      "kind": "chain",
+      "intro": "Exponents from the 24-chain release verifyhash/addition-chains v1.0.0 that had no row here before: the BLS12-381 Legendre exponent (p − 1)/2, the Fp2 hash-to-curve exponent (p^2 − 9)/16, the cube-root exponents (p − 10)/27, (2p + 7)/27 and (2r + 1)/9, the Goldilocks cube-root exponents, and the KoalaBear and BabyBear inverse S-box exponents. The first seven are not listed at additionchains.com and are compared with the chains shipped in gnark-crypto (mmcloughlin/addchain v0.4.0) and zkcrypto/bls12_381 (addchain 0.3.1). The KoalaBear and BabyBear exponents are listed at additionchains.com with chains by Neill Clift that are proven optimal, so those two rows are held by him. The other 15 chains of the release are for exponents that already have a row above (BLS12-381, BLS12-377, BN254, Pasta); there the release improves seven of our own chains, and in every case a chain listed at additionchains.com is as short or shorter. Chain files are JSON lists of [i, j] pairs under releases/203-zk-stark-field-addition-chains/chains/.",
+      "release": "addition-chains",
+      "doi": "10.5281/zenodo.25173360",
+      "page": null
+    },
+    {
       "id": "open",
       "title": "Held by others, no chain from us",
       "kind": "chain",
@@ -1447,242 +1456,342 @@
       "id": "bls12-381-fp-inv",
       "kind": "addition-chain",
       "family": "bls12-381",
-      "release": "bls12-381-addition-chains",
-      "doi": "10.5281/zenodo.25039706",
+      "release": "addition-chains",
+      "doi": "10.5281/zenodo.25173360",
       "field": "Fp",
       "computes": "inversion p − 2",
       "ours": {
-        "length": 440,
-        "S": 378,
-        "M": 62
+        "length": 418,
+        "S": 370,
+        "M": 48
       },
-      "compared_with": "zkcrypto 455 · blst 460",
+      "compared_with": "zkcrypto 455 · blst 460 · Neill Clift with OpenAI Codex 416 = 373S + 43M (listed at additionchains.com, shorter than ours)",
       "source": "additionchains",
       "source_key": "bls12_381_fp_inv_chain.txt",
       "listed": {
-        "name": "VerifyHash",
-        "length": 440,
-        "S": 378,
-        "M": 62,
-        "verified": "2026-12-11",
-        "listed_since": "2026-12-10"
+        "name": "Neill Clift (with OpenAI Codex)",
+        "length": 416,
+        "S": 373,
+        "M": 43,
+        "verified": "2026-12-14",
+        "listed_since": null,
+        "file": "LargeChains/Butterfly/bls12-381-fp-inv-416.txt"
       },
-      "holder": "VerifyHash",
-      "standing": "listed-best",
+      "holder": "Neill Clift (with OpenAI Codex)",
+      "standing": "listed-other",
       "proof": {
-        "repo": "bls12-381-addition-chains",
-        "commit": "e2f82261cdad49974500b80d85f025721d58c73b",
-        "file": "bls12_381_fp_inv_steps.txt",
+        "repo": "addition-chains",
+        "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+        "file": "releases/203-zk-stark-field-addition-chains/chains/bls12_381_fp_inv_p_minus2.json",
         "modulus": "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab",
         "modulus_name": "BLS12-381 Fp prime",
-        "formula": "m-2"
+        "formula": "m-2",
+        "exponent": "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaa9",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
       },
       "previous_best": {
         "length": 455,
         "by": "zkcrypto",
         "src": "https://github.com/zkcrypto/bls12_381"
+      },
+      "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+      "earlier": {
+        "length": 440,
+        "S": 378,
+        "M": 62,
+        "repo": "bls12-381-addition-chains",
+        "commit": "e2f82261cdad49974500b80d85f025721d58c73b",
+        "file": "bls12_381_fp_inv_steps.txt",
+        "note": "our earlier chain, the one in the VerifyHash download at additionchains.com"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls12_381_fp_inv_p_minus2.json at the pinned commit from a[0] = 1: last value equals the exponent, 370 squarings + 48 multiplications = 418 (our earlier chain: 440); Zenodo DOI checked; the chain listed at additionchains.com on 14 Dec 2026 (LargeChains/Butterfly/bls12-381-fp-inv-416.txt, credited to Neill Clift with OpenAI Codex) was downloaded and replayed: 416 = 373S + 43M, 2 shorter than ours, so it remains the best known"
       }
     },
     {
       "id": "bls12-381-fp-invsqrt",
       "kind": "addition-chain",
       "family": "bls12-381",
-      "release": "bls12-381-addition-chains",
-      "doi": "10.5281/zenodo.25039706",
+      "release": "addition-chains",
+      "doi": "10.5281/zenodo.25173360",
       "field": "Fp",
       "computes": "inverse square root (p − 3)/4",
       "ours": {
-        "length": 437,
-        "S": 375,
-        "M": 62
+        "length": 415,
+        "S": 368,
+        "M": 47
       },
-      "compared_with": "gnark 449 · zkcrypto 453 · blst 457",
+      "compared_with": "gnark 449 · zkcrypto 453 · blst 457 · Neill Clift with OpenAI Codex 415 = 373S + 42M (listed at additionchains.com, same length, listed first, fewer multiplications)",
       "source": "additionchains",
       "source_key": "bls12_381_fp_invsqrt_chain.txt",
       "listed": {
-        "name": "VerifyHash",
-        "length": 437,
-        "S": 375,
-        "M": 62,
-        "verified": "2026-12-11",
-        "listed_since": "2026-12-10"
+        "name": "Neill Clift (with OpenAI Codex)",
+        "length": 415,
+        "S": 373,
+        "M": 42,
+        "verified": "2026-12-14",
+        "listed_since": null,
+        "file": "LargeChains/Butterfly/bls12-381-fp-invsqrt-415.txt"
       },
-      "holder": "VerifyHash",
-      "standing": "listed-best",
+      "holder": "Neill Clift (with OpenAI Codex)",
+      "standing": "listed-other",
       "proof": {
-        "repo": "bls12-381-addition-chains",
-        "commit": "e2f82261cdad49974500b80d85f025721d58c73b",
-        "file": "bls12_381_fp_invsqrt_steps.txt",
+        "repo": "addition-chains",
+        "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+        "file": "releases/203-zk-stark-field-addition-chains/chains/bls12_381_fp_h2c_p_minus3_div4.json",
         "modulus": "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab",
         "modulus_name": "BLS12-381 Fp prime",
-        "formula": "(m-3)/4"
+        "formula": "(m-3)/4",
+        "exponent": "0x680447a8e5ff9a692c6e9ed90d2eb35d91dd2e13ce144afd9cc34a83dac3d8907aaffffac54ffffee7fbfffffffeaaa",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
       },
       "previous_best": {
         "length": 449,
         "by": "gnark",
         "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+      "earlier": {
+        "length": 437,
+        "S": 375,
+        "M": 62,
+        "repo": "bls12-381-addition-chains",
+        "commit": "e2f82261cdad49974500b80d85f025721d58c73b",
+        "file": "bls12_381_fp_invsqrt_steps.txt",
+        "note": "our earlier chain, the one in the VerifyHash download at additionchains.com"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls12_381_fp_h2c_p_minus3_div4.json at the pinned commit from a[0] = 1: last value equals the exponent, 368 squarings + 47 multiplications = 415 (our earlier chain: 437); Zenodo DOI checked; the chain listed at additionchains.com on 14 Dec 2026 (LargeChains/Butterfly/bls12-381-fp-invsqrt-415.txt, credited to Neill Clift with OpenAI Codex) was downloaded and replayed: 415 = 373S + 42M, the same length as ours with fewer multiplications and listed before our release, so it remains the listed entry"
       }
     },
     {
       "id": "bls12-381-fp-sqrt",
       "kind": "addition-chain",
       "family": "bls12-381",
-      "release": "bls12-381-addition-chains",
-      "doi": "10.5281/zenodo.25039706",
+      "release": "addition-chains",
+      "doi": "10.5281/zenodo.25173360",
       "field": "Fp",
       "computes": "square root (p + 1)/4",
       "ours": {
-        "length": 437,
-        "S": 375,
-        "M": 62
+        "length": 416,
+        "S": 368,
+        "M": 48
       },
-      "compared_with": "gnark 449 · zkcrypto 452",
+      "compared_with": "gnark 449 · zkcrypto 452 · Neill Clift with OpenAI Codex 414 = 370S + 44M (listed at additionchains.com, shorter than ours)",
       "source": "additionchains",
       "source_key": "bls12_381_fp_sqrt_chain.txt",
       "listed": {
-        "name": "VerifyHash",
-        "length": 437,
-        "S": 375,
-        "M": 62,
-        "verified": "2026-12-11",
-        "listed_since": "2026-12-10"
+        "name": "Neill Clift (with OpenAI Codex)",
+        "length": 414,
+        "S": 370,
+        "M": 44,
+        "verified": "2026-12-14",
+        "listed_since": null,
+        "file": "LargeChains/Butterfly/bls12-381-fp-sqrt-414.txt"
       },
-      "holder": "VerifyHash",
-      "standing": "listed-best",
+      "holder": "Neill Clift (with OpenAI Codex)",
+      "standing": "listed-other",
       "proof": {
-        "repo": "bls12-381-addition-chains",
-        "commit": "e2f82261cdad49974500b80d85f025721d58c73b",
-        "file": "bls12_381_fp_sqrt_steps.txt",
+        "repo": "addition-chains",
+        "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+        "file": "releases/203-zk-stark-field-addition-chains/chains/bls12_381_fp_sqrt_p_plus1_div4.json",
         "modulus": "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab",
         "modulus_name": "BLS12-381 Fp prime",
-        "formula": "(m+1)/4"
+        "formula": "(m+1)/4",
+        "exponent": "0x680447a8e5ff9a692c6e9ed90d2eb35d91dd2e13ce144afd9cc34a83dac3d8907aaffffac54ffffee7fbfffffffeaab",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
       },
       "previous_best": {
         "length": 449,
         "by": "gnark",
         "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+      "earlier": {
+        "length": 437,
+        "S": 375,
+        "M": 62,
+        "repo": "bls12-381-addition-chains",
+        "commit": "e2f82261cdad49974500b80d85f025721d58c73b",
+        "file": "bls12_381_fp_sqrt_steps.txt",
+        "note": "our earlier chain, the one in the VerifyHash download at additionchains.com"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls12_381_fp_sqrt_p_plus1_div4.json at the pinned commit from a[0] = 1: last value equals the exponent, 368 squarings + 48 multiplications = 416 (our earlier chain: 437); Zenodo DOI checked; the chain listed at additionchains.com on 14 Dec 2026 (LargeChains/Butterfly/bls12-381-fp-sqrt-414.txt, credited to Neill Clift with OpenAI Codex) was downloaded and replayed: 414 = 370S + 44M, 2 shorter than ours, so it remains the best known"
       }
     },
     {
       "id": "bls12-381-fr-inv",
       "kind": "addition-chain",
       "family": "bls12-381",
-      "release": "bls12-381-addition-chains",
-      "doi": "10.5281/zenodo.25039706",
+      "release": "addition-chains",
+      "doi": "10.5281/zenodo.25173360",
       "field": "Fr",
       "computes": "inversion r − 2",
       "ours": {
-        "length": 292,
-        "S": 253,
-        "M": 39
+        "length": 277,
+        "S": 250,
+        "M": 27
       },
-      "compared_with": "zkcrypto 300",
+      "compared_with": "zkcrypto 300 · Neill Clift with OpenAI Codex 277 = 252S + 25M (listed at additionchains.com, same length, listed first, fewer multiplications)",
       "source": "additionchains",
       "source_key": "bls12_381_fr_inv_chain.txt",
       "listed": {
-        "name": "Neill Clift (Crouton)",
-        "length": 281,
-        "S": 251,
-        "M": 30,
-        "verified": "2026-12-11",
-        "listed_since": "2026-12-10",
-        "file": "LargeChains/ParameterChains/bls12-381-fr-inv-281.txt"
+        "name": "Neill Clift (with OpenAI Codex)",
+        "length": 277,
+        "S": 252,
+        "M": 25,
+        "verified": "2026-12-14",
+        "listed_since": null,
+        "file": "LargeChains/Sequences/bls12-381-fr-inverse-277.txt"
       },
-      "holder": "Neill Clift (Crouton)",
+      "holder": "Neill Clift (with OpenAI Codex)",
       "standing": "listed-other",
       "proof": {
-        "repo": "bls12-381-addition-chains",
-        "commit": "e2f82261cdad49974500b80d85f025721d58c73b",
-        "file": "bls12_381_fr_inv_steps.txt",
+        "repo": "addition-chains",
+        "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+        "file": "releases/203-zk-stark-field-addition-chains/chains/bls12_381_fr_inv_r_minus2.json",
         "modulus": "0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001",
         "modulus_name": "BLS12-381 Fr prime",
-        "formula": "m-2"
+        "formula": "m-2",
+        "exponent": "0x73eda753299d7d483339d80809a1d80553bda402fffe5bfefffffffeffffffff",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
       },
       "previous_best": {
         "length": 300,
         "by": "zkcrypto",
         "src": "https://github.com/zkcrypto/bls12_381"
+      },
+      "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+      "earlier": {
+        "length": 292,
+        "S": 253,
+        "M": 39,
+        "repo": "bls12-381-addition-chains",
+        "commit": "e2f82261cdad49974500b80d85f025721d58c73b",
+        "file": "bls12_381_fr_inv_steps.txt",
+        "note": "our earlier chain, the one in the VerifyHash download at additionchains.com"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls12_381_fr_inv_r_minus2.json at the pinned commit from a[0] = 1: last value equals the exponent, 250 squarings + 27 multiplications = 277 (our earlier chain: 292); Zenodo DOI checked; the chain listed at additionchains.com on 14 Dec 2026 (LargeChains/Sequences/bls12-381-fr-inverse-277.txt, credited to Neill Clift with OpenAI Codex) was downloaded and replayed: 277 = 252S + 25M, the same length as ours with fewer multiplications and listed before our release, so it remains the listed entry"
       }
     },
     {
       "id": "bls12-381-fr-sqrt",
       "kind": "addition-chain",
       "family": "bls12-381",
-      "release": "bls12-381-addition-chains",
-      "doi": "10.5281/zenodo.25039706",
+      "release": "addition-chains",
+      "doi": "10.5281/zenodo.25173360",
       "field": "Fr",
       "computes": "square-root helper (t − 1)/2",
       "ours": {
-        "length": 255,
-        "S": 220,
-        "M": 35
+        "length": 250,
+        "S": 218,
+        "M": 32
       },
-      "compared_with": "zkcrypto 263 · gnark 264",
+      "compared_with": "zkcrypto 263 · gnark 264 · Neill Clift with OpenAI Codex 243 = 219S + 24M (listed at additionchains.com, shorter than ours)",
       "source": "additionchains",
       "source_key": "bls12_381_fr_sqrt_chain.txt",
       "listed": {
-        "name": "VerifyHash",
-        "length": 255,
-        "S": 220,
-        "M": 35,
-        "verified": "2026-12-11",
-        "listed_since": "2026-12-10"
+        "name": "Neill Clift (with OpenAI Codex)",
+        "length": 243,
+        "S": 219,
+        "M": 24,
+        "verified": "2026-12-14",
+        "listed_since": null,
+        "file": "LargeChains/Sequences/bls12-381-fr-helper-243.txt"
       },
-      "holder": "VerifyHash",
-      "standing": "listed-best",
+      "holder": "Neill Clift (with OpenAI Codex)",
+      "standing": "listed-other",
       "proof": {
-        "repo": "bls12-381-addition-chains",
-        "commit": "e2f82261cdad49974500b80d85f025721d58c73b",
-        "file": "bls12_381_fr_sqrt_steps.txt",
+        "repo": "addition-chains",
+        "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+        "file": "releases/203-zk-stark-field-addition-chains/chains/bls12_381_fr_sqrt_t_minus1_div2.json",
         "modulus": "0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001",
         "modulus_name": "BLS12-381 Fr prime",
-        "formula": "t"
+        "formula": "t",
+        "exponent": "0x39f6d3a994cebea4199cec0404d0ec02a9ded2017fff2dff7fffffff",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
       },
       "previous_best": {
         "length": 263,
         "by": "zkcrypto",
         "src": "https://github.com/zkcrypto/bls12_381"
+      },
+      "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+      "earlier": {
+        "length": 255,
+        "S": 220,
+        "M": 35,
+        "repo": "bls12-381-addition-chains",
+        "commit": "e2f82261cdad49974500b80d85f025721d58c73b",
+        "file": "bls12_381_fr_sqrt_steps.txt",
+        "note": "our earlier chain, the one in the VerifyHash download at additionchains.com"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls12_381_fr_sqrt_t_minus1_div2.json at the pinned commit from a[0] = 1: last value equals the exponent, 218 squarings + 32 multiplications = 250 (our earlier chain: 255); Zenodo DOI checked; the chain listed at additionchains.com on 14 Dec 2026 (LargeChains/Sequences/bls12-381-fr-helper-243.txt, credited to Neill Clift with OpenAI Codex) was downloaded and replayed: 243 = 219S + 24M, 7 shorter than ours, so it remains the best known"
       }
     },
     {
       "id": "bls12-377-fp-sqrt",
       "kind": "addition-chain",
       "family": "bls12-377",
-      "release": "bls12-377-addition-chains",
-      "doi": "10.5281/zenodo.25050178",
+      "release": "addition-chains",
+      "doi": "10.5281/zenodo.25173360",
       "field": "Fp",
       "computes": "square-root helper (t − 1)/2",
       "ours": {
-        "length": 377,
-        "S": 328,
-        "M": 49
+        "length": 359,
+        "S": 327,
+        "M": 32
       },
-      "compared_with": "gnark 386",
+      "compared_with": "gnark 386 · Neill Clift with OpenAI Codex 358 = 328S + 30M (listed at additionchains.com, shorter than ours)",
       "source": "additionchains",
       "source_key": "bls12_377_fp_sqrt_chain.txt",
       "listed": {
-        "name": "Neill Clift (Crouton)",
-        "length": 359,
-        "S": 329,
+        "name": "Neill Clift (with OpenAI Codex)",
+        "length": 358,
+        "S": 328,
         "M": 30,
-        "verified": "2026-12-11",
-        "listed_since": "2026-12-10",
-        "file": "LargeChains/ParameterChains/bls12-377-fp-sqrt-359.txt"
+        "verified": "2026-12-14",
+        "listed_since": null,
+        "file": "LargeChains/Sequences/bls12-377-fp-sqrt-358.txt"
       },
-      "holder": "Neill Clift (Crouton)",
+      "holder": "Neill Clift (with OpenAI Codex)",
       "standing": "listed-other",
       "proof": {
-        "repo": "bls12-377-addition-chains",
-        "commit": "3ee096d8f2d02433340d5badefb0e278d1830891",
-        "file": "bls12_377_fp_sqrt_steps.txt",
+        "repo": "addition-chains",
+        "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+        "file": "releases/203-zk-stark-field-addition-chains/chains/bls12_377_fp_sqrt_t_minus1_div2.json",
         "modulus": "0x1ae3a4617c510eac63b05c06ca1493b1a22d9f300f5138f1ef3622fba094800170b5d44300000008508c00000000001",
         "modulus_name": "BLS12-377 Fp prime",
-        "formula": "t"
+        "formula": "t",
+        "exponent": "0x35c748c2f8a21d58c760b80d94292763445b3e601ea271e3de6c45f741290002e16ba88600000010a11",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
       },
       "previous_best": {
         "length": 386,
         "by": "gnark",
         "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+      "earlier": {
+        "length": 377,
+        "S": 328,
+        "M": 49,
+        "repo": "bls12-377-addition-chains",
+        "commit": "3ee096d8f2d02433340d5badefb0e278d1830891",
+        "file": "bls12_377_fp_sqrt_steps.txt",
+        "note": "our earlier chain, the one in the VerifyHash download at additionchains.com"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls12_377_fp_sqrt_t_minus1_div2.json at the pinned commit from a[0] = 1: last value equals the exponent, 327 squarings + 32 multiplications = 359 (our earlier chain: 377); Zenodo DOI checked; the chain listed at additionchains.com on 14 Dec 2026 (LargeChains/Sequences/bls12-377-fp-sqrt-358.txt, credited to Neill Clift with OpenAI Codex) was downloaded and replayed: 358 = 328S + 30M, 1 shorter than ours, so it remains the best known"
       }
     },
     {
@@ -1702,15 +1811,15 @@
       "source": "additionchains",
       "source_key": "bls12_377_fp_cbrt1_chain.txt",
       "listed": {
-        "name": "Neill Clift (Crouton)",
-        "length": 412,
-        "S": 370,
-        "M": 42,
-        "verified": "2026-12-11",
-        "listed_since": "2026-12-10",
-        "file": "LargeChains/ParameterChains/bls12-377-fp-cbrt1-412.txt"
+        "name": "Neill Clift (with OpenAI Codex)",
+        "length": 407,
+        "S": 369,
+        "M": 38,
+        "verified": "2026-12-14",
+        "listed_since": null,
+        "file": "LargeChains/Butterfly/bls12-377-fp-cbrt1-407-369S.txt"
       },
-      "holder": "Neill Clift (Crouton)",
+      "holder": "Neill Clift (with OpenAI Codex)",
       "standing": "listed-other",
       "proof": {
         "repo": "bls12-377-addition-chains",
@@ -1724,6 +1833,10 @@
         "length": 443,
         "by": "gnark",
         "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "the chain listed at additionchains.com on 14 Dec 2026 (LargeChains/Butterfly/bls12-377-fp-cbrt1-407-369S.txt, credited to Neill Clift with OpenAI Codex) was downloaded and replayed: last value equals the exponent, 407 = 369S + 38M, 21 shorter than ours (428); the 437-step chain for this exponent in verifyhash/addition-chains v1.0.0 is longer than both and is not recorded here"
       }
     },
     {
@@ -1743,15 +1856,15 @@
       "source": "additionchains",
       "source_key": "bls12_377_fp_cbrt2_chain.txt",
       "listed": {
-        "name": "Neill Clift (Crouton)",
-        "length": 412,
-        "S": 370,
-        "M": 42,
-        "verified": "2026-12-11",
-        "listed_since": "2026-12-10",
-        "file": "LargeChains/ParameterChains/bls12-377-fp-cbrt2-412.txt"
+        "name": "Neill Clift (with OpenAI Codex)",
+        "length": 407,
+        "S": 369,
+        "M": 38,
+        "verified": "2026-12-14",
+        "listed_since": null,
+        "file": "LargeChains/Sequences/bls12-377-fp-cbrt2-407.txt"
       },
-      "holder": "Neill Clift (Crouton)",
+      "holder": "Neill Clift (with OpenAI Codex)",
       "standing": "listed-other",
       "proof": {
         "repo": "bls12-377-addition-chains",
@@ -1765,6 +1878,10 @@
         "length": 443,
         "by": "gnark",
         "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "the chain listed at additionchains.com on 14 Dec 2026 (LargeChains/Sequences/bls12-377-fp-cbrt2-407.txt, credited to Neill Clift with OpenAI Codex) was downloaded and replayed: last value equals the exponent, 407 = 369S + 38M, 21 shorter than ours (428); the 435-step chain for this exponent in verifyhash/addition-chains v1.0.0 is longer than both and is not recorded here"
       }
     },
     {
@@ -1812,41 +1929,57 @@
       "id": "bls12-377-fr-sqrt",
       "kind": "addition-chain",
       "family": "bls12-377",
-      "release": "bls12-377-addition-chains",
-      "doi": "10.5281/zenodo.25050178",
+      "release": "addition-chains",
+      "doi": "10.5281/zenodo.25173360",
       "field": "Fr",
       "computes": "square-root helper (t − 1)/2",
       "ours": {
-        "length": 234,
-        "S": 203,
-        "M": 31
+        "length": 225,
+        "S": 202,
+        "M": 23
       },
-      "compared_with": "gnark 242",
+      "compared_with": "gnark 242 · Neill Clift with OpenAI Codex 223 = 203S + 20M (listed at additionchains.com, shorter than ours)",
       "source": "additionchains",
       "source_key": "bls12_377_fr_sqrt_chain.txt",
       "listed": {
-        "name": "Neill Clift (Crouton)",
-        "length": 224,
-        "S": 204,
+        "name": "Neill Clift (with OpenAI Codex)",
+        "length": 223,
+        "S": 203,
         "M": 20,
-        "verified": "2026-12-11",
-        "listed_since": "2026-12-10",
-        "file": "LargeChains/ParameterChains/bls12-377-fr-sqrt-224.txt"
+        "verified": "2026-12-14",
+        "listed_since": null,
+        "file": "LargeChains/Sequences/bls12-377-fr-sqrt-223.txt"
       },
-      "holder": "Neill Clift (Crouton)",
+      "holder": "Neill Clift (with OpenAI Codex)",
       "standing": "listed-other",
       "proof": {
-        "repo": "bls12-377-addition-chains",
-        "commit": "3ee096d8f2d02433340d5badefb0e278d1830891",
-        "file": "bls12_377_fr_sqrt_steps.txt",
+        "repo": "addition-chains",
+        "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+        "file": "releases/203-zk-stark-field-addition-chains/chains/bls12_377_fr_sqrt_t_minus1_div2.json",
         "modulus": "0x12ab655e9a2ca55660b44d1e5c37b00159aa76fed00000010a11800000000001",
         "modulus_name": "BLS12-377 Fr prime",
-        "formula": "t"
+        "formula": "t",
+        "exponent": "0x12ab655e9a2ca55660b44d1e5c37b00159aa76fed00000010a11",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
       },
       "previous_best": {
         "length": 242,
         "by": "gnark",
         "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+      "earlier": {
+        "length": 234,
+        "S": 203,
+        "M": 31,
+        "repo": "bls12-377-addition-chains",
+        "commit": "3ee096d8f2d02433340d5badefb0e278d1830891",
+        "file": "bls12_377_fr_sqrt_steps.txt",
+        "note": "our earlier chain, the one in the VerifyHash download at additionchains.com"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls12_377_fr_sqrt_t_minus1_div2.json at the pinned commit from a[0] = 1: last value equals the exponent, 202 squarings + 23 multiplications = 225 (our earlier chain: 234); Zenodo DOI checked; the chain listed at additionchains.com on 14 Dec 2026 (LargeChains/Sequences/bls12-377-fr-sqrt-223.txt, credited to Neill Clift with OpenAI Codex) was downloaded and replayed: 223 = 203S + 20M, 2 shorter than ours, so it remains the best known"
       }
     },
     {
@@ -1866,15 +1999,15 @@
       "source": "additionchains",
       "source_key": "bls12_377_fr_cbrt_chain.txt",
       "listed": {
-        "name": "Neill Clift (Crouton)",
-        "length": 278,
-        "S": 246,
-        "M": 32,
-        "verified": "2026-12-11",
-        "listed_since": "2026-12-10",
-        "file": "LargeChains/ParameterChains/bls12-377-fr-cbrt-278.txt"
+        "name": "Neill Clift (with OpenAI Codex)",
+        "length": 273,
+        "S": 245,
+        "M": 28,
+        "verified": "2026-12-14",
+        "listed_since": null,
+        "file": "LargeChains/Butterfly/bls12-377-fr-cbrt-273-245S.txt"
       },
-      "holder": "Neill Clift (Crouton)",
+      "holder": "Neill Clift (with OpenAI Codex)",
       "standing": "listed-other",
       "proof": {
         "repo": "bls12-377-addition-chains",
@@ -1888,6 +2021,10 @@
         "length": 291,
         "by": "gnark",
         "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "the chain listed at additionchains.com on 14 Dec 2026 (LargeChains/Butterfly/bls12-377-fr-cbrt-273-245S.txt, credited to Neill Clift with OpenAI Codex) was downloaded and replayed: last value equals the exponent, 273 = 245S + 28M, 12 shorter than ours (285); the 288-step chain for this exponent in verifyhash/addition-chains v1.0.0 is longer than both and is not recorded here"
       }
     },
     {
@@ -1948,15 +2085,16 @@
       "source": "additionchains",
       "source_key": "bn254_fp_sqrt_chain.txt",
       "listed": {
-        "name": "VerifyHash",
-        "length": 291,
-        "S": 250,
+        "name": "Neill Clift (with OpenAI Codex)",
+        "length": 289,
+        "S": 248,
         "M": 41,
-        "verified": "2026-12-11",
-        "listed_since": "2026-12-10"
+        "verified": "2026-12-14",
+        "listed_since": null,
+        "file": "LargeChains/Butterfly/bn254-fp-sqrt-289.txt"
       },
-      "holder": "VerifyHash",
-      "standing": "listed-best",
+      "holder": "Neill Clift (with OpenAI Codex)",
+      "standing": "listed-other",
       "proof": {
         "repo": "bn254-addition-chains",
         "commit": "5c44dd6b90e676f9e63b42f9b7cab2b10da650e7",
@@ -1969,6 +2107,10 @@
         "length": 300,
         "by": "gnark",
         "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "the chain listed at additionchains.com on 14 Dec 2026 (LargeChains/Butterfly/bn254-fp-sqrt-289.txt, credited to Neill Clift with OpenAI Codex) was downloaded and replayed: last value equals the exponent, 289 = 248S + 41M, 2 shorter than ours (291); the 296-step chain for this exponent in verifyhash/addition-chains v1.0.0 is longer than both and is not recorded here"
       }
     },
     {
@@ -1988,15 +2130,16 @@
       "source": "additionchains",
       "source_key": "bn254_fp_invsqrt_chain.txt",
       "listed": {
-        "name": "VerifyHash",
-        "length": 291,
-        "S": 250,
+        "name": "Neill Clift (with OpenAI Codex)",
+        "length": 289,
+        "S": 248,
         "M": 41,
-        "verified": "2026-12-11",
-        "listed_since": "2026-12-10"
+        "verified": "2026-12-14",
+        "listed_since": null,
+        "file": "LargeChains/Butterfly/bn254-fp-invsqrt-289.txt"
       },
-      "holder": "VerifyHash",
-      "standing": "listed-best",
+      "holder": "Neill Clift (with OpenAI Codex)",
+      "standing": "listed-other",
       "proof": {
         "repo": "bn254-addition-chains",
         "commit": "5c44dd6b90e676f9e63b42f9b7cab2b10da650e7",
@@ -2009,6 +2152,10 @@
         "length": 301,
         "by": "gnark",
         "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "the chain listed at additionchains.com on 14 Dec 2026 (LargeChains/Butterfly/bn254-fp-invsqrt-289.txt, credited to Neill Clift with OpenAI Codex) was downloaded and replayed: last value equals the exponent, 289 = 248S + 41M, 2 shorter than ours (291); the 296-step chain for this exponent in verifyhash/addition-chains v1.0.0 is longer than both and is not recorded here"
       }
     },
     {
@@ -2068,15 +2215,16 @@
       "source": "additionchains",
       "source_key": "bn254_fr_sqrt_chain.txt",
       "listed": {
-        "name": "VerifyHash",
-        "length": 260,
-        "S": 221,
-        "M": 39,
-        "verified": "2026-12-11",
-        "listed_since": "2026-12-10"
+        "name": "Neill Clift (with OpenAI Codex)",
+        "length": 257,
+        "S": 219,
+        "M": 38,
+        "verified": "2026-12-14",
+        "listed_since": null,
+        "file": "LargeChains/Butterfly/bn254-fr-sqrt-257.txt"
       },
-      "holder": "VerifyHash",
-      "standing": "listed-best",
+      "holder": "Neill Clift (with OpenAI Codex)",
+      "standing": "listed-other",
       "proof": {
         "repo": "bn254-addition-chains",
         "commit": "5c44dd6b90e676f9e63b42f9b7cab2b10da650e7",
@@ -2089,6 +2237,10 @@
         "length": 270,
         "by": "gnark",
         "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "the chain listed at additionchains.com on 14 Dec 2026 (LargeChains/Butterfly/bn254-fr-sqrt-257.txt, credited to Neill Clift with OpenAI Codex) was downloaded and replayed: last value equals the exponent, 257 = 219S + 38M, 3 shorter than ours (260); the 263-step chain for this exponent in verifyhash/addition-chains v1.0.0 is longer than both and is not recorded here"
       }
     },
     {
@@ -29148,6 +29300,491 @@
       }
     },
     {
+      "id": "bls12-381-fp-pm1o2-417",
+      "kind": "addition-chain",
+      "family": "zk-stark-field-addition-chains",
+      "release": "addition-chains",
+      "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+      "doi": "10.5281/zenodo.25173360",
+      "field": "BLS12-381 Fp / Fp2",
+      "computes": "Legendre exponent (p − 1)/2",
+      "ours": {
+        "length": 417,
+        "S": 369,
+        "M": 48
+      },
+      "compared_with": "zkcrypto 454 = 381S + 73M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+        "file": "releases/203-zk-stark-field-addition-chains/chains/bls12_381_fp2_legendre_p_minus1_div2.json",
+        "modulus": "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab",
+        "modulus_name": "BLS12-381 Fp prime",
+        "formula": "(m-1)/2",
+        "exponent": "0xd0088f51cbff34d258dd3db21a5d66bb23ba5c279c2895fb39869507b587b120f55ffff58a9ffffdcff7fffffffd555",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 454,
+        "by": "zkcrypto/bls12_381 (addchain 0.3.1)",
+        "S": 381,
+        "M": 73,
+        "src": "https://github.com/zkcrypto/bls12_381"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 454,
+        "after": 417,
+        "by": "zkcrypto/bls12_381 (addchain 0.3.1)",
+        "note": "pow_by_p_minus1_over2 in src/chains/fp2.rs = 381S + 73M",
+        "src": "https://github.com/zkcrypto/bls12_381"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls12_381_fp2_legendre_p_minus1_div2.json at the pinned commit from a[0] = 1: last value equals the exponent, 369 squarings + 48 multiplications = 417; Zenodo DOI checked; additionchains.com (LargeChains.html and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the zkcrypto/bls12_381 baseline is the count stated in the doc comment of pow_by_p_minus1_over2 in src/chains/fp2.rs at commit 24f6b89ce9060303f0986ab0f22db423104927cf (381 squarings + 73 multiplications = 454, not recounted)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs zkcrypto/bls12_381 (addchain 0.3.1), not on additionchains.com)",
+        "length": 417,
+        "S": 369,
+        "M": 48,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BLS12-381 Fp / Fp2 Legendre exponent (p − 1)/2"
+    },
+    {
+      "id": "bls12-381-fp2-p2m9o16-832",
+      "kind": "addition-chain",
+      "family": "zk-stark-field-addition-chains",
+      "release": "addition-chains",
+      "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+      "doi": "10.5281/zenodo.25173360",
+      "field": "BLS12-381 Fp2",
+      "computes": "(p^2 − 9)/16 (hash-to-curve G2 square root)",
+      "ours": {
+        "length": 832,
+        "S": 736,
+        "M": 96
+      },
+      "compared_with": "zkcrypto 891 = 754S + 137M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+        "file": "releases/203-zk-stark-field-addition-chains/chains/bls12_381_fp2_h2c_p2_minus9_div16.json",
+        "modulus": "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab",
+        "modulus_name": "BLS12-381 Fp prime",
+        "formula": "(m^2-9)/16",
+        "exponent": "0x2a437a4b8c35fc74bd278eaa22f25e9e2dc90e50e7046b466e59e49349e8bd050a62cfd16ddca6ef53149330978ef011d68619c86185c7b292e85a87091a04966bf91ed3e71b743162c338362113cfd7ced6b1d76382eab26aa00001c718e3",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 891,
+        "by": "zkcrypto/bls12_381 (addchain 0.3.1)",
+        "S": 754,
+        "M": 137,
+        "src": "https://github.com/zkcrypto/bls12_381"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 891,
+        "after": 832,
+        "by": "zkcrypto/bls12_381 (addchain 0.3.1)",
+        "note": "pow_by_p_squared_minus9_over16 in src/chains/fp2.rs = 754S + 137M",
+        "src": "https://github.com/zkcrypto/bls12_381"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls12_381_fp2_h2c_p2_minus9_div16.json at the pinned commit from a[0] = 1: last value equals the exponent, 736 squarings + 96 multiplications = 832; Zenodo DOI checked; additionchains.com (LargeChains.html and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the zkcrypto/bls12_381 baseline is the count stated in the doc comment of pow_by_p_squared_minus9_over16 in src/chains/fp2.rs at commit 24f6b89ce9060303f0986ab0f22db423104927cf (754 squarings + 137 multiplications = 891, not recounted)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs zkcrypto/bls12_381 (addchain 0.3.1), not on additionchains.com)",
+        "length": 832,
+        "S": 736,
+        "M": 96,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BLS12-381 Fp2 (p^2 − 9)/16 (hash-to-curve G2 square root)"
+    },
+    {
+      "id": "bls12-381-fp-cbrt-pm10o27-421",
+      "kind": "addition-chain",
+      "family": "zk-stark-field-addition-chains",
+      "release": "addition-chains",
+      "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+      "doi": "10.5281/zenodo.25173360",
+      "field": "BLS12-381 Fp",
+      "computes": "cube-root helper (p − 10)/27",
+      "ours": {
+        "length": 421,
+        "S": 370,
+        "M": 51
+      },
+      "compared_with": "gnark 449 = 371S + 78M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+        "file": "releases/203-zk-stark-field-addition-chains/chains/bls12_381_fp_cbrt_p_minus10_div27.json",
+        "modulus": "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab",
+        "modulus_name": "BLS12-381 Fp prime",
+        "formula": "(m-10)/27",
+        "exponent": "0xf68ee2bfc25ddfc9e4946f0bf95240ddcb8789aa34560716c8eb5b4b81d03a3a065ed08b4ef684bb0971c71c71c3f3",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 449,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 371,
+        "M": 78,
+        "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 449,
+        "after": 421,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "ExpByCbrtHelperQMinus10Div27 = 371S + 78M",
+        "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls12_381_fp_cbrt_p_minus10_div27.json at the pinned commit from a[0] = 1: last value equals the exponent, 370 squarings + 51 multiplications = 421; Zenodo DOI checked; additionchains.com (LargeChains.html and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the generated \"Operations: 371 squares 78 multiplies\" comment of ExpByCbrtHelperQMinus10Div27 in ecc/bls12-381/fp/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 (449, not recounted)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 421,
+        "S": 370,
+        "M": 51,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BLS12-381 Fp cube-root helper (p − 10)/27"
+    },
+    {
+      "id": "bls12-381-fp-cbrt-2pp7o27-423",
+      "kind": "addition-chain",
+      "family": "zk-stark-field-addition-chains",
+      "release": "addition-chains",
+      "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+      "doi": "10.5281/zenodo.25173360",
+      "field": "BLS12-381 Fp",
+      "computes": "cube root (2p + 7)/27",
+      "ours": {
+        "length": 423,
+        "S": 371,
+        "M": 52
+      },
+      "compared_with": "gnark 450 = 372S + 78M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+        "file": "releases/203-zk-stark-field-addition-chains/chains/bls12_381_fp_cbrt_2p_plus7_div27.json",
+        "modulus": "0x1a0111ea397fe69a4b1ba7b6434bacd764774b84f38512bf6730d2a0f6b0f6241eabfffeb153ffffb9feffffffffaaab",
+        "modulus_name": "BLS12-381 Fp prime",
+        "formula": "(2m+7)/27",
+        "exponent": "0x1ed1dc57f84bbbf93c928de17f2a481bb970f135468ac0e2d91d6b69703a074740cbda1169ded097612e38e38e387e7",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 450,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 372,
+        "M": 78,
+        "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 450,
+        "after": 423,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "ExpByCbrt2QPlus7Div27 = 372S + 78M",
+        "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls12_381_fp_cbrt_2p_plus7_div27.json at the pinned commit from a[0] = 1: last value equals the exponent, 371 squarings + 52 multiplications = 423; Zenodo DOI checked; additionchains.com (LargeChains.html and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the generated \"Operations: 372 squares 78 multiplies\" comment of ExpByCbrt2QPlus7Div27 in ecc/bls12-381/fp/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 (450, not recounted)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 423,
+        "S": 371,
+        "M": 52,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BLS12-381 Fp cube root (2p + 7)/27"
+    },
+    {
+      "id": "bls12-381-fr-cbrt-279",
+      "kind": "addition-chain",
+      "family": "zk-stark-field-addition-chains",
+      "release": "addition-chains",
+      "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+      "doi": "10.5281/zenodo.25173360",
+      "field": "BLS12-381 Fr",
+      "computes": "cube root (2r + 1)/9",
+      "ours": {
+        "length": 279,
+        "S": 249,
+        "M": 30
+      },
+      "compared_with": "gnark 301 = 248S + 53M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+        "file": "releases/203-zk-stark-field-addition-chains/chains/bls12_381_fr_cbrt_2r_plus1_div9.json",
+        "modulus": "0x73eda753299d7d483339d80809a1d80553bda402fffe5bfeffffffff00000001",
+        "modulus_name": "BLS12-381 Fr prime (group order)",
+        "formula": "(2m+1)/9",
+        "exponent": "0x19c308bd25b13848eef068e557794c72f62a247271c6bf1c38e38e38aaaaaaab",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 301,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 248,
+        "M": 53,
+        "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 301,
+        "after": 279,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "ExpByCbrt2QPlus1Div9 = 248S + 53M",
+        "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls12_381_fr_cbrt_2r_plus1_div9.json at the pinned commit from a[0] = 1: last value equals the exponent, 249 squarings + 30 multiplications = 279; Zenodo DOI checked; additionchains.com (LargeChains.html and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the generated \"Operations: 248 squares 53 multiplies\" comment of ExpByCbrt2QPlus1Div9 in ecc/bls12-381/fr/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 (301, not recounted)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 279,
+        "S": 249,
+        "M": 30,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BLS12-381 Fr cube root (2r + 1)/9"
+    },
+    {
+      "id": "goldilocks-cbrt-69",
+      "kind": "addition-chain",
+      "family": "zk-stark-field-addition-chains",
+      "release": "addition-chains",
+      "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+      "doi": "10.5281/zenodo.25173360",
+      "field": "Goldilocks (2^64 − 2^32 + 1)",
+      "computes": "cube root (2p + 1)/9",
+      "ours": {
+        "length": 69,
+        "S": 61,
+        "M": 8
+      },
+      "compared_with": "gnark 74 = 56S + 18M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+        "file": "releases/203-zk-stark-field-addition-chains/chains/goldilocks_cbrt_2p_plus1_div9.json",
+        "modulus": "0xffffffff00000001",
+        "modulus_name": "Goldilocks prime 2^64 − 2^32 + 1",
+        "formula": "(2m+1)/9",
+        "exponent": "0x38e38e38aaaaaaab",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 74,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 56,
+        "M": 18,
+        "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 74,
+        "after": 69,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "ExpByCbrt2QPlus1Div9 = 56S + 18M",
+        "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of goldilocks_cbrt_2p_plus1_div9.json at the pinned commit from a[0] = 1: last value equals the exponent, 61 squarings + 8 multiplications = 69; Zenodo DOI checked; additionchains.com (LargeChains.html and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the generated \"Operations: 56 squares 18 multiplies\" comment of ExpByCbrt2QPlus1Div9 in field/goldilocks/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 (74, not recounted)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 69,
+        "S": 61,
+        "M": 8,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "Goldilocks (2^64 − 2^32 + 1) cube root (2p + 1)/9"
+    },
+    {
+      "id": "goldilocks-cbrt-helper-68",
+      "kind": "addition-chain",
+      "family": "zk-stark-field-addition-chains",
+      "release": "addition-chains",
+      "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+      "doi": "10.5281/zenodo.25173360",
+      "field": "Goldilocks (2^64 − 2^32 + 1)",
+      "computes": "cube-root helper (p − 4)/9",
+      "ours": {
+        "length": 68,
+        "S": 60,
+        "M": 8
+      },
+      "compared_with": "gnark 72 = 57S + 15M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+        "file": "releases/203-zk-stark-field-addition-chains/chains/goldilocks_cbrt_p_minus4_div9.json",
+        "modulus": "0xffffffff00000001",
+        "modulus_name": "Goldilocks prime 2^64 − 2^32 + 1",
+        "formula": "(m-4)/9",
+        "exponent": "0x1c71c71c55555555",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 72,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 57,
+        "M": 15,
+        "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 72,
+        "after": 68,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "ExpByCbrtHelperQMinus4Div9 = 57S + 15M",
+        "src": "https://github.com/Consensys/gnark-crypto"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of goldilocks_cbrt_p_minus4_div9.json at the pinned commit from a[0] = 1: last value equals the exponent, 60 squarings + 8 multiplications = 68; Zenodo DOI checked; additionchains.com (LargeChains.html and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the generated \"Operations: 57 squares 15 multiplies\" comment of ExpByCbrtHelperQMinus4Div9 in field/goldilocks/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 (72, not recounted)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 68,
+        "S": 60,
+        "M": 8,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "Goldilocks (2^64 − 2^32 + 1) cube-root helper (p − 4)/9"
+    },
+    {
+      "id": "koalabear-inv3",
+      "kind": "addition-chain",
+      "family": "zk-stark-field-addition-chains",
+      "field": "KoalaBear (127 · 2^24 + 1)",
+      "computes": "x^(1/3) (Poseidon2 inverse S-box)",
+      "ours": {
+        "length": 36,
+        "S": 30,
+        "M": 6
+      },
+      "source": "additionchains",
+      "source_key": "KoalaBear 2130706433",
+      "listed": {
+        "name": "Neill Clift (Crouton)",
+        "length": 36,
+        "S": 30,
+        "M": 6,
+        "verified": "2026-12-14",
+        "listed_since": null,
+        "file": "LargeChains/Sequences/koalabear-root3-36.txt"
+      },
+      "holder": "Neill Clift (Crouton)",
+      "standing": "others-only",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+        "file": "releases/203-zk-stark-field-addition-chains/chains/koalabear_cube_root_x_inv3.json",
+        "modulus": "0x7f000001",
+        "modulus_name": "KoalaBear prime 127 · 2^24 + 1",
+        "formula": "inv3",
+        "exponent": "0x54aaaaab",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "release": "addition-chains",
+      "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+      "doi": "10.5281/zenodo.25173360",
+      "compared_with": "Plonky3 36 = 29S + 7M · gnark 37 = 28S + 9M · Neill Clift 36 = 30S + 6M (listed at additionchains.com as optimal; same length and counts as ours, listed first)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of koalabear_cube_root_x_inv3.json at the pinned commit from a[0] = 1: last value equals 3^-1 mod (p − 1), 30 squarings + 6 multiplications = 36; Neill Clift's 36-step chain (30S + 6M) listed at additionchains.com as optimal was downloaded and replayed; ours has the same length and the same counts and was published later, so he remains the holder; the Plonky3 and gnark-crypto counts are as reported in the release (not recounted)"
+      }
+    },
+    {
+      "id": "babybear-inv7",
+      "kind": "addition-chain",
+      "family": "zk-stark-field-addition-chains",
+      "field": "BabyBear (15 · 2^27 + 1)",
+      "computes": "x^(1/7) (Poseidon2 inverse S-box)",
+      "ours": {
+        "length": 37,
+        "S": 30,
+        "M": 7
+      },
+      "source": "additionchains",
+      "source_key": "BabyBear 2013265921",
+      "listed": {
+        "name": "Neill Clift (Crouton)",
+        "length": 36,
+        "S": 28,
+        "M": 8,
+        "verified": "2026-12-14",
+        "listed_since": null,
+        "file": "LargeChains/Sequences/babybear-root7-36.txt"
+      },
+      "holder": "Neill Clift (Crouton)",
+      "standing": "others-only",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+        "file": "releases/203-zk-stark-field-addition-chains/chains/babybear_7th_root_x_inv7.json",
+        "modulus": "0x78000001",
+        "modulus_name": "BabyBear prime 15 · 2^27 + 1",
+        "formula": "inv7",
+        "exponent": "0x66db6db7",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "release": "addition-chains",
+      "commit": "38757d50037f0d4df07418fa00ece61a7e0e2b56",
+      "doi": "10.5281/zenodo.25173360",
+      "compared_with": "Plonky3 37 = 29S + 8M · Neill Clift 36 = 28S + 8M (listed at additionchains.com as optimal, shorter than ours)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of babybear_7th_root_x_inv7.json at the pinned commit from a[0] = 1: last value equals 7^-1 mod (p − 1), 30 squarings + 7 multiplications = 37; Neill Clift's 36-step chain (28S + 8M) listed at additionchains.com as optimal was downloaded and replayed; it is one step shorter than ours, so he remains the holder; the Plonky3 and gnark-crypto counts are as reported in the release (not recounted)"
+      }
+    },
+    {
       "id": "secp256k1-field-inverse",
       "kind": "addition-chain",
       "family": "open",
@@ -32388,6 +33025,18 @@
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-14",
+      "kind": "published",
+      "text": "Addition chains for BLS12-381, BLS12-377, BN254, Pasta, Goldilocks, KoalaBear and BabyBear (24 chains). Seven are for exponents not listed at additionchains.com and are shorter than the chains shipped in gnark-crypto and zkcrypto/bls12_381: BLS12-381 (p − 1)/2 in 417 steps (zkcrypto 454), Fp2 (p^2 − 9)/16 in 832 (zkcrypto 891), (p − 10)/27 in 421 and (2p + 7)/27 in 423 (gnark 449, 450), Fr (2r + 1)/9 in 279 (gnark 301), Goldilocks (2p + 1)/9 in 69 and (p − 4)/9 in 68 (gnark 74, 72). Seven more improve our own BLS12-381 and BLS12-377 chains (for example Fp inversion 440 → 418 and Fr inversion 292 → 277), but for each of those a chain listed at additionchains.com by Neill Clift with OpenAI Codex is as short or shorter, so he holds them. The remaining ten are longer than, or only match, chains already published (ours or his). Not claimed optimal.",
+      "link": "/research/#zk-stark-field-addition-chains"
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "lost",
+      "text": "Neill Clift with OpenAI Codex listed shorter chains for BLS12-381 Fp square root (414), inversion (416) and inverse square root (415), BLS12-381 Fr square-root helper (243), and BN254 Fp square root (289), inverse square root (289) and Fr square-root helper (257), all previously held by our listed chains. We replayed all seven, and the newer listed chains for the BLS12-381 Fr inversion and the BLS12-377 square-root and cube-root rows (10 chains) as well.",
+      "link": "/research/#bls12-381"
+    },
     {
       "date": "2026-12-14",
       "kind": "published",
