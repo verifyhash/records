@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**176 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-14 14:24 UTC`).
+**177 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-14 14:30 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -122,6 +122,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `251` | `2026-12-14 14:28:01 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.18.0) | [`10.5281/zenodo.25197367`](https://doi.org/10.5281/zenodo.25197367) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/251-circles-in-square-vacancy-rearrangement-206-cells/SHA256SUMS.ots) | 206 Packomania csq records improved (201 vacancy insertion + 5 local 70-circle rearrangement; max gain +8.144e-06 at n=1840; all strictly monoton… |
 | `250` | `2026-12-14 14:22:25 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.31.0) | [`10.5281/zenodo.25197131`](https://doi.org/10.5281/zenodo.25197131) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/SHA256SUMS.ots) | 16 full-round zero-NOT {AND,XOR,XNOR} circuits (0 NOT, 0 dead gates): ARADI 2048A/AD32, Magma 2272A/AD214, Chaskey-8/12 992A-AD74/1488A-AD110, QA… |
 | `248` | `2026-12-14 13:51:54 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.30.0) | [`10.5281/zenodo.25195688`](https://doi.org/10.5281/zenodo.25195688) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/SHA256SUMS.ots) | 49 pure-{AND,XOR} circuits: AIMer GF128/192/256 mul 744/945/1512 AND (AD=1) & AIM3-128 S-boxes 7440 AND (AD=10, 10 muls); HAETAE q=64513 Add/Sub … |
 | `246` | `2026-12-14 13:43:57 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.29.0) | [`10.5281/zenodo.25195292`](https://doi.org/10.5281/zenodo.25195292) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/SHA256SUMS.ots) | 29 zero-NOT circuits: SM3 18,707A / AD=748; Groestl MixBytes 392 XOR & P512 17,920A / AD=30; JH-E8 53,760A / AD=84; Threefish-256 15,866A / AD=40… |

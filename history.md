@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**46 verified release(s) published.**
+**47 verified release(s) published.**
 
+- **[`251` — Equal circles in a unit square: 206 Packomania table cells improved by vacancy insertion and local rearrangement (n = 789 to 9882)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.18.0)** · `2026-12-14T14:28:01Z` — DOI [`10.5281/zenodo.25197367`](https://doi.org/10.5281/zenodo.25197367) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/251-circles-in-square-vacancy-rearrangement-206-cells/SHA256SUMS.ots)
+  - 206 Packomania csq records improved (201 vacancy insertion + 5 local 70-circle rearrangement; max gain +8.144e-06 at n=1840; all strictly monotone and exact-integer verified)
+  - Prior best beaten: Packomania csq table by E. Specht (https://www.packomania.com/csq/, radius.txt fetched live on 2026-12-14), together with its monotone closure max_{m>=n} r(m). Every live and prior value in the README… ([packomania.com](https://www.packomania.com/csq/txt/radius.txt), [packomania.com](https://packomania.com/), [arXiv:2605.04850](https://arxiv.org/abs/2605.04850))
 - **[`250` — Low-AND & Low-Depth Zero-NOT Boolean Circuits for NSA ARADI, GOST Magma, Chaskey-8/12, QARMAv2-64/128, ForkSkinny-128-256 & LED-64/128](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.31.0)** · `2026-12-14T14:22:25Z` — DOI [`10.5281/zenodo.25197131`](https://doi.org/10.5281/zenodo.25197131) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/SHA256SUMS.ots)
   - 16 full-round zero-NOT {AND,XOR,XNOR} circuits (0 NOT, 0 dead gates): ARADI 2048A/AD32, Magma 2272A/AD214, Chaskey-8/12 992A-AD74/1488A-AD110, QARMAv2-64/128 1600A-AD40/3200A-AD40, ForkSkinny-128-256 9566A/AD98, LED-64/128 2048A-AD64/3072A-AD96
   - Prior best beaten: I found no published full-round gate-level Boolean netlist with exact AND count and AND-depth for any of ARADI, GOST Magma, Chaskey-8/12, QARMAv2-64/128 (r=9), ForkSkinny-128-256 or LED-64/128. The cl… ([ePrint 2024/1240](https://eprint.iacr.org/2024/1240), [GitHub Circuits](https://github.com/usnistgov/Circuits), [nigelsmart.github.io](https://nigelsmart.github.io/MPC-Circuits/))
