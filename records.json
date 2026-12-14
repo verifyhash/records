@@ -1598,6 +1598,15 @@
       "release": null,
       "doi": null,
       "page": null
+    },
+    {
+      "id": "circles-in-circle-patch-rejam-3-cells",
+      "title": "Equal circles in a circle: 3 table cells improved by local re-arrangement around a vacant site (n = 2476, 2578, 2580)",
+      "kind": "geometry",
+      "intro": "For n = 2476, 2578 and 2580, an explicit packing of n equal non-overlapping circles in the unit circle whose common radius is larger than the best radius listed in E. Specht's Packomania table of equal circles in a circle (https://packomania.com/cci/, last update 30-Nov-2026). Each packing starts from the listed packing for n' = n − 1, which has a vacant site slightly too small for one more circle: the 70 circles nearest that site are displaced (all other circles keep their listed positions), one circle is added in the enlarged site, and all circles get a common radius ρ. For n = 2578 the listed value is 0.018466978965, but dropping one circle from the listed n = 2579 packing already gives 0.018467936050; the gain is measured against that stronger value. The gains are 9.597 × 10^−7 (n = 2476), 4.482 × 10^−7 (n = 2578) and 2.730 × 10^−7 (n = 2580). No later or larger published value was found for these 3 n. The release is in releases/247-circles-in-circle-patch-rejam-3-cells of the combinatorial-designs repository. Lower bounds on the optimal radius only; not claimed optimal. Radius = common circle radius in the unit circle (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25195912",
+      "page": null
     }
   ],
   "records": [
@@ -54022,6 +54031,129 @@
         "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
       },
       "doi": "10.5281/zenodo.25195292"
+    },
+    {
+      "id": "cci-2476-0018860967376",
+      "kind": "geometry",
+      "family": "circles-in-circle-patch-rejam-3-cells",
+      "release": "combinatorial-designs",
+      "commit": "fe1804e817a794fc06ef60dac635afa4df0adc2a",
+      "target": "Largest radius of 2476 equal circles packed in the unit circle (lower bound)",
+      "ours": "2476 equal circles in the unit circle with radius 0.018860967376",
+      "points": [
+        "r(2476) ≥ 0.018860967376: 2476 equal circles of radius 0.018860967376 inside the unit circle, no two overlapping; listed packing for n' = 2475 with the 70 circles nearest a vacant site displaced and 1 circle added there · file releases/247-circles-in-circle-patch-rejam-3-cells/sets/cci_2476.txt",
+        "verifier releases/247-circles-in-circle-patch-rejam-3-cells/verify_circles_in_circle.py · prior-art record releases/247-circles-in-circle-patch-rejam-3-cells/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "E. Specht, Packomania, equal circles in a circle (table last updated 30-Nov-2026), radius list: N = 2476, radius 0.018860007634",
+          "source": "https://packomania.com/cci/txt/radius.txt",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/247-circles-in-circle-patch-rejam-3-cells",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "radius 0.018860007634 → 0.018860967376 (+9.597e-07) over the live Packomania value; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the definition, sharing no code with the release) run on the 3 coordinate files in releases/247-circles-in-circle-patch-rejam-3-cells/sets at commit fe1804e (= tag v1.17.0 of combinatorial-designs), one packing at a time: SHA-256 of all 10 files listed in releases/247-circles-in-circle-patch-rejam-3-cells/SHA256SUMS matched (README.md and PRIOR_ART_PROOF.json included); every coordinate and radius read as an exact multiple of 10^−12; exactly n distinct centres per file; |c_i|^2 ≤ (1 − r)^2 for every centre and |c_i − c_j|^2 ≥ (2r)^2 for every pair (exact integer arithmetic, x-sorted sweep over all pairs closer than 2r in x), all 3 packings valid. Packomania radius list (https://packomania.com/cci/txt/radius.txt) fetched live on 2026-12-14 and the cci table page confirmed 'Last update: 30-Nov-2026'; live values for n = 2475–2477 and 2577–2581 equal those quoted in the release, and every new radius is strictly larger than both the live listed value for the same n and the listed value for n + 1. Zenodo DOI 10.5281/zenodo.25195912 checked through the Zenodo API (VerifyHash, version 1.17.0, 2026-12-14, same title, supplement to the combinatorial-designs v1.17.0 GitHub release). The other sources named in the release's prior-art file (arXiv:2303.02650, arXiv:math/0406098, arXiv:2212.12287, github.com/radevgit/packing) were not re-read and no separate literature search was run. The bundled Python verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195912",
+      "headline": {
+        "metric": "radius",
+        "higher": true,
+        "before": 0.018860007634,
+        "after": 0.018860967376,
+        "by": "E. Specht, Packomania (cci table, 30-Nov-2026)",
+        "note": "best listed radius for n = 2476",
+        "src": "https://packomania.com/cci/txt/radius.txt"
+      }
+    },
+    {
+      "id": "cci-2578-0018468384245",
+      "kind": "geometry",
+      "family": "circles-in-circle-patch-rejam-3-cells",
+      "release": "combinatorial-designs",
+      "commit": "fe1804e817a794fc06ef60dac635afa4df0adc2a",
+      "target": "Largest radius of 2578 equal circles packed in the unit circle (lower bound)",
+      "ours": "2578 equal circles in the unit circle with radius 0.018468384245",
+      "points": [
+        "r(2578) ≥ 0.018468384245: 2578 equal circles of radius 0.018468384245 inside the unit circle, no two overlapping; listed packing for n' = 2577 with the 70 circles nearest a vacant site displaced and 1 circle added there · file releases/247-circles-in-circle-patch-rejam-3-cells/sets/cci_2578.txt",
+        "verifier releases/247-circles-in-circle-patch-rejam-3-cells/verify_circles_in_circle.py · prior-art record releases/247-circles-in-circle-patch-rejam-3-cells/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "E. Specht, Packomania, equal circles in a circle (table last updated 30-Nov-2026), radius list: N = 2578, radius 0.018466978965",
+          "source": "https://packomania.com/cci/txt/radius.txt",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "E. Specht, Packomania, equal circles in a circle (table last updated 30-Nov-2026), radius list: N = 2579, radius 0.018467936050; dropping one circle gives a packing of 2578 circles with this radius",
+          "source": "https://packomania.com/cci/txt/radius.txt",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/247-circles-in-circle-patch-rejam-3-cells",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "radius 0.018467936050 (listed n = 2579 packing minus one circle; listed n = 2578 value 0.018466978965) → 0.018468384245 (+4.482e-07); not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the definition, sharing no code with the release) run on the 3 coordinate files in releases/247-circles-in-circle-patch-rejam-3-cells/sets at commit fe1804e (= tag v1.17.0 of combinatorial-designs), one packing at a time: SHA-256 of all 10 files listed in releases/247-circles-in-circle-patch-rejam-3-cells/SHA256SUMS matched (README.md and PRIOR_ART_PROOF.json included); every coordinate and radius read as an exact multiple of 10^−12; exactly n distinct centres per file; |c_i|^2 ≤ (1 − r)^2 for every centre and |c_i − c_j|^2 ≥ (2r)^2 for every pair (exact integer arithmetic, x-sorted sweep over all pairs closer than 2r in x), all 3 packings valid. Packomania radius list (https://packomania.com/cci/txt/radius.txt) fetched live on 2026-12-14 and the cci table page confirmed 'Last update: 30-Nov-2026'; live values for n = 2475–2477 and 2577–2581 equal those quoted in the release, and every new radius is strictly larger than both the live listed value for the same n and the listed value for n + 1. Zenodo DOI 10.5281/zenodo.25195912 checked through the Zenodo API (VerifyHash, version 1.17.0, 2026-12-14, same title, supplement to the combinatorial-designs v1.17.0 GitHub release). The other sources named in the release's prior-art file (arXiv:2303.02650, arXiv:math/0406098, arXiv:2212.12287, github.com/radevgit/packing) were not re-read and no separate literature search was run. The bundled Python verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195912",
+      "headline": {
+        "metric": "radius",
+        "higher": true,
+        "before": 0.01846793605,
+        "after": 0.018468384245,
+        "by": "E. Specht, Packomania (cci table, 30-Nov-2026), listed n = 2579 packing minus one circle",
+        "note": "best prior radius for n = 2578 (listed value for n = 2579; the listed n = 2578 value is 0.018466978965)",
+        "src": "https://packomania.com/cci/txt/radius.txt"
+      }
+    },
+    {
+      "id": "cci-2580-0018467934856",
+      "kind": "geometry",
+      "family": "circles-in-circle-patch-rejam-3-cells",
+      "release": "combinatorial-designs",
+      "commit": "fe1804e817a794fc06ef60dac635afa4df0adc2a",
+      "target": "Largest radius of 2580 equal circles packed in the unit circle (lower bound)",
+      "ours": "2580 equal circles in the unit circle with radius 0.018467934856",
+      "points": [
+        "r(2580) ≥ 0.018467934856: 2580 equal circles of radius 0.018467934856 inside the unit circle, no two overlapping; listed packing for n' = 2579 with the 70 circles nearest a vacant site displaced and 1 circle added there · file releases/247-circles-in-circle-patch-rejam-3-cells/sets/cci_2580.txt",
+        "verifier releases/247-circles-in-circle-patch-rejam-3-cells/verify_circles_in_circle.py · prior-art record releases/247-circles-in-circle-patch-rejam-3-cells/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "E. Specht, Packomania, equal circles in a circle (table last updated 30-Nov-2026), radius list: N = 2580, radius 0.018467661905",
+          "source": "https://packomania.com/cci/txt/radius.txt",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/247-circles-in-circle-patch-rejam-3-cells",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "radius 0.018467661905 → 0.018467934856 (+2.730e-07) over the live Packomania value; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the definition, sharing no code with the release) run on the 3 coordinate files in releases/247-circles-in-circle-patch-rejam-3-cells/sets at commit fe1804e (= tag v1.17.0 of combinatorial-designs), one packing at a time: SHA-256 of all 10 files listed in releases/247-circles-in-circle-patch-rejam-3-cells/SHA256SUMS matched (README.md and PRIOR_ART_PROOF.json included); every coordinate and radius read as an exact multiple of 10^−12; exactly n distinct centres per file; |c_i|^2 ≤ (1 − r)^2 for every centre and |c_i − c_j|^2 ≥ (2r)^2 for every pair (exact integer arithmetic, x-sorted sweep over all pairs closer than 2r in x), all 3 packings valid. Packomania radius list (https://packomania.com/cci/txt/radius.txt) fetched live on 2026-12-14 and the cci table page confirmed 'Last update: 30-Nov-2026'; live values for n = 2475–2477 and 2577–2581 equal those quoted in the release, and every new radius is strictly larger than both the live listed value for the same n and the listed value for n + 1. Zenodo DOI 10.5281/zenodo.25195912 checked through the Zenodo API (VerifyHash, version 1.17.0, 2026-12-14, same title, supplement to the combinatorial-designs v1.17.0 GitHub release). The other sources named in the release's prior-art file (arXiv:2303.02650, arXiv:math/0406098, arXiv:2212.12287, github.com/radevgit/packing) were not re-read and no separate literature search was run. The bundled Python verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195912",
+      "headline": {
+        "metric": "radius",
+        "higher": true,
+        "before": 0.018467661905,
+        "after": 0.018467934856,
+        "by": "E. Specht, Packomania (cci table, 30-Nov-2026)",
+        "note": "best listed radius for n = 2580",
+        "src": "https://packomania.com/cci/txt/radius.txt"
+      }
     }
   ],
   "repository": "https://github.com/verifyhash/records",
