@@ -4,8 +4,8 @@ Everything [VerifyHash](https://verifyhash.com/research/) has published (additio
 
 - **857 best known by VerifyHash**, of which **552 beat a published result**: 23 addition chains where ours is the entry listed at [additionchains.com](https://additionchains.com/LargeChains.html) and we know of nothing shorter, and 529 circuit targets where no published circuit we found is better on gates and depth together.
   The other **305 are first published**: circuits with no comparable published circuit we could find, so ours is the best known until an earlier or better one turns up.
-- **40 held by others**: Neill Clift (35), Brian Smith (2), Murat Cenk and Ferruh Özbudak (2), Milad Nasr (1). That is 22 rows where a shorter chain was listed after ours, 4 where a shorter chain is public elsewhere (an open pull request), and 14 rows at additionchains.com we have no chain for.
-- 91 addition chains and 427 circuit targets in total. Records last updated 2026-12-14.
+- **41 held by others**: Neill Clift (35), Brian Smith (2), Murat Cenk and Ferruh Özbudak (2), Milad Nasr (1), Erik Pohle, Aysajan Abidin and Bart Preneel (1). That is 22 rows where a shorter chain was listed after ours, 4 where a shorter chain is public elsewhere (an open pull request), and 14 rows at additionchains.com we have no chain for, plus 1 circuit target we audited where a published circuit is the best known and we have published none.
+- 91 addition chains and 428 circuit targets in total. Records last updated 2026-12-14.
 
 The same data drives https://verifyhash.com/research/ (also served as [records.json](https://verifyhash.com/research/records.json)). The result of the daily check is at https://verifyhash.com/research/status.json.
 
@@ -1979,6 +1979,14 @@ AND/XOR circuits, AND-depth 1. Fields up to GF(2^12) checked on every input pair
 | [NIST Bin-poly-mult-16](https://github.com/verifyhash/gf2m-multipliers/tree/1738f2edd09c2ac775fc4ff870dc6d0b53969d37) | 349 g @ d 7 | NIST Bin-poly-mult-16: 349 g @ d 8 *(counted by us)* | **VerifyHash**: 8 → 7 levels: 12.5% fewer, 1.14× (vs [NIST](https://github.com/usnistgov/Circuits), same 349 gates) · [Proof: VerifyHash](https://github.com/verifyhash/gf2m-multipliers/tree/1738f2edd09c2ac775fc4ff870dc6d0b53969d37) |
 | [NIST Bin-poly-mult-18](https://github.com/verifyhash/gf2m-multipliers/tree/1738f2edd09c2ac775fc4ff870dc6d0b53969d37) | 441 g · 162 AND @ d 8<br>454 g @ d 7 | NIST Bin-poly-mult-18: 454 g · 195 AND @ d 8 *(counted by us)* | **VerifyHash**: 454 → 441 gates: 2.9% fewer, 1.03× (vs [NIST](https://github.com/usnistgov/Circuits), at depth 8) · [Proof: VerifyHash](https://github.com/verifyhash/gf2m-multipliers/tree/1738f2edd09c2ac775fc4ff870dc6d0b53969d37) |
 | [Binary polynomial multiply 128×128](https://github.com/verifyhash/gf2m-multipliers/tree/1738f2edd09c2ac775fc4ff870dc6d0b53969d37) | 11,430 g @ d 17<br>11,271 g · 2,808 AND @ d 28 | Jain: 11,464 g @ d 16 *(as published)*<br>Bernstein (2009): 11,486 g *(as published)* | **VerifyHash**: 11,464 → 11,430 gates: 0.30% fewer, 1.003× (vs [Jain](https://github.com/Swapnil-jain/gf2m-circuits), at depth 17 (theirs 16)) · [Proof: VerifyHash](https://github.com/verifyhash/gf2m-multipliers/tree/1738f2edd09c2ac775fc4ff870dc6d0b53969d37) |
+
+## Lightweight block-cipher circuits (Midori)
+
+Full-cipher Boolean circuits for lightweight block ciphers, compared on AND gates (the cost driver in garbled circuits, MPC and FHE). Targets we audited where a published circuit is the best known and VerifyHash has published none.
+
+| Target | Our circuits | Compared with | Holder |
+|---|---|---|---|
+| Midori64 encryption, full cipher (16 S-box layers × 16 Sb0 S-boxes), AND gates in the data path over {AND, XOR, NOT} | — | E. Pohle, A. Abidin and B. Preneel, 'Fast Evaluation of S-boxes with Garbled Circuits', IEEE TIFS 2024 (doi:10.1109/TIFS.2024.3402145; arXiv 2405.20713), Table V: Midori64 data path 1024 AND (256 Sb0 S-boxes × 4 AND, key schedule linear); Fig. 7b gives the 4-AND Sb0 circuit (also used for MANTIS and CRAFT). Gate total and depth not reported; the Fig. 7b S-box has AND-depth 4, so the full cipher as built has AND-depth 64 *(counted by us)* | **Erik Pohle, Aysajan Abidin and Bart Preneel**: Midori64 in 1024 AND (256 Sb0 S-boxes × 4 AND, linear layers and key schedule XOR only); first 4-AND circuit for Midori Sb0 (Fig. 7b), reduced from 8 AND ([source](https://arxiv.org/abs/2405.20713)) · [Proof: Erik Pohle, Aysajan Abidin and Bart Preneel](https://github.com/KULeuven-COSIC/gc-fast-sbox-eval/blob/2298c8273e20ee99b33224474b6a9f9a589c96e8/Programs/Source/mantis.py) |
 
 ## Other releases (not counted as records)
 

@@ -1292,6 +1292,15 @@
       "page": "/research/gf2m-multipliers/"
     },
     {
+      "id": "lightweight-bc",
+      "title": "Lightweight block-cipher circuits (Midori)",
+      "kind": "circuit",
+      "intro": "Full-cipher Boolean circuits for lightweight block ciphers, compared on AND gates (the cost driver in garbled circuits, MPC and FHE). Targets we audited where a published circuit is the best known and VerifyHash has published none.",
+      "release": null,
+      "doi": null,
+      "page": null
+    },
+    {
       "id": "other",
       "title": "Other releases (not counted as records)",
       "kind": "other",
@@ -37267,6 +37276,41 @@
         "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 22 gate lists in releases/211-misty1-kasumi-whirlpool-twofish-seed-low-and-circuits at commit 299982b (= tag v1.15.0), one circuit at a time: all 29 files listed in releases/211-misty1-kasumi-whirlpool-twofish-seed-low-and-circuits/SHA256SUMS (the 22 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, {AND, XOR, XNOR}-only basis, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked on every input (128, 256 or 512), bits LSB-first, against tables from sources other than the release: MISTY1 S7 and S9 parsed from the text of RFC 2994; KASUMI S7 and S9 from kasumi.c in osmocom/libosmocore (the 3GPP TS 35.202 document itself was not read); Whirlpool from the top byte of table C0 in crypto/wp512.c of the Linux kernel, which equals the S-box we rebuilt from the E and R mini-boxes, and its inverse by inverting that table; Twofish q0 and q1 from crypto/twofish_common.c of the Linux kernel, which equal the tables we rebuilt from the t0..t3 mini-boxes; SEED from the two S-box tables in RFC 4269 Appendix A.1, which we also confirmed to be affine images of x^247 and x^251 in GF(2^8) modulo x^8 + x^6 + x^5 + x + 1 with constants 0xa9 and 0x38; 0 mismatches in all 22. Control: replacing any single AND gate by XOR was detected for every AND gate in all 22 circuits. Recounted by us from the tables: the algebraic normal form of S9 has 36 distinct quadratic monomials and no cubic ones (89 products summed over the 9 outputs for MISTY1, 86 for KASUMI) and that of S7 has 21 quadratic and 30 cubic monomials for both ciphers (104 AND if every product is computed separately); the Walsh spectrum of MISTY1 S9 is {0, ±32}. The files aes-sbox-a28-ad4-g132-gd22, aes-sbox-a28-ad4-g141-gd16 and aes-sbox-a35-ad3-g157-gd15 cited as the source of the SEED inversion cores exist in usnistgov/Circuits (data/slp/aes/aes-sbox, commit 12030e3); we did not check that the SEED circuits contain those cores gate for gate. Not checked by us: the release's lower bounds other than the AND-depth bounds that follow from the degree (at least 14 AND for S9 at AND-depth 1, 11 AND for the cube layer of S7, the per-mini-box minima for Whirlpool and Twofish); the 40-AND NIST GF(2^7) multiplier and the Montgomery 22-multiplication formula it compares S7 with; the hardware papers listed in PRIOR_ART_PROOF.json, none of which was read; the five cipher and hash test vectors run by the bundled verifier; and the release's claim that no other published circuit exists. Zenodo DOI 10.5281/zenodo.25174740 checked (VerifyHash, 2026-12-14, version 1.15.0, same title, linked to the boolean-circuits v1.15.0 GitHub release). The bundled verifier was not run"
       },
       "doi": "10.5281/zenodo.25174740"
+    },
+    {
+      "id": "midori64-full",
+      "kind": "circuit",
+      "family": "lightweight-bc",
+      "release": null,
+      "commit": null,
+      "target": "Midori64 encryption, full cipher (16 S-box layers × 16 Sb0 S-boxes), AND gates in the data path over {AND, XOR, NOT}",
+      "ours": null,
+      "points": [],
+      "compared_with": [
+        {
+          "text": "E. Pohle, A. Abidin and B. Preneel, 'Fast Evaluation of S-boxes with Garbled Circuits', IEEE TIFS 2024 (doi:10.1109/TIFS.2024.3402145; arXiv 2405.20713), Table V: Midori64 data path 1024 AND (256 Sb0 S-boxes × 4 AND, key schedule linear); Fig. 7b gives the 4-AND Sb0 circuit (also used for MANTIS and CRAFT). Gate total and depth not reported; the Fig. 7b S-box has AND-depth 4, so the full cipher as built has AND-depth 64",
+          "source": "https://arxiv.org/abs/2405.20713",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "others-only",
+      "holder": "Erik Pohle, Aysajan Abidin and Bart Preneel (KU Leuven COSIC)",
+      "note": "VerifyHash has not published a Midori64 circuit. The 1,024-AND count is 16 layers × 16 S-boxes × 4 AND, and 4 AND is the multiplicative complexity of Sb0 (its 4-AND circuit first published in this paper), so any later circuit with the same S-box layer ties it on AND count at best. The paper's MANTIS (896 AND) and CRAFT (1920 AND, 30 S-box layers) rows use different round counts from MANTIS-7 and full CRAFT and are not recorded here.",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "read Table V, Fig. 7b and Appendix A/B from the LaTeX source of arXiv 2405.20713 (v1, 2024-05-31): Midori64 data path 1024 AND, 256 4-bit S-boxes; the Fig. 7b formula (4 AND, x0 = least significant bit) evaluated on all 16 inputs matches the Midori Sb0 table [c,a,d,3,e,b,f,7,8,9,1,5,0,2,4,6]; the same formula appears in the public MP-SPDZ code (Programs/Source/mantis.py, Mantis.sbox) at KULeuven-COSIC/gc-fast-sbox-eval commit 2298c82; 16 SubCell layers in Midori64 per the specification (Banik et al., ASIACRYPT 2015) give 16 × 16 × 4 = 1024"
+      },
+      "better": {
+        "name": "Erik Pohle, Aysajan Abidin and Bart Preneel",
+        "summary": "Midori64 in 1024 AND (256 Sb0 S-boxes × 4 AND, linear layers and key schedule XOR only); first 4-AND circuit for Midori Sb0 (Fig. 7b), reduced from 8 AND",
+        "where": "E. Pohle, A. Abidin and B. Preneel, 'Fast Evaluation of S-boxes with Garbled Circuits', IEEE TIFS 2024 (doi:10.1109/TIFS.2024.3402145; arXiv 2405.20713), Table V and Fig. 7b",
+        "url": "https://arxiv.org/abs/2405.20713",
+        "file": "https://github.com/KULeuven-COSIC/gc-fast-sbox-eval/blob/2298c8273e20ee99b33224474b6a9f9a589c96e8/Programs/Source/mantis.py",
+        "verified": "2026-12-14",
+        "how": "AND count read from Table V of the arXiv LaTeX source; Fig. 7b S-box checked exhaustively (16/16 inputs) against Midori Sb0; same 4-AND formula found in the public code at commit 2298c82 (Mantis.sbox, Midori Sb0 table)"
+      },
+      "doi": null
     }
   ],
   "repository": "https://github.com/verifyhash/records",
