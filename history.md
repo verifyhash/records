@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**11 verified release(s) published.**
+**12 verified release(s) published.**
 
+- **[`212` — New Record Ternary (GF(9)) and Quaternary (GF(16)) Quantum Stabilizer Codes — Wave 3](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.12.0)** · `2026-12-14T03:40:55Z` — DOI [`10.5281/zenodo.25175167`](https://doi.org/10.5281/zenodo.25175167) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/212-record-ternary-quaternary-quantum-gf9-gf16-hso-wave3/SHA256SUMS.ots)
+  - 30 new live codetables.de quantum stabilizer code records (3 explicit GF(9) + 15 explicit GF(16) + 12 single-step corollaries; 2 exact UB closures)
+  - Prior best beaten: Strongest comparable prior results are the live lower bounds in M. Grassl's tables (codetables.de, footer "Last change: 10.06.2024"), fetched for 9 of the 30 cells and matching README exactly: [[23,3,… ([codetables.de](https://www.codetables.de/QECC.php?q=9&n=23&k=3), [codetables.de](https://www.codetables.de/QECC.php?q=9&n=33&k=5), [codetables.de](https://www.codetables.de/QECC.php?q=9&n=35&k=9))
 - **[`211` — Low-AND and Low-Depth Zero-NOT Boolean Circuits for MISTY1, KASUMI, Whirlpool, Twofish, and SEED S-Boxes](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.15.0)** · `2026-12-14T03:16:38Z` — DOI [`10.5281/zenodo.25174740`](https://doi.org/10.5281/zenodo.25174740) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/211-misty1-kasumi-whirlpool-twofish-seed-low-and-circuits/SHA256SUMS.ots)
   - MISTY1/KASUMI S9 18 AND AD=1 (-50% vs shared ANF) & S7 33 AND AD=2 (-35.3%); Whirlpool S 25-30 AND AD=9..6; Twofish q0 18-21 AND & q1 17-21 AND AD=6..4; SEED S1/S2 28 AND AD=4 & 35 AND AD=3; 100% exhaustive + 5 official KATs.
   - Prior best beaten: No directly comparable published {AND,XOR,XNOR} netlist with exact AND-count / AND-depth metrics was found for any of the 10 S-boxes (MISTY1/KASUMI S7 and S9, Whirlpool S and S^-1, Twofish q0/q1, SEED… ([NIST Circuits](https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits), [GitHub Circuits](https://github.com/usnistgov/Circuits), [ePrint 2023/1721](https://eprint.iacr.org/2023/1721.pdf))

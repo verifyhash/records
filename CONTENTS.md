@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**141 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-14 03:35 UTC`).
+**142 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-14 03:47 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -113,6 +113,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `212` | `2026-12-14 03:40:55 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.12.0) | [`10.5281/zenodo.25175167`](https://doi.org/10.5281/zenodo.25175167) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/212-record-ternary-quaternary-quantum-gf9-gf16-hso-wave3/SHA256SUMS.ots) | 30 new live codetables.de quantum stabilizer code records (3 explicit GF(9) + 15 explicit GF(16) + 12 single-step corollaries; 2 exact UB closure… |
 | `211` | `2026-12-14 03:16:38 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.15.0) | [`10.5281/zenodo.25174740`](https://doi.org/10.5281/zenodo.25174740) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/211-misty1-kasumi-whirlpool-twofish-seed-low-and-circuits/SHA256SUMS.ots) | MISTY1/KASUMI S9 18 AND AD=1 (-50% vs shared ANF) & S7 33 AND AD=2 (-35.3%); Whirlpool S 25-30 AND AD=9..6; Twofish q0 18-21 AND & q1 17-21 AND A… |
 | `209` | `2026-12-14 03:12:18 UTC` | [**`finite-geometry-records`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.4.0) | [`10.5281/zenodo.25174657`](https://doi.org/10.5281/zenodo.25174657) | [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/209-record-m5-6general-sets-d7-codes/SHA256SUMS.ots) | 13 live codetables.de d=7 improvements: m_5(8,7)>=28 (+1), m_5(9,7)>=42 (+1), m_5(10,7)>=60 (+5), m_5(10,8)>=81 (+6) |
 | `208` | `2026-12-14 02:49:19 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.10.0) | [`10.5281/zenodo.25174263`](https://doi.org/10.5281/zenodo.25174263) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/208-record-covering-arrays-cphf-wave7-gf16-gf17-gf19/SHA256SUMS.ots) | CA(390925;4,182,19) (-129618), CA(250529;4,146,17) (-78608), CA(196576;4,106..107,16) (-53951), CA(505495;4,183,19) (-15048), CA(512335;4,184,19)… |
