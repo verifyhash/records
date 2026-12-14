@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**6 verified release(s) published.**
+**7 verified release(s) published.**
 
+- **[`204` — Low-AND, Low-Depth, 0-NOT Boolean Circuits for Serpent-128/192/256 and All 16 Forward/Inverse S-Boxes](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.13.0)** · `2026-12-14T02:25:45Z` — DOI [`10.5281/zenodo.25173864`](https://doi.org/10.5281/zenodo.25173864) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/204-serpent-128-192-256-low-and-circuits/SHA256SUMS.ots)
+  - Serpent-128/192/256: 4,352 AND (AD 80) / 4,608 AND (AD 64) enc (vs 5,888 NL, AD 104 Osvik); 8,864 AND (AD 82) / 9,376 AND (AD 66) full with key schedule (vs 12,000 NL, AD 108 Osvik); S0..S7 sum 34 AND / 131 G (vs 46 NL / 138 G, 11 NOT); all 34 circuits 0 NOT, 0 dead gates.
+  - Prior best beaten: Strongest directly comparable explicit Serpent circuit found: Osvik, 'Speeding up Serpent' (AES-3, 2000), as implemented in RustCrypto/block-ciphers serpent/src/bitslice.rs. My own count of that sourc… ([raw.githubusercontent.](https://raw.githubusercontent.com/RustCrypto/block-ciphers/master/serpent/src/bitslice.rs), [ii.uib.no](https://www.ii.uib.no/~osvik/pub/aes3.pdf), [ii.uib.no](https://www.ii.uib.no/~osvik/serpent/))
 - **[`201` — Pure-{AND, XOR} Masked Modular Addition Circuits for NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA)](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.12.0)** · `2026-12-14T02:08:35Z` — DOI [`10.5281/zenodo.25173439`](https://doi.org/10.5281/zenodo.25173439) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/201-pqc-mlkem-mldsa-masked-modadd-circuits/SHA256SUMS.ots)
   - ML-KEM AddMod3329: 27 AND (vs 34 TCHES 2022) / AD=6 (vs 23); ML-DSA AddMod8380417: 55 AND (vs 67 TCHES 2023) / AD=7 (vs 45); 0 NOT, 0 XNOR, 0 dead gates
   - Prior best beaten: Strongest directly comparable prior result for canonical-input/canonical-output (a+b) mod q as an explicit Boolean circuit: the three-adder secadd_modp in simple-crypto/pqm4_masked (Bronchain & Cassie… ([GitHub pqm4_masked](https://github.com/simple-crypto/pqm4_masked), [tches.iacr.org](https://tches.iacr.org/index.php/TCHES/article/view/9831), [ePrint 2024/114](https://eprint.iacr.org/2024/114))
