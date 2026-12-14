@@ -1489,6 +1489,19 @@
       "page": null
     },
     {
+      "id": "pqc-r2-ryde-mirath-perk",
+      "title": "RYDE, Mirath and PERK circuits (NIST additional signatures, Round 2: GF(2^53), GF(2^61), GF(2^67), GF(16) MinRank tiles and F_1021 arithmetic)",
+      "kind": "circuit",
+      "intro": "45 pure-{AND, XOR} circuits (no NOT or XNOR gates, no dead gates, f(0) = 0, so every linear gate is free under Boolean masking) for three Round-2 candidates. RYDE: AND-depth-1 field multipliers for GF(2^53), GF(2^61) and GF(2^67) in 250, 294 and 330 AND by a two-stage F_2[x]-CRT bilinear algorithm (11.2×–13.6× fewer AND than schoolbook), plus rank-r dot / scale kernels and 0-AND squarers. Mirath: GF(16) MinRank tiles (2 × r) · (r × 2) for r = 4, 5, 6 in 126, 162 and 189 AND at AND-depth 1; the GF(16) multiplier, dot / scale kernels, square tiles and pivots tie or trail earlier VerifyHash circuits (and the 4 × 4 tile trails the rank-47 algorithm of Fawzi et al.) and are not counted. PERK: F_1021 add, sub, mul, sqr and dot4 in pure {AND, XOR}, with fewer AND than our earlier F_1021 circuits for sub (19), mul (238) and sqr (138). No published gate list or exact AND count was found for these targets, so the counted ones are first published; no optimality is claimed. LSB-first bit order. Gates · AND gates · gate depth · AND-depth.",
+      "release": "boolean-circuits",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 45 gate lists in releases/240-pqc-r2-ryde-mirath-perk-masked-circuits at commit 951018f (= tag v1.28.0): all 52 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 45. Function, against reference arithmetic written from scratch (LSB-first, operands in the order of the file headers): RYDE GF(2^53) / GF(2^61) / GF(2^67) modulo x^53 + x^6 + x^2 + x + 1, x^61 + x^5 + x^2 + x + 1 and x^67 + x^5 + x^2 + x + 1 (mul, sq, dot4/5/6, scale4/5/6) on 4,096 vectors each (4,093 random plus all-0, all-1 and all-ones operands); Mirath GF(16) = F_2[x]/(x^4 + x + 1): mul on all 256 pairs, sq and inv_nz on all 16 inputs (0 → (0, 0)), dot, scale and the 2x2x2, 2x4x2, 2x5x2, 2x6x2, 3x3x3 and 4x4x4 matrix products (row-major) on 4,096 vectors each; PERK F_1021: sq on all 1,021 inputs, is_nonzero on [0, 1020], ge1021 on all 1,024 10-bit inputs, add, sub, mul and dot4 on 4,096 vectors in [0, 1020] (random plus corners), cswap on 4,096 vectors (ctl = 1 swaps), waksman4 on all 32 switch settings (each a fixed permutation, all 24 permutations of 4 elements reached, then 2,048 random checks); 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194811 checked (VerifyHash, 2026-12-14, version 1.28.0, same title, linked to the boolean-circuits v1.28.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194811",
+      "page": null
+    },
+    {
       "id": "sbox",
       "title": "S-box circuits",
       "kind": "circuit",
@@ -51324,6 +51337,495 @@
         "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in one batch of at most 258 vectors, on all 23 gate lists in releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys at commit 0b143da (= tag v1.27.0): all 30 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, 0 NOT, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 23. Function: the 7 S-boxes on all 2^n inputs against tables taken from the designers' code (Pyjamask S3/S4 from the bitsliced pyjamask.c, PIPO S8 from PIPO_reference_bitslice.c, SPEEDY and WARP tables from the designers' C code, Orthros from the designers' VHDL); the 16 full ciphers on 258 vectors each (all-zero, all-one and 256 random plaintext/key pairs) against the designers' reference code compiled from their public repositories (Pyjamask-96/128 pyjamask.c; PIPO-64/128 and PIPO-64/256 PIPO_reference_bitslice.c, which reproduces the published PIPO-64/128 test vector 6B6B2981AD5D0327; SPEEDY.c with Rounds set to 6; WARP_reference_code.c), a Python model of Orthros-128 transcribed from the designers' VHDL (subhadeep-banik/orthros) and a from-scratch Deoxys-BC-256/384 model following the oasisprotocol/deoxysii tweakey schedule (H, LFSR2, LFSR3, RCON); 0 mismatches for all 23, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194584 checked (VerifyHash, 2026-12-14, version 1.27.0, same title, linked to the boolean-circuits v1.27.0 GitHub release). The bundled verifier was not run"
       },
       "doi": "10.5281/zenodo.25194584"
+    },
+    {
+      "id": "r2-ryde-gf2-53-mul",
+      "kind": "circuit",
+      "family": "pqc-r2-ryde-mirath-perk",
+      "release": "boolean-circuits",
+      "subdir": "releases/240-pqc-r2-ryde-mirath-perk-masked-circuits",
+      "commit": "951018fdc9627f8867ba15ab11aab44483f56f34",
+      "target": "RYDE-1 GF(2^53) = F_2[x]/(x^53 + x^6 + x^2 + x + 1) multiplication a · b, pure {AND, XOR}, AND-depth 1, fewest AND (106 in → 53)",
+      "ours": "3,984 gates · 250 AND · GD 21",
+      "points": [
+        "3,984 g · 250 AND · GD 21 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/ryde_gf2_53_mul_a250_ad1_g3984_gd21.slp",
+        "3,802 g · 588 AND · GD 17 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/ryde_gf2_53_mul_a588_ad1_g3802_gd17.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Schoolbook multiplication: 53^2 = 2,809 AND at AND-depth 1 (11.2× more AND than ours). Reference composition, not a published circuit",
+          "source": "https://pqc-ryde.org/",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Ballet et al., Russian Math. Surveys 76(1):29–89, 2021 (arXiv 1906.07456), Table 'Best known bounds on complexities for small fields' (from Cenk & Özbudak, J. Complexity 2010): μ2^sym(n) only for n ≤ 18, and for n = 163, 233, 283, 409, 571 (e.g. μ2^sym(163) ≤ 906, 5.56 per bit); no bound listed for n = 53, 61 or 67. Asymptotic bound μ2^sym(n) ≤ 15.4575 n. Context only.",
+          "source": "https://arxiv.org/abs/1906.07456",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Cenk & Özbudak, Improved polynomial multiplication formulas over F_2 using Chinese Remainder Theorem, IEEE TC 58(4):572–576, 2009: the CRT framework the release follows; its table of M(n) bounds could not be read (paywalled), and Cenk & Hasan (ePrint 2015/094) and De Piccoli, Visconti & Rizzo (ePrint 2018/091) returned HTTP 403, so M(53), M(61) and M(67) from those papers were not compared. Context only.",
+          "source": "https://doi.org/10.1109/TC.2008.207",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND count for RYDE, Mirath or PERK arithmetic in usnistgov/Circuits or the Bristol Fashion MPC circuits; the masking papers checked by the release (TCHES 2024 issue 4 paper 71, ePrint 2025/273) give no RYDE / Mirath / PERK gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "two-stage F_2[x]-CRT bilinear algorithm (Cenk & Özbudak framework) with zero wasted degree: 250 AND at AND-depth 1; second point is a recursive Karatsuba–Montgomery multiplier (588 AND, fewer gates). No published gate list or exact AND count for this field was found; no optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 45 gate lists in releases/240-pqc-r2-ryde-mirath-perk-masked-circuits at commit 951018f (= tag v1.28.0): all 52 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 45. Function, against reference arithmetic written from scratch (LSB-first, operands in the order of the file headers): RYDE GF(2^53) / GF(2^61) / GF(2^67) modulo x^53 + x^6 + x^2 + x + 1, x^61 + x^5 + x^2 + x + 1 and x^67 + x^5 + x^2 + x + 1 (mul, sq, dot4/5/6, scale4/5/6) on 4,096 vectors each (4,093 random plus all-0, all-1 and all-ones operands); Mirath GF(16) = F_2[x]/(x^4 + x + 1): mul on all 256 pairs, sq and inv_nz on all 16 inputs (0 → (0, 0)), dot, scale and the 2x2x2, 2x4x2, 2x5x2, 2x6x2, 3x3x3 and 4x4x4 matrix products (row-major) on 4,096 vectors each; PERK F_1021: sq on all 1,021 inputs, is_nonzero on [0, 1020], ge1021 on all 1,024 10-bit inputs, add, sub, mul and dot4 on 4,096 vectors in [0, 1020] (random plus corners), cswap on 4,096 vectors (ctl = 1 swaps), waksman4 on all 32 switch settings (each a fixed permutation, all 24 permutations of 4 elements reached, then 2,048 random checks); 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194811 checked (VerifyHash, 2026-12-14, version 1.28.0, same title, linked to the boolean-circuits v1.28.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194811"
+    },
+    {
+      "id": "r2-ryde-gf2-61-mul",
+      "kind": "circuit",
+      "family": "pqc-r2-ryde-mirath-perk",
+      "release": "boolean-circuits",
+      "subdir": "releases/240-pqc-r2-ryde-mirath-perk-masked-circuits",
+      "commit": "951018fdc9627f8867ba15ab11aab44483f56f34",
+      "target": "RYDE-3 GF(2^61) = F_2[x]/(x^61 + x^5 + x^2 + x + 1) multiplication a · b, pure {AND, XOR}, AND-depth 1, fewest AND (122 in → 61)",
+      "ours": "5,102 gates · 294 AND · GD 22",
+      "points": [
+        "5,102 g · 294 AND · GD 22 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/ryde_gf2_61_mul_a294_ad1_g5102_gd22.slp",
+        "4,594 g · 701 AND · GD 17 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/ryde_gf2_61_mul_a701_ad1_g4594_gd17.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Schoolbook multiplication: 61^2 = 3,721 AND at AND-depth 1 (12.7× more AND than ours). Reference composition, not a published circuit",
+          "source": "https://pqc-ryde.org/",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Ballet et al., Russian Math. Surveys 76(1):29–89, 2021 (arXiv 1906.07456), Table 'Best known bounds on complexities for small fields' (from Cenk & Özbudak, J. Complexity 2010): μ2^sym(n) only for n ≤ 18, and for n = 163, 233, 283, 409, 571 (e.g. μ2^sym(163) ≤ 906, 5.56 per bit); no bound listed for n = 53, 61 or 67. Asymptotic bound μ2^sym(n) ≤ 15.4575 n. Context only.",
+          "source": "https://arxiv.org/abs/1906.07456",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Cenk & Özbudak, Improved polynomial multiplication formulas over F_2 using Chinese Remainder Theorem, IEEE TC 58(4):572–576, 2009: the CRT framework the release follows; its table of M(n) bounds could not be read (paywalled), and Cenk & Hasan (ePrint 2015/094) and De Piccoli, Visconti & Rizzo (ePrint 2018/091) returned HTTP 403, so M(53), M(61) and M(67) from those papers were not compared. Context only.",
+          "source": "https://doi.org/10.1109/TC.2008.207",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND count for RYDE, Mirath or PERK arithmetic in usnistgov/Circuits or the Bristol Fashion MPC circuits; the masking papers checked by the release (TCHES 2024 issue 4 paper 71, ePrint 2025/273) give no RYDE / Mirath / PERK gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "two-stage F_2[x]-CRT bilinear algorithm (Cenk & Özbudak framework) with zero wasted degree: 294 AND at AND-depth 1; second point is a recursive Karatsuba–Montgomery multiplier (701 AND, fewer gates). No published gate list or exact AND count for this field was found; no optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 45 gate lists in releases/240-pqc-r2-ryde-mirath-perk-masked-circuits at commit 951018f (= tag v1.28.0): all 52 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 45. Function, against reference arithmetic written from scratch (LSB-first, operands in the order of the file headers): RYDE GF(2^53) / GF(2^61) / GF(2^67) modulo x^53 + x^6 + x^2 + x + 1, x^61 + x^5 + x^2 + x + 1 and x^67 + x^5 + x^2 + x + 1 (mul, sq, dot4/5/6, scale4/5/6) on 4,096 vectors each (4,093 random plus all-0, all-1 and all-ones operands); Mirath GF(16) = F_2[x]/(x^4 + x + 1): mul on all 256 pairs, sq and inv_nz on all 16 inputs (0 → (0, 0)), dot, scale and the 2x2x2, 2x4x2, 2x5x2, 2x6x2, 3x3x3 and 4x4x4 matrix products (row-major) on 4,096 vectors each; PERK F_1021: sq on all 1,021 inputs, is_nonzero on [0, 1020], ge1021 on all 1,024 10-bit inputs, add, sub, mul and dot4 on 4,096 vectors in [0, 1020] (random plus corners), cswap on 4,096 vectors (ctl = 1 swaps), waksman4 on all 32 switch settings (each a fixed permutation, all 24 permutations of 4 elements reached, then 2,048 random checks); 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194811 checked (VerifyHash, 2026-12-14, version 1.28.0, same title, linked to the boolean-circuits v1.28.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194811"
+    },
+    {
+      "id": "r2-ryde-gf2-67-mul",
+      "kind": "circuit",
+      "family": "pqc-r2-ryde-mirath-perk",
+      "release": "boolean-circuits",
+      "subdir": "releases/240-pqc-r2-ryde-mirath-perk-masked-circuits",
+      "commit": "951018fdc9627f8867ba15ab11aab44483f56f34",
+      "target": "RYDE-5 GF(2^67) = F_2[x]/(x^67 + x^5 + x^2 + x + 1) multiplication a · b, pure {AND, XOR}, AND-depth 1, fewest AND (134 in → 67)",
+      "ours": "6,005 gates · 330 AND · GD 24",
+      "points": [
+        "6,005 g · 330 AND · GD 24 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/ryde_gf2_67_mul_a330_ad1_g6005_gd24.slp",
+        "5,530 g · 831 AND · GD 18 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/ryde_gf2_67_mul_a831_ad1_g5530_gd18.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Schoolbook multiplication: 67^2 = 4,489 AND at AND-depth 1 (13.6× more AND than ours). Reference composition, not a published circuit",
+          "source": "https://pqc-ryde.org/",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Ballet et al., Russian Math. Surveys 76(1):29–89, 2021 (arXiv 1906.07456), Table 'Best known bounds on complexities for small fields' (from Cenk & Özbudak, J. Complexity 2010): μ2^sym(n) only for n ≤ 18, and for n = 163, 233, 283, 409, 571 (e.g. μ2^sym(163) ≤ 906, 5.56 per bit); no bound listed for n = 53, 61 or 67. Asymptotic bound μ2^sym(n) ≤ 15.4575 n. Context only.",
+          "source": "https://arxiv.org/abs/1906.07456",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Cenk & Özbudak, Improved polynomial multiplication formulas over F_2 using Chinese Remainder Theorem, IEEE TC 58(4):572–576, 2009: the CRT framework the release follows; its table of M(n) bounds could not be read (paywalled), and Cenk & Hasan (ePrint 2015/094) and De Piccoli, Visconti & Rizzo (ePrint 2018/091) returned HTTP 403, so M(53), M(61) and M(67) from those papers were not compared. Context only.",
+          "source": "https://doi.org/10.1109/TC.2008.207",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND count for RYDE, Mirath or PERK arithmetic in usnistgov/Circuits or the Bristol Fashion MPC circuits; the masking papers checked by the release (TCHES 2024 issue 4 paper 71, ePrint 2025/273) give no RYDE / Mirath / PERK gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "two-stage F_2[x]-CRT bilinear algorithm (Cenk & Özbudak framework) with zero wasted degree: 330 AND at AND-depth 1; second point is a recursive Karatsuba–Montgomery multiplier (831 AND, fewer gates). No published gate list or exact AND count for this field was found; no optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 45 gate lists in releases/240-pqc-r2-ryde-mirath-perk-masked-circuits at commit 951018f (= tag v1.28.0): all 52 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 45. Function, against reference arithmetic written from scratch (LSB-first, operands in the order of the file headers): RYDE GF(2^53) / GF(2^61) / GF(2^67) modulo x^53 + x^6 + x^2 + x + 1, x^61 + x^5 + x^2 + x + 1 and x^67 + x^5 + x^2 + x + 1 (mul, sq, dot4/5/6, scale4/5/6) on 4,096 vectors each (4,093 random plus all-0, all-1 and all-ones operands); Mirath GF(16) = F_2[x]/(x^4 + x + 1): mul on all 256 pairs, sq and inv_nz on all 16 inputs (0 → (0, 0)), dot, scale and the 2x2x2, 2x4x2, 2x5x2, 2x6x2, 3x3x3 and 4x4x4 matrix products (row-major) on 4,096 vectors each; PERK F_1021: sq on all 1,021 inputs, is_nonzero on [0, 1020], ge1021 on all 1,024 10-bit inputs, add, sub, mul and dot4 on 4,096 vectors in [0, 1020] (random plus corners), cswap on 4,096 vectors (ctl = 1 swaps), waksman4 on all 32 switch settings (each a fixed permutation, all 24 permutations of 4 elements reached, then 2,048 random checks); 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194811 checked (VerifyHash, 2026-12-14, version 1.28.0, same title, linked to the boolean-circuits v1.28.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194811"
+    },
+    {
+      "id": "r2-ryde-kernels",
+      "kind": "circuit",
+      "family": "pqc-r2-ryde-mirath-perk",
+      "release": "boolean-circuits",
+      "subdir": "releases/240-pqc-r2-ryde-mirath-perk-masked-circuits",
+      "commit": "951018fdc9627f8867ba15ab11aab44483f56f34",
+      "target": "RYDE GF(2^53) / GF(2^61) / GF(2^67) Frobenius squarers and rank-r kernels at AND-depth 1: shared-W inner products dot4 / dot5 / dot6 and shared-U scalar-vector products scale4 / scale5 / scale6",
+      "ours": "85 gates · 0 AND · GD 3",
+      "points": [
+        "85 g · 0 AND · GD 3 · AD 0 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/ryde_gf2_53_sq_a0_ad0_g85_gd3.slp",
+        "12,240 g · 1,000 AND · GD 23 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/ryde_gf2_53_dot4_a1000_ad1_g12240_gd23.slp",
+        "12,558 g · 1,000 AND · GD 21 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/ryde_gf2_53_scale4_a1000_ad1_g12558_gd21.slp",
+        "91 g · 0 AND · GD 3 · AD 0 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/ryde_gf2_61_sq_a0_ad0_g91_gd3.slp",
+        "19,246 g · 1,470 AND · GD 25 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/ryde_gf2_61_dot5_a1470_ad1_g19246_gd25.slp",
+        "19,614 g · 1,470 AND · GD 22 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/ryde_gf2_61_scale5_a1470_ad1_g19614_gd22.slp",
+        "100 g · 0 AND · GD 3 · AD 0 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/ryde_gf2_67_sq_a0_ad0_g100_gd3.slp",
+        "26,695 g · 1,980 AND · GD 27 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/ryde_gf2_67_dot6_a1980_ad1_g26695_gd27.slp",
+        "27,335 g · 1,980 AND · GD 24 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/ryde_gf2_67_scale6_a1980_ad1_g27335_gd24.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Separate CRT multipliers plus XOR additions: 16,095 / 25,754 / 36,365 gates at the same AND counts (as reported by the release). Reference composition",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/951018fdc9627f8867ba15ab11aab44483f56f34/releases/240-pqc-r2-ryde-mirath-perk-masked-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND count for RYDE, Mirath or PERK arithmetic in usnistgov/Circuits or the Bristol Fashion MPC circuits; the masking papers checked by the release (TCHES 2024 issue 4 paper 71, ePrint 2025/273) give no RYDE / Mirath / PERK gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "r copies of the CRT multiplier sharing the linear layers (r · 250 / 294 / 330 AND); squarers are linear (0 AND). No separate claim, so not counted",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 45 gate lists in releases/240-pqc-r2-ryde-mirath-perk-masked-circuits at commit 951018f (= tag v1.28.0): all 52 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 45. Function, against reference arithmetic written from scratch (LSB-first, operands in the order of the file headers): RYDE GF(2^53) / GF(2^61) / GF(2^67) modulo x^53 + x^6 + x^2 + x + 1, x^61 + x^5 + x^2 + x + 1 and x^67 + x^5 + x^2 + x + 1 (mul, sq, dot4/5/6, scale4/5/6) on 4,096 vectors each (4,093 random plus all-0, all-1 and all-ones operands); Mirath GF(16) = F_2[x]/(x^4 + x + 1): mul on all 256 pairs, sq and inv_nz on all 16 inputs (0 → (0, 0)), dot, scale and the 2x2x2, 2x4x2, 2x5x2, 2x6x2, 3x3x3 and 4x4x4 matrix products (row-major) on 4,096 vectors each; PERK F_1021: sq on all 1,021 inputs, is_nonzero on [0, 1020], ge1021 on all 1,024 10-bit inputs, add, sub, mul and dot4 on 4,096 vectors in [0, 1020] (random plus corners), cswap on 4,096 vectors (ctl = 1 swaps), waksman4 on all 32 switch settings (each a fixed permutation, all 24 permutations of 4 elements reached, then 2,048 random checks); 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194811 checked (VerifyHash, 2026-12-14, version 1.28.0, same title, linked to the boolean-circuits v1.28.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194811"
+    },
+    {
+      "id": "r2-mirath-gf16-matmul-2xrx2",
+      "kind": "circuit",
+      "family": "pqc-r2-ryde-mirath-perk",
+      "release": "boolean-circuits",
+      "subdir": "releases/240-pqc-r2-ryde-mirath-perk-masked-circuits",
+      "commit": "951018fdc9627f8867ba15ab11aab44483f56f34",
+      "target": "Mirath GF(16) = F_2[x]/(x^4 + x + 1) MinRank tiles: (2 × r) · (r × 2) matrix products for r = 4, 5, 6 (Mirath-1a / 3a / 5a), AND-depth 1 (64 / 80 / 96 in → 16)",
+      "ours": "614 gates · 126 AND · GD 10",
+      "points": [
+        "614 g · 126 AND · GD 10 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/mirath_gf16_matmul_2x4x2_a126_ad1_g614_gd10.slp",
+        "706 g · 162 AND · GD 11 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/mirath_gf16_matmul_2x5x2_a162_ad1_g706_gd11.slp",
+        "915 g · 189 AND · GD 11 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/mirath_gf16_matmul_2x6x2_a189_ad1_g915_gd11.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Elementwise products with the 9-AND GF(16) multiplier: 144 / 180 / 216 AND; schoolbook 256 / 320 / 384 AND (reference compositions, as reported by the release)",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/951018fdc9627f8867ba15ab11aab44483f56f34/releases/240-pqc-r2-ryde-mirath-perk-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Hopcroft & Kerr, On minimizing the number of multiplications necessary for matrix multiplication, SIAM J. Appl. Math. 20(1), 1971: ⌈7r/2⌉ multiplications for 2 × 2 by 2 × r products, i.e. 14 / 18 / 21 for r = 4, 5, 6; with the 9-AND GF(16) multiplier this gives the same 126 / 162 / 189 AND (an algorithm, not a gate list). Context only",
+          "source": "https://doi.org/10.1137/0120004",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND count for RYDE, Mirath or PERK arithmetic in usnistgov/Circuits or the Bristol Fashion MPC circuits; the masking papers checked by the release (TCHES 2024 issue 4 paper 71, ePrint 2025/273) give no RYDE / Mirath / PERK gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "Strassen blocks over the 9-wire bilinear GF(16) domain with shared U / W maps; the AND counts equal 9 × the Hopcroft–Kerr rank, so only the gate list is new. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 45 gate lists in releases/240-pqc-r2-ryde-mirath-perk-masked-circuits at commit 951018f (= tag v1.28.0): all 52 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 45. Function, against reference arithmetic written from scratch (LSB-first, operands in the order of the file headers): RYDE GF(2^53) / GF(2^61) / GF(2^67) modulo x^53 + x^6 + x^2 + x + 1, x^61 + x^5 + x^2 + x + 1 and x^67 + x^5 + x^2 + x + 1 (mul, sq, dot4/5/6, scale4/5/6) on 4,096 vectors each (4,093 random plus all-0, all-1 and all-ones operands); Mirath GF(16) = F_2[x]/(x^4 + x + 1): mul on all 256 pairs, sq and inv_nz on all 16 inputs (0 → (0, 0)), dot, scale and the 2x2x2, 2x4x2, 2x5x2, 2x6x2, 3x3x3 and 4x4x4 matrix products (row-major) on 4,096 vectors each; PERK F_1021: sq on all 1,021 inputs, is_nonzero on [0, 1020], ge1021 on all 1,024 10-bit inputs, add, sub, mul and dot4 on 4,096 vectors in [0, 1020] (random plus corners), cswap on 4,096 vectors (ctl = 1 swaps), waksman4 on all 32 switch settings (each a fixed permutation, all 24 permutations of 4 elements reached, then 2,048 random checks); 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194811 checked (VerifyHash, 2026-12-14, version 1.28.0, same title, linked to the boolean-circuits v1.28.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194811"
+    },
+    {
+      "id": "r2-mirath-kernels",
+      "kind": "circuit",
+      "family": "pqc-r2-ryde-mirath-perk",
+      "release": "boolean-circuits",
+      "subdir": "releases/240-pqc-r2-ryde-mirath-perk-masked-circuits",
+      "commit": "951018fdc9627f8867ba15ab11aab44483f56f34",
+      "target": "Mirath GF(16)/0x13 multiplier, squarer, dot4–6, scale4–6, 2 × 2, 3 × 3 and 4 × 4 matrix products (AND-depth 1) and joint pivots (a^−1, [a ≠ 0])",
+      "ours": "31 gates · 9 AND · GD 6",
+      "points": [
+        "31 g · 9 AND · GD 6 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/mirath_gf16_mul_a9_ad1_g31_gd6.slp",
+        "2 g · 0 AND · GD 1 · AD 0 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/mirath_gf16_sq_a0_ad0_g2_gd1.slp",
+        "115 g · 36 AND · GD 8 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/mirath_gf16_dot4_a36_ad1_g115_gd8.slp",
+        "143 g · 45 AND · GD 9 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/mirath_gf16_dot5_a45_ad1_g143_gd9.slp",
+        "171 g · 54 AND · GD 9 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/mirath_gf16_dot6_a54_ad1_g171_gd9.slp",
+        "109 g · 36 AND · GD 6 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/mirath_gf16_scale4_a36_ad1_g109_gd6.slp",
+        "135 g · 45 AND · GD 6 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/mirath_gf16_scale5_a45_ad1_g135_gd6.slp",
+        "161 g · 54 AND · GD 6 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/mirath_gf16_scale6_a54_ad1_g161_gd6.slp",
+        "313 g · 63 AND · GD 9 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/mirath_gf16_matmul_2x2x2_a63_ad1_g313_gd9.slp",
+        "1,134 g · 207 AND · GD 11 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/mirath_gf16_matmul_3x3x3_a207_ad1_g1134_gd11.slp",
+        "2,575 g · 441 AND · GD 12 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/mirath_gf16_matmul_4x4x4_a441_ad1_g2575_gd12.slp",
+        "41 g · 6 AND · GD 8 · AD 3 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/mirath_gf16_inv_nz_a6_ad3_g41_gd8.slp",
+        "33 g · 7 AND · GD 6 · AD 2 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/mirath_gf16_inv_nz_a7_ad2_g33_gd6.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash's earlier GF(16)/0x13 circuits: multiplier 31 g · 9 AND (mayo-uov-gf16-mul), dot4 115 g · 36 AND, SNOVA 2 × 2 289 g · 63 AND, 3 × 3 993 g · 207 AND, 4 × 4 2,485 g · 423 AND (pqc213-snova-mat-l4) and joint pivots 34 g · 6 AND · AD 3 / 31 g · 7 AND · AD 2 (pqc213-snova-gf16-inv-nz); each ties or beats the matching circuit here",
+          "source": "https://github.com/verifyhash/records",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Fawzi et al., Nature 610:47–53, 2022: rank-47 algorithm for 4 × 4 matrix multiplication in characteristic 2, i.e. 47 × 9 = 423 AND, below the 441 AND here (disclosed in the release)",
+          "source": "https://doi.org/10.1038/s41586-022-05172-4",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "tied or beaten by earlier VerifyHash GF(16)/0x13 circuits and, for the 4 × 4 product, by the rank-47 algorithm of Fawzi et al.; not counted",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 45 gate lists in releases/240-pqc-r2-ryde-mirath-perk-masked-circuits at commit 951018f (= tag v1.28.0): all 52 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 45. Function, against reference arithmetic written from scratch (LSB-first, operands in the order of the file headers): RYDE GF(2^53) / GF(2^61) / GF(2^67) modulo x^53 + x^6 + x^2 + x + 1, x^61 + x^5 + x^2 + x + 1 and x^67 + x^5 + x^2 + x + 1 (mul, sq, dot4/5/6, scale4/5/6) on 4,096 vectors each (4,093 random plus all-0, all-1 and all-ones operands); Mirath GF(16) = F_2[x]/(x^4 + x + 1): mul on all 256 pairs, sq and inv_nz on all 16 inputs (0 → (0, 0)), dot, scale and the 2x2x2, 2x4x2, 2x5x2, 2x6x2, 3x3x3 and 4x4x4 matrix products (row-major) on 4,096 vectors each; PERK F_1021: sq on all 1,021 inputs, is_nonzero on [0, 1020], ge1021 on all 1,024 10-bit inputs, add, sub, mul and dot4 on 4,096 vectors in [0, 1020] (random plus corners), cswap on 4,096 vectors (ctl = 1 swaps), waksman4 on all 32 switch settings (each a fixed permutation, all 24 permutations of 4 elements reached, then 2,048 random checks); 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194811 checked (VerifyHash, 2026-12-14, version 1.28.0, same title, linked to the boolean-circuits v1.28.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194811"
+    },
+    {
+      "id": "r2-perk-gf1021-add",
+      "kind": "circuit",
+      "family": "pqc-r2-ryde-mirath-perk",
+      "release": "boolean-circuits",
+      "subdir": "releases/240-pqc-r2-ryde-mirath-perk-masked-circuits",
+      "commit": "951018fdc9627f8867ba15ab11aab44483f56f34",
+      "target": "F_1021 = 2^10 − 3 (PERK) addition (a + b) mod p, pure {AND, XOR} (0 NOT, 0 XNOR) (20 in → 10), fewest AND and lowest AND-depth",
+      "ours": "79 gates · 28 AND · GD 38",
+      "points": [
+        "79 g · 28 AND · GD 38 · AD 19 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/perk_gf1021_add_a28_ad19_g79_gd38.slp",
+        "102 g · 54 AND · GD 15 · AD 9 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/perk_gf1021_add_a54_ad9_g102_gd15.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash's earlier {AND, XOR, XNOR} circuits (pqc-gf1021-add, doi:10.5281/zenodo.25139694): 98 g · 28 AND · AD 11 and 161 g · 67 AND · AD 7",
+          "source": "https://doi.org/10.5281/zenodo.25139694",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND count for RYDE, Mirath or PERK arithmetic in usnistgov/Circuits or the Bristol Fashion MPC circuits; the masking papers checked by the release (TCHES 2024 issue 4 paper 71, ePrint 2025/273) give no RYDE / Mirath / PERK gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "same 28 AND as our earlier adder with fewer gates (79 vs 98) at higher AND-depth, and a 54-AND AND-depth-9 point; trades off against the earlier AND-depth-7 point. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 45 gate lists in releases/240-pqc-r2-ryde-mirath-perk-masked-circuits at commit 951018f (= tag v1.28.0): all 52 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 45. Function, against reference arithmetic written from scratch (LSB-first, operands in the order of the file headers): RYDE GF(2^53) / GF(2^61) / GF(2^67) modulo x^53 + x^6 + x^2 + x + 1, x^61 + x^5 + x^2 + x + 1 and x^67 + x^5 + x^2 + x + 1 (mul, sq, dot4/5/6, scale4/5/6) on 4,096 vectors each (4,093 random plus all-0, all-1 and all-ones operands); Mirath GF(16) = F_2[x]/(x^4 + x + 1): mul on all 256 pairs, sq and inv_nz on all 16 inputs (0 → (0, 0)), dot, scale and the 2x2x2, 2x4x2, 2x5x2, 2x6x2, 3x3x3 and 4x4x4 matrix products (row-major) on 4,096 vectors each; PERK F_1021: sq on all 1,021 inputs, is_nonzero on [0, 1020], ge1021 on all 1,024 10-bit inputs, add, sub, mul and dot4 on 4,096 vectors in [0, 1020] (random plus corners), cswap on 4,096 vectors (ctl = 1 swaps), waksman4 on all 32 switch settings (each a fixed permutation, all 24 permutations of 4 elements reached, then 2,048 random checks); 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194811 checked (VerifyHash, 2026-12-14, version 1.28.0, same title, linked to the boolean-circuits v1.28.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194811"
+    },
+    {
+      "id": "r2-perk-gf1021-sub",
+      "kind": "circuit",
+      "family": "pqc-r2-ryde-mirath-perk",
+      "release": "boolean-circuits",
+      "subdir": "releases/240-pqc-r2-ryde-mirath-perk-masked-circuits",
+      "commit": "951018fdc9627f8867ba15ab11aab44483f56f34",
+      "target": "F_1021 = 2^10 − 3 (PERK) subtraction (a − b) mod p, pure {AND, XOR} (0 NOT, 0 XNOR) (20 in → 10), fewest AND and lowest AND-depth",
+      "ours": "79 gates · 19 AND · GD 49",
+      "points": [
+        "79 g · 19 AND · GD 49 · AD 19 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/perk_gf1021_sub_a19_ad19_g79_gd49.slp",
+        "168 g · 53 AND · GD 18 · AD 8 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/perk_gf1021_sub_a53_ad8_g168_gd18.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash's earlier {AND, XOR, XNOR} circuits (pqc-gf1021-sub, doi:10.5281/zenodo.25139694): 102 g · 27 AND · AD 11 and 191 g · 73 AND · AD 6",
+          "source": "https://doi.org/10.5281/zenodo.25139694",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND count for RYDE, Mirath or PERK arithmetic in usnistgov/Circuits or the Bristol Fashion MPC circuits; the masking papers checked by the release (TCHES 2024 issue 4 paper 71, ePrint 2025/273) give no RYDE / Mirath / PERK gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "19 AND, 8 fewer than our earlier 27-AND subtractor, plus a 53-AND AND-depth-8 point; the earlier 73-AND AND-depth-6 point keeps the lowest AND-depth. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 45 gate lists in releases/240-pqc-r2-ryde-mirath-perk-masked-circuits at commit 951018f (= tag v1.28.0): all 52 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 45. Function, against reference arithmetic written from scratch (LSB-first, operands in the order of the file headers): RYDE GF(2^53) / GF(2^61) / GF(2^67) modulo x^53 + x^6 + x^2 + x + 1, x^61 + x^5 + x^2 + x + 1 and x^67 + x^5 + x^2 + x + 1 (mul, sq, dot4/5/6, scale4/5/6) on 4,096 vectors each (4,093 random plus all-0, all-1 and all-ones operands); Mirath GF(16) = F_2[x]/(x^4 + x + 1): mul on all 256 pairs, sq and inv_nz on all 16 inputs (0 → (0, 0)), dot, scale and the 2x2x2, 2x4x2, 2x5x2, 2x6x2, 3x3x3 and 4x4x4 matrix products (row-major) on 4,096 vectors each; PERK F_1021: sq on all 1,021 inputs, is_nonzero on [0, 1020], ge1021 on all 1,024 10-bit inputs, add, sub, mul and dot4 on 4,096 vectors in [0, 1020] (random plus corners), cswap on 4,096 vectors (ctl = 1 swaps), waksman4 on all 32 switch settings (each a fixed permutation, all 24 permutations of 4 elements reached, then 2,048 random checks); 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194811 checked (VerifyHash, 2026-12-14, version 1.28.0, same title, linked to the boolean-circuits v1.28.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194811"
+    },
+    {
+      "id": "r2-perk-gf1021-mul",
+      "kind": "circuit",
+      "family": "pqc-r2-ryde-mirath-perk",
+      "release": "boolean-circuits",
+      "subdir": "releases/240-pqc-r2-ryde-mirath-perk-masked-circuits",
+      "commit": "951018fdc9627f8867ba15ab11aab44483f56f34",
+      "target": "F_1021 = 2^10 − 3 (PERK) multiplication a · b mod p, pure {AND, XOR} (0 NOT, 0 XNOR) (20 in → 10), fewest AND and lowest AND-depth",
+      "ours": "695 gates · 238 AND · GD 85",
+      "points": [
+        "695 g · 238 AND · GD 85 · AD 38 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/perk_gf1021_mul_a238_ad38_g695_gd85.slp",
+        "882 g · 307 AND · GD 46 · AD 21 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/perk_gf1021_mul_a307_ad21_g882_gd46.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash's earlier {AND, XOR, XNOR} circuits (pqc-gf1021-mul, doi:10.5281/zenodo.25139694): 867 g · 268 AND · AD 28 and 973 g · 321 AND · AD 15",
+          "source": "https://doi.org/10.5281/zenodo.25139694",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND count for RYDE, Mirath or PERK arithmetic in usnistgov/Circuits or the Bristol Fashion MPC circuits; the masking papers checked by the release (TCHES 2024 issue 4 paper 71, ePrint 2025/273) give no RYDE / Mirath / PERK gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "238 AND, 30 fewer than our earlier 268-AND multiplier, plus a 307-AND AND-depth-21 point; the earlier 321-AND AND-depth-15 point keeps the lowest AND-depth. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 45 gate lists in releases/240-pqc-r2-ryde-mirath-perk-masked-circuits at commit 951018f (= tag v1.28.0): all 52 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 45. Function, against reference arithmetic written from scratch (LSB-first, operands in the order of the file headers): RYDE GF(2^53) / GF(2^61) / GF(2^67) modulo x^53 + x^6 + x^2 + x + 1, x^61 + x^5 + x^2 + x + 1 and x^67 + x^5 + x^2 + x + 1 (mul, sq, dot4/5/6, scale4/5/6) on 4,096 vectors each (4,093 random plus all-0, all-1 and all-ones operands); Mirath GF(16) = F_2[x]/(x^4 + x + 1): mul on all 256 pairs, sq and inv_nz on all 16 inputs (0 → (0, 0)), dot, scale and the 2x2x2, 2x4x2, 2x5x2, 2x6x2, 3x3x3 and 4x4x4 matrix products (row-major) on 4,096 vectors each; PERK F_1021: sq on all 1,021 inputs, is_nonzero on [0, 1020], ge1021 on all 1,024 10-bit inputs, add, sub, mul and dot4 on 4,096 vectors in [0, 1020] (random plus corners), cswap on 4,096 vectors (ctl = 1 swaps), waksman4 on all 32 switch settings (each a fixed permutation, all 24 permutations of 4 elements reached, then 2,048 random checks); 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194811 checked (VerifyHash, 2026-12-14, version 1.28.0, same title, linked to the boolean-circuits v1.28.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194811"
+    },
+    {
+      "id": "r2-perk-gf1021-sqr",
+      "kind": "circuit",
+      "family": "pqc-r2-ryde-mirath-perk",
+      "release": "boolean-circuits",
+      "subdir": "releases/240-pqc-r2-ryde-mirath-perk-masked-circuits",
+      "commit": "951018fdc9627f8867ba15ab11aab44483f56f34",
+      "target": "F_1021 = 2^10 − 3 (PERK) squaring a^2 mod p, pure {AND, XOR} (0 NOT, 0 XNOR) (10 in → 10), fewest AND and lowest AND-depth",
+      "ours": "415 gates · 138 AND · GD 79",
+      "points": [
+        "415 g · 138 AND · GD 79 · AD 36 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/perk_gf1021_sq_a138_ad36_g415_gd79.slp",
+        "519 g · 190 AND · GD 38 · AD 19 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/perk_gf1021_sq_a190_ad19_g519_gd38.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash's earlier {AND, XOR, XNOR} circuits (pqc-gf1021-sqr, doi:10.5281/zenodo.25139694): 504 g · 151 AND · AD 26 and 610 g · 204 AND · AD 14",
+          "source": "https://doi.org/10.5281/zenodo.25139694",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND count for RYDE, Mirath or PERK arithmetic in usnistgov/Circuits or the Bristol Fashion MPC circuits; the masking papers checked by the release (TCHES 2024 issue 4 paper 71, ePrint 2025/273) give no RYDE / Mirath / PERK gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "138 AND (45 cross products), 13 fewer than our earlier 151-AND squarer, plus a 190-AND AND-depth-19 point; the earlier 204-AND AND-depth-14 point keeps the lowest AND-depth. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 45 gate lists in releases/240-pqc-r2-ryde-mirath-perk-masked-circuits at commit 951018f (= tag v1.28.0): all 52 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 45. Function, against reference arithmetic written from scratch (LSB-first, operands in the order of the file headers): RYDE GF(2^53) / GF(2^61) / GF(2^67) modulo x^53 + x^6 + x^2 + x + 1, x^61 + x^5 + x^2 + x + 1 and x^67 + x^5 + x^2 + x + 1 (mul, sq, dot4/5/6, scale4/5/6) on 4,096 vectors each (4,093 random plus all-0, all-1 and all-ones operands); Mirath GF(16) = F_2[x]/(x^4 + x + 1): mul on all 256 pairs, sq and inv_nz on all 16 inputs (0 → (0, 0)), dot, scale and the 2x2x2, 2x4x2, 2x5x2, 2x6x2, 3x3x3 and 4x4x4 matrix products (row-major) on 4,096 vectors each; PERK F_1021: sq on all 1,021 inputs, is_nonzero on [0, 1020], ge1021 on all 1,024 10-bit inputs, add, sub, mul and dot4 on 4,096 vectors in [0, 1020] (random plus corners), cswap on 4,096 vectors (ctl = 1 swaps), waksman4 on all 32 switch settings (each a fixed permutation, all 24 permutations of 4 elements reached, then 2,048 random checks); 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194811 checked (VerifyHash, 2026-12-14, version 1.28.0, same title, linked to the boolean-circuits v1.28.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194811"
+    },
+    {
+      "id": "r2-perk-gf1021-dot4",
+      "kind": "circuit",
+      "family": "pqc-r2-ryde-mirath-perk",
+      "release": "boolean-circuits",
+      "subdir": "releases/240-pqc-r2-ryde-mirath-perk-masked-circuits",
+      "commit": "951018fdc9627f8867ba15ab11aab44483f56f34",
+      "target": "F_1021 (PERK) 4-lane inner product Σ a_j · b_j mod p with deferred reduction, pure {AND, XOR} (80 in → 10), fewest AND and lowest AND-depth",
+      "ours": "2,536 gates · 850 AND · GD 96",
+      "points": [
+        "2,536 g · 850 AND · GD 96 · AD 40 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/perk_gf1021_dot4_a850_ad40_g2536_gd96.slp",
+        "3,333 g · 1,031 AND · GD 77 · AD 31 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/perk_gf1021_dot4_a1031_ad31_g3333_gd77.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "4 multiplications plus 3 additions with the release's own circuits: 1,036 AND (reference composition, as reported by the release)",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/951018fdc9627f8867ba15ab11aab44483f56f34/releases/240-pqc-r2-ryde-mirath-perk-masked-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND count for RYDE, Mirath or PERK arithmetic in usnistgov/Circuits or the Bristol Fashion MPC circuits; the masking papers checked by the release (TCHES 2024 issue 4 paper 71, ePrint 2025/273) give no RYDE / Mirath / PERK gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "one shared reduction for four products: 850 AND (AND-depth 40) or 1,031 AND at AND-depth 31. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 45 gate lists in releases/240-pqc-r2-ryde-mirath-perk-masked-circuits at commit 951018f (= tag v1.28.0): all 52 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 45. Function, against reference arithmetic written from scratch (LSB-first, operands in the order of the file headers): RYDE GF(2^53) / GF(2^61) / GF(2^67) modulo x^53 + x^6 + x^2 + x + 1, x^61 + x^5 + x^2 + x + 1 and x^67 + x^5 + x^2 + x + 1 (mul, sq, dot4/5/6, scale4/5/6) on 4,096 vectors each (4,093 random plus all-0, all-1 and all-ones operands); Mirath GF(16) = F_2[x]/(x^4 + x + 1): mul on all 256 pairs, sq and inv_nz on all 16 inputs (0 → (0, 0)), dot, scale and the 2x2x2, 2x4x2, 2x5x2, 2x6x2, 3x3x3 and 4x4x4 matrix products (row-major) on 4,096 vectors each; PERK F_1021: sq on all 1,021 inputs, is_nonzero on [0, 1020], ge1021 on all 1,024 10-bit inputs, add, sub, mul and dot4 on 4,096 vectors in [0, 1020] (random plus corners), cswap on 4,096 vectors (ctl = 1 swaps), waksman4 on all 32 switch settings (each a fixed permutation, all 24 permutations of 4 elements reached, then 2,048 random checks); 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194811 checked (VerifyHash, 2026-12-14, version 1.28.0, same title, linked to the boolean-circuits v1.28.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194811"
+    },
+    {
+      "id": "r2-perk-gadgets",
+      "kind": "circuit",
+      "family": "pqc-r2-ryde-mirath-perk",
+      "release": "boolean-circuits",
+      "subdir": "releases/240-pqc-r2-ryde-mirath-perk-masked-circuits",
+      "commit": "951018fdc9627f8867ba15ab11aab44483f56f34",
+      "target": "PERK F_1021 gadgets: 10-bit conditional swap, 4-element Waksman permutation network (5 switches, 45 in → 40), rejection comparator [x ≥ 1021] and nonzero test [x ≠ 0] (10 in → 1)",
+      "ours": "40 gates · 10 AND · GD 3",
+      "points": [
+        "40 g · 10 AND · GD 3 · AD 1 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/perk_gf1021_cswap_a10_ad1_g40_gd3.slp",
+        "200 g · 50 AND · GD 9 · AD 3 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/perk_gf1021_waksman4_a50_ad3_g200_gd9.slp",
+        "11 g · 9 AND · GD 4 · AD 4 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/perk_gf1021_ge1021_a9_ad4_g11_gd4.slp",
+        "27 g · 9 AND · GD 8 · AD 4 · file releases/240-pqc-r2-ryde-mirath-perk-masked-circuits/circuits/perk_gf1021_is_nonzero_a9_ad4_g27_gd8.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact AND count for RYDE, Mirath or PERK arithmetic in usnistgov/Circuits or the Bristol Fashion MPC circuits; the masking papers checked by the release (TCHES 2024 issue 4 paper 71, ePrint 2025/273) give no RYDE / Mirath / PERK gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "standard constructions (shared-difference swap, Waksman network, OR / threshold trees); not counted",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 45 gate lists in releases/240-pqc-r2-ryde-mirath-perk-masked-circuits at commit 951018f (= tag v1.28.0): all 52 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 45. Function, against reference arithmetic written from scratch (LSB-first, operands in the order of the file headers): RYDE GF(2^53) / GF(2^61) / GF(2^67) modulo x^53 + x^6 + x^2 + x + 1, x^61 + x^5 + x^2 + x + 1 and x^67 + x^5 + x^2 + x + 1 (mul, sq, dot4/5/6, scale4/5/6) on 4,096 vectors each (4,093 random plus all-0, all-1 and all-ones operands); Mirath GF(16) = F_2[x]/(x^4 + x + 1): mul on all 256 pairs, sq and inv_nz on all 16 inputs (0 → (0, 0)), dot, scale and the 2x2x2, 2x4x2, 2x5x2, 2x6x2, 3x3x3 and 4x4x4 matrix products (row-major) on 4,096 vectors each; PERK F_1021: sq on all 1,021 inputs, is_nonzero on [0, 1020], ge1021 on all 1,024 10-bit inputs, add, sub, mul and dot4 on 4,096 vectors in [0, 1020] (random plus corners), cswap on 4,096 vectors (ctl = 1 swaps), waksman4 on all 32 switch settings (each a fixed permutation, all 24 permutations of 4 elements reached, then 2,048 random checks); 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194811 checked (VerifyHash, 2026-12-14, version 1.28.0, same title, linked to the boolean-circuits v1.28.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194811"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
