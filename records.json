@@ -851,6 +851,15 @@
       "page": null
     },
     {
+      "id": "linear-codes-gf2-k15-k18",
+      "title": "Binary linear codes over GF(2) of dimension 15, 16, 17 and 18 (180 ≤ n ≤ 244)",
+      "kind": "code",
+      "intro": "Linear [n, k, d]_2 codes over GF(2) with k = 15, 16, 17 and 18, given as explicit k × n generator matrices in row-reduced echelon form. Three published codetables.de parents are used. (1) The 8-divisible 7-quasi-cyclic [238, 19, 104]_2 code over GF(2)[x]/(x^34 + 1) (codetables.de, 2019-04-09), whose dual contains weight-4 words h1 = {0, 49, 96, 108}, h2 = {1, 50, 97, 109} and h3 = {0, 79, 156, 191}: Construction B on h1 gives the 8-divisible [234, 16, 104]_2 and, shortened once more, the 8-divisible [233, 15, 104]_2; shortening at 0 or {0, 1} and puncturing one or two disjoint odd weight-3 dual words (h1 \\ {0}, h2 \\ {1}, h3 \\ {0}) gives the even codes [234, 18, 102]_2, [231, 18, 100]_2, [233, 17, 102]_2 and [230, 17, 100]_2 (puncturing an odd-weight dual word of an even code loses at most its weight minus one). (2) The extended BCH(255, 111) code [256, 21, 112]_2 over GF(2^8) = GF(2)[x]/(x^8 + x^4 + x^3 + x^2 + 1), shortened at {253, 254, 255} to [253, 18, 112]_2 and punctured on three disjoint weight-3 dual words, gives [244, 18, 106]_2. (3) The Construction-X [189, 17, 80]_2 code from nested 2-quasi-cyclic [186, 16, 80]_2 ⊂ [186, 17, 77]_2 codes (codetables.de, 2014-03-28), punctured on an odd weight-5 dual word or on 6, 8 or 9 body coordinates, gives [184, 17, 76]_2, [183, 17, 75]_2, [181, 17, 74]_2 and [180, 17, 73]_2. Seven more codes ([232, 15, 103]_2, [233, 16, 103]_2, [229, 17, 99]_2, [232, 17, 101]_2, [230, 18, 99]_2, [233, 18, 101]_2 and [243, 18, 105]_2) puncture one further coordinate (one shorter, d one lower). The minimum distance d and the number A_d of nonzero minimum-weight codewords were checked exhaustively over all 2^k − 1 nonzero codewords. Compared with the lower bounds in Markus Grassl's codetables.de (entries last modified 2001–2019; four unchanged since 2001-01-30), with A. Seddas, V. Shashkov, M. Viazovska and E. Abbe, arXiv:2609.37056 (2026), with arXiv:2010.07278, with Yu, Zhu, Chen, Li and Zhang, arXiv:2412.15551 (2024), and with Akre et al., arXiv:2108.06752; S. Duplichan, arXiv:2612.07889 (2026; dimensions 36 to 147) and Y. Li, S. Li and Z. Sun, arXiv:2612.07669 (2026; k = 18, 19 and n ≤ 216) do not reach these cells. Each of the 18 codes raises the codetables.de lower bound by one; none is claimed optimal and each stays below the codetables.de upper bound. No cell overlaps the earlier binary releases. The release is in releases/216-record-binary-linear-codes-gf2-wave4 of the coding-theory-records repository. Length n · dimension k · minimum distance d (higher d is better).",
+      "release": "coding-theory-records",
+      "doi": "10.5281/zenodo.25176158",
+      "page": null
+    },
+    {
       "id": "f3-negacyclic",
       "title": "Bilinear multiplication in F_3[x]/(x^6 + 1) (tensor rank)",
       "kind": "tensor",
@@ -26235,6 +26244,690 @@
       }
     },
     {
+      "id": "gf2-n232-k15",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k15-k18",
+      "release": "coding-theory-records",
+      "subdir": "releases/216-record-binary-linear-codes-gf2-wave4",
+      "commit": "2fcb5461b18e15a6d3c9367d7d8fb90eecb51531",
+      "target": "[232, 15]_2 linear code over GF(2)",
+      "ours": "[232, 15, 103]_2",
+      "points": [
+        "[232, 15, 103]_2 · A_103 = 2,236 · all 32,767 nonzero codewords checked · Puncture coord 0 of [233,15,104]_2 (quasi-cyclic [238, 19, 104]_2 parent (codetables.de)) · file releases/216-record-binary-linear-codes-gf2-wave4/codes/gf2_n232_k15_d103.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [232, 15]_2 bounds 102..108 (entry last modified 2001-01-30)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=232&k=15",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 103 is one above the codetables.de lower bound 102 and below its upper bound 108; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 18 generator-matrix files in releases/216-record-binary-linear-codes-gf2-wave4/codes/ at commit 2fcb546 (= tag v1.13.0 of coding-theory-records), one code at a time: rank_F2(G) = k, no all-zero column, and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d, A_d, maximum weight, even-weight and 8-divisibility exactly as listed in the release README for all 18; the extended BCH(255, 111) parent rebuilt from its generator polynomial over GF(2^8) (primitive polynomial 0x11d): [256, 21]_2, shortened at {253, 254, 255} and punctured on the 9 published coordinates it gives exactly the row space (equal RREF) of the stored [244, 18]_2 matrix. Code files, codes/index.json, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds and last-modified dates fetched live on 2026-12-14 for all 18 (n, k) and matched the release README (each lower bound raised by one, all below the upper bound); arXiv:2609.37056, 2412.15551, 2010.07278 and 2108.06752 confirmed to exist (titles checked); the abstracts of arXiv:2612.07889 (dimensions 36 to 147) and 2612.07669 (k = 18, 19, n ≤ 216) checked and neither covers these cells; Zenodo DOI 10.5281/zenodo.25176158 resolves to the release record (same title, 2026-12-14, version 1.13.0, linked to the coding-theory-records v1.13.0 GitHub release). The quasi-cyclic and Construction-X parents were not rebuilt and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25176158",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 102,
+        "after": 103,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 108",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=232&k=15"
+      }
+    },
+    {
+      "id": "gf2-n233-k15",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k15-k18",
+      "release": "coding-theory-records",
+      "subdir": "releases/216-record-binary-linear-codes-gf2-wave4",
+      "commit": "2fcb5461b18e15a6d3c9367d7d8fb90eecb51531",
+      "target": "[233, 15]_2 linear code over GF(2)",
+      "ours": "[233, 15, 104]_2",
+      "points": [
+        "[233, 15, 104]_2 · A_104 = 5,056 · all 32,767 nonzero codewords checked · 8-divisible · Shorten coord 0 of [234,16,104]_2 (equivalently shorten {1,49,96,108} of [238,19,104]_2 and drop zero coord 0) (quasi-cyclic [238, 19, 104]_2 parent (codetables.de)) · file releases/216-record-binary-linear-codes-gf2-wave4/codes/gf2_n233_k15_d104.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [233, 15]_2 bounds 103..108 (entry last modified 2019-04-09)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=233&k=15",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 104 is one above the codetables.de lower bound 103 and below its upper bound 108; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 18 generator-matrix files in releases/216-record-binary-linear-codes-gf2-wave4/codes/ at commit 2fcb546 (= tag v1.13.0 of coding-theory-records), one code at a time: rank_F2(G) = k, no all-zero column, and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d, A_d, maximum weight, even-weight and 8-divisibility exactly as listed in the release README for all 18; the extended BCH(255, 111) parent rebuilt from its generator polynomial over GF(2^8) (primitive polynomial 0x11d): [256, 21]_2, shortened at {253, 254, 255} and punctured on the 9 published coordinates it gives exactly the row space (equal RREF) of the stored [244, 18]_2 matrix. Code files, codes/index.json, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds and last-modified dates fetched live on 2026-12-14 for all 18 (n, k) and matched the release README (each lower bound raised by one, all below the upper bound); arXiv:2609.37056, 2412.15551, 2010.07278 and 2108.06752 confirmed to exist (titles checked); the abstracts of arXiv:2612.07889 (dimensions 36 to 147) and 2612.07669 (k = 18, 19, n ≤ 216) checked and neither covers these cells; Zenodo DOI 10.5281/zenodo.25176158 resolves to the release record (same title, 2026-12-14, version 1.13.0, linked to the coding-theory-records v1.13.0 GitHub release). The quasi-cyclic and Construction-X parents were not rebuilt and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25176158",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 103,
+        "after": 104,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 108",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=233&k=15"
+      }
+    },
+    {
+      "id": "gf2-n233-k16",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k15-k18",
+      "release": "coding-theory-records",
+      "subdir": "releases/216-record-binary-linear-codes-gf2-wave4",
+      "commit": "2fcb5461b18e15a6d3c9367d7d8fb90eecb51531",
+      "target": "[233, 16]_2 linear code over GF(2)",
+      "ours": "[233, 16, 103]_2",
+      "points": [
+        "[233, 16, 103]_2 · A_103 = 4,016 · all 65,535 nonzero codewords checked · Puncture coord 0 of [234,16,104]_2 (quasi-cyclic [238, 19, 104]_2 parent (codetables.de)) · file releases/216-record-binary-linear-codes-gf2-wave4/codes/gf2_n233_k16_d103.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [233, 16]_2 bounds 102..108 (entry last modified 2001-01-30)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=233&k=16",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 103 is one above the codetables.de lower bound 102 and below its upper bound 108; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 18 generator-matrix files in releases/216-record-binary-linear-codes-gf2-wave4/codes/ at commit 2fcb546 (= tag v1.13.0 of coding-theory-records), one code at a time: rank_F2(G) = k, no all-zero column, and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d, A_d, maximum weight, even-weight and 8-divisibility exactly as listed in the release README for all 18; the extended BCH(255, 111) parent rebuilt from its generator polynomial over GF(2^8) (primitive polynomial 0x11d): [256, 21]_2, shortened at {253, 254, 255} and punctured on the 9 published coordinates it gives exactly the row space (equal RREF) of the stored [244, 18]_2 matrix. Code files, codes/index.json, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds and last-modified dates fetched live on 2026-12-14 for all 18 (n, k) and matched the release README (each lower bound raised by one, all below the upper bound); arXiv:2609.37056, 2412.15551, 2010.07278 and 2108.06752 confirmed to exist (titles checked); the abstracts of arXiv:2612.07889 (dimensions 36 to 147) and 2612.07669 (k = 18, 19, n ≤ 216) checked and neither covers these cells; Zenodo DOI 10.5281/zenodo.25176158 resolves to the release record (same title, 2026-12-14, version 1.13.0, linked to the coding-theory-records v1.13.0 GitHub release). The quasi-cyclic and Construction-X parents were not rebuilt and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25176158",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 102,
+        "after": 103,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 108",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=233&k=16"
+      }
+    },
+    {
+      "id": "gf2-n234-k16",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k15-k18",
+      "release": "coding-theory-records",
+      "subdir": "releases/216-record-binary-linear-codes-gf2-wave4",
+      "commit": "2fcb5461b18e15a6d3c9367d7d8fb90eecb51531",
+      "target": "[234, 16]_2 linear code over GF(2)",
+      "ours": "[234, 16, 104]_2",
+      "points": [
+        "[234, 16, 104]_2 · A_104 = 9,072 · all 65,535 nonzero codewords checked · 8-divisible · Construction B on [238,19,104]_2 via weight-4 dual word h1={0,49,96,108} (shorten {49,96,108}, drop zero coord 0) (quasi-cyclic [238, 19, 104]_2 parent (codetables.de)) · file releases/216-record-binary-linear-codes-gf2-wave4/codes/gf2_n234_k16_d104.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [234, 16]_2 bounds 103..108 (entry last modified 2019-04-09)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=234&k=16",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 104 is one above the codetables.de lower bound 103 and below its upper bound 108; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 18 generator-matrix files in releases/216-record-binary-linear-codes-gf2-wave4/codes/ at commit 2fcb546 (= tag v1.13.0 of coding-theory-records), one code at a time: rank_F2(G) = k, no all-zero column, and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d, A_d, maximum weight, even-weight and 8-divisibility exactly as listed in the release README for all 18; the extended BCH(255, 111) parent rebuilt from its generator polynomial over GF(2^8) (primitive polynomial 0x11d): [256, 21]_2, shortened at {253, 254, 255} and punctured on the 9 published coordinates it gives exactly the row space (equal RREF) of the stored [244, 18]_2 matrix. Code files, codes/index.json, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds and last-modified dates fetched live on 2026-12-14 for all 18 (n, k) and matched the release README (each lower bound raised by one, all below the upper bound); arXiv:2609.37056, 2412.15551, 2010.07278 and 2108.06752 confirmed to exist (titles checked); the abstracts of arXiv:2612.07889 (dimensions 36 to 147) and 2612.07669 (k = 18, 19, n ≤ 216) checked and neither covers these cells; Zenodo DOI 10.5281/zenodo.25176158 resolves to the release record (same title, 2026-12-14, version 1.13.0, linked to the coding-theory-records v1.13.0 GitHub release). The quasi-cyclic and Construction-X parents were not rebuilt and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25176158",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 103,
+        "after": 104,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 108",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=234&k=16"
+      }
+    },
+    {
+      "id": "gf2-n180-k17",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k15-k18",
+      "release": "coding-theory-records",
+      "subdir": "releases/216-record-binary-linear-codes-gf2-wave4",
+      "commit": "2fcb5461b18e15a6d3c9367d7d8fb90eecb51531",
+      "target": "[180, 17]_2 linear code over GF(2)",
+      "ours": "[180, 17, 73]_2",
+      "points": [
+        "[180, 17, 73]_2 · A_73 = 153 · all 131,071 nonzero codewords checked · Puncture 9 body coordinates {29,65,105,113,133,141,168,169,182} of Construction-X [189,17,80]_2 (Construction-X [189, 17, 80]_2 parent (codetables.de)) · file releases/216-record-binary-linear-codes-gf2-wave4/codes/gf2_n180_k17_d73.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [180, 17]_2 bounds 72..80 (entry last modified 2001-01-30)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=180&k=17",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 73 is one above the codetables.de lower bound 72 and below its upper bound 80; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 18 generator-matrix files in releases/216-record-binary-linear-codes-gf2-wave4/codes/ at commit 2fcb546 (= tag v1.13.0 of coding-theory-records), one code at a time: rank_F2(G) = k, no all-zero column, and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d, A_d, maximum weight, even-weight and 8-divisibility exactly as listed in the release README for all 18; the extended BCH(255, 111) parent rebuilt from its generator polynomial over GF(2^8) (primitive polynomial 0x11d): [256, 21]_2, shortened at {253, 254, 255} and punctured on the 9 published coordinates it gives exactly the row space (equal RREF) of the stored [244, 18]_2 matrix. Code files, codes/index.json, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds and last-modified dates fetched live on 2026-12-14 for all 18 (n, k) and matched the release README (each lower bound raised by one, all below the upper bound); arXiv:2609.37056, 2412.15551, 2010.07278 and 2108.06752 confirmed to exist (titles checked); the abstracts of arXiv:2612.07889 (dimensions 36 to 147) and 2612.07669 (k = 18, 19, n ≤ 216) checked and neither covers these cells; Zenodo DOI 10.5281/zenodo.25176158 resolves to the release record (same title, 2026-12-14, version 1.13.0, linked to the coding-theory-records v1.13.0 GitHub release). The quasi-cyclic and Construction-X parents were not rebuilt and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25176158",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 72,
+        "after": 73,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 80",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=180&k=17"
+      }
+    },
+    {
+      "id": "gf2-n181-k17",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k15-k18",
+      "release": "coding-theory-records",
+      "subdir": "releases/216-record-binary-linear-codes-gf2-wave4",
+      "commit": "2fcb5461b18e15a6d3c9367d7d8fb90eecb51531",
+      "target": "[181, 17]_2 linear code over GF(2)",
+      "ours": "[181, 17, 74]_2",
+      "points": [
+        "[181, 17, 74]_2 · A_74 = 348 · all 131,071 nonzero codewords checked · Puncture 8 body coordinates {0,74,86,97,104,162,169,176} of Construction-X [189,17,80]_2 (Construction-X [189, 17, 80]_2 parent (codetables.de)) · file releases/216-record-binary-linear-codes-gf2-wave4/codes/gf2_n181_k17_d74.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [181, 17]_2 bounds 73..81 (entry last modified 2010-11-13)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=181&k=17",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 74 is one above the codetables.de lower bound 73 and below its upper bound 81; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 18 generator-matrix files in releases/216-record-binary-linear-codes-gf2-wave4/codes/ at commit 2fcb546 (= tag v1.13.0 of coding-theory-records), one code at a time: rank_F2(G) = k, no all-zero column, and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d, A_d, maximum weight, even-weight and 8-divisibility exactly as listed in the release README for all 18; the extended BCH(255, 111) parent rebuilt from its generator polynomial over GF(2^8) (primitive polynomial 0x11d): [256, 21]_2, shortened at {253, 254, 255} and punctured on the 9 published coordinates it gives exactly the row space (equal RREF) of the stored [244, 18]_2 matrix. Code files, codes/index.json, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds and last-modified dates fetched live on 2026-12-14 for all 18 (n, k) and matched the release README (each lower bound raised by one, all below the upper bound); arXiv:2609.37056, 2412.15551, 2010.07278 and 2108.06752 confirmed to exist (titles checked); the abstracts of arXiv:2612.07889 (dimensions 36 to 147) and 2612.07669 (k = 18, 19, n ≤ 216) checked and neither covers these cells; Zenodo DOI 10.5281/zenodo.25176158 resolves to the release record (same title, 2026-12-14, version 1.13.0, linked to the coding-theory-records v1.13.0 GitHub release). The quasi-cyclic and Construction-X parents were not rebuilt and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25176158",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 73,
+        "after": 74,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 81",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=181&k=17"
+      }
+    },
+    {
+      "id": "gf2-n183-k17",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k15-k18",
+      "release": "coding-theory-records",
+      "subdir": "releases/216-record-binary-linear-codes-gf2-wave4",
+      "commit": "2fcb5461b18e15a6d3c9367d7d8fb90eecb51531",
+      "target": "[183, 17]_2 linear code over GF(2)",
+      "ours": "[183, 17, 75]_2",
+      "points": [
+        "[183, 17, 75]_2 · A_75 = 239 · all 131,071 nonzero codewords checked · Puncture 6 body coordinates {23,41,90,117,145,173} of Construction-X [189,17,80]_2 (Construction-X [189, 17, 80]_2 parent (codetables.de)) · file releases/216-record-binary-linear-codes-gf2-wave4/codes/gf2_n183_k17_d75.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [183, 17]_2 bounds 74..82 (entry last modified 2004-11-02)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=183&k=17",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 75 is one above the codetables.de lower bound 74 and below its upper bound 82; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 18 generator-matrix files in releases/216-record-binary-linear-codes-gf2-wave4/codes/ at commit 2fcb546 (= tag v1.13.0 of coding-theory-records), one code at a time: rank_F2(G) = k, no all-zero column, and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d, A_d, maximum weight, even-weight and 8-divisibility exactly as listed in the release README for all 18; the extended BCH(255, 111) parent rebuilt from its generator polynomial over GF(2^8) (primitive polynomial 0x11d): [256, 21]_2, shortened at {253, 254, 255} and punctured on the 9 published coordinates it gives exactly the row space (equal RREF) of the stored [244, 18]_2 matrix. Code files, codes/index.json, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds and last-modified dates fetched live on 2026-12-14 for all 18 (n, k) and matched the release README (each lower bound raised by one, all below the upper bound); arXiv:2609.37056, 2412.15551, 2010.07278 and 2108.06752 confirmed to exist (titles checked); the abstracts of arXiv:2612.07889 (dimensions 36 to 147) and 2612.07669 (k = 18, 19, n ≤ 216) checked and neither covers these cells; Zenodo DOI 10.5281/zenodo.25176158 resolves to the release record (same title, 2026-12-14, version 1.13.0, linked to the coding-theory-records v1.13.0 GitHub release). The quasi-cyclic and Construction-X parents were not rebuilt and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25176158",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 74,
+        "after": 75,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 82",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=183&k=17"
+      }
+    },
+    {
+      "id": "gf2-n184-k17",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k15-k18",
+      "release": "coding-theory-records",
+      "subdir": "releases/216-record-binary-linear-codes-gf2-wave4",
+      "commit": "2fcb5461b18e15a6d3c9367d7d8fb90eecb51531",
+      "target": "[184, 17]_2 linear code over GF(2)",
+      "ours": "[184, 17, 76]_2",
+      "points": [
+        "[184, 17, 76]_2 · A_76 = 867 · all 131,071 nonzero codewords checked · even-weight · Puncture odd weight-5 dual word {61,102,106,147,188} of Construction-X [189,17,80]_2 (even-weight) (Construction-X [189, 17, 80]_2 parent (codetables.de)) · file releases/216-record-binary-linear-codes-gf2-wave4/codes/gf2_n184_k17_d76.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [184, 17]_2 bounds 75..82 (entry last modified 2004-11-02)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=184&k=17",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 76 is one above the codetables.de lower bound 75 and below its upper bound 82; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 18 generator-matrix files in releases/216-record-binary-linear-codes-gf2-wave4/codes/ at commit 2fcb546 (= tag v1.13.0 of coding-theory-records), one code at a time: rank_F2(G) = k, no all-zero column, and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d, A_d, maximum weight, even-weight and 8-divisibility exactly as listed in the release README for all 18; the extended BCH(255, 111) parent rebuilt from its generator polynomial over GF(2^8) (primitive polynomial 0x11d): [256, 21]_2, shortened at {253, 254, 255} and punctured on the 9 published coordinates it gives exactly the row space (equal RREF) of the stored [244, 18]_2 matrix. Code files, codes/index.json, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds and last-modified dates fetched live on 2026-12-14 for all 18 (n, k) and matched the release README (each lower bound raised by one, all below the upper bound); arXiv:2609.37056, 2412.15551, 2010.07278 and 2108.06752 confirmed to exist (titles checked); the abstracts of arXiv:2612.07889 (dimensions 36 to 147) and 2612.07669 (k = 18, 19, n ≤ 216) checked and neither covers these cells; Zenodo DOI 10.5281/zenodo.25176158 resolves to the release record (same title, 2026-12-14, version 1.13.0, linked to the coding-theory-records v1.13.0 GitHub release). The quasi-cyclic and Construction-X parents were not rebuilt and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25176158",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 75,
+        "after": 76,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 82",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=184&k=17"
+      }
+    },
+    {
+      "id": "gf2-n229-k17",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k15-k18",
+      "release": "coding-theory-records",
+      "subdir": "releases/216-record-binary-linear-codes-gf2-wave4",
+      "commit": "2fcb5461b18e15a6d3c9367d7d8fb90eecb51531",
+      "target": "[229, 17]_2 linear code over GF(2)",
+      "ours": "[229, 17, 99]_2",
+      "points": [
+        "[229, 17, 99]_2 · A_99 = 2,710 · all 131,071 nonzero codewords checked · Puncture coord 0 of [230,17,100]_2 (orig coord 2) (quasi-cyclic [238, 19, 104]_2 parent (codetables.de)) · file releases/216-record-binary-linear-codes-gf2-wave4/codes/gf2_n229_k17_d99.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [229, 17]_2 bounds 98..105 (entry last modified 2019-04-09)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=229&k=17",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 99 is one above the codetables.de lower bound 98 and below its upper bound 105; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 18 generator-matrix files in releases/216-record-binary-linear-codes-gf2-wave4/codes/ at commit 2fcb546 (= tag v1.13.0 of coding-theory-records), one code at a time: rank_F2(G) = k, no all-zero column, and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d, A_d, maximum weight, even-weight and 8-divisibility exactly as listed in the release README for all 18; the extended BCH(255, 111) parent rebuilt from its generator polynomial over GF(2^8) (primitive polynomial 0x11d): [256, 21]_2, shortened at {253, 254, 255} and punctured on the 9 published coordinates it gives exactly the row space (equal RREF) of the stored [244, 18]_2 matrix. Code files, codes/index.json, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds and last-modified dates fetched live on 2026-12-14 for all 18 (n, k) and matched the release README (each lower bound raised by one, all below the upper bound); arXiv:2609.37056, 2412.15551, 2010.07278 and 2108.06752 confirmed to exist (titles checked); the abstracts of arXiv:2612.07889 (dimensions 36 to 147) and 2612.07669 (k = 18, 19, n ≤ 216) checked and neither covers these cells; Zenodo DOI 10.5281/zenodo.25176158 resolves to the release record (same title, 2026-12-14, version 1.13.0, linked to the coding-theory-records v1.13.0 GitHub release). The quasi-cyclic and Construction-X parents were not rebuilt and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25176158",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 98,
+        "after": 99,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 105",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=229&k=17"
+      }
+    },
+    {
+      "id": "gf2-n230-k17",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k15-k18",
+      "release": "coding-theory-records",
+      "subdir": "releases/216-record-binary-linear-codes-gf2-wave4",
+      "commit": "2fcb5461b18e15a6d3c9367d7d8fb90eecb51531",
+      "target": "[230, 17]_2 linear code over GF(2)",
+      "ours": "[230, 17, 100]_2",
+      "points": [
+        "[230, 17, 100]_2 · A_100 = 6,178 · all 131,071 nonzero codewords checked · even-weight · Shorten {0,1} of [238,19,104]_2, puncture two disjoint weight-3 dual words {49,96,108} U {50,97,109} (quasi-cyclic [238, 19, 104]_2 parent (codetables.de)) · file releases/216-record-binary-linear-codes-gf2-wave4/codes/gf2_n230_k17_d100.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [230, 17]_2 bounds 99..106 (entry last modified 2014-03-29)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=230&k=17",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 100 is one above the codetables.de lower bound 99 and below its upper bound 106; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 18 generator-matrix files in releases/216-record-binary-linear-codes-gf2-wave4/codes/ at commit 2fcb546 (= tag v1.13.0 of coding-theory-records), one code at a time: rank_F2(G) = k, no all-zero column, and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d, A_d, maximum weight, even-weight and 8-divisibility exactly as listed in the release README for all 18; the extended BCH(255, 111) parent rebuilt from its generator polynomial over GF(2^8) (primitive polynomial 0x11d): [256, 21]_2, shortened at {253, 254, 255} and punctured on the 9 published coordinates it gives exactly the row space (equal RREF) of the stored [244, 18]_2 matrix. Code files, codes/index.json, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds and last-modified dates fetched live on 2026-12-14 for all 18 (n, k) and matched the release README (each lower bound raised by one, all below the upper bound); arXiv:2609.37056, 2412.15551, 2010.07278 and 2108.06752 confirmed to exist (titles checked); the abstracts of arXiv:2612.07889 (dimensions 36 to 147) and 2612.07669 (k = 18, 19, n ≤ 216) checked and neither covers these cells; Zenodo DOI 10.5281/zenodo.25176158 resolves to the release record (same title, 2026-12-14, version 1.13.0, linked to the coding-theory-records v1.13.0 GitHub release). The quasi-cyclic and Construction-X parents were not rebuilt and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25176158",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 99,
+        "after": 100,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 106",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=230&k=17"
+      }
+    },
+    {
+      "id": "gf2-n232-k17",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k15-k18",
+      "release": "coding-theory-records",
+      "subdir": "releases/216-record-binary-linear-codes-gf2-wave4",
+      "commit": "2fcb5461b18e15a6d3c9367d7d8fb90eecb51531",
+      "target": "[232, 17]_2 linear code over GF(2)",
+      "ours": "[232, 17, 101]_2",
+      "points": [
+        "[232, 17, 101]_2 · A_101 = 4,176 · all 131,071 nonzero codewords checked · Puncture coord 0 of [233,17,102]_2 (orig coord 2) (quasi-cyclic [238, 19, 104]_2 parent (codetables.de)) · file releases/216-record-binary-linear-codes-gf2-wave4/codes/gf2_n232_k17_d101.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [232, 17]_2 bounds 100..106 (entry last modified 2014-03-28)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=232&k=17",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 101 is one above the codetables.de lower bound 100 and below its upper bound 106; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 18 generator-matrix files in releases/216-record-binary-linear-codes-gf2-wave4/codes/ at commit 2fcb546 (= tag v1.13.0 of coding-theory-records), one code at a time: rank_F2(G) = k, no all-zero column, and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d, A_d, maximum weight, even-weight and 8-divisibility exactly as listed in the release README for all 18; the extended BCH(255, 111) parent rebuilt from its generator polynomial over GF(2^8) (primitive polynomial 0x11d): [256, 21]_2, shortened at {253, 254, 255} and punctured on the 9 published coordinates it gives exactly the row space (equal RREF) of the stored [244, 18]_2 matrix. Code files, codes/index.json, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds and last-modified dates fetched live on 2026-12-14 for all 18 (n, k) and matched the release README (each lower bound raised by one, all below the upper bound); arXiv:2609.37056, 2412.15551, 2010.07278 and 2108.06752 confirmed to exist (titles checked); the abstracts of arXiv:2612.07889 (dimensions 36 to 147) and 2612.07669 (k = 18, 19, n ≤ 216) checked and neither covers these cells; Zenodo DOI 10.5281/zenodo.25176158 resolves to the release record (same title, 2026-12-14, version 1.13.0, linked to the coding-theory-records v1.13.0 GitHub release). The quasi-cyclic and Construction-X parents were not rebuilt and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25176158",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 100,
+        "after": 101,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 106",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=232&k=17"
+      }
+    },
+    {
+      "id": "gf2-n233-k17",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k15-k18",
+      "release": "coding-theory-records",
+      "subdir": "releases/216-record-binary-linear-codes-gf2-wave4",
+      "commit": "2fcb5461b18e15a6d3c9367d7d8fb90eecb51531",
+      "target": "[233, 17]_2 linear code over GF(2)",
+      "ours": "[233, 17, 102]_2",
+      "points": [
+        "[233, 17, 102]_2 · A_102 = 9,540 · all 131,071 nonzero codewords checked · even-weight · Shorten {0,1} of [238,19,104]_2, puncture odd weight-3 dual word {49,96,108} (from h1) (quasi-cyclic [238, 19, 104]_2 parent (codetables.de)) · file releases/216-record-binary-linear-codes-gf2-wave4/codes/gf2_n233_k17_d102.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [233, 17]_2 bounds 101..107 (entry last modified 2014-03-28)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=233&k=17",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 102 is one above the codetables.de lower bound 101 and below its upper bound 107; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 18 generator-matrix files in releases/216-record-binary-linear-codes-gf2-wave4/codes/ at commit 2fcb546 (= tag v1.13.0 of coding-theory-records), one code at a time: rank_F2(G) = k, no all-zero column, and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d, A_d, maximum weight, even-weight and 8-divisibility exactly as listed in the release README for all 18; the extended BCH(255, 111) parent rebuilt from its generator polynomial over GF(2^8) (primitive polynomial 0x11d): [256, 21]_2, shortened at {253, 254, 255} and punctured on the 9 published coordinates it gives exactly the row space (equal RREF) of the stored [244, 18]_2 matrix. Code files, codes/index.json, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds and last-modified dates fetched live on 2026-12-14 for all 18 (n, k) and matched the release README (each lower bound raised by one, all below the upper bound); arXiv:2609.37056, 2412.15551, 2010.07278 and 2108.06752 confirmed to exist (titles checked); the abstracts of arXiv:2612.07889 (dimensions 36 to 147) and 2612.07669 (k = 18, 19, n ≤ 216) checked and neither covers these cells; Zenodo DOI 10.5281/zenodo.25176158 resolves to the release record (same title, 2026-12-14, version 1.13.0, linked to the coding-theory-records v1.13.0 GitHub release). The quasi-cyclic and Construction-X parents were not rebuilt and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25176158",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 101,
+        "after": 102,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 107",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=233&k=17"
+      }
+    },
+    {
+      "id": "gf2-n230-k18",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k15-k18",
+      "release": "coding-theory-records",
+      "subdir": "releases/216-record-binary-linear-codes-gf2-wave4",
+      "commit": "2fcb5461b18e15a6d3c9367d7d8fb90eecb51531",
+      "target": "[230, 18]_2 linear code over GF(2)",
+      "ours": "[230, 18, 99]_2",
+      "points": [
+        "[230, 18, 99]_2 · A_99 = 4,729 · all 262,143 nonzero codewords checked · Puncture coord 0 of [231,18,100]_2 (orig coord 1) (quasi-cyclic [238, 19, 104]_2 parent (codetables.de)) · file releases/216-record-binary-linear-codes-gf2-wave4/codes/gf2_n230_k18_d99.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [230, 18]_2 bounds 98..104 (entry last modified 2014-03-29)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=230&k=18",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 99 is one above the codetables.de lower bound 98 and below its upper bound 104; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 18 generator-matrix files in releases/216-record-binary-linear-codes-gf2-wave4/codes/ at commit 2fcb546 (= tag v1.13.0 of coding-theory-records), one code at a time: rank_F2(G) = k, no all-zero column, and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d, A_d, maximum weight, even-weight and 8-divisibility exactly as listed in the release README for all 18; the extended BCH(255, 111) parent rebuilt from its generator polynomial over GF(2^8) (primitive polynomial 0x11d): [256, 21]_2, shortened at {253, 254, 255} and punctured on the 9 published coordinates it gives exactly the row space (equal RREF) of the stored [244, 18]_2 matrix. Code files, codes/index.json, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds and last-modified dates fetched live on 2026-12-14 for all 18 (n, k) and matched the release README (each lower bound raised by one, all below the upper bound); arXiv:2609.37056, 2412.15551, 2010.07278 and 2108.06752 confirmed to exist (titles checked); the abstracts of arXiv:2612.07889 (dimensions 36 to 147) and 2612.07669 (k = 18, 19, n ≤ 216) checked and neither covers these cells; Zenodo DOI 10.5281/zenodo.25176158 resolves to the release record (same title, 2026-12-14, version 1.13.0, linked to the coding-theory-records v1.13.0 GitHub release). The quasi-cyclic and Construction-X parents were not rebuilt and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25176158",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 98,
+        "after": 99,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 104",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=230&k=18"
+      }
+    },
+    {
+      "id": "gf2-n231-k18",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k15-k18",
+      "release": "coding-theory-records",
+      "subdir": "releases/216-record-binary-linear-codes-gf2-wave4",
+      "commit": "2fcb5461b18e15a6d3c9367d7d8fb90eecb51531",
+      "target": "[231, 18]_2 linear code over GF(2)",
+      "ours": "[231, 18, 100]_2",
+      "points": [
+        "[231, 18, 100]_2 · A_100 = 10,956 · all 262,143 nonzero codewords checked · even-weight · Shorten sunflower center 0 of [238,19,104]_2, puncture two disjoint weight-3 dual petals {49,96,108} U {79,156,191} (quasi-cyclic [238, 19, 104]_2 parent (codetables.de)) · file releases/216-record-binary-linear-codes-gf2-wave4/codes/gf2_n231_k18_d100.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [231, 18]_2 bounds 99..104 (entry last modified 2014-03-29)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=231&k=18",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 100 is one above the codetables.de lower bound 99 and below its upper bound 104; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 18 generator-matrix files in releases/216-record-binary-linear-codes-gf2-wave4/codes/ at commit 2fcb546 (= tag v1.13.0 of coding-theory-records), one code at a time: rank_F2(G) = k, no all-zero column, and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d, A_d, maximum weight, even-weight and 8-divisibility exactly as listed in the release README for all 18; the extended BCH(255, 111) parent rebuilt from its generator polynomial over GF(2^8) (primitive polynomial 0x11d): [256, 21]_2, shortened at {253, 254, 255} and punctured on the 9 published coordinates it gives exactly the row space (equal RREF) of the stored [244, 18]_2 matrix. Code files, codes/index.json, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds and last-modified dates fetched live on 2026-12-14 for all 18 (n, k) and matched the release README (each lower bound raised by one, all below the upper bound); arXiv:2609.37056, 2412.15551, 2010.07278 and 2108.06752 confirmed to exist (titles checked); the abstracts of arXiv:2612.07889 (dimensions 36 to 147) and 2612.07669 (k = 18, 19, n ≤ 216) checked and neither covers these cells; Zenodo DOI 10.5281/zenodo.25176158 resolves to the release record (same title, 2026-12-14, version 1.13.0, linked to the coding-theory-records v1.13.0 GitHub release). The quasi-cyclic and Construction-X parents were not rebuilt and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25176158",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 99,
+        "after": 100,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 104",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=231&k=18"
+      }
+    },
+    {
+      "id": "gf2-n233-k18",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k15-k18",
+      "release": "coding-theory-records",
+      "subdir": "releases/216-record-binary-linear-codes-gf2-wave4",
+      "commit": "2fcb5461b18e15a6d3c9367d7d8fb90eecb51531",
+      "target": "[233, 18]_2 linear code over GF(2)",
+      "ours": "[233, 18, 101]_2",
+      "points": [
+        "[233, 18, 101]_2 · A_101 = 7,328 · all 262,143 nonzero codewords checked · Puncture coord 0 of [234,18,102]_2 (orig coord 1) (quasi-cyclic [238, 19, 104]_2 parent (codetables.de)) · file releases/216-record-binary-linear-codes-gf2-wave4/codes/gf2_n233_k18_d101.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [233, 18]_2 bounds 100..106 (entry last modified 2014-03-28)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=233&k=18",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 101 is one above the codetables.de lower bound 100 and below its upper bound 106; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 18 generator-matrix files in releases/216-record-binary-linear-codes-gf2-wave4/codes/ at commit 2fcb546 (= tag v1.13.0 of coding-theory-records), one code at a time: rank_F2(G) = k, no all-zero column, and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d, A_d, maximum weight, even-weight and 8-divisibility exactly as listed in the release README for all 18; the extended BCH(255, 111) parent rebuilt from its generator polynomial over GF(2^8) (primitive polynomial 0x11d): [256, 21]_2, shortened at {253, 254, 255} and punctured on the 9 published coordinates it gives exactly the row space (equal RREF) of the stored [244, 18]_2 matrix. Code files, codes/index.json, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds and last-modified dates fetched live on 2026-12-14 for all 18 (n, k) and matched the release README (each lower bound raised by one, all below the upper bound); arXiv:2609.37056, 2412.15551, 2010.07278 and 2108.06752 confirmed to exist (titles checked); the abstracts of arXiv:2612.07889 (dimensions 36 to 147) and 2612.07669 (k = 18, 19, n ≤ 216) checked and neither covers these cells; Zenodo DOI 10.5281/zenodo.25176158 resolves to the release record (same title, 2026-12-14, version 1.13.0, linked to the coding-theory-records v1.13.0 GitHub release). The quasi-cyclic and Construction-X parents were not rebuilt and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25176158",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 100,
+        "after": 101,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 106",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=233&k=18"
+      }
+    },
+    {
+      "id": "gf2-n234-k18",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k15-k18",
+      "release": "coding-theory-records",
+      "subdir": "releases/216-record-binary-linear-codes-gf2-wave4",
+      "commit": "2fcb5461b18e15a6d3c9367d7d8fb90eecb51531",
+      "target": "[234, 18]_2 linear code over GF(2)",
+      "ours": "[234, 18, 102]_2",
+      "points": [
+        "[234, 18, 102]_2 · A_102 = 16,868 · all 262,143 nonzero codewords checked · even-weight · Shorten coord 0 of [238,19,104]_2, puncture odd weight-3 dual word {49,96,108} (from h1) (quasi-cyclic [238, 19, 104]_2 parent (codetables.de)) · file releases/216-record-binary-linear-codes-gf2-wave4/codes/gf2_n234_k18_d102.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [234, 18]_2 bounds 101..106 (entry last modified 2019-04-09)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=234&k=18",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 102 is one above the codetables.de lower bound 101 and below its upper bound 106; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 18 generator-matrix files in releases/216-record-binary-linear-codes-gf2-wave4/codes/ at commit 2fcb546 (= tag v1.13.0 of coding-theory-records), one code at a time: rank_F2(G) = k, no all-zero column, and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d, A_d, maximum weight, even-weight and 8-divisibility exactly as listed in the release README for all 18; the extended BCH(255, 111) parent rebuilt from its generator polynomial over GF(2^8) (primitive polynomial 0x11d): [256, 21]_2, shortened at {253, 254, 255} and punctured on the 9 published coordinates it gives exactly the row space (equal RREF) of the stored [244, 18]_2 matrix. Code files, codes/index.json, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds and last-modified dates fetched live on 2026-12-14 for all 18 (n, k) and matched the release README (each lower bound raised by one, all below the upper bound); arXiv:2609.37056, 2412.15551, 2010.07278 and 2108.06752 confirmed to exist (titles checked); the abstracts of arXiv:2612.07889 (dimensions 36 to 147) and 2612.07669 (k = 18, 19, n ≤ 216) checked and neither covers these cells; Zenodo DOI 10.5281/zenodo.25176158 resolves to the release record (same title, 2026-12-14, version 1.13.0, linked to the coding-theory-records v1.13.0 GitHub release). The quasi-cyclic and Construction-X parents were not rebuilt and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25176158",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 101,
+        "after": 102,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 106",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=234&k=18"
+      }
+    },
+    {
+      "id": "gf2-n243-k18",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k15-k18",
+      "release": "coding-theory-records",
+      "subdir": "releases/216-record-binary-linear-codes-gf2-wave4",
+      "commit": "2fcb5461b18e15a6d3c9367d7d8fb90eecb51531",
+      "target": "[243, 18]_2 linear code over GF(2)",
+      "ours": "[243, 18, 105]_2",
+      "points": [
+        "[243, 18, 105]_2 · A_105 = 3,506 · all 262,143 nonzero codewords checked · Puncture coord 0 of [244,18,106]_2 (extended BCH(255, 111) [256, 21, 112]_2 parent (codetables.de)) · file releases/216-record-binary-linear-codes-gf2-wave4/codes/gf2_n243_k18_d105.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [243, 18]_2 bounds 104..112 (entry last modified 2014-03-29)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=243&k=18",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 105 is one above the codetables.de lower bound 104 and below its upper bound 112; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 18 generator-matrix files in releases/216-record-binary-linear-codes-gf2-wave4/codes/ at commit 2fcb546 (= tag v1.13.0 of coding-theory-records), one code at a time: rank_F2(G) = k, no all-zero column, and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d, A_d, maximum weight, even-weight and 8-divisibility exactly as listed in the release README for all 18; the extended BCH(255, 111) parent rebuilt from its generator polynomial over GF(2^8) (primitive polynomial 0x11d): [256, 21]_2, shortened at {253, 254, 255} and punctured on the 9 published coordinates it gives exactly the row space (equal RREF) of the stored [244, 18]_2 matrix. Code files, codes/index.json, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds and last-modified dates fetched live on 2026-12-14 for all 18 (n, k) and matched the release README (each lower bound raised by one, all below the upper bound); arXiv:2609.37056, 2412.15551, 2010.07278 and 2108.06752 confirmed to exist (titles checked); the abstracts of arXiv:2612.07889 (dimensions 36 to 147) and 2612.07669 (k = 18, 19, n ≤ 216) checked and neither covers these cells; Zenodo DOI 10.5281/zenodo.25176158 resolves to the release record (same title, 2026-12-14, version 1.13.0, linked to the coding-theory-records v1.13.0 GitHub release). The quasi-cyclic and Construction-X parents were not rebuilt and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25176158",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 104,
+        "after": 105,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 112",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=243&k=18"
+      }
+    },
+    {
+      "id": "gf2-n244-k18",
+      "kind": "linear-code",
+      "family": "linear-codes-gf2-k15-k18",
+      "release": "coding-theory-records",
+      "subdir": "releases/216-record-binary-linear-codes-gf2-wave4",
+      "commit": "2fcb5461b18e15a6d3c9367d7d8fb90eecb51531",
+      "target": "[244, 18]_2 linear code over GF(2)",
+      "ours": "[244, 18, 106]_2",
+      "points": [
+        "[244, 18, 106]_2 · A_106 = 8,102 · all 262,143 nonzero codewords checked · even-weight · Shorten ExtBCH(255,111) [256,21,112]_2 at {253,254,255}, puncture union of 3 disjoint weight-3 dual words (extended BCH(255, 111) [256, 21, 112]_2 parent (codetables.de)) · file releases/216-record-binary-linear-codes-gf2-wave4/codes/gf2_n244_k18_d106.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [244, 18]_2 bounds 105..112 (entry last modified 2001-01-30)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=244&k=18",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 106 is one above the codetables.de lower bound 105 and below its upper bound 112; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written in Python from the definitions, sharing no code with the release) run on the 18 generator-matrix files in releases/216-record-binary-linear-codes-gf2-wave4/codes/ at commit 2fcb546 (= tag v1.13.0 of coding-theory-records), one code at a time: rank_F2(G) = k, no all-zero column, and the full weight distribution by Gray-code enumeration of all 2^k − 1 nonzero codewords, giving d, A_d, maximum weight, even-weight and 8-divisibility exactly as listed in the release README for all 18; the extended BCH(255, 111) parent rebuilt from its generator polynomial over GF(2^8) (primitive polynomial 0x11d): [256, 21]_2, shortened at {253, 254, 255} and punctured on the 9 published coordinates it gives exactly the row space (equal RREF) of the stored [244, 18]_2 matrix. Code files, codes/index.json, README.md and PRIOR_ART_PROOF.json matched SHA256SUMS; codetables.de q = 2 bounds and last-modified dates fetched live on 2026-12-14 for all 18 (n, k) and matched the release README (each lower bound raised by one, all below the upper bound); arXiv:2609.37056, 2412.15551, 2010.07278 and 2108.06752 confirmed to exist (titles checked); the abstracts of arXiv:2612.07889 (dimensions 36 to 147) and 2612.07669 (k = 18, 19, n ≤ 216) checked and neither covers these cells; Zenodo DOI 10.5281/zenodo.25176158 resolves to the release record (same title, 2026-12-14, version 1.13.0, linked to the coding-theory-records v1.13.0 GitHub release). The quasi-cyclic and Construction-X parents were not rebuilt and the bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25176158",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 105,
+        "after": 106,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 112",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=244&k=18"
+      }
+    },
+    {
       "id": "f3-cn6-negacyclic-rank14",
       "kind": "bilinear-rank",
       "family": "f3-negacyclic",
@@ -37319,6 +38012,12 @@
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-14",
+      "kind": "published",
+      "text": "Binary linear codes, fourth release: 18 new codes over GF(2) with k = 15 to 18 and 180 ≤ n ≤ 244, each one above the lower bound in Grassl's codetables.de: [232, 15, 103]_2, [233, 15, 104]_2, [233, 16, 103]_2, [234, 16, 104]_2, [180, 17, 73]_2, [181, 17, 74]_2, [183, 17, 75]_2, [184, 17, 76]_2, [229, 17, 99]_2, [230, 17, 100]_2, [232, 17, 101]_2, [233, 17, 102]_2, [230, 18, 99]_2, [231, 18, 100]_2, [233, 18, 101]_2, [234, 18, 102]_2, [243, 18, 105]_2 and [244, 18, 106]_2. Four raise bounds unchanged since 2001; [233, 15, 104]_2 and [234, 16, 104]_2 are 8-divisible. Built by Construction B and odd-weight dual-codeword puncturing from quasi-cyclic, extended BCH and Construction-X parents listed at codetables.de. Checked over all 2^k − 1 nonzero codewords. Not claimed optimal.",
+      "link": "/research/#linear-codes-gf2-k15-k18"
+    },
     {
       "date": "2026-12-14",
       "kind": "published",
