@@ -1040,6 +1040,15 @@
       "page": null
     },
     {
+      "id": "m5-m6-gf5-gf7-d7-d8-codes",
+      "title": "A 6-general set in PG(9, 5) and a 7-general set in PG(9, 7) (lower bounds on m_5(9, 5) and m_6(9, 7)): [34, 24, 7]_5 and [25, 15, 8]_7 linear codes",
+      "kind": "geometry",
+      "intro": "Two explicit point sets: 34 points in PG(9, 5) with every six linearly independent (a 6-general set) and 25 points in PG(9, 7) with every seven linearly independent (a 7-general set). As parity-check matrices they give [34, 24, 7]_5 and [25, 15, 8]_7 linear codes (and strength-6 and strength-7 orthogonal arrays OA(5^10, 34, 5, 6) and OA(7^10, 25, 7, 7)). Grassl's codetables.de lists d = 6 (upper bound 8) for [34, 24]_5 and d = 7 (upper bound 9) for [25, 15]_7; its longest listed codes with these redundancy and distance are [33, 23, 7]_5 (Edel and Bierbrauer, EB3) and [24, 14, 8]_7 (Daskalov, quasi-cyclic), so m_5(9, 5) ≥ 34 and m_6(9, 7) ≥ 25. MinT lists the same 33 for q = 5 and 24 for q = 7 (22 from its own constructions plus the Daskalov code from codetables.de). Not claimed optimal. Size = number of points (higher is better).",
+      "release": "finite-geometry-records",
+      "doi": "10.5281/zenodo.25178905",
+      "page": null
+    },
+    {
       "id": "vdw-2-colour-12-term",
       "title": "Van der Waerden number W(2, 12): a 2-colouring of {1, …, 745559} with no monochromatic 12-term arithmetic progression",
       "kind": "other",
@@ -29346,6 +29355,108 @@
       }
     },
     {
+      "id": "pg9-q5-m5-34",
+      "kind": "large-cap",
+      "family": "m5-m6-gf5-gf7-d7-d8-codes",
+      "release": "finite-geometry-records",
+      "commit": "ef1fb6dba32663e3c7177e4a911cd42c081f54fd",
+      "target": "Largest 6-general set m_5(9, 5) in PG(9, 5) (2,441,406 points); distance-7 codes of redundancy 10 over GF(5)",
+      "ours": "34-point 6-general set",
+      "points": [
+        "34-point 6-general set in PG(9, 5): every six points linearly independent (all 1,344,904 sextuples) · file releases/223-record-m5-m6-gf5-gf7-d7-d8-codes/codes/H_gf5_n34_k24_d7.txt",
+        "[34, 24, 7]_5 code (generator matrix releases/223-record-m5-m6-gf5-gf7-d7-d8-codes/codes/G_gf5_n34_k24_d7.txt) and OA(5^10, 34, 5, 6) · codetables.de lists d = 6 (upper bound 8) for [34, 24]_5"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de (2026-12-14): [33, 23, 7]_5 (Edel and Bierbrauer, EB3, last modified 2003-06-26), so m_5(9, 5) ≥ 33; [34, 24]_5 and [35, 25]_5 listed with d = 6, upper bound 8 ([34, 24, 6]_5 from Daskalov's [62, 53, 6]_5 by shortening and subcode)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=5&n=33&k=23",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Schürer and Schmid, MinT (2026-12-14): linear OA(5^10, 33, 5, 6) from the [33, 23, 7]_5 code (inverting Construction Y1), LP upper bound s ≤ 96",
+          "source": "http://mint.sbg.ac.at/query.php?i=c&de=1&b=5&d=7&t=4",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "arXiv:2611.14433 (2026, quasi-cyclic codes and Construction X over GF(7), GF(8), GF(9), k = 8 only), arXiv:2108.08619, arXiv:2007.00604 and arXiv:2512.13370: no [n, n − 10, 7]_5 code with n ≥ 34 (per the release's literature check)",
+          "source": "https://arxiv.org/abs/2611.14433",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/223-record-m5-m6-gf5-gf7-d7-d8-codes",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "34 is 1 above the 33 from the [33, 23, 7]_5 code listed at codetables.de and MinT; m_5(9, 5) ≥ 34. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the two code files in releases/223-record-m5-m6-gf5-gf7-d7-d8-codes at commit ef1fb6d (= tag v1.5.0 of finite-geometry-records), one code at a time: SHA-256 of all 12 files listed in releases/223-record-m5-m6-gf5-gf7-d7-d8-codes/SHA256SUMS matched; GF(5) and GF(7) as integers mod q; H has rank 10 and G rank 24 and 15, with G·H^T = 0; all n + C(n, 2)(q − 1) + C(n, 3)(q − 1)^2 combinations of at most three columns with leading coefficient 1 are nonzero and pairwise distinct after normalization (98,022 and 84,625 points), so every six columns are independent (d ≥ 7); for the GF(7) code none of the C(25, 4)·6^3 = 2,732,400 normalized four-column combinations is zero or equal to one of them, so every seven columns are independent (d ≥ 8); the stated weight-7 and weight-8 codewords have zero syndrome, so d = 7 and d = 8 exactly; a mutation control (last column replaced by a sum of other columns) was rejected for each code. The last row of H is 0/1 with 24 + 10 and 17 + 8 columns, as stated. DOI 10.5281/zenodo.25178905 checked through the DataCite record (VerifyHash, Zenodo, version 1.5.0, created 2026-12-14, same title, supplement to the finite-geometry-records v1.5.0 GitHub release). codetables.de fetched live for [33, 23]_5, [34, 24]_5, [35, 25]_5, [24, 14]_7, [25, 15]_7 and [26, 16]_7: lower bounds 7, 6, 6, 8, 7, 7; upper bounds 8 for q = 5 and 9 for q = 7; [33, 23, 7]_5 by EB3 (last modified 2003-06-26), [24, 14, 8]_7 by Daskalov (quasi-cyclic, last modified 2007-02-12). MinT (database updated 2024-09-05) fetched live: linear OA(5^10, s, 5, 6) up to s = 33 (LP bound 96); OA(7^10, s, 7, 7) up to s = 24 via the Daskalov code (22 constructive; bound 104). The release's '22 -> 25' for MinT counts only MinT's own construction; we compare with 24. A web search found no [34, 24, 7]_5 or [25, 15, 8]_7 code; the release's literature check (arXiv:2611.14433, 2108.08619, 2007.00604, 2512.13370, 1212.5197, the Braun–Kohnert–Wassermann list) was not re-read. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25178905",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 33,
+        "after": 34,
+        "by": "Edel and Bierbrauer (codetables.de)",
+        "note": "",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=5&n=33&k=23"
+      }
+    },
+    {
+      "id": "pg9-q7-m6-25",
+      "kind": "large-cap",
+      "family": "m5-m6-gf5-gf7-d7-d8-codes",
+      "release": "finite-geometry-records",
+      "commit": "ef1fb6dba32663e3c7177e4a911cd42c081f54fd",
+      "target": "Largest 7-general set m_6(9, 7) in PG(9, 7) (47,079,208 points); distance-8 codes of redundancy 10 over GF(7)",
+      "ours": "25-point 7-general set",
+      "points": [
+        "25-point 7-general set in PG(9, 7): every seven points linearly independent (all 480,700 septuples) · file releases/223-record-m5-m6-gf5-gf7-d7-d8-codes/codes/H_gf7_n25_k15_d8.txt",
+        "[25, 15, 8]_7 code (generator matrix releases/223-record-m5-m6-gf5-gf7-d7-d8-codes/codes/G_gf7_n25_k15_d8.txt) and OA(7^10, 25, 7, 7) · codetables.de lists d = 7 (upper bound 9) for [25, 15]_7"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de (2026-12-14): [24, 14, 8]_7 (Daskalov, quasi-cyclic, last modified 2007-02-12), so m_6(9, 7) ≥ 24; [25, 15]_7 and [26, 16]_7 listed with d = 7, upper bound 9 ([25, 15, 7]_7 from the cyclic [50, 38, 8]_7 code via Construction B2, shortening and puncturing)",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=7&n=24&k=14",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Schürer and Schmid, MinT (2026-12-14): linear OA(7^10, 24, 7, 7) from the Daskalov code in Grassl's database (22 from MinT's own constructions), upper bound s ≤ 104",
+          "source": "http://mint.sbg.ac.at/query.php?i=c&de=1&b=7&d=8&t=3",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "arXiv:2611.14433 (2026, quasi-cyclic codes and Construction X over GF(7), GF(8), GF(9), k = 8 only), arXiv:2108.08619, arXiv:2007.00604 and arXiv:2512.13370: no [n, n − 10, 8]_7 code with n ≥ 25 (per the release's literature check)",
+          "source": "https://arxiv.org/abs/2611.14433",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/223-record-m5-m6-gf5-gf7-d7-d8-codes",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "25 is 1 above the 24 from the [24, 14, 8]_7 code listed at codetables.de and MinT; m_6(9, 7) ≥ 25. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the two code files in releases/223-record-m5-m6-gf5-gf7-d7-d8-codes at commit ef1fb6d (= tag v1.5.0 of finite-geometry-records), one code at a time: SHA-256 of all 12 files listed in releases/223-record-m5-m6-gf5-gf7-d7-d8-codes/SHA256SUMS matched; GF(5) and GF(7) as integers mod q; H has rank 10 and G rank 24 and 15, with G·H^T = 0; all n + C(n, 2)(q − 1) + C(n, 3)(q − 1)^2 combinations of at most three columns with leading coefficient 1 are nonzero and pairwise distinct after normalization (98,022 and 84,625 points), so every six columns are independent (d ≥ 7); for the GF(7) code none of the C(25, 4)·6^3 = 2,732,400 normalized four-column combinations is zero or equal to one of them, so every seven columns are independent (d ≥ 8); the stated weight-7 and weight-8 codewords have zero syndrome, so d = 7 and d = 8 exactly; a mutation control (last column replaced by a sum of other columns) was rejected for each code. The last row of H is 0/1 with 24 + 10 and 17 + 8 columns, as stated. DOI 10.5281/zenodo.25178905 checked through the DataCite record (VerifyHash, Zenodo, version 1.5.0, created 2026-12-14, same title, supplement to the finite-geometry-records v1.5.0 GitHub release). codetables.de fetched live for [33, 23]_5, [34, 24]_5, [35, 25]_5, [24, 14]_7, [25, 15]_7 and [26, 16]_7: lower bounds 7, 6, 6, 8, 7, 7; upper bounds 8 for q = 5 and 9 for q = 7; [33, 23, 7]_5 by EB3 (last modified 2003-06-26), [24, 14, 8]_7 by Daskalov (quasi-cyclic, last modified 2007-02-12). MinT (database updated 2024-09-05) fetched live: linear OA(5^10, s, 5, 6) up to s = 33 (LP bound 96); OA(7^10, s, 7, 7) up to s = 24 via the Daskalov code (22 constructive; bound 104). The release's '22 -> 25' for MinT counts only MinT's own construction; we compare with 24. A web search found no [34, 24, 7]_5 or [25, 15, 8]_7 code; the release's literature check (arXiv:2611.14433, 2108.08619, 2007.00604, 2512.13370, 1212.5197, the Braun–Kohnert–Wassermann list) was not re-read. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25178905",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 24,
+        "after": 25,
+        "by": "Daskalov (codetables.de)",
+        "note": "",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=7&n=24&k=14"
+      }
+    },
+    {
       "id": "vdw-w2-12-745559",
       "kind": "other",
       "family": "vdw-2-colour-12-term",
@@ -39386,6 +39497,12 @@
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-14",
+      "kind": "published",
+      "text": "Distance-7 and distance-8 codes over GF(5) and GF(7): a 34-point set in PG(9, 5) with every six points linearly independent and a 25-point set in PG(9, 7) with every seven linearly independent give [34, 24, 7]_5 and [25, 15, 8]_7 linear codes, where codetables.de lists d = 6 and d = 7. The longest such codes listed there have length 33 (Edel and Bierbrauer) and 24 (Daskalov), so m_5(9, 5) ≥ 34 and m_6(9, 7) ≥ 25. Both codes were checked exhaustively. Not claimed optimal.",
+      "link": "/research/#m5-m6-gf5-gf7-d7-d8-codes"
+    },
     {
       "date": "2026-12-14",
       "kind": "published",
