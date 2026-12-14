@@ -1346,6 +1346,15 @@
       "page": null
     },
     {
+      "id": "pqc-r3-mqom",
+      "title": "MQOM and QR-UOV circuits (NIST additional signatures, Round 3)",
+      "kind": "circuit",
+      "intro": "Pure-{AND, XOR} Boolean circuits for the multivariate signature candidates MQOM v2.1/v3 (GF(2^16) = GF(2^8)[X]/(X^2 + X + 32) over the Rijndael field) and QR-UOV, compared on AND gates (the cost driver in masking, garbled circuits, MPC and FHE). Targets we audited where a published result is the best known and VerifyHash has published none.",
+      "release": null,
+      "doi": null,
+      "page": null
+    },
+    {
       "id": "other",
       "title": "Other releases (not counted as records)",
       "kind": "other",
@@ -39493,6 +39502,47 @@
         "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time on the gate lists in releases/215-mpc-fhe-prince-midori-mantis-craft-circuits at commit 47287fc (= tag v1.16.0): SHA-256 matched releases/215-mpc-fhe-prince-midori-mantis-craft-circuits/SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), zero dead gates and no unused inputs recomputed and matched to circuits/index.json; 10,784 gates (1,984 AND, 7,193 XOR, 1,607 XNOR) GD 266 AD 62; gives 4 CRAFT test vectors, including the specification vector of Beierle et al. (ToSC 2019(1)): K = 27a6781a43f364bc 916708d5fbb5aefe, T = 54cd94ffd0670a58, P = 5734f006d8d88a3e → a17d6bd4beeb996f; the other three vectors were taken from the release. Pohle et al. Table V and Appendix read in the arXiv LaTeX source. Zenodo DOI 10.5281/zenodo.25176349 checked (VerifyHash, 2026-12-14, version 1.16.0, linked to the boolean-circuits v1.16.0 GitHub release)"
       },
       "doi": "10.5281/zenodo.25176349"
+    },
+    {
+      "id": "mqom-gf216-mul",
+      "kind": "circuit",
+      "family": "pqc-r3-mqom",
+      "release": null,
+      "commit": null,
+      "target": "MQOM v2.1/v3 GF(2^16) multiplication in the tower basis GF(2^8)[X]/(X^2 + X + 32), GF(2^8) mod x^8 + x^4 + x^3 + x + 1 (32 in → 16), AND gates at AND-depth 1",
+      "ours": null,
+      "points": [],
+      "compared_with": [
+        {
+          "text": "Cenk & Özbudak, On multiplication in finite fields, J. Complexity 26(2):172–186, 2010 (Table 1), as recalled in Ballet et al., Russian Math. Surveys 76(1):29–89, 2021 (arXiv 1906.07456), Table 2: μ2^sym(16) ≤ 60 (and μ4^sym(8) ≤ 20), i.e. 60 AND · AD 1 over GF(2) in any basis of GF(2^16); upper bound only, no gate list or total gate count published",
+          "source": "https://arxiv.org/abs/1906.07456",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "S. Ballet, A. Bonnecaze and B. Pacifico, Multiplication in finite fields with Chudnovsky-type algorithms on the projective line (arXiv 2007.16082, 2020; WCC 2022), Table 'Bilinear complexity of U_{q,n}': μ(U_{4,8}) = 20 multiplications in GF(4), marked there as equal to the earlier Table 2 bound; with the 3-multiplication Karatsuba step for GF(4) over GF(2) this is again 60 AND · AD 1; explicit construction, no gate list",
+          "source": "https://arxiv.org/abs/2007.16082",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "others-only",
+      "holder": "Murat Cenk and Ferruh Özbudak",
+      "note": "VerifyHash has not published an MQOM circuit. Bilinear rank does not depend on the basis, so the 60-multiplication bound for GF(2^16) gives a 60-AND, AND-depth-1 multiplier in the MQOM tower basis; a 60-AND circuit can at best tie it. Ballet, Bonnecaze and Pacifico (2020) reach the same 60 through μ(U_{4,8}) = 20 but are later than Cenk & Özbudak (2010), so the record stays with the first publication. QR-UOV prime-field and quotient-ring targets audited at the same time have no published gate-level circuit and are not listed.",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "Cenk & Özbudak bound read from the LaTeX source of arXiv 1906.07456, Table 2 'Best known bounds on complexities for small fields' (recalled from Cenk & Özbudak 2010, Table 1): μ2^sym(16) ≤ 60, μ4^sym(8) ≤ 20; Ballet–Bonnecaze–Pacifico table read from the LaTeX source of arXiv 2007.16082 (v2): μ(U_{4,8}) = 20, underlined as equal to the survey bound; MQOM tower basis checked in the mqom/mqom-v3 reference code (fields/fields_ref.h, gf256to2_mult_ref, commit 920eea54f6760694515f0b4b42aa086f857dac64): c0 = a0b0 + 32·a1b1, c1 = (a0 + a1)(b0 + b1) + a0b0 with GF(2^8) modulus 0x11B, i.e. reduction by X^2 + X + 32; X^2 + X + 32 recomputed as irreducible over GF(2^8)/0x11B (Tr(32) = 1, no root); a rank-r bilinear algorithm over GF(2) is an AND-depth-1 circuit with r AND gates in any basis"
+      },
+      "better": {
+        "name": "Murat Cenk and Ferruh Özbudak",
+        "summary": "μ2^sym(16) ≤ 60: 60 AND · AD 1 bilinear algorithm for GF(2^16), valid in the MQOM tower basis GF(2^8)[X]/(X^2 + X + 32) by a linear change of basis (J. Complexity 26(2):172–186, 2010, Table 1; recalled in Ballet et al. 2021, Table 2); tied later by Ballet, Bonnecaze and Pacifico (μ(U_{4,8}) = 20, arXiv 2007.16082); bound only, no public gate list",
+        "where": "Cenk & Özbudak, J. Complexity 26(2):172–186, 2010, Table 1; Ballet et al., Russian Math. Surveys 76(1):29–89, 2021, Table 2",
+        "url": "https://arxiv.org/abs/1906.07456",
+        "file": null,
+        "verified": "2026-12-14",
+        "how": "bounds read from the LaTeX sources of arXiv 1906.07456 (Table 2) and arXiv 2007.16082 (bilinear-complexity table); MQOM basis taken from the mqom/mqom-v3 reference code at commit 920eea5; paper-only, no gate list published"
+      },
+      "doi": null
     }
   ],
   "repository": "https://github.com/verifyhash/records",
