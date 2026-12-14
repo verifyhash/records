@@ -1166,6 +1166,15 @@
       "page": null
     },
     {
+      "id": "kuznyechik",
+      "title": "Kuznyechik / Streebog S-box (π, π⁻¹) and Kuznyechik-128 circuits (GOST R 34.12-2015, GOST R 34.11-2012)",
+      "kind": "circuit",
+      "intro": "11 circuits over {AND, XOR, XNOR} (no NOT, no OR, no dead gates): the 8-bit S-box π shared by the Kuznyechik block cipher (GOST R 34.12-2015, RFC 7801) and the Streebog hash (GOST R 34.11-2012, RFC 6986) at five (AND, AND-depth) points from 45 AND (AND-depth 11) to 52 AND (AND-depth 7); the inverse S-box π⁻¹ at 39 AND (AND-depth 5) and 40 AND (AND-depth 4); and full 10-round Kuznyechik-128 encryption and decryption with the ten round keys as inputs (1,408 in → 128 out). The forward S-box is compared with the smallest published bit-sliced representation we found, Fomin and Trifonov (CTCrypt 2023) as implemented by Solovyev and Fomin (ASSol82/Kuznechik-bitslice): 169 operations over {AND, OR, XOR, NOT}, of which 60 are non-linear (37 AND + 23 OR). Ours has fewer non-linear gates (45) but more gates in total (187 against 169), so the published circuit remains the smaller one by total operation count. No published gate-level circuit was found for π⁻¹ or for the full cipher, so those are first published. No optimality is claimed. S-box bits LSB-first; cipher blocks in RFC 7801 byte order, bits LSB-first within each byte. Gates · AND gates · gate depth · AND-depth.",
+      "release": "boolean-circuits",
+      "doi": "10.5281/zenodo.25172914",
+      "page": null
+    },
+    {
       "id": "sbox",
       "title": "S-box circuits",
       "kind": "circuit",
@@ -32019,6 +32028,112 @@
         "note": "best listed lower bound",
         "src": "https://www.win.tue.nl/~aeb/codes/Andw.html"
       }
+    },
+    {
+      "id": "kuznyechik-sbox-pi",
+      "kind": "circuit",
+      "family": "kuznyechik",
+      "release": "boolean-circuits",
+      "commit": "ca733b4bc4d9c9cdc9c188013fbb6710d955bb2d",
+      "target": "Kuznyechik / Streebog 8-bit S-box π (GOST R 34.12-2015, GOST R 34.11-2012; 8 → 8 bits)",
+      "ours": "187 gates · 45 AND · GD 45",
+      "points": [
+        "187 g · 45 AND · GD 45 · AD 11 · file releases/200-kuznyechik-streebog-low-and-circuits/circuits/kuznyechik_sbox_min_and_g187_a45_gd45_ad11.slp",
+        "187 g · 46 AND · GD 43 · AD 10 · file releases/200-kuznyechik-streebog-low-and-circuits/circuits/kuznyechik_sbox_d10_g187_a46_gd43_ad10.slp",
+        "187 g · 47 AND · GD 43 · AD 9 · file releases/200-kuznyechik-streebog-low-and-circuits/circuits/kuznyechik_sbox_d9_g187_a47_gd43_ad9.slp",
+        "187 g · 49 AND · GD 39 · AD 8 · file releases/200-kuznyechik-streebog-low-and-circuits/circuits/kuznyechik_sbox_d8_g187_a49_gd39_ad8.slp",
+        "193 g · 52 AND · GD 42 · AD 7 · file releases/200-kuznyechik-streebog-low-and-circuits/circuits/kuznyechik_sbox_d7_g193_a52_gd42_ad7.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "D. B. Fomin and D. I. Trifonov (CTCrypt 2023), as implemented by A. S. Solovyev and D. B. Fomin (CTCrypt 2025), ASSol82/Kuznechik-bitslice, PiCoordFuncSSE.2.1.h: 169 operations over {AND, OR, XOR, NOT} = 37 AND + 23 OR + 104 XOR + 5 NOT, 60 non-linear; fewer gates in total than ours (169 against 187), depth not given",
+          "source": "https://github.com/ASSol82/Kuznechik-bitslice",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "O. C. Puente, R. F. Leal, R. A. de la Cruz Jiménez, On the Bit-Slice representations of some nonlinear bijective transformations, Mat. Vopr. Kriptogr. 15(1):97–125, 2024 (doi:10.4213/mvk464): 176 operations over {AND, OR, XOR, NOT} for the Kuznyechik S-box, against 227 for the earlier representation of Avraamova, Fomin, Serov, Smirnov and Shokov (Mat. Vopr. Kriptogr. 12(2), 2021); abstract only, no AND/OR split or depth given there",
+          "source": "https://www.mathnet.ru/eng/mvk464",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Ahead on non-linear gates only: 45 AND against 60 (37 AND + 23 OR), 25.0% fewer, with no OR or NOT gates. The published circuit of Fomin–Trifonov / Solovyev–Fomin is smaller in total operations (169 against 187) and has fewer AND gates if OR gates are not counted (37). No published AND-depth to compare the AND-depth 7 to 11 points with",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 11 gate lists in releases/200-kuznyechik-streebog-low-and-circuits at commit ca733b4 (= tag v1.10.0), one circuit at a time: the 11 gate lists, circuits/index.json, README.md and PRIOR_ART_PROOF.json matched their SHA-256 in releases/200-kuznyechik-streebog-low-and-circuits/SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT/OR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags. Function checked against a reference written from scratch from RFC 7801 (π table parsed from the RFC text; key schedule and the RFC 7801 section 5.4 to 5.6 test vectors reproduced by the reference): all 256 inputs for the 5 forward and 2 inverse S-box circuits; for each of the 4 Kuznyechik-128 circuits the RFC test vector, 2,048 random (block, ten independent round keys) vectors and the all-zero and all-one inputs; 0 mismatches. Prior art recounted by us by expanding the macros of PiCoordFuncSSE.2.1.h in ASSol82/Kuznechik-bitslice: 37 AND + 23 OR + 104 XOR + 5 NOT = 169 operations (its gate depth and AND-depth were not computed, and that file was not evaluated against the S-box table). mathnet.ru abstract of Puente, Leal, de la Cruz Jiménez read (176 operations, against 227 before); the papers themselves were not read. Zenodo DOI 10.5281/zenodo.25172914 checked (VerifyHash, 2026-12-14, version 1.10.0, same title, linked to the boolean-circuits v1.10.0 release). The bundled verifier was not run"
+      },
+      "headline": {
+        "metric": "non-linear gates",
+        "before": 60,
+        "after": 45,
+        "by": "Fomin & Trifonov (CTCrypt 2023) / Solovyev & Fomin (CTCrypt 2025), ASSol82/Kuznechik-bitslice",
+        "note": "37 AND + 23 OR counted by us; that circuit has fewer gates in total, 169 against 187",
+        "src": "https://github.com/ASSol82/Kuznechik-bitslice"
+      },
+      "doi": "10.5281/zenodo.25172914"
+    },
+    {
+      "id": "kuznyechik-sbox-pi-inv",
+      "kind": "circuit",
+      "family": "kuznyechik",
+      "release": "boolean-circuits",
+      "commit": "ca733b4bc4d9c9cdc9c188013fbb6710d955bb2d",
+      "target": "Kuznyechik inverse 8-bit S-box π⁻¹ (GOST R 34.12-2015 decryption; 8 → 8 bits)",
+      "ours": "157 gates · 39 AND · GD 24",
+      "points": [
+        "157 g · 39 AND · GD 24 · AD 5 · file releases/200-kuznyechik-streebog-low-and-circuits/circuits/kuznyechik_sbox_inv_min_and_g157_a39_gd24_ad5.slp",
+        "157 g · 40 AND · GD 24 · AD 4 · file releases/200-kuznyechik-streebog-low-and-circuits/circuits/kuznyechik_sbox_inv_d4_g157_a40_gd24_ad4.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Closest prior work: bit-sliced forward S-box of Fomin and Trifonov (CTCrypt 2023) / Solovyev and Fomin (CTCrypt 2025), ASSol82/Kuznechik-bitslice, PiCoordFuncSSE.2.1.h (169 operations, forward π only, no inverse S-box in that file); TU-decomposition of Biryukov, Perrin, Udovenko (EUROCRYPT 2016, ePrint 2016/071), no gate list. No published gate-level circuit for π⁻¹ found. Context only.",
+          "source": "https://github.com/ASSol82/Kuznechik-bitslice",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 11 gate lists in releases/200-kuznyechik-streebog-low-and-circuits at commit ca733b4 (= tag v1.10.0), one circuit at a time: the 11 gate lists, circuits/index.json, README.md and PRIOR_ART_PROOF.json matched their SHA-256 in releases/200-kuznyechik-streebog-low-and-circuits/SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT/OR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags. Function checked against a reference written from scratch from RFC 7801 (π table parsed from the RFC text; key schedule and the RFC 7801 section 5.4 to 5.6 test vectors reproduced by the reference): all 256 inputs for the 5 forward and 2 inverse S-box circuits; for each of the 4 Kuznyechik-128 circuits the RFC test vector, 2,048 random (block, ten independent round keys) vectors and the all-zero and all-one inputs; 0 mismatches. Prior art recounted by us by expanding the macros of PiCoordFuncSSE.2.1.h in ASSol82/Kuznechik-bitslice: 37 AND + 23 OR + 104 XOR + 5 NOT = 169 operations (its gate depth and AND-depth were not computed, and that file was not evaluated against the S-box table). mathnet.ru abstract of Puente, Leal, de la Cruz Jiménez read (176 operations, against 227 before); the papers themselves were not read. Zenodo DOI 10.5281/zenodo.25172914 checked (VerifyHash, 2026-12-14, version 1.10.0, same title, linked to the boolean-circuits v1.10.0 release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25172914"
+    },
+    {
+      "id": "kuznyechik128-enc-dec",
+      "kind": "circuit",
+      "family": "kuznyechik",
+      "release": "boolean-circuits",
+      "commit": "ca733b4bc4d9c9cdc9c188013fbb6710d955bb2d",
+      "target": "Kuznyechik-128 (GOST R 34.12-2015, RFC 7801) 10-round encryption and decryption, round keys K_1..K_10 as inputs (1,408 in → 128 bits)",
+      "ours": "53,264 gates · 6,480 AND · GD 1,407 (encryption); 48,944 gates · 5,616 AND · GD 1,234 (decryption)",
+      "points": [
+        "encryption: 53,264 g · 6,480 AND · GD 1,407 · AD 99 · file releases/200-kuznyechik-streebog-low-and-circuits/circuits/kuznyechik128_enc_min_and_g53264_a6480_gd1407_ad99.slp",
+        "encryption: 54,128 g · 7,488 AND · GD 1,380 · AD 63 · file releases/200-kuznyechik-streebog-low-and-circuits/circuits/kuznyechik128_enc_d63_g54128_a7488_gd1380_ad63.slp",
+        "decryption: 48,944 g · 5,616 AND · GD 1,234 · AD 45 · file releases/200-kuznyechik-streebog-low-and-circuits/circuits/kuznyechik128_dec_min_and_g48944_a5616_gd1234_ad45.slp",
+        "decryption: 48,944 g · 5,760 AND · GD 1,234 · AD 36 · file releases/200-kuznyechik-streebog-low-and-circuits/circuits/kuznyechik128_dec_d36_g48944_a5760_gd1234_ad36.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Closest prior work: bit-sliced Kuznyechik software of Solovyev and Fomin (CTCrypt 2025), ASSol82/Kuznechik-bitslice (forward S-box in 169 operations; no flat gate list, AND count or AND-depth for the full cipher). No Kuznyechik circuit found in the NIST Circuit Complexity collection. Context only.",
+          "source": "https://github.com/ASSol82/Kuznechik-bitslice",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "Key schedule not included: the ten round keys are inputs. Checked on the RFC 7801 test vector and 2,048 random vectors per circuit, not exhaustively",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 11 gate lists in releases/200-kuznyechik-streebog-low-and-circuits at commit ca733b4 (= tag v1.10.0), one circuit at a time: the 11 gate lists, circuits/index.json, README.md and PRIOR_ART_PROOF.json matched their SHA-256 in releases/200-kuznyechik-streebog-low-and-circuits/SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT/OR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags. Function checked against a reference written from scratch from RFC 7801 (π table parsed from the RFC text; key schedule and the RFC 7801 section 5.4 to 5.6 test vectors reproduced by the reference): all 256 inputs for the 5 forward and 2 inverse S-box circuits; for each of the 4 Kuznyechik-128 circuits the RFC test vector, 2,048 random (block, ten independent round keys) vectors and the all-zero and all-one inputs; 0 mismatches. Prior art recounted by us by expanding the macros of PiCoordFuncSSE.2.1.h in ASSol82/Kuznechik-bitslice: 37 AND + 23 OR + 104 XOR + 5 NOT = 169 operations (its gate depth and AND-depth were not computed, and that file was not evaluated against the S-box table). mathnet.ru abstract of Puente, Leal, de la Cruz Jiménez read (176 operations, against 227 before); the papers themselves were not read. Zenodo DOI 10.5281/zenodo.25172914 checked (VerifyHash, 2026-12-14, version 1.10.0, same title, linked to the boolean-circuits v1.10.0 release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25172914"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
