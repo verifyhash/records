@@ -1591,6 +1591,15 @@
       "page": null
     },
     {
+      "id": "kpqc-standards",
+      "title": "Korean PQC standards (KpqC): AIMer, HAETAE, NTRU+ and SMAUG-T masked circuits",
+      "kind": "circuit",
+      "intro": "49 pure-{AND, XOR} circuits (no NOT or XNOR gates, no dead gates, f(0) = 0, so every linear gate is free under Boolean masking) for the four KpqC national standards. AIMer: GF(2^128), GF(2^192) and GF(2^256) multipliers at AND-depth 1 (744, 945 and 1,512 AND) and the AIM3-128 S-boxes x^(2^e − 1) + x^(−1) for e = 3, 7, 11 (7,440 AND at AND-depth 10, 10 field multiplications). The GF(2^128) and GF(2^256) multipliers are larger than our earlier ones for the same fields (633 and 1,320 AND), so they are not counted; the 945-AND GF(2^192) multiplier replaces our earlier 999-AND one. HAETAE (q = 64513): add, sub, mul, caddq and the DecomposeZ1 / DecomposeHint / DecomposeVK gadgets. NTRU+ (q = 3457): add, sub, mul, centered reduction and SOTP decoding (18 AND, AND-depth 5). SMAUG-T: the discrete Gaussian sampler in 14 AND at AND-depth 4, against 57 nonlinear gates in the reference dg.c; the TiMER D2 decoder bit (19 AND, or 31 at AND-depth 6); and rounding and ternary samplers, listed but not counted. No published gate-level circuit for any of these KpqC gadgets was found. Every circuit was checked exhaustively, on all basis pairs (multipliers) or on random vectors. LSB-first bit order. Gates · AND gates · gate depth · AND-depth.",
+      "release": "boolean-circuits",
+      "doi": "10.5281/zenodo.25195688",
+      "page": null
+    },
+    {
       "id": "other",
       "title": "Other releases (not counted as records)",
       "kind": "other",
@@ -54031,6 +54040,413 @@
         "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
       },
       "doi": "10.5281/zenodo.25195292"
+    },
+    {
+      "id": "kpqc-aimer-gf2128-mul",
+      "kind": "circuit",
+      "family": "kpqc-standards",
+      "release": "boolean-circuits",
+      "subdir": "releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits",
+      "commit": "78c60d15d3a4c31872310ad484004b54606b3887",
+      "target": "AIMer GF(2^128) multiplication a · b mod x^128 + x^7 + x^2 + x + 1 (256 in → 128)",
+      "ours": "24,594 gates · 744 AND · GD 24",
+      "points": [
+        "24,594 g · 744 AND · GD 24 · AD 1 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/aimer_gf128_mul_a744_ad1_g24594_gd24.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash, earlier release ag-hermitian-gf2n-boolean-circuits (doi:10.5281/zenodo.25113543), same field and bit order (GHASH standard order, x^128 + x^7 + x^2 + x + 1): 19,897 g · 633 AND · GD 24 · AD 1, smaller in gates, AND and gate depth; and aes-gcm-ghash-gf2128-boolean-circuits (doi:10.5281/zenodo.25110182): 31,987 g · 744 AND · GD 38 · AD 1, the same AND count. Own work",
+          "source": "https://github.com/verifyhash/ag-hermitian-gf2n-boolean-circuits/tree/2639329870ec8d0e527d843bf26e3b9281be154d",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Ballet et al., Russian Math. Surveys 76(1):29–89, 2021 (arXiv 1906.07456): no published bound, formula or gate list for μ2(n) at n = 128, 192 or 256 found; the release's prior-art file reports the same for the Ballet–Pieltant and Randriambololona Chudnovsky-type bounds. Context only",
+          "source": "https://arxiv.org/abs/1906.07456",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "the AIMer field is the GHASH field in standard bit order; our earlier 633-AND multiplier is smaller, so this is listed for completeness, not counted",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 49 gate lists in releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits at commit 78c60d1 (= tag v1.30.0): all files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis, topological order, zero dead gates, zero unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 49. Function, against reference code written from scratch (LSB-first, I/O order from each file header) and, for the KpqC gadgets, read from the official reference implementations (SMAUG-T 1.1.1 dg.c / cbd.c / ciphertext.c / poly.c, HAETAE 1.1.2 decompose.c, ntruplus/ntruplus poly.c): GF(2^128) / GF(2^192) / GF(2^256) multipliers on every basis pair x^i · x^j, every weight-1 input, 4,096 same-side pairs per operand and 4,000 random pairs (the circuits have AND-depth 1, so they are bilinear and the basis-pair check covers all inputs); the three AIM3-128 S-boxes x^(2^e − 1) + x^(−1) (e = 3, 7, 11) on 512 vectors each (0, 1, x, x + 1 and random); HAETAE and NTRU+ add / sub / mul mod q on a boundary grid plus 4,096 random pairs; caddq, DecomposeZ1, DecomposeHint (both α_h, edge case hb = (2q − 2)/α_h → 0), DecomposeVK, CenteredMod3457, SOTP decode, the Gaussian sampler (against the dg.c DNF), spCBD1/2, Round1/Round2 and the TiMER D2 decoder bit exhaustively over their input domains (D2: all 2^20 inputs); 0 mismatches. Zenodo DOI 10.5281/zenodo.25195688 checked through the Zenodo API (VerifyHash, version 1.30.0, 2026-12-14, same title, supplement to the boolean-circuits v1.30.0 GitHub release); ePrint 2026/2779 and 2026/442 titles confirmed. The bundled verifier was not run, the NTRU+ mod-3457 circuits were not re-run on all 3457^2 pairs, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25195688"
+    },
+    {
+      "id": "kpqc-aimer-gf2192-mul",
+      "kind": "circuit",
+      "family": "kpqc-standards",
+      "release": "boolean-circuits",
+      "subdir": "releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits",
+      "commit": "78c60d15d3a4c31872310ad484004b54606b3887",
+      "target": "AIMer GF(2^192) multiplication a · b mod x^192 + x^7 + x^2 + x + 1 (384 in → 192)",
+      "ours": "46,057 gates · 945 AND · GD 23",
+      "points": [
+        "46,057 g · 945 AND · GD 23 · AD 1 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/aimer_gf192_mul_a945_ad1_g46057_gd23.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash, earlier release ag-nist-binary-ecc-boolean-circuits (doi:10.5281/zenodo.25114490), same field x^192 + x^7 + x^2 + x + 1: 47,191 g · 999 AND · GD 26 · AD 1; the new circuit is 54 AND, 1,134 gates and 3 gate-depth levels smaller. Own work, context only",
+          "source": "https://github.com/verifyhash/ag-nist-binary-ecc-boolean-circuits/tree/32f74c70ff18ba495b1097f4b26b1d4706521a37",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Ballet et al., Russian Math. Surveys 76(1):29–89, 2021 (arXiv 1906.07456): no published bound, formula or gate list for μ2(n) at n = 128, 192 or 256 found; the release's prior-art file reports the same for the Ballet–Pieltant and Randriambololona Chudnovsky-type bounds. Context only",
+          "source": "https://arxiv.org/abs/1906.07456",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "GF(2^6) tower, 63 evaluation points × rank-15 GF(2^6) products (Barbulescu et al., ePrint 2012/110); supersedes our earlier 999-AND circuit for the same field; no AND-count optimality claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 49 gate lists in releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits at commit 78c60d1 (= tag v1.30.0): all files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis, topological order, zero dead gates, zero unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 49. Function, against reference code written from scratch (LSB-first, I/O order from each file header) and, for the KpqC gadgets, read from the official reference implementations (SMAUG-T 1.1.1 dg.c / cbd.c / ciphertext.c / poly.c, HAETAE 1.1.2 decompose.c, ntruplus/ntruplus poly.c): GF(2^128) / GF(2^192) / GF(2^256) multipliers on every basis pair x^i · x^j, every weight-1 input, 4,096 same-side pairs per operand and 4,000 random pairs (the circuits have AND-depth 1, so they are bilinear and the basis-pair check covers all inputs); the three AIM3-128 S-boxes x^(2^e − 1) + x^(−1) (e = 3, 7, 11) on 512 vectors each (0, 1, x, x + 1 and random); HAETAE and NTRU+ add / sub / mul mod q on a boundary grid plus 4,096 random pairs; caddq, DecomposeZ1, DecomposeHint (both α_h, edge case hb = (2q − 2)/α_h → 0), DecomposeVK, CenteredMod3457, SOTP decode, the Gaussian sampler (against the dg.c DNF), spCBD1/2, Round1/Round2 and the TiMER D2 decoder bit exhaustively over their input domains (D2: all 2^20 inputs); 0 mismatches. Zenodo DOI 10.5281/zenodo.25195688 checked through the Zenodo API (VerifyHash, version 1.30.0, 2026-12-14, same title, supplement to the boolean-circuits v1.30.0 GitHub release); ePrint 2026/2779 and 2026/442 titles confirmed. The bundled verifier was not run, the NTRU+ mod-3457 circuits were not re-run on all 3457^2 pairs, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25195688"
+    },
+    {
+      "id": "kpqc-aimer-gf2256-mul",
+      "kind": "circuit",
+      "family": "kpqc-standards",
+      "release": "boolean-circuits",
+      "subdir": "releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits",
+      "commit": "78c60d15d3a4c31872310ad484004b54606b3887",
+      "target": "AIMer GF(2^256) multiplication a · b mod x^256 + x^10 + x^5 + x^2 + 1 (512 in → 256)",
+      "ours": "81,464 gates · 1,512 AND · GD 26",
+      "points": [
+        "81,464 g · 1,512 AND · GD 26 · AD 1 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/aimer_gf256_mul_a1512_ad1_g81464_gd26.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash, earlier release ag-nist-binary-ecc-boolean-circuits (doi:10.5281/zenodo.25114490), same field x^256 + x^10 + x^5 + x^2 + 1: 75,599 g · 1,320 AND · GD 27 · AD 1, smaller in gates and AND. Own work",
+          "source": "https://github.com/verifyhash/ag-nist-binary-ecc-boolean-circuits/tree/32f74c70ff18ba495b1097f4b26b1d4706521a37",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Ballet et al., Russian Math. Surveys 76(1):29–89, 2021 (arXiv 1906.07456): no published bound, formula or gate list for μ2(n) at n = 128, 192 or 256 found; the release's prior-art file reports the same for the Ballet–Pieltant and Randriambololona Chudnovsky-type bounds. Context only",
+          "source": "https://arxiv.org/abs/1906.07456",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "GF(2^8) tower, 63 × 24 = 1,512 AND; our earlier 1,320-AND multiplier for the same field is smaller, so this is listed for completeness, not counted",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 49 gate lists in releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits at commit 78c60d1 (= tag v1.30.0): all files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis, topological order, zero dead gates, zero unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 49. Function, against reference code written from scratch (LSB-first, I/O order from each file header) and, for the KpqC gadgets, read from the official reference implementations (SMAUG-T 1.1.1 dg.c / cbd.c / ciphertext.c / poly.c, HAETAE 1.1.2 decompose.c, ntruplus/ntruplus poly.c): GF(2^128) / GF(2^192) / GF(2^256) multipliers on every basis pair x^i · x^j, every weight-1 input, 4,096 same-side pairs per operand and 4,000 random pairs (the circuits have AND-depth 1, so they are bilinear and the basis-pair check covers all inputs); the three AIM3-128 S-boxes x^(2^e − 1) + x^(−1) (e = 3, 7, 11) on 512 vectors each (0, 1, x, x + 1 and random); HAETAE and NTRU+ add / sub / mul mod q on a boundary grid plus 4,096 random pairs; caddq, DecomposeZ1, DecomposeHint (both α_h, edge case hb = (2q − 2)/α_h → 0), DecomposeVK, CenteredMod3457, SOTP decode, the Gaussian sampler (against the dg.c DNF), spCBD1/2, Round1/Round2 and the TiMER D2 decoder bit exhaustively over their input domains (D2: all 2^20 inputs); 0 mismatches. Zenodo DOI 10.5281/zenodo.25195688 checked through the Zenodo API (VerifyHash, version 1.30.0, 2026-12-14, same title, supplement to the boolean-circuits v1.30.0 GitHub release); ePrint 2026/2779 and 2026/442 titles confirmed. The bundled verifier was not run, the NTRU+ mod-3457 circuits were not re-run on all 3457^2 pairs, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25195688"
+    },
+    {
+      "id": "kpqc-aim3-128-sbox",
+      "kind": "circuit",
+      "family": "kpqc-standards",
+      "release": "boolean-circuits",
+      "subdir": "releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits",
+      "commit": "78c60d15d3a4c31872310ad484004b54606b3887",
+      "target": "AIMer AIM3-128 S-boxes y = x^(2^e − 1) + x^(−1) over GF(2^128), e = 3, 7, 11, 0 → 0 (128 in → 128)",
+      "ours": "7,440 AND · AD 10 (10 field multiplications), all three exponents",
+      "points": [
+        "233,694 g · 7,440 AND · GD 290 · AD 10 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/aimer_aim3_128_sbox_e3_a7440_ad10_g233694_gd290.slp",
+        "231,527 g · 7,440 AND · GD 286 · AD 10 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/aimer_aim3_128_sbox_e7_a7440_ad10_g231527_gd286.slp",
+        "231,362 g · 7,440 AND · GD 285 · AD 10 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/aimer_aim3_128_sbox_e11_a7440_ad10_g231362_gd285.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Kim, Han, Han, Seo, Optimizations and First-Order Masking of AIMer on Cortex-M4, ePrint 2026/2779: AIM2 (not AIM3) S-boxes with Frobenius-shifted addition chains (9 / 10 field multiplications), masked Cortex-M4 software, no Boolean gate list. Context only",
+          "source": "https://eprint.iacr.org/2026/2779",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Official AIMer reference aim3.c (samsungsds-opensource/AIMer): 128 field multiplications per S-box (gf_inv loop plus one multiplication); software, not a gate list. Context only",
+          "source": "https://github.com/samsungsds-opensource/AIMer",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Release README and PRIOR_ART_PROOF.json (v1.30.0)",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/78c60d15d3a4c31872310ad484004b54606b3887/releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "10 multiplications by a length-10 addition chain for 127 that passes through e, so x^(2^e − 1) comes free; with our earlier 633-AND GF(2^128) multiplier (ag-hermitian-gf2n-boolean-circuits) the same chain would need 6,330 AND, so 7,440 is not the fewest AND we know how to build; no published gate-level AIM3 S-box was found",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 49 gate lists in releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits at commit 78c60d1 (= tag v1.30.0): all files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis, topological order, zero dead gates, zero unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 49. Function, against reference code written from scratch (LSB-first, I/O order from each file header) and, for the KpqC gadgets, read from the official reference implementations (SMAUG-T 1.1.1 dg.c / cbd.c / ciphertext.c / poly.c, HAETAE 1.1.2 decompose.c, ntruplus/ntruplus poly.c): GF(2^128) / GF(2^192) / GF(2^256) multipliers on every basis pair x^i · x^j, every weight-1 input, 4,096 same-side pairs per operand and 4,000 random pairs (the circuits have AND-depth 1, so they are bilinear and the basis-pair check covers all inputs); the three AIM3-128 S-boxes x^(2^e − 1) + x^(−1) (e = 3, 7, 11) on 512 vectors each (0, 1, x, x + 1 and random); HAETAE and NTRU+ add / sub / mul mod q on a boundary grid plus 4,096 random pairs; caddq, DecomposeZ1, DecomposeHint (both α_h, edge case hb = (2q − 2)/α_h → 0), DecomposeVK, CenteredMod3457, SOTP decode, the Gaussian sampler (against the dg.c DNF), spCBD1/2, Round1/Round2 and the TiMER D2 decoder bit exhaustively over their input domains (D2: all 2^20 inputs); 0 mismatches. Zenodo DOI 10.5281/zenodo.25195688 checked through the Zenodo API (VerifyHash, version 1.30.0, 2026-12-14, same title, supplement to the boolean-circuits v1.30.0 GitHub release); ePrint 2026/2779 and 2026/442 titles confirmed. The bundled verifier was not run, the NTRU+ mod-3457 circuits were not re-run on all 3457^2 pairs, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25195688"
+    },
+    {
+      "id": "kpqc-haetae-modq",
+      "kind": "circuit",
+      "family": "kpqc-standards",
+      "release": "boolean-circuits",
+      "subdir": "releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits",
+      "commit": "78c60d15d3a4c31872310ad484004b54606b3887",
+      "target": "HAETAE arithmetic mod q = 64513: add, sub (SecB2A core), mul (a, b ∈ [0, 64512]) and caddq (17-bit signed → [0, 64512])",
+      "ours": "add 46 AND (AD 32) / 134 AND (AD 6) · sub 31 / 131 AND (AD 6) · mul 723 / 843 AND (AD 29) · caddq 15 / 24 AND (AD 7)",
+      "points": [
+        "153 g · 46 AND · GD 75 · AD 32 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/haetae_addmodq_a46_ad32_g153_gd75.slp",
+        "341 g · 134 AND · GD 19 · AD 6 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/haetae_addmodq_a134_ad6_g341_gd19.slp",
+        "130 g · 31 AND · GD 84 · AD 31 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/haetae_submodq_a31_ad31_g130_gd84.slp",
+        "444 g · 131 AND · GD 20 · AD 6 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/haetae_submodq_a131_ad6_g444_gd20.slp",
+        "2,364 g · 723 AND · GD 190 · AD 58 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/haetae_mulmodq_a723_ad58_g2364_gd190.slp",
+        "2,707 g · 843 AND · GD 86 · AD 29 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/haetae_mulmodq_a843_ad29_g2707_gd86.slp",
+        "37 g · 15 AND · GD 22 · AD 15 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/haetae_caddq_a15_ad15_g37_gd22.slp",
+        "50 g · 24 AND · GD 12 · AD 7 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/haetae_caddq_a24_ad7_g50_gd12.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact (AND, AND-depth) count for HAETAE modular arithmetic in usnistgov/Circuits or the Bristol Fashion MPC circuits, as reported by the release (PRIOR_ART_PROOF.json); the closest implementation work (Hyoung et al., Memory-Efficient Implementation of SMAUG-T and HAETAE, ePrint 2026/442) is Cortex-M4 software, not a gate list. Context only.",
+          "source": "https://eprint.iacr.org/2026/442",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "q = 2^16 − 2^10 + 1 lets the multiplier fold with 2^16 ≡ 2^10 − 1 instead of Barrett; no AND-count optimality claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 49 gate lists in releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits at commit 78c60d1 (= tag v1.30.0): all files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis, topological order, zero dead gates, zero unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 49. Function, against reference code written from scratch (LSB-first, I/O order from each file header) and, for the KpqC gadgets, read from the official reference implementations (SMAUG-T 1.1.1 dg.c / cbd.c / ciphertext.c / poly.c, HAETAE 1.1.2 decompose.c, ntruplus/ntruplus poly.c): GF(2^128) / GF(2^192) / GF(2^256) multipliers on every basis pair x^i · x^j, every weight-1 input, 4,096 same-side pairs per operand and 4,000 random pairs (the circuits have AND-depth 1, so they are bilinear and the basis-pair check covers all inputs); the three AIM3-128 S-boxes x^(2^e − 1) + x^(−1) (e = 3, 7, 11) on 512 vectors each (0, 1, x, x + 1 and random); HAETAE and NTRU+ add / sub / mul mod q on a boundary grid plus 4,096 random pairs; caddq, DecomposeZ1, DecomposeHint (both α_h, edge case hb = (2q − 2)/α_h → 0), DecomposeVK, CenteredMod3457, SOTP decode, the Gaussian sampler (against the dg.c DNF), spCBD1/2, Round1/Round2 and the TiMER D2 decoder bit exhaustively over their input domains (D2: all 2^20 inputs); 0 mismatches. Zenodo DOI 10.5281/zenodo.25195688 checked through the Zenodo API (VerifyHash, version 1.30.0, 2026-12-14, same title, supplement to the boolean-circuits v1.30.0 GitHub release); ePrint 2026/2779 and 2026/442 titles confirmed. The bundled verifier was not run, the NTRU+ mod-3457 circuits were not re-run on all 3457^2 pairs, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25195688"
+    },
+    {
+      "id": "kpqc-haetae-decompose",
+      "kind": "circuit",
+      "family": "kpqc-standards",
+      "release": "boolean-circuits",
+      "subdir": "releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits",
+      "commit": "78c60d15d3a4c31872310ad484004b54606b3887",
+      "target": "HAETAE decomposition gadgets: DecomposeZ1 (α = 256), DecomposeHint (α_h = 512 and 256, with the hb = (2q − 2)/α_h → 0 edge case) and DecomposeVK (D = 1)",
+      "ours": "Z1 8 / 13 AND (AD 4) · Hint-512 12 / 17 AND (AD 6) · Hint-256 13 / 18 AND (AD 6) · VK 15 / 29 AND (AD 5)",
+      "points": [
+        "17 g · 8 AND · GD 9 · AD 8 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/haetae_decompose_z1_a8_ad8_g17_gd9.slp",
+        "22 g · 13 AND · GD 5 · AD 4 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/haetae_decompose_z1_a13_ad4_g22_gd5.slp",
+        "26 g · 12 AND · GD 10 · AD 8 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/haetae_decompose_hint_512_a12_ad8_g26_gd10.slp",
+        "31 g · 17 AND · GD 8 · AD 6 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/haetae_decompose_hint_512_a17_ad6_g31_gd8.slp",
+        "28 g · 13 AND · GD 11 · AD 9 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/haetae_decompose_hint_256_a13_ad9_g28_gd11.slp",
+        "33 g · 18 AND · GD 8 · AD 6 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/haetae_decompose_hint_256_a18_ad6_g33_gd8.slp",
+        "30 g · 15 AND · GD 16 · AD 15 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/haetae_decompose_vk_a15_ad15_g30_gd16.slp",
+        "44 g · 29 AND · GD 6 · AD 5 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/haetae_decompose_vk_a29_ad5_g44_gd6.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact (AND, AND-depth) count for HAETAE decomposition in usnistgov/Circuits or the Bristol Fashion MPC circuits, as reported by the release (PRIOR_ART_PROOF.json); the closest implementation work (Hyoung et al., Memory-Efficient Implementation of SMAUG-T and HAETAE, ePrint 2026/442) is Cortex-M4 software, not a gate list. Context only.",
+          "source": "https://eprint.iacr.org/2026/442",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "on the valid domain the DecomposeHint edge case is detected without extra AND gates; DecomposeZ1 is a 9-bit increment of the high bits; no AND-count optimality claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 49 gate lists in releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits at commit 78c60d1 (= tag v1.30.0): all files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis, topological order, zero dead gates, zero unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 49. Function, against reference code written from scratch (LSB-first, I/O order from each file header) and, for the KpqC gadgets, read from the official reference implementations (SMAUG-T 1.1.1 dg.c / cbd.c / ciphertext.c / poly.c, HAETAE 1.1.2 decompose.c, ntruplus/ntruplus poly.c): GF(2^128) / GF(2^192) / GF(2^256) multipliers on every basis pair x^i · x^j, every weight-1 input, 4,096 same-side pairs per operand and 4,000 random pairs (the circuits have AND-depth 1, so they are bilinear and the basis-pair check covers all inputs); the three AIM3-128 S-boxes x^(2^e − 1) + x^(−1) (e = 3, 7, 11) on 512 vectors each (0, 1, x, x + 1 and random); HAETAE and NTRU+ add / sub / mul mod q on a boundary grid plus 4,096 random pairs; caddq, DecomposeZ1, DecomposeHint (both α_h, edge case hb = (2q − 2)/α_h → 0), DecomposeVK, CenteredMod3457, SOTP decode, the Gaussian sampler (against the dg.c DNF), spCBD1/2, Round1/Round2 and the TiMER D2 decoder bit exhaustively over their input domains (D2: all 2^20 inputs); 0 mismatches. Zenodo DOI 10.5281/zenodo.25195688 checked through the Zenodo API (VerifyHash, version 1.30.0, 2026-12-14, same title, supplement to the boolean-circuits v1.30.0 GitHub release); ePrint 2026/2779 and 2026/442 titles confirmed. The bundled verifier was not run, the NTRU+ mod-3457 circuits were not re-run on all 3457^2 pairs, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25195688"
+    },
+    {
+      "id": "kpqc-ntruplus-modq",
+      "kind": "circuit",
+      "family": "kpqc-standards",
+      "release": "boolean-circuits",
+      "subdir": "releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits",
+      "commit": "78c60d15d3a4c31872310ad484004b54606b3887",
+      "target": "NTRU+ arithmetic mod q = 3457: add, sub (SecB2A core), mul (a, b ∈ [0, 3456]) and centered reduction of a 16-bit signed input to [−1728, 1728]",
+      "ours": "add 34 AND (AD 23) / 85 AND (AD 6) · sub 23 / 82 AND (AD 6) · mul 485 / 591 AND (AD 31) · centered 69 / 134 AND (AD 23)",
+      "points": [
+        "117 g · 34 AND · GD 57 · AD 23 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/ntruplus_addmod3457_a34_ad23_g117_gd57.slp",
+        "229 g · 85 AND · GD 17 · AD 6 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/ntruplus_addmod3457_a85_ad6_g229_gd17.slp",
+        "102 g · 23 AND · GD 65 · AD 23 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/ntruplus_submod3457_a23_ad23_g102_gd65.slp",
+        "276 g · 82 AND · GD 20 · AD 6 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/ntruplus_submod3457_a82_ad6_g276_gd20.slp",
+        "1,744 g · 485 AND · GD 193 · AD 56 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/ntruplus_mulmod3457_a485_ad56_g1744_gd193.slp",
+        "1,986 g · 591 AND · GD 100 · AD 31 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/ntruplus_mulmod3457_a591_ad31_g1986_gd100.slp",
+        "287 g · 69 AND · GD 117 · AD 36 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/ntruplus_mod3457_centered16_a69_ad36_g287_gd117.slp",
+        "402 g · 134 AND · GD 58 · AD 23 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/ntruplus_mod3457_centered16_a134_ad23_g402_gd58.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact (AND, AND-depth) count for NTRU+ arithmetic mod 3457 in usnistgov/Circuits or the Bristol Fashion MPC circuits, as reported by the release (PRIOR_ART_PROOF.json); Coron et al., high-order masking of NTRU (TCHES), covers plain NTRU, not NTRU+. Context only",
+          "source": "https://eprint.iacr.org/2022/1695",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "the centered reduction is canonical on all 65,536 inputs (it agrees with the reference barrett_reduce on [−20000, 20000]); no AND-count optimality claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 49 gate lists in releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits at commit 78c60d1 (= tag v1.30.0): all files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis, topological order, zero dead gates, zero unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 49. Function, against reference code written from scratch (LSB-first, I/O order from each file header) and, for the KpqC gadgets, read from the official reference implementations (SMAUG-T 1.1.1 dg.c / cbd.c / ciphertext.c / poly.c, HAETAE 1.1.2 decompose.c, ntruplus/ntruplus poly.c): GF(2^128) / GF(2^192) / GF(2^256) multipliers on every basis pair x^i · x^j, every weight-1 input, 4,096 same-side pairs per operand and 4,000 random pairs (the circuits have AND-depth 1, so they are bilinear and the basis-pair check covers all inputs); the three AIM3-128 S-boxes x^(2^e − 1) + x^(−1) (e = 3, 7, 11) on 512 vectors each (0, 1, x, x + 1 and random); HAETAE and NTRU+ add / sub / mul mod q on a boundary grid plus 4,096 random pairs; caddq, DecomposeZ1, DecomposeHint (both α_h, edge case hb = (2q − 2)/α_h → 0), DecomposeVK, CenteredMod3457, SOTP decode, the Gaussian sampler (against the dg.c DNF), spCBD1/2, Round1/Round2 and the TiMER D2 decoder bit exhaustively over their input domains (D2: all 2^20 inputs); 0 mismatches. Zenodo DOI 10.5281/zenodo.25195688 checked through the Zenodo API (VerifyHash, version 1.30.0, 2026-12-14, same title, supplement to the boolean-circuits v1.30.0 GitHub release); ePrint 2026/2779 and 2026/442 titles confirmed. The bundled verifier was not run, the NTRU+ mod-3457 circuits were not re-run on all 3457^2 pairs, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25195688"
+    },
+    {
+      "id": "kpqc-ntruplus-sotp-decode",
+      "kind": "circuit",
+      "family": "kpqc-standards",
+      "release": "boolean-circuits",
+      "subdir": "releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits",
+      "commit": "78c60d15d3a4c31872310ad484004b54606b3887",
+      "target": "NTRU+ SOTP decode, one coefficient (poly_sotp_decode): (12-bit signed a, b0, b1) → (message bit, cleared on failure; failure flag a + b1 ∉ {0, 1})",
+      "ours": "44 gates · 18 AND · GD 11 · AD 5",
+      "points": [
+        "44 g · 18 AND · GD 11 · AD 5 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/ntruplus_sotp_decode_coeff_a18_ad5_g44_gd11.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Official NTRU+ reference poly_sotp_decode (ntruplus/ntruplus, Reference_Implementation poly.c); software, not a gate list; no Boolean circuit for SOTP decoding found by the release. Context only",
+          "source": "https://github.com/ntruplus/ntruplus",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "no AND-count optimality claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 49 gate lists in releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits at commit 78c60d1 (= tag v1.30.0): all files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis, topological order, zero dead gates, zero unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 49. Function, against reference code written from scratch (LSB-first, I/O order from each file header) and, for the KpqC gadgets, read from the official reference implementations (SMAUG-T 1.1.1 dg.c / cbd.c / ciphertext.c / poly.c, HAETAE 1.1.2 decompose.c, ntruplus/ntruplus poly.c): GF(2^128) / GF(2^192) / GF(2^256) multipliers on every basis pair x^i · x^j, every weight-1 input, 4,096 same-side pairs per operand and 4,000 random pairs (the circuits have AND-depth 1, so they are bilinear and the basis-pair check covers all inputs); the three AIM3-128 S-boxes x^(2^e − 1) + x^(−1) (e = 3, 7, 11) on 512 vectors each (0, 1, x, x + 1 and random); HAETAE and NTRU+ add / sub / mul mod q on a boundary grid plus 4,096 random pairs; caddq, DecomposeZ1, DecomposeHint (both α_h, edge case hb = (2q − 2)/α_h → 0), DecomposeVK, CenteredMod3457, SOTP decode, the Gaussian sampler (against the dg.c DNF), spCBD1/2, Round1/Round2 and the TiMER D2 decoder bit exhaustively over their input domains (D2: all 2^20 inputs); 0 mismatches. Zenodo DOI 10.5281/zenodo.25195688 checked through the Zenodo API (VerifyHash, version 1.30.0, 2026-12-14, same title, supplement to the boolean-circuits v1.30.0 GitHub release); ePrint 2026/2779 and 2026/442 titles confirmed. The bundled verifier was not run, the NTRU+ mod-3457 circuits were not re-run on all 3457^2 pairs, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25195688"
+    },
+    {
+      "id": "kpqc-smaugt-dgaussian",
+      "kind": "circuit",
+      "family": "kpqc-standards",
+      "release": "boolean-circuits",
+      "subdir": "releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits",
+      "commit": "78c60d15d3a4c31872310ad484004b54606b3887",
+      "target": "SMAUG-T discrete Gaussian sampler d_gaussian_poly: magnitude (9 random bits → {0, 1, 2, 3}) and signed sample (10 bits → [−3, 3])",
+      "ours": "14 AND · AD 4 (magnitude) · 16 AND (AD 5) / 23 AND (AD 4) signed",
+      "points": [
+        "29 g · 14 AND · GD 8 · AD 4 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/smaugt_dg_mag_a14_ad4_g29_gd8.slp",
+        "33 g · 16 AND · GD 10 · AD 5 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/smaugt_dg_signed_a16_ad5_g33_gd10.slp",
+        "45 g · 23 AND · GD 10 · AD 4 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/smaugt_dg_signed_a23_ad4_g45_gd10.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "SMAUG-T reference dg.c (CryptoLabInc/SMAUG-T 1.1.1, the Boolean sampler of Karmakar, Roy, Reparaz, Vercauteren, Verbauwhede, IEEE TC 67(11), 2018): s[0] and s[1] as written use 35 + 11 two-input AND and 9 + 2 OR, 57 nonlinear gates (plus NOTs) for the magnitude, before the sign",
+          "source": "https://github.com/CryptoLabInc/SMAUG-T",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Karmakar et al., Constant-Time Discrete Gaussian Sampling, IEEE TC 2018 (author PDF). Context only",
+          "source": "https://www.cse.iitk.ac.in/users/angshuman/assets/pdf/GAUSSIAN_TC_2018.pdf",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "same function as the dg.c expression on all 512 / 1,024 inputs; OR gates count as nonlinear because each costs one AND under masking; no AND-count optimality claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 49 gate lists in releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits at commit 78c60d1 (= tag v1.30.0): all files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis, topological order, zero dead gates, zero unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 49. Function, against reference code written from scratch (LSB-first, I/O order from each file header) and, for the KpqC gadgets, read from the official reference implementations (SMAUG-T 1.1.1 dg.c / cbd.c / ciphertext.c / poly.c, HAETAE 1.1.2 decompose.c, ntruplus/ntruplus poly.c): GF(2^128) / GF(2^192) / GF(2^256) multipliers on every basis pair x^i · x^j, every weight-1 input, 4,096 same-side pairs per operand and 4,000 random pairs (the circuits have AND-depth 1, so they are bilinear and the basis-pair check covers all inputs); the three AIM3-128 S-boxes x^(2^e − 1) + x^(−1) (e = 3, 7, 11) on 512 vectors each (0, 1, x, x + 1 and random); HAETAE and NTRU+ add / sub / mul mod q on a boundary grid plus 4,096 random pairs; caddq, DecomposeZ1, DecomposeHint (both α_h, edge case hb = (2q − 2)/α_h → 0), DecomposeVK, CenteredMod3457, SOTP decode, the Gaussian sampler (against the dg.c DNF), spCBD1/2, Round1/Round2 and the TiMER D2 decoder bit exhaustively over their input domains (D2: all 2^20 inputs); 0 mismatches. Zenodo DOI 10.5281/zenodo.25195688 checked through the Zenodo API (VerifyHash, version 1.30.0, 2026-12-14, same title, supplement to the boolean-circuits v1.30.0 GitHub release); ePrint 2026/2779 and 2026/442 titles confirmed. The bundled verifier was not run, the NTRU+ mod-3457 circuits were not re-run on all 3457^2 pairs, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25195688",
+      "headline": {
+        "metric": "nonlinear gates",
+        "before": 57,
+        "after": 14,
+        "by": "SMAUG-T reference dg.c (Karmakar et al., IEEE TC 2018)",
+        "note": "magnitude core, 46 two-input AND + 11 OR as written; ours at AND-depth 4",
+        "src": "https://github.com/CryptoLabInc/SMAUG-T"
+      }
+    },
+    {
+      "id": "kpqc-smaugt-d2-dcd",
+      "kind": "circuit",
+      "family": "kpqc-standards",
+      "release": "boolean-circuits",
+      "subdir": "releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits",
+      "commit": "78c60d15d3a4c31872310ad484004b54606b3887",
+      "target": "SMAUG-T Mode T (TiMER) D2 decoder bit: (u0, u1) ∈ [0, 1023]^2 → [|u0 − 512| + |u1 − 512| < 512]",
+      "ours": "124 gates · 19 AND · AD 10 · 31 AND at AD 6",
+      "points": [
+        "124 g · 19 AND · GD 38 · AD 10 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/smaugt_d2_dcd_bit_a19_ad10_g124_gd38.slp",
+        "143 g · 31 AND · GD 18 · AD 6 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/smaugt_d2_dcd_bit_a31_ad6_g143_gd18.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "SMAUG-T reference d2_dcd (poly.c: two flipabs, an add and a subtract); software, not a gate list. Context only",
+          "source": "https://github.com/CryptoLabInc/SMAUG-T",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact (AND, AND-depth) count for the SMAUG-T TiMER decoder in usnistgov/Circuits or the Bristol Fashion MPC circuits, as reported by the release (PRIOR_ART_PROOF.json); the closest implementation work (Hyoung et al., Memory-Efficient Implementation of SMAUG-T and HAETAE, ePrint 2026/442) is Cortex-M4 software, not a gate list. Context only.",
+          "source": "https://eprint.iacr.org/2026/442",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "reduced to one 10-bit carry-out; at (0, 0) the circuit gives 0 as the formula does, while the 16-bit C code wraps and returns 1; no AND-count optimality claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 49 gate lists in releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits at commit 78c60d1 (= tag v1.30.0): all files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis, topological order, zero dead gates, zero unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 49. Function, against reference code written from scratch (LSB-first, I/O order from each file header) and, for the KpqC gadgets, read from the official reference implementations (SMAUG-T 1.1.1 dg.c / cbd.c / ciphertext.c / poly.c, HAETAE 1.1.2 decompose.c, ntruplus/ntruplus poly.c): GF(2^128) / GF(2^192) / GF(2^256) multipliers on every basis pair x^i · x^j, every weight-1 input, 4,096 same-side pairs per operand and 4,000 random pairs (the circuits have AND-depth 1, so they are bilinear and the basis-pair check covers all inputs); the three AIM3-128 S-boxes x^(2^e − 1) + x^(−1) (e = 3, 7, 11) on 512 vectors each (0, 1, x, x + 1 and random); HAETAE and NTRU+ add / sub / mul mod q on a boundary grid plus 4,096 random pairs; caddq, DecomposeZ1, DecomposeHint (both α_h, edge case hb = (2q − 2)/α_h → 0), DecomposeVK, CenteredMod3457, SOTP decode, the Gaussian sampler (against the dg.c DNF), spCBD1/2, Round1/Round2 and the TiMER D2 decoder bit exhaustively over their input domains (D2: all 2^20 inputs); 0 mismatches. Zenodo DOI 10.5281/zenodo.25195688 checked through the Zenodo API (VerifyHash, version 1.30.0, 2026-12-14, same title, supplement to the boolean-circuits v1.30.0 GitHub release); ePrint 2026/2779 and 2026/442 titles confirmed. The bundled verifier was not run, the NTRU+ mod-3457 circuits were not re-run on all 3457^2 pairs, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25195688"
+    },
+    {
+      "id": "kpqc-smaugt-round-cbd",
+      "kind": "circuit",
+      "family": "kpqc-standards",
+      "release": "boolean-circuits",
+      "subdir": "releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits",
+      "commit": "78c60d15d3a4c31872310ad484004b54606b3887",
+      "target": "SMAUG-T Round1 / Round2 ciphertext rounding (q = 1024 / 2048 to p and p′) and the spCBD1 / spCBD2 ternary samplers",
+      "ours": "incrementers of 3–9 AND; spCBD1 2 AND, spCBD2 3 / 4 AND",
+      "points": [
+        "15 g · 7 AND · GD 8 · AD 7 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/smaugt_round_q10_p8_a7_ad7_g15_gd8.slp",
+        "20 g · 12 AND · GD 4 · AD 3 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/smaugt_round_q10_p8_a12_ad3_g20_gd4.slp",
+        "17 g · 8 AND · GD 9 · AD 8 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/smaugt_round_q11_p9_a8_ad8_g17_gd9.slp",
+        "22 g · 13 AND · GD 5 · AD 4 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/smaugt_round_q11_p9_a13_ad4_g22_gd5.slp",
+        "9 g · 4 AND · GD 5 · AD 4 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/smaugt_round_q10_pprime5_a4_ad4_g9_gd5.slp",
+        "10 g · 5 AND · GD 4 · AD 3 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/smaugt_round_q10_pprime5_a5_ad3_g10_gd4.slp",
+        "7 g · 3 AND · GD 4 · AD 3 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/smaugt_round_q11_pprime4_a3_ad3_g7_gd4.slp",
+        "8 g · 4 AND · GD 3 · AD 2 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/smaugt_round_q11_pprime4_a4_ad2_g8_gd3.slp",
+        "13 g · 6 AND · GD 7 · AD 6 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/smaugt_round_q11_pprime7_a6_ad6_g13_gd7.slp",
+        "16 g · 9 AND · GD 4 · AD 3 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/smaugt_round_q11_pprime7_a9_ad3_g16_gd4.slp",
+        "2 g · 2 AND · GD 2 · AD 2 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/smaugt_sp_cbd1_a2_ad2_g2_gd2.slp",
+        "5 g · 3 AND · GD 4 · AD 3 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/smaugt_sp_cbd2_a3_ad3_g5_gd4.slp",
+        "6 g · 4 AND · GD 3 · AD 2 · file releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits/circuits/smaugt_sp_cbd2_a4_ad2_g6_gd3.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Direct gate-level transcriptions of SMAUG-T ciphertext.c (round1, round2) and cbd.c (sp_cbd1, sp_cbd2): textbook incrementers and the AND / OR terms already in the reference code",
+          "source": "https://github.com/CryptoLabInc/SMAUG-T",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "listed for completeness, not counted",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 49 gate lists in releases/248-kpqc-standards-aimer-haetae-ntruplus-smaugt-masked-circuits at commit 78c60d1 (= tag v1.30.0): all files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis, topological order, zero dead gates, zero unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 49. Function, against reference code written from scratch (LSB-first, I/O order from each file header) and, for the KpqC gadgets, read from the official reference implementations (SMAUG-T 1.1.1 dg.c / cbd.c / ciphertext.c / poly.c, HAETAE 1.1.2 decompose.c, ntruplus/ntruplus poly.c): GF(2^128) / GF(2^192) / GF(2^256) multipliers on every basis pair x^i · x^j, every weight-1 input, 4,096 same-side pairs per operand and 4,000 random pairs (the circuits have AND-depth 1, so they are bilinear and the basis-pair check covers all inputs); the three AIM3-128 S-boxes x^(2^e − 1) + x^(−1) (e = 3, 7, 11) on 512 vectors each (0, 1, x, x + 1 and random); HAETAE and NTRU+ add / sub / mul mod q on a boundary grid plus 4,096 random pairs; caddq, DecomposeZ1, DecomposeHint (both α_h, edge case hb = (2q − 2)/α_h → 0), DecomposeVK, CenteredMod3457, SOTP decode, the Gaussian sampler (against the dg.c DNF), spCBD1/2, Round1/Round2 and the TiMER D2 decoder bit exhaustively over their input domains (D2: all 2^20 inputs); 0 mismatches. Zenodo DOI 10.5281/zenodo.25195688 checked through the Zenodo API (VerifyHash, version 1.30.0, 2026-12-14, same title, supplement to the boolean-circuits v1.30.0 GitHub release); ePrint 2026/2779 and 2026/442 titles confirmed. The bundled verifier was not run, the NTRU+ mod-3457 circuits were not re-run on all 3457^2 pairs, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25195688"
     },
     {
       "id": "cci-2476-0018860967376",
