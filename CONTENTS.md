@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**138 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-14 02:41 UTC`).
+**139 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-14 02:52 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -113,6 +113,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `208` | `2026-12-14 02:49:19 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.10.0) | [`10.5281/zenodo.25174263`](https://doi.org/10.5281/zenodo.25174263) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/208-record-covering-arrays-cphf-wave7-gf16-gf17-gf19/SHA256SUMS.ots) | CA(390925;4,182,19) (-129618), CA(250529;4,146,17) (-78608), CA(196576;4,106..107,16) (-53951), CA(505495;4,183,19) (-15048), CA(512335;4,184,19)… |
 | `204` | `2026-12-14 02:25:45 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.13.0) | [`10.5281/zenodo.25173864`](https://doi.org/10.5281/zenodo.25173864) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/204-serpent-128-192-256-low-and-circuits/SHA256SUMS.ots) | Serpent-128/192/256: 4,352 AND (AD 80) / 4,608 AND (AD 64) enc (vs 5,888 NL, AD 104 Osvik); 8,864 AND (AD 82) / 9,376 AND (AD 66) full with key s… |
 | `202` | `2026-12-14 01:57:50 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.11.0) | [`10.5281/zenodo.25173242`](https://doi.org/10.5281/zenodo.25173242) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/202-cross-pqc-masked-arithmetic-circuits/SHA256SUMS.ots) | 17 CROSS v2.2 circuits (0 NOT, 0 dead, 100% exhaustive): Exp509 53 AND / AD 3 (67 AND), AddMod127 13 AND / AD 3, AddMod509 24 AND at AD 12 / AD 5… |
 | `200` | `2026-12-14 01:42:41 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.10.0) | [`10.5281/zenodo.25172914`](https://doi.org/10.5281/zenodo.25172914) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/200-kuznyechik-streebog-low-and-circuits/SHA256SUMS.ots) | Kuznyechik/Streebog Pi: 45 AND (AD=11, 187 total, -57.9% nonlinear vs 107) to 52 AND (AD=7); Pi^-1: 39 AND (AD=5, 157 total) and 40 AND (AD=4, 15… |

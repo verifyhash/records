@@ -4,8 +4,12 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**8 verified release(s) published.**
+**9 verified release(s) published.**
 
+- **[`208` — New Strength-4 Covering Array Upper Bounds over GF(16), GF(17), and GF(19) Beyond the Half-Ovoid Barrier](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.10.0)** · `2026-12-14T02:49:19Z` — DOI [`10.5281/zenodo.25174263`](https://doi.org/10.5281/zenodo.25174263) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/208-record-covering-arrays-cphf-wave7-gf16-gf17-gf19/SHA256SUMS.ots)
+  - CA(390925;4,182,19) (-129618), CA(250529;4,146,17) (-78608), CA(196576;4,106..107,16) (-53951), CA(505495;4,183,19) (-15048), CA(512335;4,184,19) (-8208), CA(322065;4,147,17) (-7072), CA(325057;4,148,17) (-4080), CA(517807;4,185,19) (-2736), CA(328593;4,149,17) (-544)
+  - Prior best beaten: Best published bounds at the claimed parameters, taken from the live ca-tools table (commit 81ed10573300, 2026-12-13) and the Colbourn Nov-2024 catalogue it carries:
+- v=17, k=146..149: CAN <= 329,137… ([arXiv:2510.13122](https://arxiv.org/abs/2510.13122), [arXiv:2510.13122v3](https://arxiv.org/html/2510.13122v3), [GitHub ca-tools](https://github.com/chrispbsmolen/ca-tools))
 - **[`205` — Pure-{AND, XOR} Non-Linear Coefficient Gadget Circuits for NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA)](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.14.0)** · `2026-12-14T02:40:31Z` — DOI [`10.5281/zenodo.25174112`](https://doi.org/10.5281/zenodo.25174112) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/SHA256SUMS.ots)
   - ML-KEM Compress_1 10 AND (-85.3%) & AD=4 (exact opt), Compress_4 23 AND (-72.3%), Compress_5 34 AND (-58.0%); ML-DSA Power2Round 21 AND & AD=5 (exact opt), HighBits65 21 AND (-46.2%) & AD=5 (exact opt), Decompose65 44 AND (-53.2%) & AD=7 (8.71x), HighBits44 62 AND (-58.4%) & AD=12; 100% exhaustive verified.
   - Prior best beaten: The only directly comparable published gate-level object found is the bitsliced masked_cbd in simple-crypto/pqm4_masked (Bronchain & Cassiers, TCHES 2022, https://eprint.iacr.org/2022/158, commit cc1a… ([ePrint 2022/158](https://eprint.iacr.org/2022/158), [raw.githubusercontent.](https://raw.githubusercontent.com/simple-crypto/pqm4_masked/cc1af2ad79ea139f7fe72a2d897d2a07e31640c5/crypto_kem/kyber768/m4fspeed_masked/gadgets.c), [ePrint 2021/483](https://eprint.iacr.org/2021/483))
