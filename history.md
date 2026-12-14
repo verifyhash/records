@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**22 verified release(s) published.**
+**23 verified release(s) published.**
 
+- **[`221` — Pure-{AND, XOR} Masked Boolean Circuits for NIST PQC Round-3 Candidates QR-UOV and MQOM v2.1/v3](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.20.0)** · `2026-12-14T07:02:34Z` — DOI [`10.5281/zenodo.25180519`](https://doi.org/10.5281/zenodo.25180519) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/221-pqc-r3-mqom-qruov-masked-circuits/SHA256SUMS.ots)
+  - QR-UOV greenfield pure-{AND,XOR} suite: F_7 inv 0A, F_31 inv 10A@AD2 (-97.3%), F_127 inv 44A@AD3 (-95.3%), all 5 quotient-ring multipliers -15.5% to -34.8% ANDs & AD=14-19; MQOM native-basis AD=1 netlists (GF(2^16) 60A ties mu_2(16)<=60, -44.4% vs mqom-v3 composite; mixed-field 18A/36A/48A)
+  - Prior best beaten: No published gate-level {AND,XOR} netlists turned up for QR-UOV Mersenne-prime inversion/add/sub/mul or for the quotient-ring multipliers. The masking papers (Norga et al. CT-RSA 2025 / ePrint 2024/17… ([ePrint 2026/138](https://eprint.iacr.org/2026/138), [ePrint 2026/769](https://eprint.iacr.org/2026/769), [ePrint 2024/1777](https://eprint.iacr.org/2024/1777))
 - **[`226` — New Record Quinary Quantum Stabilizer Codes over GF(25) — Wave 3](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.14.0)** · `2026-12-14T06:56:40Z` — DOI [`10.5281/zenodo.25180332`](https://doi.org/10.5281/zenodo.25180332) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/226-record-quinary-quantum-gf25-hso-wave3/SHA256SUMS.ots)
   - 16 new live codetables.de quinary quantum stabilizer code records (14 explicit GF(25) HSO + 2 single-step corollaries; 4 exact UB closures)
   - Prior best beaten: The strongest prior results are the live entries in Grassl's codetables.de q=25 (quinary) tables. I fetched two of them: [[39,29,4]]_5 with upper bound 5 (stored generator matrix) and [[32,10,8]]_5 (s… ([codetables.de](https://www.codetables.de/QECC/QECC.php?q=25&n=39&k=29), [codetables.de](https://www.codetables.de/QECC/QECC.php?q=25&n=32&k=10), [arXiv:2210.08716](https://arxiv.org/abs/2210.08716))
