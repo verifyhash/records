@@ -1616,6 +1616,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25195912",
       "page": null
+    },
+    {
+      "id": "aradi-magma-chaskey-qarmav2-forkskinny-led",
+      "title": "Full-round circuits for NSA ARADI, GOST Magma, Chaskey-8/12, QARMAv2-64/128, ForkSkinny-128-256 and LED-64/128",
+      "kind": "circuit",
+      "intro": "16 full-round circuits over {AND, XOR, XNOR} (no NOT gates, no dead gates), two per primitive except LED (one each). ARADI (NSA, 128-bit block, 256-bit key, 16 rounds): 2,048 AND at AND-depth 32, using a 4-AND S-box at AND-depth 2 instead of the specification's serial 4-Toffoli form (AND-depth 3). GOST Magma (RFC 8891, 32 rounds): 2,272 AND with 31-AND ripple-carry adders and 5-AND S-boxes, or AND-depth 214 with carry-prefix adders. Chaskey-8 and Chaskey-12 permutations: 992 and 1,488 AND, or AND-depth 74 and 110. QARMAv2-64 and QARMAv2-128 (r = 9): 1,600 and 3,200 AND at AND-depth 60, or AND-depth 40; the QARMAv2-64 AND-depth-40 circuit is smaller in gates and gate depth than our earlier one. ForkSkinny-128-256 with both outputs (75 rounds): 9,566 AND, or AND-depth 98. LED-64 and LED-128: 2,048 and 3,072 AND at AND-depth 64 and 96. The key and tweakey schedules are in the circuits. No published full-round gate-level circuit for any of these primitives was found; the closest published work is on single components (4-bit S-boxes, linear layers), so all are first published. Not claimed optimal. Gates · AND gates · gate depth · AND-depth.",
+      "release": "boolean-circuits",
+      "doi": "10.5281/zenodo.25197131",
+      "page": null
     }
   ],
   "records": [
@@ -48644,7 +48653,7 @@
       ],
       "standing": "first-published",
       "holder": "VerifyHash",
-      "note": "5-AND (AND-depth 3) or 6-AND (AND-depth 2) S-boxes; the release argues both are minimal for the QARMAv2 S-box and its inverse. No optimality is claimed for the full cipher",
+      "note": "5-AND (AND-depth 3) or 6-AND (AND-depth 2) S-boxes; the release argues both are minimal for the QARMAv2 S-box and its inverse. No optimality is claimed for the full cipher; the r = 9 AD-40 profile (11,108 g · GD 180) is superseded by qarmav2-64-r9 (10,948 g · 1,920 AND · GD 170 · AD 40, doi:10.5281/zenodo.25197131); the other profiles are still held",
       "verified": {
         "date": "2026-12-14",
         "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time on the 35 gate lists in releases/220-fhe-mpc-kreyvium-trivium-lowmc-qarma-princev2-circuits at commit 8ab6d0c (= tag v1.17.0): all 42 files listed in releases/220-fhe-mpc-kreyvium-trivium-lowmc-qarma-princev2-circuits/SHA256SUMS (the 35 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 35. Function: all 4 circuits give the QARMAv2-64-128 test vectors in Crypto-TII/claasp tests/unit/ciphers/block_ciphers/qarmav2_block_cipher_test.py (key 0123456789abcdef fedcba9876543210, P = 0, tweak 7e5c3a18f6d4b290 1eb852fc9630da74 → 2cc660354929f2ca for r = 4, d459510ab82c66fc for r = 9), and the two circuits for each r agree with each other on 64 random inputs; no independent QARMAv2 implementation was run, so beyond the one test vector per r the function rests on that and on the S-box checks. Wire order MSB-first pt || k0 || k1 || t0 || t1 Zenodo DOI 10.5281/zenodo.25178400 checked (VerifyHash, 2026-12-14, version 1.17.0, same title, linked to the boolean-circuits v1.17.0 GitHub release). The bundled verifier was not run"
@@ -54952,6 +54961,298 @@
         "note": "best listed radius for n = 2580",
         "src": "https://packomania.com/cci/txt/radius.txt"
       }
+    },
+    {
+      "id": "aradi-128-256-full",
+      "kind": "circuit",
+      "family": "aradi-magma-chaskey-qarmav2-forkskinny-led",
+      "release": "boolean-circuits",
+      "subdir": "releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits",
+      "commit": "c130a535dade7cbd2b5a7bfb7ca8f29813b56e9c",
+      "target": "NSA ARADI block cipher (Greene, Motley, Weeks, ePrint 2024/1240), 16 rounds, key schedule in circuit (128-bit plaintext + 256-bit key; 384 in → 128)",
+      "ours": "14,592 gates · 2,048 AND · GD 129 (AD 32) or 14,080 gates · GD 145 (AD 48)",
+      "points": [
+        "14,592 g · 2,048 AND · GD 129 · AD 32 · file releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/circuits/aradi_128_256_min_ad_a2048_ad32_g14592_gd129.slp",
+        "14,080 g · 2,048 AND · GD 145 · AD 48 · file releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/circuits/aradi_128_256_min_gate_a2048_ad48_g14080_gd145.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "P. Greene, M. Motley, B. Weeks, 'ARADI and LLAMA: Low-Latency Cryptography for Memory Encryption', ePrint 2024/1240: specification (4 Toffoli gates per S-box, 2,048 AND over 16 rounds at AND-depth 48 as written), no counted netlist. No published full-round gate-level circuit with AND count and AND-depth found for this primitive in usnistgov/Circuits (which has only 16×16 linear layers for QARMA and SKINNY), the Bristol Fashion MPC circuits or jeckside/crypto-circuit-records, as reported by the release (PRIOR_ART_PROOF.json). Context only",
+          "source": "https://eprint.iacr.org/2024/1240",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "the 4-AND S-box at AND-depth 2 uses x1 · (x2 ⊕ x1 x3) = x1 · (x2 ⊕ x3); the key schedule is linear (0 AND)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits at commit c130a53 (= tag v1.31.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 16. Function, 4,096 vectors per circuit (the published test vector plus random inputs), bit order from each file header, 0 mismatches: GOST Magma against reference code written from scratch from RFC 8891 (S-boxes read from the RFC text; Appendix A.4 vector fedcba9876543210 → 4ee901e5c2d8ca3d reproduced); Chaskey-8 and Chaskey-12 against the SAC 2014 permutation written from scratch; LED-64 and LED-128 against reference code written from scratch (reproduces the published vectors 39c2401003a0c798, a003551e3893fc58 and 3decb2a0850cdba1); ARADI against code written from scratch after the Crypto-TII/claasp model, which reproduces its [GreMW24] test vector (3f09abf400e3bd7403260defb7c53912); ForkSkinny-128-256 (both outputs C0 || C1) against rweather/lightweight-crypto internal-forkskinny.c, compiled and run, not written from scratch. QARMAv2: no independent implementation was run; all 4 circuits give the r = 9 test vectors in Crypto-TII/claasp's qarmav2 unit test (QARMAv2-64: d459510ab82c66fc; QARMAv2-128 two-layer: 361262e2ecf88f03f4ea898d6a4f412f), both new QARMAv2-64 circuits agree with our earlier release-220 r = 9 circuit on 4,096 random inputs, and the two QARMAv2-128 circuits agree with each other on 4,096 random inputs. Zenodo DOI 10.5281/zenodo.25197131 checked through the Zenodo API (VerifyHash, version 1.31.0, 2026-12-14, same title, supplement to the boolean-circuits v1.31.0 GitHub release). The bundled verifier was not run, no optimality claim was checked, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25197131"
+    },
+    {
+      "id": "gost-magma-full",
+      "kind": "circuit",
+      "family": "aradi-magma-chaskey-qarmav2-forkskinny-led",
+      "release": "boolean-circuits",
+      "subdir": "releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits",
+      "commit": "c130a535dade7cbd2b5a7bfb7ca8f29813b56e9c",
+      "target": "GOST Magma block cipher (RFC 8891 / GOST R 34.12-2015), 32 rounds, key in circuit (64-bit plaintext + 256-bit key; 320 in → 64)",
+      "ours": "11,392 gates · 2,272 AND · GD 2,548 (AD 839) or 24,322 gates · 11,979 AND · GD 534 (AD 214)",
+      "points": [
+        "11,392 g · 2,272 AND · GD 2,548 · AD 839 · file releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/circuits/magma_min_and_a2272_ad839_g11392_gd2548.slp",
+        "24,322 g · 11,979 AND · GD 534 · AD 214 · file releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/circuits/magma_low_ad_a11979_ad214_g24322_gd534.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "RFC 8891 (V. Dolmatov, D. Degtyarev): specification and test vectors, no Boolean circuit. Gate-level work on the Magma S-boxes for quantum circuits (Math-Net.Ru mvk320) uses a different metric. No published full-round gate-level circuit with AND count and AND-depth found for this primitive in usnistgov/Circuits (which has only 16×16 linear layers for QARMA and SKINNY), the Bristol Fashion MPC circuits or jeckside/crypto-circuit-records, as reported by the release (PRIOR_ART_PROOF.json). Context only",
+          "source": "https://www.rfc-editor.org/rfc/rfc8891",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "32 × (31-AND adder + eight 5-AND S-boxes) = 2,272 AND; the release argues 5 AND is minimal for each of the eight S-boxes. Not claimed optimal for the full cipher",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits at commit c130a53 (= tag v1.31.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 16. Function, 4,096 vectors per circuit (the published test vector plus random inputs), bit order from each file header, 0 mismatches: GOST Magma against reference code written from scratch from RFC 8891 (S-boxes read from the RFC text; Appendix A.4 vector fedcba9876543210 → 4ee901e5c2d8ca3d reproduced); Chaskey-8 and Chaskey-12 against the SAC 2014 permutation written from scratch; LED-64 and LED-128 against reference code written from scratch (reproduces the published vectors 39c2401003a0c798, a003551e3893fc58 and 3decb2a0850cdba1); ARADI against code written from scratch after the Crypto-TII/claasp model, which reproduces its [GreMW24] test vector (3f09abf400e3bd7403260defb7c53912); ForkSkinny-128-256 (both outputs C0 || C1) against rweather/lightweight-crypto internal-forkskinny.c, compiled and run, not written from scratch. QARMAv2: no independent implementation was run; all 4 circuits give the r = 9 test vectors in Crypto-TII/claasp's qarmav2 unit test (QARMAv2-64: d459510ab82c66fc; QARMAv2-128 two-layer: 361262e2ecf88f03f4ea898d6a4f412f), both new QARMAv2-64 circuits agree with our earlier release-220 r = 9 circuit on 4,096 random inputs, and the two QARMAv2-128 circuits agree with each other on 4,096 random inputs. Zenodo DOI 10.5281/zenodo.25197131 checked through the Zenodo API (VerifyHash, version 1.31.0, 2026-12-14, same title, supplement to the boolean-circuits v1.31.0 GitHub release). The bundled verifier was not run, no optimality claim was checked, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25197131"
+    },
+    {
+      "id": "chaskey8-perm",
+      "kind": "circuit",
+      "family": "aradi-magma-chaskey-qarmav2-forkskinny-led",
+      "release": "boolean-circuits",
+      "subdir": "releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits",
+      "commit": "c130a535dade7cbd2b5a7bfb7ca8f29813b56e9c",
+      "target": "Chaskey-8 permutation (Mouha et al., SAC 2014), 8 rounds (128 in → 128)",
+      "ours": "5,952 gates · 992 AND · GD 688 (AD 222) or 14,992 gates · 8,055 AND · GD 154 (AD 74)",
+      "points": [
+        "5,952 g · 992 AND · GD 688 · AD 222 · file releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/circuits/chaskey8_min_and_a992_ad222_g5952_gd688.slp",
+        "14,992 g · 8,055 AND · GD 154 · AD 74 · file releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/circuits/chaskey8_low_ad_a8055_ad74_g14992_gd154.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "N. Mouha et al., 'Chaskey: An Efficient MAC Algorithm for 32-bit Microcontrollers', SAC 2014 (ePrint 2014/386): ARX specification, no Boolean circuit. No published full-round gate-level circuit with AND count and AND-depth found for this primitive in usnistgov/Circuits (which has only 16×16 linear layers for QARMA and SKINNY), the Bristol Fashion MPC circuits or jeckside/crypto-circuit-records, as reported by the release (PRIOR_ART_PROOF.json). Context only",
+          "source": "https://eprint.iacr.org/2014/386",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "32 modular additions with 31-AND ripple-carry adders (992 AND), or carry-prefix adders shaped to the bit arrival times",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits at commit c130a53 (= tag v1.31.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 16. Function, 4,096 vectors per circuit (the published test vector plus random inputs), bit order from each file header, 0 mismatches: GOST Magma against reference code written from scratch from RFC 8891 (S-boxes read from the RFC text; Appendix A.4 vector fedcba9876543210 → 4ee901e5c2d8ca3d reproduced); Chaskey-8 and Chaskey-12 against the SAC 2014 permutation written from scratch; LED-64 and LED-128 against reference code written from scratch (reproduces the published vectors 39c2401003a0c798, a003551e3893fc58 and 3decb2a0850cdba1); ARADI against code written from scratch after the Crypto-TII/claasp model, which reproduces its [GreMW24] test vector (3f09abf400e3bd7403260defb7c53912); ForkSkinny-128-256 (both outputs C0 || C1) against rweather/lightweight-crypto internal-forkskinny.c, compiled and run, not written from scratch. QARMAv2: no independent implementation was run; all 4 circuits give the r = 9 test vectors in Crypto-TII/claasp's qarmav2 unit test (QARMAv2-64: d459510ab82c66fc; QARMAv2-128 two-layer: 361262e2ecf88f03f4ea898d6a4f412f), both new QARMAv2-64 circuits agree with our earlier release-220 r = 9 circuit on 4,096 random inputs, and the two QARMAv2-128 circuits agree with each other on 4,096 random inputs. Zenodo DOI 10.5281/zenodo.25197131 checked through the Zenodo API (VerifyHash, version 1.31.0, 2026-12-14, same title, supplement to the boolean-circuits v1.31.0 GitHub release). The bundled verifier was not run, no optimality claim was checked, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25197131"
+    },
+    {
+      "id": "chaskey12-perm",
+      "kind": "circuit",
+      "family": "aradi-magma-chaskey-qarmav2-forkskinny-led",
+      "release": "boolean-circuits",
+      "subdir": "releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits",
+      "commit": "c130a535dade7cbd2b5a7bfb7ca8f29813b56e9c",
+      "target": "Chaskey-12 permutation (Mouha, ePrint 2015/1182; ISO/IEC 29192-6), 12 rounds (128 in → 128)",
+      "ours": "8,928 gates · 1,488 AND · GD 1,020 (AD 328) or 22,176 gates · 11,863 AND · GD 230 (AD 110)",
+      "points": [
+        "8,928 g · 1,488 AND · GD 1,020 · AD 328 · file releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/circuits/chaskey12_min_and_a1488_ad328_g8928_gd1020.slp",
+        "22,176 g · 11,863 AND · GD 230 · AD 110 · file releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/circuits/chaskey12_low_ad_a11863_ad110_g22176_gd230.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "N. Mouha, 'Chaskey: a MAC Algorithm for Microcontrollers – Status Update and Proposal of Chaskey-12', ePrint 2015/1182: specification, no Boolean circuit. No published full-round gate-level circuit with AND count and AND-depth found for this primitive in usnistgov/Circuits (which has only 16×16 linear layers for QARMA and SKINNY), the Bristol Fashion MPC circuits or jeckside/crypto-circuit-records, as reported by the release (PRIOR_ART_PROOF.json). Context only",
+          "source": "https://eprint.iacr.org/2015/1182",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "48 modular additions with 31-AND ripple-carry adders (1,488 AND), or carry-prefix adders shaped to the bit arrival times",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits at commit c130a53 (= tag v1.31.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 16. Function, 4,096 vectors per circuit (the published test vector plus random inputs), bit order from each file header, 0 mismatches: GOST Magma against reference code written from scratch from RFC 8891 (S-boxes read from the RFC text; Appendix A.4 vector fedcba9876543210 → 4ee901e5c2d8ca3d reproduced); Chaskey-8 and Chaskey-12 against the SAC 2014 permutation written from scratch; LED-64 and LED-128 against reference code written from scratch (reproduces the published vectors 39c2401003a0c798, a003551e3893fc58 and 3decb2a0850cdba1); ARADI against code written from scratch after the Crypto-TII/claasp model, which reproduces its [GreMW24] test vector (3f09abf400e3bd7403260defb7c53912); ForkSkinny-128-256 (both outputs C0 || C1) against rweather/lightweight-crypto internal-forkskinny.c, compiled and run, not written from scratch. QARMAv2: no independent implementation was run; all 4 circuits give the r = 9 test vectors in Crypto-TII/claasp's qarmav2 unit test (QARMAv2-64: d459510ab82c66fc; QARMAv2-128 two-layer: 361262e2ecf88f03f4ea898d6a4f412f), both new QARMAv2-64 circuits agree with our earlier release-220 r = 9 circuit on 4,096 random inputs, and the two QARMAv2-128 circuits agree with each other on 4,096 random inputs. Zenodo DOI 10.5281/zenodo.25197131 checked through the Zenodo API (VerifyHash, version 1.31.0, 2026-12-14, same title, supplement to the boolean-circuits v1.31.0 GitHub release). The bundled verifier was not run, no optimality claim was checked, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25197131"
+    },
+    {
+      "id": "qarmav2-64-r9",
+      "kind": "circuit",
+      "family": "aradi-magma-chaskey-qarmav2-forkskinny-led",
+      "release": "boolean-circuits",
+      "subdir": "releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits",
+      "commit": "c130a535dade7cbd2b5a7bfb7ca8f29813b56e9c",
+      "target": "QARMAv2-64-128 tweakable block cipher (Avanzi et al., ToSC 2023(3)), r = 9, 128-bit key and 128-bit tweak in circuit (320 in → 64)",
+      "ours": "10,628 gates · 1,600 AND · GD 200 (AD 60) or 10,948 gates · 1,920 AND · GD 170 (AD 40)",
+      "points": [
+        "10,628 g · 1,600 AND · GD 200 · AD 60 · file releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/circuits/qarmav2_64_r9_min_and_a1600_ad60_g10628_gd200.slp",
+        "10,948 g · 1,920 AND · GD 170 · AD 40 · file releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/circuits/qarmav2_64_r9_min_ad_a1920_ad40_g10948_gd170.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash, earlier release 220-fhe-mpc-kreyvium-trivium-lowmc-qarma-princev2-circuits (doi:10.5281/zenodo.25178400), same cipher, r = 9: 10,468 g · 1,600 AND · GD 218 · AD 60 (fewer gates than the new AD-60 circuit, which has lower gate depth) and 11,108 g · 1,920 AND · GD 180 · AD 40 (larger in gates and gate depth than the new AD-40 circuit). Own work, context only",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/8ab6d0c2bd34b21c443dfbec301d2d5f23b3135a/releases/220-fhe-mpc-kreyvium-trivium-lowmc-qarma-princev2-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "R. Avanzi et al., 'The QARMAv2 Family of Tweakable Block Ciphers', ToSC 2023(3) (ePrint 2023/929): specification and test vectors, no Boolean circuit; usnistgov/Circuits has a 24-XOR QARMA 16×16 linear layer, which the release's MixColumns matches. No published full-round gate-level circuit with AND count and AND-depth found for this primitive in usnistgov/Circuits (which has only 16×16 linear layers for QARMA and SKINNY), the Bristol Fashion MPC circuits or jeckside/crypto-circuit-records, as reported by the release (PRIOR_ART_PROOF.json). Context only",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "5-AND (AND-depth 3) or 6-AND (AND-depth 2) S-boxes; the AD-40 circuit supersedes our earlier AD-40 circuit for this cipher (fewer gates, lower gate depth). Not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits at commit c130a53 (= tag v1.31.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 16. Function, 4,096 vectors per circuit (the published test vector plus random inputs), bit order from each file header, 0 mismatches: GOST Magma against reference code written from scratch from RFC 8891 (S-boxes read from the RFC text; Appendix A.4 vector fedcba9876543210 → 4ee901e5c2d8ca3d reproduced); Chaskey-8 and Chaskey-12 against the SAC 2014 permutation written from scratch; LED-64 and LED-128 against reference code written from scratch (reproduces the published vectors 39c2401003a0c798, a003551e3893fc58 and 3decb2a0850cdba1); ARADI against code written from scratch after the Crypto-TII/claasp model, which reproduces its [GreMW24] test vector (3f09abf400e3bd7403260defb7c53912); ForkSkinny-128-256 (both outputs C0 || C1) against rweather/lightweight-crypto internal-forkskinny.c, compiled and run, not written from scratch. QARMAv2: no independent implementation was run; all 4 circuits give the r = 9 test vectors in Crypto-TII/claasp's qarmav2 unit test (QARMAv2-64: d459510ab82c66fc; QARMAv2-128 two-layer: 361262e2ecf88f03f4ea898d6a4f412f), both new QARMAv2-64 circuits agree with our earlier release-220 r = 9 circuit on 4,096 random inputs, and the two QARMAv2-128 circuits agree with each other on 4,096 random inputs. Zenodo DOI 10.5281/zenodo.25197131 checked through the Zenodo API (VerifyHash, version 1.31.0, 2026-12-14, same title, supplement to the boolean-circuits v1.31.0 GitHub release). The bundled verifier was not run, no optimality claim was checked, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25197131"
+    },
+    {
+      "id": "qarmav2-128-r9",
+      "kind": "circuit",
+      "family": "aradi-magma-chaskey-qarmav2-forkskinny-led",
+      "release": "boolean-circuits",
+      "subdir": "releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits",
+      "commit": "c130a535dade7cbd2b5a7bfb7ca8f29813b56e9c",
+      "target": "QARMAv2-128-256 tweakable block cipher (Avanzi et al., ToSC 2023(3)), two-layer, r = 9, 256-bit key and 256-bit tweak in circuit (640 in → 128)",
+      "ours": "21,252 gates · 3,200 AND · GD 200 (AD 60) or 21,892 gates · 3,840 AND · GD 170 (AD 40)",
+      "points": [
+        "21,252 g · 3,200 AND · GD 200 · AD 60 · file releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/circuits/qarmav2_128_r9_min_and_a3200_ad60_g21252_gd200.slp",
+        "21,892 g · 3,840 AND · GD 170 · AD 40 · file releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/circuits/qarmav2_128_r9_min_ad_a3840_ad40_g21892_gd170.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "R. Avanzi et al., 'The QARMAv2 Family of Tweakable Block Ciphers', ToSC 2023(3) (ePrint 2023/929): specification and test vectors, no Boolean circuit. No published full-round gate-level circuit with AND count and AND-depth found for this primitive in usnistgov/Circuits (which has only 16×16 linear layers for QARMA and SKINNY), the Bristol Fashion MPC circuits or jeckside/crypto-circuit-records, as reported by the release (PRIOR_ART_PROOF.json). Context only",
+          "source": "https://eprint.iacr.org/2023/929",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "5-AND (AND-depth 3) or 6-AND (AND-depth 2) S-boxes. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits at commit c130a53 (= tag v1.31.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 16. Function, 4,096 vectors per circuit (the published test vector plus random inputs), bit order from each file header, 0 mismatches: GOST Magma against reference code written from scratch from RFC 8891 (S-boxes read from the RFC text; Appendix A.4 vector fedcba9876543210 → 4ee901e5c2d8ca3d reproduced); Chaskey-8 and Chaskey-12 against the SAC 2014 permutation written from scratch; LED-64 and LED-128 against reference code written from scratch (reproduces the published vectors 39c2401003a0c798, a003551e3893fc58 and 3decb2a0850cdba1); ARADI against code written from scratch after the Crypto-TII/claasp model, which reproduces its [GreMW24] test vector (3f09abf400e3bd7403260defb7c53912); ForkSkinny-128-256 (both outputs C0 || C1) against rweather/lightweight-crypto internal-forkskinny.c, compiled and run, not written from scratch. QARMAv2: no independent implementation was run; all 4 circuits give the r = 9 test vectors in Crypto-TII/claasp's qarmav2 unit test (QARMAv2-64: d459510ab82c66fc; QARMAv2-128 two-layer: 361262e2ecf88f03f4ea898d6a4f412f), both new QARMAv2-64 circuits agree with our earlier release-220 r = 9 circuit on 4,096 random inputs, and the two QARMAv2-128 circuits agree with each other on 4,096 random inputs. Zenodo DOI 10.5281/zenodo.25197131 checked through the Zenodo API (VerifyHash, version 1.31.0, 2026-12-14, same title, supplement to the boolean-circuits v1.31.0 GitHub release). The bundled verifier was not run, no optimality claim was checked, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25197131"
+    },
+    {
+      "id": "forkskinny128-256-full",
+      "kind": "circuit",
+      "family": "aradi-magma-chaskey-qarmav2-forkskinny-led",
+      "release": "boolean-circuits",
+      "subdir": "releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits",
+      "commit": "c130a535dade7cbd2b5a7bfb7ca8f29813b56e9c",
+      "target": "ForkSkinny-128-256 forkcipher (Andreeva et al., ASIACRYPT 2019; NIST LWC ForkAE), 21 + 27 + 27 rounds, both outputs, tweakey schedule in circuit (128-bit plaintext + 256-bit tweakey; 384 in → 256)",
+      "ours": "52,072 gates · 9,566 AND · GD 529 (AD 145) or 58,186 gates · 17,853 AND · GD 480 (AD 98)",
+      "points": [
+        "52,072 g · 9,566 AND · GD 529 · AD 145 · file releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/circuits/forkskinny128_256_min_and_a9566_ad145_g52072_gd529.slp",
+        "58,186 g · 17,853 AND · GD 480 · AD 98 · file releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/circuits/forkskinny128_256_min_ad_a17853_ad98_g58186_gd480.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "E. Andreeva et al., 'Forkcipher: A New Primitive for Authenticated Encryption of Very Short Messages', ASIACRYPT 2019, and the ForkAE NIST LWC specification: no Boolean circuit. No published full-round gate-level circuit with AND count and AND-depth found for this primitive in usnistgov/Circuits (which has only 16×16 linear layers for QARMA and SKINNY), the Bristol Fashion MPC circuits or jeckside/crypto-circuit-records, as reported by the release (PRIOR_ART_PROOF.json). Context only",
+          "source": "https://csrc.nist.gov/csrc/media/Projects/Lightweight-Cryptography/documents/round-1/spec-doc/forkae-spec.pdf",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "VerifyHash, skinny128-boolean-circuits (doi:10.5281/zenodo.25130053): SKINNY-128-256 (48 rounds) in 6,144 AND at AND-depth 145 or 11,440 AND at AND-depth 97; the ForkSkinny circuits build on its S-box circuits. Different cipher, own work, context only",
+          "source": "https://github.com/verifyhash/skinny128-boolean-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "75 SKINNY-128 rounds with 34 AND shared at the fork; C0 is the 27-round branch without the branch constant, C1 the branch with it. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits at commit c130a53 (= tag v1.31.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 16. Function, 4,096 vectors per circuit (the published test vector plus random inputs), bit order from each file header, 0 mismatches: GOST Magma against reference code written from scratch from RFC 8891 (S-boxes read from the RFC text; Appendix A.4 vector fedcba9876543210 → 4ee901e5c2d8ca3d reproduced); Chaskey-8 and Chaskey-12 against the SAC 2014 permutation written from scratch; LED-64 and LED-128 against reference code written from scratch (reproduces the published vectors 39c2401003a0c798, a003551e3893fc58 and 3decb2a0850cdba1); ARADI against code written from scratch after the Crypto-TII/claasp model, which reproduces its [GreMW24] test vector (3f09abf400e3bd7403260defb7c53912); ForkSkinny-128-256 (both outputs C0 || C1) against rweather/lightweight-crypto internal-forkskinny.c, compiled and run, not written from scratch. QARMAv2: no independent implementation was run; all 4 circuits give the r = 9 test vectors in Crypto-TII/claasp's qarmav2 unit test (QARMAv2-64: d459510ab82c66fc; QARMAv2-128 two-layer: 361262e2ecf88f03f4ea898d6a4f412f), both new QARMAv2-64 circuits agree with our earlier release-220 r = 9 circuit on 4,096 random inputs, and the two QARMAv2-128 circuits agree with each other on 4,096 random inputs. Zenodo DOI 10.5281/zenodo.25197131 checked through the Zenodo API (VerifyHash, version 1.31.0, 2026-12-14, same title, supplement to the boolean-circuits v1.31.0 GitHub release). The bundled verifier was not run, no optimality claim was checked, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25197131"
+    },
+    {
+      "id": "led64-full",
+      "kind": "circuit",
+      "family": "aradi-magma-chaskey-qarmav2-forkskinny-led",
+      "release": "boolean-circuits",
+      "subdir": "releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits",
+      "commit": "c130a535dade7cbd2b5a7bfb7ca8f29813b56e9c",
+      "target": "LED-64 block cipher (Guo, Peyrin, Poschmann, Robshaw, CHES 2011), 32 rounds, key in circuit (64-bit plaintext + 64-bit key; 128 in → 64)",
+      "ours": "15,838 gates · 2,048 AND · GD 329 (AD 64)",
+      "points": [
+        "15,838 g · 2,048 AND · GD 329 · AD 64 · file releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/circuits/led64_min_and_min_ad_a2048_ad64_g15838_gd329.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "J. Guo, T. Peyrin, A. Poschmann, M. Robshaw, 'The LED Block Cipher', CHES 2011 (ePrint 2012/600): specification and test vectors, no Boolean circuit. No published full-round gate-level circuit with AND count and AND-depth found for this primitive in usnistgov/Circuits (which has only 16×16 linear layers for QARMA and SKINNY), the Bristol Fashion MPC circuits or jeckside/crypto-circuit-records, as reported by the release (PRIOR_ART_PROOF.json). Context only",
+          "source": "https://eprint.iacr.org/2012/600",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "4-bit S-box multiplicative complexity and AND-depth: Stoffelen, FSE 2016 (ePrint 2016/198) and Lin, Wang, Wu (ePrint 2024/565); single S-boxes, not full ciphers. Context only",
+          "source": "https://eprint.iacr.org/2016/198",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "PRESENT S-box at 4 AND and AND-depth 2 (both minimal for that S-box); 56-XOR MixColumnsSerial per column. Not claimed optimal for the full cipher",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits at commit c130a53 (= tag v1.31.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 16. Function, 4,096 vectors per circuit (the published test vector plus random inputs), bit order from each file header, 0 mismatches: GOST Magma against reference code written from scratch from RFC 8891 (S-boxes read from the RFC text; Appendix A.4 vector fedcba9876543210 → 4ee901e5c2d8ca3d reproduced); Chaskey-8 and Chaskey-12 against the SAC 2014 permutation written from scratch; LED-64 and LED-128 against reference code written from scratch (reproduces the published vectors 39c2401003a0c798, a003551e3893fc58 and 3decb2a0850cdba1); ARADI against code written from scratch after the Crypto-TII/claasp model, which reproduces its [GreMW24] test vector (3f09abf400e3bd7403260defb7c53912); ForkSkinny-128-256 (both outputs C0 || C1) against rweather/lightweight-crypto internal-forkskinny.c, compiled and run, not written from scratch. QARMAv2: no independent implementation was run; all 4 circuits give the r = 9 test vectors in Crypto-TII/claasp's qarmav2 unit test (QARMAv2-64: d459510ab82c66fc; QARMAv2-128 two-layer: 361262e2ecf88f03f4ea898d6a4f412f), both new QARMAv2-64 circuits agree with our earlier release-220 r = 9 circuit on 4,096 random inputs, and the two QARMAv2-128 circuits agree with each other on 4,096 random inputs. Zenodo DOI 10.5281/zenodo.25197131 checked through the Zenodo API (VerifyHash, version 1.31.0, 2026-12-14, same title, supplement to the boolean-circuits v1.31.0 GitHub release). The bundled verifier was not run, no optimality claim was checked, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25197131"
+    },
+    {
+      "id": "led128-full",
+      "kind": "circuit",
+      "family": "aradi-magma-chaskey-qarmav2-forkskinny-led",
+      "release": "boolean-circuits",
+      "subdir": "releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits",
+      "commit": "c130a535dade7cbd2b5a7bfb7ca8f29813b56e9c",
+      "target": "LED-128 block cipher (Guo, Peyrin, Poschmann, Robshaw, CHES 2011), 48 rounds, key in circuit (64-bit plaintext + 128-bit key; 192 in → 64)",
+      "ours": "23,698 gates · 3,072 AND · GD 493 (AD 96)",
+      "points": [
+        "23,698 g · 3,072 AND · GD 493 · AD 96 · file releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/circuits/led128_min_and_min_ad_a3072_ad96_g23698_gd493.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "J. Guo, T. Peyrin, A. Poschmann, M. Robshaw, 'The LED Block Cipher', CHES 2011 (ePrint 2012/600): specification and test vectors, no Boolean circuit. No published full-round gate-level circuit with AND count and AND-depth found for this primitive in usnistgov/Circuits (which has only 16×16 linear layers for QARMA and SKINNY), the Bristol Fashion MPC circuits or jeckside/crypto-circuit-records, as reported by the release (PRIOR_ART_PROOF.json). Context only",
+          "source": "https://eprint.iacr.org/2012/600",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "4-bit S-box multiplicative complexity and AND-depth: Stoffelen, FSE 2016 (ePrint 2016/198) and Lin, Wang, Wu (ePrint 2024/565); single S-boxes, not full ciphers. Context only",
+          "source": "https://eprint.iacr.org/2016/198",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "PRESENT S-box at 4 AND and AND-depth 2 (both minimal for that S-box); 56-XOR MixColumnsSerial per column. Not claimed optimal for the full cipher",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits at commit c130a53 (= tag v1.31.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 16. Function, 4,096 vectors per circuit (the published test vector plus random inputs), bit order from each file header, 0 mismatches: GOST Magma against reference code written from scratch from RFC 8891 (S-boxes read from the RFC text; Appendix A.4 vector fedcba9876543210 → 4ee901e5c2d8ca3d reproduced); Chaskey-8 and Chaskey-12 against the SAC 2014 permutation written from scratch; LED-64 and LED-128 against reference code written from scratch (reproduces the published vectors 39c2401003a0c798, a003551e3893fc58 and 3decb2a0850cdba1); ARADI against code written from scratch after the Crypto-TII/claasp model, which reproduces its [GreMW24] test vector (3f09abf400e3bd7403260defb7c53912); ForkSkinny-128-256 (both outputs C0 || C1) against rweather/lightweight-crypto internal-forkskinny.c, compiled and run, not written from scratch. QARMAv2: no independent implementation was run; all 4 circuits give the r = 9 test vectors in Crypto-TII/claasp's qarmav2 unit test (QARMAv2-64: d459510ab82c66fc; QARMAv2-128 two-layer: 361262e2ecf88f03f4ea898d6a4f412f), both new QARMAv2-64 circuits agree with our earlier release-220 r = 9 circuit on 4,096 random inputs, and the two QARMAv2-128 circuits agree with each other on 4,096 random inputs. Zenodo DOI 10.5281/zenodo.25197131 checked through the Zenodo API (VerifyHash, version 1.31.0, 2026-12-14, same title, supplement to the boolean-circuits v1.31.0 GitHub release). The bundled verifier was not run, no optimality claim was checked, and no separate literature search beyond the release's prior-art file was run"
+      },
+      "doi": "10.5281/zenodo.25197131"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
