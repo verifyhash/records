@@ -1302,9 +1302,9 @@
     },
     {
       "id": "lightweight-bc",
-      "title": "Lightweight block-cipher circuits (Midori)",
+      "title": "Lightweight block-cipher circuits (PRINCE, Midori, MANTIS, CRAFT)",
       "kind": "circuit",
-      "intro": "Full-cipher Boolean circuits for lightweight block ciphers, compared on AND gates (the cost driver in garbled circuits, MPC and FHE). Targets we audited where a published circuit is the best known; where VerifyHash has published a circuit that only ties it, the record stays with the first publication.",
+      "intro": "Full-cipher Boolean circuits for lightweight block ciphers, compared on AND gates (the cost driver in garbled circuits, MPC and FHE) and AND-depth. Where VerifyHash has published a circuit that only ties a published AND count, the record stays with the first publication.",
       "release": null,
       "doi": null,
       "page": null
@@ -38008,10 +38008,157 @@
         "how": "AND count read from Table V of the arXiv LaTeX source; Fig. 7b S-box checked exhaustively (16/16 inputs) against Midori Sb0; same 4-AND formula found in the public code at commit 2298c82 (Mantis.sbox, Midori Sb0 table)"
       },
       "doi": "10.5281/zenodo.25176349"
+    },
+    {
+      "id": "prince-full",
+      "kind": "circuit",
+      "family": "lightweight-bc",
+      "release": "boolean-circuits",
+      "subdir": "releases/215-mpc-fhe-prince-midori-mantis-craft-circuits",
+      "commit": "47287fc9c1c5bacd918acf1d222235e2e4af0c17",
+      "target": "PRINCE encryption, full cipher (128-bit key k0 || k1, 64-bit block, 12 rounds, 192 S-boxes), AND gates and AND-depth",
+      "ours": "6,081 gates · 960 AND · GD 125 (AD 36); 6,369 gates · 1,152 AND · GD 101 (AD 24)",
+      "points": [
+        "6,081 g · 960 AND · GD 125 · AD 36 · file releases/215-mpc-fhe-prince-midori-mantis-craft-circuits/circuits/prince_a960_ad36.slp",
+        "6,369 g · 1,152 AND · GD 101 · AD 24 · file releases/215-mpc-fhe-prince-midori-mantis-craft-circuits/circuits/prince_a1152_ad24.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "M. R. Albrecht, C. Rechberger, T. Schneider, T. Tiessen and M. Zohner, 'Ciphers for MPC and FHE' (LoWMC), EUROCRYPT 2015 (ePrint 2016/687), comparison table as presented by the authors (T. Tiessen, FewMul talk slides): PRINCE, 128-bit key, 64-bit block, ANDdepth 24, 30 ANDs per bit, i.e. 1,920 AND for one 64-bit block. No gate list published. The ePrint and Springer versions were blocked to us; numbers read from the authors' slides",
+          "source": "https://lowmc.github.io/fewmul/talks/tiessen.pdf",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Y. Doröz, A. Shahverdi, T. Eisenbarth and B. Sunar, 'Toward Practical Homomorphic Evaluation of Block Ciphers Using Prince', WAHC 2014 (ePrint 2014/233): homomorphic PRINCE at multiplicative depth 24, no gate list; as described by the release, not read by us (ePrint blocked)",
+          "source": "https://eprint.iacr.org/2014/233",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "headline": {
+        "metric": "AND",
+        "before": 1920,
+        "after": 1152,
+        "by": "Albrecht et al. (LowMC, EUROCRYPT 2015), PRINCE at 30 ANDs/bit",
+        "src": "https://lowmc.github.io/fewmul/talks/tiessen.pdf",
+        "note": "both at AND-depth 24; ours also 960 AND at AND-depth 36"
+      },
+      "note": "192 S-boxes (12 S-box layers, S and S^-1) with 5-AND (AND-depth 3) or 6-AND (AND-depth 2) S-box circuits; the release proves 5 AND is the multiplicative complexity of the PRINCE S-box and 6 AND the minimum at AND-depth 2, so with this S-box-wise structure the full cipher cannot go lower. The release also lists 22-gate PRINCE S-box circuits (6 AND, AND-depth 2) against the 29-gate HPC circuit of Cassiers et al. (ePrint 2020/185), as described by the release, not read by us. No optimality is claimed for the full cipher",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time on the gate lists in releases/215-mpc-fhe-prince-midori-mantis-craft-circuits at commit 47287fc (= tag v1.16.0): SHA-256 matched releases/215-mpc-fhe-prince-midori-mantis-craft-circuits/SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), zero dead gates and no unused inputs recomputed and matched to circuits/index.json; 6,081 gates (960 AND, 4,223 XOR, 898 XNOR) GD 125 AD 36 and 6,369 gates (1,152 AND, 4,415 XOR, 802 XNOR) GD 101 AD 24; both give all 5 PRINCE specification test vectors (Borghoff et al., ASIACRYPT 2012, Appendix A; e.g. P = 0, k0 = 0, k1 = 0 → 818665aa0d02dfda; P = 0123456789abcdef, k0 = 0, k1 = fedcba9876543210 → ae25ad3ca8fa9ccf) and the alpha-reflection property (decryption = encryption with k1 xor c0ac29b7c97c50dd, k0 = 0) on 256 random vectors; the 7 PRINCE S and S^-1 circuits (5 AND at AND-depth 3, 6 AND at AND-depth 2) match the S-box tables on all 16 inputs. LowMC comparison row read from the authors' slides (lowmc.github.io/fewmul/talks/tiessen.pdf): PRINCE ANDdepth 24, 30 ANDs/bit. Zenodo DOI 10.5281/zenodo.25176349 checked (VerifyHash, 2026-12-14, version 1.16.0, linked to the boolean-circuits v1.16.0 GitHub release)"
+      },
+      "doi": "10.5281/zenodo.25176349"
+    },
+    {
+      "id": "midori128-full",
+      "kind": "circuit",
+      "family": "lightweight-bc",
+      "release": "boolean-circuits",
+      "subdir": "releases/215-mpc-fhe-prince-midori-mantis-craft-circuits",
+      "commit": "47287fc9c1c5bacd918acf1d222235e2e4af0c17",
+      "target": "Midori128 encryption, full cipher (128-bit key, 128-bit block, 20 rounds, 320 8-bit SSb S-boxes = 640 Sb1), AND gates and AND-depth",
+      "ours": "19,136 gates · 3,200 AND · GD 219 (AD 60); 19,776 gates · 3,840 AND · GD 179 (AD 40)",
+      "points": [
+        "19,136 g · 3,200 AND · GD 219 · AD 60 · file releases/215-mpc-fhe-prince-midori-mantis-craft-circuits/circuits/midori128_a3200_ad60.slp",
+        "19,776 g · 3,840 AND · GD 179 · AD 40 · file releases/215-mpc-fhe-prince-midori-mantis-craft-circuits/circuits/midori128_a3840_ad40.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "E. Pohle, A. Abidin and B. Preneel, 'Fast Evaluation of S-boxes with Garbled Circuits', IEEE TIFS 2024 (doi:10.1109/TIFS.2024.3402145; arXiv 2405.20713): Table V covers Midori64 but not Midori128 (checked by us in the arXiv LaTeX source). No Midori128 circuit in Bristol Fashion (Archer et al.) or usnistgov/Circuits, as reported by the release. The Midori specification (Banik et al., ASIACRYPT 2015) gives Sb1 with 7 non-linear gates; the release's 5-AND Sb1 would give 3,200 AND against 4,480 for that S-box. No published gate-level Midori128 circuit found",
+          "source": "https://arxiv.org/abs/2405.20713",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "640 Sb1 evaluations (each 8-bit SSb_i is two Sb1 conjugated by a wire permutation) with 5-AND (AND-depth 3) or 6-AND (AND-depth 2) Sb1 circuits; the release proves 5 AND is the multiplicative complexity of Sb1 and 6 AND the minimum at AND-depth 2. No optimality is claimed for the full cipher",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time on the gate lists in releases/215-mpc-fhe-prince-midori-mantis-craft-circuits at commit 47287fc (= tag v1.16.0): SHA-256 matched releases/215-mpc-fhe-prince-midori-mantis-craft-circuits/SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), zero dead gates and no unused inputs recomputed and matched to circuits/index.json; 19,136 gates (3,200 AND, 15,171 XOR, 765 XNOR) GD 219 AD 60 and 19,776 gates (3,840 AND, 15,171 XOR, 765 XNOR) GD 179 AD 40; both give the two Midori128 specification test vectors (P = 0, K = 0 → c055cbb95996d14902b60574d5e728d6; P = 51084ce6e73a5ca2ec87d7babc297543, K = 687ded3b3c85b3f35b1009863e2a8cbf → 1e0ac4fddff71b4c1801b73ee4afc83d); the 4 Sb1 circuits match the Sb1 table on all 16 inputs. Zenodo DOI 10.5281/zenodo.25176349 checked (VerifyHash, 2026-12-14, version 1.16.0, linked to the boolean-circuits v1.16.0 GitHub release)"
+      },
+      "doi": "10.5281/zenodo.25176349"
+    },
+    {
+      "id": "mantis7-full",
+      "kind": "circuit",
+      "family": "lightweight-bc",
+      "release": "boolean-circuits",
+      "subdir": "releases/215-mpc-fhe-prince-midori-mantis-craft-circuits",
+      "commit": "47287fc9c1c5bacd918acf1d222235e2e4af0c17",
+      "target": "MANTIS-7 encryption, full tweakable cipher (128-bit key, 64-bit tweak, 64-bit block, 16 S-box layers × 16 Sb0 S-boxes), AND gates in the data path",
+      "ours": "6,886 gates · 1,024 AND · GD 143",
+      "points": [
+        "6,886 g · 1,024 AND · GD 143 · AD 32 · file releases/215-mpc-fhe-prince-midori-mantis-craft-circuits/circuits/mantis7_a1024_ad32.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "E. Pohle, A. Abidin and B. Preneel, 'Fast Evaluation of S-boxes with Garbled Circuits', IEEE TIFS 2024 (doi:10.1109/TIFS.2024.3402145; arXiv 2405.20713): Table V lists MANTIS at 896 AND (224 S-boxes), but the public MP-SPDZ code (Programs/Source/mantis.py, Mantis(rounds=7)) applies 16 S-box layers, and the public Bristol-format netlist mantis7.txt at KULeuven-COSIC/gc-fast-sbox-eval commit 2298c82 has 8,374 gates: 1,024 AND, 6,401 XOR, 949 INV, AND-depth 64, gate depth 240 (counted by us; we did not run it on a test vector because its bit order is not documented)",
+          "source": "https://github.com/KULeuven-COSIC/gc-fast-sbox-eval/blob/2298c8273e20ee99b33224474b6a9f9a589c96e8/mantis7.txt",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "other-public",
+      "holder": "Erik Pohle, Aysajan Abidin and Bart Preneel (KU Leuven COSIC)",
+      "note": "tie at 1,024 AND: the VerifyHash release (v1.16.0) matches the AND count of the MANTIS-7 netlist Pohle, Abidin and Preneel published in 2024, so the record stays with the first publication. 1,024 = 16 layers × 16 S-boxes × 4 AND, and 4 AND is the multiplicative complexity of Sb0. The VerifyHash circuit has AND-depth 32 against 64, 6,886 gates against 8,374 and no NOT gates against 949",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time on the gate lists in releases/215-mpc-fhe-prince-midori-mantis-craft-circuits at commit 47287fc (= tag v1.16.0): SHA-256 matched releases/215-mpc-fhe-prince-midori-mantis-craft-circuits/SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), zero dead gates and no unused inputs recomputed and matched to circuits/index.json; 6,886 gates (1,024 AND, 4,785 XOR, 1,077 XNOR) GD 143 AD 32; gives the MANTIS-7 specification test vector (Beierle et al., CRYPTO 2016: K = 92f09952c625e3e9 d7a060f714c0292b, T = ba912e6f1055fed2, P = 60e43457311936fd → 308e8a07f168f517) and the alpha-reflection property on 256 random vectors; the 2 Sb0 circuits (4 AND, AND-depth 2) match the Sb0 table on all 16 inputs. Pohle et al.: mantis7.txt at commit 2298c82 (SHA-256 810a1e57…1df542) recounted by us, 8,374 gates, 1,024 AND, 949 INV, AND-depth 64; mantis.py read (16 S-box layers for rounds = 7). Zenodo DOI 10.5281/zenodo.25176349 checked (VerifyHash, 2026-12-14, version 1.16.0, linked to the boolean-circuits v1.16.0 GitHub release)"
+      },
+      "better": {
+        "name": "Erik Pohle, Aysajan Abidin and Bart Preneel",
+        "summary": "MANTIS-7 in 1,024 AND (public Bristol-format netlist, 8,374 gates, AND-depth 64), with their 4-AND Midori Sb0 circuit (Fig. 7b)",
+        "where": "E. Pohle, A. Abidin and B. Preneel, 'Fast Evaluation of S-boxes with Garbled Circuits', IEEE TIFS 2024 (doi:10.1109/TIFS.2024.3402145; arXiv 2405.20713), Sect. VI and Appendix; netlist mantis7.txt in KULeuven-COSIC/gc-fast-sbox-eval",
+        "url": "https://arxiv.org/abs/2405.20713",
+        "file": "https://github.com/KULeuven-COSIC/gc-fast-sbox-eval/blob/2298c8273e20ee99b33224474b6a9f9a589c96e8/mantis7.txt",
+        "verified": "2026-12-14",
+        "how": "netlist recounted by us: 1,024 AND, 6,401 XOR, 949 INV, AND-depth 64; generating code mantis.py applies 16 S-box layers for MANTIS-7"
+      },
+      "doi": "10.5281/zenodo.25176349"
+    },
+    {
+      "id": "craft-full",
+      "kind": "circuit",
+      "family": "lightweight-bc",
+      "release": "boolean-circuits",
+      "subdir": "releases/215-mpc-fhe-prince-midori-mantis-craft-circuits",
+      "commit": "47287fc9c1c5bacd918acf1d222235e2e4af0c17",
+      "target": "CRAFT encryption, full tweakable cipher (128-bit key, 64-bit tweak, 64-bit block, 32 rounds, 31 S-box layers × 16 Sb0 S-boxes), AND gates and AND-depth",
+      "ours": "10,784 gates · 1,984 AND · GD 266",
+      "points": [
+        "10,784 g · 1,984 AND · GD 266 · AD 62 · file releases/215-mpc-fhe-prince-midori-mantis-craft-circuits/circuits/craft_a1984_ad62.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "E. Pohle, A. Abidin and B. Preneel, 'Fast Evaluation of S-boxes with Garbled Circuits', IEEE TIFS 2024 (doi:10.1109/TIFS.2024.3402145; arXiv 2405.20713), Table V: CRAFT data path 1,920 AND (480 4-bit S-boxes); Appendix: 'the 16 S-boxes that are applied in each of the 30 rounds'. That is 30 S-box layers, one fewer than full CRAFT, with the same 4-AND S-box; no gate list or depth published (no CRAFT netlist in KULeuven-COSIC/gc-fast-sbox-eval). Not a comparable full-cipher circuit; at 31 layers the same S-box gives 1,984 AND",
+          "source": "https://arxiv.org/abs/2405.20713",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "496 Sb0 S-boxes × 4 AND (multiplicative complexity of Sb0) at AND-depth 2 each. The per-S-box AND count is Pohle, Abidin and Preneel's (and Bilgin et al., ToSC 2020(1), as cited by the release); what is new is a full 32-round CRAFT gate list. If the 30-round count in Pohle et al. describes full CRAFT, ours would be a tie on the S-box AND count, not an improvement. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time on the gate lists in releases/215-mpc-fhe-prince-midori-mantis-craft-circuits at commit 47287fc (= tag v1.16.0): SHA-256 matched releases/215-mpc-fhe-prince-midori-mantis-craft-circuits/SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), zero dead gates and no unused inputs recomputed and matched to circuits/index.json; 10,784 gates (1,984 AND, 7,193 XOR, 1,607 XNOR) GD 266 AD 62; gives 4 CRAFT test vectors, including the specification vector of Beierle et al. (ToSC 2019(1)): K = 27a6781a43f364bc 916708d5fbb5aefe, T = 54cd94ffd0670a58, P = 5734f006d8d88a3e → a17d6bd4beeb996f; the other three vectors were taken from the release. Pohle et al. Table V and Appendix read in the arXiv LaTeX source. Zenodo DOI 10.5281/zenodo.25176349 checked (VerifyHash, 2026-12-14, version 1.16.0, linked to the boolean-circuits v1.16.0 GitHub release)"
+      },
+      "doi": "10.5281/zenodo.25176349"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-14",
+      "kind": "published",
+      "text": "PRINCE, Midori128, MANTIS-7 and CRAFT full-cipher circuits over {AND, XOR, XNOR} with no NOT gates. PRINCE in 1,152 AND at AND-depth 24 (LowMC comparison by Albrecht et al., EUROCRYPT 2015: 1,920 AND at AND-depth 24) or 960 AND at AND-depth 36. First published: Midori128 in 3,200 AND at AND-depth 60 or 3,840 AND at AND-depth 40, and full 32-round CRAFT in 1,984 AND at AND-depth 62. MANTIS-7 in 1,024 AND at AND-depth 32 ties the AND count of the public netlist of Pohle, Abidin and Preneel (AND-depth 64), so that record stays theirs. All circuits checked on the specification test vectors. Not claimed optimal.",
+      "link": "/research/#lightweight-bc"
+    },
     {
       "date": "2026-12-14",
       "kind": "published",
