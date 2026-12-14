@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**7 verified release(s) published.**
+**8 verified release(s) published.**
 
+- **[`205` — Pure-{AND, XOR} Non-Linear Coefficient Gadget Circuits for NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA)](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.14.0)** · `2026-12-14T02:40:31Z` — DOI [`10.5281/zenodo.25174112`](https://doi.org/10.5281/zenodo.25174112) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/SHA256SUMS.ots)
+  - ML-KEM Compress_1 10 AND (-85.3%) & AD=4 (exact opt), Compress_4 23 AND (-72.3%), Compress_5 34 AND (-58.0%); ML-DSA Power2Round 21 AND & AD=5 (exact opt), HighBits65 21 AND (-46.2%) & AD=5 (exact opt), Decompose65 44 AND (-53.2%) & AD=7 (8.71x), HighBits44 62 AND (-58.4%) & AD=12; 100% exhaustive verified.
+  - Prior best beaten: The only directly comparable published gate-level object found is the bitsliced masked_cbd in simple-crypto/pqm4_masked (Bronchain & Cassiers, TCHES 2022, https://eprint.iacr.org/2022/158, commit cc1a… ([ePrint 2022/158](https://eprint.iacr.org/2022/158), [raw.githubusercontent.](https://raw.githubusercontent.com/simple-crypto/pqm4_masked/cc1af2ad79ea139f7fe72a2d897d2a07e31640c5/crypto_kem/kyber768/m4fspeed_masked/gadgets.c), [ePrint 2021/483](https://eprint.iacr.org/2021/483))
 - **[`204` — Low-AND, Low-Depth, 0-NOT Boolean Circuits for Serpent-128/192/256 and All 16 Forward/Inverse S-Boxes](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.13.0)** · `2026-12-14T02:25:45Z` — DOI [`10.5281/zenodo.25173864`](https://doi.org/10.5281/zenodo.25173864) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/204-serpent-128-192-256-low-and-circuits/SHA256SUMS.ots)
   - Serpent-128/192/256: 4,352 AND (AD 80) / 4,608 AND (AD 64) enc (vs 5,888 NL, AD 104 Osvik); 8,864 AND (AD 82) / 9,376 AND (AD 66) full with key schedule (vs 12,000 NL, AD 108 Osvik); S0..S7 sum 34 AND / 131 G (vs 46 NL / 138 G, 11 NOT); all 34 circuits 0 NOT, 0 dead gates.
   - Prior best beaten: Strongest directly comparable explicit Serpent circuit found: Osvik, 'Speeding up Serpent' (AES-3, 2000), as implemented in RustCrypto/block-ciphers serpent/src/bitslice.rs. My own count of that sourc… ([raw.githubusercontent.](https://raw.githubusercontent.com/RustCrypto/block-ciphers/master/serpent/src/bitslice.rs), [ii.uib.no](https://www.ii.uib.no/~osvik/pub/aes3.pdf), [ii.uib.no](https://www.ii.uib.no/~osvik/serpent/))
