@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**14 verified release(s) published.**
+**15 verified release(s) published.**
 
+- **[`215` — Exact-MC and Low-AND-Depth Zero-NOT Boolean Circuits for PRINCE, Midori-64/128, MANTIS-7, and CRAFT](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.16.0)** · `2026-12-14T04:31:48Z` — DOI [`10.5281/zenodo.25176349`](https://doi.org/10.5281/zenodo.25176349) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/215-mpc-fhe-prince-midori-mantis-craft-circuits/SHA256SUMS.ots)
+  - PRINCE 960A@AD36 & 1152A@AD24 (S: 5A@AD3/22g, 6A@AD2/22g vs 29g HPC); Midori-128 3200A@AD60 & 3840A@AD40 (Sb1: 5A@AD3/20g); Midori-64 & MANTIS-7 1024A@AD32 (halves Pohle AD=64); CRAFT 1984A@AD62; 0 NOT, 21/21 verified
+  - Prior best beaten: For the S-boxes: Bilgin et al., ToSC 2020(1):144–184 (6A at AD=2 for PRINCE-class cubic S-boxes; 4A at AD=2 for Midori Sb0), and Cassiers et al., IEEE TC 2021 / ePrint 2020/185 (PRINCE S-box 6A + 23 X… ([arXiv:2405.20713](https://arxiv.org/abs/2405.20713), [DOI Source](https://doi.org/10.46586/tosc.v2020.i1.144-184), [ePrint 2016/198](https://eprint.iacr.org/2016/198))
 - **[`216` — 18 New Record Binary Linear Codes over GF(2) (k in {15, 16, 17, 18})](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.13.0)** · `2026-12-14T04:21:40Z` — DOI [`10.5281/zenodo.25176158`](https://doi.org/10.5281/zenodo.25176158) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/216-record-binary-linear-codes-gf2-wave4/SHA256SUMS.ots)
   - 18 new live codetables.de GF(2) lower-bound records (k in {15,16,17,18}, n in [180,244]), 100% exhaustively verified over all 2^k-1 codewords
   - Prior best beaten: The strongest comparable prior art is Grassl's live codetables.de. I checked 5 of the 18 entries live, and each matches the README's prior lower bound and date exactly: [244,18] LB 105 (2001-01-30), [… ([codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=2&n=244&k=18), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=2&n=234&k=16), [codetables.de](https://www.codetables.de/BKLC/BKLC.php?q=2&n=180&k=17))
