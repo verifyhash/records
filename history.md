@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**5 verified release(s) published.**
+**6 verified release(s) published.**
 
+- **[`201` — Pure-{AND, XOR} Masked Modular Addition Circuits for NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA)](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.12.0)** · `2026-12-14T02:08:35Z` — DOI [`10.5281/zenodo.25173439`](https://doi.org/10.5281/zenodo.25173439) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/201-pqc-mlkem-mldsa-masked-modadd-circuits/SHA256SUMS.ots)
+  - ML-KEM AddMod3329: 27 AND (vs 34 TCHES 2022) / AD=6 (vs 23); ML-DSA AddMod8380417: 55 AND (vs 67 TCHES 2023) / AD=7 (vs 45); 0 NOT, 0 XNOR, 0 dead gates
+  - Prior best beaten: Strongest directly comparable prior result for canonical-input/canonical-output (a+b) mod q as an explicit Boolean circuit: the three-adder secadd_modp in simple-crypto/pqm4_masked (Bronchain & Cassie… ([GitHub pqm4_masked](https://github.com/simple-crypto/pqm4_masked), [tches.iacr.org](https://tches.iacr.org/index.php/TCHES/article/view/9831), [ePrint 2024/114](https://eprint.iacr.org/2024/114))
 - **[`203` — Shorter Constant-Time Addition Chains for BLS12-381, BLS12-377, BN254, Pasta, and STARK Prime Fields](https://github.com/verifyhash/addition-chains/releases/tag/v1.0.0)** · `2026-12-14T02:04:41Z` — DOI [`10.5281/zenodo.25173360`](https://doi.org/10.5281/zenodo.25173360) — [`.ots`](https://github.com/verifyhash/addition-chains/raw/main/releases/203-zk-stark-field-addition-chains/SHA256SUMS.ots)
   - 24 chains: aggregate -412 ops / -397 multiplications vs strongest pinned upstream baselines (BLS12-381 Fp2 (p^2-9)/16: 832 vs 891; Fp p-2: 418 vs 455/460; Fp (p-3)/4: 415 vs 449/453/457; Fr r-2: 277 vs 300; BLS12-377 Fp sqrt: 359 vs 386; Pallas/Vesta sqrt: 240/240 vs 246/247; Goldilocks cbrt: 69 vs 74)
   - Prior best beaten: The strongest comparable published chains per exponent are exactly the ones the README cites, and I confirmed each against the live upstream source. gnark-crypto (addchain v0.4.0): BLS12-381 Fp (p+1)/… ([raw.githubusercontent.](https://raw.githubusercontent.com/Consensys/gnark-crypto/master/ecc/bls12-381/fp/element_exp.go), [raw.githubusercontent.](https://raw.githubusercontent.com/zkcrypto/bls12_381/main/src/chains/fp.rs), [raw.githubusercontent.](https://raw.githubusercontent.com/supranational/blst/master/src/recip-addchain.h))
