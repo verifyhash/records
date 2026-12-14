@@ -1445,6 +1445,15 @@
       "page": null
     },
     {
+      "id": "faest-haraka",
+      "title": "FAEST v2 (FAEST-EM-128/192/256, Rijndael-192/256) and SPHINCS+ Haraka-256/512 v2 circuits without NOT gates",
+      "kind": "circuit",
+      "intro": "27 circuits over {AND, XOR, XNOR} (no NOT, no dead gates): the FAEST v2 Even–Mansour one-way functions FAEST-EM-128/192/256 (round keys as inputs), full Rijndael-192/192 and Rijndael-256/256 encryption (192- and 256-bit blocks) with the key schedule in the circuit, Haraka-256 v2 and Haraka-512 v2 (the short-input hashes of SPHINCS+), and a 55-XOR depth-3 block for two rows of AES MixColumns. Each is built from the published NIST AES S-box (28 to 35 AND) and MixColumns circuits, three or four profiles per target (fewest AND, fewest gates, lowest AND-depth). No gate list for any of these primitives was found, so they are first published; FAEST-EM-128 (AES-128 plus a 128-XOR feed-forward) is compared with NIST's AES-128 cipher circuits. Every circuit checked against reference models on published test vectors and 1,024 random inputs. Gates · AND gates · gate depth · AND-depth.",
+      "release": "boolean-circuits",
+      "doi": "10.5281/zenodo.25192123",
+      "page": null
+    },
+    {
       "id": "sbox",
       "title": "S-box circuits",
       "kind": "circuit",
@@ -49659,10 +49668,341 @@
         "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 38 gate lists in releases/218-kalyna-sm4-aria-clefia-camellia-low-and-circuits at commit ec646a4 (= tag v1.23.0): all 45 files in SHA256SUMS matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT, 0 OR), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 38. Reference models written by us from public specifications: Kalyna-128/128 ported from the Roman-Oliynykov/Kalyna-reference code (S-box and MDS tables from its tables.c), giving the DSTU 7624:2014 test vector 81bf1c7d779bac20e1c9ea39b4d2ad06; SM4 (Linux crypto/sm4.c tables), ARIA-128 (Linux include/crypto/aria.h tables) and Camellia-128 (RFC 3713) each matched OpenSSL 3 on 50 random key/plaintext pairs and their standard test vectors; CLEFIA-128 from RFC 6114 (S0, S1, CON_128 parsed from the RFC) gives the RFC test vector and its round keys. Function: the 16 Kalyna S-box circuits exhaustively on all 256 inputs (0 mismatches); the MDS circuit on the zero vector, all 64 unit vectors and 128 random columns (exact, since it is XOR-only); each of the 21 cipher circuits on the standard test vector plus 128 random key/plaintext pairs (round-key circuits fed the round keys of our key schedules in the documented order; SM4 round-key circuits also on 17 decryptions with reversed round keys; CLEFIA decryption circuits on ciphertexts), 0 mismatches. Zenodo DOI 10.5281/zenodo.25190720 checked (VerifyHash, 2026-12-14, version 1.23.0, same title, linked to the boolean-circuits v1.23.0 GitHub release). No full-cipher netlist for these five ciphers in usnistgov/Circuits, the Bristol Fashion MPC circuits or KULeuven-COSIC/gc-fast-sbox-eval (commit 2298c82: SKINNY, TWINE and Mantis only). The bundled verifier was not run"
       },
       "doi": "10.5281/zenodo.25190720"
+    },
+    {
+      "kind": "circuit",
+      "family": "faest-haraka",
+      "release": "boolean-circuits",
+      "subdir": "releases/207-faest-v2-rijndael-haraka-low-and-circuits",
+      "commit": "2912862f9fd4027b4181152dee19791fb2de37e3",
+      "id": "faest-em-128",
+      "target": "FAEST-EM-128 one-way function y = AES-128 with round keys rk_0..rk_10 applied to k, XOR k (160 S-boxes; inputs k then the 11 round keys, 1,536 in → 128)",
+      "ours": "4,480 AND (AD 40) · 5,600 AND at AND-depth 30 (GD 188) · 21,184 gates",
+      "points": [
+        "25,824 g · 4,480 AND · GD 276 · AD 40 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/faest_em_128_min_and_g25824_a4480_gd276_ad40.slp",
+        "21,184 g · 5,120 AND · GD 367 · AD 70 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/faest_em_128_min_gate_g21184_a5120_gd367_ad70.slp",
+        "30,148 g · 5,600 AND · GD 188 · AD 30 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/faest_em_128_min_ad_g30148_a5600_gd188_ad30.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "NIST aes-cipher AES-128 circuits with round keys as inputs, without the 128-XOR Even–Mansour feed-forward: min 4,640 AND (26,816 g, GD 388, AD 50); min 22,176 g (5,120 AND, GD 286, AD 50); 5,440 AND (25,380 g, GD 188, AD 40); min GD 158 (29,060 g, 7,200 AND, AD 40); min AD 30 (7,520 AND, 40,900 g, GD 188), from the file names. Adding the feed-forward costs 128 XOR",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes/aes-cipher",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "VerifyHash's own earlier AES-128 Cipher circuits (aes-cipher-invcipher-boolean-circuits, listed above) plus the 128-XOR feed-forward give comparable points: 21,056 + 128 = 21,184 g at 5,120 AND / AD 70 equals the min-gate FAEST-EM-128 circuit, and 26,816 + 128 g at 5,600 AND / AD 30 (GD 317) has fewer gates than the 30,148-gate AD-30 circuit but higher gate depth",
+          "source": "https://github.com/verifyhash/aes-cipher-invcipher-boolean-circuits/tree/47e194ace184fa56518354e6017aefe08d06a3a9",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "FAEST v2 specification and faest-sign/faest-ref: the EM one-way function is defined by its Rijndael (AES-based) computation and proved with VOLE-based constraints; no Boolean gate list with AND count or AND-depth published",
+          "source": "https://faest.info/",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Built from the NIST Circuit Complexity Project AES S-box circuits (28 AND at AND-depth 4/5, 32 AND / 103 gates, 33 AND / 105 gates, 35 AND at AND-depth 3; credited by NIST to Milad Nasr, 2026-09-24) and the 88-XOR (depth 5) and 97-XOR (depth 3) MixColumns circuits, so the AND counts are those of composing these published blocks",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "the feed-forward k XOR rk_10 is computed alongside the rounds, so it adds no gate depth. Ahead of NIST's AES-128 cipher circuits with the feed-forward added; the gain comes from NIST's newer 28- and 35-AND S-boxes, and VerifyHash's own earlier AES-128 circuits plus 128 XOR give equal or comparable points (see compared with). LSB-first per byte. No optimality is claimed",
+      "headline": {
+        "metric": "AND gates",
+        "before": 7520,
+        "after": 5600,
+        "by": "NIST aes128-cipher-a7520 (AND-depth 30, GD 188, plus the 128-XOR feed-forward)",
+        "note": "at the same AND-depth 30 and gate depth 188; also fewer gates (40,900 + 128 → 30,148)",
+        "src": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes/aes-cipher"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 27 gate lists in releases/207-faest-v2-rijndael-haraka-low-and-circuits at commit 2912862 (= tag v1.24.0): all 28 circuit files (27 .slp plus circuits/index.json) matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 27. Reference models written by us: Rijndael with 128-, 192- and 256-bit blocks (S-box derived from GF(2^8) inversion), checked against FIPS-197 Appendix C, OpenSSL AES-128 on 20 random pairs and all 450 Gladman extended-Rijndael variable-key vectors for 192/192 and 256/256 (ecbvk66, ecbvk88); FAEST-EM as Rijndael under the public input applied to the secret, XOR the secret, as in faest-sign/faest-ref owf.c; Haraka-256 v2 and Haraka-512 v2 ported from kste/haraka code/python/ref.py at commit 74d7f4e (40 round constants parsed from that file), reproducing the Haraka v2 test vectors 8027ccb8…2c1c and be7f723b…e2aa. Function: each FAEST-EM circuit on 1,024 random secrets with independent random round keys plus 16 with genuine key schedules; each Rijndael-192/256 circuit on all 193 / 257 Gladman variable-key vectors plus 1,024 random key/plaintext pairs; each Haraka circuit on its test vector plus 1,024 random messages; the Half-MixColumns block on the zero vector, all 32 unit vectors and 1,024 random columns (exact, since it is XOR-only); 0 mismatches for all 27, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25192123 checked (VerifyHash, 2026-12-14, version 1.24.0, same title, linked to the boolean-circuits v1.24.0 GitHub release). usnistgov/Circuits data/slp (aes, gf, n6, polymult, sha, 2021-linearmaps) has no FAEST, Rijndael wide-block or Haraka circuit; its aes-cipher list (AES-128/192/256 with round keys as inputs) read on 2026-12-14. GitHub code search found no other FAEST-EM, wide-block Rijndael or Haraka gate list. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25192123"
+    },
+    {
+      "kind": "circuit",
+      "family": "faest-haraka",
+      "release": "boolean-circuits",
+      "subdir": "releases/207-faest-v2-rijndael-haraka-low-and-circuits",
+      "commit": "2912862f9fd4027b4181152dee19791fb2de37e3",
+      "id": "faest-em-192",
+      "target": "FAEST-EM-192 one-way function: Rijndael with 192-bit block (Nb = Nk = 6, 12 rounds, 288 S-boxes) with round keys rk_0..rk_12 applied to k, XOR k (2,688 in → 192)",
+      "ours": "8,064 AND (AD 48) · 10,080 AND at AND-depth 36 · 38,160 gates",
+      "points": [
+        "46,512 g · 8,064 AND · GD 332 · AD 48 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/faest_em_192_min_and_g46512_a8064_gd332_ad48.slp",
+        "38,160 g · 9,216 AND · GD 441 · AD 84 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/faest_em_192_min_gate_g38160_a9216_gd441_ad84.slp",
+        "54,306 g · 10,080 AND · GD 226 · AD 36 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/faest_em_192_min_ad_g54306_a10080_gd226_ad36.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "FAEST v2 specification and faest-sign/faest-ref: the EM one-way function is defined by its Rijndael (AES-based) computation and proved with VOLE-based constraints; no Boolean gate list with AND count or AND-depth published",
+          "source": "https://faest.info/",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "NIST aes-cipher circuits cover AES-192/256 (128-bit block; e.g. AES-192 min 5,568 AND, AES-256 min 6,496 AND) but not Rijndael with a 192- or 256-bit block; not the same primitive. Context only",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes/aes-cipher",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Built from the NIST Circuit Complexity Project AES S-box circuits (28 AND at AND-depth 4/5, 32 AND / 103 gates, 33 AND / 105 gates, 35 AND at AND-depth 3; credited by NIST to Milad Nasr, 2026-09-24) and the 88-XOR (depth 5) and 97-XOR (depth 3) MixColumns circuits, so the AND counts are those of composing these published blocks",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "first published: no gate list for this primitive found; the AND count and AND-depth are those of composing the published NIST AES S-box and MixColumns circuits. LSB-first per byte. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 27 gate lists in releases/207-faest-v2-rijndael-haraka-low-and-circuits at commit 2912862 (= tag v1.24.0): all 28 circuit files (27 .slp plus circuits/index.json) matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 27. Reference models written by us: Rijndael with 128-, 192- and 256-bit blocks (S-box derived from GF(2^8) inversion), checked against FIPS-197 Appendix C, OpenSSL AES-128 on 20 random pairs and all 450 Gladman extended-Rijndael variable-key vectors for 192/192 and 256/256 (ecbvk66, ecbvk88); FAEST-EM as Rijndael under the public input applied to the secret, XOR the secret, as in faest-sign/faest-ref owf.c; Haraka-256 v2 and Haraka-512 v2 ported from kste/haraka code/python/ref.py at commit 74d7f4e (40 round constants parsed from that file), reproducing the Haraka v2 test vectors 8027ccb8…2c1c and be7f723b…e2aa. Function: each FAEST-EM circuit on 1,024 random secrets with independent random round keys plus 16 with genuine key schedules; each Rijndael-192/256 circuit on all 193 / 257 Gladman variable-key vectors plus 1,024 random key/plaintext pairs; each Haraka circuit on its test vector plus 1,024 random messages; the Half-MixColumns block on the zero vector, all 32 unit vectors and 1,024 random columns (exact, since it is XOR-only); 0 mismatches for all 27, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25192123 checked (VerifyHash, 2026-12-14, version 1.24.0, same title, linked to the boolean-circuits v1.24.0 GitHub release). usnistgov/Circuits data/slp (aes, gf, n6, polymult, sha, 2021-linearmaps) has no FAEST, Rijndael wide-block or Haraka circuit; its aes-cipher list (AES-128/192/256 with round keys as inputs) read on 2026-12-14. GitHub code search found no other FAEST-EM, wide-block Rijndael or Haraka gate list. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25192123"
+    },
+    {
+      "kind": "circuit",
+      "family": "faest-haraka",
+      "release": "boolean-circuits",
+      "subdir": "releases/207-faest-v2-rijndael-haraka-low-and-circuits",
+      "commit": "2912862f9fd4027b4181152dee19791fb2de37e3",
+      "id": "faest-em-256",
+      "target": "FAEST-EM-256 one-way function: Rijndael with 256-bit block (Nb = Nk = 8, 14 rounds, 448 S-boxes) with round keys rk_0..rk_14 applied to k, XOR k (4,096 in → 256)",
+      "ours": "12,544 AND (AD 56) · 15,680 AND at AND-depth 42 · 59,392 gates",
+      "points": [
+        "72,384 g · 12,544 AND · GD 388 · AD 56 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/faest_em_256_min_and_g72384_a12544_gd388_ad56.slp",
+        "59,392 g · 14,336 AND · GD 515 · AD 98 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/faest_em_256_min_gate_g59392_a14336_gd515_ad98.slp",
+        "84,520 g · 15,680 AND · GD 264 · AD 42 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/faest_em_256_min_ad_g84520_a15680_gd264_ad42.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "FAEST v2 specification and faest-sign/faest-ref: the EM one-way function is defined by its Rijndael (AES-based) computation and proved with VOLE-based constraints; no Boolean gate list with AND count or AND-depth published",
+          "source": "https://faest.info/",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "NIST aes-cipher circuits cover AES-192/256 (128-bit block; e.g. AES-192 min 5,568 AND, AES-256 min 6,496 AND) but not Rijndael with a 192- or 256-bit block; not the same primitive. Context only",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes/aes-cipher",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Built from the NIST Circuit Complexity Project AES S-box circuits (28 AND at AND-depth 4/5, 32 AND / 103 gates, 33 AND / 105 gates, 35 AND at AND-depth 3; credited by NIST to Milad Nasr, 2026-09-24) and the 88-XOR (depth 5) and 97-XOR (depth 3) MixColumns circuits, so the AND counts are those of composing these published blocks",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "first published: no gate list for this primitive found; the AND count and AND-depth are those of composing the published NIST AES S-box and MixColumns circuits. LSB-first per byte. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 27 gate lists in releases/207-faest-v2-rijndael-haraka-low-and-circuits at commit 2912862 (= tag v1.24.0): all 28 circuit files (27 .slp plus circuits/index.json) matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 27. Reference models written by us: Rijndael with 128-, 192- and 256-bit blocks (S-box derived from GF(2^8) inversion), checked against FIPS-197 Appendix C, OpenSSL AES-128 on 20 random pairs and all 450 Gladman extended-Rijndael variable-key vectors for 192/192 and 256/256 (ecbvk66, ecbvk88); FAEST-EM as Rijndael under the public input applied to the secret, XOR the secret, as in faest-sign/faest-ref owf.c; Haraka-256 v2 and Haraka-512 v2 ported from kste/haraka code/python/ref.py at commit 74d7f4e (40 round constants parsed from that file), reproducing the Haraka v2 test vectors 8027ccb8…2c1c and be7f723b…e2aa. Function: each FAEST-EM circuit on 1,024 random secrets with independent random round keys plus 16 with genuine key schedules; each Rijndael-192/256 circuit on all 193 / 257 Gladman variable-key vectors plus 1,024 random key/plaintext pairs; each Haraka circuit on its test vector plus 1,024 random messages; the Half-MixColumns block on the zero vector, all 32 unit vectors and 1,024 random columns (exact, since it is XOR-only); 0 mismatches for all 27, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25192123 checked (VerifyHash, 2026-12-14, version 1.24.0, same title, linked to the boolean-circuits v1.24.0 GitHub release). usnistgov/Circuits data/slp (aes, gf, n6, polymult, sha, 2021-linearmaps) has no FAEST, Rijndael wide-block or Haraka circuit; its aes-cipher list (AES-128/192/256 with round keys as inputs) read on 2026-12-14. GitHub code search found no other FAEST-EM, wide-block Rijndael or Haraka gate list. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25192123"
+    },
+    {
+      "kind": "circuit",
+      "family": "faest-haraka",
+      "release": "boolean-circuits",
+      "subdir": "releases/207-faest-v2-rijndael-haraka-low-and-circuits",
+      "commit": "2912862f9fd4027b4181152dee19791fb2de37e3",
+      "id": "rijndael192-enc",
+      "target": "Rijndael-192/192 encryption (192-bit block and key, 12 rounds) with the key schedule in the circuit (key then plaintext, 384 in → 192; 336 S-boxes)",
+      "ours": "9,408 AND (AD 48; GD 238 shallow) · 11,760 AND at AND-depth 36 · 45,216 gates",
+      "points": [
+        "54,960 g · 9,408 AND · GD 337 · AD 48 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/rijndael192_enc_min_and_g54960_a9408_gd337_ad48.slp",
+        "60,114 g · 9,408 AND · GD 238 · AD 48 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/rijndael192_enc_min_and_shallow_g60114_a9408_gd238_ad48.slp",
+        "45,216 g · 10,752 AND · GD 457 · AD 84 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/rijndael192_enc_min_gate_g45216_a10752_gd457_ad84.slp",
+        "65,490 g · 11,760 AND · GD 226 · AD 36 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/rijndael192_enc_min_ad_g65490_a11760_gd226_ad36.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "NIST aes-cipher circuits cover AES-192/256 (128-bit block; e.g. AES-192 min 5,568 AND, AES-256 min 6,496 AND) but not Rijndael with a 192- or 256-bit block; not the same primitive. Context only",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes/aes-cipher",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Built from the NIST Circuit Complexity Project AES S-box circuits (28 AND at AND-depth 4/5, 32 AND / 103 gates, 33 AND / 105 gates, 35 AND at AND-depth 3; credited by NIST to Milad Nasr, 2026-09-24) and the 88-XOR (depth 5) and 97-XOR (depth 3) MixColumns circuits, so the AND counts are those of composing these published blocks",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "first published: no gate list for this primitive found; the AND count and AND-depth are those of composing the published NIST AES S-box and MixColumns circuits. LSB-first per byte. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 27 gate lists in releases/207-faest-v2-rijndael-haraka-low-and-circuits at commit 2912862 (= tag v1.24.0): all 28 circuit files (27 .slp plus circuits/index.json) matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 27. Reference models written by us: Rijndael with 128-, 192- and 256-bit blocks (S-box derived from GF(2^8) inversion), checked against FIPS-197 Appendix C, OpenSSL AES-128 on 20 random pairs and all 450 Gladman extended-Rijndael variable-key vectors for 192/192 and 256/256 (ecbvk66, ecbvk88); FAEST-EM as Rijndael under the public input applied to the secret, XOR the secret, as in faest-sign/faest-ref owf.c; Haraka-256 v2 and Haraka-512 v2 ported from kste/haraka code/python/ref.py at commit 74d7f4e (40 round constants parsed from that file), reproducing the Haraka v2 test vectors 8027ccb8…2c1c and be7f723b…e2aa. Function: each FAEST-EM circuit on 1,024 random secrets with independent random round keys plus 16 with genuine key schedules; each Rijndael-192/256 circuit on all 193 / 257 Gladman variable-key vectors plus 1,024 random key/plaintext pairs; each Haraka circuit on its test vector plus 1,024 random messages; the Half-MixColumns block on the zero vector, all 32 unit vectors and 1,024 random columns (exact, since it is XOR-only); 0 mismatches for all 27, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25192123 checked (VerifyHash, 2026-12-14, version 1.24.0, same title, linked to the boolean-circuits v1.24.0 GitHub release). usnistgov/Circuits data/slp (aes, gf, n6, polymult, sha, 2021-linearmaps) has no FAEST, Rijndael wide-block or Haraka circuit; its aes-cipher list (AES-128/192/256 with round keys as inputs) read on 2026-12-14. GitHub code search found no other FAEST-EM, wide-block Rijndael or Haraka gate list. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25192123"
+    },
+    {
+      "kind": "circuit",
+      "family": "faest-haraka",
+      "release": "boolean-circuits",
+      "subdir": "releases/207-faest-v2-rijndael-haraka-low-and-circuits",
+      "commit": "2912862f9fd4027b4181152dee19791fb2de37e3",
+      "id": "rijndael256-enc",
+      "target": "Rijndael-256/256 encryption (256-bit block and key, 14 rounds) with the key schedule in the circuit (key then plaintext, 512 in → 256; 560 S-boxes)",
+      "ours": "15,680 AND (AD 112) · 16,464 AND at AND-depth 84 · 74,256 gates",
+      "points": [
+        "86,912 g · 15,680 AND · GD 729 · AD 112 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/rijndael256_enc_min_and_g86912_a15680_gd729_ad112.slp",
+        "74,256 g · 17,920 AND · GD 1009 · AD 196 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/rijndael256_enc_min_gate_g74256_a17920_gd1009_ad196.slp",
+        "74,480 g · 18,032 AND · GD 813 · AD 112 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/rijndael256_enc_low_gate_ad112_g74480_a18032_gd813_ad112.slp",
+        "91,504 g · 16,464 AND · GD 477 · AD 84 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/rijndael256_enc_min_ad_g91504_a16464_gd477_ad84.slp",
+        "102,968 g · 16,464 AND · GD 421 · AD 84 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/rijndael256_enc_min_ad_shallow_g102968_a16464_gd421_ad84.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "NIST aes-cipher circuits cover AES-192/256 (128-bit block; e.g. AES-192 min 5,568 AND, AES-256 min 6,496 AND) but not Rijndael with a 192- or 256-bit block; not the same primitive. Context only",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes/aes-cipher",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Built from the NIST Circuit Complexity Project AES S-box circuits (28 AND at AND-depth 4/5, 32 AND / 103 gates, 33 AND / 105 gates, 35 AND at AND-depth 3; credited by NIST to Milad Nasr, 2026-09-24) and the 88-XOR (depth 5) and 97-XOR (depth 3) MixColumns circuits, so the AND counts are those of composing these published blocks",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "first published: no gate list for this primitive found. Different S-box circuits in the key schedule (on the AND-depth critical path) and in the data path: 16,464 AND at AND-depth 84 instead of 560 × 35 = 19,600 with 35-AND S-boxes throughout. AND counts are those of composing the published NIST AES S-box circuits. LSB-first per byte. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 27 gate lists in releases/207-faest-v2-rijndael-haraka-low-and-circuits at commit 2912862 (= tag v1.24.0): all 28 circuit files (27 .slp plus circuits/index.json) matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 27. Reference models written by us: Rijndael with 128-, 192- and 256-bit blocks (S-box derived from GF(2^8) inversion), checked against FIPS-197 Appendix C, OpenSSL AES-128 on 20 random pairs and all 450 Gladman extended-Rijndael variable-key vectors for 192/192 and 256/256 (ecbvk66, ecbvk88); FAEST-EM as Rijndael under the public input applied to the secret, XOR the secret, as in faest-sign/faest-ref owf.c; Haraka-256 v2 and Haraka-512 v2 ported from kste/haraka code/python/ref.py at commit 74d7f4e (40 round constants parsed from that file), reproducing the Haraka v2 test vectors 8027ccb8…2c1c and be7f723b…e2aa. Function: each FAEST-EM circuit on 1,024 random secrets with independent random round keys plus 16 with genuine key schedules; each Rijndael-192/256 circuit on all 193 / 257 Gladman variable-key vectors plus 1,024 random key/plaintext pairs; each Haraka circuit on its test vector plus 1,024 random messages; the Half-MixColumns block on the zero vector, all 32 unit vectors and 1,024 random columns (exact, since it is XOR-only); 0 mismatches for all 27, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25192123 checked (VerifyHash, 2026-12-14, version 1.24.0, same title, linked to the boolean-circuits v1.24.0 GitHub release). usnistgov/Circuits data/slp (aes, gf, n6, polymult, sha, 2021-linearmaps) has no FAEST, Rijndael wide-block or Haraka circuit; its aes-cipher list (AES-128/192/256 with round keys as inputs) read on 2026-12-14. GitHub code search found no other FAEST-EM, wide-block Rijndael or Haraka gate list. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25192123"
+    },
+    {
+      "kind": "circuit",
+      "family": "faest-haraka",
+      "release": "boolean-circuits",
+      "subdir": "releases/207-faest-v2-rijndael-haraka-low-and-circuits",
+      "commit": "2912862f9fd4027b4181152dee19791fb2de37e3",
+      "id": "haraka256-v2",
+      "target": "Haraka-256 v2 (256 → 256 bits, 5 rounds of 2 AES rounds on 2 states, 320 S-boxes, round constants folded into XNOR gates)",
+      "ours": "8,960 AND (AD 40; GD 191 shallow) · 11,200 AND at AND-depth 30 · 40,256 gates",
+      "points": [
+        "49,536 g · 8,960 AND · GD 271 · AD 40 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/haraka256_v2_min_and_g49536_a8960_gd271_ad40.slp",
+        "53,136 g · 8,960 AND · GD 191 · AD 40 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/haraka256_v2_min_and_shallow_g53136_a8960_gd191_ad40.slp",
+        "40,256 g · 10,240 AND · GD 361 · AD 70 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/haraka256_v2_min_gate_g40256_a10240_gd361_ad70.slp",
+        "58,256 g · 11,200 AND · GD 181 · AD 30 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/haraka256_v2_min_ad_g58256_a11200_gd181_ad30.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "S. Kölbl, M. M. Lauridsen, F. Mendel and C. Rechberger, 'Haraka v2 – Efficient Short-Input Hashing for Post-Quantum Applications', ToSC 2016(2) (ePrint 2016/098) and the kste/haraka reference code: software (AES-NI) implementations, no Boolean gate list with AND count or AND-depth. Context only",
+          "source": "https://eprint.iacr.org/2016/098",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Built from the NIST Circuit Complexity Project AES S-box circuits (28 AND at AND-depth 4/5, 32 AND / 103 gates, 33 AND / 105 gates, 35 AND at AND-depth 3; credited by NIST to Milad Nasr, 2026-09-24) and the 88-XOR (depth 5) and 97-XOR (depth 3) MixColumns circuits, so the AND counts are those of composing these published blocks",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "first published: no gate list for this primitive found; the AND count and AND-depth are those of composing the published NIST AES S-box and MixColumns circuits. LSB-first per byte. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 27 gate lists in releases/207-faest-v2-rijndael-haraka-low-and-circuits at commit 2912862 (= tag v1.24.0): all 28 circuit files (27 .slp plus circuits/index.json) matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 27. Reference models written by us: Rijndael with 128-, 192- and 256-bit blocks (S-box derived from GF(2^8) inversion), checked against FIPS-197 Appendix C, OpenSSL AES-128 on 20 random pairs and all 450 Gladman extended-Rijndael variable-key vectors for 192/192 and 256/256 (ecbvk66, ecbvk88); FAEST-EM as Rijndael under the public input applied to the secret, XOR the secret, as in faest-sign/faest-ref owf.c; Haraka-256 v2 and Haraka-512 v2 ported from kste/haraka code/python/ref.py at commit 74d7f4e (40 round constants parsed from that file), reproducing the Haraka v2 test vectors 8027ccb8…2c1c and be7f723b…e2aa. Function: each FAEST-EM circuit on 1,024 random secrets with independent random round keys plus 16 with genuine key schedules; each Rijndael-192/256 circuit on all 193 / 257 Gladman variable-key vectors plus 1,024 random key/plaintext pairs; each Haraka circuit on its test vector plus 1,024 random messages; the Half-MixColumns block on the zero vector, all 32 unit vectors and 1,024 random columns (exact, since it is XOR-only); 0 mismatches for all 27, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25192123 checked (VerifyHash, 2026-12-14, version 1.24.0, same title, linked to the boolean-circuits v1.24.0 GitHub release). usnistgov/Circuits data/slp (aes, gf, n6, polymult, sha, 2021-linearmaps) has no FAEST, Rijndael wide-block or Haraka circuit; its aes-cipher list (AES-128/192/256 with round keys as inputs) read on 2026-12-14. GitHub code search found no other FAEST-EM, wide-block Rijndael or Haraka gate list. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25192123"
+    },
+    {
+      "kind": "circuit",
+      "family": "faest-haraka",
+      "release": "boolean-circuits",
+      "subdir": "releases/207-faest-v2-rijndael-haraka-low-and-circuits",
+      "commit": "2912862f9fd4027b4181152dee19791fb2de37e3",
+      "id": "haraka512-v2",
+      "target": "Haraka-512 v2 (512 → 256 bits, truncated output; 608 of the 640 S-boxes affect the output)",
+      "ours": "17,024 AND (AD 40; GD 191 shallow) · 21,280 AND at AND-depth 30 · 75,728 gates",
+      "points": [
+        "93,360 g · 17,024 AND · GD 269 · AD 40 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/haraka512_v2_min_and_g93360_a17024_gd269_ad40.slp",
+        "100,056 g · 17,024 AND · GD 191 · AD 40 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/haraka512_v2_min_and_shallow_g100056_a17024_gd191_ad40.slp",
+        "75,728 g · 19,456 AND · GD 360 · AD 70 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/haraka512_v2_min_gate_g75728_a19456_gd360_ad70.slp",
+        "109,784 g · 21,280 AND · GD 181 · AD 30 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/haraka512_v2_min_ad_g109784_a21280_gd181_ad30.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "S. Kölbl, M. M. Lauridsen, F. Mendel and C. Rechberger, 'Haraka v2 – Efficient Short-Input Hashing for Post-Quantum Applications', ToSC 2016(2) (ePrint 2016/098) and the kste/haraka reference code: software (AES-NI) implementations, no Boolean gate list with AND count or AND-depth. Context only",
+          "source": "https://eprint.iacr.org/2016/098",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Built from the NIST Circuit Complexity Project AES S-box circuits (28 AND at AND-depth 4/5, 32 AND / 103 gates, 33 AND / 105 gates, 35 AND at AND-depth 3; credited by NIST to Milad Nasr, 2026-09-24) and the 88-XOR (depth 5) and 97-XOR (depth 3) MixColumns circuits, so the AND counts are those of composing these published blocks",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "first published: no gate list for this primitive found. The truncation makes 32 final-layer S-boxes and 8 final-layer MixColumns dead, and the 16 penultimate MixColumns need only two adjacent output rows (55-XOR block below). AND counts are those of composing the published NIST AES S-box circuits. LSB-first per byte. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 27 gate lists in releases/207-faest-v2-rijndael-haraka-low-and-circuits at commit 2912862 (= tag v1.24.0): all 28 circuit files (27 .slp plus circuits/index.json) matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 27. Reference models written by us: Rijndael with 128-, 192- and 256-bit blocks (S-box derived from GF(2^8) inversion), checked against FIPS-197 Appendix C, OpenSSL AES-128 on 20 random pairs and all 450 Gladman extended-Rijndael variable-key vectors for 192/192 and 256/256 (ecbvk66, ecbvk88); FAEST-EM as Rijndael under the public input applied to the secret, XOR the secret, as in faest-sign/faest-ref owf.c; Haraka-256 v2 and Haraka-512 v2 ported from kste/haraka code/python/ref.py at commit 74d7f4e (40 round constants parsed from that file), reproducing the Haraka v2 test vectors 8027ccb8…2c1c and be7f723b…e2aa. Function: each FAEST-EM circuit on 1,024 random secrets with independent random round keys plus 16 with genuine key schedules; each Rijndael-192/256 circuit on all 193 / 257 Gladman variable-key vectors plus 1,024 random key/plaintext pairs; each Haraka circuit on its test vector plus 1,024 random messages; the Half-MixColumns block on the zero vector, all 32 unit vectors and 1,024 random columns (exact, since it is XOR-only); 0 mismatches for all 27, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25192123 checked (VerifyHash, 2026-12-14, version 1.24.0, same title, linked to the boolean-circuits v1.24.0 GitHub release). usnistgov/Circuits data/slp (aes, gf, n6, polymult, sha, 2021-linearmaps) has no FAEST, Rijndael wide-block or Haraka circuit; its aes-cipher list (AES-128/192/256 with round keys as inputs) read on 2026-12-14. GitHub code search found no other FAEST-EM, wide-block Rijndael or Haraka gate list. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25192123"
+    },
+    {
+      "kind": "circuit",
+      "family": "faest-haraka",
+      "release": "boolean-circuits",
+      "subdir": "releases/207-faest-v2-rijndael-haraka-low-and-circuits",
+      "commit": "2912862f9fd4027b4181152dee19791fb2de37e3",
+      "id": "haraka512-half-mixcols",
+      "target": "AES MixColumns restricted to two adjacent output rows (rows 0 and 1 of one column, 32 in → 16 out), as used in the penultimate Haraka-512 v2 layer",
+      "ours": "55 XOR @ depth 3",
+      "points": [
+        "55 g · 0 AND · GD 3 · AD 0 · file releases/207-faest-v2-rijndael-haraka-low-and-circuits/circuits/haraka512_half_mixcols_min_xor_gd3_g55_a0_gd3_ad0.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Full AES MixColumns (32 → 32): 88 XOR at depth 5 (J. Jean, ePrint 2026/1481), 97 XOR at depth 3 in usnistgov/Circuits; 102 XOR at depth 3 in ePrint 2023/174. No published circuit for the two-row (32 → 16) restriction found; not the same map. Context only",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes/aes-mixcols",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "no published XOR count for this two-row map found; fewer XOR than the 88 to 97 of full MixColumns, as expected for half the outputs. LSB-first per byte. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 27 gate lists in releases/207-faest-v2-rijndael-haraka-low-and-circuits at commit 2912862 (= tag v1.24.0): all 28 circuit files (27 .slp plus circuits/index.json) matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 27. Reference models written by us: Rijndael with 128-, 192- and 256-bit blocks (S-box derived from GF(2^8) inversion), checked against FIPS-197 Appendix C, OpenSSL AES-128 on 20 random pairs and all 450 Gladman extended-Rijndael variable-key vectors for 192/192 and 256/256 (ecbvk66, ecbvk88); FAEST-EM as Rijndael under the public input applied to the secret, XOR the secret, as in faest-sign/faest-ref owf.c; Haraka-256 v2 and Haraka-512 v2 ported from kste/haraka code/python/ref.py at commit 74d7f4e (40 round constants parsed from that file), reproducing the Haraka v2 test vectors 8027ccb8…2c1c and be7f723b…e2aa. Function: each FAEST-EM circuit on 1,024 random secrets with independent random round keys plus 16 with genuine key schedules; each Rijndael-192/256 circuit on all 193 / 257 Gladman variable-key vectors plus 1,024 random key/plaintext pairs; each Haraka circuit on its test vector plus 1,024 random messages; the Half-MixColumns block on the zero vector, all 32 unit vectors and 1,024 random columns (exact, since it is XOR-only); 0 mismatches for all 27, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25192123 checked (VerifyHash, 2026-12-14, version 1.24.0, same title, linked to the boolean-circuits v1.24.0 GitHub release). usnistgov/Circuits data/slp (aes, gf, n6, polymult, sha, 2021-linearmaps) has no FAEST, Rijndael wide-block or Haraka circuit; its aes-cipher list (AES-128/192/256 with round keys as inputs) read on 2026-12-14. GitHub code search found no other FAEST-EM, wide-block Rijndael or Haraka gate list. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25192123"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-14",
+      "kind": "published",
+      "text": "FAEST v2 and Haraka v2 circuits over {AND, XOR, XNOR} with no NOT gates. FAEST-EM-128 in 4,480 AND, or 5,600 AND at AND-depth 30 and gate depth 188 (NIST's AES-128 cipher circuit at AND-depth 30 has 7,520 AND before the feed-forward); first published circuits for FAEST-EM-192 (8,064 AND) and FAEST-EM-256 (12,544 AND), full Rijndael-192/192 (9,408 AND) and Rijndael-256/256 (15,680 AND, or 16,464 AND at AND-depth 84), Haraka-256 v2 (8,960 AND) and Haraka-512 v2 (17,024 AND, 608 live S-boxes), and a 55-XOR depth-3 two-row MixColumns. All built from NIST's published AES S-box and MixColumns circuits. We checked all 27.",
+      "link": "/research/#faest-haraka"
+    },
     {
       "date": "2026-12-14",
       "kind": "published",
