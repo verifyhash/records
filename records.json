@@ -1193,6 +1193,15 @@
       "page": null
     },
     {
+      "id": "mlkem-mldsa-modadd",
+      "title": "ML-KEM (FIPS 203) and ML-DSA (FIPS 204) modular addition, pure-{AND, XOR} circuits (mod 3329 and mod 8380417)",
+      "kind": "circuit",
+      "intro": "10 unmasked circuits over {AND, XOR} only (no XNOR, no NOT, no dead gates) for (a + b) mod q with both operands and the result in [0, q − 1], for q = 3329 (ML-KEM, 24 → 12 bits) and q = 8380417 (ML-DSA, 46 → 23 bits), five (AND, AND-depth) points each, meant as the core of masked modular-addition and A2B / B2A gadgets. They are compared with the three-adder secadd_modp gadget in simple-crypto/pqm4_masked (the code accompanying Bronchain and Cassiers, TCHES 2022(4), for Kyber and Azouaoui et al., TCHES 2023(4), for Dilithium), which we transcribed from its C source and counted ourselves as 3k − 2 AND: 34 AND at AND-depth 23 for q = 3329 and 67 AND at AND-depth 45 for q = 8380417. Those are our counts of public code that its authors describe as not optimized, not figures stated in the papers. The fewest-AND circuits use 27 and 55 AND by exploiting q = 13 · 2^8 + 1 and q = 1023 · 2^13 + 1; the 27-AND circuit is two AND-levels deeper than the baseline, and the lowest AND-depths (6 and 7) cost 85 and 203 AND, so the fewest AND and the lowest depth are different circuits. The two-adder construction with 2k − 1 AND cited by the release (Fritzmann et al., TCHES 2022(1); Norga et al., ePrint 2024/114) takes one operand in an offset representation and is a different function. VerifyHash's earlier ML-KEM and ML-DSA releases, listed above, already contain modular adders for the same two moduli. The q = 3329 circuits were checked on all 3329² = 11,082,241 input pairs; the q = 8380417 circuits on 3.68 million sampled and boundary pairs, not exhaustively. No masking-security proof and no optimality are claimed. LSB-first bit order. Gates · AND gates · gate depth · AND-depth.",
+      "release": "boolean-circuits",
+      "doi": "10.5281/zenodo.25173439",
+      "page": null
+    },
+    {
       "id": "sbox",
       "title": "S-box circuits",
       "kind": "circuit",
@@ -33021,6 +33030,100 @@
         "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 17 gate lists in releases/202-cross-pqc-masked-arithmetic-circuits at commit 32d156d (= tag v1.11.0), one circuit at a time: all 24 files listed in releases/202-cross-pqc-masked-arithmetic-circuits/SHA256SUMS (the 17 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT/OR, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked exhaustively against a reference written from the arithmetic definitions (Python integer arithmetic, bits LSB-first): 16^(x mod 127) mod 509 on all 128 inputs (3 circuits), 2^(e mod 7) mod 127 on all 8 inputs, a·2^e mod 127 on all 1,016 inputs (a < 127, e < 8), (a + b) mod 7 on all 49 pairs (2 circuits), (a + b) mod 127 and a·b mod 127 on all 16,129 pairs (4 and 2 circuits), (a + b) mod 509 and a·b mod 509 on all 259,081 pairs (2 and 2 circuits); 0 mismatches. Inputs outside the valid range (an operand at or above the modulus) were not checked and are not claimed by the release. Prior art: the ePrint abstract pages of Mengwi, Mondal, Tchahou Tchendjeu, Fouotsa and Kundu (2026/2278; restriction-lift exponentiation masked by table lookup, share-serial conversion and ISW multiplications, O(d^3) for G3/G7, no Boolean circuit in the abstract) and of Rosenbaum (2026/3158; addition modulo 2^n only) were read on 2026-12-14; the papers themselves and Bronchain and Cassiers (TCHES 2022(4), ePrint 2022/158) were not read by us (PDF fetch refused), so the release's 3k − 2 AND / AND-depth 2k − 1 figure for a generic SecAddModp adder and its 120-AND monomial-basis figure for the 7-bit exponentiation were not recounted and are treated as context, not as published records. The release's own PRIOR_ART_PROOF.json likewise reports that those PDFs were not read. The algebraic-degree lower bounds on AND-depth stated in the release README were not re-derived by us. Zenodo DOI 10.5281/zenodo.25173242 checked (VerifyHash, 2026-12-14, version 1.11.0, same title, linked to the boolean-circuits v1.11.0 GitHub release). The bundled verifier was not run"
       },
       "doi": "10.5281/zenodo.25173242"
+    },
+    {
+      "id": "mlkem-mldsa-modadd-3329",
+      "kind": "circuit",
+      "family": "mlkem-mldsa-modadd",
+      "release": "boolean-circuits",
+      "subdir": "releases/201-pqc-mlkem-mldsa-masked-modadd-circuits",
+      "commit": "b89b96c01f5e6847ab7add625b8c545981a29b3a",
+      "target": "Modular addition (a + b) mod 3329 with a, b < 3329, pure {AND, XOR} (ML-KEM; 24 → 12 bits)",
+      "ours": "107 gates · 27 AND · GD 60",
+      "points": [
+        "107 g · 27 AND · GD 60 · AD 25 · file releases/201-pqc-mlkem-mldsa-masked-modadd-circuits/circuits/mlkem_addmod3329_a27_ad25_g107_gd60.slp",
+        "122 g · 33 AND · GD 51 · AD 20 · file releases/201-pqc-mlkem-mldsa-masked-modadd-circuits/circuits/mlkem_addmod3329_a33_ad20_g122_gd51.slp",
+        "149 g · 59 AND · GD 28 · AD 13 · file releases/201-pqc-mlkem-mldsa-masked-modadd-circuits/circuits/mlkem_addmod3329_a59_ad13_g149_gd28.slp",
+        "215 g · 75 AND · GD 20 · AD 7 · file releases/201-pqc-mlkem-mldsa-masked-modadd-circuits/circuits/mlkem_addmod3329_a75_ad7_g215_gd20.slp",
+        "234 g · 85 AND · GD 18 · AD 6 · file releases/201-pqc-mlkem-mldsa-masked-modadd-circuits/circuits/mlkem_addmod3329_a85_ad6_g234_gd18.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "secadd_modp (three chained ripple adders) in simple-crypto/pqm4_masked, crypto_kem/kyber768/m4fspeed_masked/gadgets.c, the code accompanying O. Bronchain and G. Cassiers, Bitslicing Arithmetic/Boolean Masking Conversions for Fun and Profit (TCHES 2022(4), doi:10.46586/tches.v2022.i4.553-588): for k = 12, q = 3329, 147 operations per masked bit over {AND, XOR, NOT} = 34 AND + 94 XOR + 19 NOT, AND-depth 23, gate depth 52. Counted from the C source; the paper gives no such count that we know of, and the repository describes the code as not optimized",
+          "source": "https://github.com/simple-crypto/pqm4_masked",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Two-adder modular addition with one operand in an offset representation: T. Fritzmann et al., Masked Accelerators and Instruction Set Extensions for Post-Quantum Cryptography (TCHES 2022(1)); Q. Norga, J.-P. D'Anvers, S. Kundu, I. Verbauwhede, X2X: Low-Randomness and High-Throughput A2B and B2A Conversions for d+1 shares in Hardware (ePrint 2024/114). The release gives it as 2k − 1 AND (23 AND at AND-depth 23 for q = 3329) and notes that it computes a different function, not (a + b) mod q on two canonical operands. Figure taken from the release, not checked by us. Context only.",
+          "source": "https://eprint.iacr.org/2024/114",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "The fewest AND gates and the lowest AND-depth are different circuits: 27 AND comes at AND-depth 25, two levels deeper than the baseline's 23, and AND-depth 6 costs 85 AND. The 33-AND circuit is better than the baseline on every count at once (33 against 34 AND, AND-depth 20 against 23, gate depth 51 against 52, 122 against 147 gates). Against the earlier VerifyHash ML-KEM release (mlkem-modadd above: 35 AND at AND-depth 14 and 88 AND at AND-depth 6, both using XNOR): the AND-depth-6 point drops to 85 AND with more gates in total (234 against 218), and the earlier 35-AND point at AND-depth 14 is not beaten by any circuit here",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 10 gate lists in releases/201-pqc-mlkem-mldsa-masked-modadd-circuits at commit b89b96c (= tag v1.12.0), one circuit at a time: all 16 files listed in releases/201-pqc-mlkem-mldsa-masked-modadd-circuits/SHA256SUMS (the 10 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, gate depth, AND-depth, {AND, XOR}-only basis, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked against Python integer arithmetic, bits LSB-first: (a + b) mod 3329 exhaustively on all 11,082,241 pairs with a, b < 3329 for each of the 5 ML-KEM circuits; (a + b) mod 8380417 for each of the 5 ML-DSA circuits on 3,680,603 pairs with a, b < 8380417 (3,000,000 uniformly random, 300,000 with a + b equal to q − 1 or q, about 300,000 with the low 13 bits of a + b near 0 or 8191, 65,819 with a + b next to 0, q, 2q − 2, 2^13, 2^22, 2^23 and multiples of 2^13, and all 14,884 pairs from 122 special values), not exhaustive; 0 mismatches. Control: replacing any single AND gate by XOR, in each of the 10 circuits, was detected by the same test vectors. Inputs at or above the modulus were not checked and are not claimed by the release. Prior art recounted by us: secadd, secadd_constant, secadd_constant_bmsk and secadd_modp in crypto_kem/kyber768/m4fspeed_masked/gadgets.c and crypto_sign/dilithium3/m4f_masked/gadgets.c of simple-crypto/pqm4_masked (commit cc1af2a; the last three functions are identical in both files) were transcribed one masked operation per gate and evaluated: 34 AND + 94 XOR + 19 NOT = 147 operations, AND-depth 23, gate depth 52 for k = 12, q = 3329, and 67 AND + 189 XOR + 27 NOT = 283 operations, AND-depth 45, gate depth 110 for k = 23, q = 8380417 (3 of the operations in each are unused), equal to the release's baseline; the transcription returned (a + b) mod q on 4,009 test pairs per modulus. secadd_modp is called with these parameters in the Kyber768 and Dilithium3 code of that repository. Bibliographic data of the two TCHES papers checked at Crossref (doi:10.46586/tches.v2022.i4.553-588 and doi:10.46586/tches.v2023.i4.58-79); the papers themselves were not read (the TCHES site refused automated access), and of ePrint 2024/114 only the title and authors were checked, so the release's 2k − 1 AND figure for the two-adder construction with an offset operand, its claim that no smaller published circuit exists, its degree lower bounds and its other cited sources were not checked by us. Zenodo DOI 10.5281/zenodo.25173439 checked (VerifyHash, 2026-12-14, version 1.12.0, same title, linked to the boolean-circuits v1.12.0 GitHub release). The bundled verifier was not run"
+      },
+      "headline": {
+        "metric": "AND gates",
+        "before": 34,
+        "after": 27,
+        "by": "Bronchain & Cassiers (TCHES 2022(4)), secadd_modp in simple-crypto/pqm4_masked",
+        "note": "34 AND at AND-depth 23 counted by us from the C source; ours is at AND-depth 25, and 33 AND at AND-depth 20",
+        "src": "https://github.com/simple-crypto/pqm4_masked"
+      },
+      "doi": "10.5281/zenodo.25173439"
+    },
+    {
+      "id": "mlkem-mldsa-modadd-8380417",
+      "kind": "circuit",
+      "family": "mlkem-mldsa-modadd",
+      "release": "boolean-circuits",
+      "subdir": "releases/201-pqc-mlkem-mldsa-masked-modadd-circuits",
+      "commit": "b89b96c01f5e6847ab7add625b8c545981a29b3a",
+      "target": "Modular addition (a + b) mod 8380417 with a, b < 8380417, pure {AND, XOR} (ML-DSA; 46 → 23 bits)",
+      "ours": "195 gates · 55 AND · GD 105",
+      "points": [
+        "195 g · 55 AND · GD 105 · AD 45 · file releases/201-pqc-mlkem-mldsa-masked-modadd-circuits/circuits/mldsa_addmod8380417_a55_ad45_g195_gd105.slp",
+        "215 g · 63 AND · GD 89 · AD 35 · file releases/201-pqc-mlkem-mldsa-masked-modadd-circuits/circuits/mldsa_addmod8380417_a63_ad35_g215_gd89.slp",
+        "310 g · 139 AND · GD 30 · AD 12 · file releases/201-pqc-mlkem-mldsa-masked-modadd-circuits/circuits/mldsa_addmod8380417_a139_ad12_g310_gd30.slp",
+        "457 g · 175 AND · GD 24 · AD 8 · file releases/201-pqc-mlkem-mldsa-masked-modadd-circuits/circuits/mldsa_addmod8380417_a175_ad8_g457_gd24.slp",
+        "504 g · 203 AND · GD 21 · AD 7 · file releases/201-pqc-mlkem-mldsa-masked-modadd-circuits/circuits/mldsa_addmod8380417_a203_ad7_g504_gd21.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "secadd_modp (three chained ripple adders) in simple-crypto/pqm4_masked, crypto_sign/dilithium3/m4f_masked/gadgets.c, the Dilithium code accompanying M. Azouaoui, O. Bronchain, G. Cassiers, C. Hoffmann, Y. Kuzovkova, J. Renes, T. Schneider, M. Schönauer, F.-X. Standaert, C. van Vredendaal, Protecting Dilithium against Leakage: Revisited Sensitivity Analysis and Improved Implementations (TCHES 2023(4), doi:10.46586/tches.v2023.i4.58-79; the repository calls its Dilithium code a fresh re-implementation): for k = 23, q = 8380417, 283 operations per masked bit over {AND, XOR, NOT} = 67 AND + 189 XOR + 27 NOT, AND-depth 45, gate depth 110. Counted from the C source; the paper gives no such count that we know of, and the repository describes the code as not optimized",
+          "source": "https://github.com/simple-crypto/pqm4_masked",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Two-adder modular addition with one operand in an offset representation: T. Fritzmann et al., Masked Accelerators and Instruction Set Extensions for Post-Quantum Cryptography (TCHES 2022(1)); Q. Norga, J.-P. D'Anvers, S. Kundu, I. Verbauwhede, X2X: Low-Randomness and High-Throughput A2B and B2A Conversions for d+1 shares in Hardware (ePrint 2024/114). The release gives it as 2k − 1 AND (45 AND at AND-depth 45 for q = 8380417) and notes that it computes a different function, not (a + b) mod q on two canonical operands. Figure taken from the release, not checked by us. Context only.",
+          "source": "https://eprint.iacr.org/2024/114",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "The fewest AND gates and the lowest AND-depth are different circuits: 55 AND comes at AND-depth 45, the same as the baseline, and AND-depth 7 costs 203 AND. Both the 55-AND and the 63-AND circuit (AND-depth 35) are at least as good as the baseline on every count. Not checked exhaustively (2^46 inputs): 3.68 million sampled and boundary pairs. Against the earlier VerifyHash ML-DSA release (mldsa-modadd above: 68 AND at AND-depth 25 and 207 AND at AND-depth 7, both using XNOR): the AND-depth-7 point drops to 203 AND with more gates in total (504 against 471), and the earlier 68-AND point at AND-depth 25 is not beaten by any circuit here",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 10 gate lists in releases/201-pqc-mlkem-mldsa-masked-modadd-circuits at commit b89b96c (= tag v1.12.0), one circuit at a time: all 16 files listed in releases/201-pqc-mlkem-mldsa-masked-modadd-circuits/SHA256SUMS (the 10 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, gate depth, AND-depth, {AND, XOR}-only basis, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked against Python integer arithmetic, bits LSB-first: (a + b) mod 3329 exhaustively on all 11,082,241 pairs with a, b < 3329 for each of the 5 ML-KEM circuits; (a + b) mod 8380417 for each of the 5 ML-DSA circuits on 3,680,603 pairs with a, b < 8380417 (3,000,000 uniformly random, 300,000 with a + b equal to q − 1 or q, about 300,000 with the low 13 bits of a + b near 0 or 8191, 65,819 with a + b next to 0, q, 2q − 2, 2^13, 2^22, 2^23 and multiples of 2^13, and all 14,884 pairs from 122 special values), not exhaustive; 0 mismatches. Control: replacing any single AND gate by XOR, in each of the 10 circuits, was detected by the same test vectors. Inputs at or above the modulus were not checked and are not claimed by the release. Prior art recounted by us: secadd, secadd_constant, secadd_constant_bmsk and secadd_modp in crypto_kem/kyber768/m4fspeed_masked/gadgets.c and crypto_sign/dilithium3/m4f_masked/gadgets.c of simple-crypto/pqm4_masked (commit cc1af2a; the last three functions are identical in both files) were transcribed one masked operation per gate and evaluated: 34 AND + 94 XOR + 19 NOT = 147 operations, AND-depth 23, gate depth 52 for k = 12, q = 3329, and 67 AND + 189 XOR + 27 NOT = 283 operations, AND-depth 45, gate depth 110 for k = 23, q = 8380417 (3 of the operations in each are unused), equal to the release's baseline; the transcription returned (a + b) mod q on 4,009 test pairs per modulus. secadd_modp is called with these parameters in the Kyber768 and Dilithium3 code of that repository. Bibliographic data of the two TCHES papers checked at Crossref (doi:10.46586/tches.v2022.i4.553-588 and doi:10.46586/tches.v2023.i4.58-79); the papers themselves were not read (the TCHES site refused automated access), and of ePrint 2024/114 only the title and authors were checked, so the release's 2k − 1 AND figure for the two-adder construction with an offset operand, its claim that no smaller published circuit exists, its degree lower bounds and its other cited sources were not checked by us. Zenodo DOI 10.5281/zenodo.25173439 checked (VerifyHash, 2026-12-14, version 1.12.0, same title, linked to the boolean-circuits v1.12.0 GitHub release). The bundled verifier was not run"
+      },
+      "headline": {
+        "metric": "AND gates",
+        "before": 67,
+        "after": 55,
+        "by": "Azouaoui et al. (TCHES 2023(4)), secadd_modp in simple-crypto/pqm4_masked",
+        "note": "67 AND counted by us from the C source; both at AND-depth 45",
+        "src": "https://github.com/simple-crypto/pqm4_masked"
+      },
+      "doi": "10.5281/zenodo.25173439"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
