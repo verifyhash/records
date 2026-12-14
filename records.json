@@ -1040,6 +1040,15 @@
       "page": null
     },
     {
+      "id": "convex-5-holes-20-points-31",
+      "title": "Point set with few convex 5-holes: 20 points with 31 (h5(20) ≤ 31)",
+      "kind": "geometry",
+      "intro": "Fourth release on point sets with few convex 5-holes; the earlier releases are listed under 'Point sets with few convex 5-holes: 19 points with 25 and 20 points with 32', 'Point set with few convex 5-holes: 19 points with 24' and 'Point set with few convex 5-holes: 18 points with 20'. An explicit set of 20 points with integer coordinates in general position (no three on a line) with exactly 31 convex 5-holes (a convex 5-hole is five points in convex position whose convex hull contains no other point of the set). So h5(20), the minimum number of convex 5-holes over all sets of 20 points in general position (OEIS A276096), satisfies h5(20) ≤ 31, one below the first release's 32. The best published upper bound we found is 33 (Aichholzer, Balko, Hackl, Kynčl, Parada, Scheucher, Valtr and Vogtenhuber, A superlinear lower bound on the number of 5-holes, SoCG 2017 / JCTA 2020, arXiv:1703.05253, Table 1), repeated unchanged in Table 1 of Astudillo-Marbán and Solé-Pi, There are many 5-holes (arXiv:2603.18484, 2026); OEIS A276096 has no terms beyond n = 16. The release is in releases/199-convex-5-holes-20-points-31 of the combinatorial-designs repository. Upper bound only; not claimed optimal. 5-holes = number of convex 5-holes (lower is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25171782",
+      "page": null
+    },
+    {
       "id": "fmm-6x16x19",
       "title": "Fast matrix multiplication: <6, 16, 19> with 1152 multiplications (tensor rank)",
       "kind": "tensor",
@@ -27831,19 +27840,67 @@
         }
       ],
       "subdir": "releases/196-convex-5-holes-19-points-25-20-points-32",
-      "standing": "ahead",
+      "standing": "not-a-record",
       "holder": "VerifyHash",
-      "note": "1 below the published upper bound 33; upper bound only, not claimed optimal",
+      "note": "superseded by VerifyHash's later release (five-holes-20-31, doi:10.5281/zenodo.25171782), a 20-point set with 31 convex 5-holes; kept as the earlier result",
       "verified": {
         "date": "2026-12-14",
         "how": "independent checker (written from the definition, sharing no code with the release) run on releases/196-convex-5-holes-19-points-25-20-points-32/sets/five_holes_20_points_32.txt at commit 3efb805 (= tag v1.6.0 of combinatorial-designs): file SHA-256 matched releases/196-convex-5-holes-19-points-25-20-points-32/SHA256SUMS; 20 distinct integer points (|coordinate| < 2^37); all C(20, 3) triples non-collinear (exact integer orientation); all C(20, 5) = 15,504 five-point subsets enumerated, 1492 in convex position, of which exactly 32 have no other point of the set strictly inside their convex hull. Zenodo DOI 10.5281/zenodo.25170595 checked (VerifyHash, version 1.6.0, 2026-12-14, same title, linked to the combinatorial-designs v1.6.0 GitHub release). arXiv:1703.05253v3 Table 1 read (h5(17..20) ≤ 16, 21, 26, 33); arXiv:2603.18484 Table 1 read (same values); OEIS A276096 read (revision 38, 16 terms, none for n ≥ 17); a web search found no smaller published upper bound for n = 19 or 20. Scheucher's small-values page returned 404 on direct fetch (search snippet only shows the same bounds 26 and 33). The bundled Python verifier was not run"
       },
-      "doi": "10.5281/zenodo.25170595",
+      "doi": "10.5281/zenodo.25170595"
+    },
+    {
+      "id": "five-holes-20-31",
+      "kind": "geometry",
+      "family": "convex-5-holes-20-points-31",
+      "release": "combinatorial-designs",
+      "commit": "7fcabb7b47bcefe1197c4f20ceaa7754def19579",
+      "target": "Minimum number h5(20) of convex 5-holes of 20 points in general position (upper bound)",
+      "ours": "20 integer points in general position with 31 convex 5-holes",
+      "points": [
+        "h5(20) ≤ 31: 20 distinct integer points, no three collinear, exactly 31 of the C(20, 5) = 15,504 five-point subsets are convex 5-holes · file releases/199-convex-5-holes-20-points-31/sets/five_holes_20_points_31.txt",
+        "verifier releases/199-convex-5-holes-20-points-31/verify_five_holes.py · prior-art record releases/199-convex-5-holes-20-points-31/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "O. Aichholzer, M. Balko, T. Hackl, J. Kynčl, I. Parada, M. Scheucher, P. Valtr and B. Vogtenhuber, A superlinear lower bound on the number of 5-holes, SoCG 2017 (LIPIcs 77) / J. Combin. Theory Ser. A (2020), arXiv:1703.05253, Table 1: h5(20) ≤ 33",
+          "source": "https://arxiv.org/abs/1703.05253",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "O. Astudillo-Marbán and O. Solé-Pi, There are many 5-holes, arXiv:2603.18484 (2026), Table 1: h5(20) ≤ 33 (unchanged)",
+          "source": "https://arxiv.org/abs/2603.18484",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "OEIS A276096 (minimum number of convex 5-holes of n points in general position): terms for n = 1..16 only (last term 11)",
+          "source": "https://oeis.org/A276096",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "M. Scheucher, 5-Holes in small point sets (supplemental web page; live URL returns 404, read from the Internet Archive snapshot of 2024-07-24): upper bound 33 for n = 20",
+          "source": "https://web.archive.org/web/20240724092556/https://page.math.tu-berlin.de/~scheuch/supplemental/5holes/smallvalues/",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/199-convex-5-holes-20-points-31",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "2 below the published upper bound 33 and 1 below VerifyHash's earlier 32; upper bound only, not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the definition, sharing no code with the release) run on releases/199-convex-5-holes-20-points-31/sets/five_holes_20_points_31.txt at commit 7fcabb7 (= tag v1.9.0 of combinatorial-designs): file SHA-256 matched releases/199-convex-5-holes-20-points-31/SHA256SUMS (README.md and PRIOR_ART_PROOF.json also matched); 20 distinct integer points (|coordinate| < 2^34); all C(20, 3) = 1,140 triples non-collinear (exact integer orientation); all C(20, 5) = 15,504 five-point subsets enumerated, 1463 in convex position, of which exactly 31 have no other point of the set strictly inside their convex hull. Zenodo DOI 10.5281/zenodo.25171782 checked (VerifyHash, version 1.9.0, 2026-12-14, same title, linked to the combinatorial-designs v1.9.0 GitHub release). arXiv:1703.05253v3 Table 1 read (h5(17..20) ≤ 16, 21, 26, 33); arXiv:2603.18484v1 Table 1 read (same values); OEIS A276096 read (revision 38, 16 terms, none for n ≥ 17); a fresh web search found no smaller published upper bound for n = 20. Scheucher's small-values page returned 404 on direct fetch; its Internet Archive snapshot of 2024-07-24 was read and gives the same upper bound 33 for n = 20. The bundled Python verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25171782",
       "headline": {
         "metric": "5-holes",
         "higher": false,
         "before": 33,
-        "after": 32,
+        "after": 31,
         "by": "Aichholzer et al. (arXiv:1703.05253, Table 1)",
         "note": "best published upper bound on h5(20)",
         "src": "https://arxiv.org/abs/1703.05253"
