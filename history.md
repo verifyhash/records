@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**12 verified release(s) published.**
+**13 verified release(s) published.**
 
+- **[`214` — Shorter Constant-Time Addition Chains for NIST PQC SQIsign, BLS24-315, BLS24-317, BW6-633, secp256k1, and NIST P-256 Fields](https://github.com/verifyhash/addition-chains/releases/tag/v1.1.0)** · `2026-12-14T04:08:02Z` — DOI [`10.5281/zenodo.25175881`](https://doi.org/10.5281/zenodo.25175881) — [`.ots`](https://github.com/verifyhash/addition-chains/raw/main/releases/214-sqisign-pairing-ecc-addition-chains/SHA256SUMS.ots)
+  - 31 chains: aggregate -268 ops / -255 multiplications vs strongest pinned live upstream baselines (SQIsign sqrt p324_3/p500_27/p664_17: 324/504/667 vs 335/519/681 sat64 & 338/526/686 ref; BW6-633 Fp: 725/727/728 vs 743/744/745; BLS24-315 Fp/Fr: -11 to -17 ops; BLS24-317 Fp/Fr: -4 to -16 ops; secp256k1 & NIST P-256: -1 to -6 ops / -5 to -13 M)
+  - Prior best beaten: For each exponent, the strongest published chains I found are the ones the README already pins. For SQIsign these are the-sqisign sat64 fp_generic.c and ref/modarith (monty.py) chains. Example: p500_2… ([GitHub addchain](https://github.com/mmcloughlin/addchain), [sources.debian.org](https://sources.debian.org/src/addchain/0.4.0-3/doc/results.md), [briansmith.org](https://briansmith.org/ecc-inversion-addition-chains-01))
 - **[`212` — New Record Ternary (GF(9)) and Quaternary (GF(16)) Quantum Stabilizer Codes — Wave 3](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.12.0)** · `2026-12-14T03:40:55Z` — DOI [`10.5281/zenodo.25175167`](https://doi.org/10.5281/zenodo.25175167) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/212-record-ternary-quaternary-quantum-gf9-gf16-hso-wave3/SHA256SUMS.ots)
   - 30 new live codetables.de quantum stabilizer code records (3 explicit GF(9) + 15 explicit GF(16) + 12 single-step corollaries; 2 exact UB closures)
   - Prior best beaten: Strongest comparable prior results are the live lower bounds in M. Grassl's tables (codetables.de, footer "Last change: 10.06.2024"), fetched for 9 of the 30 cells and matching README exactly: [[23,3,… ([codetables.de](https://www.codetables.de/QECC.php?q=9&n=23&k=3), [codetables.de](https://www.codetables.de/QECC.php?q=9&n=33&k=5), [codetables.de](https://www.codetables.de/QECC.php?q=9&n=35&k=9))
