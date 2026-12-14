@@ -1463,6 +1463,19 @@
       "page": null
     },
     {
+      "id": "pqc-hqc-snova-fips203-204",
+      "title": "HQC, SNOVA and FIPS 203/204 (ML-KEM, ML-DSA) circuits for masking (pure {AND, XOR})",
+      "kind": "circuit",
+      "intro": "53 pure-{AND, XOR} circuits (no NOT or XNOR gates, no dead gates, f(0) = 0, so every linear gate is free under Boolean masking) for three post-quantum families. HQC: GF(2^8)/0x11D multiplication (24 AND, AND-depth 1) and inversion (28 AND at AND-depth 4, 35 at AND-depth 3, which tie Milad Nasr's NIST AES S-box circuits and are not counted), the RM(1, 7) |x| and find_peaks compare-and-select node, and the three rejection comparators x ≥ n. SNOVA over GF(16)/0x13: joint inverse-plus-nonzero pivot (6 AND at AND-depth 3, 7 at AND-depth 2), AND-depth-1 matrix-ring products for l = 2..5 (9 × rank: 63, 207, 423, 837 AND) and the 4 × 4 square (378 AND). ML-KEM Compress_10/11 (80 AND), Decompress_4/5/10/11 and (x − r) mod 3329 (23 AND); ML-DSA-44 Decompose (95 AND), MakeHint and UseHint for both γ2. Several improve VerifyHash's own earlier circuits (listed under HQC, MAYO/UOV/SNOVA, ML-KEM and ML-DSA); the l = 2 and l = 3 SNOVA products do not. Gates · AND gates · gate depth · AND-depth.",
+      "release": "boolean-circuits",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973",
+      "page": null
+    },
+    {
       "id": "sbox",
       "title": "S-box circuits",
       "kind": "circuit",
@@ -50050,6 +50063,727 @@
       },
       "doi": "10.5281/zenodo.25196052",
       "headline": null
+    },
+    {
+      "id": "pqc213-hqc-gf256-mul",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "HQC GF(2^8)/0x11D multiplication a · b, pure {AND, XOR} (16 in → 8)",
+      "ours": "135 gates · 24 AND · GD 11",
+      "points": [
+        "135 g · 24 AND · GD 11 · AD 1 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_gf256_mul_a24_ad1_g135_gd11.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash's earlier HQC multiplier (hqc-gf256-mul, listed above): 177 g · 24 AND · GD 8 · AD 1; the new circuit has 42 fewer gates at the same 24 AND, the earlier one lower gate depth, so both stay listed",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/9d1fd90cad757b76e2076610a248fa5f0630fe94/releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "usnistgov/Circuits gf256-84310-mult.slp: 48 AND for GF(2^8)/0x11B, a different field basis; VerifyHash's own GF(2^8)/0x11B multiplier (mayo-uov-gf256-mul) already reaches 24 AND. Context only",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp/gf",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Barbulescu, Detrey, Estibals and Zimmermann (WAIFI 2012, ePrint 2012/110): bilinear complexity 24 for GF(2^8) multiplication; the 24 AND match this bound (an algebraic count, not a published gate list)",
+          "source": "https://eprint.iacr.org/2012/110",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No published gate-level AND/XOR netlist with AND count and AND-depth for this HQC gadget found; masked HQC work (Spyropoulos et al., ePrint 2024/1106; Goy et al., ePrint 2025/1344; Buschkowski, Höher and Güneysu, ePrint 2026/2509) reports implementation-level software or hardware costs, and usnistgov/Circuits data/slp has no HQC circuit. Context only.",
+          "source": "https://eprint.iacr.org/2025/1344",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "CRT over the five points of P^1(GF(4)) plus a quadratic factor: 8 GF(4) products × 3 AND = 24 AND. No optimality is claimed beyond matching the bilinear bound",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-hqc-gf256-inv",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "HQC GF(2^8)/0x11D inversion x^254, 0 → 0, at AND-depth 4 and 3, pure {AND, XOR} (8 in → 8)",
+      "ours": "188 gates · 28 AND · GD 30",
+      "points": [
+        "188 g · 28 AND · GD 30 · AD 4 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_gf256_inv_a28_ad4_g188_gd30.slp",
+        "200 g · 35 AND · GD 22 · AD 3 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_gf256_inv_a35_ad3_g200_gd22.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Milad Nasr, contributed to the NIST Circuit Complexity Project (usnistgov/Circuits, 2026-09-24): AES S-box circuits with 28 AND at AND-depth 4 (aes-sbox-a28-ad4-g134-gd20; 28-AND/AD-4 variants down to 131 gates) and 35 AND at AND-depth 3 (aes-sbox-a35-ad3-g139-gd27). Through the 0x11D ↔ 0x11B field isomorphism and the S-box's affine map they give 0x11D inversion at the same AND count and AND-depth with XOR-only changes (checked for the earlier HQC inversion row). These circuits are conjugates of Nasr's and tie them on (AND, AND-depth), with more gates",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes/aes-sbox",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "VerifyHash's earlier HQC inverter (hqc-gf256-inv): 143 g · 32 AND · AD 7 and 149 g · 33 AND · AD 4; the new circuits use fewer AND at both AND-depths",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/9d1fd90cad757b76e2076610a248fa5f0630fe94/releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "ties Milad Nasr's published 28-AND (AND-depth 4) and 35-AND (AND-depth 3) circuits on AND gates and AND-depth, as the release states; they are built from them, so no lead is claimed and the record stays with Nasr (see HQC GF(2^8) inversion)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-hqc-rm-abs9",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "HQC-128 RM(1, 7) signed absolute value |x| of a 9-bit two's-complement FHT output, x in [−255, 255] (9 in → 8)",
+      "ours": "28 gates · 7 AND · GD 16",
+      "points": [
+        "28 g · 7 AND · GD 16 · AD 7 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_rm_abs9_a7_ad7_g28_gd16.slp",
+        "40 g · 11 AND · GD 11 · AD 4 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_rm_abs9_a11_ad4_g40_gd11.slp",
+        "43 g · 12 AND · GD 10 · AD 3 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_rm_abs9_a12_ad3_g43_gd10.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published gate-level AND/XOR netlist with AND count and AND-depth for this HQC gadget found; masked HQC work (Spyropoulos et al., ePrint 2024/1106; Goy et al., ePrint 2025/1344; Buschkowski, Höher and Güneysu, ePrint 2026/2509) reports implementation-level software or hardware costs, and usnistgov/Circuits data/slp has no HQC circuit. Context only.",
+          "source": "https://eprint.iacr.org/2025/1344",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "bit 0 of |x| is the input wire x0 (no gate); −256 is outside the FHT range and excluded. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-hqc-rm-abs10",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "HQC-192/256 RM(1, 7) signed absolute value |x| of a 10-bit two's-complement FHT output, x in [−511, 511] (10 in → 9)",
+      "ours": "32 gates · 8 AND · GD 18",
+      "points": [
+        "32 g · 8 AND · GD 18 · AD 8 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_rm_abs10_a8_ad8_g32_gd18.slp",
+        "44 g · 12 AND · GD 12 · AD 4 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_rm_abs10_a12_ad4_g44_gd12.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published gate-level AND/XOR netlist with AND count and AND-depth for this HQC gadget found; masked HQC work (Spyropoulos et al., ePrint 2024/1106; Goy et al., ePrint 2025/1344; Buschkowski, Höher and Güneysu, ePrint 2026/2509) reports implementation-level software or hardware costs, and usnistgov/Circuits data/slp has no HQC circuit. Context only.",
+          "source": "https://eprint.iacr.org/2025/1344",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "bit 0 of |x| is the input wire x0 (no gate); −512 is excluded. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-hqc-rm-argmax-node",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "HQC RM(1, 7) find_peaks compare-and-select node: (8-bit |T|, sign, 7-bit index) pairs, B selected iff |b| > |a| (32 in → 16)",
+      "ours": "71 gates · 24 AND · GD 25",
+      "points": [
+        "71 g · 24 AND · GD 25 · AD 9 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_rm_argmax_node_a24_ad9_g71_gd25.slp",
+        "97 g · 35 AND · GD 13 · AD 5 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_rm_argmax_node_a35_ad5_g97_gd13.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash's earlier full RM(1, 7) decoders (hqc-rm17-decode-m1/m3/m5) contain an argmax tree but no standalone node with its own count",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/9d1fd90cad757b76e2076610a248fa5f0630fe94/releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No published gate-level AND/XOR netlist with AND count and AND-depth for this HQC gadget found; masked HQC work (Spyropoulos et al., ePrint 2024/1106; Goy et al., ePrint 2025/1344; Buschkowski, Höher and Güneysu, ePrint 2026/2509) reports implementation-level software or hardware costs, and usnistgov/Circuits data/slp has no HQC circuit. Context only.",
+          "source": "https://eprint.iacr.org/2025/1344",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "ties keep A, matching the reference smaller-index tie-break when A carries the earlier index. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-hqc-rej",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "HQC rejection comparators [x ≥ 17669] (HQC-128, 15-bit x), [x ≥ 35851] (HQC-192, 16-bit) and [x ≥ 57637] (HQC-256, 16-bit) (→ 1)",
+      "ours": "34 gates · 14 AND · GD 21",
+      "points": [
+        "34 g · 14 AND · GD 21 · AD 9 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_rej_ge17669_a14_ad9_g34_gd21.slp",
+        "35 g · 15 AND · GD 16 · AD 7 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_rej_ge17669_a15_ad7_g35_gd16.slp",
+        "46 g · 18 AND · GD 11 · AD 4 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_rej_ge17669_a18_ad4_g46_gd11.slp",
+        "35 g · 15 AND · GD 17 · AD 7 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_rej_ge35851_a15_ad7_g35_gd17.slp",
+        "36 g · 16 AND · GD 15 · AD 6 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_rej_ge35851_a16_ad6_g36_gd15.slp",
+        "49 g · 19 AND · GD 11 · AD 4 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_rej_ge35851_a19_ad4_g49_gd11.slp",
+        "33 g · 15 AND · GD 16 · AD 8 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_rej_ge57637_a15_ad8_g33_gd16.slp",
+        "34 g · 16 AND · GD 12 · AD 6 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_rej_ge57637_a16_ad6_g34_gd12.slp",
+        "43 g · 19 AND · GD 9 · AD 4 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/hqc_rej_ge57637_a19_ad4_g43_gd9.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Masked HQC fixed-weight sampling (Spyropoulos et al., ePrint 2024/1106; Goy et al., ePrint 2025/1344) is implementation-level; no gate-level comparator with AND count found. PQClean's sampler uses a 24-bit multiply-shift reduction instead of a direct x ≥ n test. Context only",
+          "source": "https://eprint.iacr.org/2024/1106",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "a direct x ≥ n rejection test for the three HQC code lengths n; three points each (fewest AND, middle, AND-depth 4). No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-snova-gf16-inv-nz",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "SNOVA GF(16)/0x13 joint pivot: inverse x^14 (0 → 0) and nonzero flag [x ≠ 0] (4 in → 5)",
+      "ours": "34 gates · 6 AND · GD 10",
+      "points": [
+        "34 g · 6 AND · GD 10 · AD 3 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/snova_gf16_inv_nz_a6_ad3_g34_gd10.slp",
+        "31 g · 7 AND · GD 6 · AD 2 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/snova_gf16_inv_nz_a7_ad2_g31_gd6.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash's earlier GF(16)/0x13 fused pivot (mayo-uov-gf16-pivot): 39 g · 7 AND · GD 9 · AD 2; the new AND-depth-2 circuit has the same 7 AND with 8 fewer gates and gate depth 6, and the new 6-AND point (AND-depth 3) uses one AND fewer. The release's −25% is measured against its own 8-AND composition baseline, not a published circuit",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/9d1fd90cad757b76e2076610a248fa5f0630fe94/releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No published gate-level SNOVA circuit found in usnistgov/Circuits or the masking literature (Norga et al., masked Gaussian elimination incl. SNOVA, ePrint 2024/1777, gives gadgets and algorithms, not gate lists). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "the nonzero flag shares the inverter's products; at AND-depth 3 it costs one AND over the 5-AND GF(16) inverter. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-snova-mat-l2-l3",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "SNOVA l = 2 and l = 3 matrix-ring products A · B over GF(16)/0x13, AND-depth 1 (32 in → 16; 72 in → 36)",
+      "ours": "317 gates · 63 AND · GD 9",
+      "points": [
+        "317 g · 63 AND · GD 9 · AD 1 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/snova_mat2x2_gf16_mul_a63_ad1_g317_gd9.slp",
+        "1,069 g · 207 AND · GD 13 · AD 1 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/snova_mat3x3_gf16_mul_a207_ad1_g1069_gd13.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash's earlier SNOVA products (mayo-uov-snova-l2, -l3): 289 g · 63 AND · GD 9 and 993 g · 207 AND · GD 13, both AND-depth 1; same AND count and gate depth with fewer gates than these circuits",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/9d1fd90cad757b76e2076610a248fa5f0630fe94/releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Strassen (rank 7) and Laderman (rank 23) ⊗ the rank-9 GF(16) multiplier give 63 and 207 AND, as credited in the release",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "dominated by VerifyHash's earlier l = 2 and l = 3 circuits (same AND and gate depth, fewer gates); listed for completeness",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-snova-mat-l4",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "SNOVA l = 4 matrix-ring product A · B, 4 × 4 over GF(16)/0x13, AND-depth 1 (128 in → 64)",
+      "ours": "2,485 gates · 423 AND · GD 15",
+      "points": [
+        "2,485 g · 423 AND · GD 15 · AD 1 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/snova_mat4x4_gf16_mul_a423_ad1_g2485_gd15.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash's earlier l = 4 product (mayo-uov-snova-l4, Strassen squared): 2,311 g · 441 AND · GD 12 · AD 1; the new circuit uses 18 fewer AND, the earlier one fewer gates and lower gate depth, so both stay listed",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/9d1fd90cad757b76e2076610a248fa5f0630fe94/releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Fawzi et al., Nature 610 (2022): rank-47 algorithm for 4 × 4 matrix multiplication over GF(2); 47 × 9 = 423 AND, as credited in the release (an algorithm, not a gate list)",
+          "source": "https://www.nature.com/articles/s41586-022-05172-4",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No published gate-level SNOVA circuit found in usnistgov/Circuits or the masking literature (Norga et al., masked Gaussian elimination incl. SNOVA, ePrint 2024/1777, gives gadgets and algorithms, not gate lists). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "AlphaTensor rank-47 GF(2) scheme ⊗ rank-9 GF(16) multiplier. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-snova-mat-l5",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "SNOVA l = 5 matrix-ring product A · B, 5 × 5 over GF(16)/0x13, AND-depth 1 (200 in → 100)",
+      "ours": "4,767 gates · 837 AND · GD 16",
+      "points": [
+        "4,767 g · 837 AND · GD 16 · AD 1 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/snova_mat5x5_gf16_mul_a837_ad1_g4767_gd16.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Moosbauer and Poole (ISSAC 2025, arXiv:2502.04514): rank-93 algorithm for 5 × 5 matrix multiplication; 93 × 9 = 837 AND, as credited in the release (an algorithm, not a gate list)",
+          "source": "https://arxiv.org/abs/2502.04514",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No published gate-level SNOVA circuit found in usnistgov/Circuits or the masking literature (Norga et al., masked Gaussian elimination incl. SNOVA, ePrint 2024/1777, gives gadgets and algorithms, not gate lists). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "Moosbauer–Poole rank-93 scheme ⊗ rank-9 GF(16) multiplier. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-snova-mat-l4-sq",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "SNOVA 4 × 4 matrix square A^2 over GF(16)/0x13, AND-depth 1 (64 in → 64)",
+      "ours": "1,048 gates · 378 AND · GD 9",
+      "points": [
+        "1,048 g · 378 AND · GD 9 · AD 1 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/snova_mat4x4_gf16_sq_a378_ad1_g1048_gd9.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "A general 4 × 4 product costs 423 AND (rank 47 × 9, row above) or 441 AND (VerifyHash's earlier mayo-uov-snova-l4); squaring needs 378",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/9d1fd90cad757b76e2076610a248fa5f0630fe94/releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No published gate-level SNOVA circuit found in usnistgov/Circuits or the masking literature (Norga et al., masked Gaussian elimination incl. SNOVA, ePrint 2024/1777, gives gadgets and algorithms, not gate lists). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "diagonal squares are linear (Frobenius), off-diagonal terms grouped as a_ik(a_ii + a_kk) and a_ij·a_ji shared: 42 GF(16) products × 9 AND. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-mlkem-compress-10",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "ML-KEM Compress_10(x) = ⌊(2^10·x + 1664)/3329⌋ mod 2^10, x in [0, 3328] (12 in → 10)",
+      "ours": "327 gates · 80 AND · GD 104",
+      "points": [
+        "327 g · 80 AND · GD 104 · AD 27 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_compress10_a80_ad27_g327_gd104.slp",
+        "557 g · 167 AND · GD 34 · AD 10 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_compress10_a167_ad10_g557_gd34.slp",
+        "598 g · 186 AND · GD 30 · AD 9 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_compress10_a186_ad9_g598_gd30.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash's earlier Compress_10 (mlkem-compress-10): 380 g · 85 AND · GD 89 · AD 29 and 487 g · 177 AND · GD 19 · AD 8; the new 80-AND circuit has 5 fewer AND and 53 fewer gates (higher gate depth), the earlier 177-AND point keeps the lowest AND-depth",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/9d1fd90cad757b76e2076610a248fa5f0630fe94/releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No published gate-level AND/XOR circuit with AND count for this ML-KEM function found; masked Kyber compression and conversion work (Bos et al., ePrint 2021/483; Bronchain and Cassiers, ePrint 2022/158; Ozeren and Yayla, ePrint 2023/1340) reports gadget- and implementation-level costs, and usnistgov/Circuits data/slp has no ML-KEM circuit. Context only.",
+          "source": "https://eprint.iacr.org/2021/483",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "factored Barrett constant 161271 = 5(2^15 − 2^9) − 9. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-mlkem-compress-11",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "ML-KEM Compress_11(x) = ⌊(2^11·x + 1664)/3329⌋ mod 2^11, x in [0, 3328] (12 in → 11)",
+      "ours": "328 gates · 80 AND · GD 104",
+      "points": [
+        "328 g · 80 AND · GD 104 · AD 27 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_compress11_a80_ad27_g328_gd104.slp",
+        "559 g · 167 AND · GD 34 · AD 10 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_compress11_a167_ad10_g559_gd34.slp",
+        "603 g · 187 AND · GD 30 · AD 9 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_compress11_a187_ad9_g603_gd30.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published gate-level AND/XOR circuit with AND count for this ML-KEM function found; masked Kyber compression and conversion work (Bos et al., ePrint 2021/483; Bronchain and Cassiers, ePrint 2022/158; Ozeren and Yayla, ePrint 2023/1340) reports gadget- and implementation-level costs, and usnistgov/Circuits data/slp has no ML-KEM circuit. Context only.",
+          "source": "https://eprint.iacr.org/2021/483",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "Compress_11 is used for ML-KEM-1024 ciphertexts. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-mlkem-decompress-4-5",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "ML-KEM Decompress_4 and Decompress_5, ⌊(3329·y + 2^(d−1))/2^d⌋ (4 in → 9 and 5 in → 10 non-constant bits)",
+      "ours": "28 gates · 8 AND · GD 12",
+      "points": [
+        "28 g · 8 AND · GD 12 · AD 5 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_decompress4_a8_ad5_g28_gd12.slp",
+        "34 g · 15 AND · GD 9 · AD 4 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_decompress4_a15_ad4_g34_gd9.slp",
+        "38 g · 10 AND · GD 15 · AD 6 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_decompress5_a10_ad6_g38_gd15.slp",
+        "50 g · 22 AND · GD 10 · AD 4 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_decompress5_a22_ad4_g50_gd10.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash's earlier Decompress_4 (mlkem-decompress-4): 37 g · 8 AND · GD 14 · AD 5; the new 8-AND circuit has 9 fewer gates and gate depth 12. Decompress_5 is new",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/9d1fd90cad757b76e2076610a248fa5f0630fe94/releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No published gate-level AND/XOR circuit with AND count for this ML-KEM function found; masked Kyber compression and conversion work (Bos et al., ePrint 2021/483; Bronchain and Cassiers, ePrint 2022/158; Ozeren and Yayla, ePrint 2023/1340) reports gadget- and implementation-level costs, and usnistgov/Circuits data/slp has no ML-KEM circuit. Context only.",
+          "source": "https://eprint.iacr.org/2021/483",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "output bits that are identically 0 (z1..z3 for d = 4, z1..z2 for d = 5) are omitted and some outputs are input wires. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-mlkem-decompress-10-11",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "ML-KEM Decompress_10 and Decompress_11, ⌊(3329·y + 2^(d−1))/2^d⌋ (10 in → 12; 11 in → 12)",
+      "ours": "103 gates · 24 AND · GD 36",
+      "points": [
+        "103 g · 24 AND · GD 36 · AD 13 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_decompress10_a24_ad13_g103_gd36.slp",
+        "124 g · 49 AND · GD 14 · AD 6 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_decompress10_a49_ad6_g124_gd14.slp",
+        "133 g · 55 AND · GD 12 · AD 5 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_decompress10_a55_ad5_g133_gd12.slp",
+        "112 g · 25 AND · GD 40 · AD 14 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_decompress11_a25_ad14_g112_gd40.slp",
+        "127 g · 45 AND · GD 20 · AD 9 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_decompress11_a45_ad9_g127_gd20.slp",
+        "133 g · 49 AND · GD 19 · AD 8 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_decompress11_a49_ad8_g133_gd19.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash's earlier Decompress_10 (mlkem-decompress-10): 103 g · 24 AND · GD 37 · AD 13 and 132 g · 55 AND · GD 12 · AD 5; the new 24-AND point is one gate level shallower, the earlier AND-depth-5 point has one gate fewer, and the 49-AND / AD 6 point is new. Decompress_11 is new",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/9d1fd90cad757b76e2076610a248fa5f0630fe94/releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No published gate-level AND/XOR circuit with AND count for this ML-KEM function found; masked Kyber compression and conversion work (Bos et al., ePrint 2021/483; Bronchain and Cassiers, ePrint 2022/158; Ozeren and Yayla, ePrint 2023/1340) reports gadget- and implementation-level costs, and usnistgov/Circuits data/slp has no ML-KEM circuit. Context only.",
+          "source": "https://eprint.iacr.org/2021/483",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "3329 = 13·256 + 1, so (y ≫ 8) packs into unused low bits without carries. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-mlkem-submod3329",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "ML-KEM modular subtraction (x − r) mod 3329, x, r in [0, 3328] (the core of 2-share Boolean-to-arithmetic conversion) (24 in → 12)",
+      "ours": "110 gates · 23 AND · GD 73",
+      "points": [
+        "110 g · 23 AND · GD 73 · AD 23 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_secb2a_submod3329_a23_ad23_g110_gd73.slp",
+        "264 g · 74 AND · GD 27 · AD 7 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_secb2a_submod3329_a74_ad7_g264_gd27.slp",
+        "286 g · 82 AND · GD 23 · AD 6 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mlkem_secb2a_submod3329_a82_ad6_g286_gd23.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash's earlier modular subtraction (mlkem-modsub): 136 g · 33 AND · GD 38 · AD 13 and 221 g · 82 AND · GD 15 · AD 6; the new 23-AND circuit has 10 fewer AND and 26 fewer gates (higher depth), and 74 AND at AND-depth 7 is new; at AND-depth 6 the earlier 82-AND circuit has fewer gates and lower gate depth",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/9d1fd90cad757b76e2076610a248fa5f0630fe94/releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Bronchain and Cassiers (TCHES 2022, ePrint 2022/158): bitsliced masked A2B/B2A conversions, gadget-level costs, no standalone gate list. Context only",
+          "source": "https://eprint.iacr.org/2022/158",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No published gate-level AND/XOR circuit with AND count for this ML-KEM function found; masked Kyber compression and conversion work (Bos et al., ePrint 2021/483; Bronchain and Cassiers, ePrint 2022/158; Ozeren and Yayla, ePrint 2023/1340) reports gadget- and implementation-level costs, and usnistgov/Circuits data/slp has no ML-KEM circuit. Context only.",
+          "source": "https://eprint.iacr.org/2021/483",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "an unmasked function, listed for its masked use. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-mldsa-decompose-44",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "ML-DSA-44 Decompose(r) → (r1, r0), γ2 = 95232, r in [0, q − 1] (23 in → 6-bit r1 + 18-bit r0)",
+      "ours": "346 gates · 95 AND · GD 104",
+      "points": [
+        "346 g · 95 AND · GD 104 · AD 37 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mldsa_decompose44_a95_ad37_g346_gd104.slp",
+        "621 g · 190 AND · GD 57 · AD 18 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mldsa_decompose44_a190_ad18_g621_gd57.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash's earlier Decompose for ML-DSA-44 (mldsa-decompose-44): 517 g · 118 AND · GD 157 · AD 51 and 650 g · 241 AND · GD 47 · AD 22; the new circuits have fewer AND (95 vs 118; 190 vs 241), fewer gates and lower AND-depth, the earlier 241-AND point lower gate depth",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/9d1fd90cad757b76e2076610a248fa5f0630fe94/releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Azouaoui et al. (TCHES 2023, ePrint 2022/1406) and Coron et al. (TCHES 2023, ePrint 2023/896): masked Decompose gadgets, implementation-level costs. Context only",
+          "source": "https://eprint.iacr.org/2022/1406",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No published gate-level AND/XOR circuit with AND count for this ML-DSA function found; masked Dilithium work (Azouaoui et al., ePrint 2022/1406; Coron et al., ePrint 2023/896; ePrint 2024/1149) reports gadget- and implementation-level costs, and usnistgov/Circuits data/slp has no ML-DSA circuit. Context only.",
+          "source": "https://eprint.iacr.org/2023/896",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "44 · 190464 = q − 1 and 190464 = 93 · 2^11 give r0 from r[0..10] and a 7-bit correction. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-mldsa-makehint",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "ML-DSA MakeHint(a0, a1) as in the PQClean reference (hint = 1 iff a0 > γ2 or a0 < −γ2 or a0 = −γ2 with a1 ≠ 0) for γ2 = 95232 (ML-DSA-44; 24-bit a0, 6-bit a1) and 261888 (ML-DSA-65/87; 4-bit a1) (→ 1)",
+      "ours": "112 gates · 39 AND · GD 20",
+      "points": [
+        "112 g · 39 AND · GD 20 · AD 7 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mldsa_makehint44_a39_ad7_g112_gd20.slp",
+        "90 g · 33 AND · GD 17 · AD 6 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mldsa_makehint65_a33_ad6_g90_gd17.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published gate-level AND/XOR circuit with AND count for this ML-DSA function found; masked Dilithium work (Azouaoui et al., ePrint 2022/1406; Coron et al., ePrint 2023/896; ePrint 2024/1149) reports gadget- and implementation-level costs, and usnistgov/Circuits data/slp has no ML-DSA circuit. Context only.",
+          "source": "https://eprint.iacr.org/2023/896",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "PQClean make_hint on the decomposed (a0, a1), equivalent to FIPS 204 MakeHint; a0 two's complement in [−(q − 1)/2, (q − 1)/2]. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-mldsa-usehint-44",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "ML-DSA-44 UseHint(h, r) → r1', γ2 = 95232, r in [0, q − 1] (24 in → 6)",
+      "ours": "361 gates · 104 AND · GD 122",
+      "points": [
+        "361 g · 104 AND · GD 122 · AD 41 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mldsa_usehint44_a104_ad41_g361_gd122.slp",
+        "617 g · 202 AND · GD 71 · AD 26 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mldsa_usehint44_a202_ad26_g617_gd71.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published gate-level AND/XOR circuit with AND count for this ML-DSA function found; masked Dilithium work (Azouaoui et al., ePrint 2022/1406; Coron et al., ePrint 2023/896; ePrint 2024/1149) reports gadget- and implementation-level costs, and usnistgov/Circuits data/slp has no ML-DSA circuit. Context only.",
+          "source": "https://eprint.iacr.org/2023/896",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "only the sign of r0 is computed, not r0 itself. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "pqc213-mldsa-usehint-65-87",
+      "kind": "circuit",
+      "family": "pqc-hqc-snova-fips203-204",
+      "release": "boolean-circuits",
+      "subdir": "releases/213-pqc-hqc-snova-fips203-204-masked-circuits",
+      "commit": "9d1fd90cad757b76e2076610a248fa5f0630fe94",
+      "target": "ML-DSA-65/87 UseHint(h, r) → r1', γ2 = 261888, r in [0, q − 1] (24 in → 4)",
+      "ours": "132 gates · 46 AND · GD 67",
+      "points": [
+        "132 g · 46 AND · GD 67 · AD 26 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mldsa_usehint65_a46_ad26_g132_gd67.slp",
+        "182 g · 80 AND · GD 38 · AD 15 · file releases/213-pqc-hqc-snova-fips203-204-masked-circuits/circuits/mldsa_usehint65_a80_ad15_g182_gd38.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published gate-level AND/XOR circuit with AND count for this ML-DSA function found; masked Dilithium work (Azouaoui et al., ePrint 2022/1406; Coron et al., ePrint 2023/896; ePrint 2024/1149) reports gadget- and implementation-level costs, and usnistgov/Circuits data/slp has no ML-DSA circuit. Context only.",
+          "source": "https://eprint.iacr.org/2023/896",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "only the sign of r0 is computed. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25193973"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
