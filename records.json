@@ -1634,6 +1634,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25197367",
       "page": null
+    },
+    {
+      "id": "streebog-belt-khazad-anubis-skipjack-idea",
+      "title": "Circuits for Streebog, BelT-256, Khazad-64, Anubis-128, Skipjack-64 and IDEA-128, with their S-boxes, linear layer and multiplier",
+      "kind": "circuit",
+      "intro": "23 circuits over {AND, XOR, XNOR} (no NOT gates, no dead gates, no unused inputs). Streebog (RFC 6986): the 64×64 binary linear map l in 745 XOR (gate depth 10) or 753 XOR (gate depth 6), against 1,674 XOR written directly from the matrix, and the full 12-round compression function g_N(h, m) in 72,000 AND at AND-depth 143 or 83,200 AND at AND-depth 91, built from our earlier 45-AND and 52-AND π S-box circuits. BelT (STB 34.101.31): the 8-bit H S-box in 52 AND at AND-depth 3, and full BelT-256 in 14,624 AND or AND-depth 376. The shared tweaked Khazad/Anubis S-box in 30 AND (AND-depth 11) or 36 AND (AND-depth 6); full Khazad-64 in 4,080 AND or AND-depth 54; full tweaked Anubis-128 in 12,000 AND or AND-depth 78. Skipjack: the 8-bit F table in 82 AND (AND-depth 4) or 142 AND (AND-depth 3); full 32-round Skipjack-64 in 10,496 AND or AND-depth 240. IDEA: the multiplication mod 2^16 + 1 (0 standing for 2^16) in 578 AND (AND-depth 48) or 889 AND (AND-depth 24); full 8.5-round IDEA-128 in 20,162 AND or AND-depth 636. Key schedules are in the circuits. The release also has two 512-bit adders (511 AND ripple-carry, AND-depth 9 Kogge–Stone); these are textbook constructions and are not listed as records. No published gate-level circuit with an AND count or AND-depth was found for any of the listed targets; published XOR counts exist only for the Khazad and Anubis MDS matrices on their own, which are not claimed here. All listed targets are first published. Not claimed optimal. Gates · AND gates · gate depth · AND-depth.",
+      "release": "boolean-circuits",
+      "doi": "10.5281/zenodo.25198845",
+      "page": null
     }
   ],
   "records": [
@@ -63824,6 +63833,353 @@
         "note": "best prior radius for n = 9882 (listed value for n = 9894; the listed n = 9882 value is 0.005376381838)",
         "src": "https://www.packomania.com/csq/txt/radius.txt"
       }
+    },
+    {
+      "id": "streebog-l-64x64",
+      "kind": "circuit",
+      "family": "streebog-belt-khazad-anubis-skipjack-idea",
+      "release": "boolean-circuits",
+      "subdir": "releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits",
+      "commit": "e280dd082185484d2fa33d2aa0ed3eef141523d2",
+      "target": "Streebog (GOST R 34.11-2012, RFC 6986) 64×64 binary linear map l (64 in → 64)",
+      "ours": "745 XOR · GD 10 / 753 XOR · GD 6",
+      "points": [
+        "745 g · 745 XOR · GD 10 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/streebog_l_64x64_min_xor_a0_ad0_g745_gd10.slp",
+        "753 g · 753 XOR · GD 6 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/streebog_l_64x64_min_depth_a0_ad0_g753_gd6.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "RFC 6986 section 6.4: the matrix A as published (1,674 XOR written directly, per the release). No published XOR count for this matrix found in usnistgov/Circuits (its 64×64 cipher matrices include Whirlpool and Khazad, not Streebog), Xiang et al. ToSC 2020(2) or jeckside/crypto-circuit-records. Context only",
+          "source": "https://www.rfc-editor.org/rfc/rfc6986",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "XOR only; all 64 unit vectors checked, so the linear map is checked on every input",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 23 gate lists in releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits at commit e280dd0 (= tag v1.33.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 23. Zenodo DOI 10.5281/zenodo.25198845 checked through the Zenodo API (VerifyHash, version 1.33.0, 2026-12-14, same title, supplement to the boolean-circuits v1.33.0 GitHub release). The bundled verifier was not run and no optimality claim was checked. Function, 0 mismatches: Streebog reference written from scratch from the RFC 6986 text (π, τ, the matrix A and the constants C parsed from the RFC; reproduces the RFC section 10.1 512-bit and 256-bit hashes of M1): the zero vector, all 64 unit vectors and 4,031 random inputs per circuit (XOR-only, so the unit vectors fix the map)"
+      },
+      "doi": "10.5281/zenodo.25198845"
+    },
+    {
+      "id": "streebog-gn-compress",
+      "kind": "circuit",
+      "family": "streebog-belt-khazad-anubis-skipjack-idea",
+      "release": "boolean-circuits",
+      "subdir": "releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits",
+      "commit": "e280dd082185484d2fa33d2aa0ed3eef141523d2",
+      "target": "Streebog (GOST R 34.11-2012, RFC 6986) compression function g_N(h, m), 12 rounds with key schedule (N, h, m; 1,536 in → 512)",
+      "ours": "512,034 gates · 72,000 AND · GD 834 (AD 143) / 535,552 gates · 83,200 AND · GD 711 (AD 91)",
+      "points": [
+        "512,034 g · 72,000 AND · GD 834 · AD 143 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/streebog_g_compress_min_and_a72000_ad143_g512034_gd834.slp",
+        "535,552 g · 83,200 AND · GD 711 · AD 91 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/streebog_g_compress_min_ad_a83200_ad91_g535552_gd711.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "RFC 6986 (V. Dolmatov, A. Degtyarev): specification and test vectors, no Boolean circuit. No published gate-level circuit with AND count and AND-depth found for this target in usnistgov/Circuits, the Bristol Fashion MPC circuits or jeckside/crypto-circuit-records, as reported by the release (PRIOR_ART_PROOF.json); our own searches found none either. Context only",
+          "source": "https://www.rfc-editor.org/rfc/rfc6986",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "A. Biryukov, L. Perrin, A. Udovenko, 'Reverse-Engineering the S-Box of Streebog, Kuznyechik and STRIBOBr1', EUROCRYPT 2016 (ePrint 2016/071): structure of π, no counted netlist. The π circuits used (45 AND at AND-depth 11, 52 AND at AND-depth 7) are from our earlier release 200-kuznyechik-streebog-low-and-circuits (doi:10.5281/zenodo.25172914). Context only",
+          "source": "https://eprint.iacr.org/2016/071",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "1,600 π S-boxes (data path and key schedule)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 23 gate lists in releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits at commit e280dd0 (= tag v1.33.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 23. Zenodo DOI 10.5281/zenodo.25198845 checked through the Zenodo API (VerifyHash, version 1.33.0, 2026-12-14, same title, supplement to the boolean-circuits v1.33.0 GitHub release). The bundled verifier was not run and no optimality claim was checked. Function, 0 mismatches: Streebog reference written from scratch from the RFC 6986 text (π, τ, the matrix A and the constants C parsed from the RFC; reproduces the RFC section 10.1 512-bit and 256-bit hashes of M1): 1,024 inputs per circuit, the six g_N calls of the RFC 6986 M1 example (512-bit and 256-bit IVs) plus random (N, h, m)"
+      },
+      "doi": "10.5281/zenodo.25198845"
+    },
+    {
+      "id": "belt-sbox-h",
+      "kind": "circuit",
+      "family": "streebog-belt-khazad-anubis-skipjack-idea",
+      "release": "boolean-circuits",
+      "subdir": "releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits",
+      "commit": "e280dd082185484d2fa33d2aa0ed3eef141523d2",
+      "target": "BelT (STB 34.101.31) 8-bit S-box H (8 in → 8)",
+      "ours": "380 gates · 52 AND · GD 13 (AD 3)",
+      "points": [
+        "380 g · 52 AND · GD 13 · AD 3 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/belt_sbox_h_min_and_ad_a52_ad3_g380_gd13.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "STB 34.101.31-2011/2020: H given as a table, no Boolean circuit; S. Agievich and L. Perrin describe its structure, without a counted netlist. No published AND count or AND-depth found for this S-box (searched usnistgov/Circuits, sboxgates, ePrint 2023/1721). Context only",
+          "source": "https://github.com/agievich/bee2",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 23 gate lists in releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits at commit e280dd0 (= tag v1.33.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 23. Zenodo DOI 10.5281/zenodo.25198845 checked through the Zenodo API (VerifyHash, version 1.33.0, 2026-12-14, same title, supplement to the boolean-circuits v1.33.0 GitHub release). The bundled verifier was not run and no optimality claim was checked. Function, 0 mismatches: BelT reference written from scratch from STB 34.101.31 with the H table taken from RustCrypto belt-block (reproduces STB Table A.1 and A.2 vectors 69CCA1C9… and E12BDC1A…): all 256 inputs against the H table"
+      },
+      "doi": "10.5281/zenodo.25198845"
+    },
+    {
+      "id": "belt256-full",
+      "kind": "circuit",
+      "family": "streebog-belt-khazad-anubis-skipjack-idea",
+      "release": "boolean-circuits",
+      "subdir": "releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits",
+      "commit": "e280dd082185484d2fa33d2aa0ed3eef141523d2",
+      "target": "BelT-256 block cipher (STB 34.101.31), 8 rounds, key in circuit (128-bit plaintext + 256-bit key; 384 in → 128)",
+      "ours": "106,682 gates · 14,624 AND · GD 3,285 (AD 853) / 141,756 gates · 35,552 AND · GD 1,183 (AD 376)",
+      "points": [
+        "106,682 g · 14,624 AND · GD 3,285 · AD 853 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/belt256_enc_min_and_a14624_ad853_g106682_gd3285.slp",
+        "141,756 g · 35,552 AND · GD 1,183 · AD 376 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/belt256_enc_min_ad_a35552_ad376_g141756_gd1183.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "STB 34.101.31-2011/2020: specification and test vectors, no Boolean circuit. No published gate-level circuit with AND count and AND-depth found for this target in usnistgov/Circuits, the Bristol Fashion MPC circuits or jeckside/crypto-circuit-records, as reported by the release (PRIOR_ART_PROOF.json); our own searches found none either. Context only",
+          "source": "https://github.com/agievich/bee2",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 23 gate lists in releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits at commit e280dd0 (= tag v1.33.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 23. Zenodo DOI 10.5281/zenodo.25198845 checked through the Zenodo API (VerifyHash, version 1.33.0, 2026-12-14, same title, supplement to the boolean-circuits v1.33.0 GitHub release). The bundled verifier was not run and no optimality claim was checked. Function, 0 mismatches: BelT reference written from scratch from STB 34.101.31 with the H table taken from RustCrypto belt-block (reproduces STB Table A.1 and A.2 vectors 69CCA1C9… and E12BDC1A…): 4,096 inputs per circuit, the two STB vectors plus random"
+      },
+      "doi": "10.5281/zenodo.25198845"
+    },
+    {
+      "id": "khazad-anubis-sbox",
+      "kind": "circuit",
+      "family": "streebog-belt-khazad-anubis-skipjack-idea",
+      "release": "boolean-circuits",
+      "subdir": "releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits",
+      "commit": "e280dd082185484d2fa33d2aa0ed3eef141523d2",
+      "target": "Tweaked Khazad / Anubis involutive 8-bit S-box (Barreto, Rijmen; NESSIE) (8 in → 8)",
+      "ours": "190 gates · 30 AND · GD 38 (AD 11) / 192 gates · 36 AND · GD 26 (AD 6)",
+      "points": [
+        "190 g · 30 AND · GD 38 · AD 11 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/khazad_anubis_sbox_min_and_a30_ad11_g190_gd38.slp",
+        "192 g · 36 AND · GD 26 · AD 6 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/khazad_anubis_sbox_min_ad_a36_ad6_g192_gd26.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "P. Barreto, V. Rijmen, tweaked Khazad and Anubis specifications: S-box built from 4-bit mini-boxes P and Q, no counted netlist. K. Stoffelen, FSE 2016 (ePrint 2016/198): 4-bit S-box multiplicative complexity, single 4-bit boxes only. No published AND count or AND-depth found for the 8-bit S-box. Context only",
+          "source": "https://eprint.iacr.org/2016/198",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "Six 4-bit mini-boxes at 5 AND each (or 6 AND at AND-depth 2)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 23 gate lists in releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits at commit e280dd0 (= tag v1.33.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 23. Zenodo DOI 10.5281/zenodo.25198845 checked through the Zenodo API (VerifyHash, version 1.33.0, 2026-12-14, same title, supplement to the boolean-circuits v1.33.0 GitHub release). The bundled verifier was not run and no optimality claim was checked. Function, 0 mismatches: tables read from libtomcrypt anubis.c (tweaked T4) and khazad.c (T0), which agree: all 256 inputs"
+      },
+      "doi": "10.5281/zenodo.25198845"
+    },
+    {
+      "id": "khazad64-full",
+      "kind": "circuit",
+      "family": "streebog-belt-khazad-anubis-skipjack-idea",
+      "release": "boolean-circuits",
+      "subdir": "releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits",
+      "commit": "e280dd082185484d2fa33d2aa0ed3eef141523d2",
+      "target": "Khazad-64 block cipher, tweaked NESSIE version, 8 rounds, key schedule in circuit (64-bit plaintext + 128-bit key; 192 in → 64)",
+      "ours": "36,096 gates · 4,080 AND · GD 454 (AD 99) / 36,347 gates · 4,896 AND · GD 294 (AD 54)",
+      "points": [
+        "36,096 g · 4,080 AND · GD 454 · AD 99 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/khazad64_enc_min_and_a4080_ad99_g36096_gd454.slp",
+        "36,347 g · 4,896 AND · GD 294 · AD 54 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/khazad64_enc_min_ad_a4896_ad54_g36347_gd294.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "P. Barreto, V. Rijmen, 'The KHAZAD Legacy-Level Block Cipher' (NESSIE): specification and test vectors, no Boolean circuit. No published gate-level circuit with AND count and AND-depth found for this target in usnistgov/Circuits, the Bristol Fashion MPC circuits or jeckside/crypto-circuit-records, as reported by the release (PRIOR_ART_PROOF.json); our own searches found none either. Context only",
+          "source": "https://github.com/libtom/libtomcrypt/blob/develop/src/ciphers/khazad.c",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Khazad 64×64 MDS matrix on its own: Xiang, Zeng, Lin, Bao, Zhang, ToSC 2020(2), 366 XOR (in usnistgov/Circuits), and jeckside/crypto-circuit-records, 340 XOR; a component, not claimed by the release. Context only",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 23 gate lists in releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits at commit e280dd0 (= tag v1.33.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 23. Zenodo DOI 10.5281/zenodo.25198845 checked through the Zenodo API (VerifyHash, version 1.33.0, 2026-12-14, same title, supplement to the boolean-circuits v1.33.0 GitHub release). The bundled verifier was not run and no optimality claim was checked. Function, 0 mismatches: libtomcrypt (develop, with LTC_ANUBIS_TWEAK) compiled and run, after its own self-tests for Khazad, Anubis, Skipjack and IDEA passed; not written from scratch: 4,096 inputs per circuit, including the NESSIE vector 49A4CE32AC190E3F, all-zero/all-one corners and random"
+      },
+      "doi": "10.5281/zenodo.25198845"
+    },
+    {
+      "id": "anubis128-full",
+      "kind": "circuit",
+      "family": "streebog-belt-khazad-anubis-skipjack-idea",
+      "release": "boolean-circuits",
+      "subdir": "releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits",
+      "commit": "e280dd082185484d2fa33d2aa0ed3eef141523d2",
+      "target": "Anubis-128 block cipher, tweaked NESSIE version, 12 rounds, key schedule in circuit (128-bit plaintext + 128-bit key; 256 in → 128)",
+      "ours": "99,011 gates · 12,000 AND · GD 604 (AD 143) / 100,064 gates · 14,400 AND · GD 400 (AD 78)",
+      "points": [
+        "99,011 g · 12,000 AND · GD 604 · AD 143 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/anubis128_enc_min_and_a12000_ad143_g99011_gd604.slp",
+        "100,064 g · 14,400 AND · GD 400 · AD 78 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/anubis128_enc_min_ad_a14400_ad78_g100064_gd400.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "P. Barreto, V. Rijmen, 'The ANUBIS Block Cipher' (NESSIE, tweaked): specification and test vectors, no Boolean circuit. No published gate-level circuit with AND count and AND-depth found for this target in usnistgov/Circuits, the Bristol Fashion MPC circuits or jeckside/crypto-circuit-records, as reported by the release (PRIOR_ART_PROOF.json); our own searches found none either. Context only",
+          "source": "https://github.com/libtom/libtomcrypt/blob/develop/src/ciphers/anubis.c",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Anubis 32×32 MDS matrix on its own: Xiang et al., ToSC 2020(2), 98 XOR, and our earlier 91 XOR (anubis-clefia-m0, doi:10.5281/zenodo.25088654); the full-cipher circuits use a 114-XOR depth-4 form instead. Component, context only",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 23 gate lists in releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits at commit e280dd0 (= tag v1.33.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 23. Zenodo DOI 10.5281/zenodo.25198845 checked through the Zenodo API (VerifyHash, version 1.33.0, 2026-12-14, same title, supplement to the boolean-circuits v1.33.0 GitHub release). The bundled verifier was not run and no optimality claim was checked. Function, 0 mismatches: libtomcrypt (develop, with LTC_ANUBIS_TWEAK) compiled and run, after its own self-tests for Khazad, Anubis, Skipjack and IDEA passed; not written from scratch: 4,096 inputs per circuit, including the tweaked-Anubis vectors B835BDC3… and E6141EAF…, corners and random"
+      },
+      "doi": "10.5281/zenodo.25198845"
+    },
+    {
+      "id": "skipjack-f-table",
+      "kind": "circuit",
+      "family": "streebog-belt-khazad-anubis-skipjack-idea",
+      "release": "boolean-circuits",
+      "subdir": "releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits",
+      "commit": "e280dd082185484d2fa33d2aa0ed3eef141523d2",
+      "target": "Skipjack 8-bit F table (NSA, 1998) (8 in → 8)",
+      "ours": "791 gates · 82 AND · GD 13 (AD 4) / 697 gates · 142 AND · GD 12 (AD 3)",
+      "points": [
+        "791 g · 82 AND · GD 13 · AD 4 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/skipjack_sbox_f_min_and_a82_ad4_g791_gd13.slp",
+        "697 g · 142 AND · GD 12 · AD 3 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/skipjack_sbox_f_min_ad_a142_ad3_g697_gd12.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "NSA/NIST, 'SKIPJACK and KEA Algorithm Specifications', version 2.0 (1998): F given as a table, no Boolean circuit. No published AND count or AND-depth found for this table (searched usnistgov/Circuits, sboxgates, ePrint 2023/1721). Context only",
+          "source": "https://github.com/libtom/libtomcrypt/blob/develop/src/ciphers/skipjack.c",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "Generic 2 + 6 and 4 + 4 decompositions of an 8-bit table, not specific to F",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 23 gate lists in releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits at commit e280dd0 (= tag v1.33.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 23. Zenodo DOI 10.5281/zenodo.25198845 checked through the Zenodo API (VerifyHash, version 1.33.0, 2026-12-14, same title, supplement to the boolean-circuits v1.33.0 GitHub release). The bundled verifier was not run and no optimality claim was checked. Function, 0 mismatches: F table read from libtomcrypt skipjack.c: all 256 inputs"
+      },
+      "doi": "10.5281/zenodo.25198845"
+    },
+    {
+      "id": "skipjack64-full",
+      "kind": "circuit",
+      "family": "streebog-belt-khazad-anubis-skipjack-idea",
+      "release": "boolean-circuits",
+      "subdir": "releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits",
+      "commit": "e280dd082185484d2fa33d2aa0ed3eef141523d2",
+      "target": "Skipjack block cipher (NSA), 32 rounds, key in circuit (64-bit plaintext + 80-bit key; 144 in → 64)",
+      "ours": "109,910 gates · 10,496 AND · GD 1,399 (AD 320) / 98,108 gates · 18,176 AND · GD 1,271 (AD 240)",
+      "points": [
+        "109,910 g · 10,496 AND · GD 1,399 · AD 320 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/skipjack64_enc_min_and_a10496_ad320_g109910_gd1399.slp",
+        "98,108 g · 18,176 AND · GD 1,271 · AD 240 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/skipjack64_enc_min_ad_a18176_ad240_g98108_gd1271.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "NSA/NIST, 'SKIPJACK and KEA Algorithm Specifications', version 2.0 (1998): specification and test vector, no Boolean circuit. No published gate-level circuit with AND count and AND-depth found for this target in usnistgov/Circuits, the Bristol Fashion MPC circuits or jeckside/crypto-circuit-records, as reported by the release (PRIOR_ART_PROOF.json); our own searches found none either. Context only",
+          "source": "https://github.com/libtom/libtomcrypt/blob/develop/src/ciphers/skipjack.c",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "128 F-table instances; the key schedule needs no AND",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 23 gate lists in releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits at commit e280dd0 (= tag v1.33.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 23. Zenodo DOI 10.5281/zenodo.25198845 checked through the Zenodo API (VerifyHash, version 1.33.0, 2026-12-14, same title, supplement to the boolean-circuits v1.33.0 GitHub release). The bundled verifier was not run and no optimality claim was checked. Function, 0 mismatches: libtomcrypt (develop, with LTC_ANUBIS_TWEAK) compiled and run, after its own self-tests for Khazad, Anubis, Skipjack and IDEA passed; not written from scratch: 4,096 inputs per circuit, including the specification vector 33221100ddccbbaa / 00998877665544332211 → 2587CAE27A12D300, corners and random"
+      },
+      "doi": "10.5281/zenodo.25198845"
+    },
+    {
+      "id": "idea-mulmod65537",
+      "kind": "circuit",
+      "family": "streebog-belt-khazad-anubis-skipjack-idea",
+      "release": "boolean-circuits",
+      "subdir": "releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits",
+      "commit": "e280dd082185484d2fa33d2aa0ed3eef141523d2",
+      "target": "IDEA multiplication modulo 2^16 + 1, with 0 standing for 2^16 (32 in → 16)",
+      "ours": "2,397 gates · 578 AND · GD 150 (AD 48) / 3,406 gates · 889 AND · GD 71 (AD 24)",
+      "points": [
+        "2,397 g · 578 AND · GD 150 · AD 48 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/idea_mulmod65537_min_and_a578_ad48_g2397_gd150.slp",
+        "3,406 g · 889 AND · GD 71 · AD 24 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/idea_mulmod65537_min_ad_a889_ad24_g3406_gd71.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Hardware modulo 2^n + 1 multipliers for IDEA (e.g. ACM GLSVLSI 2013, doi:10.1145/2483028.2483106) report unit-gate area and delay, not AND counts or AND-depth, so they are not comparable. No published AND count found. Context only",
+          "source": "https://dl.acm.org/doi/10.1145/2483028.2483106",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 23 gate lists in releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits at commit e280dd0 (= tag v1.33.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 23. Zenodo DOI 10.5281/zenodo.25198845 checked through the Zenodo API (VerifyHash, version 1.33.0, 2026-12-14, same title, supplement to the boolean-circuits v1.33.0 GitHub release). The bundled verifier was not run and no optimality claim was checked. Function, 0 mismatches: reference from the definition (operands 0 → 2^16, product mod 65537, 2^16 → 0): every a with b in {0, 1, 2, 3, 255, 256, 32767, 32768, 32769, 65534, 65535} plus 65,536 random pairs, 786,432 pairs per circuit"
+      },
+      "doi": "10.5281/zenodo.25198845"
+    },
+    {
+      "id": "idea128-full",
+      "kind": "circuit",
+      "family": "streebog-belt-khazad-anubis-skipjack-idea",
+      "release": "boolean-circuits",
+      "subdir": "releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits",
+      "commit": "e280dd082185484d2fa33d2aa0ed3eef141523d2",
+      "target": "IDEA block cipher (Lai, Massey), 8.5 rounds, key schedule in circuit (64-bit plaintext + 128-bit key; 192 in → 64)",
+      "ours": "78,749 gates · 20,162 AND · GD 3,218 (AD 840) / 113,616 gates · 32,542 AND · GD 1,805 (AD 636)",
+      "points": [
+        "78,749 g · 20,162 AND · GD 3,218 · AD 840 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/idea128_enc_min_and_a20162_ad840_g78749_gd3218.slp",
+        "113,616 g · 32,542 AND · GD 1,805 · AD 636 · file releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/circuits/idea128_enc_min_ad_a32542_ad636_g113616_gd1805.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "X. Lai, J. L. Massey, 'A Proposal for a New Block Encryption Standard', EUROCRYPT 1990: specification, no Boolean circuit. No published gate-level circuit with AND count and AND-depth found for this target in usnistgov/Circuits, the Bristol Fashion MPC circuits or jeckside/crypto-circuit-records, as reported by the release (PRIOR_ART_PROOF.json); our own searches found none either. Context only",
+          "source": "https://github.com/libtom/libtomcrypt/blob/develop/src/ciphers/idea.c",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "34 mod-2^16 + 1 multipliers; the key schedule needs no AND",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 23 gate lists in releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits at commit e280dd0 (= tag v1.33.0): every gate list and circuits/index.json matched SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 23. Zenodo DOI 10.5281/zenodo.25198845 checked through the Zenodo API (VerifyHash, version 1.33.0, 2026-12-14, same title, supplement to the boolean-circuits v1.33.0 GitHub release). The bundled verifier was not run and no optimality claim was checked. Function, 0 mismatches: libtomcrypt (develop, with LTC_ANUBIS_TWEAK) compiled and run, after its own self-tests for Khazad, Anubis, Skipjack and IDEA passed; not written from scratch: 4,096 inputs per circuit, including the vector B1F5F7F87901370F (key 80 00 … 00), corners and random"
+      },
+      "doi": "10.5281/zenodo.25198845"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
