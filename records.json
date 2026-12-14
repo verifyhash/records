@@ -1476,6 +1476,19 @@
       "page": null
     },
     {
+      "id": "masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "title": "Pyjamask, PIPO, SPEEDY, WARP, Orthros and Deoxys-BC circuits for masking and low latency (0 NOT)",
+      "kind": "circuit",
+      "intro": "23 {AND, XOR, XNOR} circuits with no NOT gates and no dead gates: 9 full keyed ciphers / PRFs (Pyjamask-96/128, PIPO-64/128 and 64/256, SPEEDY-6-192, WARP-128, Orthros-128, Deoxys-BC-256/384) and 7 standalone S-boxes. No published gate-level circuit was found for any of the full ciphers. The PIPO S-box reaches AND-depth 4 at 11 AND and the SPEEDY S-box AND-depth 3; the Pyjamask, WARP and Orthros S-boxes tie published points and are not counted. The Deoxys-BC circuits are assembled from Milad Nasr's NIST AES S-box circuits.",
+      "release": "boolean-circuits",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in one batch of at most 258 vectors, on all 23 gate lists in releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys at commit 0b143da (= tag v1.27.0): all 30 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, 0 NOT, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 23. Function: the 7 S-boxes on all 2^n inputs against tables taken from the designers' code (Pyjamask S3/S4 from the bitsliced pyjamask.c, PIPO S8 from PIPO_reference_bitslice.c, SPEEDY and WARP tables from the designers' C code, Orthros from the designers' VHDL); the 16 full ciphers on 258 vectors each (all-zero, all-one and 256 random plaintext/key pairs) against the designers' reference code compiled from their public repositories (Pyjamask-96/128 pyjamask.c; PIPO-64/128 and PIPO-64/256 PIPO_reference_bitslice.c, which reproduces the published PIPO-64/128 test vector 6B6B2981AD5D0327; SPEEDY.c with Rounds set to 6; WARP_reference_code.c), a Python model of Orthros-128 transcribed from the designers' VHDL (subhadeep-banik/orthros) and a from-scratch Deoxys-BC-256/384 model following the oasisprotocol/deoxysii tweakey schedule (H, LFSR2, LFSR3, RCON); 0 mismatches for all 23, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194584 checked (VerifyHash, 2026-12-14, version 1.27.0, same title, linked to the boolean-circuits v1.27.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194584",
+      "page": null
+    },
+    {
       "id": "sbox",
       "title": "S-box circuits",
       "kind": "circuit",
@@ -50784,6 +50797,533 @@
         "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 53 gate lists in releases/213-pqc-hqc-snova-fips203-204-masked-circuits at commit 9d1fd90 (= tag v1.26.0): all 60 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 53. Function, against reference models written from scratch (LSB-first, I/O order from each file header): GF(2^8)/0x11D multiplication on all 65,536 pairs and inversion (0 → 0) on all 256 inputs; HQC threshold comparators [x ≥ 17669], [x ≥ 35851], [x ≥ 57637] on all 2^15 / 2^16 inputs; RM(1, 7) |x| on every 9- and 10-bit two's-complement input except −256 / −512 (outside the FHT range); the find_peaks node on all 65,536 (|a|, |b|) pairs with random sign and index bits (B taken iff |b| > |a|); GF(16)/0x13 inverse-plus-nonzero on all 16 inputs; the AND-depth-1 SNOVA M_l(GF(16)) products (l = 2..5) and M_4(GF(16)) squaring on every input of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random matrices, row-major; ML-KEM Compress_10/11 on all 3,329 inputs in [0, 3328] and Decompress_4/5/10/11 on all inputs (omitted output bits checked to be identically 0); (x − r) mod 3329 on all 64 boundary pairs plus 32,768 random pairs; ML-DSA-44 Decompose (including the r − r0 = q − 1 corner) and UseHint for γ2 = 95232 and 261888 on all 2·γ2-block boundaries plus 32,768 / 16,384 random r (both hint values); MakeHint (PQClean make_hint(a0, a1)) on boundary a0 values for every a1 plus 36,864 random pairs with a0 in [−(q − 1)/2, (q − 1)/2]; 0 mismatches for all 53, and flipping the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25193973 checked (VerifyHash, 2026-12-14, version 1.26.0, same title, linked to the boolean-circuits v1.26.0 GitHub release). The bundled verifier was not run"
       },
       "doi": "10.5281/zenodo.25193973"
+    },
+    {
+      "id": "mll239-pyjamask-s3",
+      "kind": "circuit",
+      "family": "masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "release": "boolean-circuits",
+      "subdir": "releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "commit": "0b143da9c2fe22d9f63a470597cd43600f06d55b",
+      "target": "Pyjamask-96 3-bit S-box S3, 0 NOT (3 in → 3)",
+      "ours": "8 gates · 3 AND · GD 3",
+      "points": [
+        "8 g · 3 AND · GD 3 · AD 1 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/pyjamask96_sbox_min_and_ad1_g8_a3_gd3_ad1.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Bolzer, Duval and Minier, 'A New Tool to Find Lightweight (AND, XOR) Implementations of Quadratic Vectorial Boolean Functions up to Dimension 9', IACR ePrint 2025/1505: AND-depth-1, minimum-AND implementations of quadratic functions, credited by the release for Pyjamask S3 at AND-depth 1 (we could read only the abstract)",
+          "source": "https://eprint.iacr.org/2025/1505",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Pyjamask reference code (pyjamask.c, sub_bytes_96): 3 AND at AND-depth 3 as written; S3 is quadratic, so 3 AND at AND-depth 1 follows from its ANF. Context only",
+          "source": "https://github.com/pyjamask-cipher/pyjamask-reference-implementation",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "ties the AND-depth-1, 3-AND point the release credits to Bolzer, Duval and Minier (ePrint 2025/1505); no lead is claimed, so it is not counted",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in one batch of at most 258 vectors, on all 23 gate lists in releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys at commit 0b143da (= tag v1.27.0): all 30 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, 0 NOT, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 23. Function: the 7 S-boxes on all 2^n inputs against tables taken from the designers' code (Pyjamask S3/S4 from the bitsliced pyjamask.c, PIPO S8 from PIPO_reference_bitslice.c, SPEEDY and WARP tables from the designers' C code, Orthros from the designers' VHDL); the 16 full ciphers on 258 vectors each (all-zero, all-one and 256 random plaintext/key pairs) against the designers' reference code compiled from their public repositories (Pyjamask-96/128 pyjamask.c; PIPO-64/128 and PIPO-64/256 PIPO_reference_bitslice.c, which reproduces the published PIPO-64/128 test vector 6B6B2981AD5D0327; SPEEDY.c with Rounds set to 6; WARP_reference_code.c), a Python model of Orthros-128 transcribed from the designers' VHDL (subhadeep-banik/orthros) and a from-scratch Deoxys-BC-256/384 model following the oasisprotocol/deoxysii tweakey schedule (H, LFSR2, LFSR3, RCON); 0 mismatches for all 23, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194584 checked (VerifyHash, 2026-12-14, version 1.27.0, same title, linked to the boolean-circuits v1.27.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194584"
+    },
+    {
+      "id": "mll239-pyjamask-s4",
+      "kind": "circuit",
+      "family": "masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "release": "boolean-circuits",
+      "subdir": "releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "commit": "0b143da9c2fe22d9f63a470597cd43600f06d55b",
+      "target": "Pyjamask-128 4-bit S-box S4, 0 NOT (4 in → 4)",
+      "ours": "11 gates · 4 AND · GD 6",
+      "points": [
+        "11 g · 4 AND · GD 6 · AD 2 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/pyjamask128_sbox_min_gate_ad2_g11_a4_gd6_ad2.slp",
+        "12 g · 4 AND · GD 5 · AD 2 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/pyjamask128_sbox_min_gd_ad2_g12_a4_gd5_ad2.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Pyjamask reference code (pyjamask.c, sub_bytes_128): already 4 AND at AND-depth 2 as written (our recount), the same AND count and AND-depth",
+          "source": "https://github.com/pyjamask-cipher/pyjamask-reference-implementation",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Bilgin, De Meyer, Duval, Levi and Standaert, 'Low AND Depth and Efficient Inverses', ToSC 2020(1); Zajac and Jokay (Cryptography and Communications, 2014): multiplicative complexity and AND-depth classifications of 4-bit S-boxes; the release claims only to match them",
+          "source": "https://doi.org/10.46586/tosc.v2020.i1.144-184",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "same 4 AND and AND-depth 2 as the designers' bitsliced S4; the release claims only to match the known 4-bit classifications, so it is not counted",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in one batch of at most 258 vectors, on all 23 gate lists in releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys at commit 0b143da (= tag v1.27.0): all 30 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, 0 NOT, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 23. Function: the 7 S-boxes on all 2^n inputs against tables taken from the designers' code (Pyjamask S3/S4 from the bitsliced pyjamask.c, PIPO S8 from PIPO_reference_bitslice.c, SPEEDY and WARP tables from the designers' C code, Orthros from the designers' VHDL); the 16 full ciphers on 258 vectors each (all-zero, all-one and 256 random plaintext/key pairs) against the designers' reference code compiled from their public repositories (Pyjamask-96/128 pyjamask.c; PIPO-64/128 and PIPO-64/256 PIPO_reference_bitslice.c, which reproduces the published PIPO-64/128 test vector 6B6B2981AD5D0327; SPEEDY.c with Rounds set to 6; WARP_reference_code.c), a Python model of Orthros-128 transcribed from the designers' VHDL (subhadeep-banik/orthros) and a from-scratch Deoxys-BC-256/384 model following the oasisprotocol/deoxysii tweakey schedule (H, LFSR2, LFSR3, RCON); 0 mismatches for all 23, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194584 checked (VerifyHash, 2026-12-14, version 1.27.0, same title, linked to the boolean-circuits v1.27.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194584"
+    },
+    {
+      "id": "mll239-pipo-sbox",
+      "kind": "circuit",
+      "family": "masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "release": "boolean-circuits",
+      "subdir": "releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "commit": "0b143da9c2fe22d9f63a470597cd43600f06d55b",
+      "target": "PIPO 8-bit S-box at 11 AND, 0 NOT (8 in → 8)",
+      "ours": "42 gates · 11 AND · GD 13",
+      "points": [
+        "42 g · 11 AND · GD 13 · AD 4 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/pipo_sbox_min_and_ad4_g42_a11_gd13_ad4.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "PIPO designers (Kim et al., ICISC 2020; PIPO_reference_bitslice.c): bitsliced S-box with 11 nonlinear {AND, OR} operations plus NOTs; our recount of its nonlinear depth as written is 5 (the release README states 6). Code, not a gate list. Context only",
+          "source": "https://github.com/PIPO-Blockcipher/PIPO-Blockcipher",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No published PIPO S-box circuit with 11 AND at AND-depth 4 found (ePrint, ToSC/TCHES and web searches; usnistgov/Circuits has none)",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "11 AND at AND-depth 4. Measured against the designers' code the AND-depth gain is 5 → 4 by our recount, not 6 → 4 as the release README says. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in one batch of at most 258 vectors, on all 23 gate lists in releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys at commit 0b143da (= tag v1.27.0): all 30 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, 0 NOT, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 23. Function: the 7 S-boxes on all 2^n inputs against tables taken from the designers' code (Pyjamask S3/S4 from the bitsliced pyjamask.c, PIPO S8 from PIPO_reference_bitslice.c, SPEEDY and WARP tables from the designers' C code, Orthros from the designers' VHDL); the 16 full ciphers on 258 vectors each (all-zero, all-one and 256 random plaintext/key pairs) against the designers' reference code compiled from their public repositories (Pyjamask-96/128 pyjamask.c; PIPO-64/128 and PIPO-64/256 PIPO_reference_bitslice.c, which reproduces the published PIPO-64/128 test vector 6B6B2981AD5D0327; SPEEDY.c with Rounds set to 6; WARP_reference_code.c), a Python model of Orthros-128 transcribed from the designers' VHDL (subhadeep-banik/orthros) and a from-scratch Deoxys-BC-256/384 model following the oasisprotocol/deoxysii tweakey schedule (H, LFSR2, LFSR3, RCON); 0 mismatches for all 23, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194584 checked (VerifyHash, 2026-12-14, version 1.27.0, same title, linked to the boolean-circuits v1.27.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194584"
+    },
+    {
+      "id": "mll239-speedy-sbox",
+      "kind": "circuit",
+      "family": "masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "release": "boolean-circuits",
+      "subdir": "releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "commit": "0b143da9c2fe22d9f63a470597cd43600f06d55b",
+      "target": "SPEEDY 6-bit S-box, AND-depth 3, 0 NOT (6 in → 6)",
+      "ours": "62 gates · 22 AND · GD 8",
+      "points": [
+        "62 g · 22 AND · GD 8 · AD 3 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/speedy_sbox_ad3_g62_a22_gd8_ad3.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "SPEEDY designers (Leander, Moos, Moradi and Rasoolzadeh, TCHES 2021(4)): S-box as two-level NAND logic for latency plus a C lookup table; no {AND, XOR} gate list with AND count. Context only",
+          "source": "https://tches.iacr.org/index.php/TCHES/article/download/9074/8661",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "AND-depth 3 meets the lower bound ⌈log2 5⌉ = 3 for the algebraic degree 5 of the S-box; no AND-count optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in one batch of at most 258 vectors, on all 23 gate lists in releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys at commit 0b143da (= tag v1.27.0): all 30 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, 0 NOT, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 23. Function: the 7 S-boxes on all 2^n inputs against tables taken from the designers' code (Pyjamask S3/S4 from the bitsliced pyjamask.c, PIPO S8 from PIPO_reference_bitslice.c, SPEEDY and WARP tables from the designers' C code, Orthros from the designers' VHDL); the 16 full ciphers on 258 vectors each (all-zero, all-one and 256 random plaintext/key pairs) against the designers' reference code compiled from their public repositories (Pyjamask-96/128 pyjamask.c; PIPO-64/128 and PIPO-64/256 PIPO_reference_bitslice.c, which reproduces the published PIPO-64/128 test vector 6B6B2981AD5D0327; SPEEDY.c with Rounds set to 6; WARP_reference_code.c), a Python model of Orthros-128 transcribed from the designers' VHDL (subhadeep-banik/orthros) and a from-scratch Deoxys-BC-256/384 model following the oasisprotocol/deoxysii tweakey schedule (H, LFSR2, LFSR3, RCON); 0 mismatches for all 23, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194584 checked (VerifyHash, 2026-12-14, version 1.27.0, same title, linked to the boolean-circuits v1.27.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194584"
+    },
+    {
+      "id": "mll239-warp-sbox",
+      "kind": "circuit",
+      "family": "masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "release": "boolean-circuits",
+      "subdir": "releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "commit": "0b143da9c2fe22d9f63a470597cd43600f06d55b",
+      "target": "WARP 4-bit S-box (Midori Sb0), 0 NOT (4 in → 4)",
+      "ours": "15 gates · 4 AND · GD 5",
+      "points": [
+        "15 g · 4 AND · GD 5 · AD 2 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/warp_sbox_min_and_ad2_g15_a4_gd5_ad2.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Pohle, Abidin and Preneel, IEEE TIFS 2024 (arXiv 2405.20713), Fig. 7b: 4-AND Midori Sb0 circuit (AND-depth 4 as built); 4 AND is the multiplicative complexity of Sb0",
+          "source": "https://arxiv.org/abs/2405.20713",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Bilgin et al., ToSC 2020(1): 4-bit S-box AND-count/AND-depth frontier, which the release credits for the 4-AND, AND-depth-2 point (we could not read the paper)",
+          "source": "https://doi.org/10.46586/tosc.v2020.i1.144-184",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "same S-box and 4-AND, AND-depth-2 point as VerifyHash's earlier Midori Sb0 circuit (midori64-full), which the release credits to the known 4-bit classifications; not counted",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in one batch of at most 258 vectors, on all 23 gate lists in releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys at commit 0b143da (= tag v1.27.0): all 30 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, 0 NOT, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 23. Function: the 7 S-boxes on all 2^n inputs against tables taken from the designers' code (Pyjamask S3/S4 from the bitsliced pyjamask.c, PIPO S8 from PIPO_reference_bitslice.c, SPEEDY and WARP tables from the designers' C code, Orthros from the designers' VHDL); the 16 full ciphers on 258 vectors each (all-zero, all-one and 256 random plaintext/key pairs) against the designers' reference code compiled from their public repositories (Pyjamask-96/128 pyjamask.c; PIPO-64/128 and PIPO-64/256 PIPO_reference_bitslice.c, which reproduces the published PIPO-64/128 test vector 6B6B2981AD5D0327; SPEEDY.c with Rounds set to 6; WARP_reference_code.c), a Python model of Orthros-128 transcribed from the designers' VHDL (subhadeep-banik/orthros) and a from-scratch Deoxys-BC-256/384 model following the oasisprotocol/deoxysii tweakey schedule (H, LFSR2, LFSR3, RCON); 0 mismatches for all 23, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194584 checked (VerifyHash, 2026-12-14, version 1.27.0, same title, linked to the boolean-circuits v1.27.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194584"
+    },
+    {
+      "id": "mll239-orthros-sbox",
+      "kind": "circuit",
+      "family": "masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "release": "boolean-circuits",
+      "subdir": "releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "commit": "0b143da9c2fe22d9f63a470597cd43600f06d55b",
+      "target": "Orthros 4-bit S-box, 0 NOT (4 in → 4)",
+      "ours": "20 gates · 5 AND · GD 5",
+      "points": [
+        "20 g · 5 AND · GD 5 · AD 2 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/orthros_sbox_min_and_ad2_g20_a5_gd5_ad2.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Bilgin et al., ToSC 2020(1), and Zajac and Jokay (2014): multiplicative complexity and AND-depth of all 4-bit bijective S-box classes; the release claims only to match them (MC 5, AND-depth 2) and gives its own MC ≥ 5 argument",
+          "source": "https://doi.org/10.46586/tosc.v2020.i1.144-184",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Orthros designers (Banik et al., ToSC 2021(1)): S-box as a lookup table in the public VHDL; no gate list. Context only",
+          "source": "https://github.com/subhadeep-banik/orthros",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "meets the classified optimum (5 AND, AND-depth 2) but claims no lead over the published classifications, so it is not counted",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in one batch of at most 258 vectors, on all 23 gate lists in releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys at commit 0b143da (= tag v1.27.0): all 30 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, 0 NOT, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 23. Function: the 7 S-boxes on all 2^n inputs against tables taken from the designers' code (Pyjamask S3/S4 from the bitsliced pyjamask.c, PIPO S8 from PIPO_reference_bitslice.c, SPEEDY and WARP tables from the designers' C code, Orthros from the designers' VHDL); the 16 full ciphers on 258 vectors each (all-zero, all-one and 256 random plaintext/key pairs) against the designers' reference code compiled from their public repositories (Pyjamask-96/128 pyjamask.c; PIPO-64/128 and PIPO-64/256 PIPO_reference_bitslice.c, which reproduces the published PIPO-64/128 test vector 6B6B2981AD5D0327; SPEEDY.c with Rounds set to 6; WARP_reference_code.c), a Python model of Orthros-128 transcribed from the designers' VHDL (subhadeep-banik/orthros) and a from-scratch Deoxys-BC-256/384 model following the oasisprotocol/deoxysii tweakey schedule (H, LFSR2, LFSR3, RCON); 0 mismatches for all 23, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194584 checked (VerifyHash, 2026-12-14, version 1.27.0, same title, linked to the boolean-circuits v1.27.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194584"
+    },
+    {
+      "id": "mll239-pyjamask96-enc",
+      "kind": "circuit",
+      "family": "masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "release": "boolean-circuits",
+      "subdir": "releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "commit": "0b143da9c2fe22d9f63a470597cd43600f06d55b",
+      "target": "Pyjamask-96 encryption, 14 rounds, key schedule in circuit, 0 NOT (96-bit plaintext + 128-bit key → 96)",
+      "ours": "17,578 gates · 1,344 AND · GD 113",
+      "points": [
+        "17,578 g · 1,344 AND · GD 113 · AD 14 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/pyjamask96_enc_min_and_ad14_g17578_a1344_gd113_ad14.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published gate-level circuit for Pyjamask-96 found: usnistgov/Circuits data/slp, Bristol Fashion MPC-Circuits and Mandal's UNB NIST-LWC collection (SKINNY-128-384 cores only) have none, Pohle, Abidin and Preneel (IEEE TIFS 2024, arXiv 2405.20713) cover none of these ciphers, and ePrint/ToSC/TCHES searches found no netlist",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Pyjamask reference code (pyjamask.c): 14 × 32 S3 × 3 AND = 1,344 AND at AND-depth 42 as written; code, not a gate list; the circuit matches it on 258/258 vectors. Context only",
+          "source": "https://github.com/pyjamask-cipher/pyjamask-reference-implementation",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "same 1,344 AND as the designers' bitsliced code, at AND-depth 14 instead of 42 (quadratic S3). No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in one batch of at most 258 vectors, on all 23 gate lists in releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys at commit 0b143da (= tag v1.27.0): all 30 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, 0 NOT, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 23. Function: the 7 S-boxes on all 2^n inputs against tables taken from the designers' code (Pyjamask S3/S4 from the bitsliced pyjamask.c, PIPO S8 from PIPO_reference_bitslice.c, SPEEDY and WARP tables from the designers' C code, Orthros from the designers' VHDL); the 16 full ciphers on 258 vectors each (all-zero, all-one and 256 random plaintext/key pairs) against the designers' reference code compiled from their public repositories (Pyjamask-96/128 pyjamask.c; PIPO-64/128 and PIPO-64/256 PIPO_reference_bitslice.c, which reproduces the published PIPO-64/128 test vector 6B6B2981AD5D0327; SPEEDY.c with Rounds set to 6; WARP_reference_code.c), a Python model of Orthros-128 transcribed from the designers' VHDL (subhadeep-banik/orthros) and a from-scratch Deoxys-BC-256/384 model following the oasisprotocol/deoxysii tweakey schedule (H, LFSR2, LFSR3, RCON); 0 mismatches for all 23, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194584 checked (VerifyHash, 2026-12-14, version 1.27.0, same title, linked to the boolean-circuits v1.27.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194584"
+    },
+    {
+      "id": "mll239-pyjamask128-enc",
+      "kind": "circuit",
+      "family": "masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "release": "boolean-circuits",
+      "subdir": "releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "commit": "0b143da9c2fe22d9f63a470597cd43600f06d55b",
+      "target": "Pyjamask-128 encryption, 14 rounds, key schedule in circuit, 0 NOT (128-bit plaintext + 128-bit key → 128)",
+      "ours": "21,450 gates · 1,792 AND · GD 169",
+      "points": [
+        "21,450 g · 1,792 AND · GD 169 · AD 28 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/pyjamask128_enc_min_gate_g21450_a1792_gd169_ad28.slp",
+        "22,024 g · 1,792 AND · GD 141 · AD 28 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/pyjamask128_enc_min_gd_g22024_a1792_gd141_ad28.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published gate-level circuit for Pyjamask-128 found: usnistgov/Circuits data/slp, Bristol Fashion MPC-Circuits and Mandal's UNB NIST-LWC collection (SKINNY-128-384 cores only) have none, Pohle, Abidin and Preneel (IEEE TIFS 2024, arXiv 2405.20713) cover none of these ciphers, and ePrint/ToSC/TCHES searches found no netlist",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Pyjamask reference code (pyjamask.c): 14 × 32 S4 × 4 AND = 1,792 AND at AND-depth 28 as written (our recount); code, not a gate list. Context only",
+          "source": "https://github.com/pyjamask-cipher/pyjamask-reference-implementation",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "same AND count and AND-depth as the designers' bitsliced code; the gain is a published gate list with gate-depth trade-offs. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in one batch of at most 258 vectors, on all 23 gate lists in releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys at commit 0b143da (= tag v1.27.0): all 30 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, 0 NOT, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 23. Function: the 7 S-boxes on all 2^n inputs against tables taken from the designers' code (Pyjamask S3/S4 from the bitsliced pyjamask.c, PIPO S8 from PIPO_reference_bitslice.c, SPEEDY and WARP tables from the designers' C code, Orthros from the designers' VHDL); the 16 full ciphers on 258 vectors each (all-zero, all-one and 256 random plaintext/key pairs) against the designers' reference code compiled from their public repositories (Pyjamask-96/128 pyjamask.c; PIPO-64/128 and PIPO-64/256 PIPO_reference_bitslice.c, which reproduces the published PIPO-64/128 test vector 6B6B2981AD5D0327; SPEEDY.c with Rounds set to 6; WARP_reference_code.c), a Python model of Orthros-128 transcribed from the designers' VHDL (subhadeep-banik/orthros) and a from-scratch Deoxys-BC-256/384 model following the oasisprotocol/deoxysii tweakey schedule (H, LFSR2, LFSR3, RCON); 0 mismatches for all 23, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194584 checked (VerifyHash, 2026-12-14, version 1.27.0, same title, linked to the boolean-circuits v1.27.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194584"
+    },
+    {
+      "id": "mll239-pipo64-128-enc",
+      "kind": "circuit",
+      "family": "masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "release": "boolean-circuits",
+      "subdir": "releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "commit": "0b143da9c2fe22d9f63a470597cd43600f06d55b",
+      "target": "PIPO-64/128 encryption, 13 rounds, key schedule in circuit, 0 NOT (64-bit plaintext + 128-bit key → 64)",
+      "ours": "5,264 gates · 1,144 AND · GD 171",
+      "points": [
+        "5,264 g · 1,144 AND · GD 171 · AD 52 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/pipo64_128_enc_min_and_ad52_g5264_a1144_gd171_ad52.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published gate-level circuit for PIPO-64/128 found: usnistgov/Circuits data/slp, Bristol Fashion MPC-Circuits and Mandal's UNB NIST-LWC collection (SKINNY-128-384 cores only) have none, Pohle, Abidin and Preneel (IEEE TIFS 2024, arXiv 2405.20713) cover none of these ciphers, and ePrint/ToSC/TCHES searches found no netlist",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "PIPO reference code (PIPO_reference_bitslice.c): 13 × 8 S-boxes × 11 nonlinear ops = 1,144 at nonlinear depth 65 by our recount (the release README states 78); code, not a gate list. Context only",
+          "source": "https://github.com/PIPO-Blockcipher/PIPO-Blockcipher",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "1,144 AND at AND-depth 52 (13 × 4). No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in one batch of at most 258 vectors, on all 23 gate lists in releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys at commit 0b143da (= tag v1.27.0): all 30 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, 0 NOT, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 23. Function: the 7 S-boxes on all 2^n inputs against tables taken from the designers' code (Pyjamask S3/S4 from the bitsliced pyjamask.c, PIPO S8 from PIPO_reference_bitslice.c, SPEEDY and WARP tables from the designers' C code, Orthros from the designers' VHDL); the 16 full ciphers on 258 vectors each (all-zero, all-one and 256 random plaintext/key pairs) against the designers' reference code compiled from their public repositories (Pyjamask-96/128 pyjamask.c; PIPO-64/128 and PIPO-64/256 PIPO_reference_bitslice.c, which reproduces the published PIPO-64/128 test vector 6B6B2981AD5D0327; SPEEDY.c with Rounds set to 6; WARP_reference_code.c), a Python model of Orthros-128 transcribed from the designers' VHDL (subhadeep-banik/orthros) and a from-scratch Deoxys-BC-256/384 model following the oasisprotocol/deoxysii tweakey schedule (H, LFSR2, LFSR3, RCON); 0 mismatches for all 23, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194584 checked (VerifyHash, 2026-12-14, version 1.27.0, same title, linked to the boolean-circuits v1.27.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194584"
+    },
+    {
+      "id": "mll239-pipo64-256-enc",
+      "kind": "circuit",
+      "family": "masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "release": "boolean-circuits",
+      "subdir": "releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "commit": "0b143da9c2fe22d9f63a470597cd43600f06d55b",
+      "target": "PIPO-64/256 encryption, 17 rounds, key schedule in circuit, 0 NOT (64-bit plaintext + 256-bit key → 64)",
+      "ours": "6,864 gates · 1,496 AND · GD 223",
+      "points": [
+        "6,864 g · 1,496 AND · GD 223 · AD 68 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/pipo64_256_enc_min_and_ad68_g6864_a1496_gd223_ad68.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published gate-level circuit for PIPO-64/256 found: usnistgov/Circuits data/slp, Bristol Fashion MPC-Circuits and Mandal's UNB NIST-LWC collection (SKINNY-128-384 cores only) have none, Pohle, Abidin and Preneel (IEEE TIFS 2024, arXiv 2405.20713) cover none of these ciphers, and ePrint/ToSC/TCHES searches found no netlist",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "PIPO reference code (PIPO_reference_bitslice.c): 17 × 8 S-boxes × 11 nonlinear ops = 1,496 at nonlinear depth 85 by our recount (the release README states 102); code, not a gate list. Context only",
+          "source": "https://github.com/PIPO-Blockcipher/PIPO-Blockcipher",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "1,496 AND at AND-depth 68 (17 × 4). No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in one batch of at most 258 vectors, on all 23 gate lists in releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys at commit 0b143da (= tag v1.27.0): all 30 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, 0 NOT, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 23. Function: the 7 S-boxes on all 2^n inputs against tables taken from the designers' code (Pyjamask S3/S4 from the bitsliced pyjamask.c, PIPO S8 from PIPO_reference_bitslice.c, SPEEDY and WARP tables from the designers' C code, Orthros from the designers' VHDL); the 16 full ciphers on 258 vectors each (all-zero, all-one and 256 random plaintext/key pairs) against the designers' reference code compiled from their public repositories (Pyjamask-96/128 pyjamask.c; PIPO-64/128 and PIPO-64/256 PIPO_reference_bitslice.c, which reproduces the published PIPO-64/128 test vector 6B6B2981AD5D0327; SPEEDY.c with Rounds set to 6; WARP_reference_code.c), a Python model of Orthros-128 transcribed from the designers' VHDL (subhadeep-banik/orthros) and a from-scratch Deoxys-BC-256/384 model following the oasisprotocol/deoxysii tweakey schedule (H, LFSR2, LFSR3, RCON); 0 mismatches for all 23, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194584 checked (VerifyHash, 2026-12-14, version 1.27.0, same title, linked to the boolean-circuits v1.27.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194584"
+    },
+    {
+      "id": "mll239-speedy6-192-enc",
+      "kind": "circuit",
+      "family": "masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "release": "boolean-circuits",
+      "subdir": "releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "commit": "0b143da9c2fe22d9f63a470597cd43600f06d55b",
+      "target": "SPEEDY-6-192 encryption, 6 rounds, key schedule in circuit, 0 NOT (192-bit plaintext + 192-bit key → 192)",
+      "ours": "29,472 gates · 8,448 AND · GD 118",
+      "points": [
+        "29,472 g · 8,448 AND · GD 118 · AD 36 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/speedy_6_192_enc_ad36_g29472_a8448_gd118_ad36.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published gate-level circuit for SPEEDY-6-192 found: usnistgov/Circuits data/slp, Bristol Fashion MPC-Circuits and Mandal's UNB NIST-LWC collection (SKINNY-128-384 cores only) have none, Pohle, Abidin and Preneel (IEEE TIFS 2024, arXiv 2405.20713) cover none of these ciphers, and ePrint/ToSC/TCHES searches found no netlist",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "SPEEDY designers (TCHES 2021(4)): NanGate netlists for latency (NAND-based cell libraries) and reference C code (Rounds = 7 by default); no {AND, XOR} gate list with AND count. Context only",
+          "source": "https://github.com/Chair-for-Security-Engineering/SPEEDY",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "6 rounds (the designers' SPEEDY.c defaults to 7); checked against SPEEDY.c with Rounds = 6. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in one batch of at most 258 vectors, on all 23 gate lists in releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys at commit 0b143da (= tag v1.27.0): all 30 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, 0 NOT, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 23. Function: the 7 S-boxes on all 2^n inputs against tables taken from the designers' code (Pyjamask S3/S4 from the bitsliced pyjamask.c, PIPO S8 from PIPO_reference_bitslice.c, SPEEDY and WARP tables from the designers' C code, Orthros from the designers' VHDL); the 16 full ciphers on 258 vectors each (all-zero, all-one and 256 random plaintext/key pairs) against the designers' reference code compiled from their public repositories (Pyjamask-96/128 pyjamask.c; PIPO-64/128 and PIPO-64/256 PIPO_reference_bitslice.c, which reproduces the published PIPO-64/128 test vector 6B6B2981AD5D0327; SPEEDY.c with Rounds set to 6; WARP_reference_code.c), a Python model of Orthros-128 transcribed from the designers' VHDL (subhadeep-banik/orthros) and a from-scratch Deoxys-BC-256/384 model following the oasisprotocol/deoxysii tweakey schedule (H, LFSR2, LFSR3, RCON); 0 mismatches for all 23, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194584 checked (VerifyHash, 2026-12-14, version 1.27.0, same title, linked to the boolean-circuits v1.27.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194584"
+    },
+    {
+      "id": "mll239-warp128-enc",
+      "kind": "circuit",
+      "family": "masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "release": "boolean-circuits",
+      "subdir": "releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "commit": "0b143da9c2fe22d9f63a470597cd43600f06d55b",
+      "target": "WARP-128 encryption, 41 rounds, key schedule in circuit, 0 NOT (128-bit plaintext + 128-bit key → 128)",
+      "ours": "15,088 gates · 2,624 AND · GD 246",
+      "points": [
+        "15,088 g · 2,624 AND · GD 246 · AD 82 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/warp128_enc_min_and_ad82_g15088_a2624_gd246_ad82.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published gate-level circuit for WARP-128 found: usnistgov/Circuits data/slp, Bristol Fashion MPC-Circuits and Mandal's UNB NIST-LWC collection (SKINNY-128-384 cores only) have none, Pohle, Abidin and Preneel (IEEE TIFS 2024, arXiv 2405.20713) cover none of these ciphers, and ePrint/ToSC/TCHES searches found no netlist",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "WARP designers (Banik et al., SAC 2020): reference and SIMD software, no gate list. 2,624 = 41 rounds × 16 S-boxes × 4 AND, and 4 AND is the multiplicative complexity of Sb0, so no circuit with this S-box layer can use fewer AND. Context only",
+          "source": "https://github.com/WARP-Block-Cipher/Software",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "AND count at the S-box multiplicative-complexity floor; AND-depth 82 (41 × 2). No gate-count optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in one batch of at most 258 vectors, on all 23 gate lists in releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys at commit 0b143da (= tag v1.27.0): all 30 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, 0 NOT, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 23. Function: the 7 S-boxes on all 2^n inputs against tables taken from the designers' code (Pyjamask S3/S4 from the bitsliced pyjamask.c, PIPO S8 from PIPO_reference_bitslice.c, SPEEDY and WARP tables from the designers' C code, Orthros from the designers' VHDL); the 16 full ciphers on 258 vectors each (all-zero, all-one and 256 random plaintext/key pairs) against the designers' reference code compiled from their public repositories (Pyjamask-96/128 pyjamask.c; PIPO-64/128 and PIPO-64/256 PIPO_reference_bitslice.c, which reproduces the published PIPO-64/128 test vector 6B6B2981AD5D0327; SPEEDY.c with Rounds set to 6; WARP_reference_code.c), a Python model of Orthros-128 transcribed from the designers' VHDL (subhadeep-banik/orthros) and a from-scratch Deoxys-BC-256/384 model following the oasisprotocol/deoxysii tweakey schedule (H, LFSR2, LFSR3, RCON); 0 mismatches for all 23, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194584 checked (VerifyHash, 2026-12-14, version 1.27.0, same title, linked to the boolean-circuits v1.27.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194584"
+    },
+    {
+      "id": "mll239-orthros128-prf",
+      "kind": "circuit",
+      "family": "masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "release": "boolean-circuits",
+      "subdir": "releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "commit": "0b143da9c2fe22d9f63a470597cd43600f06d55b",
+      "target": "Orthros-128 PRF, 2 × 12 rounds, key schedule in circuit, 0 NOT (128-bit input + 128-bit key → 128)",
+      "ours": "23,040 gates · 3,840 AND · GD 96",
+      "points": [
+        "23,040 g · 3,840 AND · GD 96 · AD 24 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/orthros128_prf_min_and_ad24_g23040_a3840_gd96_ad24.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published gate-level circuit for Orthros-128 found: usnistgov/Circuits data/slp, Bristol Fashion MPC-Circuits and Mandal's UNB NIST-LWC collection (SKINNY-128-384 cores only) have none, Pohle, Abidin and Preneel (IEEE TIFS 2024, arXiv 2405.20713) cover none of these ciphers, and ePrint/ToSC/TCHES searches found no netlist",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Orthros designers (Banik et al., ToSC 2021(1)): VHDL only, no gate list. 3,840 = 2 × 12 × 32 S-boxes × 5 AND at the S-box's multiplicative complexity 5. Context only",
+          "source": "https://github.com/subhadeep-banik/orthros",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "AND count at the S-box multiplicative-complexity floor; AND-depth 24. Checked against a model transcribed from the designers' VHDL (no designer test vector is published in that repository). No gate-count optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in one batch of at most 258 vectors, on all 23 gate lists in releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys at commit 0b143da (= tag v1.27.0): all 30 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, 0 NOT, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 23. Function: the 7 S-boxes on all 2^n inputs against tables taken from the designers' code (Pyjamask S3/S4 from the bitsliced pyjamask.c, PIPO S8 from PIPO_reference_bitslice.c, SPEEDY and WARP tables from the designers' C code, Orthros from the designers' VHDL); the 16 full ciphers on 258 vectors each (all-zero, all-one and 256 random plaintext/key pairs) against the designers' reference code compiled from their public repositories (Pyjamask-96/128 pyjamask.c; PIPO-64/128 and PIPO-64/256 PIPO_reference_bitslice.c, which reproduces the published PIPO-64/128 test vector 6B6B2981AD5D0327; SPEEDY.c with Rounds set to 6; WARP_reference_code.c), a Python model of Orthros-128 transcribed from the designers' VHDL (subhadeep-banik/orthros) and a from-scratch Deoxys-BC-256/384 model following the oasisprotocol/deoxysii tweakey schedule (H, LFSR2, LFSR3, RCON); 0 mismatches for all 23, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194584 checked (VerifyHash, 2026-12-14, version 1.27.0, same title, linked to the boolean-circuits v1.27.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194584"
+    },
+    {
+      "id": "mll239-deoxys-bc-256-enc",
+      "kind": "circuit",
+      "family": "masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "release": "boolean-circuits",
+      "subdir": "releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "commit": "0b143da9c2fe22d9f63a470597cd43600f06d55b",
+      "target": "Deoxys-BC-256 encryption, 14 rounds, tweakey schedule in circuit, 0 NOT (128-bit plaintext + TK1 + TK2 → 128)",
+      "ours": "38,336 gates · 6,272 AND · GD 506",
+      "points": [
+        "38,336 g · 6,272 AND · GD 506 · AD 56 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/deoxys_bc_256_enc_min_and_g38336_a6272_gd506_ad56.slp",
+        "41,080 g · 6,272 AND · GD 282 · AD 56 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/deoxys_bc_256_enc_min_and_shallow_g41080_a6272_gd282_ad56.slp",
+        "32,064 g · 7,168 AND · GD 520 · AD 98 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/deoxys_bc_256_enc_min_gate_g32064_a7168_gd520_ad98.slp",
+        "44,664 g · 7,840 AND · GD 268 · AD 42 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/deoxys_bc_256_enc_min_ad_g44664_a7840_gd268_ad42.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published gate-level circuit for Deoxys-BC-256 found: usnistgov/Circuits data/slp, Bristol Fashion MPC-Circuits and Mandal's UNB NIST-LWC collection (SKINNY-128-384 cores only) have none, Pohle, Abidin and Preneel (IEEE TIFS 2024, arXiv 2405.20713) cover none of these ciphers, and ePrint/ToSC/TCHES searches found no netlist",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Built from Milad Nasr's AES S-box circuits in the NIST Circuit Complexity Project (28 AND at AND-depth 4, 32 AND at AND-depth 7, 35 AND at AND-depth 3) and the NIST 88-XOR / 97-XOR AES MixColumns circuits; 224 S-boxes × 28 = 6,272 AND. The S-box records stay with Nasr; this record is for the full cipher only",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes/aes-sbox",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "full-cipher assembly of published NIST AES S-box and MixColumns circuits with an AND-free tweakey schedule; no S-box improvement is claimed. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in one batch of at most 258 vectors, on all 23 gate lists in releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys at commit 0b143da (= tag v1.27.0): all 30 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, 0 NOT, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 23. Function: the 7 S-boxes on all 2^n inputs against tables taken from the designers' code (Pyjamask S3/S4 from the bitsliced pyjamask.c, PIPO S8 from PIPO_reference_bitslice.c, SPEEDY and WARP tables from the designers' C code, Orthros from the designers' VHDL); the 16 full ciphers on 258 vectors each (all-zero, all-one and 256 random plaintext/key pairs) against the designers' reference code compiled from their public repositories (Pyjamask-96/128 pyjamask.c; PIPO-64/128 and PIPO-64/256 PIPO_reference_bitslice.c, which reproduces the published PIPO-64/128 test vector 6B6B2981AD5D0327; SPEEDY.c with Rounds set to 6; WARP_reference_code.c), a Python model of Orthros-128 transcribed from the designers' VHDL (subhadeep-banik/orthros) and a from-scratch Deoxys-BC-256/384 model following the oasisprotocol/deoxysii tweakey schedule (H, LFSR2, LFSR3, RCON); 0 mismatches for all 23, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194584 checked (VerifyHash, 2026-12-14, version 1.27.0, same title, linked to the boolean-circuits v1.27.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194584"
+    },
+    {
+      "id": "mll239-deoxys-bc-384-enc",
+      "kind": "circuit",
+      "family": "masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "release": "boolean-circuits",
+      "subdir": "releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys",
+      "commit": "0b143da9c2fe22d9f63a470597cd43600f06d55b",
+      "target": "Deoxys-BC-384 encryption, 16 rounds, tweakey schedule in circuit, 0 NOT (128-bit plaintext + TK1 + TK2 + TK3 → 128)",
+      "ours": "46,208 gates · 7,168 AND · GD 578",
+      "points": [
+        "46,208 g · 7,168 AND · GD 578 · AD 64 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/deoxys_bc_384_enc_min_and_g46208_a7168_gd578_ad64.slp",
+        "49,344 g · 7,168 AND · GD 322 · AD 64 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/deoxys_bc_384_enc_min_and_shallow_g49344_a7168_gd322_ad64.slp",
+        "39,040 g · 8,192 AND · GD 594 · AD 112 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/deoxys_bc_384_enc_min_gate_g39040_a8192_gd594_ad112.slp",
+        "53,440 g · 8,960 AND · GD 306 · AD 48 · file releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys/circuits/deoxys_bc_384_enc_min_ad_g53440_a8960_gd306_ad48.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published gate-level circuit for Deoxys-BC-384 found: usnistgov/Circuits data/slp, Bristol Fashion MPC-Circuits and Mandal's UNB NIST-LWC collection (SKINNY-128-384 cores only) have none, Pohle, Abidin and Preneel (IEEE TIFS 2024, arXiv 2405.20713) cover none of these ciphers, and ePrint/ToSC/TCHES searches found no netlist",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Built from Milad Nasr's AES S-box circuits in the NIST Circuit Complexity Project (28 AND at AND-depth 4, 32 AND at AND-depth 7, 35 AND at AND-depth 3) and the NIST 88-XOR / 97-XOR AES MixColumns circuits; 256 S-boxes × 28 = 7,168 AND. The S-box records stay with Nasr; this record is for the full cipher only",
+          "source": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes/aes-sbox",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "full-cipher assembly of published NIST AES S-box and MixColumns circuits with an AND-free tweakey schedule; no S-box improvement is claimed. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in one batch of at most 258 vectors, on all 23 gate lists in releases/239-masking-low-latency-pyjamask-pipo-speedy-warp-orthros-deoxys at commit 0b143da (= tag v1.27.0): all 30 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, 0 NOT, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 23. Function: the 7 S-boxes on all 2^n inputs against tables taken from the designers' code (Pyjamask S3/S4 from the bitsliced pyjamask.c, PIPO S8 from PIPO_reference_bitslice.c, SPEEDY and WARP tables from the designers' C code, Orthros from the designers' VHDL); the 16 full ciphers on 258 vectors each (all-zero, all-one and 256 random plaintext/key pairs) against the designers' reference code compiled from their public repositories (Pyjamask-96/128 pyjamask.c; PIPO-64/128 and PIPO-64/256 PIPO_reference_bitslice.c, which reproduces the published PIPO-64/128 test vector 6B6B2981AD5D0327; SPEEDY.c with Rounds set to 6; WARP_reference_code.c), a Python model of Orthros-128 transcribed from the designers' VHDL (subhadeep-banik/orthros) and a from-scratch Deoxys-BC-256/384 model following the oasisprotocol/deoxysii tweakey schedule (H, LFSR2, LFSR3, RCON); 0 mismatches for all 23, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194584 checked (VerifyHash, 2026-12-14, version 1.27.0, same title, linked to the boolean-circuits v1.27.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25194584"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
