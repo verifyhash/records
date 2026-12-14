@@ -1295,7 +1295,7 @@
       "id": "lightweight-bc",
       "title": "Lightweight block-cipher circuits (Midori)",
       "kind": "circuit",
-      "intro": "Full-cipher Boolean circuits for lightweight block ciphers, compared on AND gates (the cost driver in garbled circuits, MPC and FHE). Targets we audited where a published circuit is the best known and VerifyHash has published none.",
+      "intro": "Full-cipher Boolean circuits for lightweight block ciphers, compared on AND gates (the cost driver in garbled circuits, MPC and FHE). Targets we audited where a published circuit is the best known; where VerifyHash has published a circuit that only ties it, the record stays with the first publication.",
       "release": null,
       "doi": null,
       "page": null
@@ -37281,11 +37281,15 @@
       "id": "midori64-full",
       "kind": "circuit",
       "family": "lightweight-bc",
-      "release": null,
-      "commit": null,
-      "target": "Midori64 encryption, full cipher (16 S-box layers × 16 Sb0 S-boxes), AND gates in the data path over {AND, XOR, NOT}",
-      "ours": null,
-      "points": [],
+      "release": "boolean-circuits",
+      "subdir": "releases/215-mpc-fhe-prince-midori-mantis-craft-circuits",
+      "commit": "47287fc9c1c5bacd918acf1d222235e2e4af0c17",
+      "target": "Midori64 encryption, full cipher (16 S-box layers × 16 Sb0 S-boxes), AND gates in the data path",
+      "ours": "6176 gates · 1024 AND · GD 144",
+      "points": [
+        "6176 g · 1024 AND · GD 144 · AD 32 · file releases/215-mpc-fhe-prince-midori-mantis-craft-circuits/circuits/midori64_a1024_ad32.slp",
+        "6432 g · 1024 AND · GD 128 · AD 32 · file releases/215-mpc-fhe-prince-midori-mantis-craft-circuits/circuits/midori64_a1024_ad32_lowgd.slp"
+      ],
       "compared_with": [
         {
           "text": "E. Pohle, A. Abidin and B. Preneel, 'Fast Evaluation of S-boxes with Garbled Circuits', IEEE TIFS 2024 (doi:10.1109/TIFS.2024.3402145; arXiv 2405.20713), Table V: Midori64 data path 1024 AND (256 Sb0 S-boxes × 4 AND, key schedule linear); Fig. 7b gives the 4-AND Sb0 circuit (also used for MANTIS and CRAFT). Gate total and depth not reported; the Fig. 7b S-box has AND-depth 4, so the full cipher as built has AND-depth 64",
@@ -37294,12 +37298,12 @@
           "checked": "2026-12-14"
         }
       ],
-      "standing": "others-only",
+      "standing": "other-public",
       "holder": "Erik Pohle, Aysajan Abidin and Bart Preneel (KU Leuven COSIC)",
-      "note": "VerifyHash has not published a Midori64 circuit. The 1,024-AND count is 16 layers × 16 S-boxes × 4 AND, and 4 AND is the multiplicative complexity of Sb0 (its 4-AND circuit first published in this paper), so any later circuit with the same S-box layer ties it on AND count at best. The paper's MANTIS (896 AND) and CRAFT (1920 AND, 30 S-box layers) rows use different round counts from MANTIS-7 and full CRAFT and are not recorded here.",
+      "note": "tie at 1024 AND: the VerifyHash release (v1.16.0) matches the AND count Pohle, Abidin and Preneel published in 2024 but does not beat it, so the record stays with the first publication. 1024 = 16 layers × 16 S-boxes × 4 AND, and 4 AND is the multiplicative complexity of Sb0, so no circuit with this S-box layer can go lower. The VerifyHash circuits have AND-depth 32 against 64 for the paper's Fig. 7b S-box as built, using an AND-depth-2, 4-AND Sb0; the release README credits that S-box frontier to Bilgin et al. (ToSC 2020(1)), which we could not read. The paper's MANTIS (896 AND) and CRAFT (1920 AND, 30 S-box layers) rows use different round counts from MANTIS-7 and full CRAFT and are not recorded here.",
       "verified": {
         "date": "2026-12-14",
-        "how": "read Table V, Fig. 7b and Appendix A/B from the LaTeX source of arXiv 2405.20713 (v1, 2024-05-31): Midori64 data path 1024 AND, 256 4-bit S-boxes; the Fig. 7b formula (4 AND, x0 = least significant bit) evaluated on all 16 inputs matches the Midori Sb0 table [c,a,d,3,e,b,f,7,8,9,1,5,0,2,4,6]; the same formula appears in the public MP-SPDZ code (Programs/Source/mantis.py, Mantis.sbox) at KULeuven-COSIC/gc-fast-sbox-eval commit 2298c82; 16 SubCell layers in Midori64 per the specification (Banik et al., ASIACRYPT 2015) give 16 × 16 × 4 = 1024"
+        "how": "read Table V, Fig. 7b and Appendix A/B from the LaTeX source of arXiv 2405.20713 (v1, 2024-05-31): Midori64 data path 1024 AND, 256 4-bit S-boxes; the Fig. 7b formula (4 AND, x0 = least significant bit) evaluated on all 16 inputs matches the Midori Sb0 table [c,a,d,3,e,b,f,7,8,9,1,5,0,2,4,6]; the same formula appears in the public MP-SPDZ code (Programs/Source/mantis.py, Mantis.sbox) at KULeuven-COSIC/gc-fast-sbox-eval commit 2298c82; 16 SubCell layers in Midori64 per the specification (Banik et al., ASIACRYPT 2015) give 16 × 16 × 4 = 1024. VerifyHash circuits: independent evaluator run one circuit at a time on releases/215-mpc-fhe-prince-midori-mantis-craft-circuits/circuits/midori64_a1024_ad32.slp and midori64_a1024_ad32_lowgd.slp at commit 47287fc (= tag v1.16.0), SHA-256 of both matched SHA256SUMS; 6176 gates (1024 AND, 4284 XOR, 868 XNOR) GD 144 AD 32 and 6432 gates (1024 AND, 4796 XOR, 612 XNOR) GD 128 AD 32, 0 NOT, 0 dead gates, no unused inputs, recomputed and matched to circuits/index.json; both give the Midori64 specification test vectors (P = 0, K = 0 → 3c9cceda2bbd449a; P = 42c20fd3b586879e, K = 687ded3b3c85b3f35b1009863e2a8cbf → 66bcdc6270d901cd); the 14-gate Sb0 circuit midori_sb0_a4_ad2_g14_gd6.slp (4 AND, AND-depth 2) matches the Sb0 table on all 16 inputs. Zenodo DOI 10.5281/zenodo.25176349 checked (VerifyHash, 2026-12-14, version 1.16.0, linked to the boolean-circuits v1.16.0 GitHub release)"
       },
       "better": {
         "name": "Erik Pohle, Aysajan Abidin and Bart Preneel",
@@ -37310,7 +37314,7 @@
         "verified": "2026-12-14",
         "how": "AND count read from Table V of the arXiv LaTeX source; Fig. 7b S-box checked exhaustively (16/16 inputs) against Midori Sb0; same 4-AND formula found in the public code at commit 2298c82 (Mantis.sbox, Midori Sb0 table)"
       },
-      "doi": null
+      "doi": "10.5281/zenodo.25176349"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
