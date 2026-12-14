@@ -1175,6 +1175,15 @@
       "page": null
     },
     {
+      "id": "cross",
+      "title": "CROSS v2.2 arithmetic and restriction-lift exponentiation circuits (NIST PQC additional signatures, round 2)",
+      "kind": "circuit",
+      "intro": "17 circuits over {AND, XOR, XNOR} (no NOT, no OR, no dead gates) for the secret-dependent arithmetic of the CROSS signature scheme, v2.2, in both parameter families, R-SDP (p = 127, z = 7, g = 2) and R-SDP(G) (p = 509, z = 127, g = 16): the restriction-lift exponentiations x ↦ 16^(x mod 127) mod 509 (53 AND at AND-depth 12 down to 67 AND at AND-depth 3) and e ↦ 2^(e mod 7) mod 127, the subgroup action (a, e) ↦ a·2^e mod 127, addition modulo 7, 127 and 509, and multiplication modulo 127 and 509, each at one to four (AND, AND-depth) points. Every circuit was checked on every valid input (operands below the modulus), up to all 509² = 259,081 pairs. No published gate-level circuit, gate list or exact AND count was found for any of these functions, so all are listed as first published. The release compares its adders with a generic three-adder SecAddModp construction (Bronchain and Cassiers, TCHES 2022) that it instantiates itself as 3k − 2 AND at AND-depth 2k − 1 (7, 19 and 25 AND for the moduli 7, 127 and 509); that count is the release's own derivation, not a figure we found published, so it is shown as context only. The minimum-AND adders modulo 7 and 127 use 2k − 1 AND, the same count as the textbook end-around-carry adder for 2^k − 1. No optimality is claimed. All integers unsigned, bits LSB-first. Gates · AND gates · gate depth · AND-depth.",
+      "release": "boolean-circuits",
+      "doi": "10.5281/zenodo.25173242",
+      "page": null
+    },
+    {
       "id": "sbox",
       "title": "S-box circuits",
       "kind": "circuit",
@@ -32134,6 +32143,247 @@
         "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 11 gate lists in releases/200-kuznyechik-streebog-low-and-circuits at commit ca733b4 (= tag v1.10.0), one circuit at a time: the 11 gate lists, circuits/index.json, README.md and PRIOR_ART_PROOF.json matched their SHA-256 in releases/200-kuznyechik-streebog-low-and-circuits/SHA256SUMS; gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT/OR and zero dead gates recomputed and matched to circuits/index.json and the file-name tags. Function checked against a reference written from scratch from RFC 7801 (π table parsed from the RFC text; key schedule and the RFC 7801 section 5.4 to 5.6 test vectors reproduced by the reference): all 256 inputs for the 5 forward and 2 inverse S-box circuits; for each of the 4 Kuznyechik-128 circuits the RFC test vector, 2,048 random (block, ten independent round keys) vectors and the all-zero and all-one inputs; 0 mismatches. Prior art recounted by us by expanding the macros of PiCoordFuncSSE.2.1.h in ASSol82/Kuznechik-bitslice: 37 AND + 23 OR + 104 XOR + 5 NOT = 169 operations (its gate depth and AND-depth were not computed, and that file was not evaluated against the S-box table). mathnet.ru abstract of Puente, Leal, de la Cruz Jiménez read (176 operations, against 227 before); the papers themselves were not read. Zenodo DOI 10.5281/zenodo.25172914 checked (VerifyHash, 2026-12-14, version 1.10.0, same title, linked to the boolean-circuits v1.10.0 release). The bundled verifier was not run"
       },
       "doi": "10.5281/zenodo.25172914"
+    },
+    {
+      "id": "cross-exp509",
+      "kind": "circuit",
+      "family": "cross",
+      "release": "boolean-circuits",
+      "subdir": "releases/202-cross-pqc-masked-arithmetic-circuits",
+      "commit": "32d156db67c1bdd423bfc695d14f4f1a35ed43e4",
+      "target": "CROSS R-SDP(G) restriction-lift exponentiation x ↦ 16^(x mod 127) mod 509 (7 → 9 bits)",
+      "ours": "246 gates · 53 AND · GD 26",
+      "points": [
+        "246 g · 53 AND · GD 26 · AD 12 · file releases/202-cross-pqc-masked-arithmetic-circuits/circuits/cross_exp509_min_and_g246_a53_gd26_ad12.slp",
+        "260 g · 63 AND · GD 22 · AD 7 · file releases/202-cross-pqc-masked-arithmetic-circuits/circuits/cross_exp509_d7_g260_a63_gd22_ad7.slp",
+        "396 g · 67 AND · GD 13 · AD 3 · file releases/202-cross-pqc-masked-arithmetic-circuits/circuits/cross_exp509_d3_g396_a67_gd13_ad3.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Closest prior work: K. K. Mengwi, P. Mondal, A. E. Tchahou Tchendjeu, E. Fouotsa, S. Kundu, Masked CROSS: Masking the CROSS Digital Signature Scheme at Arbitrary Order, ePrint 2026/2278: masks the restriction-lift exponentiation by table lookup, share-serial conversion and ISW multiplications (O(d³) in the number of shares for gadgets G3/G7); no Boolean circuit or AND count in the abstract. No published gate-level circuit for this function found. Context only.",
+          "source": "https://eprint.iacr.org/2026/2278",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "One XNOR gate (output bit 0, since 16^0 = 1). x = 127 is accepted and maps to 1, like x = 0",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 17 gate lists in releases/202-cross-pqc-masked-arithmetic-circuits at commit 32d156d (= tag v1.11.0), one circuit at a time: all 24 files listed in releases/202-cross-pqc-masked-arithmetic-circuits/SHA256SUMS (the 17 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT/OR, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked exhaustively against a reference written from the arithmetic definitions (Python integer arithmetic, bits LSB-first): 16^(x mod 127) mod 509 on all 128 inputs (3 circuits), 2^(e mod 7) mod 127 on all 8 inputs, a·2^e mod 127 on all 1,016 inputs (a < 127, e < 8), (a + b) mod 7 on all 49 pairs (2 circuits), (a + b) mod 127 and a·b mod 127 on all 16,129 pairs (4 and 2 circuits), (a + b) mod 509 and a·b mod 509 on all 259,081 pairs (2 and 2 circuits); 0 mismatches. Inputs outside the valid range (an operand at or above the modulus) were not checked and are not claimed by the release. Prior art: the ePrint abstract pages of Mengwi, Mondal, Tchahou Tchendjeu, Fouotsa and Kundu (2026/2278; restriction-lift exponentiation masked by table lookup, share-serial conversion and ISW multiplications, O(d^3) for G3/G7, no Boolean circuit in the abstract) and of Rosenbaum (2026/3158; addition modulo 2^n only) were read on 2026-12-14; the papers themselves and Bronchain and Cassiers (TCHES 2022(4), ePrint 2022/158) were not read by us (PDF fetch refused), so the release's 3k − 2 AND / AND-depth 2k − 1 figure for a generic SecAddModp adder and its 120-AND monomial-basis figure for the 7-bit exponentiation were not recounted and are treated as context, not as published records. The release's own PRIOR_ART_PROOF.json likewise reports that those PDFs were not read. The algebraic-degree lower bounds on AND-depth stated in the release README were not re-derived by us. Zenodo DOI 10.5281/zenodo.25173242 checked (VerifyHash, 2026-12-14, version 1.11.0, same title, linked to the boolean-circuits v1.11.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25173242"
+    },
+    {
+      "id": "cross-exp127",
+      "kind": "circuit",
+      "family": "cross",
+      "release": "boolean-circuits",
+      "subdir": "releases/202-cross-pqc-masked-arithmetic-circuits",
+      "commit": "32d156db67c1bdd423bfc695d14f4f1a35ed43e4",
+      "target": "CROSS R-SDP restriction-lift exponentiation e ↦ 2^(e mod 7) mod 127 (3 → 7 bits)",
+      "ours": "16 gates · 4 AND · GD 4",
+      "points": [
+        "16 g · 4 AND · GD 4 · AD 2 · file releases/202-cross-pqc-masked-arithmetic-circuits/circuits/cross_exp127_d2_g16_a4_gd4_ad2.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Closest prior work: K. K. Mengwi, P. Mondal, A. E. Tchahou Tchendjeu, E. Fouotsa, S. Kundu, Masked CROSS: Masking the CROSS Digital Signature Scheme at Arbitrary Order, ePrint 2026/2278: masks the restriction-lift exponentiation by table lookup, share-serial conversion and ISW multiplications (O(d³) in the number of shares for gadgets G3/G7); no Boolean circuit or AND count in the abstract. No published gate-level circuit for this function found. Context only.",
+          "source": "https://eprint.iacr.org/2026/2278",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "One XNOR gate (output bit 0). e = 7 is accepted and maps to 1, like e = 0. The cited paper treats the R-SDP(G) variant; it is the closest work found",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 17 gate lists in releases/202-cross-pqc-masked-arithmetic-circuits at commit 32d156d (= tag v1.11.0), one circuit at a time: all 24 files listed in releases/202-cross-pqc-masked-arithmetic-circuits/SHA256SUMS (the 17 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT/OR, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked exhaustively against a reference written from the arithmetic definitions (Python integer arithmetic, bits LSB-first): 16^(x mod 127) mod 509 on all 128 inputs (3 circuits), 2^(e mod 7) mod 127 on all 8 inputs, a·2^e mod 127 on all 1,016 inputs (a < 127, e < 8), (a + b) mod 7 on all 49 pairs (2 circuits), (a + b) mod 127 and a·b mod 127 on all 16,129 pairs (4 and 2 circuits), (a + b) mod 509 and a·b mod 509 on all 259,081 pairs (2 and 2 circuits); 0 mismatches. Inputs outside the valid range (an operand at or above the modulus) were not checked and are not claimed by the release. Prior art: the ePrint abstract pages of Mengwi, Mondal, Tchahou Tchendjeu, Fouotsa and Kundu (2026/2278; restriction-lift exponentiation masked by table lookup, share-serial conversion and ISW multiplications, O(d^3) for G3/G7, no Boolean circuit in the abstract) and of Rosenbaum (2026/3158; addition modulo 2^n only) were read on 2026-12-14; the papers themselves and Bronchain and Cassiers (TCHES 2022(4), ePrint 2022/158) were not read by us (PDF fetch refused), so the release's 3k − 2 AND / AND-depth 2k − 1 figure for a generic SecAddModp adder and its 120-AND monomial-basis figure for the 7-bit exponentiation were not recounted and are treated as context, not as published records. The release's own PRIOR_ART_PROOF.json likewise reports that those PDFs were not read. The algebraic-degree lower bounds on AND-depth stated in the release README were not re-derived by us. Zenodo DOI 10.5281/zenodo.25173242 checked (VerifyHash, 2026-12-14, version 1.11.0, same title, linked to the boolean-circuits v1.11.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25173242"
+    },
+    {
+      "id": "cross-mulexp127",
+      "kind": "circuit",
+      "family": "cross",
+      "release": "boolean-circuits",
+      "subdir": "releases/202-cross-pqc-masked-arithmetic-circuits",
+      "commit": "32d156db67c1bdd423bfc695d14f4f1a35ed43e4",
+      "target": "CROSS R-SDP subgroup action (a, e) ↦ a·2^e mod 127, a < 127, e < 8 (10 → 7 bits)",
+      "ours": "63 gates · 21 AND · GD 9",
+      "points": [
+        "63 g · 21 AND · GD 9 · AD 3 · file releases/202-cross-pqc-masked-arithmetic-circuits/circuits/cross_mulexp127_d3_g63_a21_gd9_ad3.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Closest prior work: K. K. Mengwi, P. Mondal, A. E. Tchahou Tchendjeu, E. Fouotsa, S. Kundu, Masked CROSS: Masking the CROSS Digital Signature Scheme at Arbitrary Order, ePrint 2026/2278: masks the restriction-lift exponentiation by table lookup, share-serial conversion and ISW multiplications (O(d³) in the number of shares for gadgets G3/G7); no Boolean circuit or AND count in the abstract. No published gate-level circuit for this function found. Context only.",
+          "source": "https://eprint.iacr.org/2026/2278",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "Checked for a < 127 only; a = 127 is outside the claimed domain. The cited paper treats the R-SDP(G) variant; it is the closest work found",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 17 gate lists in releases/202-cross-pqc-masked-arithmetic-circuits at commit 32d156d (= tag v1.11.0), one circuit at a time: all 24 files listed in releases/202-cross-pqc-masked-arithmetic-circuits/SHA256SUMS (the 17 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT/OR, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked exhaustively against a reference written from the arithmetic definitions (Python integer arithmetic, bits LSB-first): 16^(x mod 127) mod 509 on all 128 inputs (3 circuits), 2^(e mod 7) mod 127 on all 8 inputs, a·2^e mod 127 on all 1,016 inputs (a < 127, e < 8), (a + b) mod 7 on all 49 pairs (2 circuits), (a + b) mod 127 and a·b mod 127 on all 16,129 pairs (4 and 2 circuits), (a + b) mod 509 and a·b mod 509 on all 259,081 pairs (2 and 2 circuits); 0 mismatches. Inputs outside the valid range (an operand at or above the modulus) were not checked and are not claimed by the release. Prior art: the ePrint abstract pages of Mengwi, Mondal, Tchahou Tchendjeu, Fouotsa and Kundu (2026/2278; restriction-lift exponentiation masked by table lookup, share-serial conversion and ISW multiplications, O(d^3) for G3/G7, no Boolean circuit in the abstract) and of Rosenbaum (2026/3158; addition modulo 2^n only) were read on 2026-12-14; the papers themselves and Bronchain and Cassiers (TCHES 2022(4), ePrint 2022/158) were not read by us (PDF fetch refused), so the release's 3k − 2 AND / AND-depth 2k − 1 figure for a generic SecAddModp adder and its 120-AND monomial-basis figure for the 7-bit exponentiation were not recounted and are treated as context, not as published records. The release's own PRIOR_ART_PROOF.json likewise reports that those PDFs were not read. The algebraic-degree lower bounds on AND-depth stated in the release README were not re-derived by us. Zenodo DOI 10.5281/zenodo.25173242 checked (VerifyHash, 2026-12-14, version 1.11.0, same title, linked to the boolean-circuits v1.11.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25173242"
+    },
+    {
+      "id": "cross-addmod7",
+      "kind": "circuit",
+      "family": "cross",
+      "release": "boolean-circuits",
+      "subdir": "releases/202-cross-pqc-masked-arithmetic-circuits",
+      "commit": "32d156db67c1bdd423bfc695d14f4f1a35ed43e4",
+      "target": "Addition modulo 7, (a + b) mod 7 with a, b < 7 (CROSS R-SDP exponent arithmetic; 6 → 3 bits)",
+      "ours": "20 gates · 5 AND · GD 13",
+      "points": [
+        "20 g · 5 AND · GD 13 · AD 5 · file releases/202-cross-pqc-masked-arithmetic-circuits/circuits/cross_addmod7_min_and_g20_a5_gd13_ad5.slp",
+        "27 g · 12 AND · GD 5 · AD 2 · file releases/202-cross-pqc-masked-arithmetic-circuits/circuits/cross_addmod7_d2_g27_a12_gd5_ad2.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Closest prior work: generic three-adder SecAddModp construction of O. Bronchain and G. Cassiers (TCHES 2022(4), ePrint 2022/158), instantiated by the release itself for k = 3 as 3k − 2 = 7 AND at AND-depth 2k − 1 = 5 over {AND, XOR, NOT}; that figure is the release's derivation, not a published count, and the paper was not read by us. The textbook end-around-carry adder for 2^k − 1 also uses 2k − 1 = 5 AND but returns a non-canonical second zero (2^k − 1) for some inputs. No published gate-level circuit for addition modulo 7 found. Context only.",
+          "source": "https://eprint.iacr.org/2022/158",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "Checked for a, b < 7 only, with canonical output in 0..6. The 5-AND point has the same AND count as the textbook end-around-carry adder; no published gate list found to compare with",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 17 gate lists in releases/202-cross-pqc-masked-arithmetic-circuits at commit 32d156d (= tag v1.11.0), one circuit at a time: all 24 files listed in releases/202-cross-pqc-masked-arithmetic-circuits/SHA256SUMS (the 17 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT/OR, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked exhaustively against a reference written from the arithmetic definitions (Python integer arithmetic, bits LSB-first): 16^(x mod 127) mod 509 on all 128 inputs (3 circuits), 2^(e mod 7) mod 127 on all 8 inputs, a·2^e mod 127 on all 1,016 inputs (a < 127, e < 8), (a + b) mod 7 on all 49 pairs (2 circuits), (a + b) mod 127 and a·b mod 127 on all 16,129 pairs (4 and 2 circuits), (a + b) mod 509 and a·b mod 509 on all 259,081 pairs (2 and 2 circuits); 0 mismatches. Inputs outside the valid range (an operand at or above the modulus) were not checked and are not claimed by the release. Prior art: the ePrint abstract pages of Mengwi, Mondal, Tchahou Tchendjeu, Fouotsa and Kundu (2026/2278; restriction-lift exponentiation masked by table lookup, share-serial conversion and ISW multiplications, O(d^3) for G3/G7, no Boolean circuit in the abstract) and of Rosenbaum (2026/3158; addition modulo 2^n only) were read on 2026-12-14; the papers themselves and Bronchain and Cassiers (TCHES 2022(4), ePrint 2022/158) were not read by us (PDF fetch refused), so the release's 3k − 2 AND / AND-depth 2k − 1 figure for a generic SecAddModp adder and its 120-AND monomial-basis figure for the 7-bit exponentiation were not recounted and are treated as context, not as published records. The release's own PRIOR_ART_PROOF.json likewise reports that those PDFs were not read. The algebraic-degree lower bounds on AND-depth stated in the release README were not re-derived by us. Zenodo DOI 10.5281/zenodo.25173242 checked (VerifyHash, 2026-12-14, version 1.11.0, same title, linked to the boolean-circuits v1.11.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25173242"
+    },
+    {
+      "id": "cross-addmod127",
+      "kind": "circuit",
+      "family": "cross",
+      "release": "boolean-circuits",
+      "subdir": "releases/202-cross-pqc-masked-arithmetic-circuits",
+      "commit": "32d156db67c1bdd423bfc695d14f4f1a35ed43e4",
+      "target": "Addition modulo 127, (a + b) mod 127 with a, b < 127 (CROSS R-SDP field and R-SDP(G) exponent arithmetic; 14 → 7 bits)",
+      "ours": "52 gates · 13 AND · GD 33",
+      "points": [
+        "52 g · 13 AND · GD 33 · AD 13 · file releases/202-cross-pqc-masked-arithmetic-circuits/circuits/cross_addmod127_min_and_g52_a13_gd33_ad13.slp",
+        "61 g · 17 AND · GD 25 · AD 9 · file releases/202-cross-pqc-masked-arithmetic-circuits/circuits/cross_addmod127_dom_g61_a17_gd25_ad9.slp",
+        "70 g · 29 AND · GD 14 · AD 6 · file releases/202-cross-pqc-masked-arithmetic-circuits/circuits/cross_addmod127_d6_g70_a29_gd14_ad6.slp",
+        "98 g · 49 AND · GD 7 · AD 3 · file releases/202-cross-pqc-masked-arithmetic-circuits/circuits/cross_addmod127_d3_g98_a49_gd7_ad3.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Closest prior work: generic three-adder SecAddModp construction of O. Bronchain and G. Cassiers (TCHES 2022(4), ePrint 2022/158), instantiated by the release itself for k = 7 as 3k − 2 = 19 AND at AND-depth 2k − 1 = 13 over {AND, XOR, NOT}; that figure is the release's derivation, not a published count, and the paper was not read by us. The textbook end-around-carry adder for 2^k − 1 also uses 2k − 1 = 13 AND but returns a non-canonical second zero (2^k − 1) for some inputs. No published gate-level circuit for addition modulo 127 found. Context only.",
+          "source": "https://eprint.iacr.org/2022/158",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "Checked for a, b < 127 only, with canonical output in 0..126. The 13-AND point has the same AND count as the textbook end-around-carry adder; no published gate list found to compare with",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 17 gate lists in releases/202-cross-pqc-masked-arithmetic-circuits at commit 32d156d (= tag v1.11.0), one circuit at a time: all 24 files listed in releases/202-cross-pqc-masked-arithmetic-circuits/SHA256SUMS (the 17 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT/OR, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked exhaustively against a reference written from the arithmetic definitions (Python integer arithmetic, bits LSB-first): 16^(x mod 127) mod 509 on all 128 inputs (3 circuits), 2^(e mod 7) mod 127 on all 8 inputs, a·2^e mod 127 on all 1,016 inputs (a < 127, e < 8), (a + b) mod 7 on all 49 pairs (2 circuits), (a + b) mod 127 and a·b mod 127 on all 16,129 pairs (4 and 2 circuits), (a + b) mod 509 and a·b mod 509 on all 259,081 pairs (2 and 2 circuits); 0 mismatches. Inputs outside the valid range (an operand at or above the modulus) were not checked and are not claimed by the release. Prior art: the ePrint abstract pages of Mengwi, Mondal, Tchahou Tchendjeu, Fouotsa and Kundu (2026/2278; restriction-lift exponentiation masked by table lookup, share-serial conversion and ISW multiplications, O(d^3) for G3/G7, no Boolean circuit in the abstract) and of Rosenbaum (2026/3158; addition modulo 2^n only) were read on 2026-12-14; the papers themselves and Bronchain and Cassiers (TCHES 2022(4), ePrint 2022/158) were not read by us (PDF fetch refused), so the release's 3k − 2 AND / AND-depth 2k − 1 figure for a generic SecAddModp adder and its 120-AND monomial-basis figure for the 7-bit exponentiation were not recounted and are treated as context, not as published records. The release's own PRIOR_ART_PROOF.json likewise reports that those PDFs were not read. The algebraic-degree lower bounds on AND-depth stated in the release README were not re-derived by us. Zenodo DOI 10.5281/zenodo.25173242 checked (VerifyHash, 2026-12-14, version 1.11.0, same title, linked to the boolean-circuits v1.11.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25173242"
+    },
+    {
+      "id": "cross-addmod509",
+      "kind": "circuit",
+      "family": "cross",
+      "release": "boolean-circuits",
+      "subdir": "releases/202-cross-pqc-masked-arithmetic-circuits",
+      "commit": "32d156db67c1bdd423bfc695d14f4f1a35ed43e4",
+      "target": "Addition modulo 509, (a + b) mod 509 with a, b < 509 (CROSS R-SDP(G) field arithmetic; 18 → 9 bits)",
+      "ours": "72 gates · 24 AND · GD 33",
+      "points": [
+        "72 g · 24 AND · GD 33 · AD 12 · file releases/202-cross-pqc-masked-arithmetic-circuits/circuits/cross_addmod509_min_and_g72_a24_gd33_ad12.slp",
+        "165 g · 75 AND · GD 14 · AD 5 · file releases/202-cross-pqc-masked-arithmetic-circuits/circuits/cross_addmod509_d5_g165_a75_gd14_ad5.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Closest prior work: generic three-adder SecAddModp construction of O. Bronchain and G. Cassiers (TCHES 2022(4), ePrint 2022/158), instantiated by the release itself for k = 9 as 3k − 2 = 25 AND at AND-depth 2k − 1 = 17 over {AND, XOR, NOT}; that figure is the release's derivation, not a published count, and the paper was not read by us. No published gate-level circuit for addition modulo 509 found. Context only.",
+          "source": "https://eprint.iacr.org/2022/158",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "Checked for a, b < 509 only. The release reports 24 AND at AND-depth 12 against 25 AND at AND-depth 17 for its own instantiation of the generic SecAddModp adder; because that baseline is not a published circuit or count we could check, this is listed as first published, not as ahead",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 17 gate lists in releases/202-cross-pqc-masked-arithmetic-circuits at commit 32d156d (= tag v1.11.0), one circuit at a time: all 24 files listed in releases/202-cross-pqc-masked-arithmetic-circuits/SHA256SUMS (the 17 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT/OR, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked exhaustively against a reference written from the arithmetic definitions (Python integer arithmetic, bits LSB-first): 16^(x mod 127) mod 509 on all 128 inputs (3 circuits), 2^(e mod 7) mod 127 on all 8 inputs, a·2^e mod 127 on all 1,016 inputs (a < 127, e < 8), (a + b) mod 7 on all 49 pairs (2 circuits), (a + b) mod 127 and a·b mod 127 on all 16,129 pairs (4 and 2 circuits), (a + b) mod 509 and a·b mod 509 on all 259,081 pairs (2 and 2 circuits); 0 mismatches. Inputs outside the valid range (an operand at or above the modulus) were not checked and are not claimed by the release. Prior art: the ePrint abstract pages of Mengwi, Mondal, Tchahou Tchendjeu, Fouotsa and Kundu (2026/2278; restriction-lift exponentiation masked by table lookup, share-serial conversion and ISW multiplications, O(d^3) for G3/G7, no Boolean circuit in the abstract) and of Rosenbaum (2026/3158; addition modulo 2^n only) were read on 2026-12-14; the papers themselves and Bronchain and Cassiers (TCHES 2022(4), ePrint 2022/158) were not read by us (PDF fetch refused), so the release's 3k − 2 AND / AND-depth 2k − 1 figure for a generic SecAddModp adder and its 120-AND monomial-basis figure for the 7-bit exponentiation were not recounted and are treated as context, not as published records. The release's own PRIOR_ART_PROOF.json likewise reports that those PDFs were not read. The algebraic-degree lower bounds on AND-depth stated in the release README were not re-derived by us. Zenodo DOI 10.5281/zenodo.25173242 checked (VerifyHash, 2026-12-14, version 1.11.0, same title, linked to the boolean-circuits v1.11.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25173242"
+    },
+    {
+      "id": "cross-mulmod127",
+      "kind": "circuit",
+      "family": "cross",
+      "release": "boolean-circuits",
+      "subdir": "releases/202-cross-pqc-masked-arithmetic-circuits",
+      "commit": "32d156db67c1bdd423bfc695d14f4f1a35ed43e4",
+      "target": "Multiplication modulo 127, a·b mod 127 with a, b < 127 (CROSS R-SDP field arithmetic; 14 → 7 bits)",
+      "ours": "276 gates · 97 AND · GD 46",
+      "points": [
+        "276 g · 97 AND · GD 46 · AD 18 · file releases/202-cross-pqc-masked-arithmetic-circuits/circuits/cross_mulmod127_min_and_g276_a97_gd46_ad18.slp",
+        "322 g · 133 AND · GD 20 · AD 8 · file releases/202-cross-pqc-masked-arithmetic-circuits/circuits/cross_mulmod127_d8_g322_a133_gd20_ad8.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Closest prior work: word-level CROSS implementations (reference code v2.2; Cortex-M4, ePrint 2024/1929; AVX2, ePrint 2025/1161) and the masked signer of Mengwi et al. (ePrint 2026/2278), none with a gate list or AND count for multiplication modulo 127, as reported in the release's PRIOR_ART_PROOF.json; not re-read by us. No published gate-level circuit found. Context only.",
+          "source": "https://github.com/verifyhash/boolean-circuits/blob/32d156db67c1bdd423bfc695d14f4f1a35ed43e4/releases/202-cross-pqc-masked-arithmetic-circuits/PRIOR_ART_PROOF.json",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "Checked for a, b < 127 only",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 17 gate lists in releases/202-cross-pqc-masked-arithmetic-circuits at commit 32d156d (= tag v1.11.0), one circuit at a time: all 24 files listed in releases/202-cross-pqc-masked-arithmetic-circuits/SHA256SUMS (the 17 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT/OR, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked exhaustively against a reference written from the arithmetic definitions (Python integer arithmetic, bits LSB-first): 16^(x mod 127) mod 509 on all 128 inputs (3 circuits), 2^(e mod 7) mod 127 on all 8 inputs, a·2^e mod 127 on all 1,016 inputs (a < 127, e < 8), (a + b) mod 7 on all 49 pairs (2 circuits), (a + b) mod 127 and a·b mod 127 on all 16,129 pairs (4 and 2 circuits), (a + b) mod 509 and a·b mod 509 on all 259,081 pairs (2 and 2 circuits); 0 mismatches. Inputs outside the valid range (an operand at or above the modulus) were not checked and are not claimed by the release. Prior art: the ePrint abstract pages of Mengwi, Mondal, Tchahou Tchendjeu, Fouotsa and Kundu (2026/2278; restriction-lift exponentiation masked by table lookup, share-serial conversion and ISW multiplications, O(d^3) for G3/G7, no Boolean circuit in the abstract) and of Rosenbaum (2026/3158; addition modulo 2^n only) were read on 2026-12-14; the papers themselves and Bronchain and Cassiers (TCHES 2022(4), ePrint 2022/158) were not read by us (PDF fetch refused), so the release's 3k − 2 AND / AND-depth 2k − 1 figure for a generic SecAddModp adder and its 120-AND monomial-basis figure for the 7-bit exponentiation were not recounted and are treated as context, not as published records. The release's own PRIOR_ART_PROOF.json likewise reports that those PDFs were not read. The algebraic-degree lower bounds on AND-depth stated in the release README were not re-derived by us. Zenodo DOI 10.5281/zenodo.25173242 checked (VerifyHash, 2026-12-14, version 1.11.0, same title, linked to the boolean-circuits v1.11.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25173242"
+    },
+    {
+      "id": "cross-mulmod509",
+      "kind": "circuit",
+      "family": "cross",
+      "release": "boolean-circuits",
+      "subdir": "releases/202-cross-pqc-masked-arithmetic-circuits",
+      "commit": "32d156db67c1bdd423bfc695d14f4f1a35ed43e4",
+      "target": "Multiplication modulo 509, a·b mod 509 with a, b < 509 (CROSS R-SDP(G) field arithmetic; 18 → 9 bits)",
+      "ours": "586 gates · 192 AND · GD 62",
+      "points": [
+        "586 g · 192 AND · GD 62 · AD 21 · file releases/202-cross-pqc-masked-arithmetic-circuits/circuits/cross_mulmod509_min_and_g586_a192_gd62_ad21.slp",
+        "786 g · 264 AND · GD 33 · AD 12 · file releases/202-cross-pqc-masked-arithmetic-circuits/circuits/cross_mulmod509_d12_g786_a264_gd33_ad12.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Closest prior work: word-level CROSS implementations (reference code v2.2; Cortex-M4, ePrint 2024/1929; AVX2, ePrint 2025/1161) and the masked signer of Mengwi et al. (ePrint 2026/2278), none with a gate list or AND count for multiplication modulo 509, as reported in the release's PRIOR_ART_PROOF.json; not re-read by us. No published gate-level circuit found. Context only.",
+          "source": "https://github.com/verifyhash/boolean-circuits/blob/32d156db67c1bdd423bfc695d14f4f1a35ed43e4/releases/202-cross-pqc-masked-arithmetic-circuits/PRIOR_ART_PROOF.json",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "Checked for a, b < 509 only",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run on all 17 gate lists in releases/202-cross-pqc-masked-arithmetic-circuits at commit 32d156d (= tag v1.11.0), one circuit at a time: all 24 files listed in releases/202-cross-pqc-masked-arithmetic-circuits/SHA256SUMS (the 17 gate lists, circuits/index.json, README.md, PRIOR_ART_PROOF.json and the rest) matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT/OR, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags. Function checked exhaustively against a reference written from the arithmetic definitions (Python integer arithmetic, bits LSB-first): 16^(x mod 127) mod 509 on all 128 inputs (3 circuits), 2^(e mod 7) mod 127 on all 8 inputs, a·2^e mod 127 on all 1,016 inputs (a < 127, e < 8), (a + b) mod 7 on all 49 pairs (2 circuits), (a + b) mod 127 and a·b mod 127 on all 16,129 pairs (4 and 2 circuits), (a + b) mod 509 and a·b mod 509 on all 259,081 pairs (2 and 2 circuits); 0 mismatches. Inputs outside the valid range (an operand at or above the modulus) were not checked and are not claimed by the release. Prior art: the ePrint abstract pages of Mengwi, Mondal, Tchahou Tchendjeu, Fouotsa and Kundu (2026/2278; restriction-lift exponentiation masked by table lookup, share-serial conversion and ISW multiplications, O(d^3) for G3/G7, no Boolean circuit in the abstract) and of Rosenbaum (2026/3158; addition modulo 2^n only) were read on 2026-12-14; the papers themselves and Bronchain and Cassiers (TCHES 2022(4), ePrint 2022/158) were not read by us (PDF fetch refused), so the release's 3k − 2 AND / AND-depth 2k − 1 figure for a generic SecAddModp adder and its 120-AND monomial-basis figure for the 7-bit exponentiation were not recounted and are treated as context, not as published records. The release's own PRIOR_ART_PROOF.json likewise reports that those PDFs were not read. The algebraic-degree lower bounds on AND-depth stated in the release README were not re-derived by us. Zenodo DOI 10.5281/zenodo.25173242 checked (VerifyHash, 2026-12-14, version 1.11.0, same title, linked to the boolean-circuits v1.11.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25173242"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
