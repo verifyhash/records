@@ -1076,6 +1076,15 @@
       "page": null
     },
     {
+      "id": "m5-pg9-pg11-pg12-gf3-gf4-d7-codes",
+      "title": "6-general sets in PG(11, 4), PG(9, 4) and PG(12, 3) (lower bounds on m_5(11, 4), m_5(9, 4) and m_5(12, 3)): [49, 37, 7]_4, [27, 17, 7]_4 and [43, 30, 7]_3 linear codes",
+      "kind": "geometry",
+      "intro": "Three explicit 6-general sets (points spanning the space with every six linearly independent): 49 points in PG(11, 4), 27 in PG(9, 4) and 43 in PG(12, 3). As parity-check matrices they give [49, 37, 7]_4, [27, 17, 7]_4 and [43, 30, 7]_3 linear codes (and strength-6 orthogonal arrays OA(4^12, 49, 4, 6), OA(4^10, 27, 4, 6) and OA(3^13, 43, 3, 6)); deleting trailing columns of the first gives [48, 36, 7]_4 and [47, 35, 7]_4. Grassl's codetables.de lists d = 6 for all five parameters (upper bound 9 for [47, 35]_4 and 8 for the others, entries last modified 2001-12-17); its longest listed d = 7 codes with these redundancies are [46, 34, 7]_4 (Grassl, quasi-cyclic, GraQC), [26, 16, 7]_4 and [42, 29, 7]_3 (both Edel and Bierbrauer, EB3), so m_5(11, 4) ≥ 49, m_5(9, 4) ≥ 27 and m_5(12, 3) ≥ 43. MinT lists the same 46, 26 and 42 (its own constructive entry for redundancy 12 over GF(4) has length 35; the 46 is Grassl's code). The release counts 5 improved codetables.de entries (3 full codes and 2 shortened ones); d = 7 is below the listed upper bounds, so it is not known to be optimal for any of them. Shortened codes are listed with their parent, not counted separately. Not claimed optimal. Size = number of points (higher is better). GF(4) = F_2[w]/(w^2 + w + 1).",
+      "release": "finite-geometry-records",
+      "doi": "10.5281/zenodo.25183897",
+      "page": null
+    },
+    {
       "id": "vdw-2-colour-12-term",
       "title": "Van der Waerden number W(2, 12): a 2-colouring of {1, …, 745559} with no monochromatic 12-term arithmetic progression",
       "kind": "other",
@@ -30444,6 +30453,159 @@
       }
     },
     {
+      "id": "pg11-q4-m5-49",
+      "kind": "large-cap",
+      "family": "m5-pg9-pg11-pg12-gf3-gf4-d7-codes",
+      "release": "finite-geometry-records",
+      "commit": "f26b3083571b7c74dd8cc1564674e9b8207ece76",
+      "target": "Largest 6-general set m_5(11, 4) in PG(11, 4) (5,592,405 points); distance-7 codes of redundancy 12 over GF(4)",
+      "ours": "49-point 6-general set",
+      "points": [
+        "49-point 6-general set in PG(11, 4): every six points linearly independent (all 13,983,816 sextuples) · file releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes/codes/H_gf4_n49_k37_d7.txt",
+        "[49, 37, 7]_4 code (generator matrix releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes/codes/G_gf4_n49_k37_d7.txt) and OA(4^12, 49, 4, 6) · codetables.de lists d = 6 for [49, 37]_4 (upper bound 8), [48, 36]_4 (upper bound 8) and [47, 35]_4 (upper bound 9); the shortened [48, 36, 7]_4 and [47, 35, 7]_4 raise the other two entries and are not counted separately"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de (2026-12-14): [46, 34, 7]_4 (quasi-cyclic code of degree 2, GraQC, last modified 2006-01-09), so m_5(11, 4) ≥ 46; [47, 35]_4, [48, 36]_4, [49, 37]_4 and [50, 38]_4 listed with d = 6 (subcodes of shortened extended BCH [64, 54, 6]_4), upper bound 9, 8, 8 and 8, last modified 2001-12-17",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=46&k=34",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Schürer and Schmid, MinT (2026-12-14): linear OA(4^12, 46, 4, 6) from Grassl's [46, 34, 7]_4 code; MinT's own constructive entry is OA(4^12, 35, 4, 6); no OA(4^12, 155, 4, 6) exists (linear programming bound)",
+          "source": "http://mint.sbg.ac.at/query.php?i=c&de=1&b=4&d=7&t=6",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Braun, Kohnert and Wassermann's list of new linear codes, arXiv:2610.03272 (climb problem for 4-general sets in PG(n, 4)) and arXiv:2509.03337: no [n, n − 12, 7]_4 code with n ≥ 47 (per the release's literature check)",
+          "source": "https://arxiv.org/abs/2610.03272",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "49 is 3 above the 46 from Grassl's quasi-cyclic [46, 34, 7]_4 code listed at codetables.de and MinT; m_5(11, 4) ≥ 49. The release's +14 over MinT refers to MinT's own constructive entry of length 35; MinT also lists the 46. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the six code files in releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes at commit f26b308 (= tag v1.7.0 of finite-geometry-records), one set at a time: SHA-256 of all 14 files listed in releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes/SHA256SUMS matched; GF(4) = F_2[w]/(w^2 + w + 1) with the stated 0, 1, 2 = w, 3 = w + 1 encoding and GF(3) as integers mod 3, field axioms checked exhaustively; H is 12 × 49 of rank 12 (also rank 12 for the 48- and 47-column prefixes), G is 37 × 49 of rank 37 and H·G^T = 0; the last row of H splits the columns into 42 with x_11 = 0 followed by 7 with x_11 = 1; all 169,393 combinations of one, two or three columns with leading coefficient 1 (49 + 3,528 + 165,816) are nonzero and pairwise distinct, so no six columns are linearly dependent (every six points independent, d ≥ 7); a mutation control (last column replaced by the sum of five others) was rejected; the stated weight-7 codeword (columns 0, 2, 3, 7, 10, 16, 18) has zero syndrome and lies inside the 47-column prefix, so d = 7 for the full and both shortened codes. Zenodo DOI 10.5281/zenodo.25183897 checked through the DataCite and Zenodo records (VerifyHash, version 1.7.0, 2026-12-14, same title, supplement to the finite-geometry-records v1.7.0 GitHub release; a second related link points to a repository verifyhash/record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes that does not exist). codetables.de fetched live for [46, 34]_4 through [50, 38]_4: [46, 34, 7]_4 (GraQC, last modified 2006-01-09, upper bound 9); lower bound 6 for [47, 35]_4 (upper bound 9), [48, 36]_4, [49, 37]_4 and [50, 38]_4 (upper bound 8), each last modified 2001-12-17, so no listed d = 7 code with redundancy 12 is longer than 46. MinT fetched live (database last updated 2024-09-05): longest linear OA(4^12, s, 4, 6) listed has s = 46 (Grassl's GraQC code), MinT's own constructive entry has s = 35, and the listed upper bound is s ≤ 154 by the linear programming bound (the release README's table gives 155 under a Rao sphere-packing heading). No separate literature search was run; the sources named in the release's prior-art file (Braun–Kohnert–Wassermann list of new linear codes, arXiv:2610.03272, arXiv:2509.03337) were not re-read. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25183897",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 46,
+        "after": 49,
+        "by": "codetables.de (Grassl)",
+        "note": "",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=46&k=34"
+      }
+    },
+    {
+      "id": "pg9-q4-m5-27",
+      "kind": "large-cap",
+      "family": "m5-pg9-pg11-pg12-gf3-gf4-d7-codes",
+      "release": "finite-geometry-records",
+      "commit": "f26b3083571b7c74dd8cc1564674e9b8207ece76",
+      "target": "Largest 6-general set m_5(9, 4) in PG(9, 4) (349,525 points); distance-7 codes of redundancy 10 over GF(4)",
+      "ours": "27-point 6-general set",
+      "points": [
+        "27-point 6-general set in PG(9, 4): every six points linearly independent (all 296,010 sextuples) · file releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes/codes/H_gf4_n27_k17_d7.txt",
+        "[27, 17, 7]_4 code (generator matrix releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes/codes/G_gf4_n27_k17_d7.txt) and OA(4^10, 27, 4, 6) · codetables.de lists d = 6 (upper bound 8) for [27, 17]_4; no shortened code is counted"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de (2026-12-14): [26, 16, 7]_4 (Edel and Bierbrauer, EB3, stored generator matrix, last modified 2002-03-19), so m_5(9, 4) ≥ 26; [27, 17]_4 and [28, 18]_4 listed with d = 6, upper bound 8, last modified 2001-12-17",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=26&k=16",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Schürer and Schmid, MinT (2026-12-14): linear OA(4^10, 26, 4, 6), dual of a [26, 16, 7]_4 code (inverting construction Y1); no OA(4^10, 61, 4, 6) exists (linear programming bound)",
+          "source": "http://mint.sbg.ac.at/query.php?i=c&de=1&b=4&d=7&t=4",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Braun, Kohnert and Wassermann's list of new linear codes, arXiv:2610.03272 (climb problem for 4-general sets in PG(n, 4)) and arXiv:2509.03337: no [n, n − 10, 7]_4 code with n ≥ 27 (per the release's literature check)",
+          "source": "https://arxiv.org/abs/2610.03272",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "27 is 1 above the 26 from the Edel–Bierbrauer [26, 16, 7]_4 code listed at codetables.de and MinT; m_5(9, 4) ≥ 27. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the six code files in releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes at commit f26b308 (= tag v1.7.0 of finite-geometry-records), one set at a time: SHA-256 of all 14 files listed in releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes/SHA256SUMS matched; GF(4) = F_2[w]/(w^2 + w + 1) with the stated 0, 1, 2 = w, 3 = w + 1 encoding and GF(3) as integers mod 3, field axioms checked exhaustively; H is 10 × 27 of rank 10, G is 17 × 27 of rank 17 and H·G^T = 0; the last row of H splits the columns into 21 with x_9 = 0 followed by 6 with x_9 = 1; all 27,405 combinations of one, two or three columns with leading coefficient 1 (27 + 1,053 + 26,325) are nonzero and pairwise distinct, so no six columns are linearly dependent (every six points independent, d ≥ 7); a mutation control (last column replaced by the sum of five others) was rejected; the stated weight-7 codeword (columns 0, 2, 5, 6, 7, 8, 9) has zero syndrome, so d = 7. Zenodo DOI 10.5281/zenodo.25183897 checked through the DataCite and Zenodo records (VerifyHash, version 1.7.0, 2026-12-14, same title, supplement to the finite-geometry-records v1.7.0 GitHub release; a second related link points to a repository verifyhash/record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes that does not exist). codetables.de fetched live for [26, 16]_4, [27, 17]_4 and [28, 18]_4: [26, 16, 7]_4 (EB3, last modified 2002-03-19, upper bound 8); lower bound 6 and upper bound 8 for [27, 17]_4 and [28, 18]_4, each last modified 2001-12-17, so no listed d = 7 code with redundancy 10 is longer than 26. MinT fetched live (database last updated 2024-09-05): longest linear OA(4^10, s, 4, 6) listed has s = 26, and the listed upper bound is s ≤ 60 by the linear programming bound (the release README's table gives 62). No separate literature search was run; the sources named in the release's prior-art file (Braun–Kohnert–Wassermann list of new linear codes, arXiv:2610.03272, arXiv:2509.03337) were not re-read. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25183897",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 26,
+        "after": 27,
+        "by": "codetables.de (Grassl)",
+        "note": "",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=26&k=16"
+      }
+    },
+    {
+      "id": "pg12-q3-m5-43",
+      "kind": "large-cap",
+      "family": "m5-pg9-pg11-pg12-gf3-gf4-d7-codes",
+      "release": "finite-geometry-records",
+      "commit": "f26b3083571b7c74dd8cc1564674e9b8207ece76",
+      "target": "Largest 6-general set m_5(12, 3) in PG(12, 3) (797,161 points); distance-7 codes of redundancy 13 over GF(3)",
+      "ours": "43-point 6-general set",
+      "points": [
+        "43-point 6-general set in PG(12, 3): every six points linearly independent (all 6,096,454 sextuples) · file releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes/codes/H_gf3_n43_k30_d7.txt",
+        "[43, 30, 7]_3 code (generator matrix releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes/codes/G_gf3_n43_k30_d7.txt) and OA(3^13, 43, 3, 6) · codetables.de lists d = 6 (upper bound 8) for [43, 30]_3; no shortened code is counted"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de (2026-12-14): [42, 29, 7]_3 (Edel and Bierbrauer, EB3, stored generator matrix, last modified 2006-12-15), so m_5(12, 3) ≥ 42; [43, 30]_3 and [44, 31]_3 listed with d = 6, upper bound 8, last modified 2001-12-17",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=42&k=29",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Schürer and Schmid, MinT (2026-12-14): linear OA(3^13, 42, 3, 6), dual of a [42, 29, 7]_3 code (inverting construction Y1); no OA(3^13, 107, 3, 6) exists (Rao bound)",
+          "source": "http://mint.sbg.ac.at/query.php?i=c&de=1&b=3&d=7&t=7",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Braun, Kohnert and Wassermann's list of new linear codes and arXiv:2509.03337: no [n, n − 13, 7]_3 code with n ≥ 43 (per the release's literature check)",
+          "source": "https://arxiv.org/abs/2610.03272",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "43 is 1 above the 42 from the Edel–Bierbrauer [42, 29, 7]_3 code listed at codetables.de and MinT; m_5(12, 3) ≥ 43. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the six code files in releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes at commit f26b308 (= tag v1.7.0 of finite-geometry-records), one set at a time: SHA-256 of all 14 files listed in releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes/SHA256SUMS matched; GF(4) = F_2[w]/(w^2 + w + 1) with the stated 0, 1, 2 = w, 3 = w + 1 encoding and GF(3) as integers mod 3, field axioms checked exhaustively; H is 13 × 43 of rank 13, G is 30 × 43 of rank 30 and H·G^T = 0; the last row of H splits the columns into 34 with x_12 = 0 followed by 9 with x_12 = 1; all 51,213 combinations of one, two or three columns with leading coefficient 1 (43 + 1,806 + 49,364) are nonzero and pairwise distinct, so no six columns are linearly dependent (every six points independent, d ≥ 7); a mutation control (last column replaced by the sum of five others) was rejected; the stated weight-7 codeword (columns 0, 1, 2, 3, 4, 5, 10) has zero syndrome, so d = 7. Zenodo DOI 10.5281/zenodo.25183897 checked through the DataCite and Zenodo records (VerifyHash, version 1.7.0, 2026-12-14, same title, supplement to the finite-geometry-records v1.7.0 GitHub release; a second related link points to a repository verifyhash/record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes that does not exist). codetables.de fetched live for [42, 29]_3, [43, 30]_3 and [44, 31]_3: [42, 29, 7]_3 (EB3, last modified 2006-12-15, upper bound 8); lower bound 6 and upper bound 8 for [43, 30]_3 and [44, 31]_3, each last modified 2001-12-17, so no listed d = 7 code with redundancy 13 is longer than 42. MinT fetched live (database last updated 2024-09-05): longest linear OA(3^13, s, 3, 6) listed has s = 42, and the listed upper bound is s ≤ 106 by the Rao bound. No separate literature search was run; the sources named in the release's prior-art file (Braun–Kohnert–Wassermann list of new linear codes, arXiv:2610.03272, arXiv:2509.03337) were not re-read. The bundled Python and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25183897",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 42,
+        "after": 43,
+        "by": "codetables.de (Grassl)",
+        "note": "",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=42&k=29"
+      }
+    },
+    {
       "id": "vdw-w2-12-745559",
       "kind": "other",
       "family": "vdw-2-colour-12-term",
@@ -42753,6 +42915,12 @@
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-14",
+      "kind": "published",
+      "text": "Distance-7 codes over GF(4) and GF(3): explicit point sets with every six points linearly independent, 49 points in PG(11, 4), 27 in PG(9, 4) and 43 in PG(12, 3), give [49, 37, 7]_4, [27, 17, 7]_4 and [43, 30, 7]_3 linear codes and strength-6 orthogonal arrays; with the shortened [48, 36, 7]_4 and [47, 35, 7]_4, five entries listed at codetables.de with d = 6 since 2001 are raised to d = 7. The longest such codes listed there have length 46 (Grassl), 26 and 42 (Edel and Bierbrauer), so m_5(11, 4) ≥ 49, m_5(9, 4) ≥ 27 and m_5(12, 3) ≥ 43. Every set was checked exhaustively. Not claimed optimal.",
+      "link": "/research/#m5-pg9-pg11-pg12-gf3-gf4-d7-codes"
+    },
     {
       "date": "2026-12-14",
       "kind": "published",
