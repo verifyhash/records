@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**17 verified release(s) published.**
+**18 verified release(s) published.**
 
+- **[`220` — Zero-NOT Low-AND & Low-Depth Boolean Circuits for Kreyvium, Trivium, LowMC (Picnic3), PRINCEv2, QARMA-64, and QARMAv2-64](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.17.0)** · `2026-12-14T05:58:45Z` — DOI [`10.5281/zenodo.25178400`](https://doi.org/10.5281/zenodo.25178400) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/220-fhe-mpc-kreyvium-trivium-lowmc-qarma-princev2-circuits/SHA256SUMS.ots)
+  - 35 zero-NOT circuits verified (Kreyvium 3,322A/3,573A; Trivium -393A; LowMC Picnic3-L1 516A@AD4 2.75x smaller; PRINCEv2 960A@AD36 / 1,152A@AD24; QARMA-64-r5 PAC 960A@AD24; QARMAv2-64-r9 1,600A@AD60 / 1,920A@AD40)
+  - Prior best beaten: There are no published gate-level {AND,XOR,XNOR} netlists with exact metrics for Kreyvium, Trivium, LowMC Picnic3, PRINCEv2, QARMA-64 or QARMAv2-64. They are not in usnistgov/Circuits or the Bristol F… ([GitHub Circuits](https://github.com/usnistgov/Circuits), [NIST Circuits](https://csrc.nist.gov/projects/circuit-complexity), [nigelsmart.github.io](https://nigelsmart.github.io/MPC-Circuits/))
 - **[`222` — Shorter Constant-Time Addition Chains for BN254, Grumpkin, secp256k1, NIST P-256, MamaBear, NUMS P512d1, and SM2 Fields](https://github.com/verifyhash/addition-chains/releases/tag/v1.2.0)** · `2026-12-14T05:54:38Z` — DOI [`10.5281/zenodo.25178274`](https://doi.org/10.5281/zenodo.25178274) — [`.ots`](https://github.com/verifyhash/addition-chains/raw/main/releases/222-ecc-zk-addition-chains-gnark-botan/SHA256SUMS.ots)
   - 11 active production chains: aggregate -56 ops (-55 M, -1 S) vs pinned live upstream (gnark-crypto BN254/Grumpkin cbrt -9..-11 ops, secp256k1/r1 Fr Legendre -6/-4 ops, MamaBear cbrt -1 op; Botan NUMS P512d1 inv2/sqrt -1/-1 M, SM2 inv2/sqrt -1/-1 M)
   - Prior best beaten: For these 11 exact exponents I found no published chain or exact count other than the upstream code the README cites: gnark-crypto chains generated with mmcloughlin/addchain v0.4.0, and Botan pcurves … ([GitHub addchain](https://github.com/mmcloughlin/addchain), [sources.debian.org](https://sources.debian.org/src/addchain/0.4.0-3/doc/results.md), [briansmith.org](https://briansmith.org/ecc-inversion-addition-chains-01))

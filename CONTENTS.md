@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**147 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-14 05:55 UTC`).
+**148 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-14 06:04 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -116,6 +116,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `220` | `2026-12-14 05:58:45 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.17.0) | [`10.5281/zenodo.25178400`](https://doi.org/10.5281/zenodo.25178400) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/220-fhe-mpc-kreyvium-trivium-lowmc-qarma-princev2-circuits/SHA256SUMS.ots) | 35 zero-NOT circuits verified (Kreyvium 3,322A/3,573A; Trivium -393A; LowMC Picnic3-L1 516A@AD4 2.75x smaller; PRINCEv2 960A@AD36 / 1,152A@AD24; … |
 | `216` | `2026-12-14 04:21:40 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.13.0) | [`10.5281/zenodo.25176158`](https://doi.org/10.5281/zenodo.25176158) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/216-record-binary-linear-codes-gf2-wave4/SHA256SUMS.ots) | 18 new live codetables.de GF(2) lower-bound records (k in {15,16,17,18}, n in [180,244]), 100% exhaustively verified over all 2^k-1 codewords |
 | `215` | `2026-12-14 04:31:48 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.16.0) | [`10.5281/zenodo.25176349`](https://doi.org/10.5281/zenodo.25176349) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/215-mpc-fhe-prince-midori-mantis-craft-circuits/SHA256SUMS.ots) | PRINCE 960A@AD36 & 1152A@AD24 (S: 5A@AD3/22g, 6A@AD2/22g vs 29g HPC); Midori-128 3200A@AD60 & 3840A@AD40 (Sb1: 5A@AD3/20g); Midori-64 & MANTIS-7 … |
 | `212` | `2026-12-14 03:40:55 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.12.0) | [`10.5281/zenodo.25175167`](https://doi.org/10.5281/zenodo.25175167) | [`#980079`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/212-record-ternary-quaternary-quantum-gf9-gf16-hso-wave3/SHA256SUMS.ots) | 30 new live codetables.de quantum stabilizer code records (3 explicit GF(9) + 15 explicit GF(16) + 12 single-step corollaries; 2 exact UB closure… |
