@@ -1511,6 +1511,19 @@
       "page": null
     },
     {
+      "id": "iso-sm3-sha3-finalists-caesar-acorn-morus",
+      "title": "SM3, SHA-3 finalists (Grøstl, JH, Threefish) and CAESAR ciphers (ACORN-128v3, MORUS) circuits",
+      "kind": "circuit",
+      "intro": "29 circuits over {AND, XOR, XNOR} with no NOT gates, no constant wires and no dead gates, for the ISO/IEC 10118-3 hash SM3, the SHA-3 finalists Grøstl (P and Q for Grøstl-256 and Grøstl-512, and the MixBytes linear layer), JH (the 42-round E8 permutation and its S-boxes S0 / S1) and Threefish-256 / -512, and the CAESAR ciphers ACORN-128v3 and MORUS-640 / MORUS-1280. Most come in several profiles trading AND gates for AND-depth. The Grøstl S-box layers reuse the zero-NOT AES S-box circuits of the NIST Circuit Complexity Project (M. Nasr, 2026). No published gate-level circuit or exact AND count was found for any of these primitives, so the counted ones are first published; the JH S-boxes (5 AND matches the known multiplicative complexity), the ACORN 32-step update and the MORUS StateUpdate follow the specifications directly and are not counted. No optimality is claimed. Gates · AND gates · gate depth · AND-depth.",
+      "release": "boolean-circuits",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195292",
+      "page": null
+    },
+    {
       "id": "sbox",
       "title": "S-box circuits",
       "kind": "circuit",
@@ -52707,6 +52720,519 @@
         "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 45 gate lists in releases/240-pqc-r2-ryde-mirath-perk-masked-circuits at commit 951018f (= tag v1.28.0): all 52 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 45. Function, against reference arithmetic written from scratch (LSB-first, operands in the order of the file headers): RYDE GF(2^53) / GF(2^61) / GF(2^67) modulo x^53 + x^6 + x^2 + x + 1, x^61 + x^5 + x^2 + x + 1 and x^67 + x^5 + x^2 + x + 1 (mul, sq, dot4/5/6, scale4/5/6) on 4,096 vectors each (4,093 random plus all-0, all-1 and all-ones operands); Mirath GF(16) = F_2[x]/(x^4 + x + 1): mul on all 256 pairs, sq and inv_nz on all 16 inputs (0 → (0, 0)), dot, scale and the 2x2x2, 2x4x2, 2x5x2, 2x6x2, 3x3x3 and 4x4x4 matrix products (row-major) on 4,096 vectors each; PERK F_1021: sq on all 1,021 inputs, is_nonzero on [0, 1020], ge1021 on all 1,024 10-bit inputs, add, sub, mul and dot4 on 4,096 vectors in [0, 1020] (random plus corners), cswap on 4,096 vectors (ctl = 1 swaps), waksman4 on all 32 switch settings (each a fixed permutation, all 24 permutations of 4 elements reached, then 2,048 random checks); 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25194811 checked (VerifyHash, 2026-12-14, version 1.28.0, same title, linked to the boolean-circuits v1.28.0 GitHub release). The bundled verifier was not run"
       },
       "doi": "10.5281/zenodo.25194811"
+    },
+    {
+      "id": "sm3-compress",
+      "kind": "circuit",
+      "family": "iso-sm3-sha3-finalists-caesar-acorn-morus",
+      "release": "boolean-circuits",
+      "subdir": "releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits",
+      "commit": "c16ed48a7b738657aa4b036bb3a55c0ffe5dc310",
+      "target": "ISO/IEC 10118-3 SM3 compression function, 64 rounds (768 in → 256 out: 8-word chaining value then 16-word block, 32-bit words LSB-first), fewest AND and lowest AND-depth",
+      "ours": "113,466 gates · 18,707 AND · GD 9,574",
+      "points": [
+        "113,466 g · 18,707 AND · GD 9,574 · AD 3,080 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/sm3_compress_low_and_a18707_ad3080_g113466_gd9574.slp",
+        "140,040 g · 42,240 AND · GD 2,534 · AD 1,152 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/sm3_compress_balanced_a42240_ad1152_g140040_gd2534.slp",
+        "181,515 g · 69,890 AND · GD 1,812 · AD 748 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/sm3_compress_low_ad_a69890_ad748_g181515_gd1812.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact AND / AND-depth count for SM3, Grøstl P / Q, JH E8, Threefish, ACORN-128v3 or MORUS in usnistgov/Circuits (NIST Circuit Complexity list) or the Bristol Fashion MPC circuits; the SM3 zero-knowledge circuit of Sensors 2022 (PMC9414062) is an R1CS arithmetic circuit, not a Boolean netlist; no Grøstl MixBytes XOR count in Kranz–Leander–Stoffelen–Wiemer (ToSC 2017) or the 2011 byte-slicing Grøstl paper, as reported by the release (PRIOR_ART_PROOF.json); our own searches found nothing further. Context only.",
+          "source": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "three points on the AND / AND-depth trade-off: 18,707 AND (AD 3,080), 42,240 AND at AD 1,152, 69,890 AND at AD 748. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195292"
+    },
+    {
+      "id": "groestl-p512",
+      "kind": "circuit",
+      "family": "iso-sm3-sha3-finalists-caesar-acorn-morus",
+      "release": "boolean-circuits",
+      "subdir": "releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits",
+      "commit": "c16ed48a7b738657aa4b036bb3a55c0ffe5dc310",
+      "target": "Grøstl-256 permutation P_512 (10 rounds, 512 → 512), fewest AND and lowest AND-depth",
+      "ours": "123,128 gates · 17,920 AND · GD 356",
+      "points": [
+        "123,128 g · 17,920 AND · GD 356 · AD 50 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/groestl_p512_low_and_a17920_ad50_g123128_gd356.slp",
+        "127,412 g · 17,920 AND · GD 302 · AD 40 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/groestl_p512_balanced_a17920_ad40_g127412_gd302.slp",
+        "140,692 g · 22,400 AND · GD 321 · AD 30 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/groestl_p512_low_ad_a22400_ad30_g140692_gd321.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Composition context: 10 rounds × 64 S-boxes with the NIST usnistgov/Circuits zero-NOT AES S-boxes (28 AND at AND-depth 5 or 4, 35 AND at AND-depth 3; M. Nasr, 2026), which the release reuses: 17,920 AND (28-AND S-box) and 22,400 AND (35-AND S-box) for a 512-bit permutation, 50,176 AND for a 1024-bit one; the AND counts follow from these published S-boxes, the full permutation circuits are new",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND / AND-depth count for SM3, Grøstl P / Q, JH E8, Threefish, ACORN-128v3 or MORUS in usnistgov/Circuits (NIST Circuit Complexity list) or the Bristol Fashion MPC circuits; the SM3 zero-knowledge circuit of Sensors 2022 (PMC9414062) is an R1CS arithmetic circuit, not a Boolean netlist; no Grøstl MixBytes XOR count in Kranz–Leander–Stoffelen–Wiemer (ToSC 2017) or the 2011 byte-slicing Grøstl paper, as reported by the release (PRIOR_ART_PROOF.json); our own searches found nothing further. Context only.",
+          "source": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "built from the NIST zero-NOT AES S-boxes (M. Nasr, 2026) with the release's 392-XOR / 440-XOR MixBytes: 17,920 AND at AD 50 or 40, 22,400 AND at AD 30. The AND counts are those of the published S-boxes times 640; what is new is the full permutation circuit",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195292"
+    },
+    {
+      "id": "groestl-q512",
+      "kind": "circuit",
+      "family": "iso-sm3-sha3-finalists-caesar-acorn-morus",
+      "release": "boolean-circuits",
+      "subdir": "releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits",
+      "commit": "c16ed48a7b738657aa4b036bb3a55c0ffe5dc310",
+      "target": "Grøstl-256 permutation Q_512 (10 rounds, 512 → 512), fewest AND and lowest AND-depth",
+      "ours": "127,450 gates · 17,920 AND · GD 302",
+      "points": [
+        "127,450 g · 17,920 AND · GD 302 · AD 40 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/groestl_q512_balanced_a17920_ad40_g127450_gd302.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Composition context: 10 rounds × 64 S-boxes with the NIST usnistgov/Circuits zero-NOT AES S-boxes (28 AND at AND-depth 5 or 4, 35 AND at AND-depth 3; M. Nasr, 2026), which the release reuses: 17,920 AND (28-AND S-box) and 22,400 AND (35-AND S-box) for a 512-bit permutation, 50,176 AND for a 1024-bit one; the AND counts follow from these published S-boxes, the full permutation circuits are new",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND / AND-depth count for SM3, Grøstl P / Q, JH E8, Threefish, ACORN-128v3 or MORUS in usnistgov/Circuits (NIST Circuit Complexity list) or the Bristol Fashion MPC circuits; the SM3 zero-knowledge circuit of Sensors 2022 (PMC9414062) is an R1CS arithmetic circuit, not a Boolean netlist; no Grøstl MixBytes XOR count in Kranz–Leander–Stoffelen–Wiemer (ToSC 2017) or the 2011 byte-slicing Grøstl paper, as reported by the release (PRIOR_ART_PROOF.json); our own searches found nothing further. Context only.",
+          "source": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "the 0xFF round constants are folded into XOR / XNOR polarity (0 NOT). Built from the NIST zero-NOT 28-AND AES S-box (M. Nasr, 2026)",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195292"
+    },
+    {
+      "id": "groestl-p1024",
+      "kind": "circuit",
+      "family": "iso-sm3-sha3-finalists-caesar-acorn-morus",
+      "release": "boolean-circuits",
+      "subdir": "releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits",
+      "commit": "c16ed48a7b738657aa4b036bb3a55c0ffe5dc310",
+      "target": "Grøstl-512 permutation P_1024 (14 rounds, 1024 → 1024), fewest AND and lowest AND-depth",
+      "ours": "356,986 gates · 50,176 AND · GD 422",
+      "points": [
+        "356,986 g · 50,176 AND · GD 422 · AD 56 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/groestl_p1024_balanced_a50176_ad56_g356986_gd422.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Composition context: 10 rounds × 64 S-boxes with the NIST usnistgov/Circuits zero-NOT AES S-boxes (28 AND at AND-depth 5 or 4, 35 AND at AND-depth 3; M. Nasr, 2026), which the release reuses: 17,920 AND (28-AND S-box) and 22,400 AND (35-AND S-box) for a 512-bit permutation, 50,176 AND for a 1024-bit one; the AND counts follow from these published S-boxes, the full permutation circuits are new",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND / AND-depth count for SM3, Grøstl P / Q, JH E8, Threefish, ACORN-128v3 or MORUS in usnistgov/Circuits (NIST Circuit Complexity list) or the Bristol Fashion MPC circuits; the SM3 zero-knowledge circuit of Sensors 2022 (PMC9414062) is an R1CS arithmetic circuit, not a Boolean netlist; no Grøstl MixBytes XOR count in Kranz–Leander–Stoffelen–Wiemer (ToSC 2017) or the 2011 byte-slicing Grøstl paper, as reported by the release (PRIOR_ART_PROOF.json); our own searches found nothing further. Context only.",
+          "source": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "built from the NIST zero-NOT 28-AND / AD 4 AES S-box (M. Nasr, 2026): 50,176 AND = 14 · 128 · 28",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195292"
+    },
+    {
+      "id": "groestl-q1024",
+      "kind": "circuit",
+      "family": "iso-sm3-sha3-finalists-caesar-acorn-morus",
+      "release": "boolean-circuits",
+      "subdir": "releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits",
+      "commit": "c16ed48a7b738657aa4b036bb3a55c0ffe5dc310",
+      "target": "Grøstl-512 permutation Q_1024 (14 rounds, 1024 → 1024), fewest AND and lowest AND-depth",
+      "ours": "357,132 gates · 50,176 AND · GD 422",
+      "points": [
+        "357,132 g · 50,176 AND · GD 422 · AD 56 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/groestl_q1024_balanced_a50176_ad56_g357132_gd422.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Composition context: 10 rounds × 64 S-boxes with the NIST usnistgov/Circuits zero-NOT AES S-boxes (28 AND at AND-depth 5 or 4, 35 AND at AND-depth 3; M. Nasr, 2026), which the release reuses: 17,920 AND (28-AND S-box) and 22,400 AND (35-AND S-box) for a 512-bit permutation, 50,176 AND for a 1024-bit one; the AND counts follow from these published S-boxes, the full permutation circuits are new",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND / AND-depth count for SM3, Grøstl P / Q, JH E8, Threefish, ACORN-128v3 or MORUS in usnistgov/Circuits (NIST Circuit Complexity list) or the Bristol Fashion MPC circuits; the SM3 zero-knowledge circuit of Sensors 2022 (PMC9414062) is an R1CS arithmetic circuit, not a Boolean netlist; no Grøstl MixBytes XOR count in Kranz–Leander–Stoffelen–Wiemer (ToSC 2017) or the 2011 byte-slicing Grøstl paper, as reported by the release (PRIOR_ART_PROOF.json); our own searches found nothing further. Context only.",
+          "source": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "built from the NIST zero-NOT 28-AND / AD 4 AES S-box (M. Nasr, 2026): 50,176 AND = 14 · 128 · 28",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195292"
+    },
+    {
+      "id": "groestl-mixbytes",
+      "kind": "circuit",
+      "family": "iso-sm3-sha3-finalists-caesar-acorn-morus",
+      "release": "boolean-circuits",
+      "subdir": "releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits",
+      "commit": "c16ed48a7b738657aa4b036bb3a55c0ffe5dc310",
+      "target": "Grøstl MixBytes column transform, the 8×8 circulant MDS matrix circ(2, 2, 3, 4, 5, 3, 5, 7) over GF(2^8) mod x^8 + x^4 + x^3 + x + 1 (64 → 64), fewest XOR and lowest depth",
+      "ours": "392 XOR @ depth 10",
+      "points": [
+        "392 g · 0 AND · GD 10 · AD 0 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/groestl_mixbytes_low_xor_a0_ad0_g392_gd10.slp",
+        "440 g · 0 AND · GD 6 · AD 0 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/groestl_mixbytes_low_gd_a0_ad0_g440_gd6.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact AND / AND-depth count for SM3, Grøstl P / Q, JH E8, Threefish, ACORN-128v3 or MORUS in usnistgov/Circuits (NIST Circuit Complexity list) or the Bristol Fashion MPC circuits; the SM3 zero-knowledge circuit of Sensors 2022 (PMC9414062) is an R1CS arithmetic circuit, not a Boolean netlist; no Grøstl MixBytes XOR count in Kranz–Leander–Stoffelen–Wiemer (ToSC 2017) or the 2011 byte-slicing Grøstl paper, as reported by the release (PRIOR_ART_PROOF.json); our own searches found nothing further. Context only.",
+          "source": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "392 XOR at depth 10 or 440 XOR at depth 6; no published SLP for this matrix was found. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195292"
+    },
+    {
+      "id": "jh-e8",
+      "kind": "circuit",
+      "family": "iso-sm3-sha3-finalists-caesar-acorn-morus",
+      "release": "boolean-circuits",
+      "subdir": "releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits",
+      "commit": "c16ed48a7b738657aa4b036bb3a55c0ffe5dc310",
+      "target": "JH permutation E8, 42 rounds (1024 → 1024, MSB-first bits), fewest AND and lowest AND-depth",
+      "ours": "330,457 gates · 53,760 AND · GD 409",
+      "points": [
+        "330,457 g · 53,760 AND · GD 409 · AD 126 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/jh_e8_low_and_a53760_ad126_g330457_gd409.slp",
+        "314,011 g · 64,512 AND · GD 336 · AD 84 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/jh_e8_low_ad_a64512_ad84_g314011_gd336.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Wu's JH Round-3 specification: the bitsliced 'ss' S-box formula, evaluated directly with the per-round constants folded, needs 91,452 nonlinear operations over 42 rounds (re-derived by the release as 42·256·8 + 5,436; a count from the specification, not a published circuit)",
+          "source": "https://personal.ntu.edu.sg/wuhj/research/publications/2011_JH_Round3.pdf",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND / AND-depth count for SM3, Grøstl P / Q, JH E8, Threefish, ACORN-128v3 or MORUS in usnistgov/Circuits (NIST Circuit Complexity list) or the Bristol Fashion MPC circuits; the SM3 zero-knowledge circuit of Sensors 2022 (PMC9414062) is an R1CS arithmetic circuit, not a Boolean netlist; no Grøstl MixBytes XOR count in Kranz–Leander–Stoffelen–Wiemer (ToSC 2017) or the 2011 byte-slicing Grøstl paper, as reported by the release (PRIOR_ART_PROOF.json); our own searches found nothing further. Context only.",
+          "source": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "per-round constants select S0 or S1 directly (5,316 S0 and 5,436 S1 calls), so no selection AND gates: 53,760 AND at AD 126, or 64,512 AND at AD 84. The 91,452-operation figure from Wu's 'ss' formula is a count from the specification, not a published circuit, so this is listed as first published",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195292"
+    },
+    {
+      "id": "jh-sboxes",
+      "kind": "circuit",
+      "family": "iso-sm3-sha3-finalists-caesar-acorn-morus",
+      "release": "boolean-circuits",
+      "subdir": "releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits",
+      "commit": "c16ed48a7b738657aa4b036bb3a55c0ffe5dc310",
+      "target": "JH 4-bit S-boxes S0 and S1 (4 → 4)",
+      "ours": "23 gates · 5 AND · GD 6",
+      "points": [
+        "23 g · 5 AND · GD 6 · AD 3 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/jh_s0_low_and_a5_ad3_g23_gd6.slp",
+        "24 g · 5 AND · GD 8 · AD 3 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/jh_s1_low_and_a5_ad3_g24_gd8.slp",
+        "22 g · 6 AND · GD 6 · AD 2 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/jh_s0_low_ad_a6_ad2_g22_gd6.slp",
+        "21 g · 6 AND · GD 5 · AD 2 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/jh_s1_low_ad_a6_ad2_g21_gd5.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Multiplicative complexity of 4-bit bijective S-boxes: Zajac–Jókay (Cryptogr. Commun. 2014), Stoffelen (FSE 2016), Bilgin et al. (ToSC 2020, AND count and AND-depth classes); MC = 5 for S0 and S1 agrees with these classifications",
+          "source": "https://doi.org/10.46586/tosc.v2020.i1.144-184",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND / AND-depth count for SM3, Grøstl P / Q, JH E8, Threefish, ACORN-128v3 or MORUS in usnistgov/Circuits (NIST Circuit Complexity list) or the Bristol Fashion MPC circuits; the SM3 zero-knowledge circuit of Sensors 2022 (PMC9414062) is an R1CS arithmetic circuit, not a Boolean netlist; no Grøstl MixBytes XOR count in Kranz–Leander–Stoffelen–Wiemer (ToSC 2017) or the 2011 byte-slicing Grøstl paper, as reported by the release (PRIOR_ART_PROOF.json); our own searches found nothing further. Context only.",
+          "source": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "5 AND matches the multiplicative complexity of 4-bit S-boxes from the published classifications, and 6 AND at AND-depth 2 is a standard trade-off; not counted as records",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195292"
+    },
+    {
+      "id": "threefish256-enc",
+      "kind": "circuit",
+      "family": "iso-sm3-sha3-finalists-caesar-acorn-morus",
+      "release": "boolean-circuits",
+      "subdir": "releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits",
+      "commit": "c16ed48a7b738657aa4b036bb3a55c0ffe5dc310",
+      "target": "Threefish-256 encryption, 72 rounds (640 in: key ‖ tweak ‖ plaintext, little-endian 64-bit words, bits LSB-first → 256 out), fewest AND and lowest AND-depth",
+      "ours": "92,895 gates · 15,866 AND · GD 5,705",
+      "points": [
+        "92,895 g · 15,866 AND · GD 5,705 · AD 1,863 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/threefish256_enc_low_and_a15866_ad1863_g92895_gd5705.slp",
+        "132,269 g · 49,124 AND · GD 1,208 · AD 596 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/threefish256_enc_balanced_a49124_ad596_g132269_gd1208.slp",
+        "200,618 g · 94,690 AND · GD 967 · AD 402 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/threefish256_enc_low_ad_a94690_ad402_g200618_gd967.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact AND / AND-depth count for SM3, Grøstl P / Q, JH E8, Threefish, ACORN-128v3 or MORUS in usnistgov/Circuits (NIST Circuit Complexity list) or the Bristol Fashion MPC circuits; the SM3 zero-knowledge circuit of Sensors 2022 (PMC9414062) is an R1CS arithmetic circuit, not a Boolean netlist; no Grøstl MixBytes XOR count in Kranz–Leander–Stoffelen–Wiemer (ToSC 2017) or the 2011 byte-slicing Grøstl paper, as reported by the release (PRIOR_ART_PROOF.json); our own searches found nothing further. Context only.",
+          "source": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "key schedule computed in-circuit, shared key-tweak sums: 15,866 AND (AD 1,863), 49,124 AND at AD 596, 94,690 AND at AD 402. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195292"
+    },
+    {
+      "id": "threefish512-enc",
+      "kind": "circuit",
+      "family": "iso-sm3-sha3-finalists-caesar-acorn-morus",
+      "release": "boolean-circuits",
+      "subdir": "releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits",
+      "commit": "c16ed48a7b738657aa4b036bb3a55c0ffe5dc310",
+      "target": "Threefish-512 encryption, 72 rounds (1152 in → 512 out), fewest AND and lowest AND-depth",
+      "ours": "175,858 gates · 29,315 AND · GD 5,267",
+      "points": [
+        "175,858 g · 29,315 AND · GD 5,267 · AD 1,707 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/threefish512_enc_low_and_a29315_ad1707_g175858_gd5267.slp",
+        "250,935 g · 92,292 AND · GD 1,236 · AD 597 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/threefish512_enc_balanced_a92292_ad597_g250935_gd1236.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact AND / AND-depth count for SM3, Grøstl P / Q, JH E8, Threefish, ACORN-128v3 or MORUS in usnistgov/Circuits (NIST Circuit Complexity list) or the Bristol Fashion MPC circuits; the SM3 zero-knowledge circuit of Sensors 2022 (PMC9414062) is an R1CS arithmetic circuit, not a Boolean netlist; no Grøstl MixBytes XOR count in Kranz–Leander–Stoffelen–Wiemer (ToSC 2017) or the 2011 byte-slicing Grøstl paper, as reported by the release (PRIOR_ART_PROOF.json); our own searches found nothing further. Context only.",
+          "source": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "29,315 AND (AD 1,707) or 92,292 AND at AD 597. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195292"
+    },
+    {
+      "id": "acorn128v3-init",
+      "kind": "circuit",
+      "family": "iso-sm3-sha3-finalists-caesar-acorn-morus",
+      "release": "boolean-circuits",
+      "subdir": "releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits",
+      "commit": "c16ed48a7b738657aa4b036bb3a55c0ffe5dc310",
+      "target": "ACORN-128v3 initialization, 1,792 steps from the all-zero state (key ‖ nonce, 256 → 293-bit state)",
+      "ours": "50,925 gates · 4,961 AND · GD 276",
+      "points": [
+        "50,925 g · 4,961 AND · GD 276 · AD 35 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/acorn128v3_init_a4961_ad35_g50925_gd276.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact AND / AND-depth count for SM3, Grøstl P / Q, JH E8, Threefish, ACORN-128v3 or MORUS in usnistgov/Circuits (NIST Circuit Complexity list) or the Bristol Fashion MPC circuits; the SM3 zero-knowledge circuit of Sensors 2022 (PMC9414062) is an R1CS arithmetic circuit, not a Boolean netlist; no Grøstl MixBytes XOR count in Kranz–Leander–Stoffelen–Wiemer (ToSC 2017) or the 2011 byte-slicing Grøstl paper, as reported by the release (PRIOR_ART_PROOF.json); our own searches found nothing further. Context only.",
+          "source": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "constant propagation from the all-zero state: 4,961 AND instead of 3 · 1,792 = 5,376, at AD 35",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195292"
+    },
+    {
+      "id": "acorn128v3-aead-empty",
+      "kind": "circuit",
+      "family": "iso-sm3-sha3-finalists-caesar-acorn-morus",
+      "release": "boolean-circuits",
+      "subdir": "releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits",
+      "commit": "c16ed48a7b738657aa4b036bb3a55c0ffe5dc310",
+      "target": "ACORN-128v3 authenticated encryption of empty associated data and plaintext: initialization, padding and finalization (3,072 steps, key ‖ nonce 256 → 128-bit tag)",
+      "ours": "86,034 gates · 8,231 AND · GD 445",
+      "points": [
+        "86,034 g · 8,231 AND · GD 445 · AD 61 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/acorn128v3_aead_empty_a8231_ad61_g86034_gd445.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact AND / AND-depth count for SM3, Grøstl P / Q, JH E8, Threefish, ACORN-128v3 or MORUS in usnistgov/Circuits (NIST Circuit Complexity list) or the Bristol Fashion MPC circuits; the SM3 zero-knowledge circuit of Sensors 2022 (PMC9414062) is an R1CS arithmetic circuit, not a Boolean netlist; no Grøstl MixBytes XOR count in Kranz–Leander–Stoffelen–Wiemer (ToSC 2017) or the 2011 byte-slicing Grøstl paper, as reported by the release (PRIOR_ART_PROOF.json); our own searches found nothing further. Context only.",
+          "source": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "8,231 AND instead of 3 · 3,072 = 9,216, at AD 61",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195292"
+    },
+    {
+      "id": "acorn128v3-step32",
+      "kind": "circuit",
+      "family": "iso-sm3-sha3-finalists-caesar-acorn-morus",
+      "release": "boolean-circuits",
+      "subdir": "releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits",
+      "commit": "c16ed48a7b738657aa4b036bb3a55c0ffe5dc310",
+      "target": "ACORN-128v3 32-step state update (293-bit state + 32 message bits → state + 32 keystream bits, ca = cb = 1)",
+      "ours": "992 gates · 96 AND · GD 10",
+      "points": [
+        "992 g · 96 AND · GD 10 · AD 1 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/acorn128v3_step32_a96_ad1_g992_gd10.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact AND / AND-depth count for SM3, Grøstl P / Q, JH E8, Threefish, ACORN-128v3 or MORUS in usnistgov/Circuits (NIST Circuit Complexity list) or the Bristol Fashion MPC circuits; the SM3 zero-knowledge circuit of Sensors 2022 (PMC9414062) is an R1CS arithmetic circuit, not a Boolean netlist; no Grøstl MixBytes XOR count in Kranz–Leander–Stoffelen–Wiemer (ToSC 2017) or the 2011 byte-slicing Grøstl paper, as reported by the release (PRIOR_ART_PROOF.json); our own searches found nothing further. Context only.",
+          "source": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "3 AND per step as in the specification; AND-depth 1 follows from the 48-step tap distance. Written directly from the specification; not counted as a record",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195292"
+    },
+    {
+      "id": "morus-state-update",
+      "kind": "circuit",
+      "family": "iso-sm3-sha3-finalists-caesar-acorn-morus",
+      "release": "boolean-circuits",
+      "subdir": "releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits",
+      "commit": "c16ed48a7b738657aa4b036bb3a55c0ffe5dc310",
+      "target": "MORUS-640 and MORUS-1280 StateUpdate (5 sub-rounds; 768 → 640 and 1536 → 1280)",
+      "ours": "2,432 gates · 640 AND · GD 6",
+      "points": [
+        "2,432 g · 640 AND · GD 6 · AD 2 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/morus640_state_update_a640_ad2_g2432_gd6.slp",
+        "4,864 g · 1,280 AND · GD 6 · AD 2 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/morus1280_state_update_a1280_ad2_g4864_gd6.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact AND / AND-depth count for SM3, Grøstl P / Q, JH E8, Threefish, ACORN-128v3 or MORUS in usnistgov/Circuits (NIST Circuit Complexity list) or the Bristol Fashion MPC circuits; the SM3 zero-knowledge circuit of Sensors 2022 (PMC9414062) is an R1CS arithmetic circuit, not a Boolean netlist; no Grøstl MixBytes XOR count in Kranz–Leander–Stoffelen–Wiemer (ToSC 2017) or the 2011 byte-slicing Grøstl paper, as reported by the release (PRIOR_ART_PROOF.json); our own searches found nothing further. Context only.",
+          "source": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "one AND per state bit per sub-round, as in the specification; written directly from the specification and not counted as a record",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195292"
+    },
+    {
+      "id": "morus640-init",
+      "kind": "circuit",
+      "family": "iso-sm3-sha3-finalists-caesar-acorn-morus",
+      "release": "boolean-circuits",
+      "subdir": "releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits",
+      "commit": "c16ed48a7b738657aa4b036bb3a55c0ffe5dc310",
+      "target": "MORUS-640-128 initialization, 16 rounds (key ‖ nonce 256 → 640-bit state, key added back)",
+      "ours": "34,500 gates · 9,728 AND · GD 79",
+      "points": [
+        "34,500 g · 9,728 AND · GD 79 · AD 26 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/morus640_128_init_a9728_ad26_g34500_gd79.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact AND / AND-depth count for SM3, Grøstl P / Q, JH E8, Threefish, ACORN-128v3 or MORUS in usnistgov/Circuits (NIST Circuit Complexity list) or the Bristol Fashion MPC circuits; the SM3 zero-knowledge circuit of Sensors 2022 (PMC9414062) is an R1CS arithmetic circuit, not a Boolean netlist; no Grøstl MixBytes XOR count in Kranz–Leander–Stoffelen–Wiemer (ToSC 2017) or the 2011 byte-slicing Grøstl paper, as reported by the release (PRIOR_ART_PROOF.json); our own searches found nothing further. Context only.",
+          "source": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "round 0 folded by constant propagation: 9,728 AND instead of 16 · 640 = 10,240, at AD 26",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195292"
+    },
+    {
+      "id": "morus1280-init",
+      "kind": "circuit",
+      "family": "iso-sm3-sha3-finalists-caesar-acorn-morus",
+      "release": "boolean-circuits",
+      "subdir": "releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits",
+      "commit": "c16ed48a7b738657aa4b036bb3a55c0ffe5dc310",
+      "target": "MORUS-1280-128 initialization, 16 rounds (key ‖ nonce 256 → 1280-bit state, key added back)",
+      "ours": "68,912 gates · 19,456 AND · GD 79",
+      "points": [
+        "68,912 g · 19,456 AND · GD 79 · AD 26 · file releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits/circuits/morus1280_128_init_a19456_ad26_g68912_gd79.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact AND / AND-depth count for SM3, Grøstl P / Q, JH E8, Threefish, ACORN-128v3 or MORUS in usnistgov/Circuits (NIST Circuit Complexity list) or the Bristol Fashion MPC circuits; the SM3 zero-knowledge circuit of Sensors 2022 (PMC9414062) is an R1CS arithmetic circuit, not a Boolean netlist; no Grøstl MixBytes XOR count in Kranz–Leander–Stoffelen–Wiemer (ToSC 2017) or the 2011 byte-slicing Grøstl paper, as reported by the release (PRIOR_ART_PROOF.json); our own searches found nothing further. Context only.",
+          "source": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "round 0 folded by constant propagation: 19,456 AND instead of 16 · 1,280 = 20,480, at AD 26",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25195292"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
