@@ -1391,6 +1391,15 @@
       "page": null
     },
     {
+      "id": "pqc-frodokem-sntrup761-masked",
+      "title": "FrodoKEM and Streamlined NTRU Prime (sntrup761) circuits for Boolean masking",
+      "kind": "circuit",
+      "intro": "47 circuits over {AND, XOR} only (no NOT, no XNOR, no constants, no dead gates, f(0) = 0, so every XOR runs share by share under Boolean masking) for two post-quantum KEMs. FrodoKEM-640/976/1344: the CDT Gaussian sampler Frodo.Sample in 32 / 32 / 27 AND or at AND-depth 6, against 68 / 68 / 49 masked AND gadgets at AND-depth 66 / 66 / 49 in the TCHES 2026 bitsliced masked sampler of Abou Haidar, Espitau, Hoffmann and Tibouchi (counted by us from their code), plus Decode on 2-share arithmetic values and 15/16-bit A2B/B2A adders. sntrup761 (q = 4591): modular add, sub, multiplication, Barrett reduction, Rq_mult3, Rq_mult_small, R3_fromRq and Round, plus ternary and decapsulation-control gadgets. Mostly two profiles per target (fewest AND gates, lowest AND-depth). LSB-first bit order, signed values in two's complement. Gates · AND gates · gate depth · AND-depth.",
+      "release": "boolean-circuits",
+      "doi": "10.5281/zenodo.25189718",
+      "page": null
+    },
+    {
       "id": "sbox",
       "title": "S-box circuits",
       "kind": "circuit",
@@ -46279,10 +46288,546 @@
         "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits at commit b7be85f (= tag v1.21.0): all 23 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 16. Function: the 11 full-primitive circuits evaluated on 4,096 vectors each (all-zero, all-one and random inputs) against the third-party rweather/lightweight-crypto implementations (commit fa4ec9a, compiled as a reference: Spongent-π[160] and π[176], Keccak-p[200] 18 rounds, Gimli-24, one Subterranean round, Saturnin-256 encryption with R = 10, D = 1, Clyde-128 encryption and decryption, KNOT-256 with 52 rounds and 6-bit constants): 4,096/4,096 matched for all 11; the five 4-bit S-box circuits checked on all 16 inputs (16/16) against the Spongent and KNOT tables, Saturnin's bitsliced S-box and the Clyde-128 inverse S-box from the same reference code. Mandal's 9 UNB circuits downloaded, recounted (INV counted as gates and as one depth level) and run through the same evaluator on 256 vectors: Spongent-160/176, Keccak-200, Gimli, Clyde-128 encryption and decryption and KNOT-256 match the reference (256/256); subterranean_perm_circ.txt matches on the 257 state bits with 7 zero padding bits; saturnin_perm_circ.txt matches 0/256: its odd output bytes are always 0 and its even bytes hold ciphertext bytes 0..15 (128/128 checked), as the release reports. Zenodo DOI 10.5281/zenodo.25181786 checked (VerifyHash, 2026-12-14, version 1.21.0, same title, linked to the boolean-circuits v1.21.0 GitHub release). usnistgov/Circuits at commit 12030e3 and the Bristol Fashion MPC-Circuits page checked: no Spongent, Keccak-f[200], Gimli, Subterranean, Saturnin, Clyde or KNOT circuit. The bundled verifier was not run"
       },
       "doi": "10.5281/zenodo.25181786"
+    },
+    {
+      "id": "frodo640-cdt-sample",
+      "kind": "circuit",
+      "family": "pqc-frodokem-sntrup761-masked",
+      "release": "boolean-circuits",
+      "subdir": "releases/233-pqc-frodokem-sntrup761-masked-circuits",
+      "commit": "18cb3edc9993e1478b3caefe85ca192c7d4979cf",
+      "target": "FrodoKEM-640 CDT Gaussian sampler Frodo.Sample, 16-bit input (sign + 15-bit prnd) → 5-bit signed sample (16 in → 5)",
+      "ours": "32 AND (AND-depth 29) or AND-depth 6 (87 AND)",
+      "points": [
+        "164 g · 32 AND · GD 69 · AD 29 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo640_cdt_sample_a32_ad29_g164_gd69.slp",
+        "204 g · 50 AND · GD 55 · AD 18 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo640_cdt_sample_a50_ad18_g204_gd55.slp",
+        "186 g · 87 AND · GD 18 · AD 6 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo640_cdt_sample_a87_ad6_g186_gd18.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Abou Haidar, Espitau, Hoffmann and Tibouchi (TCHES 2026, ePrint 2026/1363), bitsliced masked CDT sampler, artifact hoffmanncl/frodo_cdt_sampler code/gadgets_masked.c: 68 masked AND gadgets per sample at AND-depth 66 (our count from the code; the release states AD 67); same function",
+          "source": "https://github.com/hoffmanncl/frodo_cdt_sampler/blob/459db2037a3f72e94c191fd569246e13db4578db/code/gadgets_masked.c",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Abou Haidar and Hoffmann, Knuth-Yao masked sampling (ePrint 2026/2287): L - 2 masked AND, 52 for this distribution (L computed by us from the CDF table); a different sampler with different randomness use. Context only.",
+          "source": "https://eprint.iacr.org/2026/2287",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "beats the masked bitsliced CDT sampler of the TCHES 2026 artifact on AND gates (68 → 32) and on AND-depth (66 → 6); comparison is our unmasked {AND, XOR} circuit against masked AND-gadget calls in their code, one AND per gadget. Earlier masked FrodoKEM samplers (Gérard-Guerreau ePrint 2025/1065, Eid et al. TCHES 2026) are improved on by the TCHES 2026 work and were read as abstracts only",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 47 gate lists in releases/233-pqc-frodokem-sntrup761-masked-circuits at commit 18cb3ed (= tag v1.22.0): all 54 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json for all 47. Function: the 9 FrodoKEM CDT circuits exhaustively on all 65,536 16-bit inputs against Frodo.Sample written from the specification with the CDF_TABLE values of microsoft/PQCrypto-LWEKE (commit c755411; 65,536/65,536 for all 9); the 6 Decode circuits, the 4 mod-2^15/2^16 add/sub circuits each in 2 profiles and the CMOV on 262,144 random plus edge-case vectors each (0 mismatches); sntrup761 add, sub and multiplication mod 4591 exhaustively on all 21,077,281 pairs in [0, 4590]^2, Barrett reduction on all 21,068,101 inputs in [0, 4590^2], Rq_mult3, R3_fromRq and Round on all 4,591 inputs, Rq_mult_small on all 13,773 pairs, the Z_3 add/mul/MAC on all 9 / 9 / 27 valid inputs, [w = 286] on all 1,024 inputs and the 13-bit inequality on all 2^26 inputs (0 mismatches). Baseline recounted from hoffmanncl/frodo_cdt_sampler at commit 459db20, code/gadgets_masked.c: 68 masked_and_core calls per bitsliced sample for FrodoKEM-640/976 (4 ripple sec_leq of 15 AND, 1 + 3 pivot products, 4 sign-adder AND) and 49 for FrodoKEM-1344 (3 × 15 + 1 + 3); AND-depth traced through the same code: 66 and 49 (the release states 67 for 640/976); the artifact README states the sampler is checked on all 65,536 inputs against the FrodoKEM specification, i.e. it computes the same function. Knuth-Yao (ePrint 2026/2287, abstract: L - 2 masked AND): L computed from the CDF tables as 54 / 53 / 43, i.e. 52 / 51 / 41 AND. Zenodo DOI 10.5281/zenodo.25189718 checked (VerifyHash, 2026-12-14, version 1.22.0, same title, linked to the boolean-circuits v1.22.0 GitHub release). ePrint 2026/1363 full text returned HTTP 403 and was not read; ePrint 2025/1308, 2026/728 and 2026/2287 abstracts read. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25189718",
+      "headline": {
+        "metric": "AND gates",
+        "before": 68,
+        "after": 32,
+        "by": "Abou Haidar, Espitau, Hoffmann, Tibouchi (TCHES 2026) frodo_cdt_sampler",
+        "note": "AND-depth 66 → 6 with the 87-AND profile; same Frodo.Sample function, checked on all 65,536 inputs",
+        "src": "https://github.com/hoffmanncl/frodo_cdt_sampler/blob/459db2037a3f72e94c191fd569246e13db4578db/code/gadgets_masked.c"
+      }
+    },
+    {
+      "id": "frodo976-cdt-sample",
+      "kind": "circuit",
+      "family": "pqc-frodokem-sntrup761-masked",
+      "release": "boolean-circuits",
+      "subdir": "releases/233-pqc-frodokem-sntrup761-masked-circuits",
+      "commit": "18cb3edc9993e1478b3caefe85ca192c7d4979cf",
+      "target": "FrodoKEM-976 CDT Gaussian sampler Frodo.Sample, 16-bit input (sign + 15-bit prnd) → 5-bit signed sample (16 in → 5)",
+      "ours": "32 AND (AND-depth 29) or AND-depth 6 (76 AND)",
+      "points": [
+        "152 g · 32 AND · GD 69 · AD 29 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo976_cdt_sample_a32_ad29_g152_gd69.slp",
+        "185 g · 51 AND · GD 53 · AD 18 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo976_cdt_sample_a51_ad18_g185_gd53.slp",
+        "158 g · 76 AND · GD 19 · AD 6 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo976_cdt_sample_a76_ad6_g158_gd19.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Abou Haidar, Espitau, Hoffmann and Tibouchi (TCHES 2026, ePrint 2026/1363), bitsliced masked CDT sampler, artifact hoffmanncl/frodo_cdt_sampler code/gadgets_masked.c: 68 masked AND gadgets per sample at AND-depth 66 (our count from the code; the release states AD 67); same function",
+          "source": "https://github.com/hoffmanncl/frodo_cdt_sampler/blob/459db2037a3f72e94c191fd569246e13db4578db/code/gadgets_masked.c",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Abou Haidar and Hoffmann, Knuth-Yao masked sampling (ePrint 2026/2287): L - 2 masked AND, 51 for this distribution (L computed by us from the CDF table); a different sampler with different randomness use. Context only.",
+          "source": "https://eprint.iacr.org/2026/2287",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "beats the masked bitsliced CDT sampler of the TCHES 2026 artifact on AND gates (68 → 32) and on AND-depth (66 → 6); comparison is our unmasked {AND, XOR} circuit against masked AND-gadget calls in their code, one AND per gadget. Earlier masked FrodoKEM samplers (Gérard-Guerreau ePrint 2025/1065, Eid et al. TCHES 2026) are improved on by the TCHES 2026 work and were read as abstracts only",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 47 gate lists in releases/233-pqc-frodokem-sntrup761-masked-circuits at commit 18cb3ed (= tag v1.22.0): all 54 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json for all 47. Function: the 9 FrodoKEM CDT circuits exhaustively on all 65,536 16-bit inputs against Frodo.Sample written from the specification with the CDF_TABLE values of microsoft/PQCrypto-LWEKE (commit c755411; 65,536/65,536 for all 9); the 6 Decode circuits, the 4 mod-2^15/2^16 add/sub circuits each in 2 profiles and the CMOV on 262,144 random plus edge-case vectors each (0 mismatches); sntrup761 add, sub and multiplication mod 4591 exhaustively on all 21,077,281 pairs in [0, 4590]^2, Barrett reduction on all 21,068,101 inputs in [0, 4590^2], Rq_mult3, R3_fromRq and Round on all 4,591 inputs, Rq_mult_small on all 13,773 pairs, the Z_3 add/mul/MAC on all 9 / 9 / 27 valid inputs, [w = 286] on all 1,024 inputs and the 13-bit inequality on all 2^26 inputs (0 mismatches). Baseline recounted from hoffmanncl/frodo_cdt_sampler at commit 459db20, code/gadgets_masked.c: 68 masked_and_core calls per bitsliced sample for FrodoKEM-640/976 (4 ripple sec_leq of 15 AND, 1 + 3 pivot products, 4 sign-adder AND) and 49 for FrodoKEM-1344 (3 × 15 + 1 + 3); AND-depth traced through the same code: 66 and 49 (the release states 67 for 640/976); the artifact README states the sampler is checked on all 65,536 inputs against the FrodoKEM specification, i.e. it computes the same function. Knuth-Yao (ePrint 2026/2287, abstract: L - 2 masked AND): L computed from the CDF tables as 54 / 53 / 43, i.e. 52 / 51 / 41 AND. Zenodo DOI 10.5281/zenodo.25189718 checked (VerifyHash, 2026-12-14, version 1.22.0, same title, linked to the boolean-circuits v1.22.0 GitHub release). ePrint 2026/1363 full text returned HTTP 403 and was not read; ePrint 2025/1308, 2026/728 and 2026/2287 abstracts read. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25189718",
+      "headline": {
+        "metric": "AND gates",
+        "before": 68,
+        "after": 32,
+        "by": "Abou Haidar, Espitau, Hoffmann, Tibouchi (TCHES 2026) frodo_cdt_sampler",
+        "note": "AND-depth 66 → 6 with the 76-AND profile; same Frodo.Sample function, checked on all 65,536 inputs",
+        "src": "https://github.com/hoffmanncl/frodo_cdt_sampler/blob/459db2037a3f72e94c191fd569246e13db4578db/code/gadgets_masked.c"
+      }
+    },
+    {
+      "id": "frodo1344-cdt-sample",
+      "kind": "circuit",
+      "family": "pqc-frodokem-sntrup761-masked",
+      "release": "boolean-circuits",
+      "subdir": "releases/233-pqc-frodokem-sntrup761-masked-circuits",
+      "commit": "18cb3edc9993e1478b3caefe85ca192c7d4979cf",
+      "target": "FrodoKEM-1344 CDT Gaussian sampler Frodo.Sample, 16-bit input (sign + 15-bit prnd) → 4-bit signed sample (16 in → 4)",
+      "ours": "27 AND (AND-depth 24) or AND-depth 6 (53 AND)",
+      "points": [
+        "104 g · 27 AND · GD 53 · AD 24 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo1344_cdt_sample_a27_ad24_g104_gd53.slp",
+        "119 g · 45 AND · GD 33 · AD 16 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo1344_cdt_sample_a45_ad16_g119_gd33.slp",
+        "109 g · 53 AND · GD 18 · AD 6 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo1344_cdt_sample_a53_ad6_g109_gd18.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Abou Haidar, Espitau, Hoffmann and Tibouchi (TCHES 2026, ePrint 2026/1363), bitsliced masked CDT sampler, artifact hoffmanncl/frodo_cdt_sampler code/gadgets_masked.c: 49 masked AND gadgets per sample at AND-depth 49 (our count from the code; the release states AD 49); same function",
+          "source": "https://github.com/hoffmanncl/frodo_cdt_sampler/blob/459db2037a3f72e94c191fd569246e13db4578db/code/gadgets_masked.c",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Abou Haidar and Hoffmann, Knuth-Yao masked sampling (ePrint 2026/2287): L - 2 masked AND, 41 for this distribution (L computed by us from the CDF table); a different sampler with different randomness use. Context only.",
+          "source": "https://eprint.iacr.org/2026/2287",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "beats the masked bitsliced CDT sampler of the TCHES 2026 artifact on AND gates (49 → 27) and on AND-depth (49 → 6); comparison is our unmasked {AND, XOR} circuit against masked AND-gadget calls in their code, one AND per gadget. Earlier masked FrodoKEM samplers (Gérard-Guerreau ePrint 2025/1065, Eid et al. TCHES 2026) are improved on by the TCHES 2026 work and were read as abstracts only",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 47 gate lists in releases/233-pqc-frodokem-sntrup761-masked-circuits at commit 18cb3ed (= tag v1.22.0): all 54 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json for all 47. Function: the 9 FrodoKEM CDT circuits exhaustively on all 65,536 16-bit inputs against Frodo.Sample written from the specification with the CDF_TABLE values of microsoft/PQCrypto-LWEKE (commit c755411; 65,536/65,536 for all 9); the 6 Decode circuits, the 4 mod-2^15/2^16 add/sub circuits each in 2 profiles and the CMOV on 262,144 random plus edge-case vectors each (0 mismatches); sntrup761 add, sub and multiplication mod 4591 exhaustively on all 21,077,281 pairs in [0, 4590]^2, Barrett reduction on all 21,068,101 inputs in [0, 4590^2], Rq_mult3, R3_fromRq and Round on all 4,591 inputs, Rq_mult_small on all 13,773 pairs, the Z_3 add/mul/MAC on all 9 / 9 / 27 valid inputs, [w = 286] on all 1,024 inputs and the 13-bit inequality on all 2^26 inputs (0 mismatches). Baseline recounted from hoffmanncl/frodo_cdt_sampler at commit 459db20, code/gadgets_masked.c: 68 masked_and_core calls per bitsliced sample for FrodoKEM-640/976 (4 ripple sec_leq of 15 AND, 1 + 3 pivot products, 4 sign-adder AND) and 49 for FrodoKEM-1344 (3 × 15 + 1 + 3); AND-depth traced through the same code: 66 and 49 (the release states 67 for 640/976); the artifact README states the sampler is checked on all 65,536 inputs against the FrodoKEM specification, i.e. it computes the same function. Knuth-Yao (ePrint 2026/2287, abstract: L - 2 masked AND): L computed from the CDF tables as 54 / 53 / 43, i.e. 52 / 51 / 41 AND. Zenodo DOI 10.5281/zenodo.25189718 checked (VerifyHash, 2026-12-14, version 1.22.0, same title, linked to the boolean-circuits v1.22.0 GitHub release). ePrint 2026/1363 full text returned HTTP 403 and was not read; ePrint 2025/1308, 2026/728 and 2026/2287 abstracts read. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25189718",
+      "headline": {
+        "metric": "AND gates",
+        "before": 49,
+        "after": 27,
+        "by": "Abou Haidar, Espitau, Hoffmann, Tibouchi (TCHES 2026) frodo_cdt_sampler",
+        "note": "AND-depth 49 → 6 with the 53-AND profile; same Frodo.Sample function, checked on all 65,536 inputs",
+        "src": "https://github.com/hoffmanncl/frodo_cdt_sampler/blob/459db2037a3f72e94c191fd569246e13db4578db/code/gadgets_masked.c"
+      }
+    },
+    {
+      "id": "frodo640-decode-a2b",
+      "kind": "circuit",
+      "family": "pqc-frodokem-sntrup761-masked",
+      "release": "boolean-circuits",
+      "subdir": "releases/233-pqc-frodokem-sntrup761-masked-circuits",
+      "commit": "18cb3edc9993e1478b3caefe85ca192c7d4979cf",
+      "target": "FrodoKEM-640 Decode of a 2-share arithmetic value: ((a + b) mod 2^15 + 2^12) >> 13 mod 2^2 (30 in → 2)",
+      "ours": "61 gates · 16 AND",
+      "points": [
+        "61 g · 16 AND · GD 38 · AD 14 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo640_decode_a2b_a16_ad14_g61_gd38.slp",
+        "100 g · 51 AND · GD 11 · AD 5 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo640_decode_a2b_a51_ad5_g100_gd11.slp"
+      ],
+      "compared_with": [],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "no published gate-level circuit or exact AND count for FrodoKEM Decode on arithmetic shares found",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 47 gate lists in releases/233-pqc-frodokem-sntrup761-masked-circuits at commit 18cb3ed (= tag v1.22.0): all 54 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json for all 47. Function: the 9 FrodoKEM CDT circuits exhaustively on all 65,536 16-bit inputs against Frodo.Sample written from the specification with the CDF_TABLE values of microsoft/PQCrypto-LWEKE (commit c755411; 65,536/65,536 for all 9); the 6 Decode circuits, the 4 mod-2^15/2^16 add/sub circuits each in 2 profiles and the CMOV on 262,144 random plus edge-case vectors each (0 mismatches); sntrup761 add, sub and multiplication mod 4591 exhaustively on all 21,077,281 pairs in [0, 4590]^2, Barrett reduction on all 21,068,101 inputs in [0, 4590^2], Rq_mult3, R3_fromRq and Round on all 4,591 inputs, Rq_mult_small on all 13,773 pairs, the Z_3 add/mul/MAC on all 9 / 9 / 27 valid inputs, [w = 286] on all 1,024 inputs and the 13-bit inequality on all 2^26 inputs (0 mismatches). Baseline recounted from hoffmanncl/frodo_cdt_sampler at commit 459db20, code/gadgets_masked.c: 68 masked_and_core calls per bitsliced sample for FrodoKEM-640/976 (4 ripple sec_leq of 15 AND, 1 + 3 pivot products, 4 sign-adder AND) and 49 for FrodoKEM-1344 (3 × 15 + 1 + 3); AND-depth traced through the same code: 66 and 49 (the release states 67 for 640/976); the artifact README states the sampler is checked on all 65,536 inputs against the FrodoKEM specification, i.e. it computes the same function. Knuth-Yao (ePrint 2026/2287, abstract: L - 2 masked AND): L computed from the CDF tables as 54 / 53 / 43, i.e. 52 / 51 / 41 AND. Zenodo DOI 10.5281/zenodo.25189718 checked (VerifyHash, 2026-12-14, version 1.22.0, same title, linked to the boolean-circuits v1.22.0 GitHub release). ePrint 2026/1363 full text returned HTTP 403 and was not read; ePrint 2025/1308, 2026/728 and 2026/2287 abstracts read. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25189718"
+    },
+    {
+      "id": "frodo976-decode-a2b",
+      "kind": "circuit",
+      "family": "pqc-frodokem-sntrup761-masked",
+      "release": "boolean-circuits",
+      "subdir": "releases/233-pqc-frodokem-sntrup761-masked-circuits",
+      "commit": "18cb3edc9993e1478b3caefe85ca192c7d4979cf",
+      "target": "FrodoKEM-976 Decode of a 2-share arithmetic value: ((a + b) mod 2^16 + 2^12) >> 13 mod 2^3 (32 in → 3)",
+      "ours": "68 gates · 18 AND",
+      "points": [
+        "68 g · 18 AND · GD 41 · AD 15 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo976_decode_a2b_a18_ad15_g68_gd41.slp",
+        "113 g · 58 AND · GD 11 · AD 5 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo976_decode_a2b_a58_ad5_g113_gd11.slp"
+      ],
+      "compared_with": [],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "no published gate-level circuit or exact AND count for FrodoKEM Decode on arithmetic shares found",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 47 gate lists in releases/233-pqc-frodokem-sntrup761-masked-circuits at commit 18cb3ed (= tag v1.22.0): all 54 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json for all 47. Function: the 9 FrodoKEM CDT circuits exhaustively on all 65,536 16-bit inputs against Frodo.Sample written from the specification with the CDF_TABLE values of microsoft/PQCrypto-LWEKE (commit c755411; 65,536/65,536 for all 9); the 6 Decode circuits, the 4 mod-2^15/2^16 add/sub circuits each in 2 profiles and the CMOV on 262,144 random plus edge-case vectors each (0 mismatches); sntrup761 add, sub and multiplication mod 4591 exhaustively on all 21,077,281 pairs in [0, 4590]^2, Barrett reduction on all 21,068,101 inputs in [0, 4590^2], Rq_mult3, R3_fromRq and Round on all 4,591 inputs, Rq_mult_small on all 13,773 pairs, the Z_3 add/mul/MAC on all 9 / 9 / 27 valid inputs, [w = 286] on all 1,024 inputs and the 13-bit inequality on all 2^26 inputs (0 mismatches). Baseline recounted from hoffmanncl/frodo_cdt_sampler at commit 459db20, code/gadgets_masked.c: 68 masked_and_core calls per bitsliced sample for FrodoKEM-640/976 (4 ripple sec_leq of 15 AND, 1 + 3 pivot products, 4 sign-adder AND) and 49 for FrodoKEM-1344 (3 × 15 + 1 + 3); AND-depth traced through the same code: 66 and 49 (the release states 67 for 640/976); the artifact README states the sampler is checked on all 65,536 inputs against the FrodoKEM specification, i.e. it computes the same function. Knuth-Yao (ePrint 2026/2287, abstract: L - 2 masked AND): L computed from the CDF tables as 54 / 53 / 43, i.e. 52 / 51 / 41 AND. Zenodo DOI 10.5281/zenodo.25189718 checked (VerifyHash, 2026-12-14, version 1.22.0, same title, linked to the boolean-circuits v1.22.0 GitHub release). ePrint 2026/1363 full text returned HTTP 403 and was not read; ePrint 2025/1308, 2026/728 and 2026/2287 abstracts read. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25189718"
+    },
+    {
+      "id": "frodo1344-decode-a2b",
+      "kind": "circuit",
+      "family": "pqc-frodokem-sntrup761-masked",
+      "release": "boolean-circuits",
+      "subdir": "releases/233-pqc-frodokem-sntrup761-masked-circuits",
+      "commit": "18cb3edc9993e1478b3caefe85ca192c7d4979cf",
+      "target": "FrodoKEM-1344 Decode of a 2-share arithmetic value: ((a + b) mod 2^16 + 2^11) >> 12 mod 2^4 (32 in → 4)",
+      "ours": "71 gates · 19 AND",
+      "points": [
+        "71 g · 19 AND · GD 41 · AD 15 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo1344_decode_a2b_a19_ad15_g71_gd41.slp",
+        "115 g · 59 AND · GD 11 · AD 5 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo1344_decode_a2b_a59_ad5_g115_gd11.slp"
+      ],
+      "compared_with": [],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "no published gate-level circuit or exact AND count for FrodoKEM Decode on arithmetic shares found",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 47 gate lists in releases/233-pqc-frodokem-sntrup761-masked-circuits at commit 18cb3ed (= tag v1.22.0): all 54 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json for all 47. Function: the 9 FrodoKEM CDT circuits exhaustively on all 65,536 16-bit inputs against Frodo.Sample written from the specification with the CDF_TABLE values of microsoft/PQCrypto-LWEKE (commit c755411; 65,536/65,536 for all 9); the 6 Decode circuits, the 4 mod-2^15/2^16 add/sub circuits each in 2 profiles and the CMOV on 262,144 random plus edge-case vectors each (0 mismatches); sntrup761 add, sub and multiplication mod 4591 exhaustively on all 21,077,281 pairs in [0, 4590]^2, Barrett reduction on all 21,068,101 inputs in [0, 4590^2], Rq_mult3, R3_fromRq and Round on all 4,591 inputs, Rq_mult_small on all 13,773 pairs, the Z_3 add/mul/MAC on all 9 / 9 / 27 valid inputs, [w = 286] on all 1,024 inputs and the 13-bit inequality on all 2^26 inputs (0 mismatches). Baseline recounted from hoffmanncl/frodo_cdt_sampler at commit 459db20, code/gadgets_masked.c: 68 masked_and_core calls per bitsliced sample for FrodoKEM-640/976 (4 ripple sec_leq of 15 AND, 1 + 3 pivot products, 4 sign-adder AND) and 49 for FrodoKEM-1344 (3 × 15 + 1 + 3); AND-depth traced through the same code: 66 and 49 (the release states 67 for 640/976); the artifact README states the sampler is checked on all 65,536 inputs against the FrodoKEM specification, i.e. it computes the same function. Knuth-Yao (ePrint 2026/2287, abstract: L - 2 masked AND): L computed from the CDF tables as 54 / 53 / 43, i.e. 52 / 51 / 41 AND. Zenodo DOI 10.5281/zenodo.25189718 checked (VerifyHash, 2026-12-14, version 1.22.0, same title, linked to the boolean-circuits v1.22.0 GitHub release). ePrint 2026/1363 full text returned HTTP 403 and was not read; ePrint 2025/1308, 2026/728 and 2026/2287 abstracts read. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25189718"
+    },
+    {
+      "id": "frodo-a2b-b2a-adders",
+      "kind": "circuit",
+      "family": "pqc-frodokem-sntrup761-masked",
+      "release": "boolean-circuits",
+      "subdir": "releases/233-pqc-frodokem-sntrup761-masked-circuits",
+      "commit": "18cb3edc9993e1478b3caefe85ca192c7d4979cf",
+      "target": "(a ± b) mod 2^15 and mod 2^16 (FrodoKEM SecA2B / SecB2A cores; 30 or 32 in → 15 or 16)",
+      "ours": "14 / 15 AND (ripple) or AND-depth 5",
+      "points": [
+        "frodo_add_mod2_15: 69 g · 14 AND · GD 41 · AD 14 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo_add_mod2_15_a14_ad14_g69_gd41.slp",
+        "frodo_add_mod2_15: 105 g · 51 AND · GD 10 · AD 5 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo_add_mod2_15_a51_ad5_g105_gd10.slp",
+        "frodo_sub_mod2_15: 96 g · 14 AND · GD 68 · AD 14 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo_sub_mod2_15_a14_ad14_g96_gd68.slp",
+        "frodo_sub_mod2_15: 181 g · 51 AND · GD 19 · AD 5 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo_sub_mod2_15_a51_ad5_g181_gd19.slp",
+        "frodo_add_mod2_16: 74 g · 15 AND · GD 44 · AD 15 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo_add_mod2_16_a15_ad15_g74_gd44.slp",
+        "frodo_add_mod2_16: 116 g · 57 AND · GD 10 · AD 5 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo_add_mod2_16_a57_ad5_g116_gd10.slp",
+        "frodo_sub_mod2_16: 103 g · 15 AND · GD 73 · AD 15 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo_sub_mod2_16_a15_ad15_g103_gd73.slp",
+        "frodo_sub_mod2_16: 201 g · 57 AND · GD 19 · AD 5 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/frodo_sub_mod2_16_a57_ad5_g201_gd19.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Bristol Fashion adder64.txt: 64-bit adder in 63 AND (n - 1 AND ripple adder); low-depth parallel-prefix adders (Sklansky, Kogge-Stone) are textbook. Context only.",
+          "source": "https://nigelsmart.github.io/MPC-Circuits/adder64.txt",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "generic n-bit modular adders and subtractors (n - 1 AND ripple, parallel-prefix for low AND-depth); building blocks, not counted as records",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 47 gate lists in releases/233-pqc-frodokem-sntrup761-masked-circuits at commit 18cb3ed (= tag v1.22.0): all 54 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json for all 47. Function: the 9 FrodoKEM CDT circuits exhaustively on all 65,536 16-bit inputs against Frodo.Sample written from the specification with the CDF_TABLE values of microsoft/PQCrypto-LWEKE (commit c755411; 65,536/65,536 for all 9); the 6 Decode circuits, the 4 mod-2^15/2^16 add/sub circuits each in 2 profiles and the CMOV on 262,144 random plus edge-case vectors each (0 mismatches); sntrup761 add, sub and multiplication mod 4591 exhaustively on all 21,077,281 pairs in [0, 4590]^2, Barrett reduction on all 21,068,101 inputs in [0, 4590^2], Rq_mult3, R3_fromRq and Round on all 4,591 inputs, Rq_mult_small on all 13,773 pairs, the Z_3 add/mul/MAC on all 9 / 9 / 27 valid inputs, [w = 286] on all 1,024 inputs and the 13-bit inequality on all 2^26 inputs (0 mismatches). Baseline recounted from hoffmanncl/frodo_cdt_sampler at commit 459db20, code/gadgets_masked.c: 68 masked_and_core calls per bitsliced sample for FrodoKEM-640/976 (4 ripple sec_leq of 15 AND, 1 + 3 pivot products, 4 sign-adder AND) and 49 for FrodoKEM-1344 (3 × 15 + 1 + 3); AND-depth traced through the same code: 66 and 49 (the release states 67 for 640/976); the artifact README states the sampler is checked on all 65,536 inputs against the FrodoKEM specification, i.e. it computes the same function. Knuth-Yao (ePrint 2026/2287, abstract: L - 2 masked AND): L computed from the CDF tables as 54 / 53 / 43, i.e. 52 / 51 / 41 AND. Zenodo DOI 10.5281/zenodo.25189718 checked (VerifyHash, 2026-12-14, version 1.22.0, same title, linked to the boolean-circuits v1.22.0 GitHub release). ePrint 2026/1363 full text returned HTTP 403 and was not read; ePrint 2025/1308, 2026/728 and 2026/2287 abstracts read. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25189718"
+    },
+    {
+      "id": "sntrup761-add-mod4591",
+      "kind": "circuit",
+      "family": "pqc-frodokem-sntrup761-masked",
+      "release": "boolean-circuits",
+      "subdir": "releases/233-pqc-frodokem-sntrup761-masked-circuits",
+      "commit": "18cb3edc9993e1478b3caefe85ca192c7d4979cf",
+      "target": "sntrup761 Modular addition (a + b) mod 4591 on [0, 4590]^2 (26 in → 13)",
+      "ours": "175 gates · 38 AND",
+      "points": [
+        "175 g · 38 AND · GD 99 · AD 26 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_add_mod4591_a38_ad26_g175_gd99.slp",
+        "242 g · 96 AND · GD 16 · AD 6 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_add_mod4591_a96_ad6_g242_gd16.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Land, Marotzke, Richter-Brockmann and Güneysu, gadget-based masking of sntrup761 decapsulation in hardware (TCHES 2024, ePrint 2023/105): reports HDL area and randomness, no gate-level circuit or AND count for this function. Context only.",
+          "source": "https://eprint.iacr.org/2023/105",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "no published gate-level circuit for this sntrup761 (q = 4591) function found; usnistgov/Circuits has none",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 47 gate lists in releases/233-pqc-frodokem-sntrup761-masked-circuits at commit 18cb3ed (= tag v1.22.0): all 54 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json for all 47. Function: the 9 FrodoKEM CDT circuits exhaustively on all 65,536 16-bit inputs against Frodo.Sample written from the specification with the CDF_TABLE values of microsoft/PQCrypto-LWEKE (commit c755411; 65,536/65,536 for all 9); the 6 Decode circuits, the 4 mod-2^15/2^16 add/sub circuits each in 2 profiles and the CMOV on 262,144 random plus edge-case vectors each (0 mismatches); sntrup761 add, sub and multiplication mod 4591 exhaustively on all 21,077,281 pairs in [0, 4590]^2, Barrett reduction on all 21,068,101 inputs in [0, 4590^2], Rq_mult3, R3_fromRq and Round on all 4,591 inputs, Rq_mult_small on all 13,773 pairs, the Z_3 add/mul/MAC on all 9 / 9 / 27 valid inputs, [w = 286] on all 1,024 inputs and the 13-bit inequality on all 2^26 inputs (0 mismatches). Baseline recounted from hoffmanncl/frodo_cdt_sampler at commit 459db20, code/gadgets_masked.c: 68 masked_and_core calls per bitsliced sample for FrodoKEM-640/976 (4 ripple sec_leq of 15 AND, 1 + 3 pivot products, 4 sign-adder AND) and 49 for FrodoKEM-1344 (3 × 15 + 1 + 3); AND-depth traced through the same code: 66 and 49 (the release states 67 for 640/976); the artifact README states the sampler is checked on all 65,536 inputs against the FrodoKEM specification, i.e. it computes the same function. Knuth-Yao (ePrint 2026/2287, abstract: L - 2 masked AND): L computed from the CDF tables as 54 / 53 / 43, i.e. 52 / 51 / 41 AND. Zenodo DOI 10.5281/zenodo.25189718 checked (VerifyHash, 2026-12-14, version 1.22.0, same title, linked to the boolean-circuits v1.22.0 GitHub release). ePrint 2026/1363 full text returned HTTP 403 and was not read; ePrint 2025/1308, 2026/728 and 2026/2287 abstracts read. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25189718"
+    },
+    {
+      "id": "sntrup761-sub-mod4591",
+      "kind": "circuit",
+      "family": "pqc-frodokem-sntrup761-masked",
+      "release": "boolean-circuits",
+      "subdir": "releases/233-pqc-frodokem-sntrup761-masked-circuits",
+      "commit": "18cb3edc9993e1478b3caefe85ca192c7d4979cf",
+      "target": "sntrup761 Modular subtraction (a - b) mod 4591 on [0, 4590]^2 (26 in → 13)",
+      "ours": "134 gates · 25 AND",
+      "points": [
+        "134 g · 25 AND · GD 89 · AD 25 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_sub_mod4591_a25_ad25_g134_gd89.slp",
+        "323 g · 94 AND · GD 23 · AD 6 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_sub_mod4591_a94_ad6_g323_gd23.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Land, Marotzke, Richter-Brockmann and Güneysu, gadget-based masking of sntrup761 decapsulation in hardware (TCHES 2024, ePrint 2023/105): reports HDL area and randomness, no gate-level circuit or AND count for this function. Context only.",
+          "source": "https://eprint.iacr.org/2023/105",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "no published gate-level circuit for this sntrup761 (q = 4591) function found; usnistgov/Circuits has none",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 47 gate lists in releases/233-pqc-frodokem-sntrup761-masked-circuits at commit 18cb3ed (= tag v1.22.0): all 54 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json for all 47. Function: the 9 FrodoKEM CDT circuits exhaustively on all 65,536 16-bit inputs against Frodo.Sample written from the specification with the CDF_TABLE values of microsoft/PQCrypto-LWEKE (commit c755411; 65,536/65,536 for all 9); the 6 Decode circuits, the 4 mod-2^15/2^16 add/sub circuits each in 2 profiles and the CMOV on 262,144 random plus edge-case vectors each (0 mismatches); sntrup761 add, sub and multiplication mod 4591 exhaustively on all 21,077,281 pairs in [0, 4590]^2, Barrett reduction on all 21,068,101 inputs in [0, 4590^2], Rq_mult3, R3_fromRq and Round on all 4,591 inputs, Rq_mult_small on all 13,773 pairs, the Z_3 add/mul/MAC on all 9 / 9 / 27 valid inputs, [w = 286] on all 1,024 inputs and the 13-bit inequality on all 2^26 inputs (0 mismatches). Baseline recounted from hoffmanncl/frodo_cdt_sampler at commit 459db20, code/gadgets_masked.c: 68 masked_and_core calls per bitsliced sample for FrodoKEM-640/976 (4 ripple sec_leq of 15 AND, 1 + 3 pivot products, 4 sign-adder AND) and 49 for FrodoKEM-1344 (3 × 15 + 1 + 3); AND-depth traced through the same code: 66 and 49 (the release states 67 for 640/976); the artifact README states the sampler is checked on all 65,536 inputs against the FrodoKEM specification, i.e. it computes the same function. Knuth-Yao (ePrint 2026/2287, abstract: L - 2 masked AND): L computed from the CDF tables as 54 / 53 / 43, i.e. 52 / 51 / 41 AND. Zenodo DOI 10.5281/zenodo.25189718 checked (VerifyHash, 2026-12-14, version 1.22.0, same title, linked to the boolean-circuits v1.22.0 GitHub release). ePrint 2026/1363 full text returned HTTP 403 and was not read; ePrint 2025/1308, 2026/728 and 2026/2287 abstracts read. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25189718"
+    },
+    {
+      "id": "sntrup761-mul3",
+      "kind": "circuit",
+      "family": "pqc-frodokem-sntrup761-masked",
+      "release": "boolean-circuits",
+      "subdir": "releases/233-pqc-frodokem-sntrup761-masked-circuits",
+      "commit": "18cb3edc9993e1478b3caefe85ca192c7d4979cf",
+      "target": "sntrup761 Rq_mult3: 3a mod 4591 on [0, 4590] (13 in → 13)",
+      "ours": "138 gates · 46 AND",
+      "points": [
+        "138 g · 46 AND · GD 54 · AD 24 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_mul3_mod4591_a46_ad24_g138_gd54.slp",
+        "364 g · 139 AND · GD 17 · AD 6 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_mul3_mod4591_a139_ad6_g364_gd17.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Land, Marotzke, Richter-Brockmann and Güneysu, gadget-based masking of sntrup761 decapsulation in hardware (TCHES 2024, ePrint 2023/105): reports HDL area and randomness, no gate-level circuit or AND count for this function. Context only.",
+          "source": "https://eprint.iacr.org/2023/105",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "no published gate-level circuit for this sntrup761 (q = 4591) function found; usnistgov/Circuits has none",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 47 gate lists in releases/233-pqc-frodokem-sntrup761-masked-circuits at commit 18cb3ed (= tag v1.22.0): all 54 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json for all 47. Function: the 9 FrodoKEM CDT circuits exhaustively on all 65,536 16-bit inputs against Frodo.Sample written from the specification with the CDF_TABLE values of microsoft/PQCrypto-LWEKE (commit c755411; 65,536/65,536 for all 9); the 6 Decode circuits, the 4 mod-2^15/2^16 add/sub circuits each in 2 profiles and the CMOV on 262,144 random plus edge-case vectors each (0 mismatches); sntrup761 add, sub and multiplication mod 4591 exhaustively on all 21,077,281 pairs in [0, 4590]^2, Barrett reduction on all 21,068,101 inputs in [0, 4590^2], Rq_mult3, R3_fromRq and Round on all 4,591 inputs, Rq_mult_small on all 13,773 pairs, the Z_3 add/mul/MAC on all 9 / 9 / 27 valid inputs, [w = 286] on all 1,024 inputs and the 13-bit inequality on all 2^26 inputs (0 mismatches). Baseline recounted from hoffmanncl/frodo_cdt_sampler at commit 459db20, code/gadgets_masked.c: 68 masked_and_core calls per bitsliced sample for FrodoKEM-640/976 (4 ripple sec_leq of 15 AND, 1 + 3 pivot products, 4 sign-adder AND) and 49 for FrodoKEM-1344 (3 × 15 + 1 + 3); AND-depth traced through the same code: 66 and 49 (the release states 67 for 640/976); the artifact README states the sampler is checked on all 65,536 inputs against the FrodoKEM specification, i.e. it computes the same function. Knuth-Yao (ePrint 2026/2287, abstract: L - 2 masked AND): L computed from the CDF tables as 54 / 53 / 43, i.e. 52 / 51 / 41 AND. Zenodo DOI 10.5281/zenodo.25189718 checked (VerifyHash, 2026-12-14, version 1.22.0, same title, linked to the boolean-circuits v1.22.0 GitHub release). ePrint 2026/1363 full text returned HTTP 403 and was not read; ePrint 2025/1308, 2026/728 and 2026/2287 abstracts read. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25189718"
+    },
+    {
+      "id": "sntrup761-rq-mul-small",
+      "kind": "circuit",
+      "family": "pqc-frodokem-sntrup761-masked",
+      "release": "boolean-circuits",
+      "subdir": "releases/233-pqc-frodokem-sntrup761-masked-circuits",
+      "commit": "18cb3edc9993e1478b3caefe85ca192c7d4979cf",
+      "target": "sntrup761 Rq_mult_small: a · s for a in [-2295, 2295], s in {-1, 0, +1} (15 in → 13)",
+      "ours": "61 gates · 25 AND",
+      "points": [
+        "61 g · 25 AND · GD 25 · AD 12 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_rq_mul_small_a25_ad12_g61_gd25.slp",
+        "91 g · 35 AND · GD 12 · AD 4 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_rq_mul_small_a35_ad4_g91_gd12.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Land, Marotzke, Richter-Brockmann and Güneysu, gadget-based masking of sntrup761 decapsulation in hardware (TCHES 2024, ePrint 2023/105): reports HDL area and randomness, no gate-level circuit or AND count for this function. Context only.",
+          "source": "https://eprint.iacr.org/2023/105",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "no published gate-level circuit for this sntrup761 (q = 4591) function found; usnistgov/Circuits has none",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 47 gate lists in releases/233-pqc-frodokem-sntrup761-masked-circuits at commit 18cb3ed (= tag v1.22.0): all 54 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json for all 47. Function: the 9 FrodoKEM CDT circuits exhaustively on all 65,536 16-bit inputs against Frodo.Sample written from the specification with the CDF_TABLE values of microsoft/PQCrypto-LWEKE (commit c755411; 65,536/65,536 for all 9); the 6 Decode circuits, the 4 mod-2^15/2^16 add/sub circuits each in 2 profiles and the CMOV on 262,144 random plus edge-case vectors each (0 mismatches); sntrup761 add, sub and multiplication mod 4591 exhaustively on all 21,077,281 pairs in [0, 4590]^2, Barrett reduction on all 21,068,101 inputs in [0, 4590^2], Rq_mult3, R3_fromRq and Round on all 4,591 inputs, Rq_mult_small on all 13,773 pairs, the Z_3 add/mul/MAC on all 9 / 9 / 27 valid inputs, [w = 286] on all 1,024 inputs and the 13-bit inequality on all 2^26 inputs (0 mismatches). Baseline recounted from hoffmanncl/frodo_cdt_sampler at commit 459db20, code/gadgets_masked.c: 68 masked_and_core calls per bitsliced sample for FrodoKEM-640/976 (4 ripple sec_leq of 15 AND, 1 + 3 pivot products, 4 sign-adder AND) and 49 for FrodoKEM-1344 (3 × 15 + 1 + 3); AND-depth traced through the same code: 66 and 49 (the release states 67 for 640/976); the artifact README states the sampler is checked on all 65,536 inputs against the FrodoKEM specification, i.e. it computes the same function. Knuth-Yao (ePrint 2026/2287, abstract: L - 2 masked AND): L computed from the CDF tables as 54 / 53 / 43, i.e. 52 / 51 / 41 AND. Zenodo DOI 10.5281/zenodo.25189718 checked (VerifyHash, 2026-12-14, version 1.22.0, same title, linked to the boolean-circuits v1.22.0 GitHub release). ePrint 2026/1363 full text returned HTTP 403 and was not read; ePrint 2025/1308, 2026/728 and 2026/2287 abstracts read. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25189718"
+    },
+    {
+      "id": "sntrup761-barrett-mod4591",
+      "kind": "circuit",
+      "family": "pqc-frodokem-sntrup761-masked",
+      "release": "boolean-circuits",
+      "subdir": "releases/233-pqc-frodokem-sntrup761-masked-circuits",
+      "commit": "18cb3edc9993e1478b3caefe85ca192c7d4979cf",
+      "target": "sntrup761 Barrett reduction x mod 4591 for x in [0, 4590^2] (25 in → 13)",
+      "ours": "514 gates · 127 AND",
+      "points": [
+        "514 g · 127 AND · GD 126 · AD 26 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_barrett_mod4591_a127_ad26_g514_gd126.slp",
+        "865 g · 263 AND · GD 58 · AD 19 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_barrett_mod4591_a263_ad19_g865_gd58.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Land, Marotzke, Richter-Brockmann and Güneysu, gadget-based masking of sntrup761 decapsulation in hardware (TCHES 2024, ePrint 2023/105): reports HDL area and randomness, no gate-level circuit or AND count for this function. Context only.",
+          "source": "https://eprint.iacr.org/2023/105",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "no published gate-level circuit for this sntrup761 (q = 4591) function found; usnistgov/Circuits has none",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 47 gate lists in releases/233-pqc-frodokem-sntrup761-masked-circuits at commit 18cb3ed (= tag v1.22.0): all 54 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json for all 47. Function: the 9 FrodoKEM CDT circuits exhaustively on all 65,536 16-bit inputs against Frodo.Sample written from the specification with the CDF_TABLE values of microsoft/PQCrypto-LWEKE (commit c755411; 65,536/65,536 for all 9); the 6 Decode circuits, the 4 mod-2^15/2^16 add/sub circuits each in 2 profiles and the CMOV on 262,144 random plus edge-case vectors each (0 mismatches); sntrup761 add, sub and multiplication mod 4591 exhaustively on all 21,077,281 pairs in [0, 4590]^2, Barrett reduction on all 21,068,101 inputs in [0, 4590^2], Rq_mult3, R3_fromRq and Round on all 4,591 inputs, Rq_mult_small on all 13,773 pairs, the Z_3 add/mul/MAC on all 9 / 9 / 27 valid inputs, [w = 286] on all 1,024 inputs and the 13-bit inequality on all 2^26 inputs (0 mismatches). Baseline recounted from hoffmanncl/frodo_cdt_sampler at commit 459db20, code/gadgets_masked.c: 68 masked_and_core calls per bitsliced sample for FrodoKEM-640/976 (4 ripple sec_leq of 15 AND, 1 + 3 pivot products, 4 sign-adder AND) and 49 for FrodoKEM-1344 (3 × 15 + 1 + 3); AND-depth traced through the same code: 66 and 49 (the release states 67 for 640/976); the artifact README states the sampler is checked on all 65,536 inputs against the FrodoKEM specification, i.e. it computes the same function. Knuth-Yao (ePrint 2026/2287, abstract: L - 2 masked AND): L computed from the CDF tables as 54 / 53 / 43, i.e. 52 / 51 / 41 AND. Zenodo DOI 10.5281/zenodo.25189718 checked (VerifyHash, 2026-12-14, version 1.22.0, same title, linked to the boolean-circuits v1.22.0 GitHub release). ePrint 2026/1363 full text returned HTTP 403 and was not read; ePrint 2025/1308, 2026/728 and 2026/2287 abstracts read. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25189718"
+    },
+    {
+      "id": "sntrup761-mul-mod4591",
+      "kind": "circuit",
+      "family": "pqc-frodokem-sntrup761-masked",
+      "release": "boolean-circuits",
+      "subdir": "releases/233-pqc-frodokem-sntrup761-masked-circuits",
+      "commit": "18cb3edc9993e1478b3caefe85ca192c7d4979cf",
+      "target": "sntrup761 Modular multiplication (a · b) mod 4591 on [0, 4590]^2 (26 in → 13)",
+      "ours": "1,461 gates · 473 AND",
+      "points": [
+        "1,461 g · 473 AND · GD 157 · AD 38 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_mul_mod4591_a473_ad38_g1461_gd157.slp",
+        "1,884 g · 674 AND · GD 84 · AD 30 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_mul_mod4591_a674_ad30_g1884_gd84.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Land, Marotzke, Richter-Brockmann and Güneysu, gadget-based masking of sntrup761 decapsulation in hardware (TCHES 2024, ePrint 2023/105): reports HDL area and randomness, no gate-level circuit or AND count for this function. Context only.",
+          "source": "https://eprint.iacr.org/2023/105",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "no published gate-level circuit for this sntrup761 (q = 4591) function found; usnistgov/Circuits has none",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 47 gate lists in releases/233-pqc-frodokem-sntrup761-masked-circuits at commit 18cb3ed (= tag v1.22.0): all 54 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json for all 47. Function: the 9 FrodoKEM CDT circuits exhaustively on all 65,536 16-bit inputs against Frodo.Sample written from the specification with the CDF_TABLE values of microsoft/PQCrypto-LWEKE (commit c755411; 65,536/65,536 for all 9); the 6 Decode circuits, the 4 mod-2^15/2^16 add/sub circuits each in 2 profiles and the CMOV on 262,144 random plus edge-case vectors each (0 mismatches); sntrup761 add, sub and multiplication mod 4591 exhaustively on all 21,077,281 pairs in [0, 4590]^2, Barrett reduction on all 21,068,101 inputs in [0, 4590^2], Rq_mult3, R3_fromRq and Round on all 4,591 inputs, Rq_mult_small on all 13,773 pairs, the Z_3 add/mul/MAC on all 9 / 9 / 27 valid inputs, [w = 286] on all 1,024 inputs and the 13-bit inequality on all 2^26 inputs (0 mismatches). Baseline recounted from hoffmanncl/frodo_cdt_sampler at commit 459db20, code/gadgets_masked.c: 68 masked_and_core calls per bitsliced sample for FrodoKEM-640/976 (4 ripple sec_leq of 15 AND, 1 + 3 pivot products, 4 sign-adder AND) and 49 for FrodoKEM-1344 (3 × 15 + 1 + 3); AND-depth traced through the same code: 66 and 49 (the release states 67 for 640/976); the artifact README states the sampler is checked on all 65,536 inputs against the FrodoKEM specification, i.e. it computes the same function. Knuth-Yao (ePrint 2026/2287, abstract: L - 2 masked AND): L computed from the CDF tables as 54 / 53 / 43, i.e. 52 / 51 / 41 AND. Zenodo DOI 10.5281/zenodo.25189718 checked (VerifyHash, 2026-12-14, version 1.22.0, same title, linked to the boolean-circuits v1.22.0 GitHub release). ePrint 2026/1363 full text returned HTTP 403 and was not read; ePrint 2025/1308, 2026/728 and 2026/2287 abstracts read. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25189718"
+    },
+    {
+      "id": "sntrup761-r3-from-rq",
+      "kind": "circuit",
+      "family": "pqc-frodokem-sntrup761-masked",
+      "release": "boolean-circuits",
+      "subdir": "releases/233-pqc-frodokem-sntrup761-masked-circuits",
+      "commit": "18cb3edc9993e1478b3caefe85ca192c7d4979cf",
+      "target": "sntrup761 R3_fromRq: F3_freeze(a) for a in [-2295, 2295] → {-1, 0, +1} (13 in → 2)",
+      "ours": "73 gates · 19 AND",
+      "points": [
+        "73 g · 19 AND · GD 18 · AD 5 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_r3_from_rq_a19_ad5_g73_gd18.slp",
+        "73 g · 20 AND · GD 14 · AD 4 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_r3_from_rq_a20_ad4_g73_gd14.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Land, Marotzke, Richter-Brockmann and Güneysu, gadget-based masking of sntrup761 decapsulation in hardware (TCHES 2024, ePrint 2023/105): reports HDL area and randomness, no gate-level circuit or AND count for this function. Context only.",
+          "source": "https://eprint.iacr.org/2023/105",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "no published gate-level circuit for this sntrup761 (q = 4591) function found; usnistgov/Circuits has none",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 47 gate lists in releases/233-pqc-frodokem-sntrup761-masked-circuits at commit 18cb3ed (= tag v1.22.0): all 54 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json for all 47. Function: the 9 FrodoKEM CDT circuits exhaustively on all 65,536 16-bit inputs against Frodo.Sample written from the specification with the CDF_TABLE values of microsoft/PQCrypto-LWEKE (commit c755411; 65,536/65,536 for all 9); the 6 Decode circuits, the 4 mod-2^15/2^16 add/sub circuits each in 2 profiles and the CMOV on 262,144 random plus edge-case vectors each (0 mismatches); sntrup761 add, sub and multiplication mod 4591 exhaustively on all 21,077,281 pairs in [0, 4590]^2, Barrett reduction on all 21,068,101 inputs in [0, 4590^2], Rq_mult3, R3_fromRq and Round on all 4,591 inputs, Rq_mult_small on all 13,773 pairs, the Z_3 add/mul/MAC on all 9 / 9 / 27 valid inputs, [w = 286] on all 1,024 inputs and the 13-bit inequality on all 2^26 inputs (0 mismatches). Baseline recounted from hoffmanncl/frodo_cdt_sampler at commit 459db20, code/gadgets_masked.c: 68 masked_and_core calls per bitsliced sample for FrodoKEM-640/976 (4 ripple sec_leq of 15 AND, 1 + 3 pivot products, 4 sign-adder AND) and 49 for FrodoKEM-1344 (3 × 15 + 1 + 3); AND-depth traced through the same code: 66 and 49 (the release states 67 for 640/976); the artifact README states the sampler is checked on all 65,536 inputs against the FrodoKEM specification, i.e. it computes the same function. Knuth-Yao (ePrint 2026/2287, abstract: L - 2 masked AND): L computed from the CDF tables as 54 / 53 / 43, i.e. 52 / 51 / 41 AND. Zenodo DOI 10.5281/zenodo.25189718 checked (VerifyHash, 2026-12-14, version 1.22.0, same title, linked to the boolean-circuits v1.22.0 GitHub release). ePrint 2026/1363 full text returned HTTP 403 and was not read; ePrint 2025/1308, 2026/728 and 2026/2287 abstracts read. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25189718"
+    },
+    {
+      "id": "sntrup761-round",
+      "kind": "circuit",
+      "family": "pqc-frodokem-sntrup761-masked",
+      "release": "boolean-circuits",
+      "subdir": "releases/233-pqc-frodokem-sntrup761-masked-circuits",
+      "commit": "18cb3edc9993e1478b3caefe85ca192c7d4979cf",
+      "target": "sntrup761 Round(a) = a - F3_freeze(a) for a in [-2295, 2295] (13 in → 13)",
+      "ours": "134 gates · 31 AND",
+      "points": [
+        "134 g · 31 AND · GD 54 · AD 17 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_round_a31_ad17_g134_gd54.slp",
+        "208 g · 78 AND · GD 16 · AD 5 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_round_a78_ad5_g208_gd16.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Land, Marotzke, Richter-Brockmann and Güneysu, gadget-based masking of sntrup761 decapsulation in hardware (TCHES 2024, ePrint 2023/105): reports HDL area and randomness, no gate-level circuit or AND count for this function. Context only.",
+          "source": "https://eprint.iacr.org/2023/105",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "no published gate-level circuit for this sntrup761 (q = 4591) function found; usnistgov/Circuits has none",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 47 gate lists in releases/233-pqc-frodokem-sntrup761-masked-circuits at commit 18cb3ed (= tag v1.22.0): all 54 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json for all 47. Function: the 9 FrodoKEM CDT circuits exhaustively on all 65,536 16-bit inputs against Frodo.Sample written from the specification with the CDF_TABLE values of microsoft/PQCrypto-LWEKE (commit c755411; 65,536/65,536 for all 9); the 6 Decode circuits, the 4 mod-2^15/2^16 add/sub circuits each in 2 profiles and the CMOV on 262,144 random plus edge-case vectors each (0 mismatches); sntrup761 add, sub and multiplication mod 4591 exhaustively on all 21,077,281 pairs in [0, 4590]^2, Barrett reduction on all 21,068,101 inputs in [0, 4590^2], Rq_mult3, R3_fromRq and Round on all 4,591 inputs, Rq_mult_small on all 13,773 pairs, the Z_3 add/mul/MAC on all 9 / 9 / 27 valid inputs, [w = 286] on all 1,024 inputs and the 13-bit inequality on all 2^26 inputs (0 mismatches). Baseline recounted from hoffmanncl/frodo_cdt_sampler at commit 459db20, code/gadgets_masked.c: 68 masked_and_core calls per bitsliced sample for FrodoKEM-640/976 (4 ripple sec_leq of 15 AND, 1 + 3 pivot products, 4 sign-adder AND) and 49 for FrodoKEM-1344 (3 × 15 + 1 + 3); AND-depth traced through the same code: 66 and 49 (the release states 67 for 640/976); the artifact README states the sampler is checked on all 65,536 inputs against the FrodoKEM specification, i.e. it computes the same function. Knuth-Yao (ePrint 2026/2287, abstract: L - 2 masked AND): L computed from the CDF tables as 54 / 53 / 43, i.e. 52 / 51 / 41 AND. Zenodo DOI 10.5281/zenodo.25189718 checked (VerifyHash, 2026-12-14, version 1.22.0, same title, linked to the boolean-circuits v1.22.0 GitHub release). ePrint 2026/1363 full text returned HTTP 403 and was not read; ePrint 2025/1308, 2026/728 and 2026/2287 abstracts read. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25189718"
+    },
+    {
+      "id": "sntrup761-z3-gadgets",
+      "kind": "circuit",
+      "family": "pqc-frodokem-sntrup761-masked",
+      "release": "boolean-circuits",
+      "subdir": "releases/233-pqc-frodokem-sntrup761-masked-circuits",
+      "commit": "18cb3edc9993e1478b3caefe85ca192c7d4979cf",
+      "target": "sntrup761 R/3 ternary add, multiply and multiply-accumulate on 2-bit encodings of {-1, 0, +1} (4 or 6 in → 2)",
+      "ours": "2 AND (add, mul) · 4 AND (MAC)",
+      "points": [
+        "sntrup761_z3_add: 7 g · 2 AND · GD 4 · AD 1 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_z3_add_a2_ad1_g7_gd4.slp",
+        "sntrup761_z3_mul: 3 g · 2 AND · GD 2 · AD 2 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_z3_mul_a2_ad2_g3_gd2.slp",
+        "sntrup761_z3_mul: 5 g · 2 AND · GD 3 · AD 1 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_z3_mul_a2_ad1_g5_gd3.slp",
+        "sntrup761_z3_mac: 10 g · 4 AND · GD 6 · AD 3 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_z3_mac_a4_ad3_g10_gd6.slp",
+        "sntrup761_z3_mac: 12 g · 4 AND · GD 7 · AD 2 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_z3_mac_a4_ad2_g12_gd7.slp"
+      ],
+      "compared_with": [],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "tiny bitsliced ternary-arithmetic gadgets; small circuits like these are too well studied to count as records, and the release's optimality argument was not checked by us",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 47 gate lists in releases/233-pqc-frodokem-sntrup761-masked-circuits at commit 18cb3ed (= tag v1.22.0): all 54 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json for all 47. Function: the 9 FrodoKEM CDT circuits exhaustively on all 65,536 16-bit inputs against Frodo.Sample written from the specification with the CDF_TABLE values of microsoft/PQCrypto-LWEKE (commit c755411; 65,536/65,536 for all 9); the 6 Decode circuits, the 4 mod-2^15/2^16 add/sub circuits each in 2 profiles and the CMOV on 262,144 random plus edge-case vectors each (0 mismatches); sntrup761 add, sub and multiplication mod 4591 exhaustively on all 21,077,281 pairs in [0, 4590]^2, Barrett reduction on all 21,068,101 inputs in [0, 4590^2], Rq_mult3, R3_fromRq and Round on all 4,591 inputs, Rq_mult_small on all 13,773 pairs, the Z_3 add/mul/MAC on all 9 / 9 / 27 valid inputs, [w = 286] on all 1,024 inputs and the 13-bit inequality on all 2^26 inputs (0 mismatches). Baseline recounted from hoffmanncl/frodo_cdt_sampler at commit 459db20, code/gadgets_masked.c: 68 masked_and_core calls per bitsliced sample for FrodoKEM-640/976 (4 ripple sec_leq of 15 AND, 1 + 3 pivot products, 4 sign-adder AND) and 49 for FrodoKEM-1344 (3 × 15 + 1 + 3); AND-depth traced through the same code: 66 and 49 (the release states 67 for 640/976); the artifact README states the sampler is checked on all 65,536 inputs against the FrodoKEM specification, i.e. it computes the same function. Knuth-Yao (ePrint 2026/2287, abstract: L - 2 masked AND): L computed from the CDF tables as 54 / 53 / 43, i.e. 52 / 51 / 41 AND. Zenodo DOI 10.5281/zenodo.25189718 checked (VerifyHash, 2026-12-14, version 1.22.0, same title, linked to the boolean-circuits v1.22.0 GitHub release). ePrint 2026/1363 full text returned HTTP 403 and was not read; ePrint 2025/1308, 2026/728 and 2026/2287 abstracts read. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25189718"
+    },
+    {
+      "id": "sntrup761-control-gadgets",
+      "kind": "circuit",
+      "family": "pqc-frodokem-sntrup761-masked",
+      "release": "boolean-circuits",
+      "subdir": "releases/233-pqc-frodokem-sntrup761-masked-circuits",
+      "commit": "18cb3edc9993e1478b3caefe85ca192c7d4979cf",
+      "target": "sntrup761 decapsulation control: [weight = 286] on 10 bits, 13-bit inequality [a ≠ b], 16-bit CMOV (10, 26 or 33 in → 1 or 16)",
+      "ours": "9 AND · 12 AND · 16 AND",
+      "points": [
+        "sntrup761_weight_eq286: 15 g · 9 AND · GD 6 · AD 4 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_weight_eq286_a9_ad4_g15_gd6.slp",
+        "sntrup761_neq13: 49 g · 12 AND · GD 13 · AD 4 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_neq13_a12_ad4_g49_gd13.slp",
+        "sntrup761_cmov16: 48 g · 16 AND · GD 3 · AD 1 · file releases/233-pqc-frodokem-sntrup761-masked-circuits/circuits/sntrup761_cmov16_a16_ad1_g48_gd3.slp"
+      ],
+      "compared_with": [],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "generic equality-to-constant, inequality and multiplexer circuits at the obvious n - 1 / n AND counts; building blocks, not counted as records",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 47 gate lists in releases/233-pqc-frodokem-sntrup761-masked-circuits at commit 18cb3ed (= tag v1.22.0): all 54 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json for all 47. Function: the 9 FrodoKEM CDT circuits exhaustively on all 65,536 16-bit inputs against Frodo.Sample written from the specification with the CDF_TABLE values of microsoft/PQCrypto-LWEKE (commit c755411; 65,536/65,536 for all 9); the 6 Decode circuits, the 4 mod-2^15/2^16 add/sub circuits each in 2 profiles and the CMOV on 262,144 random plus edge-case vectors each (0 mismatches); sntrup761 add, sub and multiplication mod 4591 exhaustively on all 21,077,281 pairs in [0, 4590]^2, Barrett reduction on all 21,068,101 inputs in [0, 4590^2], Rq_mult3, R3_fromRq and Round on all 4,591 inputs, Rq_mult_small on all 13,773 pairs, the Z_3 add/mul/MAC on all 9 / 9 / 27 valid inputs, [w = 286] on all 1,024 inputs and the 13-bit inequality on all 2^26 inputs (0 mismatches). Baseline recounted from hoffmanncl/frodo_cdt_sampler at commit 459db20, code/gadgets_masked.c: 68 masked_and_core calls per bitsliced sample for FrodoKEM-640/976 (4 ripple sec_leq of 15 AND, 1 + 3 pivot products, 4 sign-adder AND) and 49 for FrodoKEM-1344 (3 × 15 + 1 + 3); AND-depth traced through the same code: 66 and 49 (the release states 67 for 640/976); the artifact README states the sampler is checked on all 65,536 inputs against the FrodoKEM specification, i.e. it computes the same function. Knuth-Yao (ePrint 2026/2287, abstract: L - 2 masked AND): L computed from the CDF tables as 54 / 53 / 43, i.e. 52 / 51 / 41 AND. Zenodo DOI 10.5281/zenodo.25189718 checked (VerifyHash, 2026-12-14, version 1.22.0, same title, linked to the boolean-circuits v1.22.0 GitHub release). ePrint 2026/1363 full text returned HTTP 403 and was not read; ePrint 2025/1308, 2026/728 and 2026/2287 abstracts read. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25189718"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-14",
+      "kind": "published",
+      "text": "FrodoKEM and sntrup761 circuits over {AND, XOR} for Boolean masking: the FrodoKEM-640/976/1344 CDT Gaussian sampler in 32 / 32 / 27 AND gates (was 68 / 68 / 49 masked AND gadgets in the TCHES 2026 bitsliced masked sampler, counted by us from its code) or at AND-depth 6 (was 66 / 66 / 49), plus first published circuits for FrodoKEM Decode on arithmetic shares and sntrup761 arithmetic mod 4591 (add, sub, multiplication, Barrett reduction, Rq_mult3, Rq_mult_small, R3_fromRq, Round). Not claimed optimal.",
+      "link": "/research/#pqc-frodokem-sntrup761-masked"
+    },
     {
       "date": "2026-12-14",
       "kind": "published",
