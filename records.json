@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "sources": {
     "additionchains": {
       "name": "additionchains.com (Neill Clift)",
@@ -767,6 +767,15 @@
       "intro": "Second release of linear [n, r]_64 codes C over GF(64) = GF(2)[α]/(α^6 + α + 1) that are Hermitian self-orthogonal for the involution x ↦ x^8 (C ⊆ C^⊥H: G·G^(8)T = 0); the first release (which uses a different defining polynomial for GF(64)) is listed under 'GF(64)-linear Hermitian self-orthogonal codes and pure octonary stabilizer codes [[n, k, d]]_8'. The codes are given as explicit r × n generator matrices: six quasi-cyclic codes (3-quasi-cyclic with block length m = 7 at n = 21; 2-quasi-cyclic with m = 11, 13 and 15 at n = 22, 26 and 30) and two coordinate-0 shortenings of the [21, 10]_64 and [30, 11]_64 codes, of lengths 20 and 29. By the Hermitian construction of Ashikhmin–Knill and Ketkar–Klappenecker–Kumar–Sarvepalli each yields a pure octonary (q = 8) stabilizer code [[n, n − 2r, d]]_8 with d = d(C^⊥H): [[20, 2, 9]]_8, [[21, 5, 8]]_8, [[21, 3, 9]]_8, [[21, 1, 10]]_8, [[22, 2, 10]]_8, [[26, 10, 8]]_8, [[29, 9, 9]]_8 and [[30, 8, 10]]_8. Hermitian self-orthogonality, rank, quasi-cyclic invariance, the shortening relations and the exact Hermitian dual distance (no d − 1 columns of G^(8) linearly dependent — 20,494,185 subsets of d − 1 columns in total — plus a weight-d witness in C^⊥H) were checked independently by exhaustive search. Compared with the q = 64 ([[n, k]]_8 over GF(8^2)) quantum-code bounds in Markus Grassl's codetables.de (per-cell pages last changed 10.06.2024) and with M. F. Ezerman, M. Grassl, S. Ling, F. Özbudak and B. Özkaya, arXiv:2405.15057, whose nearest octonary code in this range, [[21, 4, 8]]_8, neither ties nor implies any of them. Each of the 8 raises the codetables.de lower bound by one; none is claimed optimal. By lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] they also give 5 further entries one above the listed lower bound ([[22, 1, 10]]_8, [[22, 3, 9]]_8, [[23, 2, 10]]_8, [[27, 10, 8]]_8, [[31, 8, 10]]_8); these follow directly and are listed with their parent codes, not counted separately. None of the 13 cells overlaps the first release. The release is in releases/192-record-octonary-quantum-gf64-hso-wave2 of the coding-theory-records repository. Length n · dimension k · minimum distance d (higher d is better).",
       "release": "coding-theory-records",
       "doi": "10.5281/zenodo.25169007",
+      "page": null
+    },
+    {
+      "id": "hso-gf25-quinary-qecc-wave2",
+      "title": "GF(25)-linear Hermitian self-orthogonal codes and pure quinary stabilizer codes [[n, k, d]]_5 (second release)",
+      "kind": "code",
+      "intro": "Second release of linear [n, r]_25 codes C over GF(25) = GF(5)[ω]/(ω^2 + 4ω + 2) that are Hermitian self-orthogonal for the involution x ↦ x^5 (C ⊆ C^⊥H: G·G^(5)T = 0); the first release is listed under 'GF(25)-linear Hermitian self-orthogonal codes and pure quinary stabilizer codes [[n, k, d]]_5'. The codes are given as explicit r × n generator matrices: ten quasi-twisted codes (2-quasi-cyclic with block length m = 10 and 15 at n = 20 and 30, 3-quasi-cyclic with m = 10 at n = 30, and 2- and 3-quasi-negacyclic (λ = −1) with m = 12 at n = 24 and 36) and six coordinate-0 shortenings of them, of lengths 19, 23 and 29. By the Hermitian construction of Ashikhmin–Knill and Ketkar–Klappenecker–Kumar–Sarvepalli each yields a pure quinary (q = 5) stabilizer code [[n, n − 2r, d]]_5 with d = d(C^⊥H): [[19, 5, 7]]_5, [[20, 0, 10]]_5, [[20, 4, 8]]_5, [[23, 3, 9]]_5, [[23, 5, 8]]_5, [[24, 2, 10]]_5, [[24, 4, 9]]_5, [[29, 3, 11]]_5, [[29, 5, 10]]_5, [[29, 13, 7]]_5, [[30, 2, 12]]_5, [[30, 4, 11]]_5, [[30, 6, 10]]_5, [[30, 12, 8]]_5, [[36, 14, 9]]_5, [[36, 20, 7]]_5; the [20, 10]_25 code is Hermitian self-dual. Hermitian self-orthogonality, rank, quasi-twisted invariance, the shortening relations and the exact Hermitian dual distance (no d − 1 columns of G^(5) linearly dependent — every column set checked, no symmetry used — plus a weight-d witness in C^⊥H) were checked independently by exhaustive search. Compared with the q = 25 ([[n, k]]_5 over GF(5^2)) quantum-code bounds in Markus Grassl's codetables.de (per-cell pages last changed 10.06.2024), with M. F. Ezerman, M. Grassl, S. Ling, F. Özbudak and B. Özkaya, arXiv:2405.15057, with T. Bag, H. Q. Dinh and D. Panario, arXiv:2412.13613, and with arXiv:2210.08716 (Table 7); none of the quinary codes listed there ties or implies any of them. Each of the 16 raises the codetables.de lower bound by one; none is claimed optimal. By lengthening [[n, k, d]] → [[n + 1, k, ≥ d]] and the pure subcode rule [[n, k, d]] → [[n, k − 1, ≥ d]] they also give 13 further entries one above the listed lower bound ([[20, 3, 8]]_5, [[20, 5, 7]]_5, [[21, 4, 8]]_5, [[24, 3, 9]]_5, [[25, 2, 10]]_5, [[30, 1, 12]]_5, [[30, 3, 11]]_5, [[30, 5, 10]]_5, [[30, 11, 8]]_5, [[31, 2, 12]]_5, [[31, 4, 11]]_5, [[36, 13, 9]]_5, [[37, 14, 9]]_5); these follow directly and are listed with their parent codes, not counted separately. None of the 29 cells overlaps the first release. The release is in releases/193-record-quinary-quantum-gf25-hso-wave2 of the coding-theory-records repository. Length n · dimension k · minimum distance d (higher d is better).",
+      "release": "coding-theory-records",
+      "doi": "10.5281/zenodo.25169467",
       "page": null
     },
     {
@@ -21987,6 +21996,643 @@
         "by": "Grassl, codetables.de",
         "note": "upper bound 12",
         "src": "https://www.codetables.de/QECC/QECC.php?q=64&n=30&k=8"
+      }
+    },
+    {
+      "id": "hso-gf25-n19-k5-d7",
+      "kind": "linear-code",
+      "family": "hso-gf25-quinary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/193-record-quinary-quantum-gf25-hso-wave2",
+      "commit": "4adb45a40ac3e7068ed8b5f91303faadd554d914",
+      "target": "[[19, 5]]_5 quinary stabilizer code from a Hermitian self-orthogonal [19, 7]_25 code",
+      "ours": "[[19, 5, 7]]_5",
+      "points": [
+        "[19, 7]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [19, 12, 7]_25 · pure [[19, 5, 7]]_5",
+        "coordinate-0 shortening of the [20, 8]_25 code of [[20, 4, 8]]_5 (no quasi-cyclic structure claimed) · file releases/193-record-quinary-quantum-gf25-hso-wave2/codes/q5_19_5_d7.json",
+        "also [[20, 5, ≥ 7]]_5 by lengthening (codetables.de 6..8)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[19, 5]]_5 bounds 6..8; [[20, 5]] 6..8",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=19&k=5",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and below its upper bound 8; not claimed optimal; [[20, 5, ≥ 7]]_5 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(25) = GF(5)[ω]/(ω^2 + 4ω + 2) arithmetic written from the definition, irreducibility of the defining polynomial, existence of a primitive element and the conjugation x ↦ x^5 (an involution) checked; structure checks in Python and the distance search in C, sharing no code with the release) run on the 16 generator-matrix files in releases/193-record-quinary-quantum-gf25-hso-wave2/codes/ at commit 4adb45a (= tag v1.9.0), one code at a time: entries in GF(25), n − 2r = k, rank_F25(G) = r, no zero columns, G·G^(5)T = 0 (Hermitian self-orthogonal for x ↦ x^5), invariance of the row space under the simultaneous λ-constacyclic shift of the ℓ blocks (λ = 1 for m = 10 and 15, λ = −1 for m = 12) for the 10 quasi-twisted codes, the 6 shortened codes (with a zero prepended) lying inside the row spaces of their parent codes, the bundled weight-d witness lies in C^⊥H (and outside C for k > 0; for the self-dual [20, 10]_25 code C^⊥H = C), and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(5) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(5)): no d − 1 columns are linearly dependent over GF(25) for any of the 16 (no symmetry used; 107,636,401 column sets of size at most 11 for the [30, 14]_25 code, node counts equal to the full binomial sums), so with the witnesses d(C^⊥H) = d. Controls: the size-d search finds a dependency, and a copy of the [20, 8]_25 matrix with a duplicated column is rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_5 code is pure. All 17 downloaded files (codes/, README.md, PRIOR_ART_PROOF.json) matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25169467 checked (VerifyHash, version 1.9.0, publication date 2026-12-14, linked to the coding-theory-records v1.9.0 GitHub release); codetables.de q = 25 ([[n, k]]_5 over GF(5^2)) bounds fetched live on 2026-12-14 for all 16 primary and all 13 derived parameters ([[19, 5]] 6..8; [[20, 0]] 9..11; [[20, 3]] 7..9; [[20, 4]] 7..9; [[20, 5]] 6..8; [[21, 4]] 7..9; [[23, 3]] 8..11; [[23, 5]] 7..10; [[24, 2]] 9..12; [[24, 3]] 8..11; [[24, 4]] 8..11; [[25, 2]] 9..12; [[29, 3]] 10..14; [[29, 5]] 9..13; [[29, 13]] 6..9; [[30, 1]] 11..15; [[30, 2]] 11..15; [[30, 3]] 10..14; [[30, 4]] 10..14; [[30, 5]] 9..13; [[30, 6]] 9..13; [[30, 11]] 7..10; [[30, 12]] 7..10; [[31, 2]] 11..15; [[31, 4]] 10..14; [[36, 13]] 8..12; [[36, 14]] 8..11; [[36, 20]] 6..8; [[37, 14]] 8..12; footer last change 10.06.2024), matching the release README and PRIOR_ART_PROOF.json. The other literature named in the release (arXiv:2210.08716, 2405.15057, 2412.13613) was not re-read by us; the lengthening and pure-subcode corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25169467",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 8",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=19&k=5"
+      }
+    },
+    {
+      "id": "hso-gf25-n20-k0-d10",
+      "kind": "linear-code",
+      "family": "hso-gf25-quinary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/193-record-quinary-quantum-gf25-hso-wave2",
+      "commit": "4adb45a40ac3e7068ed8b5f91303faadd554d914",
+      "target": "[[20, 0]]_5 quinary stabilizer code from a Hermitian self-orthogonal [20, 10]_25 code",
+      "ours": "[[20, 0, 10]]_5",
+      "points": [
+        "[20, 10]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [20, 10, 10]_25 · pure [[20, 0, 10]]_5",
+        "2-quasi-twisted, block length m = 10 (λ = 1, quasi-cyclic), Hermitian self-dual · file releases/193-record-quinary-quantum-gf25-hso-wave2/codes/q5_20_0_d10.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[20, 0]]_5 bounds 9..11",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=20&k=0",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 10 is one above the codetables.de lower bound 9 and below its upper bound 11; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(25) = GF(5)[ω]/(ω^2 + 4ω + 2) arithmetic written from the definition, irreducibility of the defining polynomial, existence of a primitive element and the conjugation x ↦ x^5 (an involution) checked; structure checks in Python and the distance search in C, sharing no code with the release) run on the 16 generator-matrix files in releases/193-record-quinary-quantum-gf25-hso-wave2/codes/ at commit 4adb45a (= tag v1.9.0), one code at a time: entries in GF(25), n − 2r = k, rank_F25(G) = r, no zero columns, G·G^(5)T = 0 (Hermitian self-orthogonal for x ↦ x^5), invariance of the row space under the simultaneous λ-constacyclic shift of the ℓ blocks (λ = 1 for m = 10 and 15, λ = −1 for m = 12) for the 10 quasi-twisted codes, the 6 shortened codes (with a zero prepended) lying inside the row spaces of their parent codes, the bundled weight-d witness lies in C^⊥H (and outside C for k > 0; for the self-dual [20, 10]_25 code C^⊥H = C), and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(5) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(5)): no d − 1 columns are linearly dependent over GF(25) for any of the 16 (no symmetry used; 107,636,401 column sets of size at most 11 for the [30, 14]_25 code, node counts equal to the full binomial sums), so with the witnesses d(C^⊥H) = d. Controls: the size-d search finds a dependency, and a copy of the [20, 8]_25 matrix with a duplicated column is rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_5 code is pure. All 17 downloaded files (codes/, README.md, PRIOR_ART_PROOF.json) matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25169467 checked (VerifyHash, version 1.9.0, publication date 2026-12-14, linked to the coding-theory-records v1.9.0 GitHub release); codetables.de q = 25 ([[n, k]]_5 over GF(5^2)) bounds fetched live on 2026-12-14 for all 16 primary and all 13 derived parameters ([[19, 5]] 6..8; [[20, 0]] 9..11; [[20, 3]] 7..9; [[20, 4]] 7..9; [[20, 5]] 6..8; [[21, 4]] 7..9; [[23, 3]] 8..11; [[23, 5]] 7..10; [[24, 2]] 9..12; [[24, 3]] 8..11; [[24, 4]] 8..11; [[25, 2]] 9..12; [[29, 3]] 10..14; [[29, 5]] 9..13; [[29, 13]] 6..9; [[30, 1]] 11..15; [[30, 2]] 11..15; [[30, 3]] 10..14; [[30, 4]] 10..14; [[30, 5]] 9..13; [[30, 6]] 9..13; [[30, 11]] 7..10; [[30, 12]] 7..10; [[31, 2]] 11..15; [[31, 4]] 10..14; [[36, 13]] 8..12; [[36, 14]] 8..11; [[36, 20]] 6..8; [[37, 14]] 8..12; footer last change 10.06.2024), matching the release README and PRIOR_ART_PROOF.json. The other literature named in the release (arXiv:2210.08716, 2405.15057, 2412.13613) was not re-read by us; the lengthening and pure-subcode corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25169467",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 9,
+        "after": 10,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 11",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=20&k=0"
+      }
+    },
+    {
+      "id": "hso-gf25-n20-k4-d8",
+      "kind": "linear-code",
+      "family": "hso-gf25-quinary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/193-record-quinary-quantum-gf25-hso-wave2",
+      "commit": "4adb45a40ac3e7068ed8b5f91303faadd554d914",
+      "target": "[[20, 4]]_5 quinary stabilizer code from a Hermitian self-orthogonal [20, 8]_25 code",
+      "ours": "[[20, 4, 8]]_5",
+      "points": [
+        "[20, 8]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [20, 12, 8]_25 · pure [[20, 4, 8]]_5",
+        "2-quasi-twisted, block length m = 10 (λ = 1, quasi-cyclic) · file releases/193-record-quinary-quantum-gf25-hso-wave2/codes/q5_20_4_d8.json",
+        "also [[20, 3, ≥ 8]]_5 by pure subcode (codetables.de 7..9)",
+        "also [[21, 4, ≥ 8]]_5 by lengthening (codetables.de 7..9)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[20, 4]]_5 bounds 7..9; [[20, 3]] 7..9; [[21, 4]] 7..9",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=20&k=4",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 8 is one above the codetables.de lower bound 7 and below its upper bound 9; not claimed optimal; [[20, 3, ≥ 8]]_5, [[21, 4, ≥ 8]]_5 are listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(25) = GF(5)[ω]/(ω^2 + 4ω + 2) arithmetic written from the definition, irreducibility of the defining polynomial, existence of a primitive element and the conjugation x ↦ x^5 (an involution) checked; structure checks in Python and the distance search in C, sharing no code with the release) run on the 16 generator-matrix files in releases/193-record-quinary-quantum-gf25-hso-wave2/codes/ at commit 4adb45a (= tag v1.9.0), one code at a time: entries in GF(25), n − 2r = k, rank_F25(G) = r, no zero columns, G·G^(5)T = 0 (Hermitian self-orthogonal for x ↦ x^5), invariance of the row space under the simultaneous λ-constacyclic shift of the ℓ blocks (λ = 1 for m = 10 and 15, λ = −1 for m = 12) for the 10 quasi-twisted codes, the 6 shortened codes (with a zero prepended) lying inside the row spaces of their parent codes, the bundled weight-d witness lies in C^⊥H (and outside C for k > 0; for the self-dual [20, 10]_25 code C^⊥H = C), and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(5) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(5)): no d − 1 columns are linearly dependent over GF(25) for any of the 16 (no symmetry used; 107,636,401 column sets of size at most 11 for the [30, 14]_25 code, node counts equal to the full binomial sums), so with the witnesses d(C^⊥H) = d. Controls: the size-d search finds a dependency, and a copy of the [20, 8]_25 matrix with a duplicated column is rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_5 code is pure. All 17 downloaded files (codes/, README.md, PRIOR_ART_PROOF.json) matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25169467 checked (VerifyHash, version 1.9.0, publication date 2026-12-14, linked to the coding-theory-records v1.9.0 GitHub release); codetables.de q = 25 ([[n, k]]_5 over GF(5^2)) bounds fetched live on 2026-12-14 for all 16 primary and all 13 derived parameters ([[19, 5]] 6..8; [[20, 0]] 9..11; [[20, 3]] 7..9; [[20, 4]] 7..9; [[20, 5]] 6..8; [[21, 4]] 7..9; [[23, 3]] 8..11; [[23, 5]] 7..10; [[24, 2]] 9..12; [[24, 3]] 8..11; [[24, 4]] 8..11; [[25, 2]] 9..12; [[29, 3]] 10..14; [[29, 5]] 9..13; [[29, 13]] 6..9; [[30, 1]] 11..15; [[30, 2]] 11..15; [[30, 3]] 10..14; [[30, 4]] 10..14; [[30, 5]] 9..13; [[30, 6]] 9..13; [[30, 11]] 7..10; [[30, 12]] 7..10; [[31, 2]] 11..15; [[31, 4]] 10..14; [[36, 13]] 8..12; [[36, 14]] 8..11; [[36, 20]] 6..8; [[37, 14]] 8..12; footer last change 10.06.2024), matching the release README and PRIOR_ART_PROOF.json. The other literature named in the release (arXiv:2210.08716, 2405.15057, 2412.13613) was not re-read by us; the lengthening and pure-subcode corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25169467",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 7,
+        "after": 8,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 9",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=20&k=4"
+      }
+    },
+    {
+      "id": "hso-gf25-n23-k3-d9",
+      "kind": "linear-code",
+      "family": "hso-gf25-quinary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/193-record-quinary-quantum-gf25-hso-wave2",
+      "commit": "4adb45a40ac3e7068ed8b5f91303faadd554d914",
+      "target": "[[23, 3]]_5 quinary stabilizer code from a Hermitian self-orthogonal [23, 10]_25 code",
+      "ours": "[[23, 3, 9]]_5",
+      "points": [
+        "[23, 10]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [23, 13, 9]_25 · pure [[23, 3, 9]]_5",
+        "coordinate-0 shortening of the [24, 11]_25 code of [[24, 2, 10]]_5 (no quasi-cyclic structure claimed) · file releases/193-record-quinary-quantum-gf25-hso-wave2/codes/q5_23_3_d9.json",
+        "also [[24, 3, ≥ 9]]_5 by lengthening (codetables.de 8..11)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[23, 3]]_5 bounds 8..11; [[24, 3]] 8..11",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=23&k=3",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 9 is one above the codetables.de lower bound 8 and below its upper bound 11; not claimed optimal; [[24, 3, ≥ 9]]_5 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(25) = GF(5)[ω]/(ω^2 + 4ω + 2) arithmetic written from the definition, irreducibility of the defining polynomial, existence of a primitive element and the conjugation x ↦ x^5 (an involution) checked; structure checks in Python and the distance search in C, sharing no code with the release) run on the 16 generator-matrix files in releases/193-record-quinary-quantum-gf25-hso-wave2/codes/ at commit 4adb45a (= tag v1.9.0), one code at a time: entries in GF(25), n − 2r = k, rank_F25(G) = r, no zero columns, G·G^(5)T = 0 (Hermitian self-orthogonal for x ↦ x^5), invariance of the row space under the simultaneous λ-constacyclic shift of the ℓ blocks (λ = 1 for m = 10 and 15, λ = −1 for m = 12) for the 10 quasi-twisted codes, the 6 shortened codes (with a zero prepended) lying inside the row spaces of their parent codes, the bundled weight-d witness lies in C^⊥H (and outside C for k > 0; for the self-dual [20, 10]_25 code C^⊥H = C), and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(5) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(5)): no d − 1 columns are linearly dependent over GF(25) for any of the 16 (no symmetry used; 107,636,401 column sets of size at most 11 for the [30, 14]_25 code, node counts equal to the full binomial sums), so with the witnesses d(C^⊥H) = d. Controls: the size-d search finds a dependency, and a copy of the [20, 8]_25 matrix with a duplicated column is rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_5 code is pure. All 17 downloaded files (codes/, README.md, PRIOR_ART_PROOF.json) matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25169467 checked (VerifyHash, version 1.9.0, publication date 2026-12-14, linked to the coding-theory-records v1.9.0 GitHub release); codetables.de q = 25 ([[n, k]]_5 over GF(5^2)) bounds fetched live on 2026-12-14 for all 16 primary and all 13 derived parameters ([[19, 5]] 6..8; [[20, 0]] 9..11; [[20, 3]] 7..9; [[20, 4]] 7..9; [[20, 5]] 6..8; [[21, 4]] 7..9; [[23, 3]] 8..11; [[23, 5]] 7..10; [[24, 2]] 9..12; [[24, 3]] 8..11; [[24, 4]] 8..11; [[25, 2]] 9..12; [[29, 3]] 10..14; [[29, 5]] 9..13; [[29, 13]] 6..9; [[30, 1]] 11..15; [[30, 2]] 11..15; [[30, 3]] 10..14; [[30, 4]] 10..14; [[30, 5]] 9..13; [[30, 6]] 9..13; [[30, 11]] 7..10; [[30, 12]] 7..10; [[31, 2]] 11..15; [[31, 4]] 10..14; [[36, 13]] 8..12; [[36, 14]] 8..11; [[36, 20]] 6..8; [[37, 14]] 8..12; footer last change 10.06.2024), matching the release README and PRIOR_ART_PROOF.json. The other literature named in the release (arXiv:2210.08716, 2405.15057, 2412.13613) was not re-read by us; the lengthening and pure-subcode corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25169467",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 8,
+        "after": 9,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 11",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=23&k=3"
+      }
+    },
+    {
+      "id": "hso-gf25-n23-k5-d8",
+      "kind": "linear-code",
+      "family": "hso-gf25-quinary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/193-record-quinary-quantum-gf25-hso-wave2",
+      "commit": "4adb45a40ac3e7068ed8b5f91303faadd554d914",
+      "target": "[[23, 5]]_5 quinary stabilizer code from a Hermitian self-orthogonal [23, 9]_25 code",
+      "ours": "[[23, 5, 8]]_5",
+      "points": [
+        "[23, 9]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [23, 14, 8]_25 · pure [[23, 5, 8]]_5",
+        "coordinate-0 shortening of the [24, 10]_25 code of [[24, 4, 9]]_5 (no quasi-cyclic structure claimed) · file releases/193-record-quinary-quantum-gf25-hso-wave2/codes/q5_23_5_d8.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[23, 5]]_5 bounds 7..10",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=23&k=5",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 8 is one above the codetables.de lower bound 7 and below its upper bound 10; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(25) = GF(5)[ω]/(ω^2 + 4ω + 2) arithmetic written from the definition, irreducibility of the defining polynomial, existence of a primitive element and the conjugation x ↦ x^5 (an involution) checked; structure checks in Python and the distance search in C, sharing no code with the release) run on the 16 generator-matrix files in releases/193-record-quinary-quantum-gf25-hso-wave2/codes/ at commit 4adb45a (= tag v1.9.0), one code at a time: entries in GF(25), n − 2r = k, rank_F25(G) = r, no zero columns, G·G^(5)T = 0 (Hermitian self-orthogonal for x ↦ x^5), invariance of the row space under the simultaneous λ-constacyclic shift of the ℓ blocks (λ = 1 for m = 10 and 15, λ = −1 for m = 12) for the 10 quasi-twisted codes, the 6 shortened codes (with a zero prepended) lying inside the row spaces of their parent codes, the bundled weight-d witness lies in C^⊥H (and outside C for k > 0; for the self-dual [20, 10]_25 code C^⊥H = C), and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(5) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(5)): no d − 1 columns are linearly dependent over GF(25) for any of the 16 (no symmetry used; 107,636,401 column sets of size at most 11 for the [30, 14]_25 code, node counts equal to the full binomial sums), so with the witnesses d(C^⊥H) = d. Controls: the size-d search finds a dependency, and a copy of the [20, 8]_25 matrix with a duplicated column is rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_5 code is pure. All 17 downloaded files (codes/, README.md, PRIOR_ART_PROOF.json) matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25169467 checked (VerifyHash, version 1.9.0, publication date 2026-12-14, linked to the coding-theory-records v1.9.0 GitHub release); codetables.de q = 25 ([[n, k]]_5 over GF(5^2)) bounds fetched live on 2026-12-14 for all 16 primary and all 13 derived parameters ([[19, 5]] 6..8; [[20, 0]] 9..11; [[20, 3]] 7..9; [[20, 4]] 7..9; [[20, 5]] 6..8; [[21, 4]] 7..9; [[23, 3]] 8..11; [[23, 5]] 7..10; [[24, 2]] 9..12; [[24, 3]] 8..11; [[24, 4]] 8..11; [[25, 2]] 9..12; [[29, 3]] 10..14; [[29, 5]] 9..13; [[29, 13]] 6..9; [[30, 1]] 11..15; [[30, 2]] 11..15; [[30, 3]] 10..14; [[30, 4]] 10..14; [[30, 5]] 9..13; [[30, 6]] 9..13; [[30, 11]] 7..10; [[30, 12]] 7..10; [[31, 2]] 11..15; [[31, 4]] 10..14; [[36, 13]] 8..12; [[36, 14]] 8..11; [[36, 20]] 6..8; [[37, 14]] 8..12; footer last change 10.06.2024), matching the release README and PRIOR_ART_PROOF.json. The other literature named in the release (arXiv:2210.08716, 2405.15057, 2412.13613) was not re-read by us; the lengthening and pure-subcode corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25169467",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 7,
+        "after": 8,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 10",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=23&k=5"
+      }
+    },
+    {
+      "id": "hso-gf25-n24-k2-d10",
+      "kind": "linear-code",
+      "family": "hso-gf25-quinary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/193-record-quinary-quantum-gf25-hso-wave2",
+      "commit": "4adb45a40ac3e7068ed8b5f91303faadd554d914",
+      "target": "[[24, 2]]_5 quinary stabilizer code from a Hermitian self-orthogonal [24, 11]_25 code",
+      "ours": "[[24, 2, 10]]_5",
+      "points": [
+        "[24, 11]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [24, 13, 10]_25 · pure [[24, 2, 10]]_5",
+        "2-quasi-twisted, block length m = 12 (λ = −1, quasi-negacyclic) · file releases/193-record-quinary-quantum-gf25-hso-wave2/codes/q5_24_2_d10.json",
+        "also [[25, 2, ≥ 10]]_5 by lengthening (codetables.de 9..12)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[24, 2]]_5 bounds 9..12; [[25, 2]] 9..12",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=24&k=2",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 10 is one above the codetables.de lower bound 9 and below its upper bound 12; not claimed optimal; [[25, 2, ≥ 10]]_5 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(25) = GF(5)[ω]/(ω^2 + 4ω + 2) arithmetic written from the definition, irreducibility of the defining polynomial, existence of a primitive element and the conjugation x ↦ x^5 (an involution) checked; structure checks in Python and the distance search in C, sharing no code with the release) run on the 16 generator-matrix files in releases/193-record-quinary-quantum-gf25-hso-wave2/codes/ at commit 4adb45a (= tag v1.9.0), one code at a time: entries in GF(25), n − 2r = k, rank_F25(G) = r, no zero columns, G·G^(5)T = 0 (Hermitian self-orthogonal for x ↦ x^5), invariance of the row space under the simultaneous λ-constacyclic shift of the ℓ blocks (λ = 1 for m = 10 and 15, λ = −1 for m = 12) for the 10 quasi-twisted codes, the 6 shortened codes (with a zero prepended) lying inside the row spaces of their parent codes, the bundled weight-d witness lies in C^⊥H (and outside C for k > 0; for the self-dual [20, 10]_25 code C^⊥H = C), and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(5) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(5)): no d − 1 columns are linearly dependent over GF(25) for any of the 16 (no symmetry used; 107,636,401 column sets of size at most 11 for the [30, 14]_25 code, node counts equal to the full binomial sums), so with the witnesses d(C^⊥H) = d. Controls: the size-d search finds a dependency, and a copy of the [20, 8]_25 matrix with a duplicated column is rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_5 code is pure. All 17 downloaded files (codes/, README.md, PRIOR_ART_PROOF.json) matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25169467 checked (VerifyHash, version 1.9.0, publication date 2026-12-14, linked to the coding-theory-records v1.9.0 GitHub release); codetables.de q = 25 ([[n, k]]_5 over GF(5^2)) bounds fetched live on 2026-12-14 for all 16 primary and all 13 derived parameters ([[19, 5]] 6..8; [[20, 0]] 9..11; [[20, 3]] 7..9; [[20, 4]] 7..9; [[20, 5]] 6..8; [[21, 4]] 7..9; [[23, 3]] 8..11; [[23, 5]] 7..10; [[24, 2]] 9..12; [[24, 3]] 8..11; [[24, 4]] 8..11; [[25, 2]] 9..12; [[29, 3]] 10..14; [[29, 5]] 9..13; [[29, 13]] 6..9; [[30, 1]] 11..15; [[30, 2]] 11..15; [[30, 3]] 10..14; [[30, 4]] 10..14; [[30, 5]] 9..13; [[30, 6]] 9..13; [[30, 11]] 7..10; [[30, 12]] 7..10; [[31, 2]] 11..15; [[31, 4]] 10..14; [[36, 13]] 8..12; [[36, 14]] 8..11; [[36, 20]] 6..8; [[37, 14]] 8..12; footer last change 10.06.2024), matching the release README and PRIOR_ART_PROOF.json. The other literature named in the release (arXiv:2210.08716, 2405.15057, 2412.13613) was not re-read by us; the lengthening and pure-subcode corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25169467",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 9,
+        "after": 10,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 12",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=24&k=2"
+      }
+    },
+    {
+      "id": "hso-gf25-n24-k4-d9",
+      "kind": "linear-code",
+      "family": "hso-gf25-quinary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/193-record-quinary-quantum-gf25-hso-wave2",
+      "commit": "4adb45a40ac3e7068ed8b5f91303faadd554d914",
+      "target": "[[24, 4]]_5 quinary stabilizer code from a Hermitian self-orthogonal [24, 10]_25 code",
+      "ours": "[[24, 4, 9]]_5",
+      "points": [
+        "[24, 10]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [24, 14, 9]_25 · pure [[24, 4, 9]]_5",
+        "2-quasi-twisted, block length m = 12 (λ = −1, quasi-negacyclic) · file releases/193-record-quinary-quantum-gf25-hso-wave2/codes/q5_24_4_d9.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[24, 4]]_5 bounds 8..11",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=24&k=4",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 9 is one above the codetables.de lower bound 8 and below its upper bound 11; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(25) = GF(5)[ω]/(ω^2 + 4ω + 2) arithmetic written from the definition, irreducibility of the defining polynomial, existence of a primitive element and the conjugation x ↦ x^5 (an involution) checked; structure checks in Python and the distance search in C, sharing no code with the release) run on the 16 generator-matrix files in releases/193-record-quinary-quantum-gf25-hso-wave2/codes/ at commit 4adb45a (= tag v1.9.0), one code at a time: entries in GF(25), n − 2r = k, rank_F25(G) = r, no zero columns, G·G^(5)T = 0 (Hermitian self-orthogonal for x ↦ x^5), invariance of the row space under the simultaneous λ-constacyclic shift of the ℓ blocks (λ = 1 for m = 10 and 15, λ = −1 for m = 12) for the 10 quasi-twisted codes, the 6 shortened codes (with a zero prepended) lying inside the row spaces of their parent codes, the bundled weight-d witness lies in C^⊥H (and outside C for k > 0; for the self-dual [20, 10]_25 code C^⊥H = C), and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(5) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(5)): no d − 1 columns are linearly dependent over GF(25) for any of the 16 (no symmetry used; 107,636,401 column sets of size at most 11 for the [30, 14]_25 code, node counts equal to the full binomial sums), so with the witnesses d(C^⊥H) = d. Controls: the size-d search finds a dependency, and a copy of the [20, 8]_25 matrix with a duplicated column is rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_5 code is pure. All 17 downloaded files (codes/, README.md, PRIOR_ART_PROOF.json) matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25169467 checked (VerifyHash, version 1.9.0, publication date 2026-12-14, linked to the coding-theory-records v1.9.0 GitHub release); codetables.de q = 25 ([[n, k]]_5 over GF(5^2)) bounds fetched live on 2026-12-14 for all 16 primary and all 13 derived parameters ([[19, 5]] 6..8; [[20, 0]] 9..11; [[20, 3]] 7..9; [[20, 4]] 7..9; [[20, 5]] 6..8; [[21, 4]] 7..9; [[23, 3]] 8..11; [[23, 5]] 7..10; [[24, 2]] 9..12; [[24, 3]] 8..11; [[24, 4]] 8..11; [[25, 2]] 9..12; [[29, 3]] 10..14; [[29, 5]] 9..13; [[29, 13]] 6..9; [[30, 1]] 11..15; [[30, 2]] 11..15; [[30, 3]] 10..14; [[30, 4]] 10..14; [[30, 5]] 9..13; [[30, 6]] 9..13; [[30, 11]] 7..10; [[30, 12]] 7..10; [[31, 2]] 11..15; [[31, 4]] 10..14; [[36, 13]] 8..12; [[36, 14]] 8..11; [[36, 20]] 6..8; [[37, 14]] 8..12; footer last change 10.06.2024), matching the release README and PRIOR_ART_PROOF.json. The other literature named in the release (arXiv:2210.08716, 2405.15057, 2412.13613) was not re-read by us; the lengthening and pure-subcode corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25169467",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 8,
+        "after": 9,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 11",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=24&k=4"
+      }
+    },
+    {
+      "id": "hso-gf25-n29-k3-d11",
+      "kind": "linear-code",
+      "family": "hso-gf25-quinary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/193-record-quinary-quantum-gf25-hso-wave2",
+      "commit": "4adb45a40ac3e7068ed8b5f91303faadd554d914",
+      "target": "[[29, 3]]_5 quinary stabilizer code from a Hermitian self-orthogonal [29, 13]_25 code",
+      "ours": "[[29, 3, 11]]_5",
+      "points": [
+        "[29, 13]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [29, 16, 11]_25 · pure [[29, 3, 11]]_5",
+        "coordinate-0 shortening of the [30, 14]_25 code of [[30, 2, 12]]_5 (no quasi-cyclic structure claimed) · file releases/193-record-quinary-quantum-gf25-hso-wave2/codes/q5_29_3_d11.json",
+        "also [[30, 3, ≥ 11]]_5 by lengthening (codetables.de 10..14)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[29, 3]]_5 bounds 10..14; [[30, 3]] 10..14",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=29&k=3",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 11 is one above the codetables.de lower bound 10 and below its upper bound 14; not claimed optimal; [[30, 3, ≥ 11]]_5 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(25) = GF(5)[ω]/(ω^2 + 4ω + 2) arithmetic written from the definition, irreducibility of the defining polynomial, existence of a primitive element and the conjugation x ↦ x^5 (an involution) checked; structure checks in Python and the distance search in C, sharing no code with the release) run on the 16 generator-matrix files in releases/193-record-quinary-quantum-gf25-hso-wave2/codes/ at commit 4adb45a (= tag v1.9.0), one code at a time: entries in GF(25), n − 2r = k, rank_F25(G) = r, no zero columns, G·G^(5)T = 0 (Hermitian self-orthogonal for x ↦ x^5), invariance of the row space under the simultaneous λ-constacyclic shift of the ℓ blocks (λ = 1 for m = 10 and 15, λ = −1 for m = 12) for the 10 quasi-twisted codes, the 6 shortened codes (with a zero prepended) lying inside the row spaces of their parent codes, the bundled weight-d witness lies in C^⊥H (and outside C for k > 0; for the self-dual [20, 10]_25 code C^⊥H = C), and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(5) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(5)): no d − 1 columns are linearly dependent over GF(25) for any of the 16 (no symmetry used; 107,636,401 column sets of size at most 11 for the [30, 14]_25 code, node counts equal to the full binomial sums), so with the witnesses d(C^⊥H) = d. Controls: the size-d search finds a dependency, and a copy of the [20, 8]_25 matrix with a duplicated column is rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_5 code is pure. All 17 downloaded files (codes/, README.md, PRIOR_ART_PROOF.json) matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25169467 checked (VerifyHash, version 1.9.0, publication date 2026-12-14, linked to the coding-theory-records v1.9.0 GitHub release); codetables.de q = 25 ([[n, k]]_5 over GF(5^2)) bounds fetched live on 2026-12-14 for all 16 primary and all 13 derived parameters ([[19, 5]] 6..8; [[20, 0]] 9..11; [[20, 3]] 7..9; [[20, 4]] 7..9; [[20, 5]] 6..8; [[21, 4]] 7..9; [[23, 3]] 8..11; [[23, 5]] 7..10; [[24, 2]] 9..12; [[24, 3]] 8..11; [[24, 4]] 8..11; [[25, 2]] 9..12; [[29, 3]] 10..14; [[29, 5]] 9..13; [[29, 13]] 6..9; [[30, 1]] 11..15; [[30, 2]] 11..15; [[30, 3]] 10..14; [[30, 4]] 10..14; [[30, 5]] 9..13; [[30, 6]] 9..13; [[30, 11]] 7..10; [[30, 12]] 7..10; [[31, 2]] 11..15; [[31, 4]] 10..14; [[36, 13]] 8..12; [[36, 14]] 8..11; [[36, 20]] 6..8; [[37, 14]] 8..12; footer last change 10.06.2024), matching the release README and PRIOR_ART_PROOF.json. The other literature named in the release (arXiv:2210.08716, 2405.15057, 2412.13613) was not re-read by us; the lengthening and pure-subcode corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25169467",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 10,
+        "after": 11,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 14",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=29&k=3"
+      }
+    },
+    {
+      "id": "hso-gf25-n29-k5-d10",
+      "kind": "linear-code",
+      "family": "hso-gf25-quinary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/193-record-quinary-quantum-gf25-hso-wave2",
+      "commit": "4adb45a40ac3e7068ed8b5f91303faadd554d914",
+      "target": "[[29, 5]]_5 quinary stabilizer code from a Hermitian self-orthogonal [29, 12]_25 code",
+      "ours": "[[29, 5, 10]]_5",
+      "points": [
+        "[29, 12]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [29, 17, 10]_25 · pure [[29, 5, 10]]_5",
+        "coordinate-0 shortening of the [30, 13]_25 code of [[30, 4, 11]]_5 (no quasi-cyclic structure claimed) · file releases/193-record-quinary-quantum-gf25-hso-wave2/codes/q5_29_5_d10.json",
+        "also [[30, 5, ≥ 10]]_5 by lengthening (codetables.de 9..13)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[29, 5]]_5 bounds 9..13; [[30, 5]] 9..13",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=29&k=5",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 10 is one above the codetables.de lower bound 9 and below its upper bound 13; not claimed optimal; [[30, 5, ≥ 10]]_5 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(25) = GF(5)[ω]/(ω^2 + 4ω + 2) arithmetic written from the definition, irreducibility of the defining polynomial, existence of a primitive element and the conjugation x ↦ x^5 (an involution) checked; structure checks in Python and the distance search in C, sharing no code with the release) run on the 16 generator-matrix files in releases/193-record-quinary-quantum-gf25-hso-wave2/codes/ at commit 4adb45a (= tag v1.9.0), one code at a time: entries in GF(25), n − 2r = k, rank_F25(G) = r, no zero columns, G·G^(5)T = 0 (Hermitian self-orthogonal for x ↦ x^5), invariance of the row space under the simultaneous λ-constacyclic shift of the ℓ blocks (λ = 1 for m = 10 and 15, λ = −1 for m = 12) for the 10 quasi-twisted codes, the 6 shortened codes (with a zero prepended) lying inside the row spaces of their parent codes, the bundled weight-d witness lies in C^⊥H (and outside C for k > 0; for the self-dual [20, 10]_25 code C^⊥H = C), and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(5) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(5)): no d − 1 columns are linearly dependent over GF(25) for any of the 16 (no symmetry used; 107,636,401 column sets of size at most 11 for the [30, 14]_25 code, node counts equal to the full binomial sums), so with the witnesses d(C^⊥H) = d. Controls: the size-d search finds a dependency, and a copy of the [20, 8]_25 matrix with a duplicated column is rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_5 code is pure. All 17 downloaded files (codes/, README.md, PRIOR_ART_PROOF.json) matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25169467 checked (VerifyHash, version 1.9.0, publication date 2026-12-14, linked to the coding-theory-records v1.9.0 GitHub release); codetables.de q = 25 ([[n, k]]_5 over GF(5^2)) bounds fetched live on 2026-12-14 for all 16 primary and all 13 derived parameters ([[19, 5]] 6..8; [[20, 0]] 9..11; [[20, 3]] 7..9; [[20, 4]] 7..9; [[20, 5]] 6..8; [[21, 4]] 7..9; [[23, 3]] 8..11; [[23, 5]] 7..10; [[24, 2]] 9..12; [[24, 3]] 8..11; [[24, 4]] 8..11; [[25, 2]] 9..12; [[29, 3]] 10..14; [[29, 5]] 9..13; [[29, 13]] 6..9; [[30, 1]] 11..15; [[30, 2]] 11..15; [[30, 3]] 10..14; [[30, 4]] 10..14; [[30, 5]] 9..13; [[30, 6]] 9..13; [[30, 11]] 7..10; [[30, 12]] 7..10; [[31, 2]] 11..15; [[31, 4]] 10..14; [[36, 13]] 8..12; [[36, 14]] 8..11; [[36, 20]] 6..8; [[37, 14]] 8..12; footer last change 10.06.2024), matching the release README and PRIOR_ART_PROOF.json. The other literature named in the release (arXiv:2210.08716, 2405.15057, 2412.13613) was not re-read by us; the lengthening and pure-subcode corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25169467",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 9,
+        "after": 10,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 13",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=29&k=5"
+      }
+    },
+    {
+      "id": "hso-gf25-n29-k13-d7",
+      "kind": "linear-code",
+      "family": "hso-gf25-quinary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/193-record-quinary-quantum-gf25-hso-wave2",
+      "commit": "4adb45a40ac3e7068ed8b5f91303faadd554d914",
+      "target": "[[29, 13]]_5 quinary stabilizer code from a Hermitian self-orthogonal [29, 8]_25 code",
+      "ours": "[[29, 13, 7]]_5",
+      "points": [
+        "[29, 8]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [29, 21, 7]_25 · pure [[29, 13, 7]]_5",
+        "coordinate-0 shortening of the [30, 9]_25 code of [[30, 12, 8]]_5 (no quasi-cyclic structure claimed) · file releases/193-record-quinary-quantum-gf25-hso-wave2/codes/q5_29_13_d7.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[29, 13]]_5 bounds 6..9",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=29&k=13",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and below its upper bound 9; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(25) = GF(5)[ω]/(ω^2 + 4ω + 2) arithmetic written from the definition, irreducibility of the defining polynomial, existence of a primitive element and the conjugation x ↦ x^5 (an involution) checked; structure checks in Python and the distance search in C, sharing no code with the release) run on the 16 generator-matrix files in releases/193-record-quinary-quantum-gf25-hso-wave2/codes/ at commit 4adb45a (= tag v1.9.0), one code at a time: entries in GF(25), n − 2r = k, rank_F25(G) = r, no zero columns, G·G^(5)T = 0 (Hermitian self-orthogonal for x ↦ x^5), invariance of the row space under the simultaneous λ-constacyclic shift of the ℓ blocks (λ = 1 for m = 10 and 15, λ = −1 for m = 12) for the 10 quasi-twisted codes, the 6 shortened codes (with a zero prepended) lying inside the row spaces of their parent codes, the bundled weight-d witness lies in C^⊥H (and outside C for k > 0; for the self-dual [20, 10]_25 code C^⊥H = C), and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(5) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(5)): no d − 1 columns are linearly dependent over GF(25) for any of the 16 (no symmetry used; 107,636,401 column sets of size at most 11 for the [30, 14]_25 code, node counts equal to the full binomial sums), so with the witnesses d(C^⊥H) = d. Controls: the size-d search finds a dependency, and a copy of the [20, 8]_25 matrix with a duplicated column is rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_5 code is pure. All 17 downloaded files (codes/, README.md, PRIOR_ART_PROOF.json) matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25169467 checked (VerifyHash, version 1.9.0, publication date 2026-12-14, linked to the coding-theory-records v1.9.0 GitHub release); codetables.de q = 25 ([[n, k]]_5 over GF(5^2)) bounds fetched live on 2026-12-14 for all 16 primary and all 13 derived parameters ([[19, 5]] 6..8; [[20, 0]] 9..11; [[20, 3]] 7..9; [[20, 4]] 7..9; [[20, 5]] 6..8; [[21, 4]] 7..9; [[23, 3]] 8..11; [[23, 5]] 7..10; [[24, 2]] 9..12; [[24, 3]] 8..11; [[24, 4]] 8..11; [[25, 2]] 9..12; [[29, 3]] 10..14; [[29, 5]] 9..13; [[29, 13]] 6..9; [[30, 1]] 11..15; [[30, 2]] 11..15; [[30, 3]] 10..14; [[30, 4]] 10..14; [[30, 5]] 9..13; [[30, 6]] 9..13; [[30, 11]] 7..10; [[30, 12]] 7..10; [[31, 2]] 11..15; [[31, 4]] 10..14; [[36, 13]] 8..12; [[36, 14]] 8..11; [[36, 20]] 6..8; [[37, 14]] 8..12; footer last change 10.06.2024), matching the release README and PRIOR_ART_PROOF.json. The other literature named in the release (arXiv:2210.08716, 2405.15057, 2412.13613) was not re-read by us; the lengthening and pure-subcode corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25169467",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 9",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=29&k=13"
+      }
+    },
+    {
+      "id": "hso-gf25-n30-k2-d12",
+      "kind": "linear-code",
+      "family": "hso-gf25-quinary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/193-record-quinary-quantum-gf25-hso-wave2",
+      "commit": "4adb45a40ac3e7068ed8b5f91303faadd554d914",
+      "target": "[[30, 2]]_5 quinary stabilizer code from a Hermitian self-orthogonal [30, 14]_25 code",
+      "ours": "[[30, 2, 12]]_5",
+      "points": [
+        "[30, 14]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [30, 16, 12]_25 · pure [[30, 2, 12]]_5",
+        "2-quasi-twisted, block length m = 15 (λ = 1, quasi-cyclic) · file releases/193-record-quinary-quantum-gf25-hso-wave2/codes/q5_30_2_d12.json",
+        "also [[30, 1, ≥ 12]]_5 by pure subcode (codetables.de 11..15)",
+        "also [[31, 2, ≥ 12]]_5 by lengthening (codetables.de 11..15)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[30, 2]]_5 bounds 11..15; [[30, 1]] 11..15; [[31, 2]] 11..15",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=30&k=2",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 12 is one above the codetables.de lower bound 11 and below its upper bound 15; not claimed optimal; [[30, 1, ≥ 12]]_5, [[31, 2, ≥ 12]]_5 are listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(25) = GF(5)[ω]/(ω^2 + 4ω + 2) arithmetic written from the definition, irreducibility of the defining polynomial, existence of a primitive element and the conjugation x ↦ x^5 (an involution) checked; structure checks in Python and the distance search in C, sharing no code with the release) run on the 16 generator-matrix files in releases/193-record-quinary-quantum-gf25-hso-wave2/codes/ at commit 4adb45a (= tag v1.9.0), one code at a time: entries in GF(25), n − 2r = k, rank_F25(G) = r, no zero columns, G·G^(5)T = 0 (Hermitian self-orthogonal for x ↦ x^5), invariance of the row space under the simultaneous λ-constacyclic shift of the ℓ blocks (λ = 1 for m = 10 and 15, λ = −1 for m = 12) for the 10 quasi-twisted codes, the 6 shortened codes (with a zero prepended) lying inside the row spaces of their parent codes, the bundled weight-d witness lies in C^⊥H (and outside C for k > 0; for the self-dual [20, 10]_25 code C^⊥H = C), and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(5) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(5)): no d − 1 columns are linearly dependent over GF(25) for any of the 16 (no symmetry used; 107,636,401 column sets of size at most 11 for the [30, 14]_25 code, node counts equal to the full binomial sums), so with the witnesses d(C^⊥H) = d. Controls: the size-d search finds a dependency, and a copy of the [20, 8]_25 matrix with a duplicated column is rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_5 code is pure. All 17 downloaded files (codes/, README.md, PRIOR_ART_PROOF.json) matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25169467 checked (VerifyHash, version 1.9.0, publication date 2026-12-14, linked to the coding-theory-records v1.9.0 GitHub release); codetables.de q = 25 ([[n, k]]_5 over GF(5^2)) bounds fetched live on 2026-12-14 for all 16 primary and all 13 derived parameters ([[19, 5]] 6..8; [[20, 0]] 9..11; [[20, 3]] 7..9; [[20, 4]] 7..9; [[20, 5]] 6..8; [[21, 4]] 7..9; [[23, 3]] 8..11; [[23, 5]] 7..10; [[24, 2]] 9..12; [[24, 3]] 8..11; [[24, 4]] 8..11; [[25, 2]] 9..12; [[29, 3]] 10..14; [[29, 5]] 9..13; [[29, 13]] 6..9; [[30, 1]] 11..15; [[30, 2]] 11..15; [[30, 3]] 10..14; [[30, 4]] 10..14; [[30, 5]] 9..13; [[30, 6]] 9..13; [[30, 11]] 7..10; [[30, 12]] 7..10; [[31, 2]] 11..15; [[31, 4]] 10..14; [[36, 13]] 8..12; [[36, 14]] 8..11; [[36, 20]] 6..8; [[37, 14]] 8..12; footer last change 10.06.2024), matching the release README and PRIOR_ART_PROOF.json. The other literature named in the release (arXiv:2210.08716, 2405.15057, 2412.13613) was not re-read by us; the lengthening and pure-subcode corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25169467",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 11,
+        "after": 12,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 15",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=30&k=2"
+      }
+    },
+    {
+      "id": "hso-gf25-n30-k4-d11",
+      "kind": "linear-code",
+      "family": "hso-gf25-quinary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/193-record-quinary-quantum-gf25-hso-wave2",
+      "commit": "4adb45a40ac3e7068ed8b5f91303faadd554d914",
+      "target": "[[30, 4]]_5 quinary stabilizer code from a Hermitian self-orthogonal [30, 13]_25 code",
+      "ours": "[[30, 4, 11]]_5",
+      "points": [
+        "[30, 13]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [30, 17, 11]_25 · pure [[30, 4, 11]]_5",
+        "2-quasi-twisted, block length m = 15 (λ = 1, quasi-cyclic) · file releases/193-record-quinary-quantum-gf25-hso-wave2/codes/q5_30_4_d11.json",
+        "also [[31, 4, ≥ 11]]_5 by lengthening (codetables.de 10..14)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[30, 4]]_5 bounds 10..14; [[31, 4]] 10..14",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=30&k=4",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 11 is one above the codetables.de lower bound 10 and below its upper bound 14; not claimed optimal; [[31, 4, ≥ 11]]_5 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(25) = GF(5)[ω]/(ω^2 + 4ω + 2) arithmetic written from the definition, irreducibility of the defining polynomial, existence of a primitive element and the conjugation x ↦ x^5 (an involution) checked; structure checks in Python and the distance search in C, sharing no code with the release) run on the 16 generator-matrix files in releases/193-record-quinary-quantum-gf25-hso-wave2/codes/ at commit 4adb45a (= tag v1.9.0), one code at a time: entries in GF(25), n − 2r = k, rank_F25(G) = r, no zero columns, G·G^(5)T = 0 (Hermitian self-orthogonal for x ↦ x^5), invariance of the row space under the simultaneous λ-constacyclic shift of the ℓ blocks (λ = 1 for m = 10 and 15, λ = −1 for m = 12) for the 10 quasi-twisted codes, the 6 shortened codes (with a zero prepended) lying inside the row spaces of their parent codes, the bundled weight-d witness lies in C^⊥H (and outside C for k > 0; for the self-dual [20, 10]_25 code C^⊥H = C), and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(5) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(5)): no d − 1 columns are linearly dependent over GF(25) for any of the 16 (no symmetry used; 107,636,401 column sets of size at most 11 for the [30, 14]_25 code, node counts equal to the full binomial sums), so with the witnesses d(C^⊥H) = d. Controls: the size-d search finds a dependency, and a copy of the [20, 8]_25 matrix with a duplicated column is rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_5 code is pure. All 17 downloaded files (codes/, README.md, PRIOR_ART_PROOF.json) matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25169467 checked (VerifyHash, version 1.9.0, publication date 2026-12-14, linked to the coding-theory-records v1.9.0 GitHub release); codetables.de q = 25 ([[n, k]]_5 over GF(5^2)) bounds fetched live on 2026-12-14 for all 16 primary and all 13 derived parameters ([[19, 5]] 6..8; [[20, 0]] 9..11; [[20, 3]] 7..9; [[20, 4]] 7..9; [[20, 5]] 6..8; [[21, 4]] 7..9; [[23, 3]] 8..11; [[23, 5]] 7..10; [[24, 2]] 9..12; [[24, 3]] 8..11; [[24, 4]] 8..11; [[25, 2]] 9..12; [[29, 3]] 10..14; [[29, 5]] 9..13; [[29, 13]] 6..9; [[30, 1]] 11..15; [[30, 2]] 11..15; [[30, 3]] 10..14; [[30, 4]] 10..14; [[30, 5]] 9..13; [[30, 6]] 9..13; [[30, 11]] 7..10; [[30, 12]] 7..10; [[31, 2]] 11..15; [[31, 4]] 10..14; [[36, 13]] 8..12; [[36, 14]] 8..11; [[36, 20]] 6..8; [[37, 14]] 8..12; footer last change 10.06.2024), matching the release README and PRIOR_ART_PROOF.json. The other literature named in the release (arXiv:2210.08716, 2405.15057, 2412.13613) was not re-read by us; the lengthening and pure-subcode corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25169467",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 10,
+        "after": 11,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 14",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=30&k=4"
+      }
+    },
+    {
+      "id": "hso-gf25-n30-k6-d10",
+      "kind": "linear-code",
+      "family": "hso-gf25-quinary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/193-record-quinary-quantum-gf25-hso-wave2",
+      "commit": "4adb45a40ac3e7068ed8b5f91303faadd554d914",
+      "target": "[[30, 6]]_5 quinary stabilizer code from a Hermitian self-orthogonal [30, 12]_25 code",
+      "ours": "[[30, 6, 10]]_5",
+      "points": [
+        "[30, 12]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [30, 18, 10]_25 · pure [[30, 6, 10]]_5",
+        "2-quasi-twisted, block length m = 15 (λ = 1, quasi-cyclic) · file releases/193-record-quinary-quantum-gf25-hso-wave2/codes/q5_30_6_d10.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[30, 6]]_5 bounds 9..13",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=30&k=6",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 10 is one above the codetables.de lower bound 9 and below its upper bound 13; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(25) = GF(5)[ω]/(ω^2 + 4ω + 2) arithmetic written from the definition, irreducibility of the defining polynomial, existence of a primitive element and the conjugation x ↦ x^5 (an involution) checked; structure checks in Python and the distance search in C, sharing no code with the release) run on the 16 generator-matrix files in releases/193-record-quinary-quantum-gf25-hso-wave2/codes/ at commit 4adb45a (= tag v1.9.0), one code at a time: entries in GF(25), n − 2r = k, rank_F25(G) = r, no zero columns, G·G^(5)T = 0 (Hermitian self-orthogonal for x ↦ x^5), invariance of the row space under the simultaneous λ-constacyclic shift of the ℓ blocks (λ = 1 for m = 10 and 15, λ = −1 for m = 12) for the 10 quasi-twisted codes, the 6 shortened codes (with a zero prepended) lying inside the row spaces of their parent codes, the bundled weight-d witness lies in C^⊥H (and outside C for k > 0; for the self-dual [20, 10]_25 code C^⊥H = C), and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(5) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(5)): no d − 1 columns are linearly dependent over GF(25) for any of the 16 (no symmetry used; 107,636,401 column sets of size at most 11 for the [30, 14]_25 code, node counts equal to the full binomial sums), so with the witnesses d(C^⊥H) = d. Controls: the size-d search finds a dependency, and a copy of the [20, 8]_25 matrix with a duplicated column is rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_5 code is pure. All 17 downloaded files (codes/, README.md, PRIOR_ART_PROOF.json) matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25169467 checked (VerifyHash, version 1.9.0, publication date 2026-12-14, linked to the coding-theory-records v1.9.0 GitHub release); codetables.de q = 25 ([[n, k]]_5 over GF(5^2)) bounds fetched live on 2026-12-14 for all 16 primary and all 13 derived parameters ([[19, 5]] 6..8; [[20, 0]] 9..11; [[20, 3]] 7..9; [[20, 4]] 7..9; [[20, 5]] 6..8; [[21, 4]] 7..9; [[23, 3]] 8..11; [[23, 5]] 7..10; [[24, 2]] 9..12; [[24, 3]] 8..11; [[24, 4]] 8..11; [[25, 2]] 9..12; [[29, 3]] 10..14; [[29, 5]] 9..13; [[29, 13]] 6..9; [[30, 1]] 11..15; [[30, 2]] 11..15; [[30, 3]] 10..14; [[30, 4]] 10..14; [[30, 5]] 9..13; [[30, 6]] 9..13; [[30, 11]] 7..10; [[30, 12]] 7..10; [[31, 2]] 11..15; [[31, 4]] 10..14; [[36, 13]] 8..12; [[36, 14]] 8..11; [[36, 20]] 6..8; [[37, 14]] 8..12; footer last change 10.06.2024), matching the release README and PRIOR_ART_PROOF.json. The other literature named in the release (arXiv:2210.08716, 2405.15057, 2412.13613) was not re-read by us; the lengthening and pure-subcode corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25169467",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 9,
+        "after": 10,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 13",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=30&k=6"
+      }
+    },
+    {
+      "id": "hso-gf25-n30-k12-d8",
+      "kind": "linear-code",
+      "family": "hso-gf25-quinary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/193-record-quinary-quantum-gf25-hso-wave2",
+      "commit": "4adb45a40ac3e7068ed8b5f91303faadd554d914",
+      "target": "[[30, 12]]_5 quinary stabilizer code from a Hermitian self-orthogonal [30, 9]_25 code",
+      "ours": "[[30, 12, 8]]_5",
+      "points": [
+        "[30, 9]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [30, 21, 8]_25 · pure [[30, 12, 8]]_5",
+        "3-quasi-twisted, block length m = 10 (λ = 1, quasi-cyclic) · file releases/193-record-quinary-quantum-gf25-hso-wave2/codes/q5_30_12_d8.json",
+        "also [[30, 11, ≥ 8]]_5 by pure subcode (codetables.de 7..10)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[30, 12]]_5 bounds 7..10; [[30, 11]] 7..10",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=30&k=12",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 8 is one above the codetables.de lower bound 7 and below its upper bound 10; not claimed optimal; [[30, 11, ≥ 8]]_5 is listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(25) = GF(5)[ω]/(ω^2 + 4ω + 2) arithmetic written from the definition, irreducibility of the defining polynomial, existence of a primitive element and the conjugation x ↦ x^5 (an involution) checked; structure checks in Python and the distance search in C, sharing no code with the release) run on the 16 generator-matrix files in releases/193-record-quinary-quantum-gf25-hso-wave2/codes/ at commit 4adb45a (= tag v1.9.0), one code at a time: entries in GF(25), n − 2r = k, rank_F25(G) = r, no zero columns, G·G^(5)T = 0 (Hermitian self-orthogonal for x ↦ x^5), invariance of the row space under the simultaneous λ-constacyclic shift of the ℓ blocks (λ = 1 for m = 10 and 15, λ = −1 for m = 12) for the 10 quasi-twisted codes, the 6 shortened codes (with a zero prepended) lying inside the row spaces of their parent codes, the bundled weight-d witness lies in C^⊥H (and outside C for k > 0; for the self-dual [20, 10]_25 code C^⊥H = C), and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(5) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(5)): no d − 1 columns are linearly dependent over GF(25) for any of the 16 (no symmetry used; 107,636,401 column sets of size at most 11 for the [30, 14]_25 code, node counts equal to the full binomial sums), so with the witnesses d(C^⊥H) = d. Controls: the size-d search finds a dependency, and a copy of the [20, 8]_25 matrix with a duplicated column is rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_5 code is pure. All 17 downloaded files (codes/, README.md, PRIOR_ART_PROOF.json) matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25169467 checked (VerifyHash, version 1.9.0, publication date 2026-12-14, linked to the coding-theory-records v1.9.0 GitHub release); codetables.de q = 25 ([[n, k]]_5 over GF(5^2)) bounds fetched live on 2026-12-14 for all 16 primary and all 13 derived parameters ([[19, 5]] 6..8; [[20, 0]] 9..11; [[20, 3]] 7..9; [[20, 4]] 7..9; [[20, 5]] 6..8; [[21, 4]] 7..9; [[23, 3]] 8..11; [[23, 5]] 7..10; [[24, 2]] 9..12; [[24, 3]] 8..11; [[24, 4]] 8..11; [[25, 2]] 9..12; [[29, 3]] 10..14; [[29, 5]] 9..13; [[29, 13]] 6..9; [[30, 1]] 11..15; [[30, 2]] 11..15; [[30, 3]] 10..14; [[30, 4]] 10..14; [[30, 5]] 9..13; [[30, 6]] 9..13; [[30, 11]] 7..10; [[30, 12]] 7..10; [[31, 2]] 11..15; [[31, 4]] 10..14; [[36, 13]] 8..12; [[36, 14]] 8..11; [[36, 20]] 6..8; [[37, 14]] 8..12; footer last change 10.06.2024), matching the release README and PRIOR_ART_PROOF.json. The other literature named in the release (arXiv:2210.08716, 2405.15057, 2412.13613) was not re-read by us; the lengthening and pure-subcode corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25169467",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 7,
+        "after": 8,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 10",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=30&k=12"
+      }
+    },
+    {
+      "id": "hso-gf25-n36-k14-d9",
+      "kind": "linear-code",
+      "family": "hso-gf25-quinary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/193-record-quinary-quantum-gf25-hso-wave2",
+      "commit": "4adb45a40ac3e7068ed8b5f91303faadd554d914",
+      "target": "[[36, 14]]_5 quinary stabilizer code from a Hermitian self-orthogonal [36, 11]_25 code",
+      "ours": "[[36, 14, 9]]_5",
+      "points": [
+        "[36, 11]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [36, 25, 9]_25 · pure [[36, 14, 9]]_5",
+        "3-quasi-twisted, block length m = 12 (λ = −1, quasi-negacyclic) · file releases/193-record-quinary-quantum-gf25-hso-wave2/codes/q5_36_14_d9.json",
+        "also [[36, 13, ≥ 9]]_5 by pure subcode (codetables.de 8..12)",
+        "also [[37, 14, ≥ 9]]_5 by lengthening (codetables.de 8..12)"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[36, 14]]_5 bounds 8..11; [[36, 13]] 8..12; [[37, 14]] 8..12",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=36&k=14",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 9 is one above the codetables.de lower bound 8 and below its upper bound 11; not claimed optimal; [[36, 13, ≥ 9]]_5, [[37, 14, ≥ 9]]_5 are listed here, not counted separately",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(25) = GF(5)[ω]/(ω^2 + 4ω + 2) arithmetic written from the definition, irreducibility of the defining polynomial, existence of a primitive element and the conjugation x ↦ x^5 (an involution) checked; structure checks in Python and the distance search in C, sharing no code with the release) run on the 16 generator-matrix files in releases/193-record-quinary-quantum-gf25-hso-wave2/codes/ at commit 4adb45a (= tag v1.9.0), one code at a time: entries in GF(25), n − 2r = k, rank_F25(G) = r, no zero columns, G·G^(5)T = 0 (Hermitian self-orthogonal for x ↦ x^5), invariance of the row space under the simultaneous λ-constacyclic shift of the ℓ blocks (λ = 1 for m = 10 and 15, λ = −1 for m = 12) for the 10 quasi-twisted codes, the 6 shortened codes (with a zero prepended) lying inside the row spaces of their parent codes, the bundled weight-d witness lies in C^⊥H (and outside C for k > 0; for the self-dual [20, 10]_25 code C^⊥H = C), and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(5) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(5)): no d − 1 columns are linearly dependent over GF(25) for any of the 16 (no symmetry used; 107,636,401 column sets of size at most 11 for the [30, 14]_25 code, node counts equal to the full binomial sums), so with the witnesses d(C^⊥H) = d. Controls: the size-d search finds a dependency, and a copy of the [20, 8]_25 matrix with a duplicated column is rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_5 code is pure. All 17 downloaded files (codes/, README.md, PRIOR_ART_PROOF.json) matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25169467 checked (VerifyHash, version 1.9.0, publication date 2026-12-14, linked to the coding-theory-records v1.9.0 GitHub release); codetables.de q = 25 ([[n, k]]_5 over GF(5^2)) bounds fetched live on 2026-12-14 for all 16 primary and all 13 derived parameters ([[19, 5]] 6..8; [[20, 0]] 9..11; [[20, 3]] 7..9; [[20, 4]] 7..9; [[20, 5]] 6..8; [[21, 4]] 7..9; [[23, 3]] 8..11; [[23, 5]] 7..10; [[24, 2]] 9..12; [[24, 3]] 8..11; [[24, 4]] 8..11; [[25, 2]] 9..12; [[29, 3]] 10..14; [[29, 5]] 9..13; [[29, 13]] 6..9; [[30, 1]] 11..15; [[30, 2]] 11..15; [[30, 3]] 10..14; [[30, 4]] 10..14; [[30, 5]] 9..13; [[30, 6]] 9..13; [[30, 11]] 7..10; [[30, 12]] 7..10; [[31, 2]] 11..15; [[31, 4]] 10..14; [[36, 13]] 8..12; [[36, 14]] 8..11; [[36, 20]] 6..8; [[37, 14]] 8..12; footer last change 10.06.2024), matching the release README and PRIOR_ART_PROOF.json. The other literature named in the release (arXiv:2210.08716, 2405.15057, 2412.13613) was not re-read by us; the lengthening and pure-subcode corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25169467",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 8,
+        "after": 9,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 11",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=36&k=14"
+      }
+    },
+    {
+      "id": "hso-gf25-n36-k20-d7",
+      "kind": "linear-code",
+      "family": "hso-gf25-quinary-qecc-wave2",
+      "release": "coding-theory-records",
+      "subdir": "releases/193-record-quinary-quantum-gf25-hso-wave2",
+      "commit": "4adb45a40ac3e7068ed8b5f91303faadd554d914",
+      "target": "[[36, 20]]_5 quinary stabilizer code from a Hermitian self-orthogonal [36, 8]_25 code",
+      "ours": "[[36, 20, 7]]_5",
+      "points": [
+        "[36, 8]_25 Hermitian self-orthogonal (G·G^(5)T = 0) · Hermitian dual [36, 28, 7]_25 · pure [[36, 20, 7]]_5",
+        "3-quasi-twisted, block length m = 12 (λ = −1, quasi-negacyclic) · file releases/193-record-quinary-quantum-gf25-hso-wave2/codes/q5_36_20_d7.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de: [[36, 20]]_5 bounds 6..8",
+          "source": "https://www.codetables.de/QECC/QECC.php?q=25&n=36&k=20",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 7 is one above the codetables.de lower bound 6 and below its upper bound 8; not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (GF(25) = GF(5)[ω]/(ω^2 + 4ω + 2) arithmetic written from the definition, irreducibility of the defining polynomial, existence of a primitive element and the conjugation x ↦ x^5 (an involution) checked; structure checks in Python and the distance search in C, sharing no code with the release) run on the 16 generator-matrix files in releases/193-record-quinary-quantum-gf25-hso-wave2/codes/ at commit 4adb45a (= tag v1.9.0), one code at a time: entries in GF(25), n − 2r = k, rank_F25(G) = r, no zero columns, G·G^(5)T = 0 (Hermitian self-orthogonal for x ↦ x^5), invariance of the row space under the simultaneous λ-constacyclic shift of the ℓ blocks (λ = 1 for m = 10 and 15, λ = −1 for m = 12) for the 10 quasi-twisted codes, the 6 shortened codes (with a zero prepended) lying inside the row spaces of their parent codes, the bundled weight-d witness lies in C^⊥H (and outside C for k > 0; for the self-dual [20, 10]_25 code C^⊥H = C), and the exact Hermitian dual distance by exhaustive depth-first search with incremental elimination over all sets of at most d − 1 columns of G^(5) (a vector of C^⊥H of weight w is a linear dependency among w columns of G^(5)): no d − 1 columns are linearly dependent over GF(25) for any of the 16 (no symmetry used; 107,636,401 column sets of size at most 11 for the [30, 14]_25 code, node counts equal to the full binomial sums), so with the witnesses d(C^⊥H) = d. Controls: the size-d search finds a dependency, and a copy of the [20, 8]_25 matrix with a duplicated column is rejected. Since C ⊆ C^⊥H, d(C) ≥ d(C^⊥H), so each [[n, n − 2r, d]]_5 code is pure. All 17 downloaded files (codes/, README.md, PRIOR_ART_PROOF.json) matched SHA256SUMS; Zenodo DOI 10.5281/zenodo.25169467 checked (VerifyHash, version 1.9.0, publication date 2026-12-14, linked to the coding-theory-records v1.9.0 GitHub release); codetables.de q = 25 ([[n, k]]_5 over GF(5^2)) bounds fetched live on 2026-12-14 for all 16 primary and all 13 derived parameters ([[19, 5]] 6..8; [[20, 0]] 9..11; [[20, 3]] 7..9; [[20, 4]] 7..9; [[20, 5]] 6..8; [[21, 4]] 7..9; [[23, 3]] 8..11; [[23, 5]] 7..10; [[24, 2]] 9..12; [[24, 3]] 8..11; [[24, 4]] 8..11; [[25, 2]] 9..12; [[29, 3]] 10..14; [[29, 5]] 9..13; [[29, 13]] 6..9; [[30, 1]] 11..15; [[30, 2]] 11..15; [[30, 3]] 10..14; [[30, 4]] 10..14; [[30, 5]] 9..13; [[30, 6]] 9..13; [[30, 11]] 7..10; [[30, 12]] 7..10; [[31, 2]] 11..15; [[31, 4]] 10..14; [[36, 13]] 8..12; [[36, 14]] 8..11; [[36, 20]] 6..8; [[37, 14]] 8..12; footer last change 10.06.2024), matching the release README and PRIOR_ART_PROOF.json. The other literature named in the release (arXiv:2210.08716, 2405.15057, 2412.13613) was not re-read by us; the lengthening and pure-subcode corollaries follow from Ketkar, Klappenecker, Kumar and Sarvepalli (2006). The bundled Python, C++ and Magma verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25169467",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 6,
+        "after": 7,
+        "by": "Grassl, codetables.de",
+        "note": "upper bound 8",
+        "src": "https://www.codetables.de/QECC/QECC.php?q=25&n=36&k=20"
       }
     },
     {
