@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**179 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-14 15:02 UTC`).
+**180 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-14 15:11 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -122,6 +122,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `253` | `2026-12-14 15:08:38 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.34.0) | [`10.5281/zenodo.25199263`](https://doi.org/10.5281/zenodo.25199263) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/253-pqc-saber-raccoon-aigis-lac-masked-circuits/SHA256SUMS.ots) | 80 pure-{AND, XOR} circuits (Saber 21, Raccoon 20, Aigis 25, LAC 14); 64/80 exhaustively certified (Python + C++20 up to 67.1M pairs) |
 | `252` | `2026-12-14 14:59:53 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.33.0) | [`10.5281/zenodo.25198845`](https://doi.org/10.5281/zenodo.25198845) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/SHA256SUMS.ots) | 23 zero-NOT {AND,XOR,XNOR} circuits: Streebog L (745 XOR / GD=6) & g_N (72,000A / AD=91); BelT H (52A, AD=3) & BelT-256 (14,624A / AD=376); Khaza… |
 | `251` | `2026-12-14 14:28:01 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.18.0) | [`10.5281/zenodo.25197367`](https://doi.org/10.5281/zenodo.25197367) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/251-circles-in-square-vacancy-rearrangement-206-cells/SHA256SUMS.ots) | 206 Packomania csq records improved (201 vacancy insertion + 5 local 70-circle rearrangement; max gain +8.144e-06 at n=1840; all strictly monoton… |
 | `250` | `2026-12-14 14:22:25 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.31.0) | [`10.5281/zenodo.25197131`](https://doi.org/10.5281/zenodo.25197131) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/250-aradi-magma-chaskey-qarmav2-forkskinny-led-circuits/SHA256SUMS.ots) | 16 full-round zero-NOT {AND,XOR,XNOR} circuits (0 NOT, 0 dead gates): ARADI 2048A/AD32, Magma 2272A/AD214, Chaskey-8/12 992A-AD74/1488A-AD110, QA… |

@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**49 verified release(s) published.**
+**50 verified release(s) published.**
 
+- **[`253` — Masking-Friendly Pure-{AND, XOR} Boolean Circuits for Saber, Raccoon, Aigis-Enc/Aigis-Sig, and LAC](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.34.0)** · `2026-12-14T15:08:38Z` — DOI [`10.5281/zenodo.25199263`](https://doi.org/10.5281/zenodo.25199263) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/253-pqc-saber-raccoon-aigis-lac-masked-circuits/SHA256SUMS.ots)
+  - 80 pure-{AND, XOR} circuits (Saber 21, Raccoon 20, Aigis 25, LAC 14); 64/80 exhaustively certified (Python + C++20 up to 67.1M pairs)
+  - Prior best beaten: I found no published gate-level {AND,XOR} netlist or exact AND count/AND-depth for any of the bundled gadgets: Raccoon q1/q2 add/sub/mul mod, polyr_round, infinity-norm checks, Aigis-Enc mod-7681 arit… ([ePrint 2024/1291](https://eprint.iacr.org/2024/1291), [ePrint 2025/278](https://eprint.iacr.org/2025/278), [ePrint 2026/2540](https://eprint.iacr.org/2026/2540))
 - **[`252` — Low-AND & Low-Depth Zero-NOT Boolean Circuits for Streebog, BelT-256, Khazad-64, Anubis-128, Skipjack-64, and IDEA-128](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.33.0)** · `2026-12-14T14:59:53Z` — DOI [`10.5281/zenodo.25198845`](https://doi.org/10.5281/zenodo.25198845) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/252-streebog-belt-khazad-anubis-skipjack-idea-circuits/SHA256SUMS.ots)
   - 23 zero-NOT {AND,XOR,XNOR} circuits: Streebog L (745 XOR / GD=6) & g_N (72,000A / AD=91); BelT H (52A, AD=3) & BelT-256 (14,624A / AD=376); Khazad/Anubis S-box (30A / 36A-AD6), Khazad-64 (4,080A / AD=54), Anubis-128 (12,000A / AD=78); Skipjack F (82A-AD4 / 142A-AD3) & Skipjack-64 (10,496A / AD=240); IDEA mulmod65537 (578A / AD=24) & IDEA-128 (20,162A / AD=636)
   - Prior best beaten: Searches found no published gate-level {AND,XOR} netlist or exact AND-count/AND-depth figure for the BelT H S-box, the Skipjack F-table, the tweaked Khazad/Anubis S-box, the IDEA mod-65537 multiplier,… ([NIST Circuits](https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits), [GitHub Circuits](https://github.com/usnistgov/Circuits), [ePrint 2023/1721](https://eprint.iacr.org/2023/1721))
