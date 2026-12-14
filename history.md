@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**23 verified release(s) published.**
+**24 verified release(s) published.**
 
+- **[`228` — New Strength-5 and Strength-6 Covering Array Upper Bounds over GF(11), GF(13), GF(16), GF(17), and GF(19)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.12.0)** · `2026-12-14T07:30:49Z` — DOI [`10.5281/zenodo.25181354`](https://doi.org/10.5281/zenodo.25181354) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/228-record-covering-arrays-cphf-wave11-t5-t6/SHA256SUMS.ots)
+  - Prior best beaten: Live ca-tools table (commit 81ed105, which takes its CITED rows from the Colbourn tables of Nov 2024). The best entry covering each target k is: (5,39,16) 3,145,726 CPHF IPO 3 [Wagner–Colbourn–Simos 2… ([GitHub ca-tools](https://github.com/chrispbsmolen/ca-tools), [data2intelligence.de](https://www.data2intelligence.de/ColbournTables/t5v16.html), [GitHub CAs](https://github.com/ugroempi/CAs))
 - **[`221` — Pure-{AND, XOR} Masked Boolean Circuits for NIST PQC Round-3 Candidates QR-UOV and MQOM v2.1/v3](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.20.0)** · `2026-12-14T07:02:34Z` — DOI [`10.5281/zenodo.25180519`](https://doi.org/10.5281/zenodo.25180519) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/221-pqc-r3-mqom-qruov-masked-circuits/SHA256SUMS.ots)
   - QR-UOV greenfield pure-{AND,XOR} suite: F_7 inv 0A, F_31 inv 10A@AD2 (-97.3%), F_127 inv 44A@AD3 (-95.3%), all 5 quotient-ring multipliers -15.5% to -34.8% ANDs & AD=14-19; MQOM native-basis AD=1 netlists (GF(2^16) 60A ties mu_2(16)<=60, -44.4% vs mqom-v3 composite; mixed-field 18A/36A/48A)
   - Prior best beaten: No published gate-level {AND,XOR} netlists turned up for QR-UOV Mersenne-prime inversion/add/sub/mul or for the quotient-ring multipliers. The masking papers (Norga et al. CT-RSA 2025 / ePrint 2024/17… ([ePrint 2026/138](https://eprint.iacr.org/2026/138), [ePrint 2026/769](https://eprint.iacr.org/2026/769), [ePrint 2024/1777](https://eprint.iacr.org/2024/1777))

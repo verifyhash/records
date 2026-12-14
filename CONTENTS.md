@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**153 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-14 07:22 UTC`).
+**154 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-14 07:34 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -10,6 +10,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `228` | `2026-12-14 07:30:49 UTC` | [**`record-covering-arrays-cphf-wave11-t5-t6`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.12.0) | [`10.5281/zenodo.25181354`](https://doi.org/10.5281/zenodo.25181354) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/228-record-covering-arrays-cphf-wave11-t5-t6/SHA256SUMS.ots) | New Strength-5 and Strength-6 Covering Array Upper Bounds over GF(11), GF(13), GF(16), GF(17), and GF(19) |
 | `219` | `2026-12-14 05:23:52 UTC` | [**`record-covering-arrays-cphf-wave10-t5-t6`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.11.0) | [`10.5281/zenodo.25177417`](https://doi.org/10.5281/zenodo.25177417) | [`#980092`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/219-record-covering-arrays-cphf-wave10-t5-t6/SHA256SUMS.ots) | New Strength-5 and Strength-6 Covering Array Upper Bounds over GF(13) and GF(9) |
 | `162` | `2026-12-13 11:05:35 UTC` | [**`record-covering-arrays-can`**](https://github.com/verifyhash/record-covering-arrays-can/releases/tag/v1.0.0) | [`10.5281/zenodo.25151758`](https://doi.org/10.5281/zenodo.25151758) | [`#979971`](https://github.com/verifyhash/record-covering-arrays-can/raw/main/SHA256SUMS.ots), [`#979973`](https://github.com/verifyhash/record-covering-arrays-can/raw/main/SHA256SUMS.ots) | 13 new CAN(t, k, v) upper bounds: CAN(4, 34..45, 4) reduced by 9..46 rows (down to N=1120..1240, AGL(1,F_4)-invariant, 4 constant rows) and CAN(5… |
 | `156` | `2026-12-13 09:40:04 UTC` | [**`record-m3-4general-sets-d5-codes`**](https://github.com/verifyhash/record-m3-4general-sets-d5-codes/releases/tag/v1.0.0) | [`10.5281/zenodo.25150070`](https://doi.org/10.5281/zenodo.25150070) | [`#979963`](https://github.com/verifyhash/record-m3-4general-sets-d5-codes/raw/main/SHA256SUMS.ots) | m_3(6,5)>=46 ([46,39,5]_5, +2 vs codetables.de 44); m_3(4,9)>=21 ([21,16,5]_9, +1 vs codetables.de 20); PG(4,7) n=20 ([20,15,5]_7, +2 vs codetabl… |
