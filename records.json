@@ -158,6 +158,15 @@
       "page": null
     },
     {
+      "id": "ecc-zk-addition-chains-gnark-botan",
+      "title": "BN254, Grumpkin, secp256k1, NIST P-256, MamaBear, NUMS P512d1 and SM2 exponents",
+      "kind": "chain",
+      "intro": "11 chains from the release verifyhash/addition-chains v1.2.0 (releases/222-ecc-zk-addition-chains-gnark-botan): the mod-27 cube-root exponents (p + 8)/27 and helpers (p − 19)/27 for the BN254 and Grumpkin fields, the Legendre exponents (r − 1)/2 for the secp256k1 and NIST P-256 scalar fields, the MamaBear cube root (2p + 1)/3, and the squared-inverse p − 3 and square-root (p + 1)/4 exponents for NUMS P512d1 and SM2. None of these exponents is listed at additionchains.com. The first seven are compared with the chains shipped in Consensys/gnark-crypto (generated with mmcloughlin/addchain v0.4.0), the NUMS P512d1 and SM2 chains with randombit/botan pcurves (also addchain output); every baseline was replayed at a pinned commit. All 11 are shorter, by 1 to 11 steps (56 in total). Not claimed optimal. Chain files are JSON lists of [i, j] pairs under releases/222-ecc-zk-addition-chains-gnark-botan/chains/.",
+      "release": "addition-chains",
+      "doi": "10.5281/zenodo.25178274",
+      "page": null
+    },
+    {
       "id": "open",
       "title": "Held by others, no chain from us",
       "kind": "chain",
@@ -33227,6 +33236,633 @@
         "listed_since": null
       },
       "target": "BW6-633 Fp cube root (2p + 1)/9"
+    },
+    {
+      "id": "bn254-fp-cbrt-p-plus8-div27-292",
+      "kind": "addition-chain",
+      "family": "ecc-zk-addition-chains-gnark-botan",
+      "release": "addition-chains",
+      "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+      "doi": "10.5281/zenodo.25178274",
+      "field": "BN254 Fp / Grumpkin Fr",
+      "computes": "cube root (p + 8)/27",
+      "ours": {
+        "length": 292,
+        "S": 242,
+        "M": 50
+      },
+      "compared_with": "gnark 301 = 242S + 59M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+        "file": "releases/222-ecc-zk-addition-chains-gnark-botan/chains/bn254_fp_cbrt_p_plus8_div27.json",
+        "modulus": "0x30644e72e131a029b85045b68181585d97816a916871ca8d3c208c16d87cfd47",
+        "modulus_name": "BN254 base-field prime p",
+        "formula": "(m+8)/27",
+        "exponent": "0x1cad37f83998aac363bdca7f1d562166de85947c17f794799ee3e13cf2112dd",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 301,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 242,
+        "M": 59,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bn254/fp/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 301,
+        "after": 292,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "ExpByCbrtQPlus8Div27",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bn254/fp/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bn254_fp_cbrt_p_plus8_div27.json at the pinned commit from a[0] = 1: last value equals (m+8)/27 for the modulus in the release, 242 squarings + 50 multiplications = 292; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, fetched 14 Dec 2026) has no entry for this exponent; the gnark baseline was replayed by simulating ExpByCbrtQPlus8Div27 in ecc/bn254/fp/element_exp.go at Consensys/gnark-crypto commit 584b3c3a532217634c6b953197e1e54075f97cb2: last value equals the same exponent, 242 squarings + 59 multiplications = 301"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 292,
+        "S": 242,
+        "M": 50,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BN254 Fp / Grumpkin Fr cube root (p + 8)/27"
+    },
+    {
+      "id": "bn254-fp-cbrt-helper-p-minus19-div27-291",
+      "kind": "addition-chain",
+      "family": "ecc-zk-addition-chains-gnark-botan",
+      "release": "addition-chains",
+      "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+      "doi": "10.5281/zenodo.25178274",
+      "field": "BN254 Fp / Grumpkin Fr",
+      "computes": "cube-root helper (p − 19)/27",
+      "ours": {
+        "length": 291,
+        "S": 242,
+        "M": 49
+      },
+      "compared_with": "gnark 301 = 243S + 58M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+        "file": "releases/222-ecc-zk-addition-chains-gnark-botan/chains/bn254_fp_cbrt_helper_p_minus19_div27.json",
+        "modulus": "0x30644e72e131a029b85045b68181585d97816a916871ca8d3c208c16d87cfd47",
+        "modulus_name": "BN254 base-field prime p",
+        "formula": "(m-19)/27",
+        "exponent": "0x1cad37f83998aac363bdca7f1d562166de85947c17f794799ee3e13cf2112dc",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 301,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 243,
+        "M": 58,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bn254/fp/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 301,
+        "after": 291,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "ExpByCbrtHelperQMinus19Div27",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bn254/fp/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bn254_fp_cbrt_helper_p_minus19_div27.json at the pinned commit from a[0] = 1: last value equals (m-19)/27 for the modulus in the release, 242 squarings + 49 multiplications = 291; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, fetched 14 Dec 2026) has no entry for this exponent; the gnark baseline was replayed by simulating ExpByCbrtHelperQMinus19Div27 in ecc/bn254/fp/element_exp.go at Consensys/gnark-crypto commit 584b3c3a532217634c6b953197e1e54075f97cb2: last value equals the same exponent, 243 squarings + 58 multiplications = 301"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 291,
+        "S": 242,
+        "M": 49,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BN254 Fp / Grumpkin Fr cube-root helper (p − 19)/27"
+    },
+    {
+      "id": "bn254-fr-cbrt-r-plus8-div27-290",
+      "kind": "addition-chain",
+      "family": "ecc-zk-addition-chains-gnark-botan",
+      "release": "addition-chains",
+      "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+      "doi": "10.5281/zenodo.25178274",
+      "field": "BN254 Fr / Grumpkin Fp",
+      "computes": "cube root (r + 8)/27",
+      "ours": {
+        "length": 290,
+        "S": 244,
+        "M": 46
+      },
+      "compared_with": "gnark 301 = 243S + 58M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+        "file": "releases/222-ecc-zk-addition-chains-gnark-botan/chains/bn254_fr_cbrt_r_plus8_div27.json",
+        "modulus": "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001",
+        "modulus_name": "BN254 scalar-field prime r (Grumpkin base field)",
+        "formula": "(m+8)/27",
+        "exponent": "0x1cad37f83998aac363bdca7f1d5621669c9089a6352b8513b672f057aaaaaab",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 301,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 243,
+        "M": 58,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bn254/fr/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 301,
+        "after": 290,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "ExpByCbrtQPlus8Div27",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bn254/fr/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bn254_fr_cbrt_r_plus8_div27.json at the pinned commit from a[0] = 1: last value equals (m+8)/27 for the modulus in the release, 244 squarings + 46 multiplications = 290; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, fetched 14 Dec 2026) has no entry for this exponent; the gnark baseline was replayed by simulating ExpByCbrtQPlus8Div27 in ecc/bn254/fr/element_exp.go at Consensys/gnark-crypto commit 584b3c3a532217634c6b953197e1e54075f97cb2: last value equals the same exponent, 243 squarings + 58 multiplications = 301"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 290,
+        "S": 244,
+        "M": 46,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BN254 Fr / Grumpkin Fp cube root (r + 8)/27"
+    },
+    {
+      "id": "grumpkin-fp-cbrt-helper-r-minus19-div27-289",
+      "kind": "addition-chain",
+      "family": "ecc-zk-addition-chains-gnark-botan",
+      "release": "addition-chains",
+      "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+      "doi": "10.5281/zenodo.25178274",
+      "field": "Grumpkin Fp / BN254 Fr",
+      "computes": "cube-root helper (r − 19)/27",
+      "ours": {
+        "length": 289,
+        "S": 244,
+        "M": 45
+      },
+      "compared_with": "gnark 300 = 244S + 56M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+        "file": "releases/222-ecc-zk-addition-chains-gnark-botan/chains/grumpkin_fp_cbrt_helper_r_minus19_div27.json",
+        "modulus": "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001",
+        "modulus_name": "BN254 scalar-field prime r (Grumpkin base field)",
+        "formula": "(m-19)/27",
+        "exponent": "0x1cad37f83998aac363bdca7f1d5621669c9089a6352b8513b672f057aaaaaaa",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 300,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 244,
+        "M": 56,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/grumpkin/fp/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 300,
+        "after": 289,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "ExpByCbrtHelperQMinus19Div27",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/grumpkin/fp/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of grumpkin_fp_cbrt_helper_r_minus19_div27.json at the pinned commit from a[0] = 1: last value equals (m-19)/27 for the modulus in the release, 244 squarings + 45 multiplications = 289; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, fetched 14 Dec 2026) has no entry for this exponent; the gnark baseline was replayed by simulating ExpByCbrtHelperQMinus19Div27 in ecc/grumpkin/fp/element_exp.go at Consensys/gnark-crypto commit 584b3c3a532217634c6b953197e1e54075f97cb2: last value equals the same exponent, 244 squarings + 56 multiplications = 300"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 289,
+        "S": 244,
+        "M": 45,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "Grumpkin Fp / BN254 Fr cube-root helper (r − 19)/27"
+    },
+    {
+      "id": "secp256k1-fr-legendre-r-minus1-div2-285",
+      "kind": "addition-chain",
+      "family": "ecc-zk-addition-chains-gnark-botan",
+      "release": "addition-chains",
+      "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+      "doi": "10.5281/zenodo.25178274",
+      "field": "secp256k1 scalar",
+      "computes": "Legendre exponent (r − 1)/2",
+      "ours": {
+        "length": 285,
+        "S": 251,
+        "M": 34
+      },
+      "compared_with": "gnark 291 = 252S + 39M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+        "file": "releases/222-ecc-zk-addition-chains-gnark-botan/chains/secp256k1_fr_legendre_r_minus1_div2.json",
+        "modulus": "0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141",
+        "modulus_name": "secp256k1 group order n",
+        "formula": "(m-1)/2",
+        "exponent": "0x7fffffffffffffffffffffffffffffff5d576e7357a4501ddfe92f46681b20a0",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 291,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 252,
+        "M": 39,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/secp256k1/fr/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 291,
+        "after": 285,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "ExpByLegendreExp",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/secp256k1/fr/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of secp256k1_fr_legendre_r_minus1_div2.json at the pinned commit from a[0] = 1: last value equals (m-1)/2 for the modulus in the release, 251 squarings + 34 multiplications = 285; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, fetched 14 Dec 2026) has no entry for this exponent; the gnark baseline was replayed by simulating ExpByLegendreExp in ecc/secp256k1/fr/element_exp.go at Consensys/gnark-crypto commit 584b3c3a532217634c6b953197e1e54075f97cb2: last value equals the same exponent, 252 squarings + 39 multiplications = 291"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 285,
+        "S": 251,
+        "M": 34,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "secp256k1 scalar Legendre exponent (r − 1)/2"
+    },
+    {
+      "id": "secp256r1-fr-legendre-r-minus1-div2-289",
+      "kind": "addition-chain",
+      "family": "ecc-zk-addition-chains-gnark-botan",
+      "release": "addition-chains",
+      "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+      "doi": "10.5281/zenodo.25178274",
+      "field": "NIST P-256 scalar",
+      "computes": "Legendre exponent (r − 1)/2",
+      "ours": {
+        "length": 289,
+        "S": 254,
+        "M": 35
+      },
+      "compared_with": "gnark 293 = 253S + 40M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+        "file": "releases/222-ecc-zk-addition-chains-gnark-botan/chains/secp256r1_fr_legendre_r_minus1_div2.json",
+        "modulus": "0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551",
+        "modulus_name": "NIST P-256 group order n",
+        "formula": "(m-1)/2",
+        "exponent": "0x7fffffff800000007fffffffffffffffde737d56d38bcf4279dce5617e3192a8",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 293,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 253,
+        "M": 40,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/secp256r1/fr/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 293,
+        "after": 289,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "ExpByLegendreExp",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/secp256r1/fr/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of secp256r1_fr_legendre_r_minus1_div2.json at the pinned commit from a[0] = 1: last value equals (m-1)/2 for the modulus in the release, 254 squarings + 35 multiplications = 289; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, fetched 14 Dec 2026) has no entry for this exponent; the gnark baseline was replayed by simulating ExpByLegendreExp in ecc/secp256r1/fr/element_exp.go at Consensys/gnark-crypto commit 584b3c3a532217634c6b953197e1e54075f97cb2: last value equals the same exponent, 253 squarings + 40 multiplications = 293"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 289,
+        "S": 254,
+        "M": 35,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "NIST P-256 scalar Legendre exponent (r − 1)/2"
+    },
+    {
+      "id": "mamabear-cbrt-2p-plus1-div3-55",
+      "kind": "addition-chain",
+      "family": "ecc-zk-addition-chains-gnark-botan",
+      "release": "addition-chains",
+      "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+      "doi": "10.5281/zenodo.25178274",
+      "field": "MamaBear (2^49 − 2^34 + 1)",
+      "computes": "cube root (2p + 1)/3",
+      "ours": {
+        "length": 55,
+        "S": 46,
+        "M": 9
+      },
+      "compared_with": "gnark 56 = 47S + 9M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+        "file": "releases/222-ecc-zk-addition-chains-gnark-botan/chains/mamabear_cbrt_2p_plus1_div3.json",
+        "modulus": "0x1fffc00000001",
+        "modulus_name": "MamaBear prime 2^49 − 2^34 + 1",
+        "formula": "(2m+1)/3",
+        "exponent": "0x15552aaaaaaab",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 56,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 47,
+        "M": 9,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/field/mamabear/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 56,
+        "after": 55,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "ExpByCbrt2q1o3",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/field/mamabear/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of mamabear_cbrt_2p_plus1_div3.json at the pinned commit from a[0] = 1: last value equals (2m+1)/3 for the modulus in the release, 46 squarings + 9 multiplications = 55; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, fetched 14 Dec 2026) has no entry for this exponent; the gnark baseline was replayed by simulating ExpByCbrt2q1o3 in field/mamabear/element_exp.go at Consensys/gnark-crypto commit 584b3c3a532217634c6b953197e1e54075f97cb2: last value equals the same exponent, 47 squarings + 9 multiplications = 56"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 55,
+        "S": 46,
+        "M": 9,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "MamaBear (2^49 − 2^34 + 1) cube root (2p + 1)/3"
+    },
+    {
+      "id": "numsp512d1-fp-inv2-p-minus3-525",
+      "kind": "addition-chain",
+      "family": "ecc-zk-addition-chains-gnark-botan",
+      "release": "addition-chains",
+      "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+      "doi": "10.5281/zenodo.25178274",
+      "field": "NUMS P512d1 Fp (2^512 − 569)",
+      "computes": "squared inverse p − 3",
+      "ours": {
+        "length": 525,
+        "S": 511,
+        "M": 14
+      },
+      "compared_with": "Botan 526 = 511S + 15M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+        "file": "releases/222-ecc-zk-addition-chains-gnark-botan/chains/numsp512d1_fp_inv2_p_minus3.json",
+        "modulus": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdc7",
+        "modulus_name": "NUMS P512d1 prime 2^512 − 569",
+        "formula": "m-3",
+        "exponent": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdc4",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 526,
+        "by": "Botan pcurves (addchain)",
+        "S": 511,
+        "M": 15,
+        "src": "https://github.com/randombit/botan/blob/df3aad86ceca7f20c3f3a6ab05a00c822d8da1b0/src/lib/math/pcurves/pcurves_numsp512d1/pcurves_numsp512d1.cpp"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 526,
+        "after": 525,
+        "by": "Botan pcurves (addchain)",
+        "note": "fe_invert2",
+        "src": "https://github.com/randombit/botan/blob/df3aad86ceca7f20c3f3a6ab05a00c822d8da1b0/src/lib/math/pcurves/pcurves_numsp512d1/pcurves_numsp512d1.cpp"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of numsp512d1_fp_inv2_p_minus3.json at the pinned commit from a[0] = 1: last value equals m-3 for the modulus in the release, 511 squarings + 14 multiplications = 525; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, fetched 14 Dec 2026) has no entry for this exponent; the Botan baseline was replayed by simulating fe_invert2 in src/lib/math/pcurves/pcurves_numsp512d1/pcurves_numsp512d1.cpp at randombit/botan commit df3aad86ceca7f20c3f3a6ab05a00c822d8da1b0: last value equals the same exponent, 511 squarings + 15 multiplications = 526"
+      },
+      "listed": {
+        "name": "VerifyHash (vs Botan pcurves (addchain), not on additionchains.com)",
+        "length": 525,
+        "S": 511,
+        "M": 14,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "NUMS P512d1 Fp (2^512 − 569) squared inverse p − 3"
+    },
+    {
+      "id": "numsp512d1-fp-sqrt-p-plus1-div4-523",
+      "kind": "addition-chain",
+      "family": "ecc-zk-addition-chains-gnark-botan",
+      "release": "addition-chains",
+      "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+      "doi": "10.5281/zenodo.25178274",
+      "field": "NUMS P512d1 Fp (2^512 − 569)",
+      "computes": "square root (p + 1)/4",
+      "ours": {
+        "length": 523,
+        "S": 509,
+        "M": 14
+      },
+      "compared_with": "Botan 524 = 509S + 15M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+        "file": "releases/222-ecc-zk-addition-chains-gnark-botan/chains/numsp512d1_fp_sqrt_p_plus1_div4.json",
+        "modulus": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdc7",
+        "modulus_name": "NUMS P512d1 prime 2^512 − 569",
+        "formula": "(m+1)/4",
+        "exponent": "0x3fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff72",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 524,
+        "by": "Botan pcurves (addchain)",
+        "S": 509,
+        "M": 15,
+        "src": "https://github.com/randombit/botan/blob/df3aad86ceca7f20c3f3a6ab05a00c822d8da1b0/src/lib/math/pcurves/pcurves_numsp512d1/pcurves_numsp512d1.cpp"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 524,
+        "after": 523,
+        "by": "Botan pcurves (addchain)",
+        "note": "fe_sqrt",
+        "src": "https://github.com/randombit/botan/blob/df3aad86ceca7f20c3f3a6ab05a00c822d8da1b0/src/lib/math/pcurves/pcurves_numsp512d1/pcurves_numsp512d1.cpp"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of numsp512d1_fp_sqrt_p_plus1_div4.json at the pinned commit from a[0] = 1: last value equals (m+1)/4 for the modulus in the release, 509 squarings + 14 multiplications = 523; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, fetched 14 Dec 2026) has no entry for this exponent; the Botan baseline was replayed by simulating fe_sqrt in src/lib/math/pcurves/pcurves_numsp512d1/pcurves_numsp512d1.cpp at randombit/botan commit df3aad86ceca7f20c3f3a6ab05a00c822d8da1b0: last value equals the same exponent, 509 squarings + 15 multiplications = 524"
+      },
+      "listed": {
+        "name": "VerifyHash (vs Botan pcurves (addchain), not on additionchains.com)",
+        "length": 523,
+        "S": 509,
+        "M": 14,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "NUMS P512d1 Fp (2^512 − 569) square root (p + 1)/4"
+    },
+    {
+      "id": "sm2-fp-inv2-p-minus3-267",
+      "kind": "addition-chain",
+      "family": "ecc-zk-addition-chains-gnark-botan",
+      "release": "addition-chains",
+      "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+      "doi": "10.5281/zenodo.25178274",
+      "field": "SM2 Fp",
+      "computes": "squared inverse p − 3",
+      "ours": {
+        "length": 267,
+        "S": 255,
+        "M": 12
+      },
+      "compared_with": "Botan 268 = 255S + 13M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+        "file": "releases/222-ecc-zk-addition-chains-gnark-botan/chains/sm2p256v1_fp_inv2_p_minus3.json",
+        "modulus": "0xfffffffeffffffffffffffffffffffffffffffff00000000ffffffffffffffff",
+        "modulus_name": "SM2 (sm2p256v1) prime 2^256 − 2^224 − 2^96 + 2^64 − 1",
+        "formula": "m-3",
+        "exponent": "0xfffffffeffffffffffffffffffffffffffffffff00000000fffffffffffffffc",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 268,
+        "by": "Botan pcurves (addchain)",
+        "S": 255,
+        "M": 13,
+        "src": "https://github.com/randombit/botan/blob/df3aad86ceca7f20c3f3a6ab05a00c822d8da1b0/src/lib/math/pcurves/pcurves_sm2p256v1/pcurves_sm2p256v1.cpp"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 268,
+        "after": 267,
+        "by": "Botan pcurves (addchain)",
+        "note": "fe_invert2",
+        "src": "https://github.com/randombit/botan/blob/df3aad86ceca7f20c3f3a6ab05a00c822d8da1b0/src/lib/math/pcurves/pcurves_sm2p256v1/pcurves_sm2p256v1.cpp"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of sm2p256v1_fp_inv2_p_minus3.json at the pinned commit from a[0] = 1: last value equals m-3 for the modulus in the release, 255 squarings + 12 multiplications = 267; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, fetched 14 Dec 2026) has no entry for this exponent; the Botan baseline was replayed by simulating fe_invert2 in src/lib/math/pcurves/pcurves_sm2p256v1/pcurves_sm2p256v1.cpp at randombit/botan commit df3aad86ceca7f20c3f3a6ab05a00c822d8da1b0: last value equals the same exponent, 255 squarings + 13 multiplications = 268"
+      },
+      "listed": {
+        "name": "VerifyHash (vs Botan pcurves (addchain), not on additionchains.com)",
+        "length": 267,
+        "S": 255,
+        "M": 12,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "SM2 Fp squared inverse p − 3"
+    },
+    {
+      "id": "sm2-fp-sqrt-p-plus1-div4-265",
+      "kind": "addition-chain",
+      "family": "ecc-zk-addition-chains-gnark-botan",
+      "release": "addition-chains",
+      "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+      "doi": "10.5281/zenodo.25178274",
+      "field": "SM2 Fp",
+      "computes": "square root (p + 1)/4",
+      "ours": {
+        "length": 265,
+        "S": 253,
+        "M": 12
+      },
+      "compared_with": "Botan 266 = 253S + 13M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "b87f6474138e2312aa8d2b4da93e106ba2f3ebd2",
+        "file": "releases/222-ecc-zk-addition-chains-gnark-botan/chains/sm2p256v1_fp_sqrt_p_plus1_div4.json",
+        "modulus": "0xfffffffeffffffffffffffffffffffffffffffff00000000ffffffffffffffff",
+        "modulus_name": "SM2 (sm2p256v1) prime 2^256 − 2^224 − 2^96 + 2^64 − 1",
+        "formula": "(m+1)/4",
+        "exponent": "0x3fffffffbfffffffffffffffffffffffffffffffc00000004000000000000000",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 266,
+        "by": "Botan pcurves (addchain)",
+        "S": 253,
+        "M": 13,
+        "src": "https://github.com/randombit/botan/blob/df3aad86ceca7f20c3f3a6ab05a00c822d8da1b0/src/lib/math/pcurves/pcurves_sm2p256v1/pcurves_sm2p256v1.cpp"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 266,
+        "after": 265,
+        "by": "Botan pcurves (addchain)",
+        "note": "fe_sqrt",
+        "src": "https://github.com/randombit/botan/blob/df3aad86ceca7f20c3f3a6ab05a00c822d8da1b0/src/lib/math/pcurves/pcurves_sm2p256v1/pcurves_sm2p256v1.cpp"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of sm2p256v1_fp_sqrt_p_plus1_div4.json at the pinned commit from a[0] = 1: last value equals (m+1)/4 for the modulus in the release, 253 squarings + 12 multiplications = 265; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, fetched 14 Dec 2026) has no entry for this exponent; the Botan baseline was replayed by simulating fe_sqrt in src/lib/math/pcurves/pcurves_sm2p256v1/pcurves_sm2p256v1.cpp at randombit/botan commit df3aad86ceca7f20c3f3a6ab05a00c822d8da1b0: last value equals the same exponent, 253 squarings + 13 multiplications = 266"
+      },
+      "listed": {
+        "name": "VerifyHash (vs Botan pcurves (addchain), not on additionchains.com)",
+        "length": 265,
+        "S": 253,
+        "M": 12,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "SM2 Fp square root (p + 1)/4"
     },
     {
       "id": "secp256k1-field-inverse",
