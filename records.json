@@ -149,6 +149,15 @@
       "page": null
     },
     {
+      "id": "sqisign-pairing-ecc-addition-chains",
+      "title": "SQIsign, BLS24-315, BLS24-317, BW6-633, secp256k1 and NIST P-256 exponents",
+      "kind": "chain",
+      "intro": "31 chains from the release verifyhash/addition-chains v1.1.0 (releases/214-sqisign-pairing-ecc-addition-chains): square roots, progenitors (p − 3)/4, Legendre exponents and inversions for the three NIST PQC SQIsign primes 3 · 2^324 − 1, 27 · 2^500 − 1 and 17 · 2^664 − 1, and square-root, Tonelli-Shanks and cube-root exponents for BLS24-315, BLS24-317, BW6-633, secp256k1 and NIST P-256. None of these exponents is listed at additionchains.com. The SQIsign chains are compared with the generic chains in SQISign/the-sqisign (sat64 fp_generic.c, recounted; the ref/modarith chains are longer), the others with the chains shipped in Consensys/gnark-crypto (generated with mmcloughlin/addchain v0.4.0). 30 of the 31 are shorter; the NIST P-256 scalar (t − 1)/2 chain has the same length as gnark-crypto's (289) with 41 instead of 51 multiplications. Several SQIsign chains follow directly from the shape of the prime (for example (p + 1)/4 = 3 · 2^322) and are short for that reason. Not claimed optimal. Chain files are JSON lists of [i, j] pairs under releases/214-sqisign-pairing-ecc-addition-chains/chains/.",
+      "release": "addition-chains",
+      "doi": "10.5281/zenodo.25175881",
+      "page": null
+    },
+    {
       "id": "open",
       "title": "Held by others, no chain from us",
       "kind": "chain",
@@ -30742,6 +30751,1773 @@
       }
     },
     {
+      "id": "sqisign-p324-3-sqrt-p-plus1-div4-324",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "SQIsign p324_3 (L1)",
+      "computes": "square root (p + 1)/4",
+      "ours": {
+        "length": 324,
+        "S": 323,
+        "M": 1
+      },
+      "compared_with": "the-sqisign sat64 335 = 322S + 13M · the-sqisign ref (modarith) 338 = 322S + 16M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/sqisign_p324_3_sqrt_p_plus1_div4.json",
+        "modulus": "0x2fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "SQIsign NIST level 1 prime 3 · 2^324 − 1",
+        "formula": "(m+1)/4",
+        "exponent": "0xc00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 335,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "S": 322,
+        "M": 13,
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 335,
+        "after": 324,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "note": "pow_ones + fp_exp3div4 generic chain",
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of sqisign_p324_3_sqrt_p_plus1_div4.json at the pinned commit from a[0] = 1: last value equals (p+1)/4 for the modulus in the release, 323 squarings + 1 multiplications = 324; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the sat64 baseline was recounted by simulating pow_ones / fp_exp3div4 / fp_sqrt / fp_is_square / fp_inv in src/gf/sat64/lvlx/fp_generic.c at the-sqisign commit f417ebd4c2c336ad6a9feb6f9255f95fc03acc41 with the level parameters (C, T) from fp_generic_params.h: 322 squarings + 13 multiplications = 335; the ref (modarith) count is as stated in the release (not recounted)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs the-sqisign sat64, not on additionchains.com)",
+        "length": 324,
+        "S": 323,
+        "M": 1,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "SQIsign p324_3 (L1) square root (p + 1)/4"
+    },
+    {
+      "id": "sqisign-p324-3-inv-p-minus2-335",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "SQIsign p324_3 (L1)",
+      "computes": "inversion p − 2",
+      "ours": {
+        "length": 335,
+        "S": 324,
+        "M": 11
+      },
+      "compared_with": "the-sqisign sat64 337 = 324S + 13M · the-sqisign ref (modarith) 340 = 324S + 16M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/sqisign_p324_3_inv_p_minus2.json",
+        "modulus": "0x2fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "SQIsign NIST level 1 prime 3 · 2^324 − 1",
+        "formula": "m-2",
+        "exponent": "0x2ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 337,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "S": 324,
+        "M": 13,
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 337,
+        "after": 335,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "note": "pow_ones + fp_exp3div4 generic chain",
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of sqisign_p324_3_inv_p_minus2.json at the pinned commit from a[0] = 1: last value equals p-2 for the modulus in the release, 324 squarings + 11 multiplications = 335; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the sat64 baseline was recounted by simulating pow_ones / fp_exp3div4 / fp_sqrt / fp_is_square / fp_inv in src/gf/sat64/lvlx/fp_generic.c at the-sqisign commit f417ebd4c2c336ad6a9feb6f9255f95fc03acc41 with the level parameters (C, T) from fp_generic_params.h: 324 squarings + 13 multiplications = 337; the ref (modarith) count is as stated in the release (not recounted)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs the-sqisign sat64, not on additionchains.com)",
+        "length": 335,
+        "S": 324,
+        "M": 11,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "SQIsign p324_3 (L1) inversion p − 2"
+    },
+    {
+      "id": "sqisign-p500-27-sqrt-p-plus1-div4-504",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "SQIsign p500_27 (L3)",
+      "computes": "square root (p + 1)/4",
+      "ours": {
+        "length": 504,
+        "S": 501,
+        "M": 3
+      },
+      "compared_with": "the-sqisign sat64 519 = 501S + 18M · the-sqisign ref (modarith) 526 = 498S + 28M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/sqisign_p500_27_sqrt_p_plus1_div4.json",
+        "modulus": "0x1afffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "SQIsign NIST level 3 prime 27 · 2^500 − 1",
+        "formula": "(m+1)/4",
+        "exponent": "0x6c0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 519,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "S": 501,
+        "M": 18,
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 519,
+        "after": 504,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "note": "pow_ones + fp_exp3div4 generic chain",
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of sqisign_p500_27_sqrt_p_plus1_div4.json at the pinned commit from a[0] = 1: last value equals (p+1)/4 for the modulus in the release, 501 squarings + 3 multiplications = 504; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the sat64 baseline was recounted by simulating pow_ones / fp_exp3div4 / fp_sqrt / fp_is_square / fp_inv in src/gf/sat64/lvlx/fp_generic.c at the-sqisign commit f417ebd4c2c336ad6a9feb6f9255f95fc03acc41 with the level parameters (C, T) from fp_generic_params.h: 501 squarings + 18 multiplications = 519; the ref (modarith) count is as stated in the release; for p500_27 its modpro in src/gf/ref/p500_27/fp_p500_27_64.inc was recounted as 498S + 27M = 525"
+      },
+      "listed": {
+        "name": "VerifyHash (vs the-sqisign sat64, not on additionchains.com)",
+        "length": 504,
+        "S": 501,
+        "M": 3,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "SQIsign p500_27 (L3) square root (p + 1)/4"
+    },
+    {
+      "id": "sqisign-p500-27-exp3div4-516",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "SQIsign p500_27 (L3)",
+      "computes": "progenitor (p − 3)/4 (fp_exp3div4)",
+      "ours": {
+        "length": 516,
+        "S": 501,
+        "M": 15
+      },
+      "compared_with": "the-sqisign sat64 518 = 501S + 17M · the-sqisign ref (modarith) 525 = 498S + 27M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/sqisign_p500_27_exp3div4.json",
+        "modulus": "0x1afffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "SQIsign NIST level 3 prime 27 · 2^500 − 1",
+        "formula": "(m-3)/4",
+        "exponent": "0x6bffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 518,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "S": 501,
+        "M": 17,
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 518,
+        "after": 516,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "note": "pow_ones + fp_exp3div4 generic chain",
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of sqisign_p500_27_exp3div4.json at the pinned commit from a[0] = 1: last value equals (p-3)/4 for the modulus in the release, 501 squarings + 15 multiplications = 516; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the sat64 baseline was recounted by simulating pow_ones / fp_exp3div4 / fp_sqrt / fp_is_square / fp_inv in src/gf/sat64/lvlx/fp_generic.c at the-sqisign commit f417ebd4c2c336ad6a9feb6f9255f95fc03acc41 with the level parameters (C, T) from fp_generic_params.h: 501 squarings + 17 multiplications = 518; the ref (modarith) count is as stated in the release; for p500_27 its modpro in src/gf/ref/p500_27/fp_p500_27_64.inc was recounted as 498S + 27M = 525"
+      },
+      "listed": {
+        "name": "VerifyHash (vs the-sqisign sat64, not on additionchains.com)",
+        "length": 516,
+        "S": 501,
+        "M": 15,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "SQIsign p500_27 (L3) progenitor (p − 3)/4 (fp_exp3div4)"
+    },
+    {
+      "id": "sqisign-p500-27-legendre-p-minus1-div2-518",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "SQIsign p500_27 (L3)",
+      "computes": "Legendre exponent (p − 1)/2 (is_square)",
+      "ours": {
+        "length": 518,
+        "S": 502,
+        "M": 16
+      },
+      "compared_with": "the-sqisign sat64 520 = 502S + 18M · the-sqisign ref (modarith) 527 = 499S + 28M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/sqisign_p500_27_legendre_p_minus1_div2.json",
+        "modulus": "0x1afffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "SQIsign NIST level 3 prime 27 · 2^500 − 1",
+        "formula": "(m-1)/2",
+        "exponent": "0xd7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 520,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "S": 502,
+        "M": 18,
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 520,
+        "after": 518,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "note": "pow_ones + fp_exp3div4 generic chain",
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of sqisign_p500_27_legendre_p_minus1_div2.json at the pinned commit from a[0] = 1: last value equals (p-1)/2 for the modulus in the release, 502 squarings + 16 multiplications = 518; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the sat64 baseline was recounted by simulating pow_ones / fp_exp3div4 / fp_sqrt / fp_is_square / fp_inv in src/gf/sat64/lvlx/fp_generic.c at the-sqisign commit f417ebd4c2c336ad6a9feb6f9255f95fc03acc41 with the level parameters (C, T) from fp_generic_params.h: 502 squarings + 18 multiplications = 520; the ref (modarith) count is as stated in the release; for p500_27 its modpro in src/gf/ref/p500_27/fp_p500_27_64.inc was recounted as 498S + 27M = 525"
+      },
+      "listed": {
+        "name": "VerifyHash (vs the-sqisign sat64, not on additionchains.com)",
+        "length": 518,
+        "S": 502,
+        "M": 16,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "SQIsign p500_27 (L3) Legendre exponent (p − 1)/2 (is_square)"
+    },
+    {
+      "id": "sqisign-p500-27-inv-p-minus2-517",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "SQIsign p500_27 (L3)",
+      "computes": "inversion p − 2",
+      "ours": {
+        "length": 517,
+        "S": 503,
+        "M": 14
+      },
+      "compared_with": "the-sqisign sat64 521 = 503S + 18M · the-sqisign ref (modarith) 528 = 500S + 28M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/sqisign_p500_27_inv_p_minus2.json",
+        "modulus": "0x1afffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "SQIsign NIST level 3 prime 27 · 2^500 − 1",
+        "formula": "m-2",
+        "exponent": "0x1affffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 521,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "S": 503,
+        "M": 18,
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 521,
+        "after": 517,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "note": "pow_ones + fp_exp3div4 generic chain",
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of sqisign_p500_27_inv_p_minus2.json at the pinned commit from a[0] = 1: last value equals p-2 for the modulus in the release, 503 squarings + 14 multiplications = 517; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the sat64 baseline was recounted by simulating pow_ones / fp_exp3div4 / fp_sqrt / fp_is_square / fp_inv in src/gf/sat64/lvlx/fp_generic.c at the-sqisign commit f417ebd4c2c336ad6a9feb6f9255f95fc03acc41 with the level parameters (C, T) from fp_generic_params.h: 503 squarings + 18 multiplications = 521; the ref (modarith) count is as stated in the release; for p500_27 its modpro in src/gf/ref/p500_27/fp_p500_27_64.inc was recounted as 498S + 27M = 525"
+      },
+      "listed": {
+        "name": "VerifyHash (vs the-sqisign sat64, not on additionchains.com)",
+        "length": 517,
+        "S": 503,
+        "M": 14,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "SQIsign p500_27 (L3) inversion p − 2"
+    },
+    {
+      "id": "sqisign-p664-17-sqrt-p-plus1-div4-667",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "SQIsign p664_17 (L5)",
+      "computes": "square root (p + 1)/4",
+      "ours": {
+        "length": 667,
+        "S": 666,
+        "M": 1
+      },
+      "compared_with": "the-sqisign sat64 681 = 665S + 16M · the-sqisign ref (modarith) 686 = 662S + 24M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/sqisign_p664_17_sqrt_p_plus1_div4.json",
+        "modulus": "0x10ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "SQIsign NIST level 5 prime 17 · 2^664 − 1",
+        "formula": "(m+1)/4",
+        "exponent": "0x44000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 681,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "S": 665,
+        "M": 16,
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 681,
+        "after": 667,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "note": "pow_ones + fp_exp3div4 generic chain",
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of sqisign_p664_17_sqrt_p_plus1_div4.json at the pinned commit from a[0] = 1: last value equals (p+1)/4 for the modulus in the release, 666 squarings + 1 multiplications = 667; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the sat64 baseline was recounted by simulating pow_ones / fp_exp3div4 / fp_sqrt / fp_is_square / fp_inv in src/gf/sat64/lvlx/fp_generic.c at the-sqisign commit f417ebd4c2c336ad6a9feb6f9255f95fc03acc41 with the level parameters (C, T) from fp_generic_params.h: 665 squarings + 16 multiplications = 681; the ref (modarith) count is as stated in the release (not recounted)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs the-sqisign sat64, not on additionchains.com)",
+        "length": 667,
+        "S": 666,
+        "M": 1,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "SQIsign p664_17 (L5) square root (p + 1)/4"
+    },
+    {
+      "id": "sqisign-p664-17-exp3div4-679",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "SQIsign p664_17 (L5)",
+      "computes": "progenitor (p − 3)/4 (fp_exp3div4)",
+      "ours": {
+        "length": 679,
+        "S": 665,
+        "M": 14
+      },
+      "compared_with": "the-sqisign sat64 680 = 665S + 15M · the-sqisign ref (modarith) 685 = 662S + 23M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/sqisign_p664_17_exp3div4.json",
+        "modulus": "0x10ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "SQIsign NIST level 5 prime 17 · 2^664 − 1",
+        "formula": "(m-3)/4",
+        "exponent": "0x43fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 680,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "S": 665,
+        "M": 15,
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 680,
+        "after": 679,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "note": "pow_ones + fp_exp3div4 generic chain",
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of sqisign_p664_17_exp3div4.json at the pinned commit from a[0] = 1: last value equals (p-3)/4 for the modulus in the release, 665 squarings + 14 multiplications = 679; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the sat64 baseline was recounted by simulating pow_ones / fp_exp3div4 / fp_sqrt / fp_is_square / fp_inv in src/gf/sat64/lvlx/fp_generic.c at the-sqisign commit f417ebd4c2c336ad6a9feb6f9255f95fc03acc41 with the level parameters (C, T) from fp_generic_params.h: 665 squarings + 15 multiplications = 680; the ref (modarith) count is as stated in the release (not recounted)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs the-sqisign sat64, not on additionchains.com)",
+        "length": 679,
+        "S": 665,
+        "M": 14,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "SQIsign p664_17 (L5) progenitor (p − 3)/4 (fp_exp3div4)"
+    },
+    {
+      "id": "sqisign-p664-17-legendre-p-minus1-div2-681",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "SQIsign p664_17 (L5)",
+      "computes": "Legendre exponent (p − 1)/2 (is_square)",
+      "ours": {
+        "length": 681,
+        "S": 666,
+        "M": 15
+      },
+      "compared_with": "the-sqisign sat64 682 = 666S + 16M · the-sqisign ref (modarith) 687 = 663S + 24M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/sqisign_p664_17_legendre_p_minus1_div2.json",
+        "modulus": "0x10ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "SQIsign NIST level 5 prime 17 · 2^664 − 1",
+        "formula": "(m-1)/2",
+        "exponent": "0x87fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 682,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "S": 666,
+        "M": 16,
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 682,
+        "after": 681,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "note": "pow_ones + fp_exp3div4 generic chain",
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of sqisign_p664_17_legendre_p_minus1_div2.json at the pinned commit from a[0] = 1: last value equals (p-1)/2 for the modulus in the release, 666 squarings + 15 multiplications = 681; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the sat64 baseline was recounted by simulating pow_ones / fp_exp3div4 / fp_sqrt / fp_is_square / fp_inv in src/gf/sat64/lvlx/fp_generic.c at the-sqisign commit f417ebd4c2c336ad6a9feb6f9255f95fc03acc41 with the level parameters (C, T) from fp_generic_params.h: 666 squarings + 16 multiplications = 682; the ref (modarith) count is as stated in the release (not recounted)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs the-sqisign sat64, not on additionchains.com)",
+        "length": 681,
+        "S": 666,
+        "M": 15,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "SQIsign p664_17 (L5) Legendre exponent (p − 1)/2 (is_square)"
+    },
+    {
+      "id": "sqisign-p664-17-inv-p-minus2-681",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "SQIsign p664_17 (L5)",
+      "computes": "inversion p − 2",
+      "ours": {
+        "length": 681,
+        "S": 667,
+        "M": 14
+      },
+      "compared_with": "the-sqisign sat64 683 = 667S + 16M · the-sqisign ref (modarith) 688 = 664S + 24M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/sqisign_p664_17_inv_p_minus2.json",
+        "modulus": "0x10ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "SQIsign NIST level 5 prime 17 · 2^664 − 1",
+        "formula": "m-2",
+        "exponent": "0x10fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 683,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "S": 667,
+        "M": 16,
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 683,
+        "after": 681,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "note": "pow_ones + fp_exp3div4 generic chain",
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of sqisign_p664_17_inv_p_minus2.json at the pinned commit from a[0] = 1: last value equals p-2 for the modulus in the release, 667 squarings + 14 multiplications = 681; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the sat64 baseline was recounted by simulating pow_ones / fp_exp3div4 / fp_sqrt / fp_is_square / fp_inv in src/gf/sat64/lvlx/fp_generic.c at the-sqisign commit f417ebd4c2c336ad6a9feb6f9255f95fc03acc41 with the level parameters (C, T) from fp_generic_params.h: 667 squarings + 16 multiplications = 683; the ref (modarith) count is as stated in the release (not recounted)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs the-sqisign sat64, not on additionchains.com)",
+        "length": 681,
+        "S": 667,
+        "M": 14,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "SQIsign p664_17 (L5) inversion p − 2"
+    },
+    {
+      "id": "bls24-315-fr-sqrt-t-minus1-div2-266",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "BLS24-315 Fr",
+      "computes": "Tonelli-Shanks exponent (t − 1)/2, p − 1 = 2^s · t",
+      "ours": {
+        "length": 266,
+        "S": 219,
+        "M": 47
+      },
+      "compared_with": "gnark 277 = 225S + 52M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/bls24_315_fr_sqrt_t_minus1_div2.json",
+        "modulus": "0x196deac24a9da12b25fc7ec9cf927a98c8c480ece644e36419d0c5fd00c00001",
+        "modulus_name": "BLS24-315 scalar field order r",
+        "formula": "t",
+        "exponent": "0x32dbd584953b42564bf8fd939f24f531918901d9cc89c6c833a18bfa01",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 277,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 225,
+        "M": 52,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-315/fr/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 277,
+        "after": 266,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "225S + 52M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-315/fr/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls24_315_fr_sqrt_t_minus1_div2.json at the pinned commit from a[0] = 1: last value equals (t − 1)/2 for the modulus in the release, 219 squarings + 47 multiplications = 266; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/bls24-315/fr/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (225 squarings + 52 multiplications = 277, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 266,
+        "S": 219,
+        "M": 47,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BLS24-315 Fr Tonelli-Shanks exponent (t − 1)/2, p − 1 = 2^s · t"
+    },
+    {
+      "id": "bls24-315-fr-cbrt-2r-plus7-div27-288",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "BLS24-315 Fr",
+      "computes": "cube root (2r + 7)/27",
+      "ours": {
+        "length": 288,
+        "S": 238,
+        "M": 50
+      },
+      "compared_with": "gnark 301 = 244S + 57M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/bls24_315_fr_cbrt_2r_plus7_div27.json",
+        "modulus": "0x196deac24a9da12b25fc7ec9cf927a98c8c480ece644e36419d0c5fd00c00001",
+        "modulus_name": "BLS24-315 scalar field order r",
+        "formula": "(2m+7)/27",
+        "exponent": "0x1e23750c3281ee6c07184a6a71454eedf76da2482d5b2076a3563ffc72aaaab",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 301,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 244,
+        "M": 57,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-315/fr/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 301,
+        "after": 288,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "244S + 57M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-315/fr/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls24_315_fr_cbrt_2r_plus7_div27.json at the pinned commit from a[0] = 1: last value equals (2p+7)/27 for the modulus in the release, 238 squarings + 50 multiplications = 288; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/bls24-315/fr/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (244 squarings + 57 multiplications = 301, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 288,
+        "S": 238,
+        "M": 50,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BLS24-315 Fr cube root (2r + 7)/27"
+    },
+    {
+      "id": "bls24-315-fp-sqrt-t-minus1-div2-337",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "BLS24-315 Fp (BW6-633 Fr)",
+      "computes": "Tonelli-Shanks exponent (t − 1)/2, p − 1 = 2^s · t",
+      "ours": {
+        "length": 337,
+        "S": 281,
+        "M": 56
+      },
+      "compared_with": "gnark 352 = 288S + 64M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/bls24_315_fp_sqrt_t_minus1_div2.json",
+        "modulus": "0x4c23a02b586d650d3f7498be97c5eafdec1d01aa27a1ae0421ee5da52bde5026fe802ff40300001",
+        "modulus_name": "BLS24-315 Fp prime (= BW6-633 Fr)",
+        "formula": "t",
+        "exponent": "0x2611d015ac36b2869fba4c5f4be2f57ef60e80d513d0d70210f72ed295ef28137f4017fa01",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 352,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 288,
+        "M": 64,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-315/fp/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 352,
+        "after": 337,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "288S + 64M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-315/fp/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls24_315_fp_sqrt_t_minus1_div2.json at the pinned commit from a[0] = 1: last value equals (t − 1)/2 for the modulus in the release, 281 squarings + 56 multiplications = 337; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/bls24-315/fp/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (288 squarings + 64 multiplications = 352, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 337,
+        "S": 281,
+        "M": 56,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BLS24-315 Fp (BW6-633 Fr) Tonelli-Shanks exponent (t − 1)/2, p − 1 = 2^s · t"
+    },
+    {
+      "id": "bls24-315-fp-cbrt-p-minus10-div27-354",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "BLS24-315 Fp (BW6-633 Fr)",
+      "computes": "cube-root helper (p − 10)/27",
+      "ours": {
+        "length": 354,
+        "S": 300,
+        "M": 54
+      },
+      "compared_with": "gnark 371 = 303S + 68M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/bls24_315_fp_cbrt_p_minus10_div27.json",
+        "modulus": "0x4c23a02b586d650d3f7498be97c5eafdec1d01aa27a1ae0421ee5da52bde5026fe802ff40300001",
+        "modulus_name": "BLS24-315 Fp prime (= BW6-633 Fr)",
+        "formula": "(m-10)/27",
+        "exponent": "0x2d1e97cdd59628eb67f93e12210cfd0840113064d51d709a2711fe9ac4a9aac1c638fff8e55555",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 371,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 303,
+        "M": 68,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-315/fp/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 371,
+        "after": 354,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "303S + 68M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-315/fp/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls24_315_fp_cbrt_p_minus10_div27.json at the pinned commit from a[0] = 1: last value equals (p-10)/27 for the modulus in the release, 300 squarings + 54 multiplications = 354; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/bls24-315/fp/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (303 squarings + 68 multiplications = 371, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 354,
+        "S": 300,
+        "M": 54,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BLS24-315 Fp (BW6-633 Fr) cube-root helper (p − 10)/27"
+    },
+    {
+      "id": "bls24-315-fp-cbrt-2p-plus7-div27-356",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "BLS24-315 Fp (BW6-633 Fr)",
+      "computes": "cube root (2p + 7)/27",
+      "ours": {
+        "length": 356,
+        "S": 301,
+        "M": 55
+      },
+      "compared_with": "gnark 373 = 304S + 69M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/bls24_315_fp_cbrt_2p_plus7_div27.json",
+        "modulus": "0x4c23a02b586d650d3f7498be97c5eafdec1d01aa27a1ae0421ee5da52bde5026fe802ff40300001",
+        "modulus_name": "BLS24-315 Fp prime (= BW6-633 Fr)",
+        "formula": "(2m+7)/27",
+        "exponent": "0x5a3d2f9bab2c51d6cff27c244219fa10802260c9aa3ae1344e23fd35895355838c71fff1caaaab",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 373,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 304,
+        "M": 69,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-315/fp/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 373,
+        "after": 356,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "304S + 69M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-315/fp/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls24_315_fp_cbrt_2p_plus7_div27.json at the pinned commit from a[0] = 1: last value equals (2p+7)/27 for the modulus in the release, 301 squarings + 55 multiplications = 356; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/bls24-315/fp/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (304 squarings + 69 multiplications = 373, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 356,
+        "S": 301,
+        "M": 55,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BLS24-315 Fp (BW6-633 Fr) cube root (2p + 7)/27"
+    },
+    {
+      "id": "bls24-317-fr-sqrt-t-minus1-div2-230",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "BLS24-317 Fr",
+      "computes": "Tonelli-Shanks exponent (t − 1)/2, p − 1 = 2^s · t",
+      "ours": {
+        "length": 230,
+        "S": 188,
+        "M": 42
+      },
+      "compared_with": "gnark 234 = 190S + 44M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/bls24_317_fr_sqrt_t_minus1_div2.json",
+        "modulus": "0x443f917ea68dafc2d0b097f28d83cd491cd1e79196bf0e7af000000000000001",
+        "modulus_name": "BLS24-317 scalar field order r",
+        "formula": "t",
+        "exponent": "0x221fc8bf5346d7e168584bf946c1e6a48e68f3c8cb5f873d7",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 234,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 190,
+        "M": 44,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-317/fr/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 234,
+        "after": 230,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "190S + 44M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-317/fr/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls24_317_fr_sqrt_t_minus1_div2.json at the pinned commit from a[0] = 1: last value equals (t − 1)/2 for the modulus in the release, 188 squarings + 42 multiplications = 230; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/bls24-317/fr/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (190 squarings + 44 multiplications = 234, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 230,
+        "S": 188,
+        "M": 42,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BLS24-317 Fr Tonelli-Shanks exponent (t − 1)/2, p − 1 = 2^s · t"
+    },
+    {
+      "id": "bls24-317-fr-cbrt-r-plus2-div9-287",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "BLS24-317 Fr",
+      "computes": "cube root (r + 2)/9",
+      "ours": {
+        "length": 287,
+        "S": 244,
+        "M": 43
+      },
+      "compared_with": "gnark 302 = 244S + 58M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/bls24_317_fr_cbrt_r_plus2_div9.json",
+        "modulus": "0x443f917ea68dafc2d0b097f28d83cd491cd1e79196bf0e7af000000000000001",
+        "modulus_name": "BLS24-317 scalar field order r",
+        "formula": "(m+2)/9",
+        "exponent": "0x795490e1281854e88f72d53d6d5c179e6c1fd4910bfe52a1aaaaaaaaaaaaaab",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 302,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 244,
+        "M": 58,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-317/fr/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 302,
+        "after": 287,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "244S + 58M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-317/fr/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls24_317_fr_cbrt_r_plus2_div9.json at the pinned commit from a[0] = 1: last value equals (p+2)/9 for the modulus in the release, 244 squarings + 43 multiplications = 287; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/bls24-317/fr/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (244 squarings + 58 multiplications = 302, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 287,
+        "S": 244,
+        "M": 43,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BLS24-317 Fr cube root (r + 2)/9"
+    },
+    {
+      "id": "bls24-317-fp-h2c-p-minus3-div4-362",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "BLS24-317 Fp",
+      "computes": "hash-to-curve inverse square root (p − 3)/4",
+      "ours": {
+        "length": 362,
+        "S": 304,
+        "M": 58
+      },
+      "compared_with": "gnark 378 = 310S + 68M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/bls24_317_fp_h2c_p_minus3_div4.json",
+        "modulus": "0x1058ca226f60892cf28fc5a0b7f9d039169a61e684c73446d6f339e43424bf7e8d512e565dab2aab",
+        "modulus_name": "BLS24-317 Fp prime",
+        "formula": "(m-3)/4",
+        "exponent": "0x41632889bd8224b3ca3f1682dfe740e45a69879a131cd11b5bcce790d092fdfa3544b95976acaaa",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 378,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 310,
+        "M": 68,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-317/fp/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 378,
+        "after": 362,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "310S + 68M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-317/fp/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls24_317_fp_h2c_p_minus3_div4.json at the pinned commit from a[0] = 1: last value equals (p-3)/4 for the modulus in the release, 304 squarings + 58 multiplications = 362; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/bls24-317/fp/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (310 squarings + 68 multiplications = 378, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 362,
+        "S": 304,
+        "M": 58,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BLS24-317 Fp hash-to-curve inverse square root (p − 3)/4"
+    },
+    {
+      "id": "bls24-317-fp-sqrt-p-plus1-div4-363",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "BLS24-317 Fp",
+      "computes": "square root (p + 1)/4",
+      "ours": {
+        "length": 363,
+        "S": 304,
+        "M": 59
+      },
+      "compared_with": "gnark 378 = 310S + 68M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/bls24_317_fp_sqrt_p_plus1_div4.json",
+        "modulus": "0x1058ca226f60892cf28fc5a0b7f9d039169a61e684c73446d6f339e43424bf7e8d512e565dab2aab",
+        "modulus_name": "BLS24-317 Fp prime",
+        "formula": "(m+1)/4",
+        "exponent": "0x41632889bd8224b3ca3f1682dfe740e45a69879a131cd11b5bcce790d092fdfa3544b95976acaab",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 378,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 310,
+        "M": 68,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-317/fp/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 378,
+        "after": 363,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "310S + 68M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-317/fp/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls24_317_fp_sqrt_p_plus1_div4.json at the pinned commit from a[0] = 1: last value equals (p+1)/4 for the modulus in the release, 304 squarings + 59 multiplications = 363; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/bls24-317/fp/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (310 squarings + 68 multiplications = 378, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 363,
+        "S": 304,
+        "M": 59,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BLS24-317 Fp square root (p + 1)/4"
+    },
+    {
+      "id": "bls24-317-fp-cbrt-p-minus10-div27-364",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "BLS24-317 Fp",
+      "computes": "cube-root helper (p − 10)/27",
+      "ours": {
+        "length": 364,
+        "S": 301,
+        "M": 63
+      },
+      "compared_with": "gnark 373 = 307S + 66M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/bls24_317_fp_cbrt_p_minus10_div27.json",
+        "modulus": "0x1058ca226f60892cf28fc5a0b7f9d039169a61e684c73446d6f339e43424bf7e8d512e565dab2aab",
+        "modulus_name": "BLS24-317 Fp prime",
+        "formula": "(m-10)/27",
+        "exponent": "0x9afe01467ed5ac54d5eae006d05d0b988a75675a40444e79bd2811eef7e12a9cf00b329b2c43f3",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 373,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 307,
+        "M": 66,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-317/fp/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 373,
+        "after": 364,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "307S + 66M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-317/fp/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls24_317_fp_cbrt_p_minus10_div27.json at the pinned commit from a[0] = 1: last value equals (p-10)/27 for the modulus in the release, 301 squarings + 63 multiplications = 364; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/bls24-317/fp/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (307 squarings + 66 multiplications = 373, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 364,
+        "S": 301,
+        "M": 63,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BLS24-317 Fp cube-root helper (p − 10)/27"
+    },
+    {
+      "id": "bls24-317-fp-cbrt-2p-plus7-div27-366",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "BLS24-317 Fp",
+      "computes": "cube root (2p + 7)/27",
+      "ours": {
+        "length": 366,
+        "S": 302,
+        "M": 64
+      },
+      "compared_with": "gnark 374 = 308S + 66M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/bls24_317_fp_cbrt_2p_plus7_div27.json",
+        "modulus": "0x1058ca226f60892cf28fc5a0b7f9d039169a61e684c73446d6f339e43424bf7e8d512e565dab2aab",
+        "modulus_name": "BLS24-317 Fp prime",
+        "formula": "(2m+7)/27",
+        "exponent": "0x135fc028cfdab58a9abd5c00da0ba173114eaceb480889cf37a5023ddefc25539e01665365887e7",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 374,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 308,
+        "M": 66,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-317/fp/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 374,
+        "after": 366,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "308S + 66M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bls24-317/fp/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bls24_317_fp_cbrt_2p_plus7_div27.json at the pinned commit from a[0] = 1: last value equals (2p+7)/27 for the modulus in the release, 302 squarings + 64 multiplications = 366; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/bls24-317/fp/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (308 squarings + 66 multiplications = 374, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 366,
+        "S": 302,
+        "M": 64,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BLS24-317 Fp cube root (2p + 7)/27"
+    },
+    {
+      "id": "secp256k1-fp-cbrt-p-minus7-div9-269",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "secp256k1 Fp",
+      "computes": "cube-root helper (p − 7)/9",
+      "ours": {
+        "length": 269,
+        "S": 252,
+        "M": 17
+      },
+      "compared_with": "gnark 270 = 248S + 22M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/secp256k1_fp_cbrt_p_minus7_div9.json",
+        "modulus": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+        "modulus_name": "secp256k1 field prime 2^256 − 2^32 − 977",
+        "formula": "(m-7)/9",
+        "exponent": "0x1c71c71c71c71c71c71c71c71c71c71c71c71c71c71c71c71c71c71c555554e8",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 270,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 248,
+        "M": 22,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/secp256k1/fp/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 270,
+        "after": 269,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "248S + 22M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/secp256k1/fp/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of secp256k1_fp_cbrt_p_minus7_div9.json at the pinned commit from a[0] = 1: last value equals (p-7)/9 for the modulus in the release, 252 squarings + 17 multiplications = 269; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/secp256k1/fp/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (248 squarings + 22 multiplications = 270, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 269,
+        "S": 252,
+        "M": 17,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "secp256k1 Fp cube-root helper (p − 7)/9"
+    },
+    {
+      "id": "secp256k1-fp-cbrt-p-plus2-div9-270",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "secp256k1 Fp",
+      "computes": "cube root (p + 2)/9",
+      "ours": {
+        "length": 270,
+        "S": 252,
+        "M": 18
+      },
+      "compared_with": "gnark 276 = 250S + 26M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/secp256k1_fp_cbrt_p_plus2_div9.json",
+        "modulus": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f",
+        "modulus_name": "secp256k1 field prime 2^256 − 2^32 − 977",
+        "formula": "(m+2)/9",
+        "exponent": "0x1c71c71c71c71c71c71c71c71c71c71c71c71c71c71c71c71c71c71c555554e9",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 276,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 250,
+        "M": 26,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/secp256k1/fp/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 276,
+        "after": 270,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "250S + 26M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/secp256k1/fp/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of secp256k1_fp_cbrt_p_plus2_div9.json at the pinned commit from a[0] = 1: last value equals (p+2)/9 for the modulus in the release, 252 squarings + 18 multiplications = 270; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/secp256k1/fp/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (250 squarings + 26 multiplications = 276, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 270,
+        "S": 252,
+        "M": 18,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "secp256k1 Fp cube root (p + 2)/9"
+    },
+    {
+      "id": "secp256k1-fr-cbrt-r-plus2-div9-287",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "secp256k1 scalar",
+      "computes": "cube root (r + 2)/9",
+      "ours": {
+        "length": 287,
+        "S": 250,
+        "M": 37
+      },
+      "compared_with": "gnark 290 = 243S + 47M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/secp256k1_fr_cbrt_r_plus2_div9.json",
+        "modulus": "0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141",
+        "modulus_name": "secp256k1 group order n",
+        "formula": "(m+2)/9",
+        "exponent": "0x1c71c71c71c71c71c71c71c71c71c71c4da1a6c44c5d672315504364fab0b1eb",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 290,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 243,
+        "M": 47,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/secp256k1/fr/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 290,
+        "after": 287,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "243S + 47M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/secp256k1/fr/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of secp256k1_fr_cbrt_r_plus2_div9.json at the pinned commit from a[0] = 1: last value equals (p+2)/9 for the modulus in the release, 250 squarings + 37 multiplications = 287; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/secp256k1/fr/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (243 squarings + 47 multiplications = 290, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 287,
+        "S": 250,
+        "M": 37,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "secp256k1 scalar cube root (r + 2)/9"
+    },
+    {
+      "id": "secp256r1-fp-cbrt-p-minus4-div9-274",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "NIST P-256 Fp",
+      "computes": "cube-root helper (p − 4)/9",
+      "ours": {
+        "length": 274,
+        "S": 252,
+        "M": 22
+      },
+      "compared_with": "gnark 278 = 246S + 32M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/secp256r1_fp_cbrt_p_minus4_div9.json",
+        "modulus": "0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff",
+        "modulus_name": "NIST P-256 field prime 2^256 − 2^224 + 2^192 + 2^96 − 1",
+        "formula": "(m-4)/9",
+        "exponent": "0x1c71c71c5555555571c71c71c71c71c71c71c71c8e38e38e38e38e38e38e38e3",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 278,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 246,
+        "M": 32,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/secp256r1/fp/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 278,
+        "after": 274,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "246S + 32M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/secp256r1/fp/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of secp256r1_fp_cbrt_p_minus4_div9.json at the pinned commit from a[0] = 1: last value equals (p-4)/9 for the modulus in the release, 252 squarings + 22 multiplications = 274; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/secp256r1/fp/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (246 squarings + 32 multiplications = 278, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 274,
+        "S": 252,
+        "M": 22,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "NIST P-256 Fp cube-root helper (p − 4)/9"
+    },
+    {
+      "id": "secp256r1-fp-cbrt-2p-plus1-div9-276",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "NIST P-256 Fp",
+      "computes": "cube root (2p + 1)/9",
+      "ours": {
+        "length": 276,
+        "S": 253,
+        "M": 23
+      },
+      "compared_with": "gnark 278 = 249S + 29M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/secp256r1_fp_cbrt_2p_plus1_div9.json",
+        "modulus": "0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff",
+        "modulus_name": "NIST P-256 field prime 2^256 − 2^224 + 2^192 + 2^96 − 1",
+        "formula": "(2m+1)/9",
+        "exponent": "0x38e38e38aaaaaaaae38e38e38e38e38e38e38e391c71c71c71c71c71c71c71c7",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 278,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 249,
+        "M": 29,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/secp256r1/fp/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 278,
+        "after": 276,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "249S + 29M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/secp256r1/fp/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of secp256r1_fp_cbrt_2p_plus1_div9.json at the pinned commit from a[0] = 1: last value equals (2p+1)/9 for the modulus in the release, 253 squarings + 23 multiplications = 276; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/secp256r1/fp/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (249 squarings + 29 multiplications = 278, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 276,
+        "S": 253,
+        "M": 23,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "NIST P-256 Fp cube root (2p + 1)/9"
+    },
+    {
+      "id": "secp256r1-fr-cbrt-r-plus2-div9-290",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "NIST P-256 scalar",
+      "computes": "cube root (r + 2)/9",
+      "ours": {
+        "length": 290,
+        "S": 250,
+        "M": 40
+      },
+      "compared_with": "gnark 296 = 243S + 53M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/secp256r1_fr_cbrt_r_plus2_div9.json",
+        "modulus": "0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551",
+        "modulus_name": "NIST P-256 group order n",
+        "formula": "(m+2)/9",
+        "exponent": "0x1c71c71c5555555571c71c71c71c71c714fd384c2f029fd5e23116877160597b",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 296,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 243,
+        "M": 53,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/secp256r1/fr/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 296,
+        "after": 290,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "243S + 53M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/secp256r1/fr/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of secp256r1_fr_cbrt_r_plus2_div9.json at the pinned commit from a[0] = 1: last value equals (p+2)/9 for the modulus in the release, 250 squarings + 40 multiplications = 290; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/secp256r1/fr/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (243 squarings + 53 multiplications = 296, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 290,
+        "S": 250,
+        "M": 40,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "NIST P-256 scalar cube root (r + 2)/9"
+    },
+    {
+      "id": "secp256r1-fr-sqrt-t-minus1-div2-289",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "NIST P-256 scalar",
+      "computes": "Tonelli-Shanks exponent (t − 1)/2, p − 1 = 2^s · t",
+      "ours": {
+        "length": 289,
+        "S": 248,
+        "M": 41
+      },
+      "compared_with": "gnark 289 = 238S + 51M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/secp256r1_fr_sqrt_t_minus1_div2.json",
+        "modulus": "0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551",
+        "modulus_name": "NIST P-256 group order n",
+        "formula": "t",
+        "exponent": "0x7fffffff800000007fffffffffffffffde737d56d38bcf4279dce5617e3192a",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 289,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 238,
+        "M": 51,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/secp256r1/fr/element_exp.go"
+      },
+      "headline": {
+        "metric": "multiplications",
+        "before": 51,
+        "after": 41,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "same length 289",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/secp256r1/fr/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of secp256r1_fr_sqrt_t_minus1_div2.json at the pinned commit from a[0] = 1: last value equals (t − 1)/2 for the modulus in the release, 248 squarings + 41 multiplications = 289; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/secp256r1/fr/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (238 squarings + 51 multiplications = 289, not replayed); same length as the baseline, 10 fewer multiplications"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), same length, fewer multiplications, not on additionchains.com)",
+        "length": 289,
+        "S": 248,
+        "M": 41,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "NIST P-256 scalar Tonelli-Shanks exponent (t − 1)/2, p − 1 = 2^s · t"
+    },
+    {
+      "id": "bw6-633-fp-sqrt-p-minus5-div8-728",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "BW6-633 Fp",
+      "computes": "square-root helper (p − 5)/8",
+      "ours": {
+        "length": 728,
+        "S": 623,
+        "M": 105
+      },
+      "compared_with": "gnark 745 = 625S + 120M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/bw6_633_fp_sqrt_p_minus5_div8.json",
+        "modulus": "0x126633cc0f35f63fc1a174f01d72ab5a8fcd8c75d79d2c74e59769ad9bbda2f8152a6c0fadea490b8da9f5e83f57c497e0e8850edbda407d7b5ce7ab839c2253d369bd31147f73cd74916ea4570000d",
+        "modulus_name": "BW6-633 Fp prime",
+        "formula": "(m-5)/8",
+        "exponent": "0x24cc67981e6bec7f8342e9e03ae556b51f9b18ebaf3a58e9cb2ed35b377b45f02a54d81f5bd492171b53ebd07eaf892fc1d10a1db7b480faf6b9cf57073844a7a6d37a6228fee79ae922dd48ae0001",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 745,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 625,
+        "M": 120,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bw6-633/fp/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 745,
+        "after": 728,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "625S + 120M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bw6-633/fp/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bw6_633_fp_sqrt_p_minus5_div8.json at the pinned commit from a[0] = 1: last value equals (p-5)/8 for the modulus in the release, 623 squarings + 105 multiplications = 728; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/bw6-633/fp/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (625 squarings + 120 multiplications = 745, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 728,
+        "S": 623,
+        "M": 105,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BW6-633 Fp square-root helper (p − 5)/8"
+    },
+    {
+      "id": "bw6-633-fp-cbrt-p-minus4-div9-725",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "BW6-633 Fp",
+      "computes": "cube-root helper (p − 4)/9",
+      "ours": {
+        "length": 725,
+        "S": 624,
+        "M": 101
+      },
+      "compared_with": "gnark 743 = 625S + 118M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/bw6_633_fp_cbrt_p_minus4_div9.json",
+        "modulus": "0x126633cc0f35f63fc1a174f01d72ab5a8fcd8c75d79d2c74e59769ad9bbda2f8152a6c0fadea490b8da9f5e83f57c497e0e8850edbda407d7b5ce7ab839c2253d369bd31147f73cd74916ea4570000d",
+        "modulus_name": "BW6-633 Fp prime",
+        "formula": "(m-4)/9",
+        "exponent": "0x20b5b16ac5b543ff911f08c750cbdb4baa50f9b50d893296ed7ef4c2dbfbcc63b3d9a3aa18bcf3a2c2f54363fed4ebb8ac4808fdf8a072a630a52a14783204233ef4de902470cddf081efd95f00001",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 743,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 625,
+        "M": 118,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bw6-633/fp/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 743,
+        "after": 725,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "625S + 118M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bw6-633/fp/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bw6_633_fp_cbrt_p_minus4_div9.json at the pinned commit from a[0] = 1: last value equals (p-4)/9 for the modulus in the release, 624 squarings + 101 multiplications = 725; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/bw6-633/fp/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (625 squarings + 118 multiplications = 743, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 725,
+        "S": 624,
+        "M": 101,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BW6-633 Fp cube-root helper (p − 4)/9"
+    },
+    {
+      "id": "bw6-633-fp-cbrt-2p-plus1-div9-727",
+      "kind": "addition-chain",
+      "family": "sqisign-pairing-ecc-addition-chains",
+      "release": "addition-chains",
+      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+      "doi": "10.5281/zenodo.25175881",
+      "field": "BW6-633 Fp",
+      "computes": "cube root (2p + 1)/9",
+      "ours": {
+        "length": 727,
+        "S": 625,
+        "M": 102
+      },
+      "compared_with": "gnark 744 = 626S + 118M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "addition-chains",
+        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
+        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/bw6_633_fp_cbrt_2p_plus1_div9.json",
+        "modulus": "0x126633cc0f35f63fc1a174f01d72ab5a8fcd8c75d79d2c74e59769ad9bbda2f8152a6c0fadea490b8da9f5e83f57c497e0e8850edbda407d7b5ce7ab839c2253d369bd31147f73cd74916ea4570000d",
+        "modulus_name": "BW6-633 Fp prime",
+        "formula": "(2m+1)/9",
+        "exponent": "0x416b62d58b6a87ff223e118ea197b69754a1f36a1b12652ddafde985b7f798c767b347543179e74585ea86c7fda9d771589011fbf140e54c614a5428f06408467de9bd2048e19bbe103dfb2be00003",
+        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+      },
+      "previous_best": {
+        "length": 744,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "S": 626,
+        "M": 118,
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bw6-633/fp/element_exp.go"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 744,
+        "after": 727,
+        "by": "gnark-crypto (addchain v0.4.0)",
+        "note": "626S + 118M",
+        "src": "https://github.com/Consensys/gnark-crypto/blob/584b3c3a532217634c6b953197e1e54075f97cb2/ecc/bw6-633/fp/element_exp.go"
+      },
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent replay of bw6_633_fp_cbrt_2p_plus1_div9.json at the pinned commit from a[0] = 1: last value equals (2p+1)/9 for the modulus in the release, 625 squarings + 102 multiplications = 727; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the gnark-crypto baseline is the 'Operations' count stated in ecc/bw6-633/fp/element_exp.go at commit 584b3c3a532217634c6b953197e1e54075f97cb2 for the function whose doc comment gives exactly this exponent (626 squarings + 118 multiplications = 744, not replayed)"
+      },
+      "listed": {
+        "name": "VerifyHash (vs gnark-crypto (addchain v0.4.0), not on additionchains.com)",
+        "length": 727,
+        "S": 625,
+        "M": 102,
+        "verified": "2026-12-14",
+        "listed_since": null
+      },
+      "target": "BW6-633 Fp cube root (2p + 1)/9"
+    },
+    {
       "id": "secp256k1-field-inverse",
       "kind": "addition-chain",
       "family": "open",
@@ -35495,6 +37271,12 @@
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-14",
+      "kind": "published",
+      "text": "Addition chains for SQIsign, BLS24-315, BLS24-317, BW6-633, secp256k1 and NIST P-256 (31 chains, none of the exponents listed at additionchains.com). SQIsign square roots in 324, 504 and 667 steps (the-sqisign sat64: 335, 519, 681), with shorter inversions, progenitors and Legendre exponents by 1 to 4 steps; BW6-633 Fp (p − 4)/9 in 725 (gnark-crypto 743), (2p + 1)/9 in 727 (744) and (p − 5)/8 in 728 (745); BLS24-315 4 to 17 steps and BLS24-317 4 to 16 steps shorter than gnark-crypto; secp256k1 and NIST P-256 cube-root exponents 1 to 6 steps shorter, and the P-256 scalar (t − 1)/2 at the same length 289 with 41 instead of 51 multiplications. Every chain was replayed independently. Not claimed optimal.",
+      "link": "/research/#sqisign-pairing-ecc-addition-chains"
+    },
     {
       "date": "2026-12-14",
       "kind": "published",
