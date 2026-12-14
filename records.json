@@ -1365,11 +1365,15 @@
     },
     {
       "id": "pqc-r3-mqom",
-      "title": "MQOM and QR-UOV circuits (NIST additional signatures, Round 3)",
+      "title": "QR-UOV and MQOM circuits (NIST additional signatures, Round 3: Mersenne prime-field arithmetic, quotient-ring multipliers, MQOM field products)",
       "kind": "circuit",
-      "intro": "Pure-{AND, XOR} Boolean circuits for the multivariate signature candidates MQOM v2.1/v3 (GF(2^16) = GF(2^8)[X]/(X^2 + X + 32) over the Rijndael field) and QR-UOV, compared on AND gates (the cost driver in masking, garbled circuits, MPC and FHE). Targets we audited where a published result is the best known and VerifyHash has published none.",
-      "release": null,
-      "doi": null,
+      "intro": "44 pure-{AND, XOR} circuits (no NOT or XNOR gates, no dead gates, f(0) = 0, so every linear gate is free under Boolean masking) for two Round-3 candidates. QR-UOV: inversion and joint Gaussian-elimination pivots over F_7, F_31 and F_127 (F_7 inversion is a wire permutation; F_31 in 10 AND at AND-depth 2; F_127 in 44 AND at AND-depth 3, against 585 AND in our earlier release), F_7 / F_31 / F_127 add, sub and mul, and all five Round-3 quotient-ring multipliers F_q[x]/(f(x)) at fewest AND or AND-depth 14–19. MQOM v2.1/v3: AND-depth-1 multipliers in MQOM's own basis, including GF(256^2) = GF(256)[X]/(X^2 + X + 32) in 60 AND, which ties the published μ2(16) ≤ 60 bound (record stays with Cenk & Özbudak), and mixed-field products in 18, 36 and 48 AND. The F_7 adder and the F_127 add, sub and mul trade off against our earlier CROSS circuits and are not listed again; the 9-AND GF(16) and 24-AND GF(256) multipliers tie published bilinear ranks. Prime-field and ring circuits are first published (no published gate list found). Every circuit checked exhaustively, on all inputs of weight ≤ 2 (AND-depth 1) or on random vectors. LSB-first bit order. Gates · AND gates · gate depth · AND-depth.",
+      "release": "boolean-circuits",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25180519",
       "page": null
     },
     {
@@ -13629,9 +13633,9 @@
           "checked": "2026-12-13"
         }
       ],
-      "standing": "first-published",
+      "standing": "not-a-record",
       "holder": "VerifyHash",
-      "note": "Fermat inversion by a 6S + 3M addition chain over the release's own sqr / mul",
+      "note": "superseded by VerifyHash's later pure-{AND, XOR} release (r3-qruov-gf127-inv, doi:10.5281/zenodo.25180519), whose 44-AND inverter (238 g · GD 13 · AD 3) is smaller in gates, AND gates, gate depth and AND-depth than both profiles here; kept as the earlier result (Fermat inversion by a 6S + 3M addition chain over the release's own sqr / mul)",
       "verified": {
         "date": "2026-12-13",
         "how": "independent evaluator run on all 44 gate lists at commit 3237e34 (= tag v1.0.0), one circuit at a time in batches of at most 4,096 vectors, against reference modular arithmetic written from scratch (LSB-first, operands a || b) on every input in the valid domain: all p^2 pairs for add / sub / mul (16,129; 63,001; 259,081; 1,042,441), all p inputs for sqr and inv (0 → 0), all 7 exponents for 2^e mod 127, all 889 (x, e) pairs for x · 2^e mod 127 and all 127 exponents for 16^e mod 509; 0 mismatches. Gates, AND, XOR, XNOR, gate depth, AND-depth, zero NOT and zero dead gates recomputed and matched to circuits/index.json and the file-name tags; SHA256SUMS checked (all files OK); Zenodo DOI 10.5281/zenodo.25139694 checked (version 1.0.0, linked to the v1.0.0 GitHub release). The bundled verifier was not run"
@@ -40082,11 +40086,13 @@
       "id": "mqom-gf216-mul",
       "kind": "circuit",
       "family": "pqc-r3-mqom",
-      "release": null,
-      "commit": null,
+      "release": "boolean-circuits",
+      "commit": "feb191fb80819a0596abcf703e5b2e8d3493aa5d",
       "target": "MQOM v2.1/v3 GF(2^16) multiplication in the tower basis GF(2^8)[X]/(X^2 + X + 32), GF(2^8) mod x^8 + x^4 + x^3 + x + 1 (32 in → 16), AND gates at AND-depth 1",
-      "ours": null,
-      "points": [],
+      "ours": "545 gates · 60 AND · GD 12",
+      "points": [
+        "545 g · 60 AND · GD 12 · AD 1 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/mqom_gf256to2_mul_a60_ad1_g545_gd12.slp"
+      ],
       "compared_with": [
         {
           "text": "Cenk & Özbudak, On multiplication in finite fields, J. Complexity 26(2):172–186, 2010 (Table 1), as recalled in Ballet et al., Russian Math. Surveys 76(1):29–89, 2021 (arXiv 1906.07456), Table 2: μ2^sym(16) ≤ 60 (and μ4^sym(8) ≤ 20), i.e. 60 AND · AD 1 over GF(2) in any basis of GF(2^16); upper bound only, no gate list or total gate count published",
@@ -40099,14 +40105,20 @@
           "source": "https://arxiv.org/abs/2007.16082",
           "recounted": true,
           "checked": "2026-12-14"
+        },
+        {
+          "text": "MQOM v3 reference bitsliced GF(256^2) multiplication by Karatsuba over GF(256): 192 AND (default) or 108 AND (composite), as reported by the release; not recounted",
+          "source": "https://github.com/mqom/mqom-v3",
+          "recounted": false,
+          "checked": "2026-12-14"
         }
       ],
-      "standing": "others-only",
+      "standing": "other-public",
       "holder": "Murat Cenk and Ferruh Özbudak",
-      "note": "VerifyHash has not published an MQOM circuit. Bilinear rank does not depend on the basis, so the 60-multiplication bound for GF(2^16) gives a 60-AND, AND-depth-1 multiplier in the MQOM tower basis; a 60-AND circuit can at best tie it. Ballet, Bonnecaze and Pacifico (2020) reach the same 60 through μ(U_{4,8}) = 20 but are later than Cenk & Özbudak (2010), so the record stays with the first publication. QR-UOV prime-field and quotient-ring targets audited at the same time have no published gate-level circuit and are not listed.",
+      "note": "VerifyHash's explicit MQOM-basis gate list (pqc-r3-mqom-qruov, doi:10.5281/zenodo.25180519: 545 g · 60 AND · GD 12 · AD 1, a Chudnovsky-type algorithm over GF(4) on the projective line) ties the published 60-multiplication bound and does not beat it, so the record stays with the first publication. Bilinear rank does not depend on the basis, so the 60-multiplication bound for GF(2^16) gives a 60-AND, AND-depth-1 multiplier in the MQOM tower basis. Ballet, Bonnecaze and Pacifico (2020) reach the same 60 through μ(U_{4,8}) = 20 but are later than Cenk & Özbudak (2010)",
       "verified": {
         "date": "2026-12-14",
-        "how": "Cenk & Özbudak bound read from the LaTeX source of arXiv 1906.07456, Table 2 'Best known bounds on complexities for small fields' (recalled from Cenk & Özbudak 2010, Table 1): μ2^sym(16) ≤ 60, μ4^sym(8) ≤ 20; Ballet–Bonnecaze–Pacifico table read from the LaTeX source of arXiv 2007.16082 (v2): μ(U_{4,8}) = 20, underlined as equal to the survey bound; MQOM tower basis checked in the mqom/mqom-v3 reference code (fields/fields_ref.h, gf256to2_mult_ref, commit 920eea54f6760694515f0b4b42aa086f857dac64): c0 = a0b0 + 32·a1b1, c1 = (a0 + a1)(b0 + b1) + a0b0 with GF(2^8) modulus 0x11B, i.e. reduction by X^2 + X + 32; X^2 + X + 32 recomputed as irreducible over GF(2^8)/0x11B (Tr(32) = 1, no root); a rank-r bilinear algorithm over GF(2) is an AND-depth-1 circuit with r AND gates in any basis"
+        "how": "Cenk & Özbudak bound read from the LaTeX source of arXiv 1906.07456, Table 2 'Best known bounds on complexities for small fields' (recalled from Cenk & Özbudak 2010, Table 1): μ2^sym(16) ≤ 60, μ4^sym(8) ≤ 20; Ballet–Bonnecaze–Pacifico table read from the LaTeX source of arXiv 2007.16082 (v2): μ(U_{4,8}) = 20, underlined as equal to the survey bound; MQOM tower basis checked in the mqom/mqom-v3 reference code (fields/fields_ref.h, gf256to2_mult_ref, commit 920eea54f6760694515f0b4b42aa086f857dac64): c0 = a0b0 + 32·a1b1, c1 = (a0 + a1)(b0 + b1) + a0b0 with GF(2^8) modulus 0x11B, i.e. reduction by X^2 + X + 32; X^2 + X + 32 recomputed as irreducible over GF(2^8)/0x11B (Tr(32) = 1, no root); a rank-r bilinear algorithm over GF(2) is an AND-depth-1 circuit with r AND gates in any basis; VerifyHash circuit: independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
       },
       "better": {
         "name": "Murat Cenk and Ferruh Özbudak",
@@ -40117,7 +40129,574 @@
         "verified": "2026-12-14",
         "how": "bounds read from the LaTeX sources of arXiv 1906.07456 (Table 2) and arXiv 2007.16082 (bilinear-complexity table); MQOM basis taken from the mqom/mqom-v3 reference code at commit 920eea5; paper-only, no gate list published"
       },
-      "doi": null
+      "doi": "10.5281/zenodo.25180519",
+      "subdir": "releases/221-pqc-r3-mqom-qruov-masked-circuits"
+    },
+    {
+      "id": "r3-qruov-gf7-inv-nz",
+      "kind": "circuit",
+      "family": "pqc-r3-mqom",
+      "release": "boolean-circuits",
+      "subdir": "releases/221-pqc-r3-mqom-qruov-masked-circuits",
+      "commit": "feb191fb80819a0596abcf703e5b2e8d3493aa5d",
+      "target": "QR-UOV F_7 inversion a^(q−2) mod 7 (0 → 0) and joint Gaussian-elimination pivot (a^−1 mod 7, [a ≠ 0]) (3 in → 3 / 4), inputs in [0, 6]",
+      "ours": "inversion: 0 gates (a wire permutation); joint pivot: 6 gates · 2 AND · GD 4",
+      "points": [
+        "inversion: 0 g · 0 AND · AD 0, the bit permutation (x0, x1, x2) → (x0, x2, x1)",
+        "6 g · 2 AND · GD 4 · AD 2 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_gf7_inv_nz_a2_ad2_g6_gd4.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Fermat powering a^5 with the release's own 19-AND F_7 multiplier: 3 multiplications, 57 AND at AND-depth 21 (self-built reference composition, not a published circuit)",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/feb191fb80819a0596abcf703e5b2e8d3493aa5d/releases/221-pqc-r3-mqom-qruov-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND count for QR-UOV prime-field or quotient-ring arithmetic in usnistgov/Circuits (data/slp/gf: GF(2^n) multipliers only) or the Bristol Fashion MPC circuits; the masking papers of Norga et al. (CT-RSA 2025, ePrint 2024/1777), Kundu et al. (ePrint 2024/1875) and Coron, Gérard and Zhang (TCHES 2026, ePrint 2026/048) work at the gadget level and give no gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "on [0, 6], a ↦ a^−1 mod 7 is a fixed permutation of the bits; the 2 AND compute the nonzero flag (an OR of 3 bits). No AND-count optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25180519"
+    },
+    {
+      "id": "r3-qruov-gf31-inv",
+      "kind": "circuit",
+      "family": "pqc-r3-mqom",
+      "release": "boolean-circuits",
+      "subdir": "releases/221-pqc-r3-mqom-qruov-masked-circuits",
+      "commit": "feb191fb80819a0596abcf703e5b2e8d3493aa5d",
+      "target": "QR-UOV F_31 = 2^5 − 1 inversion a^(q−2) mod 31, 0 → 0, inputs in [0, 30] (5 in → 5), fewest AND and lowest AND-depth",
+      "ours": "53 gates · 10 AND · GD 11",
+      "points": [
+        "53 g · 10 AND · GD 11 · AD 2 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_gf31_inv_a10_ad2_g53_gd11.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Fermat powering a^29 with the release's own 53-AND F_31 multiplier: 7 multiplications, 371 AND at AND-depth 91 (self-built reference composition, not a published circuit); 371 → 10 AND",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/feb191fb80819a0596abcf703e5b2e8d3493aa5d/releases/221-pqc-r3-mqom-qruov-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND count for QR-UOV prime-field or quotient-ring arithmetic in usnistgov/Circuits (data/slp/gf: GF(2^n) multipliers only) or the Bristol Fashion MPC circuits; the masking papers of Norga et al. (CT-RSA 2025, ePrint 2024/1777), Kundu et al. (ePrint 2024/1875) and Coron, Gérard and Zhang (TCHES 2026, ePrint 2026/048) work at the gadget level and give no gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "uses (31 − a)^−1 = 31 − a^−1 with 31 − a = bitwise complement, which lowers the algebraic degree to 3; the release argues AND-depth 2 is the minimum for degree 3. No AND-count optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25180519"
+    },
+    {
+      "id": "r3-qruov-gf31-inv-nz",
+      "kind": "circuit",
+      "family": "pqc-r3-mqom",
+      "release": "boolean-circuits",
+      "subdir": "releases/221-pqc-r3-mqom-qruov-masked-circuits",
+      "commit": "feb191fb80819a0596abcf703e5b2e8d3493aa5d",
+      "target": "QR-UOV F_31 joint Gaussian-elimination pivot (a^−1 mod 31, [a ≠ 0]), 0 → (0, 0), inputs in [0, 30] (5 in → 6)",
+      "ours": "63 gates · 13 AND · GD 11",
+      "points": [
+        "63 g · 13 AND · GD 11 · AD 3 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_gf31_inv_nz_a13_ad3_g63_gd11.slp",
+        "70 g · 17 AND · GD 11 · AD 2 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_gf31_inv_nz_a17_ad2_g70_gd11.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact AND count for QR-UOV prime-field or quotient-ring arithmetic in usnistgov/Circuits (data/slp/gf: GF(2^n) multipliers only) or the Bristol Fashion MPC circuits; the masking papers of Norga et al. (CT-RSA 2025, ePrint 2024/1777), Kundu et al. (ePrint 2024/1875) and Coron, Gérard and Zhang (TCHES 2026, ePrint 2026/048) work at the gadget level and give no gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "inverter plus nonzero flag sharing the inverter's products; no AND-count optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25180519"
+    },
+    {
+      "id": "r3-qruov-gf127-inv",
+      "kind": "circuit",
+      "family": "pqc-r3-mqom",
+      "release": "boolean-circuits",
+      "subdir": "releases/221-pqc-r3-mqom-qruov-masked-circuits",
+      "commit": "feb191fb80819a0596abcf703e5b2e8d3493aa5d",
+      "target": "F_127 = 2^7 − 1 (QR-UOV, CROSS R-SDP, LESS) inversion a^(q−2) mod 127, 0 → 0, inputs in [0, 126] (7 in → 7), fewest AND and lowest AND-depth",
+      "ours": "238 gates · 44 AND · GD 13",
+      "points": [
+        "238 g · 44 AND · GD 13 · AD 3 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_gf127_inv_a44_ad3_g238_gd13.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash's earlier F_127 inverter (pqc-gf127-inv, Fermat chain over its own sqr / mul): 1,630 g · 585 AND · GD 299 · AD 139 and 1,767 g · 741 AND · GD 165 · AD 75; both points are beaten in gates, AND, gate depth and AND-depth (585 → 44 AND)",
+          "source": "https://doi.org/10.5281/zenodo.25139694",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND count for QR-UOV prime-field or quotient-ring arithmetic in usnistgov/Circuits (data/slp/gf: GF(2^n) multipliers only) or the Bristol Fashion MPC circuits; the masking papers of Norga et al. (CT-RSA 2025, ePrint 2024/1777), Kundu et al. (ePrint 2024/1875) and Coron, Gérard and Zhang (TCHES 2026, ePrint 2026/048) work at the gadget level and give no gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "complement symmetry ((127 − a)^−1 = 127 − a^−1) lowers the algebraic degree to 5; a 4 + 3 variable split and a rank-29 bilinear decomposition give 44 AND at AND-depth 3, which the release argues is the minimum depth for degree 5. No AND-count optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25180519"
+    },
+    {
+      "id": "r3-qruov-gf127-inv-nz",
+      "kind": "circuit",
+      "family": "pqc-r3-mqom",
+      "release": "boolean-circuits",
+      "subdir": "releases/221-pqc-r3-mqom-qruov-masked-circuits",
+      "commit": "feb191fb80819a0596abcf703e5b2e8d3493aa5d",
+      "target": "F_127 joint Gaussian-elimination pivot (a^−1 mod 127, [a ≠ 0]), 0 → (0, 0), inputs in [0, 126] (7 in → 8)",
+      "ours": "251 gates · 47 AND · GD 13",
+      "points": [
+        "251 g · 47 AND · GD 13 · AD 3 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_gf127_inv_nz_a47_ad3_g251_gd13.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact AND count for QR-UOV prime-field or quotient-ring arithmetic in usnistgov/Circuits (data/slp/gf: GF(2^n) multipliers only) or the Bristol Fashion MPC circuits; the masking papers of Norga et al. (CT-RSA 2025, ePrint 2024/1777), Kundu et al. (ePrint 2024/1875) and Coron, Gérard and Zhang (TCHES 2026, ePrint 2026/048) work at the gadget level and give no gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "the 44-AND inverter plus a nonzero flag for 3 more AND, at the same AND-depth; no AND-count optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25180519"
+    },
+    {
+      "id": "r3-qruov-gf31-add",
+      "kind": "circuit",
+      "family": "pqc-r3-mqom",
+      "release": "boolean-circuits",
+      "subdir": "releases/221-pqc-r3-mqom-qruov-masked-circuits",
+      "commit": "feb191fb80819a0596abcf703e5b2e8d3493aa5d",
+      "target": "QR-UOV F_31 = 2^5 − 1 addition (a + b) mod p (10 in → 5), inputs in [0, 30], fewest AND and lowest AND-depth",
+      "ours": "32 gates · 13 AND · GD 19",
+      "points": [
+        "32 g · 13 AND · GD 19 · AD 9 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_gf31_add_a13_ad9_g32_gd19.slp",
+        "60 g · 30 AND · GD 7 · AD 3 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_gf31_add_a30_ad3_g60_gd7.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact AND count for QR-UOV prime-field or quotient-ring arithmetic in usnistgov/Circuits (data/slp/gf: GF(2^n) multipliers only) or the Bristol Fashion MPC circuits; the masking papers of Norga et al. (CT-RSA 2025, ePrint 2024/1777), Kundu et al. (ePrint 2024/1875) and Coron, Gérard and Zhang (TCHES 2026, ePrint 2026/048) work at the gadget level and give no gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "end-around-carry modular adder (3k − 2 AND ripple or parallel prefix); standard technique, first published as a gate list only",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25180519"
+    },
+    {
+      "id": "r3-qruov-gf31-sub",
+      "kind": "circuit",
+      "family": "pqc-r3-mqom",
+      "release": "boolean-circuits",
+      "subdir": "releases/221-pqc-r3-mqom-qruov-masked-circuits",
+      "commit": "feb191fb80819a0596abcf703e5b2e8d3493aa5d",
+      "target": "QR-UOV F_31 = 2^5 − 1 subtraction (a − b) mod p (10 in → 5), inputs in [0, 30], fewest AND and lowest AND-depth",
+      "ours": "44 gates · 13 AND · GD 19",
+      "points": [
+        "44 g · 13 AND · GD 19 · AD 9 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_gf31_sub_a13_ad9_g44_gd19.slp",
+        "95 g · 30 AND · GD 9 · AD 3 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_gf31_sub_a30_ad3_g95_gd9.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact AND count for QR-UOV prime-field or quotient-ring arithmetic in usnistgov/Circuits (data/slp/gf: GF(2^n) multipliers only) or the Bristol Fashion MPC circuits; the masking papers of Norga et al. (CT-RSA 2025, ePrint 2024/1777), Kundu et al. (ePrint 2024/1875) and Coron, Gérard and Zhang (TCHES 2026, ePrint 2026/048) work at the gadget level and give no gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "end-around-carry modular adder (3k − 2 AND ripple or parallel prefix); standard technique, first published as a gate list only",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25180519"
+    },
+    {
+      "id": "r3-qruov-gf31-mul",
+      "kind": "circuit",
+      "family": "pqc-r3-mqom",
+      "release": "boolean-circuits",
+      "subdir": "releases/221-pqc-r3-mqom-qruov-masked-circuits",
+      "commit": "feb191fb80819a0596abcf703e5b2e8d3493aa5d",
+      "target": "QR-UOV F_31 = 2^5 − 1 multiplication a · b mod p (10 in → 5), inputs in [0, 30], fewest AND and lowest AND-depth",
+      "ours": "132 gates · 53 AND · GD 29",
+      "points": [
+        "132 g · 53 AND · GD 29 · AD 13 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_gf31_mul_a53_ad13_g132_gd29.slp",
+        "160 g · 70 AND · GD 17 · AD 7 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_gf31_mul_a70_ad7_g160_gd17.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact AND count for QR-UOV prime-field or quotient-ring arithmetic in usnistgov/Circuits (data/slp/gf: GF(2^n) multipliers only) or the Bristol Fashion MPC circuits; the masking papers of Norga et al. (CT-RSA 2025, ePrint 2024/1777), Kundu et al. (ePrint 2024/1875) and Coron, Gérard and Zhang (TCHES 2026, ePrint 2026/048) work at the gadget level and give no gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "multiplier output is a 5-bit representative of the residue (31 may stand for 0); first published as a gate list only",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25180519"
+    },
+    {
+      "id": "r3-qruov-gf7-sub",
+      "kind": "circuit",
+      "family": "pqc-r3-mqom",
+      "release": "boolean-circuits",
+      "subdir": "releases/221-pqc-r3-mqom-qruov-masked-circuits",
+      "commit": "feb191fb80819a0596abcf703e5b2e8d3493aa5d",
+      "target": "QR-UOV F_7 = 2^3 − 1 subtraction (a − b) mod p (6 in → 3), inputs in [0, 6], fewest AND and lowest AND-depth",
+      "ours": "24 gates · 7 AND · GD 11",
+      "points": [
+        "24 g · 7 AND · GD 11 · AD 5 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_gf7_sub_a7_ad5_g24_gd11.slp",
+        "39 g · 12 AND · GD 7 · AD 2 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_gf7_sub_a12_ad2_g39_gd7.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact AND count for QR-UOV prime-field or quotient-ring arithmetic in usnistgov/Circuits (data/slp/gf: GF(2^n) multipliers only) or the Bristol Fashion MPC circuits; the masking papers of Norga et al. (CT-RSA 2025, ePrint 2024/1777), Kundu et al. (ePrint 2024/1875) and Coron, Gérard and Zhang (TCHES 2026, ePrint 2026/048) work at the gadget level and give no gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "end-around-borrow modular subtractor; standard technique, first published as a gate list only",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25180519"
+    },
+    {
+      "id": "r3-qruov-gf7-mul",
+      "kind": "circuit",
+      "family": "pqc-r3-mqom",
+      "release": "boolean-circuits",
+      "subdir": "releases/221-pqc-r3-mqom-qruov-masked-circuits",
+      "commit": "feb191fb80819a0596abcf703e5b2e8d3493aa5d",
+      "target": "QR-UOV F_7 = 2^3 − 1 multiplication a · b mod p (6 in → 3), inputs in [0, 6], fewest AND and lowest AND-depth",
+      "ours": "42 gates · 19 AND · GD 15",
+      "points": [
+        "42 g · 19 AND · GD 15 · AD 7 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_gf7_mul_a19_ad7_g42_gd15.slp",
+        "51 g · 24 AND · GD 10 · AD 4 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_gf7_mul_a24_ad4_g51_gd10.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No gate-level circuit or exact AND count for QR-UOV prime-field or quotient-ring arithmetic in usnistgov/Circuits (data/slp/gf: GF(2^n) multipliers only) or the Bristol Fashion MPC circuits; the masking papers of Norga et al. (CT-RSA 2025, ePrint 2024/1777), Kundu et al. (ePrint 2024/1875) and Coron, Gérard and Zhang (TCHES 2026, ePrint 2026/048) work at the gadget level and give no gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "multiplier output is a 3-bit representative of the residue (7 may stand for 0); first published as a gate list only",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25180519"
+    },
+    {
+      "id": "r3-qruov-f31-l3-mul",
+      "kind": "circuit",
+      "family": "pqc-r3-mqom",
+      "release": "boolean-circuits",
+      "subdir": "releases/221-pqc-r3-mqom-qruov-masked-circuits",
+      "commit": "feb191fb80819a0596abcf703e5b2e8d3493aa5d",
+      "target": "QR-UOV Round-3 quotient-ring multiplication in F_31[x]/(x^3 − x − 1) (30 in → 15), coefficients in [0, q − 1], fewest AND and lowest AND-depth",
+      "ours": "1,423 gates · 491 AND · GD 54",
+      "points": [
+        "1,423 g · 491 AND · GD 54 · AD 22 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_f31_l3_mul_a491_ad22_g1423_gd54.slp",
+        "1,782 g · 597 AND · GD 33 · AD 14 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_f31_l3_mul_a597_ad14_g1782_gd33.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "schoolbook fql_mul composition (qruov/round3 src/fql.h) with the release's own F_q units: 9 × 53 + 8 × 13 = 581 AND (self-built reference composition, not a published circuit); 581 → 491 AND",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/feb191fb80819a0596abcf703e5b2e8d3493aa5d/releases/221-pqc-r3-mqom-qruov-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND count for QR-UOV prime-field or quotient-ring arithmetic in usnistgov/Circuits (data/slp/gf: GF(2^n) multipliers only) or the Bristol Fashion MPC circuits; the masking papers of Norga et al. (CT-RSA 2025, ePrint 2024/1777), Kundu et al. (ePrint 2024/1875) and Coron, Gérard and Zhang (TCHES 2026, ePrint 2026/048) work at the gadget level and give no gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "Toom-3 / Karatsuba (fewest AND) and flat deferred-reduction bit-heaps (lowest AND-depth); output coefficients are k-bit representatives of the residues. Checked on random vectors, not exhaustively. No AND-count optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25180519"
+    },
+    {
+      "id": "r3-qruov-f127-l3-mul",
+      "kind": "circuit",
+      "family": "pqc-r3-mqom",
+      "release": "boolean-circuits",
+      "subdir": "releases/221-pqc-r3-mqom-qruov-masked-circuits",
+      "commit": "feb191fb80819a0596abcf703e5b2e8d3493aa5d",
+      "target": "QR-UOV Round-3 quotient-ring multiplication in F_127[x]/(x^3 − x − 1) (42 in → 21), coefficients in [0, q − 1], fewest AND and lowest AND-depth",
+      "ours": "2,544 gates · 906 AND · GD 148",
+      "points": [
+        "2,544 g · 906 AND · GD 148 · AD 67 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_f127_l3_mul_a906_ad67_g2544_gd148.slp",
+        "3,504 g · 1,152 AND · GD 36 · AD 15 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_f127_l3_mul_a1152_ad15_g3504_gd36.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "schoolbook fql_mul composition (qruov/round3 src/fql.h) with the release's own F_q units: 9 × 103 + 8 × 19 = 1,079 AND (self-built reference composition, not a published circuit); 1,079 → 906 AND",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/feb191fb80819a0596abcf703e5b2e8d3493aa5d/releases/221-pqc-r3-mqom-qruov-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND count for QR-UOV prime-field or quotient-ring arithmetic in usnistgov/Circuits (data/slp/gf: GF(2^n) multipliers only) or the Bristol Fashion MPC circuits; the masking papers of Norga et al. (CT-RSA 2025, ePrint 2024/1777), Kundu et al. (ePrint 2024/1875) and Coron, Gérard and Zhang (TCHES 2026, ePrint 2026/048) work at the gadget level and give no gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "Toom-3 / Karatsuba (fewest AND) and flat deferred-reduction bit-heaps (lowest AND-depth); output coefficients are k-bit representatives of the residues. Checked on random vectors, not exhaustively. No AND-count optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25180519"
+    },
+    {
+      "id": "r3-qruov-f7-l10-mul",
+      "kind": "circuit",
+      "family": "pqc-r3-mqom",
+      "release": "boolean-circuits",
+      "subdir": "releases/221-pqc-r3-mqom-qruov-masked-circuits",
+      "commit": "feb191fb80819a0596abcf703e5b2e8d3493aa5d",
+      "target": "QR-UOV Round-3 quotient-ring multiplication in F_7[x]/(x^10 − 2x − 1) (60 in → 30), coefficients in [0, q − 1], fewest AND and lowest AND-depth",
+      "ours": "4,870 gates · 1,781 AND · GD 76",
+      "points": [
+        "4,870 g · 1,781 AND · GD 76 · AD 32 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_f7_l10_mul_a1781_ad32_g4870_gd76.slp",
+        "6,691 g · 2,136 AND · GD 37 · AD 14 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_f7_l10_mul_a2136_ad14_g6691_gd37.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "schoolbook fql_mul composition (qruov/round3 src/fql.h) with the release's own F_q units: 100 × 19 + 99 × 7 = 2,593 AND (self-built reference composition, not a published circuit); 2,593 → 1,781 AND",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/feb191fb80819a0596abcf703e5b2e8d3493aa5d/releases/221-pqc-r3-mqom-qruov-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND count for QR-UOV prime-field or quotient-ring arithmetic in usnistgov/Circuits (data/slp/gf: GF(2^n) multipliers only) or the Bristol Fashion MPC circuits; the masking papers of Norga et al. (CT-RSA 2025, ePrint 2024/1777), Kundu et al. (ePrint 2024/1875) and Coron, Gérard and Zhang (TCHES 2026, ePrint 2026/048) work at the gadget level and give no gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "Toom-3 / Karatsuba (fewest AND) and flat deferred-reduction bit-heaps (lowest AND-depth); output coefficients are k-bit representatives of the residues. Checked on random vectors, not exhaustively. No AND-count optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25180519"
+    },
+    {
+      "id": "r3-qruov-f31-l10-mul",
+      "kind": "circuit",
+      "family": "pqc-r3-mqom",
+      "release": "boolean-circuits",
+      "subdir": "releases/221-pqc-r3-mqom-qruov-masked-circuits",
+      "commit": "feb191fb80819a0596abcf703e5b2e8d3493aa5d",
+      "target": "QR-UOV Round-3 quotient-ring multiplication in F_31[x]/(x^10 − 5x^3 − 1) (100 in → 50), coefficients in [0, q − 1], fewest AND and lowest AND-depth",
+      "ours": "13,191 gates · 4,686 AND · GD 139",
+      "points": [
+        "13,191 g · 4,686 AND · GD 139 · AD 63 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_f31_l10_mul_a4686_ad63_g13191_gd139.slp",
+        "24,829 g · 7,176 AND · GD 48 · AD 19 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_f31_l10_mul_a7176_ad19_g24829_gd48.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "schoolbook fql_mul composition (qruov/round3 src/fql.h) with the release's own F_q units: 100 × 53 + 108 × 13 = 6,704 AND (self-built reference composition, not a published circuit); 6,704 → 4,686 AND",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/feb191fb80819a0596abcf703e5b2e8d3493aa5d/releases/221-pqc-r3-mqom-qruov-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND count for QR-UOV prime-field or quotient-ring arithmetic in usnistgov/Circuits (data/slp/gf: GF(2^n) multipliers only) or the Bristol Fashion MPC circuits; the masking papers of Norga et al. (CT-RSA 2025, ePrint 2024/1777), Kundu et al. (ePrint 2024/1875) and Coron, Gérard and Zhang (TCHES 2026, ePrint 2026/048) work at the gadget level and give no gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "Toom-3 / Karatsuba (fewest AND) and flat deferred-reduction bit-heaps (lowest AND-depth); output coefficients are k-bit representatives of the residues. Checked on random vectors, not exhaustively. No AND-count optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25180519"
+    },
+    {
+      "id": "r3-qruov-f127-l10-mul",
+      "kind": "circuit",
+      "family": "pqc-r3-mqom",
+      "release": "boolean-circuits",
+      "subdir": "releases/221-pqc-r3-mqom-qruov-masked-circuits",
+      "commit": "feb191fb80819a0596abcf703e5b2e8d3493aa5d",
+      "target": "QR-UOV Round-3 quotient-ring multiplication in F_127[x]/(x^10 − 2x^3 − 1) (140 in → 70), coefficients in [0, q − 1], fewest AND and lowest AND-depth",
+      "ours": "21,061 gates · 7,940 AND · GD 216",
+      "points": [
+        "21,061 g · 7,940 AND · GD 216 · AD 96 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_f127_l10_mul_a7940_ad96_g21061_gd216.slp",
+        "38,371 g · 11,935 AND · GD 48 · AD 19 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/qruov_f127_l10_mul_a11935_ad19_g38371_gd48.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "schoolbook fql_mul composition (qruov/round3 src/fql.h) with the release's own F_q units: 100 × 103 + 99 × 19 = 12,181 AND (self-built reference composition, not a published circuit); 12,181 → 7,940 AND",
+          "source": "https://github.com/verifyhash/boolean-circuits/tree/feb191fb80819a0596abcf703e5b2e8d3493aa5d/releases/221-pqc-r3-mqom-qruov-masked-circuits",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No gate-level circuit or exact AND count for QR-UOV prime-field or quotient-ring arithmetic in usnistgov/Circuits (data/slp/gf: GF(2^n) multipliers only) or the Bristol Fashion MPC circuits; the masking papers of Norga et al. (CT-RSA 2025, ePrint 2024/1777), Kundu et al. (ePrint 2024/1875) and Coron, Gérard and Zhang (TCHES 2026, ePrint 2026/048) work at the gadget level and give no gate list, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://eprint.iacr.org/2024/1777",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "Toom-3 / Karatsuba (fewest AND) and flat deferred-reduction bit-heaps (lowest AND-depth); output coefficients are k-bit representatives of the residues. Checked on random vectors, not exhaustively. No AND-count optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25180519"
+    },
+    {
+      "id": "r3-mqom-mixed-mul",
+      "kind": "circuit",
+      "family": "pqc-r3-mqom",
+      "release": "boolean-circuits",
+      "subdir": "releases/221-pqc-r3-mqom-qruov-masked-circuits",
+      "commit": "feb191fb80819a0596abcf703e5b2e8d3493aa5d",
+      "target": "MQOM v2.1/v3 mixed-field multiplications at AND-depth 1: GF(16) × GF(256) → GF(256) (GF(16) embedded by rho → 0xE0; 12 in → 8), GF(16) × GF(256^2) → GF(256^2) (20 in → 16) and GF(256) × GF(256^2) → GF(256^2) (24 in → 16), GF(256^2) = GF(256)[X]/(X^2 + X + 32), GF(256) mod 0x11B",
+      "ours": "GF(16) × GF(256): 82 gates · 18 AND; GF(16) × GF(256^2): 157 gates · 36 AND; GF(256) × GF(256^2): 260 gates · 48 AND",
+      "points": [
+        "82 g · 18 AND · GD 10 · AD 1 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/mqom_gf16_gf256_mul_a18_ad1_g82_gd10.slp",
+        "157 g · 36 AND · GD 10 · AD 1 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/mqom_gf16_gf256to2_mul_a36_ad1_g157_gd10.slp",
+        "260 g · 48 AND · GD 10 · AD 1 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/mqom_gf256_gf256to2_mul_a48_ad1_g260_gd10.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "MQOM v3 reference bitsliced field code (mqom/mqom-v3, fields_bitsliced): 64 AND (default) or 36 AND (composite) for GF(256) multiplication after lifting the GF(16) operand, 128 / 72 AND for products into GF(256^2), as reported by the release; not recounted",
+          "source": "https://github.com/mqom/mqom-v3",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No explicit gate list for MQOM mixed-field multiplication in the MQOM masking papers (Sarde, Debande and Goubin, ePrint 2026/138; Hung, Chen, Chen and Yang, ePrint 2026/769) or in usnistgov/Circuits, as reported by the release (PRIOR_ART_PROOF.json). Context only.",
+          "source": "https://eprint.iacr.org/2026/138",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "the counts follow from the published bilinear ranks μ2(4) = 9 and μ2(8) ≤ 24 by viewing GF(256) and GF(256^2) as vector spaces over the smaller field (2 × 9, 4 × 9 and 2 × 24 AND); no new rank bound is claimed, first published as explicit gate lists in the MQOM basis",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25180519"
+    },
+    {
+      "id": "r3-mqom-kernels",
+      "kind": "circuit",
+      "family": "pqc-r3-mqom",
+      "release": "boolean-circuits",
+      "subdir": "releases/221-pqc-r3-mqom-qruov-masked-circuits",
+      "commit": "feb191fb80819a0596abcf703e5b2e8d3493aa5d",
+      "target": "MQOM v2.1/v3 field multipliers and batched kernels at AND-depth 1: GF(16)/0x13 and GF(256)/0x11B multiplication, GF(16) and GF(256) 4-lane inner products, GF(256^2) 2-lane inner product, GF(256) 4-lane scalar-vector product",
+      "ours": "9-AND (GF(16)), 24-AND (GF(256)) and 60-AND (GF(256^2)) products with shared linear layers",
+      "points": [
+        "35 g · 9 AND · GD 6 · AD 1 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/mqom_gf16_mul_a9_ad1_g35_gd6.slp",
+        "146 g · 24 AND · GD 10 · AD 1 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/mqom_gf256_mul_a24_ad1_g146_gd10.slp",
+        "131 g · 36 AND · GD 9 · AD 1 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/mqom_gf16_dot4_a36_ad1_g131_gd9.slp",
+        "482 g · 96 AND · GD 13 · AD 1 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/mqom_gf256_dot4_a96_ad1_g482_gd13.slp",
+        "937 g · 120 AND · GD 13 · AD 1 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/mqom_gf256to2_dot2_a120_ad1_g937_gd13.slp",
+        "488 g · 96 AND · GD 10 · AD 1 · file releases/221-pqc-r3-mqom-qruov-masked-circuits/circuits/mqom_gf256_scale4_a96_ad1_g488_gd10.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Same AND counts as the published bilinear ranks μ2(4) = 9 and μ2(8) ≤ 24 (Barbulescu, Detrey, Estibals and Zimmermann, WAIFI 2012, ePrint 2012/110) and as VerifyHash's earlier GF(16)/0x13 and GF(256)/0x11B multipliers (mayo-uov-gf16-mul 31 g · 9 AND); Swapnil Jain's gf2m-circuits and NIST's gf256-84310 have fewer total gates; the batched kernels are k copies of these products",
+          "source": "https://eprint.iacr.org/2012/110",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "listed for completeness, not counted",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 44 gate lists in releases/221-pqc-r3-mqom-qruov-masked-circuits at commit feb191f (= tag v1.20.0): all 51 files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates, no unused inputs and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 44. Function, against reference arithmetic written from scratch (LSB-first, operands a || b): F_7, F_31 and F_127 add, sub and mul on all q^2 pairs in [0, q − 1]^2 (49; 961; 16,129), inv and inv_nz on all q inputs (0 → 0, flag [a ≠ 0]); the five quotient-ring multipliers on 4,099 vectors each (4,096 random plus all-0, all-1 and all-(q − 1)), coefficients low degree first; the F_q and ring multipliers accept any k-bit representative of the residue (the release marks them canon=False); F_7 inversion checked as the bit permutation (x0, x1, x2) → (x0, x2, x1). MQOM (GF(16)/0x13, GF(256)/0x11B, GF(256)[X]/(X^2 + X + 32), GF(16) embedded by rho → 0xE0, which was checked to be a root of x^4 + x + 1): every AND-depth-1 circuit on all inputs of Hamming weight ≤ 2 (which fixes a function of degree ≤ 2 exactly) plus 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25180519 checked (VerifyHash, 2026-12-14, version 1.20.0, same title, linked to the boolean-circuits v1.20.0 GitHub release). usnistgov/Circuits at commit 12030e3 checked: data/slp/gf holds only gf64, gf128 and gf256 multipliers, no prime-field, QR-UOV or MQOM circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25180519"
     },
     {
       "id": "lea128-full",
