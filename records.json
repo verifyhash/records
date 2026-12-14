@@ -1238,6 +1238,15 @@
       "page": null
     },
     {
+      "id": "covering-arrays-cphf-wave11",
+      "title": "Covering arrays, eleventh release: new upper bounds on CAN(5, k, v) for v = 16, 17, 19 and CAN(6, k, v) for v = 11, 13",
+      "kind": "code",
+      "intro": "Eleventh release of explicit covering arrays CA(N; t, k, v) (N × k arrays over {0, …, v − 1} in which every set of t columns contains every t-tuple of symbols at least once, so CAN(t, k, v) ≤ N); earlier releases are listed under 'Covering arrays: new upper bounds on CAN(4, k, 4) for 34 ≤ k ≤ 45 and CAN(5, 15, 3)' and the releases that follow it. Eleven arrays over GF(16) = F_2[x]/(x^4 + x + 1) and the prime fields GF(17), GF(19) (strength 5) and GF(11), GF(13) (strength 6), built from 3-row affine covering perfect hash families in AG(t − 1, q) and given as AGL(1, F_q) starter rows, give CAN(5, 39, 16) ≤ 3145696, CAN(5, 40, 16) ≤ 4009696, CAN(5, k, 16) ≤ 4017376 for k = 41, 42, CAN(5, k, 17) ≤ 5443281 for k = 42, 43, CAN(5, 44, 17) ≤ 5448721, CAN(5, 46, 19) ≤ 9536005, CAN(5, 47, 19) ≤ 9540109, CAN(6, 23, 11) ≤ 5314661, CAN(6, 24, 11) ≤ 6648411, CAN(6, k, 13) ≤ 14480401 for k = 24, 25 and CAN(6, 26, 13) ≤ 18276817. The k = 39, v = 16, k = 23, v = 11 and k = 25, v = 13 arrays come from exact CPHF(3; 39, 16, 5), CPHF(3; 23, 11, 6) and CPHF(3; 25, 13, 6) (N = 3q^t − 2q); the other eight add residual starter rows to near-CPHFs. Each is 20 to 287820 rows below the best value in the ca-tools covering array catalogue (chrispbsmolen/ca-tools, table/ca_frame.csv, commit 81ed105, generated 2026-12-13) with at least these many columns, which matches the public mirror of Colbourn's covering array tables: CPHF IPO bounds of Wagner, Colbourn and Simos (2022) at CAN(5, 39, 16), CAN(6, 23, 11) and CAN(6, 25, 13) (beaten by 30, 20 and 24 rows), and restricted SCPHF bounds of Colbourn and Lanus (2018) otherwise; no catalogue entry with more columns is smaller. CA(14480401; 6, 23, 13) (Colbourn, Lanus and Sarkar) already has the size of the k = 25, v = 13 array with two fewer columns. Every array is invariant under AGL(1, F_q) and contains all q constant rows. The catalogue's lower bounds are 1060864 for CAN(5, k, 16), 1434596 for CAN(5, k, 17), 2496676 for CAN(5, k, 19), 1815484 for CAN(6, k, 11) and 4912492 for CAN(6, k, 13); none of the arrays is claimed optimal. N = number of rows (lower is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25181354",
+      "page": null
+    },
+    {
       "id": "constant-weight-code-a28-8-11",
       "title": "Constant-weight binary code: A(28, 8, 11) ≥ 3879",
       "kind": "code",
@@ -38187,6 +38196,501 @@
       }
     },
     {
+      "id": "covering-array-ca-3145696-5-39-16",
+      "kind": "covering-array",
+      "family": "covering-arrays-cphf-wave11",
+      "release": "combinatorial-designs",
+      "commit": "77c9b4e3bd8d0df42745f774e45dbc3fb95cfcdf",
+      "target": "Covering array number CAN(5, 39, 16)",
+      "ours": "CA(3145696; 5, 39, 16), 3145696 rows",
+      "points": [
+        "CA(3145696; 5, 39, 16): 3145696 × 39 array over {0, …, 15} (13107 AGL(1, F_16) starter rows: 13107 base + 0 residual, plus 16 constant rows), all 575,757 column 5-subsets × 1,048,576 tuples = 603,724,972,032 5-tuples covered · file releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_3145696_5_39_16.txt",
+        "CAN(5, 39, 16) ≤ 3145696 (fewer columns by column deletion) · exact 3-row affine CPHF(3; 39, 16, 5) in AG(4, 16) (0 residual 5-subsets) · certificate releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/CPHF_3_39_16_5.txt · 16 constant rows, no repeated rows, invariant under AGL(1, F_16)"
+      ],
+      "compared_with": [
+        {
+          "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, main commit 81ed105, generated 2026-12-13): best bound with at least 39 columns is CA(3145726; 5, 39, 16), CPHF IPO 3 (Wagner, Colbourn and Simos 2022); smallest archived explicit array with at least these many columns 6291376 rows (CA(6291376; 5, 273, 16)); lower bound 1060864",
+          "source": "https://github.com/chrispbsmolen/ca-tools",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Colbourn's covering array tables, public mirror (t = 5, v = 16): 3145456 for k = 37, 38 (2-Restricted SCPHF RE, Colbourn and Lanus), 3145726 at k = 39 (CPHF IPO 3, Wagner, Colbourn and Simos, Appl. Math. Comput. 421 (2022) 126952) and 4063216 at k = 53, covering 40 ≤ k ≤ 53 (4,4-Restricted SCPHF RE, Colbourn and Lanus, Art Discrete Appl. Math. 1 (2018) #P2.03)",
+          "source": "https://data2intelligence.de/ColbournTables/t5v16.html",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/228-record-covering-arrays-cphf-wave11-t5-t6",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "30 rows below the best catalogued bound 3145726; an upper bound, not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the covering array definition, with its own GF(16) = F_2[x]/(x^4 + x + 1) arithmetic and field-axiom check, sharing no code with the release) run on releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_3145696_5_39_16.txt and releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/CPHF_3_39_16_5.txt at commit 77c9b4e (= tag v1.12.0): file SHA-256s matched releases/228-record-covering-arrays-cphf-wave11-t5-t6/SHA256SUMS; the 13107 starter rows (symbols in 0..15) are non-constant and lie in 13107 distinct AGL(1, F_16) orbits, so the expansion under all maps x ↦ ax + b plus the 16 constant rows has exactly 3145696 distinct rows × 39 columns; the certificate has 3 rows of 39 distinct affine points, and all 13107 evaluations of its rows over PG(3, 16) were found among the starters' orbits; for every one of the 575,757 5-subsets of columns a 5 × 5 determinant over GF(16) was computed in each certificate row, and the 0 subsets dependent in all three rows were checked by brute force against all 13107 starters (all 4,369 non-constant orbits found, 0 uncovered); subsets independent in some row are covered by that row's base starters. Direct brute-force orbit checks on samples of non-residual subsets (on three of the eleven arrays) and mutation controls (one starter deleted, on two arrays) behaved as expected. Zenodo DOI 10.5281/zenodo.25181354 checked (VerifyHash Research, 2026-12-14, same title, version 1.12.0, linked to the combinatorial-designs v1.12.0 release). ca-tools table/ca_frame.csv read at main commit 81ed105 (2026-12-13, still the head of main on 2026-12-14): minimum N over all t = 5, v = 16 entries with at least 39 columns is 3145726; ca-tools open pull requests #262 to #270 checked (no t = 5, v = 16 claims). The bundled Python and C++ verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25181354",
+      "headline": {
+        "metric": "rows",
+        "higher": false,
+        "before": 3145726,
+        "after": 3145696,
+        "by": "ca-tools covering array catalogue",
+        "note": "best catalogued upper bound",
+        "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+      }
+    },
+    {
+      "id": "covering-array-ca-4009696-5-40-16",
+      "kind": "covering-array",
+      "family": "covering-arrays-cphf-wave11",
+      "release": "combinatorial-designs",
+      "commit": "77c9b4e3bd8d0df42745f774e45dbc3fb95cfcdf",
+      "target": "Covering array number CAN(5, 40, 16)",
+      "ours": "CA(4009696; 5, 40, 16), 4009696 rows",
+      "points": [
+        "CA(4009696; 5, 40, 16): 4009696 × 40 array over {0, …, 15} (16707 AGL(1, F_16) starter rows: 13107 base + 3600 residual, plus 16 constant rows), all 658,008 column 5-subsets × 1,048,576 tuples = 689,971,396,608 5-tuples covered · file releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_4009696_5_40_16.txt",
+        "CAN(5, 40, 16) ≤ 4009696 (fewer columns by column deletion) · 3-row affine near-CPHF in AG(4, 16) (1 residual 5-subset) plus 3600 residual starter rows · certificate releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/near_CPHF_3_40_16_5.txt · 16 constant rows, no repeated rows, invariant under AGL(1, F_16)"
+      ],
+      "compared_with": [
+        {
+          "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, main commit 81ed105, generated 2026-12-13): best bound with at least 40 columns is CA(4063216; 5, 53, 16), 4,4-restricted SCPHF (Colbourn and Lanus 2018), inherited by k = 40; smallest archived explicit array with at least these many columns 6291376 rows (CA(6291376; 5, 273, 16)); lower bound 1060864",
+          "source": "https://github.com/chrispbsmolen/ca-tools",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Colbourn's covering array tables, public mirror (t = 5, v = 16): 3145456 for k = 37, 38 (2-Restricted SCPHF RE, Colbourn and Lanus), 3145726 at k = 39 (CPHF IPO 3, Wagner, Colbourn and Simos, Appl. Math. Comput. 421 (2022) 126952) and 4063216 at k = 53, covering 40 ≤ k ≤ 53 (4,4-Restricted SCPHF RE, Colbourn and Lanus, Art Discrete Appl. Math. 1 (2018) #P2.03)",
+          "source": "https://data2intelligence.de/ColbournTables/t5v16.html",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/228-record-covering-arrays-cphf-wave11-t5-t6",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "53520 rows below the best catalogued bound 4063216; an upper bound, not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the covering array definition, with its own GF(16) = F_2[x]/(x^4 + x + 1) arithmetic and field-axiom check, sharing no code with the release) run on releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_4009696_5_40_16.txt and releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/near_CPHF_3_40_16_5.txt at commit 77c9b4e (= tag v1.12.0): file SHA-256s matched releases/228-record-covering-arrays-cphf-wave11-t5-t6/SHA256SUMS; the 16707 starter rows (symbols in 0..15) are non-constant and lie in 16707 distinct AGL(1, F_16) orbits, so the expansion under all maps x ↦ ax + b plus the 16 constant rows has exactly 4009696 distinct rows × 40 columns; the certificate has 3 rows of 40 distinct affine points, and all 13107 evaluations of its rows over PG(3, 16) were found among the starters' orbits; for every one of the 658,008 5-subsets of columns a 5 × 5 determinant over GF(16) was computed in each certificate row, and the 1 subset dependent in all three rows was checked by brute force against all 16707 starters (all 4,369 non-constant orbits found, 0 uncovered); subsets independent in some row are covered by that row's base starters. Direct brute-force orbit checks on samples of non-residual subsets (on three of the eleven arrays) and mutation controls (one starter deleted, on two arrays) behaved as expected. Zenodo DOI 10.5281/zenodo.25181354 checked (VerifyHash Research, 2026-12-14, same title, version 1.12.0, linked to the combinatorial-designs v1.12.0 release). ca-tools table/ca_frame.csv read at main commit 81ed105 (2026-12-13, still the head of main on 2026-12-14): minimum N over all t = 5, v = 16 entries with at least 40 columns is 4063216; ca-tools open pull requests #262 to #270 checked (no t = 5, v = 16 claims). The bundled Python and C++ verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25181354",
+      "headline": {
+        "metric": "rows",
+        "higher": false,
+        "before": 4063216,
+        "after": 4009696,
+        "by": "ca-tools covering array catalogue",
+        "note": "best catalogued upper bound",
+        "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+      }
+    },
+    {
+      "id": "covering-array-ca-4017376-5-42-16",
+      "kind": "covering-array",
+      "family": "covering-arrays-cphf-wave11",
+      "release": "combinatorial-designs",
+      "commit": "77c9b4e3bd8d0df42745f774e45dbc3fb95cfcdf",
+      "target": "Covering array number CAN(5, 42, 16) (and CAN(5, k, 16) for k = 41, …, 42)",
+      "ours": "CA(4017376; 5, 42, 16), 4017376 rows",
+      "points": [
+        "CA(4017376; 5, 42, 16): 4017376 × 42 array over {0, …, 15} (16739 AGL(1, F_16) starter rows: 13107 base + 3632 residual, plus 16 constant rows), all 850,668 column 5-subsets × 1,048,576 tuples = 891,990,048,768 5-tuples covered · file releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_4017376_5_42_16.txt",
+        "CAN(5, k, 16) ≤ 4017376 for k = 41, …, 42 (fewer columns by column deletion) · 3-row affine near-CPHF in AG(4, 16) (9 residual 5-subsets) plus 3632 residual starter rows · certificate releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/near_CPHF_3_42_16_5.txt · 16 constant rows, no repeated rows, invariant under AGL(1, F_16)"
+      ],
+      "compared_with": [
+        {
+          "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, main commit 81ed105, generated 2026-12-13): best bound with at least 42 columns is CA(4063216; 5, 53, 16), 4,4-restricted SCPHF (Colbourn and Lanus 2018), inherited by k = 42; k = 41 inherits the same 4063216 (k = 40 is improved further by this release's CA(4009696; 5, 40, 16)); smallest archived explicit array with at least these many columns 6291376 rows (CA(6291376; 5, 273, 16)); lower bound 1060864",
+          "source": "https://github.com/chrispbsmolen/ca-tools",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Colbourn's covering array tables, public mirror (t = 5, v = 16): 3145456 for k = 37, 38 (2-Restricted SCPHF RE, Colbourn and Lanus), 3145726 at k = 39 (CPHF IPO 3, Wagner, Colbourn and Simos, Appl. Math. Comput. 421 (2022) 126952) and 4063216 at k = 53, covering 40 ≤ k ≤ 53 (4,4-Restricted SCPHF RE, Colbourn and Lanus, Art Discrete Appl. Math. 1 (2018) #P2.03)",
+          "source": "https://data2intelligence.de/ColbournTables/t5v16.html",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/228-record-covering-arrays-cphf-wave11-t5-t6",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "45840 rows below the best catalogued bound 4063216; an upper bound, not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the covering array definition, with its own GF(16) = F_2[x]/(x^4 + x + 1) arithmetic and field-axiom check, sharing no code with the release) run on releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_4017376_5_42_16.txt and releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/near_CPHF_3_42_16_5.txt at commit 77c9b4e (= tag v1.12.0): file SHA-256s matched releases/228-record-covering-arrays-cphf-wave11-t5-t6/SHA256SUMS; the 16739 starter rows (symbols in 0..15) are non-constant and lie in 16739 distinct AGL(1, F_16) orbits, so the expansion under all maps x ↦ ax + b plus the 16 constant rows has exactly 4017376 distinct rows × 42 columns; the certificate has 3 rows of 42 distinct affine points, and all 13107 evaluations of its rows over PG(3, 16) were found among the starters' orbits; for every one of the 850,668 5-subsets of columns a 5 × 5 determinant over GF(16) was computed in each certificate row, and the 9 subsets dependent in all three rows were checked by brute force against all 16739 starters (all 4,369 non-constant orbits found, 0 uncovered); subsets independent in some row are covered by that row's base starters. Direct brute-force orbit checks on samples of non-residual subsets (on three of the eleven arrays) and mutation controls (one starter deleted, on two arrays) behaved as expected. Zenodo DOI 10.5281/zenodo.25181354 checked (VerifyHash Research, 2026-12-14, same title, version 1.12.0, linked to the combinatorial-designs v1.12.0 release). ca-tools table/ca_frame.csv read at main commit 81ed105 (2026-12-13, still the head of main on 2026-12-14): minimum N over all t = 5, v = 16 entries with at least 42 columns is 4063216; ca-tools open pull requests #262 to #270 checked (no t = 5, v = 16 claims). The bundled Python and C++ verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25181354",
+      "headline": {
+        "metric": "rows",
+        "higher": false,
+        "before": 4063216,
+        "after": 4017376,
+        "by": "ca-tools covering array catalogue",
+        "note": "best catalogued upper bound",
+        "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+      }
+    },
+    {
+      "id": "covering-array-ca-5443281-5-43-17",
+      "kind": "covering-array",
+      "family": "covering-arrays-cphf-wave11",
+      "release": "combinatorial-designs",
+      "commit": "77c9b4e3bd8d0df42745f774e45dbc3fb95cfcdf",
+      "target": "Covering array number CAN(5, 43, 17) (and CAN(5, k, 17) for k = 42, …, 43)",
+      "ours": "CA(5443281; 5, 43, 17), 5443281 rows",
+      "points": [
+        "CA(5443281; 5, 43, 17): 5443281 × 43 array over {0, …, 16} (20012 AGL(1, F_17) starter rows: 15660 base + 4352 residual, plus 17 constant rows), all 962,598 column 5-subsets × 1,419,857 tuples = 1,366,751,508,486 5-tuples covered · file releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_5443281_5_43_17.txt",
+        "CAN(5, k, 17) ≤ 5443281 for k = 42, …, 43 (fewer columns by column deletion) · 3-row affine near-CPHF in AG(4, 17) (3 residual 5-subsets) plus 4352 residual starter rows · certificate releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/near_CPHF_3_43_17_5.txt · 17 constant rows, no repeated rows, invariant under AGL(1, F_17)"
+      ],
+      "compared_with": [
+        {
+          "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, main commit 81ed105, generated 2026-12-13): best bound with at least 43 columns is CA(5512369; 5, 56, 17), 4,4-restricted SCPHF (Colbourn and Lanus 2018), inherited by k = 43; k = 42 inherits the same 5512369, which our array also beats after deleting one column; smallest archived explicit array with at least these many columns 9938897 rows (CA(9938897; 5, 588, 17)); lower bound 1434596",
+          "source": "https://github.com/chrispbsmolen/ca-tools",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Colbourn's covering array tables, public mirror (t = 5, v = 17): 4259569 at k = 41 (CPHF IPO 3, Wagner, Colbourn and Simos, Appl. Math. Comput. 421 (2022) 126952) and 5512369 for 43 ≤ k ≤ 56, covering k = 42 (4,4-Restricted SCPHF RE, Colbourn and Lanus, Art Discrete Appl. Math. 1 (2018) #P2.03)",
+          "source": "https://data2intelligence.de/ColbournTables/t5v17.html",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/228-record-covering-arrays-cphf-wave11-t5-t6",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "69088 rows below the best catalogued bound 5512369; an upper bound, not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the covering array definition, with its own F_17 arithmetic and field-axiom check, sharing no code with the release) run on releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_5443281_5_43_17.txt and releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/near_CPHF_3_43_17_5.txt at commit 77c9b4e (= tag v1.12.0): file SHA-256s matched releases/228-record-covering-arrays-cphf-wave11-t5-t6/SHA256SUMS; the 20012 starter rows (symbols in 0..16) are non-constant and lie in 20012 distinct AGL(1, F_17) orbits, so the expansion under all maps x ↦ ax + b plus the 17 constant rows has exactly 5443281 distinct rows × 43 columns; the certificate has 3 rows of 43 distinct affine points, and all 15660 evaluations of its rows over PG(3, 17) were found among the starters' orbits; for every one of the 962,598 5-subsets of columns a 5 × 5 determinant over F_17 was computed in each certificate row, and the 3 subsets dependent in all three rows were checked by brute force against all 20012 starters (all 5,220 non-constant orbits found, 0 uncovered); subsets independent in some row are covered by that row's base starters. Direct brute-force orbit checks on samples of non-residual subsets (on three of the eleven arrays) and mutation controls (one starter deleted, on two arrays) behaved as expected. Zenodo DOI 10.5281/zenodo.25181354 checked (VerifyHash Research, 2026-12-14, same title, version 1.12.0, linked to the combinatorial-designs v1.12.0 release). ca-tools table/ca_frame.csv read at main commit 81ed105 (2026-12-13, still the head of main on 2026-12-14): minimum N over all t = 5, v = 17 entries with at least 43 columns is 5512369; ca-tools open pull requests #262 to #270 checked (no t = 5, v = 17 claims). The bundled Python and C++ verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25181354",
+      "headline": {
+        "metric": "rows",
+        "higher": false,
+        "before": 5512369,
+        "after": 5443281,
+        "by": "ca-tools covering array catalogue",
+        "note": "best catalogued upper bound",
+        "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+      }
+    },
+    {
+      "id": "covering-array-ca-5448721-5-44-17",
+      "kind": "covering-array",
+      "family": "covering-arrays-cphf-wave11",
+      "release": "combinatorial-designs",
+      "commit": "77c9b4e3bd8d0df42745f774e45dbc3fb95cfcdf",
+      "target": "Covering array number CAN(5, 44, 17)",
+      "ours": "CA(5448721; 5, 44, 17), 5448721 rows",
+      "points": [
+        "CA(5448721; 5, 44, 17): 5448721 × 44 array over {0, …, 16} (20032 AGL(1, F_17) starter rows: 15660 base + 4372 residual, plus 17 constant rows), all 1,086,008 column 5-subsets × 1,419,857 tuples = 1,541,976,060,856 5-tuples covered · file releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_5448721_5_44_17.txt",
+        "CAN(5, 44, 17) ≤ 5448721 (fewer columns by column deletion) · 3-row affine near-CPHF in AG(4, 17) (7 residual 5-subsets) plus 4372 residual starter rows · certificate releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/near_CPHF_3_44_17_5.txt · 17 constant rows, no repeated rows, invariant under AGL(1, F_17)"
+      ],
+      "compared_with": [
+        {
+          "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, main commit 81ed105, generated 2026-12-13): best bound with at least 44 columns is CA(5512369; 5, 56, 17), 4,4-restricted SCPHF (Colbourn and Lanus 2018), inherited by k = 44; smallest archived explicit array with at least these many columns 9938897 rows (CA(9938897; 5, 588, 17)); lower bound 1434596",
+          "source": "https://github.com/chrispbsmolen/ca-tools",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Colbourn's covering array tables, public mirror (t = 5, v = 17): 4259569 at k = 41 (CPHF IPO 3, Wagner, Colbourn and Simos, Appl. Math. Comput. 421 (2022) 126952) and 5512369 for 43 ≤ k ≤ 56, covering k = 42 (4,4-Restricted SCPHF RE, Colbourn and Lanus, Art Discrete Appl. Math. 1 (2018) #P2.03)",
+          "source": "https://data2intelligence.de/ColbournTables/t5v17.html",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/228-record-covering-arrays-cphf-wave11-t5-t6",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "63648 rows below the best catalogued bound 5512369; an upper bound, not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the covering array definition, with its own F_17 arithmetic and field-axiom check, sharing no code with the release) run on releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_5448721_5_44_17.txt and releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/near_CPHF_3_44_17_5.txt at commit 77c9b4e (= tag v1.12.0): file SHA-256s matched releases/228-record-covering-arrays-cphf-wave11-t5-t6/SHA256SUMS; the 20032 starter rows (symbols in 0..16) are non-constant and lie in 20032 distinct AGL(1, F_17) orbits, so the expansion under all maps x ↦ ax + b plus the 17 constant rows has exactly 5448721 distinct rows × 44 columns; the certificate has 3 rows of 44 distinct affine points, and all 15660 evaluations of its rows over PG(3, 17) were found among the starters' orbits; for every one of the 1,086,008 5-subsets of columns a 5 × 5 determinant over F_17 was computed in each certificate row, and the 7 subsets dependent in all three rows were checked by brute force against all 20032 starters (all 5,220 non-constant orbits found, 0 uncovered); subsets independent in some row are covered by that row's base starters. Direct brute-force orbit checks on samples of non-residual subsets (on three of the eleven arrays) and mutation controls (one starter deleted, on two arrays) behaved as expected. Zenodo DOI 10.5281/zenodo.25181354 checked (VerifyHash Research, 2026-12-14, same title, version 1.12.0, linked to the combinatorial-designs v1.12.0 release). ca-tools table/ca_frame.csv read at main commit 81ed105 (2026-12-13, still the head of main on 2026-12-14): minimum N over all t = 5, v = 17 entries with at least 44 columns is 5512369; ca-tools open pull requests #262 to #270 checked (no t = 5, v = 17 claims). The bundled Python and C++ verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25181354",
+      "headline": {
+        "metric": "rows",
+        "higher": false,
+        "before": 5512369,
+        "after": 5448721,
+        "by": "ca-tools covering array catalogue",
+        "note": "best catalogued upper bound",
+        "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+      }
+    },
+    {
+      "id": "covering-array-ca-9536005-5-46-19",
+      "kind": "covering-array",
+      "family": "covering-arrays-cphf-wave11",
+      "release": "combinatorial-designs",
+      "commit": "77c9b4e3bd8d0df42745f774e45dbc3fb95cfcdf",
+      "target": "Covering array number CAN(5, 46, 19)",
+      "ours": "CA(9536005; 5, 46, 19), 9536005 rows",
+      "points": [
+        "CA(9536005; 5, 46, 19): 9536005 × 46 array over {0, …, 18} (27883 AGL(1, F_19) starter rows: 21720 base + 6163 residual, plus 19 constant rows), all 1,370,754 column 5-subsets × 2,476,099 tuples = 3,394,122,608,646 5-tuples covered · file releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_9536005_5_46_19.txt",
+        "CAN(5, 46, 19) ≤ 9536005 (fewer columns by column deletion) · 3-row affine near-CPHF in AG(4, 19) (4 residual 5-subsets) plus 6163 residual starter rows · certificate releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/near_CPHF_3_46_19_5.txt · 19 constant rows, no repeated rows, invariant under AGL(1, F_19)"
+      ],
+      "compared_with": [
+        {
+          "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, main commit 81ed105, generated 2026-12-13): best bound with at least 46 columns is CA(9643735; 5, 60, 19), 4,4-restricted SCPHF (Colbourn and Lanus 2018), inherited by k = 46; smallest archived explicit array with at least these many columns 17332579 rows (CA(17332579; 5, 720, 19)); lower bound 2496676",
+          "source": "https://github.com/chrispbsmolen/ca-tools",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Colbourn's covering array tables, public mirror (t = 5, v = 19): 7428295 at k = 45 (CPHF IPO 3, Wagner, Colbourn and Simos, Appl. Math. Comput. 421 (2022) 126952) and 9643735 for 51 ≤ k ≤ 60, covering 46 ≤ k ≤ 50 (4,4-Restricted SCPHF RE, Colbourn and Lanus, Art Discrete Appl. Math. 1 (2018) #P2.03)",
+          "source": "https://data2intelligence.de/ColbournTables/t5v19.html",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/228-record-covering-arrays-cphf-wave11-t5-t6",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "107730 rows below the best catalogued bound 9643735; an upper bound, not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the covering array definition, with its own F_19 arithmetic and field-axiom check, sharing no code with the release) run on releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_9536005_5_46_19.txt and releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/near_CPHF_3_46_19_5.txt at commit 77c9b4e (= tag v1.12.0): file SHA-256s matched releases/228-record-covering-arrays-cphf-wave11-t5-t6/SHA256SUMS; the 27883 starter rows (symbols in 0..18) are non-constant and lie in 27883 distinct AGL(1, F_19) orbits, so the expansion under all maps x ↦ ax + b plus the 19 constant rows has exactly 9536005 distinct rows × 46 columns; the certificate has 3 rows of 46 distinct affine points, and all 21720 evaluations of its rows over PG(3, 19) were found among the starters' orbits; for every one of the 1,370,754 5-subsets of columns a 5 × 5 determinant over F_19 was computed in each certificate row, and the 4 subsets dependent in all three rows were checked by brute force against all 27883 starters (all 7,240 non-constant orbits found, 0 uncovered); subsets independent in some row are covered by that row's base starters. Direct brute-force orbit checks on samples of non-residual subsets (on three of the eleven arrays) and mutation controls (one starter deleted, on two arrays) behaved as expected. Zenodo DOI 10.5281/zenodo.25181354 checked (VerifyHash Research, 2026-12-14, same title, version 1.12.0, linked to the combinatorial-designs v1.12.0 release). ca-tools table/ca_frame.csv read at main commit 81ed105 (2026-12-13, still the head of main on 2026-12-14): minimum N over all t = 5, v = 19 entries with at least 46 columns is 9643735; ca-tools open pull requests #262 to #270 checked (no t = 5, v = 19 claims). The bundled Python and C++ verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25181354",
+      "headline": {
+        "metric": "rows",
+        "higher": false,
+        "before": 9643735,
+        "after": 9536005,
+        "by": "ca-tools covering array catalogue",
+        "note": "best catalogued upper bound",
+        "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+      }
+    },
+    {
+      "id": "covering-array-ca-9540109-5-47-19",
+      "kind": "covering-array",
+      "family": "covering-arrays-cphf-wave11",
+      "release": "combinatorial-designs",
+      "commit": "77c9b4e3bd8d0df42745f774e45dbc3fb95cfcdf",
+      "target": "Covering array number CAN(5, 47, 19)",
+      "ours": "CA(9540109; 5, 47, 19), 9540109 rows",
+      "points": [
+        "CA(9540109; 5, 47, 19): 9540109 × 47 array over {0, …, 18} (27895 AGL(1, F_19) starter rows: 21720 base + 6175 residual, plus 19 constant rows), all 1,533,939 column 5-subsets × 2,476,099 tuples = 3,798,184,823,961 5-tuples covered · file releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_9540109_5_47_19.txt",
+        "CAN(5, 47, 19) ≤ 9540109 (fewer columns by column deletion) · 3-row affine near-CPHF in AG(4, 19) (8 residual 5-subsets) plus 6175 residual starter rows · certificate releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/near_CPHF_3_47_19_5.txt · 19 constant rows, no repeated rows, invariant under AGL(1, F_19)"
+      ],
+      "compared_with": [
+        {
+          "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, main commit 81ed105, generated 2026-12-13): best bound with at least 47 columns is CA(9643735; 5, 60, 19), 4,4-restricted SCPHF (Colbourn and Lanus 2018), inherited by k = 47; smallest archived explicit array with at least these many columns 17332579 rows (CA(17332579; 5, 720, 19)); lower bound 2496676",
+          "source": "https://github.com/chrispbsmolen/ca-tools",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Colbourn's covering array tables, public mirror (t = 5, v = 19): 7428295 at k = 45 (CPHF IPO 3, Wagner, Colbourn and Simos, Appl. Math. Comput. 421 (2022) 126952) and 9643735 for 51 ≤ k ≤ 60, covering 46 ≤ k ≤ 50 (4,4-Restricted SCPHF RE, Colbourn and Lanus, Art Discrete Appl. Math. 1 (2018) #P2.03)",
+          "source": "https://data2intelligence.de/ColbournTables/t5v19.html",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/228-record-covering-arrays-cphf-wave11-t5-t6",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "103626 rows below the best catalogued bound 9643735; an upper bound, not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the covering array definition, with its own F_19 arithmetic and field-axiom check, sharing no code with the release) run on releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_9540109_5_47_19.txt and releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/near_CPHF_3_47_19_5.txt at commit 77c9b4e (= tag v1.12.0): file SHA-256s matched releases/228-record-covering-arrays-cphf-wave11-t5-t6/SHA256SUMS; the 27895 starter rows (symbols in 0..18) are non-constant and lie in 27895 distinct AGL(1, F_19) orbits, so the expansion under all maps x ↦ ax + b plus the 19 constant rows has exactly 9540109 distinct rows × 47 columns; the certificate has 3 rows of 47 distinct affine points, and all 21720 evaluations of its rows over PG(3, 19) were found among the starters' orbits; for every one of the 1,533,939 5-subsets of columns a 5 × 5 determinant over F_19 was computed in each certificate row, and the 8 subsets dependent in all three rows were checked by brute force against all 27895 starters (all 7,240 non-constant orbits found, 0 uncovered); subsets independent in some row are covered by that row's base starters. Direct brute-force orbit checks on samples of non-residual subsets (on three of the eleven arrays) and mutation controls (one starter deleted, on two arrays) behaved as expected. Zenodo DOI 10.5281/zenodo.25181354 checked (VerifyHash Research, 2026-12-14, same title, version 1.12.0, linked to the combinatorial-designs v1.12.0 release). ca-tools table/ca_frame.csv read at main commit 81ed105 (2026-12-13, still the head of main on 2026-12-14): minimum N over all t = 5, v = 19 entries with at least 47 columns is 9643735; ca-tools open pull requests #262 to #270 checked (no t = 5, v = 19 claims). The bundled Python and C++ verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25181354",
+      "headline": {
+        "metric": "rows",
+        "higher": false,
+        "before": 9643735,
+        "after": 9540109,
+        "by": "ca-tools covering array catalogue",
+        "note": "best catalogued upper bound",
+        "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+      }
+    },
+    {
+      "id": "covering-array-ca-5314661-6-23-11",
+      "kind": "covering-array",
+      "family": "covering-arrays-cphf-wave11",
+      "release": "combinatorial-designs",
+      "commit": "77c9b4e3bd8d0df42745f774e45dbc3fb95cfcdf",
+      "target": "Covering array number CAN(6, 23, 11)",
+      "ours": "CA(5314661; 6, 23, 11), 5314661 rows",
+      "points": [
+        "CA(5314661; 6, 23, 11): 5314661 × 23 array over {0, …, 10} (48315 AGL(1, F_11) starter rows: 48315 base + 0 residual, plus 11 constant rows), all 100,947 column 6-subsets × 1,771,561 tuples = 178,833,768,267 6-tuples covered · file releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_5314661_6_23_11.txt",
+        "CAN(6, 23, 11) ≤ 5314661 (fewer columns by column deletion) · exact 3-row affine CPHF(3; 23, 11, 6) in AG(5, 11) (0 residual 6-subsets) · certificate releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/CPHF_3_23_11_6.txt · 11 constant rows, no repeated rows, invariant under AGL(1, F_11)"
+      ],
+      "compared_with": [
+        {
+          "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, main commit 81ed105, generated 2026-12-13): best bound with at least 23 columns is CA(5314681; 6, 23, 11), CPHF IPO 3 (Wagner, Colbourn and Simos 2022); smallest archived explicit array with at least these many columns 28344811 rows (CA(28344811; 6, 2000, 11)); lower bound 1815484",
+          "source": "https://github.com/chrispbsmolen/ca-tools",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Colbourn's covering array tables, public mirror (t = 6, v = 11): 5313341 at k = 22 (3-Restricted SCPHF RE, Colbourn and Lanus), 5314681 at k = 23 (CPHF IPO 3, Wagner, Colbourn and Simos, Appl. Math. Comput. 421 (2022) 126952) and 6764131 for 24 ≤ k ≤ 26 (5,5-Restricted SCPHF RE, Colbourn and Lanus, Art Discrete Appl. Math. 1 (2018) #P2.03)",
+          "source": "https://data2intelligence.de/ColbournTables/t6v11.html",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/228-record-covering-arrays-cphf-wave11-t5-t6",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "20 rows below the best catalogued bound 5314681; an upper bound, not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the covering array definition, with its own F_11 arithmetic and field-axiom check, sharing no code with the release) run on releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_5314661_6_23_11.txt and releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/CPHF_3_23_11_6.txt at commit 77c9b4e (= tag v1.12.0): file SHA-256s matched releases/228-record-covering-arrays-cphf-wave11-t5-t6/SHA256SUMS; the 48315 starter rows (symbols in 0..10) are non-constant and lie in 48315 distinct AGL(1, F_11) orbits, so the expansion under all maps x ↦ ax + b plus the 11 constant rows has exactly 5314661 distinct rows × 23 columns; the certificate has 3 rows of 23 distinct affine points, and all 48315 evaluations of its rows over PG(4, 11) were found among the starters' orbits; for every one of the 100,947 6-subsets of columns a 6 × 6 determinant over F_11 was computed in each certificate row, and the 0 subsets dependent in all three rows were checked by brute force against all 48315 starters (all 16,105 non-constant orbits found, 0 uncovered); subsets independent in some row are covered by that row's base starters. Direct brute-force orbit checks on samples of non-residual subsets (on three of the eleven arrays) and mutation controls (one starter deleted, on two arrays) behaved as expected. Zenodo DOI 10.5281/zenodo.25181354 checked (VerifyHash Research, 2026-12-14, same title, version 1.12.0, linked to the combinatorial-designs v1.12.0 release). ca-tools table/ca_frame.csv read at main commit 81ed105 (2026-12-13, still the head of main on 2026-12-14): minimum N over all t = 6, v = 11 entries with at least 23 columns is 5314681; ca-tools open pull requests #262 to #270 checked (no t = 6, v = 11 claims). The bundled Python and C++ verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25181354",
+      "headline": {
+        "metric": "rows",
+        "higher": false,
+        "before": 5314681,
+        "after": 5314661,
+        "by": "ca-tools covering array catalogue",
+        "note": "best catalogued upper bound",
+        "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+      }
+    },
+    {
+      "id": "covering-array-ca-6648411-6-24-11",
+      "kind": "covering-array",
+      "family": "covering-arrays-cphf-wave11",
+      "release": "combinatorial-designs",
+      "commit": "77c9b4e3bd8d0df42745f774e45dbc3fb95cfcdf",
+      "target": "Covering array number CAN(6, 24, 11)",
+      "ours": "CA(6648411; 6, 24, 11), 6648411 rows",
+      "points": [
+        "CA(6648411; 6, 24, 11): 6648411 × 24 array over {0, …, 10} (60440 AGL(1, F_11) starter rows: 48315 base + 12125 residual, plus 11 constant rows), all 134,596 column 6-subsets × 1,771,561 tuples = 238,445,024,356 6-tuples covered · file releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_6648411_6_24_11.txt",
+        "CAN(6, 24, 11) ≤ 6648411 (fewer columns by column deletion) · 3-row affine near-CPHF in AG(5, 11) (2 residual 6-subsets) plus 12125 residual starter rows · certificate releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/near_CPHF_3_24_11_6.txt · 11 constant rows, no repeated rows, invariant under AGL(1, F_11)"
+      ],
+      "compared_with": [
+        {
+          "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, main commit 81ed105, generated 2026-12-13): best bound with at least 24 columns is CA(6764131; 6, 26, 11), 5,5-restricted SCPHF (Colbourn and Lanus 2018), inherited by k = 24; smallest archived explicit array with at least these many columns 28344811 rows (CA(28344811; 6, 2000, 11)); lower bound 1815484",
+          "source": "https://github.com/chrispbsmolen/ca-tools",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Colbourn's covering array tables, public mirror (t = 6, v = 11): 5313341 at k = 22 (3-Restricted SCPHF RE, Colbourn and Lanus), 5314681 at k = 23 (CPHF IPO 3, Wagner, Colbourn and Simos, Appl. Math. Comput. 421 (2022) 126952) and 6764131 for 24 ≤ k ≤ 26 (5,5-Restricted SCPHF RE, Colbourn and Lanus, Art Discrete Appl. Math. 1 (2018) #P2.03)",
+          "source": "https://data2intelligence.de/ColbournTables/t6v11.html",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/228-record-covering-arrays-cphf-wave11-t5-t6",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "115720 rows below the best catalogued bound 6764131; an upper bound, not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the covering array definition, with its own F_11 arithmetic and field-axiom check, sharing no code with the release) run on releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_6648411_6_24_11.txt and releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/near_CPHF_3_24_11_6.txt at commit 77c9b4e (= tag v1.12.0): file SHA-256s matched releases/228-record-covering-arrays-cphf-wave11-t5-t6/SHA256SUMS; the 60440 starter rows (symbols in 0..10) are non-constant and lie in 60440 distinct AGL(1, F_11) orbits, so the expansion under all maps x ↦ ax + b plus the 11 constant rows has exactly 6648411 distinct rows × 24 columns; the certificate has 3 rows of 24 distinct affine points, and all 48315 evaluations of its rows over PG(4, 11) were found among the starters' orbits; for every one of the 134,596 6-subsets of columns a 6 × 6 determinant over F_11 was computed in each certificate row, and the 2 subsets dependent in all three rows were checked by brute force against all 60440 starters (all 16,105 non-constant orbits found, 0 uncovered); subsets independent in some row are covered by that row's base starters. Direct brute-force orbit checks on samples of non-residual subsets (on three of the eleven arrays) and mutation controls (one starter deleted, on two arrays) behaved as expected. Zenodo DOI 10.5281/zenodo.25181354 checked (VerifyHash Research, 2026-12-14, same title, version 1.12.0, linked to the combinatorial-designs v1.12.0 release). ca-tools table/ca_frame.csv read at main commit 81ed105 (2026-12-13, still the head of main on 2026-12-14): minimum N over all t = 6, v = 11 entries with at least 24 columns is 6764131; ca-tools open pull requests #262 to #270 checked (no t = 6, v = 11 claims). The bundled Python and C++ verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25181354",
+      "headline": {
+        "metric": "rows",
+        "higher": false,
+        "before": 6764131,
+        "after": 6648411,
+        "by": "ca-tools covering array catalogue",
+        "note": "best catalogued upper bound",
+        "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+      }
+    },
+    {
+      "id": "covering-array-ca-14480401-6-25-13",
+      "kind": "covering-array",
+      "family": "covering-arrays-cphf-wave11",
+      "release": "combinatorial-designs",
+      "commit": "77c9b4e3bd8d0df42745f774e45dbc3fb95cfcdf",
+      "target": "Covering array number CAN(6, 25, 13) (and CAN(6, k, 13) for k = 24, …, 25)",
+      "ours": "CA(14480401; 6, 25, 13), 14480401 rows",
+      "points": [
+        "CA(14480401; 6, 25, 13): 14480401 × 25 array over {0, …, 12} (92823 AGL(1, F_13) starter rows: 92823 base + 0 residual, plus 13 constant rows), all 177,100 column 6-subsets × 4,826,809 tuples = 854,827,873,900 6-tuples covered · file releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_14480401_6_25_13.txt",
+        "CAN(6, k, 13) ≤ 14480401 for k = 24, …, 25 (fewer columns by column deletion) · exact 3-row affine CPHF(3; 25, 13, 6) in AG(5, 13) (0 residual 6-subsets) · certificate releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/CPHF_3_25_13_6.txt · 13 constant rows, no repeated rows, invariant under AGL(1, F_13)"
+      ],
+      "compared_with": [
+        {
+          "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, main commit 81ed105, generated 2026-12-13): best bound with at least 25 columns is CA(14480425; 6, 25, 13), CPHF IPO 3 (Wagner, Colbourn and Simos 2022); at k = 24 the best is the same 14480425, which our array also beats by 24 rows after deleting one column; CA(14480401; 6, 23, 13) (SCPHF Random Extension, Colbourn, Lanus and Sarkar) has the same size with two fewer columns, so k ≤ 23 is not improved; smallest archived explicit array with at least these many columns 72401953 rows (CA(72401953; 6, 2000, 13)); lower bound 4912492",
+          "source": "https://github.com/chrispbsmolen/ca-tools",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Colbourn's covering array tables, public mirror (t = 6, v = 13): 14480401 at k = 23 (SCPHF Random Extension, Colbourn, Lanus and Sarkar), 14480425 for k = 24, 25 (CPHF IPO 3, Wagner, Colbourn and Simos, Appl. Math. Comput. 421 (2022) 126952) and 18564637 for 26 ≤ k ≤ 29 (5,5-Restricted SCPHF RE, Colbourn and Lanus, Art Discrete Appl. Math. 1 (2018) #P2.03)",
+          "source": "https://data2intelligence.de/ColbournTables/t6v13.html",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/228-record-covering-arrays-cphf-wave11-t5-t6",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "24 rows below the best catalogued bound 14480425; an upper bound, not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the covering array definition, with its own F_13 arithmetic and field-axiom check, sharing no code with the release) run on releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_14480401_6_25_13.txt and releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/CPHF_3_25_13_6.txt at commit 77c9b4e (= tag v1.12.0): file SHA-256s matched releases/228-record-covering-arrays-cphf-wave11-t5-t6/SHA256SUMS; the 92823 starter rows (symbols in 0..12) are non-constant and lie in 92823 distinct AGL(1, F_13) orbits, so the expansion under all maps x ↦ ax + b plus the 13 constant rows has exactly 14480401 distinct rows × 25 columns; the certificate has 3 rows of 25 distinct affine points, and all 92823 evaluations of its rows over PG(4, 13) were found among the starters' orbits; for every one of the 177,100 6-subsets of columns a 6 × 6 determinant over F_13 was computed in each certificate row, and the 0 subsets dependent in all three rows were checked by brute force against all 92823 starters (all 30,941 non-constant orbits found, 0 uncovered); subsets independent in some row are covered by that row's base starters. Direct brute-force orbit checks on samples of non-residual subsets (on three of the eleven arrays) and mutation controls (one starter deleted, on two arrays) behaved as expected. Zenodo DOI 10.5281/zenodo.25181354 checked (VerifyHash Research, 2026-12-14, same title, version 1.12.0, linked to the combinatorial-designs v1.12.0 release). ca-tools table/ca_frame.csv read at main commit 81ed105 (2026-12-13, still the head of main on 2026-12-14): minimum N over all t = 6, v = 13 entries with at least 25 columns is 14480425; ca-tools open pull requests #262 to #270 checked (no t = 6, v = 13 claims). The bundled Python and C++ verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25181354",
+      "headline": {
+        "metric": "rows",
+        "higher": false,
+        "before": 14480425,
+        "after": 14480401,
+        "by": "ca-tools covering array catalogue",
+        "note": "best catalogued upper bound",
+        "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+      }
+    },
+    {
+      "id": "covering-array-ca-18276817-6-26-13",
+      "kind": "covering-array",
+      "family": "covering-arrays-cphf-wave11",
+      "release": "combinatorial-designs",
+      "commit": "77c9b4e3bd8d0df42745f774e45dbc3fb95cfcdf",
+      "target": "Covering array number CAN(6, 26, 13)",
+      "ours": "CA(18276817; 6, 26, 13), 18276817 rows",
+      "points": [
+        "CA(18276817; 6, 26, 13): 18276817 × 26 array over {0, …, 12} (117159 AGL(1, F_13) starter rows: 92823 base + 24336 residual, plus 13 constant rows), all 230,230 column 6-subsets × 4,826,809 tuples = 1,111,276,236,070 6-tuples covered · file releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_18276817_6_26_13.txt",
+        "CAN(6, 26, 13) ≤ 18276817 (fewer columns by column deletion) · 3-row affine near-CPHF in AG(5, 13) (1 residual 6-subset) plus 24336 residual starter rows · certificate releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/near_CPHF_3_26_13_6.txt · 13 constant rows, no repeated rows, invariant under AGL(1, F_13)"
+      ],
+      "compared_with": [
+        {
+          "text": "ca-tools covering array catalogue (C. Smolen, table/ca_frame.csv, main commit 81ed105, generated 2026-12-13): best bound with at least 26 columns is CA(18564637; 6, 29, 13), 5,5-restricted SCPHF (Colbourn and Lanus 2018), inherited by k = 26; smallest archived explicit array with at least these many columns 72401953 rows (CA(72401953; 6, 2000, 13)); lower bound 4912492",
+          "source": "https://github.com/chrispbsmolen/ca-tools",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Colbourn's covering array tables, public mirror (t = 6, v = 13): 14480401 at k = 23 (SCPHF Random Extension, Colbourn, Lanus and Sarkar), 14480425 for k = 24, 25 (CPHF IPO 3, Wagner, Colbourn and Simos, Appl. Math. Comput. 421 (2022) 126952) and 18564637 for 26 ≤ k ≤ 29 (5,5-Restricted SCPHF RE, Colbourn and Lanus, Art Discrete Appl. Math. 1 (2018) #P2.03)",
+          "source": "https://data2intelligence.de/ColbournTables/t6v13.html",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/228-record-covering-arrays-cphf-wave11-t5-t6",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "287820 rows below the best catalogued bound 18564637; an upper bound, not claimed optimal",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent checker (written from the covering array definition, with its own F_13 arithmetic and field-axiom check, sharing no code with the release) run on releases/228-record-covering-arrays-cphf-wave11-t5-t6/arrays/CA_18276817_6_26_13.txt and releases/228-record-covering-arrays-cphf-wave11-t5-t6/cphf/near_CPHF_3_26_13_6.txt at commit 77c9b4e (= tag v1.12.0): file SHA-256s matched releases/228-record-covering-arrays-cphf-wave11-t5-t6/SHA256SUMS; the 117159 starter rows (symbols in 0..12) are non-constant and lie in 117159 distinct AGL(1, F_13) orbits, so the expansion under all maps x ↦ ax + b plus the 13 constant rows has exactly 18276817 distinct rows × 26 columns; the certificate has 3 rows of 26 distinct affine points, and all 92823 evaluations of its rows over PG(4, 13) were found among the starters' orbits; for every one of the 230,230 6-subsets of columns a 6 × 6 determinant over F_13 was computed in each certificate row, and the 1 subset dependent in all three rows was checked by brute force against all 117159 starters (all 30,941 non-constant orbits found, 0 uncovered); subsets independent in some row are covered by that row's base starters. Direct brute-force orbit checks on samples of non-residual subsets (on three of the eleven arrays) and mutation controls (one starter deleted, on two arrays) behaved as expected. Zenodo DOI 10.5281/zenodo.25181354 checked (VerifyHash Research, 2026-12-14, same title, version 1.12.0, linked to the combinatorial-designs v1.12.0 release). ca-tools table/ca_frame.csv read at main commit 81ed105 (2026-12-13, still the head of main on 2026-12-14): minimum N over all t = 6, v = 13 entries with at least 26 columns is 18564637; ca-tools open pull requests #262 to #270 checked (no t = 6, v = 13 claims). The bundled Python and C++ verifiers were not run"
+      },
+      "doi": "10.5281/zenodo.25181354",
+      "headline": {
+        "metric": "rows",
+        "higher": false,
+        "before": 18564637,
+        "after": 18276817,
+        "by": "ca-tools covering array catalogue",
+        "note": "best catalogued upper bound",
+        "src": "https://github.com/chrispbsmolen/ca-tools/blob/main/table/ca_frame.csv"
+      }
+    },
+    {
       "id": "constant-weight-code-a28-8-11-3879",
       "kind": "constant-weight-code",
       "family": "constant-weight-code-a28-8-11",
@@ -41486,6 +41990,12 @@
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-14",
+      "kind": "published",
+      "text": "Covering arrays, eleventh release: eleven explicit arrays over GF(16), GF(17), GF(19), GF(11) and GF(13) give new upper bounds CAN(5, 39, 16) ≤ 3145696 (was 3145726), CAN(5, 40, 16) ≤ 4009696 and CAN(5, k, 16) ≤ 4017376 for k = 41, 42 (was 4063216), CAN(5, k, 17) ≤ 5443281 for k = 42, 43 and CAN(5, 44, 17) ≤ 5448721 (was 5512369), CAN(5, 46, 19) ≤ 9536005 and CAN(5, 47, 19) ≤ 9540109 (was 9643735), CAN(6, 23, 11) ≤ 5314661 (was 5314681), CAN(6, 24, 11) ≤ 6648411 (was 6764131), CAN(6, k, 13) ≤ 14480401 for k = 24, 25 (was 14480425) and CAN(6, 26, 13) ≤ 18276817 (was 18564637). The k = 39, v = 16, k = 23, v = 11 and k = 25, v = 13 arrays come from exact 3-row affine CPHFs; the others add residual starter rows to near-CPHFs. Every array was checked on all t-subsets of columns; all are invariant under AGL(1, F_q) with q constant rows. Not claimed optimal.",
+      "link": "/research/#covering-arrays-cphf-wave11"
+    },
     {
       "date": "2026-12-14",
       "kind": "published",
