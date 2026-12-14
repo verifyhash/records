@@ -1310,6 +1310,15 @@
       "page": null
     },
     {
+      "id": "iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo",
+      "title": "LEA-128, HIGHT, RECTANGLE, TWINE, LBlock, NOEKEON and Piccolo circuits without NOT gates",
+      "kind": "circuit",
+      "intro": "50 circuits over {AND, XOR, XNOR} (no NOT, no dead gates): the ISO/IEC 29192-2 ARX ciphers LEA-128 (24 rounds) and HIGHT (32 rounds), each with round keys as inputs or with the key schedule in the circuit, using ripple-carry adders (fewest AND) or adders of AND-depth log2(n) (lowest AND-depth); full RECTANGLE-80/128, TWINE-80/128, LBlock, NOEKEON (direct- and indirect-key) and Piccolo-80/128 with the key schedule in the circuit; plus 20 S-box circuits and 4 adder circuits. TWINE-80 and TWINE-128 use fewer AND gates than the public netlists of Pohle, Abidin and Preneel (IEEE TIFS 2024); their Piccolo AND counts are the same as ours, so Piccolo stays theirs. No published gate-level circuit was found for the other ciphers, so they are first published. Every cipher circuit checked on published test vectors and against an independent implementation on random inputs. Gates · AND gates · gate depth · AND-depth.",
+      "release": "boolean-circuits",
+      "doi": "10.5281/zenodo.25179233",
+      "page": null
+    },
+    {
       "id": "sbox",
       "title": "S-box circuits",
       "kind": "circuit",
@@ -39543,10 +39552,288 @@
         "how": "bounds read from the LaTeX sources of arXiv 1906.07456 (Table 2) and arXiv 2007.16082 (bilinear-complexity table); MQOM basis taken from the mqom/mqom-v3 reference code at commit 920eea5; paper-only, no gate list published"
       },
       "doi": null
+    },
+    {
+      "id": "lea128-full",
+      "kind": "circuit",
+      "family": "iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo",
+      "release": "boolean-circuits",
+      "subdir": "releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits",
+      "commit": "60befeb2991a29e174dd5e7209b67787d80fa00d",
+      "target": "LEA-128 encryption (Hong et al., WISA 2013; ISO/IEC 29192-2:2019), 24 rounds, with precomputed round keys as inputs or with the full key schedule, AND gates and AND-depth",
+      "ours": "round keys as inputs: 15,696 gates · 2,232 AND (AD 560) or 28,080 gates · 13,248 AND (AD 120); full key schedule: 24,338 gates · 5,037 AND (AD 654) or 47,104 gates · 23,271 AND (AD 125)",
+      "points": [
+        "round keys as inputs: 15,696 g · 2,232 AND · GD 1,749 · AD 560 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/lea128_rk_min_and_a2232_ad560.slp",
+        "round keys as inputs: 28,080 g · 13,248 AND · GD 360 · AD 120 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/lea128_rk_min_ad_a13248_ad120.slp",
+        "full key schedule: 24,338 g · 5,037 AND · GD 1,800 · AD 654 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/lea128_full_min_and_a5037_ad654.slp",
+        "full key schedule: 47,104 g · 23,271 AND · GD 374 · AD 125 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/lea128_full_min_ad_a23271_ad125.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "K. Jang, Y. Oh, ... H. Seo, 'Depth Optimized Quantum Circuits for HIGHT and LEA', ePrint 2024/1221: quantum circuits counted in Toffoli/T-depth and qubits, with uncomputation; not a classical {AND, XOR} gate count, so not comparable. No gate-level circuit for this cipher in usnistgov/Circuits or the Bristol Fashion MPC circuits catalog, as reported by the release (PRIOR_ART_PROOF.json); our own searches (GitHub, web) found none either, and the cipher is not among those in Pohle, Abidin and Preneel, IEEE TIFS 2024, Table V",
+          "source": "https://eprint.iacr.org/2024/1221",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "72 additions mod 2^32; 31 AND per ripple-carry adder gives 2,232 AND, and an adder of AND-depth 5 = log2(32) (184 AND) gives AND-depth 120. With the key schedule in the circuit, additions of constants are folded. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time on the 50 gate lists in releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits at commit 60befeb (= tag v1.18.0): all 57 files listed in releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/SHA256SUMS matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), distinct gate inputs, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 50. Function: our own LEA-128 reproduces the specification test vector (K = 0f1e2d3c4b5a69788796a5b4c3d2e1f0, P = 101112131415161718191a1b1c1d1e1f → 9fc84e3528c6c6185532c7a704648bfd); all 4 circuits give it and match our implementation on 128 random plaintext/key pairs, 0 mismatches (round-key circuits fed T0..T3 of each round, MSB-first). Zenodo DOI 10.5281/zenodo.25179233 checked (VerifyHash, 2026-12-14, version 1.18.0, same title, linked to the boolean-circuits v1.18.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25179233"
+    },
+    {
+      "id": "hight-full",
+      "kind": "circuit",
+      "family": "iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo",
+      "release": "boolean-circuits",
+      "subdir": "releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits",
+      "commit": "60befeb2991a29e174dd5e7209b67787d80fa00d",
+      "target": "HIGHT encryption (Hong et al., CHES 2006; ISO/IEC 29192-2:2019), 32 rounds, with whitening and round keys as inputs or with the full key schedule, AND gates and AND-depth",
+      "ours": "keys as inputs: 7,592 gates · 924 AND (AD 199) or 9,704 gates · 3,168 AND (AD 99); full key schedule: 8,925 gates · 1,383 AND (AD 199) or 11,635 gates · 3,936 AND (AD 99)",
+      "points": [
+        "keys as inputs: 7,592 g · 924 AND · GD 708 · AD 199 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/hight_rk_min_and_a924_ad199.slp",
+        "keys as inputs: 9,704 g · 3,168 AND · GD 344 · AD 99 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/hight_rk_min_ad_a3168_ad99.slp",
+        "full key schedule: 8,925 g · 1,383 AND · GD 708 · AD 199 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/hight_full_min_and_a1383_ad199.slp",
+        "full key schedule: 11,635 g · 3,936 AND · GD 344 · AD 99 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/hight_full_min_ad_a3936_ad99.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "K. Jang, Y. Oh, ... H. Seo, 'Depth Optimized Quantum Circuits for HIGHT and LEA', ePrint 2024/1221: quantum circuits (Toffoli/T-depth), not comparable. The CHES 2006 paper reports a 3,048-gate ASIC (standard-cell gate equivalents), not an AND count. No gate-level circuit for this cipher in usnistgov/Circuits or the Bristol Fashion MPC circuits catalog, as reported by the release (PRIOR_ART_PROOF.json); our own searches (GitHub, web) found none either, and the cipher is not among those in Pohle, Abidin and Preneel, IEEE TIFS 2024, Table V",
+          "source": "https://eprint.iacr.org/2024/1221",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "132 additions mod 2^8 (7 AND each as ripple-carry, 24 AND at AND-depth 3 = log2(8)); in the key schedule the additions of constants are folded. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time on the 50 gate lists in releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits at commit 60befeb (= tag v1.18.0): all 57 files listed in releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/SHA256SUMS matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), distinct gate inputs, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 50. Function: our own HIGHT reproduces the 3 specification test vectors (K = 00112233…ff, P = 0 → 00f418aed94f03f2; K = ffeedd…00, P = 0011223344556677 → 23ce9f72e543e6d8; K = 000102…0f, P = 0123456789abcdef → 7a6fb2a28d23f466); all 4 circuits give them and match our implementation on 128 random plaintext/key pairs, 0 mismatches. Zenodo DOI 10.5281/zenodo.25179233 checked (VerifyHash, 2026-12-14, version 1.18.0, same title, linked to the boolean-circuits v1.18.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25179233"
+    },
+    {
+      "id": "rectangle-full",
+      "kind": "circuit",
+      "family": "iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo",
+      "release": "boolean-circuits",
+      "subdir": "releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits",
+      "commit": "60befeb2991a29e174dd5e7209b67787d80fa00d",
+      "target": "RECTANGLE-80 and RECTANGLE-128 encryption (Zhang et al., Sci. China Inf. Sci. 2015), 25 rounds with the key schedule in the circuit, AND gates and AND-depth",
+      "ours": "RECTANGLE-80: 9,113 gates · 2,000 AND · GD 152 or 9,613 gates · GD 127 (AD 50); RECTANGLE-128: 11,280 gates · 2,400 AND · GD 152 or 11,880 gates · GD 127 (AD 50)",
+      "points": [
+        "RECTANGLE-80: 9,113 g · 2,000 AND · GD 152 · AD 50 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/rectangle80_compact_a2000_ad50.slp",
+        "RECTANGLE-80: 9,613 g · 2,000 AND · GD 127 · AD 50 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/rectangle80_min_gd_a2000_ad50.slp",
+        "RECTANGLE-128: 11,280 g · 2,400 AND · GD 152 · AD 50 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/rectangle128_compact_a2400_ad50.slp",
+        "RECTANGLE-128: 11,880 g · 2,400 AND · GD 127 · AD 50 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/rectangle128_min_gd_a2400_ad50.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Baksi, Jang et al., quantum RECTANGLE and KNOT, QIP 2021: quantum circuits, not comparable. The designers' bitsliced S-box uses 4 nonlinear operations (with OR and NOT); class-level 4-bit S-box results (Stoffelen FSE 2016; Bilgin et al., ToSC 2020) give 4 AND at AND-depth 2. No gate-level circuit for this cipher in usnistgov/Circuits or the Bristol Fashion MPC circuits catalog, as reported by the release (PRIOR_ART_PROOF.json); our own searches (GitHub, web) found none either, and the cipher is not among those in Pohle, Abidin and Preneel, IEEE TIFS 2024, Table V",
+          "source": "https://core.ac.uk/works/154732041",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "400 data-path and 100 key-schedule S-boxes at 4 AND (AND-depth 2) each; the per-S-box count is the known minimum, what is new is a full gate list. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time on the 50 gate lists in releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits at commit 60befeb (= tag v1.18.0): all 57 files listed in releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/SHA256SUMS matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), distinct gate inputs, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 50. Function: our own RECTANGLE reproduces the designers' test vectors (all-zero and all-one plaintext and key, 80- and 128-bit keys; state rows as 16-bit words, row 0 least significant); all 4 circuits give them and match our implementation on 128 random plaintext/key pairs, 0 mismatches. Zenodo DOI 10.5281/zenodo.25179233 checked (VerifyHash, 2026-12-14, version 1.18.0, same title, linked to the boolean-circuits v1.18.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25179233"
+    },
+    {
+      "id": "twine-full",
+      "kind": "circuit",
+      "family": "iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo",
+      "release": "boolean-circuits",
+      "subdir": "releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits",
+      "commit": "60befeb2991a29e174dd5e7209b67787d80fa00d",
+      "target": "TWINE-80 and TWINE-128 encryption (Suzaki et al., SAC 2012), 36 rounds with the key schedule in the circuit, AND gates and AND-depth",
+      "ours": "TWINE-80: 9,720 gates · 1,785 AND (AD 73) or 10,434 gates · 2,142 AND (AD 72); TWINE-128: 10,546 gates · 1,955 AND (AD 73) or 11,328 gates · 2,346 AND (AD 72)",
+      "points": [
+        "TWINE-80: 9,720 g · 1,785 AND · GD 289 · AD 73 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/twine80_min_and_a1785_ad73.slp",
+        "TWINE-80: 10,434 g · 2,142 AND · GD 252 · AD 72 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/twine80_min_ad_a2142_ad72.slp",
+        "TWINE-128: 10,546 g · 1,955 AND · GD 289 · AD 73 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/twine128_min_and_a1955_ad73.slp",
+        "TWINE-128: 11,328 g · 2,346 AND · GD 252 · AD 72 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/twine128_min_ad_a2346_ad72.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "E. Pohle, A. Abidin and B. Preneel, 'Fast Evaluation of S-boxes with Garbled Circuits', IEEE TIFS 2024 (doi:10.1109/TIFS.2024.3402145; arXiv 2405.20713), Table V: TWINE-80 432 + 1,728 AND, TWINE-128 630 + 1,728 AND with a 6-AND S-box (appendix). Public Bristol-format netlists at KULeuven-COSIC/gc-fast-sbox-eval commit 2298c82: twine80.txt has 9,472 gates, 2,148 AND, 6,522 XOR, 802 INV, AND-depth 180, gate depth 468; twine128.txt has 10,277 gates, 2,358 AND, 7,047 XOR, 872 INV, AND-depth 180, gate depth 468 (counted by us; not run on a test vector)",
+          "source": "https://github.com/KULeuven-COSIC/gc-fast-sbox-eval/blob/2298c8273e20ee99b33224474b6a9f9a589c96e8/twine80.txt",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "headline": {
+        "metric": "AND",
+        "before": 2148,
+        "after": 1785,
+        "by": "Pohle, Abidin and Preneel (IEEE TIFS 2024), public TWINE-80 netlist",
+        "src": "https://github.com/KULeuven-COSIC/gc-fast-sbox-eval/blob/2298c8273e20ee99b33224474b6a9f9a589c96e8/twine80.txt",
+        "note": "AND-depth 73 vs 180; TWINE-128 1,955 vs 2,358 AND"
+      },
+      "note": "357 (TWINE-80) and 391 (TWINE-128) S-boxes that reach the output, at 5 AND (AND-depth 3) or 6 AND (AND-depth 2) each; Pohle et al. use 6 AND. Against their netlists: TWINE-80 1,785 vs 2,148 AND and AND-depth 72 or 73 vs 180; TWINE-128 1,955 vs 2,358 AND. The 6-AND variants (2,142 and 2,346) are also below theirs. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time on the 50 gate lists in releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits at commit 60befeb (= tag v1.18.0): all 57 files listed in releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/SHA256SUMS matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), distinct gate inputs, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 50. Function: our own TWINE reproduces the specification test vectors (K = 00112233445566778899, P = 0123456789abcdef → 7c1f0f80b1df9c28; K = 00112233…eeff → 979ff9b379b5a9b8); all 4 circuits give them and match our implementation on 128 random plaintext/key pairs, 0 mismatches. Pohle et al.: twine80.txt (SHA-256 99ae4b9a…abd40a) and twine128.txt (SHA-256 4b974117…f76319) recounted by us; Table V and the appendix read in the arXiv LaTeX source. Zenodo DOI 10.5281/zenodo.25179233 checked (VerifyHash, 2026-12-14, version 1.18.0, same title, linked to the boolean-circuits v1.18.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25179233"
+    },
+    {
+      "id": "lblock-full",
+      "kind": "circuit",
+      "family": "iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo",
+      "release": "boolean-circuits",
+      "subdir": "releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits",
+      "commit": "60befeb2991a29e174dd5e7209b67787d80fa00d",
+      "target": "LBlock encryption (Wu and Zhang, ACNS 2011; S-boxes as in ePrint 2011/345), 32 rounds with the 80-bit key schedule in the circuit, AND gates and AND-depth",
+      "ours": "6,564 gates · 1,272 AND · GD 241 or 6,755 gates · GD 217 (AD 64)",
+      "points": [
+        "6,564 g · 1,272 AND · GD 241 · AD 64 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/lblock_compact_a1272_ad64.slp",
+        "6,755 g · 1,272 AND · GD 217 · AD 64 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/lblock_min_gd_a1272_ad64.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Quantum LBlock circuits (arXiv 2305.01269): not comparable. Class-level 4-bit S-box results (Stoffelen FSE 2016; Bilgin et al., ToSC 2020) give 4 AND at AND-depth 2 for these S-boxes. No gate-level circuit for this cipher in usnistgov/Circuits or the Bristol Fashion MPC circuits catalog, as reported by the release (PRIOR_ART_PROOF.json); our own searches (GitHub, web) found none either, and the cipher is not among those in Pohle, Abidin and Preneel, IEEE TIFS 2024, Table V",
+          "source": "https://arxiv.org/abs/2305.01269",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "256 data-path and 62 key-schedule S-boxes at 4 AND (AND-depth 2) each; the per-S-box count is the known minimum, what is new is a full gate list. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time on the 50 gate lists in releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits at commit 60befeb (= tag v1.18.0): all 57 files listed in releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/SHA256SUMS matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), distinct gate inputs, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 50. Function: our own LBlock reproduces the published test vectors (K = 0, P = 0 → c218185308e75bcd; K = 0123456789abcdeffedc, P = 0123456789abcdef → 4b7179d8ebee0c26); both circuits give them and match our implementation on 128 random plaintext/key pairs, 0 mismatches. Zenodo DOI 10.5281/zenodo.25179233 checked (VerifyHash, 2026-12-14, version 1.18.0, same title, linked to the boolean-circuits v1.18.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25179233"
+    },
+    {
+      "id": "noekeon-full",
+      "kind": "circuit",
+      "family": "iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo",
+      "release": "boolean-circuits",
+      "subdir": "releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits",
+      "commit": "60befeb2991a29e174dd5e7209b67787d80fa00d",
+      "target": "NOEKEON encryption (Daemen et al., NESSIE 2000), 16 rounds, direct-key mode and indirect-key mode (key encrypted under the null key in the circuit), AND gates and AND-depth",
+      "ours": "direct: 14,816 gates · 2,048 AND · GD 165 or 16,352 gates · GD 149 (AD 32); indirect: 26,880 gates · 4,096 AND · GD 313 or 29,952 gates · GD 281 (AD 64)",
+      "points": [
+        "direct: 14,816 g · 2,048 AND · GD 165 · AD 32 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/noekeon_direct_compact_a2048_ad32.slp",
+        "direct: 16,352 g · 2,048 AND · GD 149 · AD 32 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/noekeon_direct_min_gd_a2048_ad32.slp",
+        "indirect: 26,880 g · 4,096 AND · GD 313 · AD 64 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/noekeon_indirect_compact_a4096_ad64.slp",
+        "indirect: 29,952 g · 4,096 AND · GD 281 · AD 64 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/noekeon_indirect_min_gd_a4096_ad64.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "NOEKEON specification: Gamma written as two nonlinear layers of 2 AND each, 4 AND at AND-depth 4 when evaluated as written (AND-depth 64 for 16 rounds, as counted by the release and by us), no Boolean circuit with AND counts. The class-level 4-AND, AND-depth-2 result for this S-box class is in Bilgin et al., ToSC 2020. No gate-level circuit for this cipher in usnistgov/Circuits or the Bristol Fashion MPC circuits catalog, as reported by the release (PRIOR_ART_PROOF.json); our own searches (GitHub, web) found none either, and the cipher is not among those in Pohle, Abidin and Preneel, IEEE TIFS 2024, Table V",
+          "source": "https://doi.org/10.46586/TOSC.V2020.I1.144-184",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "512 Gamma S-boxes (1,024 in indirect mode) at 4 AND each, the same AND count as the specification's Gamma, at AND-depth 2 per round instead of the specification's 4; Theta computed with its two halves in parallel. No optimality is claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time on the 50 gate lists in releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits at commit 60befeb (= tag v1.18.0): all 57 files listed in releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/SHA256SUMS matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), distinct gate inputs, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 50. Function: our own NOEKEON reproduces the specification direct-mode test vectors (K = 0, P = 0 → b1656851699e29fa24b70148503d2dfc; K = P = ff…ff → 2a78421b87c7d0924f26113f1d1349b2; K = b1656851…, P = 2a78421b… → e2f687e07b75660ffc372233bc47532c); the direct circuits give them, and all 4 circuits match our implementation (indirect mode: working key = NOEKEON(null key, K)) on 128 random plaintext/key pairs, 0 mismatches. Zenodo DOI 10.5281/zenodo.25179233 checked (VerifyHash, 2026-12-14, version 1.18.0, same title, linked to the boolean-circuits v1.18.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25179233"
+    },
+    {
+      "id": "piccolo-full",
+      "kind": "circuit",
+      "family": "iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo",
+      "release": "boolean-circuits",
+      "subdir": "releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits",
+      "commit": "60befeb2991a29e174dd5e7209b67787d80fa00d",
+      "target": "Piccolo-80 (25 rounds) and Piccolo-128 (31 rounds) encryption (Shibutani et al., CHES 2011) with the key schedule in the circuit, AND gates and AND-depth",
+      "ours": "Piccolo-80: 9,664 gates · 1,600 AND · GD 378 or 10,264 gates · GD 301 (AD 88); Piccolo-128: 11,968 gates · 1,984 AND · GD 468 or 12,712 gates · GD 373 (AD 109)",
+      "points": [
+        "Piccolo-80: 9,664 g · 1,600 AND · GD 378 · AD 88 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/piccolo80_compact_a1600_ad88.slp",
+        "Piccolo-80: 10,264 g · 1,600 AND · GD 301 · AD 88 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/piccolo80_min_gd_a1600_ad88.slp",
+        "Piccolo-128: 11,968 g · 1,984 AND · GD 468 · AD 109 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/piccolo128_compact_a1984_ad109.slp",
+        "Piccolo-128: 12,712 g · 1,984 AND · GD 373 · AD 109 · file releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/piccolo128_min_gd_a1984_ad109.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "E. Pohle, A. Abidin and B. Preneel, 'Fast Evaluation of S-boxes with Garbled Circuits', IEEE TIFS 2024 (doi:10.1109/TIFS.2024.3402145; arXiv 2405.20713), Table V: Piccolo-80 data path 1,600 AND, Piccolo-128 1,984 AND (key schedule XOR-only), i.e. 400 and 496 S-boxes at 4 AND. No Piccolo netlist in KULeuven-COSIC/gc-fast-sbox-eval at commit 2298c82, no depth or gate count published",
+          "source": "https://arxiv.org/abs/2405.20713",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "other-public",
+      "holder": "Erik Pohle, Aysajan Abidin and Bart Preneel (KU Leuven COSIC)",
+      "note": "tie at 1,600 and 1,984 AND: the VerifyHash release (v1.18.0) matches the AND counts Pohle, Abidin and Preneel published in 2024 for the full ciphers, so the record stays with the first publication. 4 AND is the minimum for the Piccolo S-box class. The VerifyHash circuits add a public gate list at AND-depth 88 and 109 with no NOT gates and a 48-XOR (or depth-3, 52-XOR) MixColumn",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time on the 50 gate lists in releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits at commit 60befeb (= tag v1.18.0): all 57 files listed in releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/SHA256SUMS matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), distinct gate inputs, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 50. Function: our own Piccolo reproduces the specification test vectors (K = 00112233445566778899, P = 0123456789abcdef → 8d2bff9935f84056; K = 00112233…eeff → 5ec42cea657b89ff); all 4 circuits give them and match our implementation on 128 random plaintext/key pairs, 0 mismatches. Pohle et al. Table V and appendix read in the arXiv LaTeX source. Zenodo DOI 10.5281/zenodo.25179233 checked (VerifyHash, 2026-12-14, version 1.18.0, same title, linked to the boolean-circuits v1.18.0 GitHub release). The bundled verifier was not run"
+      },
+      "better": {
+        "name": "Erik Pohle, Aysajan Abidin and Bart Preneel",
+        "summary": "Piccolo-80 in 1,600 AND and Piccolo-128 in 1,984 AND (full cipher, key schedule XOR-only; AND count only, no gate list or depth published)",
+        "where": "E. Pohle, A. Abidin and B. Preneel, 'Fast Evaluation of S-boxes with Garbled Circuits', IEEE TIFS 2024 (doi:10.1109/TIFS.2024.3402145; arXiv 2405.20713), Table V and Appendix (Piccolo)",
+        "url": "https://arxiv.org/abs/2405.20713",
+        "file": null,
+        "verified": "2026-12-14",
+        "how": "Table V and the Piccolo appendix read in the arXiv LaTeX source; 1,600 = 25 rounds × 2 F × 8 S-boxes × 4 AND, 1,984 = 31 × 16 × 4"
+      },
+      "doi": "10.5281/zenodo.25179233"
+    },
+    {
+      "id": "iso-lwc-sboxes-adders",
+      "kind": "circuit",
+      "family": "iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo",
+      "release": "boolean-circuits",
+      "subdir": "releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits",
+      "commit": "60befeb2991a29e174dd5e7209b67787d80fa00d",
+      "target": "RECTANGLE, NOEKEON Gamma, Piccolo, TWINE and LBlock S0..S9 S-boxes (4-bit), and 8- and 32-bit modular adders, AND gates and AND-depth",
+      "ours": "4-bit: 4 AND at AND-depth 2 in 13 to 17 gates (13 S-boxes); TWINE 5 AND (AD 3) or 6 AND (AD 2); adders: 7 or 31 AND (ripple) and 24 or 184 AND at AND-depth 3 or 5",
+      "points": [
+        "RECTANGLE: 13 g · 4 AND · GD 6 · AD 2; 14 g · GD 5 · files releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/sbox_rectangle_*.slp",
+        "NOEKEON Gamma: 14 g · 4 AND · GD 5 · AD 2; 17 g · GD 4; Piccolo: 14 g · GD 5; 15 g · GD 4 · files releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/sbox_noekeon_*.slp, releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/sbox_piccolo_*.slp",
+        "LBlock S0..S9: 14 g · 4 AND · GD 5 to 7 · AD 2 · files releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/sbox_lblock_s*.slp",
+        "TWINE: 20 g · 5 AND · GD 7 · AD 3; 21 g · 5 AND · GD 6 · AD 3; 21 g · 6 AND · GD 6 · AD 2; 22 g · 6 AND · GD 5 · AD 2 · files releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/sbox_twine_*.slp",
+        "adders: 8-bit 34 g · 7 AND · AD 7 and 50 g · 24 AND · GD 8 · AD 3; 32-bit 154 g · 31 AND · AD 31 and 326 g · 184 AND · GD 14 · AD 5 · files releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/circuits/add*.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Class-level results on 4-bit S-boxes: K. Stoffelen, FSE 2016; B. Bilgin, L. De Meyer, S. Duval, I. Levi, F.-X. Standaert, ToSC 2020(1):144–184; D. Goudarzi and M. Rivain, ePrint 2016/557. Pohle, Abidin and Preneel (IEEE TIFS 2024) give a 6-AND TWINE S-box. Parallel-prefix adders: Sklansky 1960, Kogge–Stone 1973, Ladner–Fischer 1980; depth-optimized MPC adders in ShallowCC (ESORICS 2016) and SynCirc. As quoted by the release, not read by us except Pohle et al.",
+          "source": "https://doi.org/10.46586/TOSC.V2020.I1.144-184",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "the S-box AND counts and AND-depths are the known minima for these classes, and the adders are standard ripple-carry and log-depth prefix constructions, so they are not counted as records",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time on the 50 gate lists in releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits at commit 60befeb (= tag v1.18.0): all 57 files listed in releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/SHA256SUMS matched their SHA-256; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), distinct gate inputs, topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 50. Function: all 20 S-box circuits checked on all 16 inputs against the S-box tables (MSB-first; NOEKEON Gamma with a0 as the most significant bit), both 8-bit adders on all 65,536 input pairs and both 32-bit adders on 131 random and edge-case pairs, 0 mismatches. Zenodo DOI 10.5281/zenodo.25179233 checked (VerifyHash, 2026-12-14, version 1.18.0, same title, linked to the boolean-circuits v1.18.0 GitHub release). The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25179233"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-14",
+      "kind": "published",
+      "text": "LEA-128, HIGHT, RECTANGLE, TWINE, LBlock, NOEKEON and Piccolo circuits over {AND, XOR, XNOR} with no NOT gates. TWINE-80 in 1,785 AND at AND-depth 73 and TWINE-128 in 1,955 AND, against 2,148 and 2,358 AND (AND-depth 180) in the public netlists of Pohle, Abidin and Preneel (IEEE TIFS 2024). First published: LEA-128 in 2,232 AND (round keys as inputs) or at AND-depth 120, HIGHT in 924 AND or at AND-depth 99, RECTANGLE-80/128 in 2,000 and 2,400 AND at AND-depth 50, LBlock in 1,272 AND at AND-depth 64, and NOEKEON in 2,048 AND at AND-depth 32 (direct key). Piccolo-80/128 at 1,600 and 1,984 AND tie the counts of Pohle et al., so that record stays theirs. All cipher circuits checked on published test vectors. Not claimed optimal.",
+      "link": "/research/#iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo"
+    },
     {
       "date": "2026-12-14",
       "kind": "published",
