@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**150 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-14 06:41 UTC`).
+**151 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-14 06:50 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -69,6 +69,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `225` | `2026-12-14 06:47:29 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.19.0) | [`10.5281/zenodo.25179778`](https://doi.org/10.5281/zenodo.25179778) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/225-pqc-r3-sdith-mayo-uov-masked-circuits/SHA256SUMS.ots) | SDitH F_251 inv 60A (-94.2% vs Fermat) & 91A@AD3, inv_nz 61A; UOV GF(256) inv 28A@AD4 (-12.5% vs Boyar-Peralta) & inv_nz 29A@AD4 (-25.6% vs BP+CO… |
 | `205` | `2026-12-14 02:40:31 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.14.0) | [`10.5281/zenodo.25174112`](https://doi.org/10.5281/zenodo.25174112) | [`#980070`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/205-pqc-mlkem-mldsa-masked-gadget-circuits/SHA256SUMS.ots) | ML-KEM Compress_1 10 AND (-85.3%) & AD=4 (exact opt), Compress_4 23 AND (-72.3%), Compress_5 34 AND (-58.0%); ML-DSA Power2Round 21 AND & AD=5 (e… |
 | `201` | `2026-12-14 02:08:35 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.12.0) | [`10.5281/zenodo.25173439`](https://doi.org/10.5281/zenodo.25173439) | [`#980070`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/201-pqc-mlkem-mldsa-masked-modadd-circuits/SHA256SUMS.ots) | ML-KEM AddMod3329: 27 AND (vs 34 TCHES 2022) / AD=6 (vs 23); ML-DSA AddMod8380417: 55 AND (vs 67 TCHES 2023) / AD=7 (vs 45); 0 NOT, 0 XNOR, 0 dea… |
 | `164` | `2026-12-13 11:38:42 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.0.0) | [`10.5281/zenodo.25152629`](https://doi.org/10.5281/zenodo.25152629) | [`#979971`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/164-pqc-falcon-q12289-masked-circuits/SHA256SUMS.ots), [`#979973`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/164-pqc-falcon-q12289-masked-circuits/SHA256SUMS.ots) | 22 pure-{AND,XOR} circuits (0 XNOR, 0 NOT): modmul 418 AND / AD=16, modadd 29 AND / AD=5, modsub 27 AND / AD=5, modred28 56 AND / AD=10, NTT CT 4… |

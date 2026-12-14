@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**20 verified release(s) published.**
+**21 verified release(s) published.**
 
+- **[`225` — Pure-{AND, XOR} Masked Boolean Circuits for NIST PQC Round-3 Finalists SDitH, UOV, and MAYO](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.19.0)** · `2026-12-14T06:47:29Z` — DOI [`10.5281/zenodo.25179778`](https://doi.org/10.5281/zenodo.25179778) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/225-pqc-r3-sdith-mayo-uov-masked-circuits/SHA256SUMS.ots)
+  - SDitH F_251 inv 60A (-94.2% vs Fermat) & 91A@AD3, inv_nz 61A; UOV GF(256) inv 28A@AD4 (-12.5% vs Boyar-Peralta) & inv_nz 29A@AD4 (-25.6% vs BP+COSIC); MAYO GF(16) inv 5A@AD3 & 6A@AD2, polar forms -25% to -37.5%
+  - Prior best beaten: For the headline GF(2^8) inversion: Boyar–Peralta (SEA 2010, ePrint 2009/191), 32 AND gates, still described as the best-known multiplicative-complexity upper bound for the AES S-box/inversion (CHES 2… ([ePrint 2009/191](https://eprint.iacr.org/2009/191), [ePrint 2011/332](https://eprint.iacr.org/2011/332), [ePrint 2016/557](https://eprint.iacr.org/2016/557.pdf))
 - **[`224` — Zero-NOT Low-AND & Low-Depth Boolean Circuits for ISO/IEC 29192-2 (LEA-128, HIGHT) and Lightweight 4-Bit S-Box Ciphers (RECTANGLE, TWINE, LBlock, NOEKEON, Piccolo)](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.18.0)** · `2026-12-14T06:28:59Z` — DOI [`10.5281/zenodo.25179233`](https://doi.org/10.5281/zenodo.25179233) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/224-iso-lwc-lea-hight-rectangle-twine-lblock-noekeon-piccolo-circuits/SHA256SUMS.ots)
   - 50/50 verified zero-NOT circuits: LEA-128 AD=120 (RK) / 125 (full), HIGHT AD=99 (RK & full), NOEKEON AD=32 (direct) / 64 (indirect), RECTANGLE AD=50, LBlock AD=64, TWINE 1785-2346 AND @ AD=72-73, Piccolo AD=88/109
   - Prior best beaten: No published classical {AND,XOR,XNOR} gate-level netlist with exact AND-count, AND-depth and gate-depth was found for full LEA-128, HIGHT, RECTANGLE, TWINE, LBlock, NOEKEON or Piccolo. The closest rel… ([ePrint 2024/1221](https://eprint.iacr.org/2024/1221), [ePrint 2020/640](https://eprint.iacr.org/2020/640), [core.ac.uk](https://core.ac.uk/works/154732041))
