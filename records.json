@@ -1337,6 +1337,15 @@
       "page": null
     },
     {
+      "id": "nist-lwc-elephant-gimli-saturnin-clyde-knot",
+      "title": "Elephant (Spongent-π, Keccak-f[200]), Gimli, Subterranean 2.0, Saturnin, Clyde-128 and KNOT-256 circuits without NOT gates",
+      "kind": "circuit",
+      "intro": "16 circuits over {AND, XOR, XNOR} (no NOT, no dead gates, round constants folded into XOR/XNOR polarities) for NIST lightweight-cryptography primitives: the Elephant permutations Spongent-π[160], Spongent-π[176] and Keccak-f[200], Gimli-384, one Subterranean 2.0 round, Saturnin-256 encryption (R = 10, D = 1, fewest AND or lowest AND-depth), Clyde-128 encryption and decryption (fewest gates or lowest AND-depth) and KNOT-256 (52 rounds), plus five 4-bit S-box circuits. Compared against Mandal's published CBMC-GC Bristol circuits (UNB): Spongent uses 46.7% fewer AND gates, Saturnin 16.7% fewer AND gates or a 3× lower AND-depth, Subterranean one AND level instead of two, Clyde-128 decryption AND-depth 24 instead of 37; Keccak-f[200], Gimli, Clyde-128 encryption and KNOT keep his AND counts with lower gate depth. Mandal's Saturnin circuit outputs only half of the ciphertext (checked). Every full circuit checked against an independent implementation on random inputs. Bit order LSB-first per byte or little-endian word. Gates · AND gates · gate depth · AND-depth.",
+      "release": "boolean-circuits",
+      "doi": "10.5281/zenodo.25181786",
+      "page": null
+    },
+    {
       "id": "sbox",
       "title": "S-box circuits",
       "kind": "circuit",
@@ -41986,10 +41995,389 @@
         "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 39 gate lists in releases/225-pqc-r3-sdith-mayo-uov-masked-circuits at commit 4b69c7e (= tag v1.19.0): all files in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, the pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and f(0) = 0 recomputed and matched to circuits/index.json and the file-name tags for all 39. Function, against reference arithmetic written from scratch (LSB-first, I/O order from each file header): F_251 add, sub and mul on all 63,001 pairs in [0, 250]^2; sq, inv and inv_nz on all 251 inputs (0 → 0, inputs 251..255 are don't-cares); dot4 on 8,195 vectors (random plus all-250); RSD comparators, GF(256)/0x11b inv, inv_nz and zero test on all 256 inputs; GF(16)/0x13 inv on all 16, pivot_scale4 on all 1,048,576 inputs, pairs4 and k = 2 polar form on all 65,536; GF(256) quad4 on 16,384 and every other circuit on 4,096 random vectors; 0 mismatches. Zenodo DOI 10.5281/zenodo.25179778 checked (VerifyHash, 2026-12-14, version 1.19.0, same title, linked to the boolean-circuits v1.19.0 GitHub release). The bundled verifier was not run"
       },
       "doi": "10.5281/zenodo.25179778"
+    },
+    {
+      "id": "spongent160-perm",
+      "kind": "circuit",
+      "family": "nist-lwc-elephant-gimli-saturnin-clyde-knot",
+      "release": "boolean-circuits",
+      "subdir": "releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits",
+      "commit": "b7be85fc3683d4e55e8749e5611ef9d6664c2240",
+      "target": "Spongent-π[160] permutation, 80 rounds (Elephant Dumbo) (160 in → 160)",
+      "ours": "48,010 gates · 12,800 AND",
+      "points": [
+        "48,010 g · 12,800 AND · GD 363 · AD 160 · file releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits/circuits/spongent160_perm.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Mandal (UNB, Boolean circuits for NIST LWC AE cores, CBMC-GC) spongent160_perm_circ.txt: 67,261 g (24,000 AND + 28,800 XOR + 14,461 INV) · GD 514 · AD 160; matches the reference Spongent-π[160] on 256/256 states",
+          "source": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/spongent160_perm_circ.txt",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "beats Mandal's circuit on AND gates, total gates and gate depth at the same AND-depth: the 4-bit S-box in 4 AND at AND-depth 2 (Mandal: 7.5 AND per S-box). Gate totals count Mandal's INV gates, as in our other Bristol comparisons",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits at commit b7be85f (= tag v1.21.0): all 23 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 16. Function: the 11 full-primitive circuits evaluated on 4,096 vectors each (all-zero, all-one and random inputs) against the third-party rweather/lightweight-crypto implementations (commit fa4ec9a, compiled as a reference: Spongent-π[160] and π[176], Keccak-p[200] 18 rounds, Gimli-24, one Subterranean round, Saturnin-256 encryption with R = 10, D = 1, Clyde-128 encryption and decryption, KNOT-256 with 52 rounds and 6-bit constants): 4,096/4,096 matched for all 11; the five 4-bit S-box circuits checked on all 16 inputs (16/16) against the Spongent and KNOT tables, Saturnin's bitsliced S-box and the Clyde-128 inverse S-box from the same reference code. Mandal's 9 UNB circuits downloaded, recounted (INV counted as gates and as one depth level) and run through the same evaluator on 256 vectors: Spongent-160/176, Keccak-200, Gimli, Clyde-128 encryption and decryption and KNOT-256 match the reference (256/256); subterranean_perm_circ.txt matches on the 257 state bits with 7 zero padding bits; saturnin_perm_circ.txt matches 0/256: its odd output bytes are always 0 and its even bytes hold ciphertext bytes 0..15 (128/128 checked), as the release reports. Zenodo DOI 10.5281/zenodo.25181786 checked (VerifyHash, 2026-12-14, version 1.21.0, same title, linked to the boolean-circuits v1.21.0 GitHub release). usnistgov/Circuits at commit 12030e3 and the Bristol Fashion MPC-Circuits page checked: no Spongent, Keccak-f[200], Gimli, Subterranean, Saturnin, Clyde or KNOT circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25181786",
+      "headline": {
+        "metric": "AND gates",
+        "before": 24000,
+        "after": 12800,
+        "by": "Mandal (UNB) spongent160_perm_circ.txt",
+        "note": "also 67,261 → 48,010 gates and gate depth 514 → 363 at the same AND-depth 160, no NOT gates (14,461 INV → 0)",
+        "src": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/spongent160_perm_circ.txt"
+      }
+    },
+    {
+      "id": "spongent176-perm",
+      "kind": "circuit",
+      "family": "nist-lwc-elephant-gimli-saturnin-clyde-knot",
+      "release": "boolean-circuits",
+      "subdir": "releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits",
+      "commit": "b7be85fc3683d4e55e8749e5611ef9d6664c2240",
+      "target": "Spongent-π[176] permutation, 90 rounds (Elephant Jumbo) (176 in → 176)",
+      "ours": "59,406 gates · 15,840 AND",
+      "points": [
+        "59,406 g · 15,840 AND · GD 421 · AD 180 · file releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits/circuits/spongent176_perm.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Mandal (UNB, Boolean circuits for NIST LWC AE cores, CBMC-GC) spongent176_perm_circ.txt: 82,658 g (29,700 AND + 35,640 XOR + 17,318 INV) · GD 555 · AD 180; matches the reference Spongent-π[176] on 256/256 states",
+          "source": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/spongent176_perm_circ.txt",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "beats Mandal's circuit on AND gates, total gates and gate depth at the same AND-depth. Gate totals count Mandal's INV gates, as in our other Bristol comparisons",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits at commit b7be85f (= tag v1.21.0): all 23 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 16. Function: the 11 full-primitive circuits evaluated on 4,096 vectors each (all-zero, all-one and random inputs) against the third-party rweather/lightweight-crypto implementations (commit fa4ec9a, compiled as a reference: Spongent-π[160] and π[176], Keccak-p[200] 18 rounds, Gimli-24, one Subterranean round, Saturnin-256 encryption with R = 10, D = 1, Clyde-128 encryption and decryption, KNOT-256 with 52 rounds and 6-bit constants): 4,096/4,096 matched for all 11; the five 4-bit S-box circuits checked on all 16 inputs (16/16) against the Spongent and KNOT tables, Saturnin's bitsliced S-box and the Clyde-128 inverse S-box from the same reference code. Mandal's 9 UNB circuits downloaded, recounted (INV counted as gates and as one depth level) and run through the same evaluator on 256 vectors: Spongent-160/176, Keccak-200, Gimli, Clyde-128 encryption and decryption and KNOT-256 match the reference (256/256); subterranean_perm_circ.txt matches on the 257 state bits with 7 zero padding bits; saturnin_perm_circ.txt matches 0/256: its odd output bytes are always 0 and its even bytes hold ciphertext bytes 0..15 (128/128 checked), as the release reports. Zenodo DOI 10.5281/zenodo.25181786 checked (VerifyHash, 2026-12-14, version 1.21.0, same title, linked to the boolean-circuits v1.21.0 GitHub release). usnistgov/Circuits at commit 12030e3 and the Bristol Fashion MPC-Circuits page checked: no Spongent, Keccak-f[200], Gimli, Subterranean, Saturnin, Clyde or KNOT circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25181786",
+      "headline": {
+        "metric": "AND gates",
+        "before": 29700,
+        "after": 15840,
+        "by": "Mandal (UNB) spongent176_perm_circ.txt",
+        "note": "also 82,658 → 59,406 gates and gate depth 555 → 421 at the same AND-depth 180, no NOT gates (17,318 INV → 0)",
+        "src": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/spongent176_perm_circ.txt"
+      }
+    },
+    {
+      "id": "keccak-f200-perm",
+      "kind": "circuit",
+      "family": "nist-lwc-elephant-gimli-saturnin-clyde-knot",
+      "release": "boolean-circuits",
+      "subdir": "releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits",
+      "commit": "b7be85fc3683d4e55e8749e5611ef9d6664c2240",
+      "target": "Keccak-f[200] permutation, 18 rounds (Elephant Delirium) (200 in → 200)",
+      "ours": "18,000 gates · 3,600 AND",
+      "points": [
+        "18,000 g · 3,600 AND · GD 126 · AD 18 · file releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits/circuits/keccak200_perm.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Mandal (UNB, Boolean circuits for NIST LWC AE cores, CBMC-GC) keccak200_perm_circ.txt: 19,985 g (3,600 AND + 10,800 XOR + 5,585 INV) · GD 201 · AD 18; matches the reference Keccak-f[200] on 256/256 states",
+          "source": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/keccak200_perm_circ.txt",
+          "recounted": true,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "No Keccak-f[200] circuit in the Bristol Fashion MPC circuits (Keccak-f[1600] only) or usnistgov/Circuits. Context only.",
+          "source": "https://nigelsmart.github.io/MPC-Circuits/",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "same 3,600 AND and AND-depth 18 as Mandal's circuit, with fewer gates and lower gate depth. Gate totals count Mandal's INV gates, as in our other Bristol comparisons; without them his circuit has 14,400 AND/XOR gates, fewer than ours, so the lead is on gate depth (201 → 126) and NOT-free gates",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits at commit b7be85f (= tag v1.21.0): all 23 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 16. Function: the 11 full-primitive circuits evaluated on 4,096 vectors each (all-zero, all-one and random inputs) against the third-party rweather/lightweight-crypto implementations (commit fa4ec9a, compiled as a reference: Spongent-π[160] and π[176], Keccak-p[200] 18 rounds, Gimli-24, one Subterranean round, Saturnin-256 encryption with R = 10, D = 1, Clyde-128 encryption and decryption, KNOT-256 with 52 rounds and 6-bit constants): 4,096/4,096 matched for all 11; the five 4-bit S-box circuits checked on all 16 inputs (16/16) against the Spongent and KNOT tables, Saturnin's bitsliced S-box and the Clyde-128 inverse S-box from the same reference code. Mandal's 9 UNB circuits downloaded, recounted (INV counted as gates and as one depth level) and run through the same evaluator on 256 vectors: Spongent-160/176, Keccak-200, Gimli, Clyde-128 encryption and decryption and KNOT-256 match the reference (256/256); subterranean_perm_circ.txt matches on the 257 state bits with 7 zero padding bits; saturnin_perm_circ.txt matches 0/256: its odd output bytes are always 0 and its even bytes hold ciphertext bytes 0..15 (128/128 checked), as the release reports. Zenodo DOI 10.5281/zenodo.25181786 checked (VerifyHash, 2026-12-14, version 1.21.0, same title, linked to the boolean-circuits v1.21.0 GitHub release). usnistgov/Circuits at commit 12030e3 and the Bristol Fashion MPC-Circuits page checked: no Spongent, Keccak-f[200], Gimli, Subterranean, Saturnin, Clyde or KNOT circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25181786",
+      "headline": {
+        "metric": "depth",
+        "before": 201,
+        "after": 126,
+        "by": "Mandal (UNB) keccak200_perm_circ.txt",
+        "note": "gate depth, at 18,000 gates (19,985 with INV) and the same 3,600 AND and AND-depth 18, no NOT gates (5,585 INV → 0)",
+        "src": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/keccak200_perm_circ.txt"
+      }
+    },
+    {
+      "id": "gimli384-perm",
+      "kind": "circuit",
+      "family": "nist-lwc-elephant-gimli-saturnin-clyde-knot",
+      "release": "boolean-circuits",
+      "subdir": "releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits",
+      "commit": "b7be85fc3683d4e55e8749e5611ef9d6664c2240",
+      "target": "Gimli-384 permutation, 24 rounds (384 in → 384)",
+      "ours": "29,376 gates · 8,640 AND",
+      "points": [
+        "29,376 g · 8,640 AND · GD 60 · AD 24 · file releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits/circuits/gimli384_perm.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Mandal (UNB, Boolean circuits for NIST LWC AE cores, CBMC-GC) gimli_perm_circ.txt: 35,427 g (8,640 AND + 17,760 XOR + 9,027 INV) · GD 99 · AD 24; matches the reference Gimli-24 on 256/256 states",
+          "source": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/gimli_perm_circ.txt",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "same 8,640 AND and AND-depth 24 as Mandal's circuit, with lower gate depth (99 → 60). Gate totals count Mandal's INV gates, as in our other Bristol comparisons; without them his circuit has 26,400 AND/XOR gates, fewer than ours, so the lead is on gate depth and NOT-free gates",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits at commit b7be85f (= tag v1.21.0): all 23 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 16. Function: the 11 full-primitive circuits evaluated on 4,096 vectors each (all-zero, all-one and random inputs) against the third-party rweather/lightweight-crypto implementations (commit fa4ec9a, compiled as a reference: Spongent-π[160] and π[176], Keccak-p[200] 18 rounds, Gimli-24, one Subterranean round, Saturnin-256 encryption with R = 10, D = 1, Clyde-128 encryption and decryption, KNOT-256 with 52 rounds and 6-bit constants): 4,096/4,096 matched for all 11; the five 4-bit S-box circuits checked on all 16 inputs (16/16) against the Spongent and KNOT tables, Saturnin's bitsliced S-box and the Clyde-128 inverse S-box from the same reference code. Mandal's 9 UNB circuits downloaded, recounted (INV counted as gates and as one depth level) and run through the same evaluator on 256 vectors: Spongent-160/176, Keccak-200, Gimli, Clyde-128 encryption and decryption and KNOT-256 match the reference (256/256); subterranean_perm_circ.txt matches on the 257 state bits with 7 zero padding bits; saturnin_perm_circ.txt matches 0/256: its odd output bytes are always 0 and its even bytes hold ciphertext bytes 0..15 (128/128 checked), as the release reports. Zenodo DOI 10.5281/zenodo.25181786 checked (VerifyHash, 2026-12-14, version 1.21.0, same title, linked to the boolean-circuits v1.21.0 GitHub release). usnistgov/Circuits at commit 12030e3 and the Bristol Fashion MPC-Circuits page checked: no Spongent, Keccak-f[200], Gimli, Subterranean, Saturnin, Clyde or KNOT circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25181786",
+      "headline": {
+        "metric": "depth",
+        "before": 99,
+        "after": 60,
+        "by": "Mandal (UNB) gimli_perm_circ.txt",
+        "note": "gate depth, at 29,376 gates (35,427 with INV) and the same 8,640 AND and AND-depth 24, no NOT gates (9,027 INV → 0)",
+        "src": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/gimli_perm_circ.txt"
+      }
+    },
+    {
+      "id": "subterranean2-round",
+      "kind": "circuit",
+      "family": "nist-lwc-elephant-gimli-saturnin-clyde-knot",
+      "release": "boolean-circuits",
+      "subdir": "releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits",
+      "commit": "b7be85fc3683d4e55e8749e5611ef9d6664c2240",
+      "target": "Subterranean 2.0 round function R = π ∘ θ ∘ ι ∘ χ on the 257-bit state (257 in → 257)",
+      "ours": "1,285 gates · 257 AND",
+      "points": [
+        "1,285 g · 257 AND · GD 4 · AD 1 · file releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits/circuits/subterranean2_round.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Mandal (UNB, Boolean circuits for NIST LWC AE cores, CBMC-GC) subterranean_perm_circ.txt: 1,327 g (265 AND + 772 XOR + 290 INV) · GD 9 · AD 2 on a 264-bit padded state; matches the reference round on the 257 state bits with the 7 padding bits zero (256/256)",
+          "source": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/subterranean_perm_circ.txt",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "beats Mandal's circuit on AND gates, gates, gate depth and AND-depth; his circuit pads the state to 33 bytes, which adds 8 AND gates and one AND level",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits at commit b7be85f (= tag v1.21.0): all 23 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 16. Function: the 11 full-primitive circuits evaluated on 4,096 vectors each (all-zero, all-one and random inputs) against the third-party rweather/lightweight-crypto implementations (commit fa4ec9a, compiled as a reference: Spongent-π[160] and π[176], Keccak-p[200] 18 rounds, Gimli-24, one Subterranean round, Saturnin-256 encryption with R = 10, D = 1, Clyde-128 encryption and decryption, KNOT-256 with 52 rounds and 6-bit constants): 4,096/4,096 matched for all 11; the five 4-bit S-box circuits checked on all 16 inputs (16/16) against the Spongent and KNOT tables, Saturnin's bitsliced S-box and the Clyde-128 inverse S-box from the same reference code. Mandal's 9 UNB circuits downloaded, recounted (INV counted as gates and as one depth level) and run through the same evaluator on 256 vectors: Spongent-160/176, Keccak-200, Gimli, Clyde-128 encryption and decryption and KNOT-256 match the reference (256/256); subterranean_perm_circ.txt matches on the 257 state bits with 7 zero padding bits; saturnin_perm_circ.txt matches 0/256: its odd output bytes are always 0 and its even bytes hold ciphertext bytes 0..15 (128/128 checked), as the release reports. Zenodo DOI 10.5281/zenodo.25181786 checked (VerifyHash, 2026-12-14, version 1.21.0, same title, linked to the boolean-circuits v1.21.0 GitHub release). usnistgov/Circuits at commit 12030e3 and the Bristol Fashion MPC-Circuits page checked: no Spongent, Keccak-f[200], Gimli, Subterranean, Saturnin, Clyde or KNOT circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25181786",
+      "headline": {
+        "metric": "AND gates",
+        "before": 265,
+        "after": 257,
+        "by": "Mandal (UNB) subterranean_perm_circ.txt",
+        "note": "at AND-depth 1 (2 → 1) and gate depth 4 (9 → 4), 1,327 → 1,285 gates, no NOT gates (290 INV → 0)",
+        "src": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/subterranean_perm_circ.txt"
+      }
+    },
+    {
+      "id": "saturnin256-enc",
+      "kind": "circuit",
+      "family": "nist-lwc-elephant-gimli-saturnin-clyde-knot",
+      "release": "boolean-circuits",
+      "subdir": "releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits",
+      "commit": "b7be85fc3683d4e55e8749e5611ef9d6664c2240",
+      "target": "Saturnin-256 block-cipher encryption, R = 10 super-rounds, domain D = 1 (plaintext 256 ‖ key 256 in → 256)",
+      "ours": "40,576 gates · 6,400 AND",
+      "points": [
+        "40,576 g · 6,400 AND · GD 231 · AD 60 · file releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits/circuits/saturnin256_enc_min_and.slp",
+        "40,576 g · 7,680 AND · GD 211 · AD 40 · file releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits/circuits/saturnin256_enc_min_ad.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Mandal (UNB, Boolean circuits for NIST LWC AE cores, CBMC-GC) saturnin_perm_circ.txt: 45,772 g (7,680 AND + 22,465 XOR + 15,627 INV) · GD 491 · AD 120; does not match the reference (0/256): its odd output bytes are constant 0 and its even bytes hold ciphertext bytes 0..15, so it outputs only half of the ciphertext",
+          "source": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/saturnin_perm_circ.txt",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "beats Mandal's circuit on AND gates (5-AND S-box at AND-depth 3), gates, gate depth and AND-depth; the 6-AND, AND-depth-2 S-box gives AND-depth 40 (3× lower). Mandal's circuit returns only half of the ciphertext (checked), so it is a baseline for cost, not a correct full Saturnin-256 circuit; ours output all 256 bits. Gate totals count Mandal's INV gates, as in our other Bristol comparisons",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits at commit b7be85f (= tag v1.21.0): all 23 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 16. Function: the 11 full-primitive circuits evaluated on 4,096 vectors each (all-zero, all-one and random inputs) against the third-party rweather/lightweight-crypto implementations (commit fa4ec9a, compiled as a reference: Spongent-π[160] and π[176], Keccak-p[200] 18 rounds, Gimli-24, one Subterranean round, Saturnin-256 encryption with R = 10, D = 1, Clyde-128 encryption and decryption, KNOT-256 with 52 rounds and 6-bit constants): 4,096/4,096 matched for all 11; the five 4-bit S-box circuits checked on all 16 inputs (16/16) against the Spongent and KNOT tables, Saturnin's bitsliced S-box and the Clyde-128 inverse S-box from the same reference code. Mandal's 9 UNB circuits downloaded, recounted (INV counted as gates and as one depth level) and run through the same evaluator on 256 vectors: Spongent-160/176, Keccak-200, Gimli, Clyde-128 encryption and decryption and KNOT-256 match the reference (256/256); subterranean_perm_circ.txt matches on the 257 state bits with 7 zero padding bits; saturnin_perm_circ.txt matches 0/256: its odd output bytes are always 0 and its even bytes hold ciphertext bytes 0..15 (128/128 checked), as the release reports. Zenodo DOI 10.5281/zenodo.25181786 checked (VerifyHash, 2026-12-14, version 1.21.0, same title, linked to the boolean-circuits v1.21.0 GitHub release). usnistgov/Circuits at commit 12030e3 and the Bristol Fashion MPC-Circuits page checked: no Spongent, Keccak-f[200], Gimli, Subterranean, Saturnin, Clyde or KNOT circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25181786",
+      "headline": {
+        "metric": "AND gates",
+        "before": 7680,
+        "after": 6400,
+        "by": "Mandal (UNB) saturnin_perm_circ.txt",
+        "note": "at AND-depth 60 (120 → 60) and gate depth 231 (491 → 231), 45,772 → 40,576 gates, no NOT gates; or AND-depth 40 at gate depth 211 with 7,680 AND",
+        "src": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/saturnin_perm_circ.txt"
+      }
+    },
+    {
+      "id": "clyde128-enc",
+      "kind": "circuit",
+      "family": "nist-lwc-elephant-gimli-saturnin-clyde-knot",
+      "release": "boolean-circuits",
+      "subdir": "releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits",
+      "commit": "b7be85fc3683d4e55e8749e5611ef9d6664c2240",
+      "target": "Clyde-128 tweakable block-cipher encryption (Spook), 6 steps (block 128 ‖ key 128 ‖ tweak 128 in → 128)",
+      "ours": "13,568 gates · 1,536 AND",
+      "points": [
+        "13,568 g · 1,536 AND · GD 128 · AD 24 · file releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits/circuits/clyde128_enc.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Mandal (UNB, Boolean circuits for NIST LWC AE cores, CBMC-GC) clydetbc128_enc_circ.txt: 13,655 g (1,536 AND + 12,096 XOR + 23 INV) · GD 132 · AD 24; matches the reference Clyde-128 encryption on 256/256 inputs",
+          "source": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/clydetbc128_enc_circ.txt",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "same 1,536 AND and AND-depth 24 as Mandal's circuit, with fewer gates (13,655 → 13,568; also fewer than his 13,632 AND/XOR gates without INV) and lower gate depth",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits at commit b7be85f (= tag v1.21.0): all 23 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 16. Function: the 11 full-primitive circuits evaluated on 4,096 vectors each (all-zero, all-one and random inputs) against the third-party rweather/lightweight-crypto implementations (commit fa4ec9a, compiled as a reference: Spongent-π[160] and π[176], Keccak-p[200] 18 rounds, Gimli-24, one Subterranean round, Saturnin-256 encryption with R = 10, D = 1, Clyde-128 encryption and decryption, KNOT-256 with 52 rounds and 6-bit constants): 4,096/4,096 matched for all 11; the five 4-bit S-box circuits checked on all 16 inputs (16/16) against the Spongent and KNOT tables, Saturnin's bitsliced S-box and the Clyde-128 inverse S-box from the same reference code. Mandal's 9 UNB circuits downloaded, recounted (INV counted as gates and as one depth level) and run through the same evaluator on 256 vectors: Spongent-160/176, Keccak-200, Gimli, Clyde-128 encryption and decryption and KNOT-256 match the reference (256/256); subterranean_perm_circ.txt matches on the 257 state bits with 7 zero padding bits; saturnin_perm_circ.txt matches 0/256: its odd output bytes are always 0 and its even bytes hold ciphertext bytes 0..15 (128/128 checked), as the release reports. Zenodo DOI 10.5281/zenodo.25181786 checked (VerifyHash, 2026-12-14, version 1.21.0, same title, linked to the boolean-circuits v1.21.0 GitHub release). usnistgov/Circuits at commit 12030e3 and the Bristol Fashion MPC-Circuits page checked: no Spongent, Keccak-f[200], Gimli, Subterranean, Saturnin, Clyde or KNOT circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25181786",
+      "headline": {
+        "metric": "gates",
+        "before": 13655,
+        "after": 13568,
+        "by": "Mandal (UNB) clydetbc128_enc_circ.txt",
+        "note": "at gate depth 128 (132 → 128), the same 1,536 AND and AND-depth 24, no NOT gates (23 INV → 0)",
+        "src": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/clydetbc128_enc_circ.txt"
+      }
+    },
+    {
+      "id": "clyde128-dec",
+      "kind": "circuit",
+      "family": "nist-lwc-elephant-gimli-saturnin-clyde-knot",
+      "release": "boolean-circuits",
+      "subdir": "releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits",
+      "commit": "b7be85fc3683d4e55e8749e5611ef9d6664c2240",
+      "target": "Clyde-128 tweakable block-cipher decryption (Spook), 6 steps (block 128 ‖ key 128 ‖ tweak 128 in → 128)",
+      "ours": "13,568 gates · 1,536 AND",
+      "points": [
+        "13,568 g · 1,536 AND · GD 154 · AD 37 · file releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits/circuits/clyde128_dec_min_gates.slp",
+        "14,720 g · 1,536 AND · GD 141 · AD 24 · file releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits/circuits/clyde128_dec_min_ad.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Mandal (UNB, Boolean circuits for NIST LWC AE cores, CBMC-GC) clydetbc128_dec_circ.txt: 13,655 g (1,536 AND + 12,096 XOR + 23 INV) · GD 161 · AD 37; matches the reference Clyde-128 decryption on 256/256 inputs",
+          "source": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/clydetbc128_dec_circ.txt",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "the 13,568-gate circuit beats Mandal's on gates and gate depth at the same AND count and AND-depth; the 14,720-gate circuit uses a 4-AND inverse S-box at AND-depth 2 (the reference inverse S-box has AND-depth 4) for AND-depth 24, at more gates than Mandal's",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits at commit b7be85f (= tag v1.21.0): all 23 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 16. Function: the 11 full-primitive circuits evaluated on 4,096 vectors each (all-zero, all-one and random inputs) against the third-party rweather/lightweight-crypto implementations (commit fa4ec9a, compiled as a reference: Spongent-π[160] and π[176], Keccak-p[200] 18 rounds, Gimli-24, one Subterranean round, Saturnin-256 encryption with R = 10, D = 1, Clyde-128 encryption and decryption, KNOT-256 with 52 rounds and 6-bit constants): 4,096/4,096 matched for all 11; the five 4-bit S-box circuits checked on all 16 inputs (16/16) against the Spongent and KNOT tables, Saturnin's bitsliced S-box and the Clyde-128 inverse S-box from the same reference code. Mandal's 9 UNB circuits downloaded, recounted (INV counted as gates and as one depth level) and run through the same evaluator on 256 vectors: Spongent-160/176, Keccak-200, Gimli, Clyde-128 encryption and decryption and KNOT-256 match the reference (256/256); subterranean_perm_circ.txt matches on the 257 state bits with 7 zero padding bits; saturnin_perm_circ.txt matches 0/256: its odd output bytes are always 0 and its even bytes hold ciphertext bytes 0..15 (128/128 checked), as the release reports. Zenodo DOI 10.5281/zenodo.25181786 checked (VerifyHash, 2026-12-14, version 1.21.0, same title, linked to the boolean-circuits v1.21.0 GitHub release). usnistgov/Circuits at commit 12030e3 and the Bristol Fashion MPC-Circuits page checked: no Spongent, Keccak-f[200], Gimli, Subterranean, Saturnin, Clyde or KNOT circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25181786",
+      "headline": {
+        "metric": "AND-depth",
+        "before": 37,
+        "after": 24,
+        "by": "Mandal (UNB) clydetbc128_dec_circ.txt",
+        "note": "at 14,720 gates and gate depth 141 (161 → 141), same 1,536 AND; or 13,568 gates (13,655 → 13,568) at gate depth 154 and AND-depth 37, no NOT gates",
+        "src": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/clydetbc128_dec_circ.txt"
+      }
+    },
+    {
+      "id": "knot256-perm",
+      "kind": "circuit",
+      "family": "nist-lwc-elephant-gimli-saturnin-clyde-knot",
+      "release": "boolean-circuits",
+      "subdir": "releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits",
+      "commit": "b7be85fc3683d4e55e8749e5611ef9d6664c2240",
+      "target": "KNOT-256 permutation, 52 rounds (6-bit round constants) (256 in → 256)",
+      "ours": "46,593 gates · 13,312 AND",
+      "points": [
+        "46,593 g · 13,312 AND · GD 261 · AD 104 · file releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits/circuits/knot256_perm.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Mandal (UNB, Boolean circuits for NIST LWC AE cores, CBMC-GC) knot256_perm_circ.txt: 49,770 g (13,312 AND + 23,296 XOR + 13,162 INV) · GD 312 · AD 104; matches the reference KNOT-256 (52 rounds) on 256/256 states",
+          "source": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/knot256_perm_circ.txt",
+          "recounted": true,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "same 13,312 AND and AND-depth 104 as Mandal's circuit, with lower gate depth (312 → 261). Gate totals count Mandal's INV gates, as in our other Bristol comparisons; without them his circuit has 36,608 AND/XOR gates, fewer than ours, so the lead is on gate depth and NOT-free gates",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits at commit b7be85f (= tag v1.21.0): all 23 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 16. Function: the 11 full-primitive circuits evaluated on 4,096 vectors each (all-zero, all-one and random inputs) against the third-party rweather/lightweight-crypto implementations (commit fa4ec9a, compiled as a reference: Spongent-π[160] and π[176], Keccak-p[200] 18 rounds, Gimli-24, one Subterranean round, Saturnin-256 encryption with R = 10, D = 1, Clyde-128 encryption and decryption, KNOT-256 with 52 rounds and 6-bit constants): 4,096/4,096 matched for all 11; the five 4-bit S-box circuits checked on all 16 inputs (16/16) against the Spongent and KNOT tables, Saturnin's bitsliced S-box and the Clyde-128 inverse S-box from the same reference code. Mandal's 9 UNB circuits downloaded, recounted (INV counted as gates and as one depth level) and run through the same evaluator on 256 vectors: Spongent-160/176, Keccak-200, Gimli, Clyde-128 encryption and decryption and KNOT-256 match the reference (256/256); subterranean_perm_circ.txt matches on the 257 state bits with 7 zero padding bits; saturnin_perm_circ.txt matches 0/256: its odd output bytes are always 0 and its even bytes hold ciphertext bytes 0..15 (128/128 checked), as the release reports. Zenodo DOI 10.5281/zenodo.25181786 checked (VerifyHash, 2026-12-14, version 1.21.0, same title, linked to the boolean-circuits v1.21.0 GitHub release). usnistgov/Circuits at commit 12030e3 and the Bristol Fashion MPC-Circuits page checked: no Spongent, Keccak-f[200], Gimli, Subterranean, Saturnin, Clyde or KNOT circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25181786",
+      "headline": {
+        "metric": "depth",
+        "before": 312,
+        "after": 261,
+        "by": "Mandal (UNB) knot256_perm_circ.txt",
+        "note": "gate depth, at 46,593 gates (49,770 with INV) and the same 13,312 AND and AND-depth 104, no NOT gates (13,162 INV → 0)",
+        "src": "https://www.cs.unb.ca/~kmandal/nistlwc/circuits/knot256_perm_circ.txt"
+      }
+    },
+    {
+      "id": "nist-lwc-4bit-sboxes",
+      "kind": "circuit",
+      "family": "nist-lwc-elephant-gimli-saturnin-clyde-knot",
+      "release": "boolean-circuits",
+      "subdir": "releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits",
+      "commit": "b7be85fc3683d4e55e8749e5611ef9d6664c2240",
+      "target": "Spongent, Saturnin, Clyde-128 inverse and KNOT 4-bit S-boxes, AND gates and AND-depth",
+      "ours": "4 AND at AND-depth 2 (Spongent, Clyde-128 inverse, KNOT); Saturnin 5 AND (AD 3) or 6 AND (AD 2)",
+      "points": [
+        "Spongent: 15 g · 4 AND · GD 5 · AD 2 · file releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits/circuits/spongent_sbox_a4_ad2_g15_gd5.slp",
+        "Clyde-128 inverse: 11 g · 4 AND · GD 6 · AD 2 · file releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits/circuits/clyde128_inv_sbox_a4_ad2_g11_gd6.slp",
+        "KNOT: 14 g · 4 AND · GD 5 · AD 2 · file releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits/circuits/knot_sbox_a4_ad2_g14_gd5.slp",
+        "Saturnin: 20 g · 5 AND · GD 7 · AD 3 · file releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits/circuits/saturnin_sbox_min_and_a5_ad3_g20_gd7.slp; 20 g · 6 AND · GD 6 · AD 2 · file releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits/circuits/saturnin_sbox_min_ad_a6_ad2_g20_gd6.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Class-level results on the multiplicative complexity and AND-depth of 4-bit S-boxes: K. Stoffelen, FSE 2016 (ePrint 2016/198); D. Goudarzi and M. Rivain, ePrint 2016/557. As quoted by the release, not read by us. Context only.",
+          "source": "https://eprint.iacr.org/2016/198",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "building blocks of the full-primitive rows; small 4-bit S-box circuits are too well studied to count as records, and the release's 5-AND lower-bound argument for the Saturnin S-box was not checked by us",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 16 gate lists in releases/229-nist-lwc-elephant-gimli-saturnin-clyde-knot-circuits at commit b7be85f (= tag v1.21.0): all 23 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json for all 16. Function: the 11 full-primitive circuits evaluated on 4,096 vectors each (all-zero, all-one and random inputs) against the third-party rweather/lightweight-crypto implementations (commit fa4ec9a, compiled as a reference: Spongent-π[160] and π[176], Keccak-p[200] 18 rounds, Gimli-24, one Subterranean round, Saturnin-256 encryption with R = 10, D = 1, Clyde-128 encryption and decryption, KNOT-256 with 52 rounds and 6-bit constants): 4,096/4,096 matched for all 11; the five 4-bit S-box circuits checked on all 16 inputs (16/16) against the Spongent and KNOT tables, Saturnin's bitsliced S-box and the Clyde-128 inverse S-box from the same reference code. Mandal's 9 UNB circuits downloaded, recounted (INV counted as gates and as one depth level) and run through the same evaluator on 256 vectors: Spongent-160/176, Keccak-200, Gimli, Clyde-128 encryption and decryption and KNOT-256 match the reference (256/256); subterranean_perm_circ.txt matches on the 257 state bits with 7 zero padding bits; saturnin_perm_circ.txt matches 0/256: its odd output bytes are always 0 and its even bytes hold ciphertext bytes 0..15 (128/128 checked), as the release reports. Zenodo DOI 10.5281/zenodo.25181786 checked (VerifyHash, 2026-12-14, version 1.21.0, same title, linked to the boolean-circuits v1.21.0 GitHub release). usnistgov/Circuits at commit 12030e3 and the Bristol Fashion MPC-Circuits page checked: no Spongent, Keccak-f[200], Gimli, Subterranean, Saturnin, Clyde or KNOT circuit. The bundled verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25181786"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
   "changes": [
+    {
+      "date": "2026-12-14",
+      "kind": "published",
+      "text": "Elephant, Gimli, Subterranean 2.0, Saturnin, Clyde-128 and KNOT-256 circuits over {AND, XOR, XNOR} with no NOT gates, against Mandal's published UNB circuits: Spongent-π[160] and π[176] in 12,800 and 15,840 AND (was 24,000 and 29,700), Saturnin-256 in 6,400 AND (was 7,680) or at AND-depth 40 (was 120), Subterranean 2.0 at AND-depth 1, Clyde-128 decryption at AND-depth 24 (was 37), and lower gate depth for Keccak-f[200] (201 → 126), Gimli (99 → 60) and KNOT-256 (312 → 261) at the same AND counts. Not claimed optimal.",
+      "link": "/research/#nist-lwc-elephant-gimli-saturnin-clyde-knot"
+    },
     {
       "date": "2026-12-14",
       "kind": "published",
