@@ -1058,6 +1058,15 @@
       "page": null
     },
     {
+      "id": "m4-pg9-gf4-5general-set-d6",
+      "title": "A 67-point 5-general set in PG(9, 4) (lower bound on m_4(9, 4)): [67, 57, 6]_4 linear code, closing three codetables.de entries",
+      "kind": "geometry",
+      "intro": "An explicit 67-point 5-general set in PG(9, 4) (points spanning the space with every five linearly independent over GF(4)). As a parity-check matrix it gives a [67, 57, 6]_4 linear code (and a strength-5 orthogonal array OA(4^10, 67, 4, 5)); deleting trailing columns gives [66, 56, 6]_4 and [65, 55, 6]_4. Grassl's codetables.de lists d = 5 with upper bound 6 for [65, 55]_4, [66, 56]_4 and [67, 57]_4 (entries last modified 2001-12-17); its longest listed d = 6 code with redundancy 10 is the extended BCH code [64, 54, 6]_4, which MinT also lists, so m_4(9, 4) ≥ 67. Because the upper bound is 6 (linear programming bound via Ub(61, 51) = 6), d = 6 is optimal for these three parameters: the release counts 3 closed codetables.de entries. Shortened codes are listed with their parent, not counted separately. The size of the largest 5-general set in PG(9, 4) is not claimed. Size = number of points (higher is better). GF(4) = F_2[w]/(w^2 + w + 1).",
+      "release": "finite-geometry-records",
+      "doi": "10.5281/zenodo.25181866",
+      "page": null
+    },
+    {
       "id": "vdw-2-colour-12-term",
       "title": "Van der Waerden number W(2, 12): a 2-colouring of {1, …, 745559} with no monochromatic 12-term arithmetic progression",
       "kind": "other",
@@ -30060,6 +30069,57 @@
         "by": "Daskalov (codetables.de)",
         "note": "",
         "src": "https://www.codetables.de/BKLC/BKLC.php?q=7&n=24&k=14"
+      }
+    },
+    {
+      "id": "pg9-q4-m4-67",
+      "kind": "large-cap",
+      "family": "m4-pg9-gf4-5general-set-d6",
+      "release": "finite-geometry-records",
+      "commit": "53c8a785f0dc4ebe791e2c95c519c8ac9b3e2cb0",
+      "target": "Largest 5-general set m_4(9, 4) in PG(9, 4) (349,525 points); distance-6 codes of redundancy 10 over GF(4)",
+      "ours": "67-point 5-general set",
+      "points": [
+        "67-point 5-general set in PG(9, 4): every five points linearly independent (all 9,657,648 quintuples) · file releases/230-record-classical-gap1-ub-closures-d6/codes/H_gf4_n67_k57_d6.txt",
+        "[67, 57, 6]_4 code (generator matrix releases/230-record-classical-gap1-ub-closures-d6/codes/G_gf4_n67_k57_d6.txt) and OA(4^10, 67, 4, 5) · codetables.de lists d = 5 (upper bound 6) for [67, 57]_4, so d = 6 is optimal; shortened [66, 56, 6]_4 and [65, 55, 6]_4 close the other two entries and are not counted separately"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, codetables.de (2026-12-14): [64, 54, 6]_4 (extended BCH code, last modified 2002-03-12), so m_4(9, 4) ≥ 64; [65, 55]_4, [66, 56]_4 and [67, 57]_4 listed with d = 5, upper bound 6 (LP via Ub(61, 51) = 6), last modified 2001-12-17",
+          "source": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=64&k=54",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "Schürer and Schmid, MinT (2026-12-14): linear OA(4^10, 64, 4, 5), dual of the extended BCH [64, 54, 6]_4 code",
+          "source": "http://mint.sbg.ac.at/query.php?i=c&de=1&b=4&d=6&t=5",
+          "recounted": false,
+          "checked": "2026-12-14"
+        },
+        {
+          "text": "arXiv:2610.03272 (climb problem for 4-general sets in PG(n, 4)), arXiv:2401.06184, arXiv:1804.02468 and Bierbrauer–Edel quaternary cap and code constructions: no [n, n − 10, 6]_4 code with n ≥ 65 (per the release's literature check)",
+          "source": "https://arxiv.org/abs/2610.03272",
+          "recounted": false,
+          "checked": "2026-12-14"
+        }
+      ],
+      "subdir": "releases/230-record-classical-gap1-ub-closures-d6",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "67 is 3 above the 64 from the extended BCH [64, 54, 6]_4 code listed at codetables.de and MinT; m_4(9, 4) ≥ 67. d = 6 meets the codetables.de upper bound for [65, 55]_4, [66, 56]_4 and [67, 57]_4. The largest 5-general set size is not claimed",
+      "verified": {
+        "date": "2026-12-14",
+        "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the code files in releases/230-record-classical-gap1-ub-closures-d6 at commit 53c8a78 (= tag v1.6.0 of finite-geometry-records): SHA-256 of all 9 files listed in releases/230-record-classical-gap1-ub-closures-d6/SHA256SUMS matched; GF(4) = F_2[w]/(w^2 + w + 1) with the stated 0, 1, 2 = w, 3 = w + 1 encoding, field axioms checked exhaustively; H is 10 × 67 of rank 10 (also rank 10 for the 65- and 66-column prefixes), G is 57 × 67 of rank 57 and H·G^T = 0; the last row of H splits the columns into 51 with x_9 = 0 and 16 with x_9 = 1; all 6,700 normalized combinations of one or two columns are nonzero and pairwise distinct (d ≥ 5), and none of the 431,145 normalized three-column combinations is zero or equal to one of them, so there is no nonzero codeword of weight ≤ 5 (every five points independent, d ≥ 6); a mutation control (last column replaced by the sum of four others) was rejected; the stated weight-6 codeword (columns 0, 1, 2, 5, 38, 44) has zero syndrome and lies inside the 65-column prefix, so d = 6 for the full and both shortened codes. Zenodo DOI 10.5281/zenodo.25181866 checked through the DataCite record (VerifyHash, version 1.6.0, created 2026-12-14, same title, supplement to the finite-geometry-records v1.6.0 GitHub release; a second related link points to a repository verifyhash/record-classical-gap1-ub-closures-d6 that does not exist). codetables.de fetched live for [64, 54]_4 through [68, 58]_4: [64, 54, 6]_4 (extended BCH, last modified 2002-03-12) with upper bound 6; lower bound 5 and upper bound 6 (Ub(61, 51) = 6, LP) for [65, 55]_4, [66, 56]_4, [67, 57]_4 and [68, 58]_4, each last modified 2001-12-17, so no listed d = 6 code with redundancy 10 is longer than 64. MinT fetched live: linear OA(4^10, 64, 4, 5) from the dual of the extended BCH [64, 54, 6]_4 code. No separate literature search was run; the release's literature check (arXiv:2610.03272, arXiv:2401.06184, arXiv:1804.02468, Bierbrauer–Edel) was not re-read. The bundled Python verifier was not run"
+      },
+      "doi": "10.5281/zenodo.25181866",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 64,
+        "after": 67,
+        "by": "codetables.de (Grassl)",
+        "note": "",
+        "src": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=64&k=54"
       }
     },
     {
