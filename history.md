@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-14
 
-**1 verified release(s) published.**
+**2 verified release(s) published.**
 
+- **[`195` — New Record Octonary Quantum Stabilizer Codes over GF(64) (Lengths 23-35)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.11.0)** · `2026-12-14T00:41:11Z` — DOI [`10.5281/zenodo.25170759`](https://doi.org/10.5281/zenodo.25170759) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/195-record-octonary-quantum-gf64-hso-wave3/SHA256SUMS.ots)
+  - 11 new live codetables.de (q=8) quantum stabilizer code records (5 explicit pure GF(64) HSO codes + 6 single-step corollaries)
+  - Prior best beaten: Markus Grassl's live tables (https://www.codetables.de/QECC.php?q=64), fetched during this audit, give these best known lower–upper distance bounds: [[23,7]]_8 7–9, [[24,7]]_8 7–9, [[27,1]]_8 11–14, [… ([codetables.de](https://www.codetables.de/QECC.php?q=64&n=23&k=7), [arxiv.org](https://arxiv.org/abs/quant-ph/0508070), [arXiv:2405.15057](https://arxiv.org/abs/2405.15057))
 - **[`194` — New Record Septenary Quantum Stabilizer Codes over GF(49) (Lengths 19-34)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.10.0)** · `2026-12-14T00:17:15Z` — DOI [`10.5281/zenodo.25169891`](https://doi.org/10.5281/zenodo.25169891) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/194-record-septenary-quantum-gf49-hso-wave3/SHA256SUMS.ots)
   - 26 new live codetables.de (q=7) quantum stabilizer code records (12 explicit pure GF(49) HSO codes + 14 single-step corollaries)
   - Prior best beaten: Strongest comparable prior results are the live lower bounds in M. Grassl's quantum code tables (https://www.codetables.de/QECC/, q=7 via GF(49), footer 'Last change: 10.06.2024'). Fetched live this s… ([codetables.de](https://www.codetables.de/QECC/QECC.php?q=49&n=33&k=5), [arXiv:2405.15057](https://arxiv.org/abs/2405.15057), [arxiv.org](https://arxiv.org/abs/quant-ph/0508070))
