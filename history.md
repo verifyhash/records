@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-15
 
-**5 verified release(s) published.**
+**6 verified release(s) published.**
 
+- **[`287` — Bilinear Rank-14 Multiplication in F_3[x]/(x^6 + 1) and Characteristic-3 Jet-Ring Convolutions](https://github.com/verifyhash/bilinear-and-fmm/releases/tag/v1.0.0)** · `2026-12-15T02:35:07Z` — DOI [`10.5281/zenodo.25219402`](https://doi.org/10.5281/zenodo.25219402) — [`.ots`](https://github.com/verifyhash/bilinear-and-fmm/raw/main/releases/287-f3-negacyclic-c6-and-f9-jet-ring-bilinear-rank-records/SHA256SUMS.ots)
+  - R_{F_3}(F_3[x]/(x^6+1)) <= 14 (prev 15, -1); R_{F_3}(F_9[t]/(t^2)) <= 8 (prev 9, -1); C_12 <= 24, C_12^- <= 28, C_24 <= 52
+  - Prior best beaten: R_{F_3}(C_6^-) = R_{F_3}(F_3[x]/(x^6+1)) ≤ 15 — Barbulescu, Detrey, Estibals, Zimmermann, "Finding optimal formulae for bilinear maps", WAIFI 2012, LNCS 7369, pp. 168–186 (https://eprint.iacr.org/2012… ([arXiv:2603.07280](https://arxiv.org/html/2603.07280), [link.springer.com](https://link.springer.com/chapter/10.1007/978-3-642-31662-3_12), [ePrint 2012/110](https://eprint.iacr.org/2012/110))
 - **[`285` — Sixteen Improved Lower Bounds for Permutation Codes Under the Kendall tau-Metric in S_7 and S_8](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.28.0)** · `2026-12-15T02:14:16Z` — DOI [`10.5281/zenodo.25218996`](https://doi.org/10.5281/zenodo.25218996) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/285-record-kendall-tau-permutation-codes-s7-s8/SHA256SUMS.ots)
   - 16 new Kendall-tau permutation code lower bounds in S_7 and S_8 (up to +280 codewords / +21.74% over IEEE TIT 2025 Table II), exhaustively verified with zero-dependency Python script
   - Prior best beaten: Parvaresh, Sobhani, Abdollahi, Bagherian, Jafari, Khatami, 'Improved Bounds on the Size of Permutation Codes Under Kendall tau-Metric', IEEE TIT 71(6):4156–4166, 2025 (arXiv:2406.06029), Table II. Its… ([arXiv:2406.06029](https://arxiv.org/html/2406.06029), [arXiv:2301.11423](https://arxiv.org/pdf/2301.11423), [arXiv:1408.4963](https://arxiv.org/pdf/1408.4963))
