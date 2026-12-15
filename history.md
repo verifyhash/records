@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-15
 
-**72 verified release(s) published.**
+**73 verified release(s) published.**
 
+- **[`352` — Maximal independent sets in the 11 x n and 12 x n king graphs, n <= 2000](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.81.0)** · `2026-12-15T21:20:46Z` — DOI [`10.5281/zenodo.25255453`](https://doi.org/10.5281/zenodo.25255453) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/352-maximal-independent-sets-king-graph-11-12-x-n/SHA256SUMS.ots)
+  - Prior best beaten: OEIS A332347 (Andrew Howroyd, b-file b332347.txt, 496 terms covering antidiagonals m+n <= 32): T(11,n) published only for n <= 21 (max T(11,21) = 755812525343885682905563) and T(12,n) published only f… ([oeis.org](https://oeis.org/A332347), [oeis.org](https://oeis.org/A332347/b332347.txt), [oeis.org](https://oeis.org/A332348))
 - **[`351` — Maximal independent sets in the m x n rectangular grid graph: exact counts for m = 17 and m = 18](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.80.0)** · `2026-12-15T20:43:10Z` — DOI [`10.5281/zenodo.25254229`](https://doi.org/10.5281/zenodo.25254229) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/351-maximal-independent-sets-grid-graph-rows-17-18/SHA256SUMS.ots)
   - Prior best beaten: OEIS A197054 b-file by Andrew Howroyd (https://oeis.org/A197054/b197054.txt, 780 terms = first 39 antidiagonals covering m + n <= 40, stopping at T(17, 23) and T(18, 22)); OEIS A197048 b-file (https:/… ([oeis.org](https://oeis.org/A293177), [oeis.org](https://oeis.org/A197054), [oeis.org](https://oeis.org/A197054/b197054.txt))
 - **[`350` — Maximal independent sets in the m x n rectangular grid graph: exact counts for m = 8..16](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.79.0)** · `2026-12-15T20:06:33Z` — DOI [`10.5281/zenodo.25253304`](https://doi.org/10.5281/zenodo.25253304) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/350-maximal-independent-sets-grid-graph-m8-16/SHA256SUMS.ots)

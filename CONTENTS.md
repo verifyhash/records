@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**281 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-15 21:18 UTC`).
+**282 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-15 21:23 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -132,6 +132,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `352` | `2026-12-15 21:20:46 UTC` | [**`maximal-independent-sets-king-graph-11-12-x-n`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.81.0) | [`10.5281/zenodo.25255453`](https://doi.org/10.5281/zenodo.25255453) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/352-maximal-independent-sets-king-graph-11-12-x-n/SHA256SUMS.ots) | Maximal independent sets in the 11 x n and 12 x n king graphs, n <= 2000 |
 | `351` | `2026-12-15 20:43:10 UTC` | [**`maximal-independent-sets-grid-graph-rows-17-18`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.80.0) | [`10.5281/zenodo.25254229`](https://doi.org/10.5281/zenodo.25254229) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/351-maximal-independent-sets-grid-graph-rows-17-18/SHA256SUMS.ots) | Maximal independent sets in the m x n rectangular grid graph: exact counts for m = 17 and m = 18 |
 | `350` | `2026-12-15 20:06:33 UTC` | [**`maximal-independent-sets-grid-graph-m8-16`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.79.0) | [`10.5281/zenodo.25253304`](https://doi.org/10.5281/zenodo.25253304) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/350-maximal-independent-sets-grid-graph-m8-16/SHA256SUMS.ots) | Maximal independent sets in the m x n rectangular grid graph: exact counts for m = 8..16 |
 | `349` | `2026-12-15 17:34:26 UTC` | [**`maximal-independent-sets-torus-grid-n12-n18`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.78.0) | [`10.5281/zenodo.25249005`](https://doi.org/10.5281/zenodo.25249005) | [`#980304`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/349-maximal-independent-sets-torus-grid-n12-n18/SHA256SUMS.ots), [`#980307`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/349-maximal-independent-sets-torus-grid-n12-n18/SHA256SUMS.ots) | Maximal independent vertex sets in the n x n torus grid graph: exact values for n = 12 to 18 (OEIS A321250) |
