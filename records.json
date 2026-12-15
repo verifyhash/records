@@ -1895,6 +1895,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25234470",
       "page": null
+    },
+    {
+      "id": "kings-half-dependence-a103139-n17-n25-lower-bounds",
+      "title": "Half-dependent kings on n × n boards (n = 17, 19, 20, 22, 23, 25): a(17) ≥ 174, a(19) ≥ 217, a(20) ≥ 240, a(22) ≥ 290, a(23) ≥ 320, a(25) ≥ 377 (OEIS A103139)",
+      "kind": "geometry",
+      "intro": "OEIS A103139 (Woolbright sequence): a(n) is the maximum number of kings on an n × n chessboard such that every king attacks at most as many kings as empty squares (equivalently, at most 1, 2 or 4 occupied neighbours for a corner, edge or interior king). Six explicit maximal boards establish a(17) ≥ 174, a(19) ≥ 217, a(20) ≥ 240, a(22) ≥ 290, a(23) ≥ 320 and a(25) ≥ 377, strictly improving the previous lower bounds (173, 216, 239, 289, 318 and 375) listed in OEIS A103139 (rev. #30, where exact values end at a(11) = 73). All six boards are maximal (no further king can be added without violating half-dependence); no upper bounds are proved in this release. The release is in releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds of the combinatorial-designs repository. Count = number of half-dependent kings on the n × n board (higher is better); lower bounds only, not claimed optimal.",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25234503",
+      "page": null
     }
   ],
   "records": [
@@ -68783,6 +68792,240 @@
         "after": 154,
         "by": "OEIS A103139",
         "note": "lower bound for n = 16; exact values end at a(11) = 73",
+        "src": "https://oeis.org/A103139"
+      }
+    },
+    {
+      "id": "kings-half-dependence-a103139-n17-174",
+      "kind": "geometry",
+      "family": "kings-half-dependence-a103139-n17-n25-lower-bounds",
+      "release": "combinatorial-designs",
+      "subdir": "releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds",
+      "commit": "719c1d5a6de00be292f6f9202bb9197c32da9904",
+      "target": "Maximum number of half-dependent kings a(17) on the 17 × 17 board (lower bound)",
+      "ours": "a(17) ≥ 174: explicit maximal 174-king half-dependent board on the 17 × 17 grid (left-right reflection symmetric)",
+      "points": [
+        "a(17) ≥ 174: explicit 17 × 17 board with 174 kings, every king attacking at most as many kings as empty squares (at most 1, 2 or 4 occupied neighbours for corner, edge or interior kings), maximal (no single empty square can be added), left-right reflection symmetric · file releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds/sets/n17_k174.txt",
+        "verifier releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds/verify_kings_half_dependence.py · prior-art record releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A103139 (Woolbright sequence, rev. #30): comment lists lower bound a(17) ≥ 173 (exact values end at a(11) = 73), consistent with Ionascu, Pritikin & Wright (arXiv:math/0608140 / Amer. Math. Monthly 115, 2008), Howard, Ionascu & Woolbright (JIS 12, 2009), and Bullington, Eroh & Winters (JIS 17, 2014)",
+          "source": "https://oeis.org/A103139",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Improves the OEIS A103139 lower bound on a(17) from 173 to 174 (+1 king); lower bound only, no upper bound is proved in this release",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds at commit 719c1d5 (= tag v1.42.0): SHA-256 of all 12 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from the definition, sharing no code with the release): sets/n17_k174.txt is a 17 × 17 grid with 174 kings, every king has at most as many occupied Moore neighbours as empty neighbours, no single empty square can be turned into a king without violating half-dependence, and the stated symmetry (left-right reflection symmetric) holds. Bundled verify_kings_half_dependence.py: passed in full (n=17: 174 kings, rule holds for every king; 234 damaged copies rejected; [VERIFY PASS]). DOI 10.5281/zenodo.25234503 matches README.md and CITATION.cff at commit 719c1d5. Prior-art sources checked on 2026-12-15: live OEIS A103139 text record (rev. #30: exact values end at a(11) = 73; comment lists lower bounds following 59 as 73, 86, 102, 117, 136, 153, 173, 195, 216, 239, 266, 289, 318, 345, 375, ... giving 173 for n = 17), PRIOR_ART_PROOF.json sources (OEIS A103139 and history, Ionascu, Pritikin & Wright arXiv:math/0608140 / Amer. Math. Monthly 115, Howard, Ionascu & Woolbright JIS 12, Bullington, Eroh & Winters arXiv:1201.4624 / JIS 17, OEIS A101201 / Palomar toroidal registry), and independent web search (no published non-toroidal lower bound >= 174 for n = 17 found)."
+      },
+      "doi": "10.5281/zenodo.25234503",
+      "headline": {
+        "metric": "kings",
+        "higher": true,
+        "before": 173,
+        "after": 174,
+        "by": "OEIS A103139",
+        "note": "lower bound for n = 17; exact values end at a(11) = 73",
+        "src": "https://oeis.org/A103139"
+      }
+    },
+    {
+      "id": "kings-half-dependence-a103139-n19-217",
+      "kind": "geometry",
+      "family": "kings-half-dependence-a103139-n17-n25-lower-bounds",
+      "release": "combinatorial-designs",
+      "subdir": "releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds",
+      "commit": "719c1d5a6de00be292f6f9202bb9197c32da9904",
+      "target": "Maximum number of half-dependent kings a(19) on the 19 × 19 board (lower bound)",
+      "ours": "a(19) ≥ 217: explicit maximal 217-king half-dependent board on the 19 × 19 grid (left-right reflection symmetric)",
+      "points": [
+        "a(19) ≥ 217: explicit 19 × 19 board with 217 kings, every king attacking at most as many kings as empty squares (at most 1, 2 or 4 occupied neighbours for corner, edge or interior kings), maximal (no single empty square can be added), left-right reflection symmetric · file releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds/sets/n19_k217.txt",
+        "verifier releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds/verify_kings_half_dependence.py · prior-art record releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A103139 (Woolbright sequence, rev. #30): comment lists lower bound a(19) ≥ 216 (exact values end at a(11) = 73), consistent with Ionascu, Pritikin & Wright (arXiv:math/0608140 / Amer. Math. Monthly 115, 2008), Howard, Ionascu & Woolbright (JIS 12, 2009), and Bullington, Eroh & Winters (JIS 17, 2014)",
+          "source": "https://oeis.org/A103139",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Improves the OEIS A103139 lower bound on a(19) from 216 to 217 (+1 king); lower bound only, no upper bound is proved in this release",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds at commit 719c1d5 (= tag v1.42.0): SHA-256 of all 12 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from the definition, sharing no code with the release): sets/n19_k217.txt is a 19 × 19 grid with 217 kings, every king has at most as many occupied Moore neighbours as empty neighbours, no single empty square can be turned into a king without violating half-dependence, and the stated symmetry (left-right reflection symmetric) holds. Bundled verify_kings_half_dependence.py: passed in full (n=19: 217 kings, rule holds for every king; 292 damaged copies rejected; [VERIFY PASS]). DOI 10.5281/zenodo.25234503 matches README.md and CITATION.cff at commit 719c1d5. Prior-art sources checked on 2026-12-15: live OEIS A103139 text record (rev. #30: exact values end at a(11) = 73; comment lists lower bounds following 59 as 73, 86, 102, 117, 136, 153, 173, 195, 216, 239, 266, 289, 318, 345, 375, ... giving 216 for n = 19), PRIOR_ART_PROOF.json sources (OEIS A103139 and history, Ionascu, Pritikin & Wright arXiv:math/0608140 / Amer. Math. Monthly 115, Howard, Ionascu & Woolbright JIS 12, Bullington, Eroh & Winters arXiv:1201.4624 / JIS 17, OEIS A101201 / Palomar toroidal registry), and independent web search (no published non-toroidal lower bound >= 217 for n = 19 found)."
+      },
+      "doi": "10.5281/zenodo.25234503",
+      "headline": {
+        "metric": "kings",
+        "higher": true,
+        "before": 216,
+        "after": 217,
+        "by": "OEIS A103139",
+        "note": "lower bound for n = 19; exact values end at a(11) = 73",
+        "src": "https://oeis.org/A103139"
+      }
+    },
+    {
+      "id": "kings-half-dependence-a103139-n20-240",
+      "kind": "geometry",
+      "family": "kings-half-dependence-a103139-n17-n25-lower-bounds",
+      "release": "combinatorial-designs",
+      "subdir": "releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds",
+      "commit": "719c1d5a6de00be292f6f9202bb9197c32da9904",
+      "target": "Maximum number of half-dependent kings a(20) on the 20 × 20 board (lower bound)",
+      "ours": "a(20) ≥ 240: explicit maximal 240-king half-dependent board on the 20 × 20 grid (columns 2–20 left-right reflection symmetric)",
+      "points": [
+        "a(20) ≥ 240: explicit 20 × 20 board with 240 kings, every king attacking at most as many kings as empty squares (at most 1, 2 or 4 occupied neighbours for corner, edge or interior kings), maximal (no single empty square can be added), columns 2–20 left-right reflection symmetric · file releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds/sets/n20_k240.txt",
+        "verifier releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds/verify_kings_half_dependence.py · prior-art record releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A103139 (Woolbright sequence, rev. #30): comment lists lower bound a(20) ≥ 239 (exact values end at a(11) = 73), consistent with Ionascu, Pritikin & Wright (arXiv:math/0608140 / Amer. Math. Monthly 115, 2008), Howard, Ionascu & Woolbright (JIS 12, 2009), and Bullington, Eroh & Winters (JIS 17, 2014)",
+          "source": "https://oeis.org/A103139",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Improves the OEIS A103139 lower bound on a(20) from 239 to 240 (+1 king); lower bound only, no upper bound is proved in this release",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds at commit 719c1d5 (= tag v1.42.0): SHA-256 of all 12 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from the definition, sharing no code with the release): sets/n20_k240.txt is a 20 × 20 grid with 240 kings, every king has at most as many occupied Moore neighbours as empty neighbours, no single empty square can be turned into a king without violating half-dependence, and the stated symmetry (columns 2–20 left-right reflection symmetric) holds. Bundled verify_kings_half_dependence.py: passed in full (n=20: 240 kings, rule holds for every king; 324 damaged copies rejected; [VERIFY PASS]). DOI 10.5281/zenodo.25234503 matches README.md and CITATION.cff at commit 719c1d5. Prior-art sources checked on 2026-12-15: live OEIS A103139 text record (rev. #30: exact values end at a(11) = 73; comment lists lower bounds following 59 as 73, 86, 102, 117, 136, 153, 173, 195, 216, 239, 266, 289, 318, 345, 375, ... giving 239 for n = 20), PRIOR_ART_PROOF.json sources (OEIS A103139 and history, Ionascu, Pritikin & Wright arXiv:math/0608140 / Amer. Math. Monthly 115, Howard, Ionascu & Woolbright JIS 12, Bullington, Eroh & Winters arXiv:1201.4624 / JIS 17, OEIS A101201 / Palomar toroidal registry), and independent web search (no published non-toroidal lower bound >= 240 for n = 20 found)."
+      },
+      "doi": "10.5281/zenodo.25234503",
+      "headline": {
+        "metric": "kings",
+        "higher": true,
+        "before": 239,
+        "after": 240,
+        "by": "OEIS A103139",
+        "note": "lower bound for n = 20; exact values end at a(11) = 73",
+        "src": "https://oeis.org/A103139"
+      }
+    },
+    {
+      "id": "kings-half-dependence-a103139-n22-290",
+      "kind": "geometry",
+      "family": "kings-half-dependence-a103139-n17-n25-lower-bounds",
+      "release": "combinatorial-designs",
+      "subdir": "releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds",
+      "commit": "719c1d5a6de00be292f6f9202bb9197c32da9904",
+      "target": "Maximum number of half-dependent kings a(22) on the 22 × 22 board (lower bound)",
+      "ours": "a(22) ≥ 290: explicit maximal 290-king half-dependent board on the 22 × 22 grid (left-right reflection symmetric)",
+      "points": [
+        "a(22) ≥ 290: explicit 22 × 22 board with 290 kings, every king attacking at most as many kings as empty squares (at most 1, 2 or 4 occupied neighbours for corner, edge or interior kings), maximal (no single empty square can be added), left-right reflection symmetric · file releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds/sets/n22_k290.txt",
+        "verifier releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds/verify_kings_half_dependence.py · prior-art record releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A103139 (Woolbright sequence, rev. #30): comment lists lower bound a(22) ≥ 289 (exact values end at a(11) = 73), consistent with Ionascu, Pritikin & Wright (arXiv:math/0608140 / Amer. Math. Monthly 115, 2008), Howard, Ionascu & Woolbright (JIS 12, 2009), and Bullington, Eroh & Winters (JIS 17, 2014)",
+          "source": "https://oeis.org/A103139",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Improves the OEIS A103139 lower bound on a(22) from 289 to 290 (+1 king); lower bound only, no upper bound is proved in this release",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds at commit 719c1d5 (= tag v1.42.0): SHA-256 of all 12 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from the definition, sharing no code with the release): sets/n22_k290.txt is a 22 × 22 grid with 290 kings, every king has at most as many occupied Moore neighbours as empty neighbours, no single empty square can be turned into a king without violating half-dependence, and the stated symmetry (left-right reflection symmetric) holds. Bundled verify_kings_half_dependence.py: passed in full (n=22: 290 kings, rule holds for every king; 392 damaged copies rejected; [VERIFY PASS]). DOI 10.5281/zenodo.25234503 matches README.md and CITATION.cff at commit 719c1d5. Prior-art sources checked on 2026-12-15: live OEIS A103139 text record (rev. #30: exact values end at a(11) = 73; comment lists lower bounds following 59 as 73, 86, 102, 117, 136, 153, 173, 195, 216, 239, 266, 289, 318, 345, 375, ... giving 289 for n = 22), PRIOR_ART_PROOF.json sources (OEIS A103139 and history, Ionascu, Pritikin & Wright arXiv:math/0608140 / Amer. Math. Monthly 115, Howard, Ionascu & Woolbright JIS 12, Bullington, Eroh & Winters arXiv:1201.4624 / JIS 17, OEIS A101201 / Palomar toroidal registry), and independent web search (no published non-toroidal lower bound >= 290 for n = 22 found)."
+      },
+      "doi": "10.5281/zenodo.25234503",
+      "headline": {
+        "metric": "kings",
+        "higher": true,
+        "before": 289,
+        "after": 290,
+        "by": "OEIS A103139",
+        "note": "lower bound for n = 22; exact values end at a(11) = 73",
+        "src": "https://oeis.org/A103139"
+      }
+    },
+    {
+      "id": "kings-half-dependence-a103139-n23-320",
+      "kind": "geometry",
+      "family": "kings-half-dependence-a103139-n17-n25-lower-bounds",
+      "release": "combinatorial-designs",
+      "subdir": "releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds",
+      "commit": "719c1d5a6de00be292f6f9202bb9197c32da9904",
+      "target": "Maximum number of half-dependent kings a(23) on the 23 × 23 board (lower bound)",
+      "ours": "a(23) ≥ 320: explicit maximal 320-king half-dependent board on the 23 × 23 grid (left-right reflection symmetric)",
+      "points": [
+        "a(23) ≥ 320: explicit 23 × 23 board with 320 kings, every king attacking at most as many kings as empty squares (at most 1, 2 or 4 occupied neighbours for corner, edge or interior kings), maximal (no single empty square can be added), left-right reflection symmetric · file releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds/sets/n23_k320.txt",
+        "verifier releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds/verify_kings_half_dependence.py · prior-art record releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A103139 (Woolbright sequence, rev. #30): comment lists lower bound a(23) ≥ 318 (exact values end at a(11) = 73), consistent with Ionascu, Pritikin & Wright (arXiv:math/0608140 / Amer. Math. Monthly 115, 2008), Howard, Ionascu & Woolbright (JIS 12, 2009), and Bullington, Eroh & Winters (JIS 17, 2014)",
+          "source": "https://oeis.org/A103139",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Improves the OEIS A103139 lower bound on a(23) from 318 to 320 (+2 kings); lower bound only, no upper bound is proved in this release",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds at commit 719c1d5 (= tag v1.42.0): SHA-256 of all 12 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from the definition, sharing no code with the release): sets/n23_k320.txt is a 23 × 23 grid with 320 kings, every king has at most as many occupied Moore neighbours as empty neighbours, no single empty square can be turned into a king without violating half-dependence, and the stated symmetry (left-right reflection symmetric) holds. Bundled verify_kings_half_dependence.py: passed in full (n=23: 320 kings, rule holds for every king; 422 damaged copies rejected; [VERIFY PASS]). DOI 10.5281/zenodo.25234503 matches README.md and CITATION.cff at commit 719c1d5. Prior-art sources checked on 2026-12-15: live OEIS A103139 text record (rev. #30: exact values end at a(11) = 73; comment lists lower bounds following 59 as 73, 86, 102, 117, 136, 153, 173, 195, 216, 239, 266, 289, 318, 345, 375, ... giving 318 for n = 23), PRIOR_ART_PROOF.json sources (OEIS A103139 and history, Ionascu, Pritikin & Wright arXiv:math/0608140 / Amer. Math. Monthly 115, Howard, Ionascu & Woolbright JIS 12, Bullington, Eroh & Winters arXiv:1201.4624 / JIS 17, OEIS A101201 / Palomar toroidal registry), and independent web search (no published non-toroidal lower bound >= 320 for n = 23 found)."
+      },
+      "doi": "10.5281/zenodo.25234503",
+      "headline": {
+        "metric": "kings",
+        "higher": true,
+        "before": 318,
+        "after": 320,
+        "by": "OEIS A103139",
+        "note": "lower bound for n = 23; exact values end at a(11) = 73",
+        "src": "https://oeis.org/A103139"
+      }
+    },
+    {
+      "id": "kings-half-dependence-a103139-n25-377",
+      "kind": "geometry",
+      "family": "kings-half-dependence-a103139-n17-n25-lower-bounds",
+      "release": "combinatorial-designs",
+      "subdir": "releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds",
+      "commit": "719c1d5a6de00be292f6f9202bb9197c32da9904",
+      "target": "Maximum number of half-dependent kings a(25) on the 25 × 25 board (lower bound)",
+      "ours": "a(25) ≥ 377: explicit maximal 377-king half-dependent board on the 25 × 25 grid (left-right reflection symmetric)",
+      "points": [
+        "a(25) ≥ 377: explicit 25 × 25 board with 377 kings, every king attacking at most as many kings as empty squares (at most 1, 2 or 4 occupied neighbours for corner, edge or interior kings), maximal (no single empty square can be added), left-right reflection symmetric · file releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds/sets/n25_k377.txt",
+        "verifier releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds/verify_kings_half_dependence.py · prior-art record releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A103139 (Woolbright sequence, rev. #30): comment lists lower bound a(25) ≥ 375 (exact values end at a(11) = 73), consistent with Ionascu, Pritikin & Wright (arXiv:math/0608140 / Amer. Math. Monthly 115, 2008), Howard, Ionascu & Woolbright (JIS 12, 2009), and Bullington, Eroh & Winters (JIS 17, 2014)",
+          "source": "https://oeis.org/A103139",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Improves the OEIS A103139 lower bound on a(25) from 375 to 377 (+2 kings); lower bound only, no upper bound is proved in this release",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/299-kings-half-dependence-a103139-n17-n25-lower-bounds at commit 719c1d5 (= tag v1.42.0): SHA-256 of all 12 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from the definition, sharing no code with the release): sets/n25_k377.txt is a 25 × 25 grid with 377 kings, every king has at most as many occupied Moore neighbours as empty neighbours, no single empty square can be turned into a king without violating half-dependence, and the stated symmetry (left-right reflection symmetric) holds. Bundled verify_kings_half_dependence.py: passed in full (n=25: 377 kings, rule holds for every king; 500 damaged copies rejected; [VERIFY PASS]). DOI 10.5281/zenodo.25234503 matches README.md and CITATION.cff at commit 719c1d5. Prior-art sources checked on 2026-12-15: live OEIS A103139 text record (rev. #30: exact values end at a(11) = 73; comment lists lower bounds following 59 as 73, 86, 102, 117, 136, 153, 173, 195, 216, 239, 266, 289, 318, 345, 375, ... giving 375 for n = 25), PRIOR_ART_PROOF.json sources (OEIS A103139 and history, Ionascu, Pritikin & Wright arXiv:math/0608140 / Amer. Math. Monthly 115, Howard, Ionascu & Woolbright JIS 12, Bullington, Eroh & Winters arXiv:1201.4624 / JIS 17, OEIS A101201 / Palomar toroidal registry), and independent web search (no published non-toroidal lower bound >= 377 for n = 25 found)."
+      },
+      "doi": "10.5281/zenodo.25234503",
+      "headline": {
+        "metric": "kings",
+        "higher": true,
+        "before": 375,
+        "after": 377,
+        "by": "OEIS A103139",
+        "note": "lower bound for n = 25; exact values end at a(11) = 73",
         "src": "https://oeis.org/A103139"
       }
     }
