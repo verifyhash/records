@@ -1715,6 +1715,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25213686",
       "page": null
+    },
+    {
+      "id": "kendall-tau-permutation-codes-s7-s8",
+      "title": "Permutation codes under the Kendall τ-metric in S_7 and S_8 (lower bounds on P(7, d) and P(8, d))",
+      "kind": "code",
+      "intro": "P(n, d) is the largest size of a set of permutations of n symbols with pairwise Kendall τ-distance (number of adjacent swaps needed to turn one into the other) at least d; such codes are used for rank modulation in flash memories. Our release gives 16 explicit codes, 6 for n = 7 and 10 for n = 8. 14 of them are larger than every published code we found: P(7, 3) ≥ 609, P(7, 4) ≥ 357, P(7, 5) ≥ 132, P(7, 6) ≥ 87, P(7, 8) ≥ 29, P(7, 9) ≥ 16, P(8, 3) ≥ 4032, P(8, 4) ≥ 2352, P(8, 5) ≥ 714, P(8, 6) ≥ 462, P(8, 7) ≥ 194, P(8, 8) ≥ 140, P(8, 10) ≥ 56 and P(8, 13) ≥ 17. The other two, P(8, 9) ≥ 64 and P(8, 11) ≥ 28, only tie codes published by Parvaresh et al. in June 2025 and stay credited to them. The release's README compares with the 2024 arXiv version of that paper (arXiv:2406.06029v1), whose Table II has 115, 57, 48 and 26 for P(8, d) at d = 8, 9, 10 and 11; the published IEEE version has 126, 64, 49 and 28, and those are the values used here. We checked every pair of codewords in all 16 codes. The release is in releases/285-record-kendall-tau-permutation-codes-s7-s8 of the combinatorial-designs repository. Size = number of codewords (higher is better); lower bounds only, not claimed optimal.",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25218996",
+      "page": null
     }
   ],
   "records": [
@@ -66038,6 +66047,706 @@
         "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors, on all 46 gate lists in releases/266-pqc-r2-cross-less-faest-slhdsa-haraka-circuits at commit 73ff65a (= tag v1.38.0): all 53 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the basis (0 NOT; 29 circuits pure {AND, XOR} with f(0) = 0, 17 with XNOR), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json and the file-name tags for all 46. Function, against reference models written from scratch (bits LSB-first, operands in file-header order): every Z_7, F_127 and F_509 circuit on its whole valid input domain (up to 509^2 = 259,081 pairs; F_127 multiply-accumulate on all 127^3 = 2,048,383 triples), except F_509 multiply-accumulate on 262,144 triples (corners plus random); WOTS+ sums on all-0, all-15, every single-nibble value at every position and 32,768 random messages each; Rijndael-192/256 rounds, key schedules and Even–Mansour functions and Haraka-256/512 v2 on 4,096 inputs each, with the references checked against FIPS-197 (AES-128, AES-256), the Rijndael-192/256 vectors used by FAEST and the Haraka v2 test vectors (round constants read from kste/haraka); 0 mismatches, and changing the last gate's type was detected on every circuit. The bundled verifier (verify_pqc_r2_circuits.py) was also run and passed on all 46 circuits. Prior art: the sources in PRIOR_ART_PROOF.json (ePrint 2026/2278, 2026/1481, 2026/1601, 2026/1422, 2024/1777, the NIST circuit list, the FAEST v2 and CROSS v2.2 specifications, Haraka v2), the live usnistgov/Circuits and Bristol Fashion lists and a web search gave no comparable gate list; VerifyHash's own earlier circuits were compared separately. Zenodo DOI 10.5281/zenodo.25218419 checked (version 1.38.0, same title, linked to the boolean-circuits v1.38.0 GitHub release)"
       },
       "doi": "10.5281/zenodo.25218419"
+    },
+    {
+      "id": "kendall-tau-code-n7-d3-609",
+      "kind": "permutation-code",
+      "family": "kendall-tau-permutation-codes-s7-s8",
+      "release": "combinatorial-designs",
+      "subdir": "releases/285-record-kendall-tau-permutation-codes-s7-s8",
+      "commit": "97a3665a8f55700d86f2862d36520540d36844d3",
+      "target": "Kendall τ permutation code size P(7, 3) (lower bound)",
+      "ours": "permutation code of length 7 with minimum Kendall τ-distance 3, 609 codewords",
+      "points": [
+        "P(7, 3) ≥ 609: 609 permutations of 7 symbols, minimum Kendall τ-distance 3 over all 185,136 pairs (2,478 pairs at distance 3, maximum distance 21); invariant under a group of 21 left translations · file releases/285-record-kendall-tau-permutation-codes-s7-s8/codes/pk_n7_d3_m609.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "S. Buzaglo, T. Etzion, Bounds on the Size of Permutation Codes With the Kendall τ-Metric, IEEE Trans. Inf. Theory 61(6), 2015 (arXiv:1408.4963): P(7, 3) ≥ 588, also the value listed in Table II of Parvaresh et al. (2025) and in Table 1 of Bereg et al. (2023)",
+          "source": "https://arxiv.org/abs/1408.4963",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "21 codewords above the best earlier lower bound 588; best published upper bound 716. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/285-record-kendall-tau-permutation-codes-s7-s8 at commit 97a3665 (= tag v1.28.0): SHA-256 of all 23 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition in C, counting adjacent swaps by bubble sort, sharing no code with the release): 609 distinct permutations, minimum distance 3, with the number of minimum-distance pairs and the maximum distance as stated in the release. Bundled verify_kendall_codes.py: all 16 codes verified, mutation control rejected. Zenodo DOI 10.5281/zenodo.25218996 checked through the Zenodo API. Prior art checked on 2026-12-15: Table II of Parvaresh et al. in both the arXiv version (2406.06029v1) and the published IEEE version, Tables 1 and 2 of arXiv:2301.11423v2, arXiv:1408.4963, arXiv:1611.07188 and arXiv:2206.10193 (no larger code for these parameters), the Reed–Solomon construction of Shwayyea et al. (IEEE Access 2025, p = 7 example far smaller), and, beyond the sources in PRIOR_ART_PROOF.json, arXiv:2611.14819 (upper bounds only), the code files of Y. M. Chee's kendall-plotkin repository (October 2026, other parameters) and web, OpenAlex and GitHub searches."
+      },
+      "doi": "10.5281/zenodo.25218996",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 588,
+        "after": 609,
+        "by": "S. Buzaglo, T. Etzion (IEEE Trans. Inf. Theory 2015)",
+        "note": "best published lower bound",
+        "src": "https://arxiv.org/abs/1408.4963"
+      }
+    },
+    {
+      "id": "kendall-tau-code-n7-d4-357",
+      "kind": "permutation-code",
+      "family": "kendall-tau-permutation-codes-s7-s8",
+      "release": "combinatorial-designs",
+      "subdir": "releases/285-record-kendall-tau-permutation-codes-s7-s8",
+      "commit": "97a3665a8f55700d86f2862d36520540d36844d3",
+      "target": "Kendall τ permutation code size P(7, 4) (lower bound)",
+      "ours": "permutation code of length 7 with minimum Kendall τ-distance 4, 357 codewords",
+      "points": [
+        "P(7, 4) ≥ 357: 357 permutations of 7 symbols, minimum Kendall τ-distance 4 over all 63,546 pairs (3,290 pairs at distance 4, maximum distance 20); invariant under a group of 7 left translations · file releases/285-record-kendall-tau-permutation-codes-s7-s8/codes/pk_n7_d4_m357.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "F. Parvaresh, R. Sobhani, A. Abdollahi, J. Bagherian, F. Jafari, M. Khatami, IEEE Trans. Inf. Theory 71(6), June 2025, Table II (published version): 315 codewords found by the authors",
+          "source": "https://doi.org/10.1109/TIT.2025.3561119",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "S. Bereg, W. Bumpass, M. Haghpanah, B. Malouf, I. H. Sudborough, arXiv:2301.11423v2 (2023), Table 1: 336 codewords",
+          "source": "https://arxiv.org/abs/2301.11423",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "A. Abiad, D. Jaramillo-Velez, K. D. Morris, J. Rosenthal, arXiv:2611.14819 (Nov 2026): upper bound P(7, 4) ≤ 419; no new lower bounds",
+          "source": "https://arxiv.org/abs/2611.14819",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "21 codewords above the best earlier lower bound 336; best published upper bound 419. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/285-record-kendall-tau-permutation-codes-s7-s8 at commit 97a3665 (= tag v1.28.0): SHA-256 of all 23 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition in C, counting adjacent swaps by bubble sort, sharing no code with the release): 357 distinct permutations, minimum distance 4, with the number of minimum-distance pairs and the maximum distance as stated in the release. Bundled verify_kendall_codes.py: all 16 codes verified, mutation control rejected. Zenodo DOI 10.5281/zenodo.25218996 checked through the Zenodo API. Prior art checked on 2026-12-15: Table II of Parvaresh et al. in both the arXiv version (2406.06029v1) and the published IEEE version, Tables 1 and 2 of arXiv:2301.11423v2, arXiv:1408.4963, arXiv:1611.07188 and arXiv:2206.10193 (no larger code for these parameters), the Reed–Solomon construction of Shwayyea et al. (IEEE Access 2025, p = 7 example far smaller), and, beyond the sources in PRIOR_ART_PROOF.json, arXiv:2611.14819 (upper bounds only), the code files of Y. M. Chee's kendall-plotkin repository (October 2026, other parameters) and web, OpenAlex and GitHub searches."
+      },
+      "doi": "10.5281/zenodo.25218996",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 336,
+        "after": 357,
+        "by": "S. Bereg et al., arXiv:2301.11423",
+        "note": "best published lower bound",
+        "src": "https://arxiv.org/abs/2301.11423"
+      }
+    },
+    {
+      "id": "kendall-tau-code-n7-d5-132",
+      "kind": "permutation-code",
+      "family": "kendall-tau-permutation-codes-s7-s8",
+      "release": "combinatorial-designs",
+      "subdir": "releases/285-record-kendall-tau-permutation-codes-s7-s8",
+      "commit": "97a3665a8f55700d86f2862d36520540d36844d3",
+      "target": "Kendall τ permutation code size P(7, 5) (lower bound)",
+      "ours": "permutation code of length 7 with minimum Kendall τ-distance 5, 132 codewords",
+      "points": [
+        "P(7, 5) ≥ 132: 132 permutations of 7 symbols, minimum Kendall τ-distance 5 over all 8,646 pairs (549 pairs at distance 5, maximum distance 21); invariant under a group of 6 left translations · file releases/285-record-kendall-tau-permutation-codes-s7-s8/codes/pk_n7_d5_m132.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "F. Parvaresh, R. Sobhani, A. Abdollahi, J. Bagherian, F. Jafari, M. Khatami, IEEE Trans. Inf. Theory 71(6), June 2025, Table II (published version): 126 codewords found by the authors",
+          "source": "https://doi.org/10.1109/TIT.2025.3561119",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "S. Bereg, W. Bumpass, M. Haghpanah, B. Malouf, I. H. Sudborough, arXiv:2301.11423v2 (2023), Table 1: 126 codewords",
+          "source": "https://arxiv.org/abs/2301.11423",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "6 codewords above the best earlier lower bound 126; best published upper bound 186. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/285-record-kendall-tau-permutation-codes-s7-s8 at commit 97a3665 (= tag v1.28.0): SHA-256 of all 23 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition in C, counting adjacent swaps by bubble sort, sharing no code with the release): 132 distinct permutations, minimum distance 5, with the number of minimum-distance pairs and the maximum distance as stated in the release. Bundled verify_kendall_codes.py: all 16 codes verified, mutation control rejected. Zenodo DOI 10.5281/zenodo.25218996 checked through the Zenodo API. Prior art checked on 2026-12-15: Table II of Parvaresh et al. in both the arXiv version (2406.06029v1) and the published IEEE version, Tables 1 and 2 of arXiv:2301.11423v2, arXiv:1408.4963, arXiv:1611.07188 and arXiv:2206.10193 (no larger code for these parameters), the Reed–Solomon construction of Shwayyea et al. (IEEE Access 2025, p = 7 example far smaller), and, beyond the sources in PRIOR_ART_PROOF.json, arXiv:2611.14819 (upper bounds only), the code files of Y. M. Chee's kendall-plotkin repository (October 2026, other parameters) and web, OpenAlex and GitHub searches."
+      },
+      "doi": "10.5281/zenodo.25218996",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 126,
+        "after": 132,
+        "by": "S. Bereg et al., arXiv:2301.11423",
+        "note": "best published lower bound",
+        "src": "https://arxiv.org/abs/2301.11423"
+      }
+    },
+    {
+      "id": "kendall-tau-code-n7-d6-87",
+      "kind": "permutation-code",
+      "family": "kendall-tau-permutation-codes-s7-s8",
+      "release": "combinatorial-designs",
+      "subdir": "releases/285-record-kendall-tau-permutation-codes-s7-s8",
+      "commit": "97a3665a8f55700d86f2862d36520540d36844d3",
+      "target": "Kendall τ permutation code size P(7, 6) (lower bound)",
+      "ours": "permutation code of length 7 with minimum Kendall τ-distance 6, 87 codewords",
+      "points": [
+        "P(7, 6) ≥ 87: 87 permutations of 7 symbols, minimum Kendall τ-distance 6 over all 3,741 pairs (660 pairs at distance 6, maximum distance 18); invariant under a group of 3 left translations · file releases/285-record-kendall-tau-permutation-codes-s7-s8/codes/pk_n7_d6_m87.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "F. Parvaresh, R. Sobhani, A. Abdollahi, J. Bagherian, F. Jafari, M. Khatami, IEEE Trans. Inf. Theory 71(6), June 2025, Table II (published version): 84 codewords found by the authors",
+          "source": "https://doi.org/10.1109/TIT.2025.3561119",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "S. Bereg, W. Bumpass, M. Haghpanah, B. Malouf, I. H. Sudborough, arXiv:2301.11423v2 (2023), Table 1: 84 codewords",
+          "source": "https://arxiv.org/abs/2301.11423",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "3 codewords above the best earlier lower bound 84; best published upper bound 120. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/285-record-kendall-tau-permutation-codes-s7-s8 at commit 97a3665 (= tag v1.28.0): SHA-256 of all 23 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition in C, counting adjacent swaps by bubble sort, sharing no code with the release): 87 distinct permutations, minimum distance 6, with the number of minimum-distance pairs and the maximum distance as stated in the release. Bundled verify_kendall_codes.py: all 16 codes verified, mutation control rejected. Zenodo DOI 10.5281/zenodo.25218996 checked through the Zenodo API. Prior art checked on 2026-12-15: Table II of Parvaresh et al. in both the arXiv version (2406.06029v1) and the published IEEE version, Tables 1 and 2 of arXiv:2301.11423v2, arXiv:1408.4963, arXiv:1611.07188 and arXiv:2206.10193 (no larger code for these parameters), the Reed–Solomon construction of Shwayyea et al. (IEEE Access 2025, p = 7 example far smaller), and, beyond the sources in PRIOR_ART_PROOF.json, arXiv:2611.14819 (upper bounds only), the code files of Y. M. Chee's kendall-plotkin repository (October 2026, other parameters) and web, OpenAlex and GitHub searches."
+      },
+      "doi": "10.5281/zenodo.25218996",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 84,
+        "after": 87,
+        "by": "S. Bereg et al., arXiv:2301.11423",
+        "note": "best published lower bound",
+        "src": "https://arxiv.org/abs/2301.11423"
+      }
+    },
+    {
+      "id": "kendall-tau-code-n7-d8-29",
+      "kind": "permutation-code",
+      "family": "kendall-tau-permutation-codes-s7-s8",
+      "release": "combinatorial-designs",
+      "subdir": "releases/285-record-kendall-tau-permutation-codes-s7-s8",
+      "commit": "97a3665a8f55700d86f2862d36520540d36844d3",
+      "target": "Kendall τ permutation code size P(7, 8) (lower bound)",
+      "ours": "permutation code of length 7 with minimum Kendall τ-distance 8, 29 codewords",
+      "points": [
+        "P(7, 8) ≥ 29: 29 permutations of 7 symbols, minimum Kendall τ-distance 8 over all 406 pairs (159 pairs at distance 8, maximum distance 18) · file releases/285-record-kendall-tau-permutation-codes-s7-s8/codes/pk_n7_d8_m29.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "F. Parvaresh, R. Sobhani, A. Abdollahi, J. Bagherian, F. Jafari, M. Khatami, IEEE Trans. Inf. Theory 71(6), June 2025, Table II (published version): 28 codewords found by the authors",
+          "source": "https://doi.org/10.1109/TIT.2025.3561119",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "1 codeword above the best earlier lower bound 28; best published upper bound 45. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/285-record-kendall-tau-permutation-codes-s7-s8 at commit 97a3665 (= tag v1.28.0): SHA-256 of all 23 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition in C, counting adjacent swaps by bubble sort, sharing no code with the release): 29 distinct permutations, minimum distance 8, with the number of minimum-distance pairs and the maximum distance as stated in the release. Bundled verify_kendall_codes.py: all 16 codes verified, mutation control rejected. Zenodo DOI 10.5281/zenodo.25218996 checked through the Zenodo API. Prior art checked on 2026-12-15: Table II of Parvaresh et al. in both the arXiv version (2406.06029v1) and the published IEEE version, Tables 1 and 2 of arXiv:2301.11423v2, arXiv:1408.4963, arXiv:1611.07188 and arXiv:2206.10193 (no larger code for these parameters), the Reed–Solomon construction of Shwayyea et al. (IEEE Access 2025, p = 7 example far smaller), and, beyond the sources in PRIOR_ART_PROOF.json, arXiv:2611.14819 (upper bounds only), the code files of Y. M. Chee's kendall-plotkin repository (October 2026, other parameters) and web, OpenAlex and GitHub searches."
+      },
+      "doi": "10.5281/zenodo.25218996",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 28,
+        "after": 29,
+        "by": "F. Parvaresh et al. (IEEE Trans. Inf. Theory 2025)",
+        "note": "best published lower bound",
+        "src": "https://doi.org/10.1109/TIT.2025.3561119"
+      }
+    },
+    {
+      "id": "kendall-tau-code-n7-d9-16",
+      "kind": "permutation-code",
+      "family": "kendall-tau-permutation-codes-s7-s8",
+      "release": "combinatorial-designs",
+      "subdir": "releases/285-record-kendall-tau-permutation-codes-s7-s8",
+      "commit": "97a3665a8f55700d86f2862d36520540d36844d3",
+      "target": "Kendall τ permutation code size P(7, 9) (lower bound)",
+      "ours": "permutation code of length 7 with minimum Kendall τ-distance 9, 16 codewords",
+      "points": [
+        "P(7, 9) ≥ 16: 16 permutations of 7 symbols, minimum Kendall τ-distance 9 over all 120 pairs (35 pairs at distance 9, maximum distance 20) · file releases/285-record-kendall-tau-permutation-codes-s7-s8/codes/pk_n7_d9_m16.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "F. Parvaresh, R. Sobhani, A. Abdollahi, J. Bagherian, F. Jafari, M. Khatami, IEEE Trans. Inf. Theory 71(6), June 2025, Table II (published version): 15 codewords found by the authors",
+          "source": "https://doi.org/10.1109/TIT.2025.3561119",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "1 codeword above the best earlier lower bound 15; best published upper bound 28. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/285-record-kendall-tau-permutation-codes-s7-s8 at commit 97a3665 (= tag v1.28.0): SHA-256 of all 23 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition in C, counting adjacent swaps by bubble sort, sharing no code with the release): 16 distinct permutations, minimum distance 9, with the number of minimum-distance pairs and the maximum distance as stated in the release. Bundled verify_kendall_codes.py: all 16 codes verified, mutation control rejected. Zenodo DOI 10.5281/zenodo.25218996 checked through the Zenodo API. Prior art checked on 2026-12-15: Table II of Parvaresh et al. in both the arXiv version (2406.06029v1) and the published IEEE version, Tables 1 and 2 of arXiv:2301.11423v2, arXiv:1408.4963, arXiv:1611.07188 and arXiv:2206.10193 (no larger code for these parameters), the Reed–Solomon construction of Shwayyea et al. (IEEE Access 2025, p = 7 example far smaller), and, beyond the sources in PRIOR_ART_PROOF.json, arXiv:2611.14819 (upper bounds only), the code files of Y. M. Chee's kendall-plotkin repository (October 2026, other parameters) and web, OpenAlex and GitHub searches."
+      },
+      "doi": "10.5281/zenodo.25218996",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 15,
+        "after": 16,
+        "by": "F. Parvaresh et al. (IEEE Trans. Inf. Theory 2025)",
+        "note": "best published lower bound",
+        "src": "https://doi.org/10.1109/TIT.2025.3561119"
+      }
+    },
+    {
+      "id": "kendall-tau-code-n8-d3-4032",
+      "kind": "permutation-code",
+      "family": "kendall-tau-permutation-codes-s7-s8",
+      "release": "combinatorial-designs",
+      "subdir": "releases/285-record-kendall-tau-permutation-codes-s7-s8",
+      "commit": "97a3665a8f55700d86f2862d36520540d36844d3",
+      "target": "Kendall τ permutation code size P(8, 3) (lower bound)",
+      "ours": "permutation code of length 8 with minimum Kendall τ-distance 3, 4032 codewords",
+      "points": [
+        "P(8, 3) ≥ 4032: 4,032 permutations of 8 symbols, minimum Kendall τ-distance 3 over all 8,126,496 pairs (19,866 pairs at distance 3, maximum distance 28); invariant under a group of 42 left translations · file releases/285-record-kendall-tau-permutation-codes-s7-s8/codes/pk_n8_d3_m4032.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "F. Parvaresh, R. Sobhani, A. Abdollahi, J. Bagherian, F. Jafari, M. Khatami, IEEE Trans. Inf. Theory 71(6), June 2025, Table II (published version): 3696 codewords found by the authors",
+          "source": "https://doi.org/10.1109/TIT.2025.3561119",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "S. Bereg, W. Bumpass, M. Haghpanah, B. Malouf, I. H. Sudborough, arXiv:2301.11423v2 (2023), Table 1: 3,752 codewords",
+          "source": "https://arxiv.org/abs/2301.11423",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "280 codewords above the best earlier lower bound 3,752; best published upper bound 5,039. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/285-record-kendall-tau-permutation-codes-s7-s8 at commit 97a3665 (= tag v1.28.0): SHA-256 of all 23 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition in C, counting adjacent swaps by bubble sort, sharing no code with the release): 4,032 distinct permutations, minimum distance 3, with the number of minimum-distance pairs and the maximum distance as stated in the release. Bundled verify_kendall_codes.py: all 16 codes verified, mutation control rejected. Zenodo DOI 10.5281/zenodo.25218996 checked through the Zenodo API. Prior art checked on 2026-12-15: Table II of Parvaresh et al. in both the arXiv version (2406.06029v1) and the published IEEE version, Tables 1 and 2 of arXiv:2301.11423v2, arXiv:1408.4963, arXiv:1611.07188 and arXiv:2206.10193 (no larger code for these parameters), the Reed–Solomon construction of Shwayyea et al. (IEEE Access 2025, p = 7 example far smaller), and, beyond the sources in PRIOR_ART_PROOF.json, arXiv:2611.14819 (upper bounds only), the code files of Y. M. Chee's kendall-plotkin repository (October 2026, other parameters) and web, OpenAlex and GitHub searches."
+      },
+      "doi": "10.5281/zenodo.25218996",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 3752,
+        "after": 4032,
+        "by": "S. Bereg et al., arXiv:2301.11423",
+        "note": "best published lower bound",
+        "src": "https://arxiv.org/abs/2301.11423"
+      }
+    },
+    {
+      "id": "kendall-tau-code-n8-d4-2352",
+      "kind": "permutation-code",
+      "family": "kendall-tau-permutation-codes-s7-s8",
+      "release": "combinatorial-designs",
+      "subdir": "releases/285-record-kendall-tau-permutation-codes-s7-s8",
+      "commit": "97a3665a8f55700d86f2862d36520540d36844d3",
+      "target": "Kendall τ permutation code size P(8, 4) (lower bound)",
+      "ours": "permutation code of length 8 with minimum Kendall τ-distance 4, 2352 codewords",
+      "points": [
+        "P(8, 4) ≥ 2352: 2,352 permutations of 8 symbols, minimum Kendall τ-distance 4 over all 2,764,776 pairs (30,380 pairs at distance 4, maximum distance 28); invariant under a group of 56 left translations · file releases/285-record-kendall-tau-permutation-codes-s7-s8/codes/pk_n8_d4_m2352.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "F. Parvaresh, R. Sobhani, A. Abdollahi, J. Bagherian, F. Jafari, M. Khatami, IEEE Trans. Inf. Theory 71(6), June 2025, Table II (published version): 2184 codewords found by the authors",
+          "source": "https://doi.org/10.1109/TIT.2025.3561119",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "S. Bereg, W. Bumpass, M. Haghpanah, B. Malouf, I. H. Sudborough, arXiv:2301.11423v2 (2023), Table 1: 2,240 codewords",
+          "source": "https://arxiv.org/abs/2301.11423",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "A. Abiad, D. Jaramillo-Velez, K. D. Morris, J. Rosenthal, arXiv:2611.14819 (Nov 2026): upper bound P(8, 4) ≤ 2,879; no new lower bounds",
+          "source": "https://arxiv.org/abs/2611.14819",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "112 codewords above the best earlier lower bound 2,240; best published upper bound 2,879. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/285-record-kendall-tau-permutation-codes-s7-s8 at commit 97a3665 (= tag v1.28.0): SHA-256 of all 23 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition in C, counting adjacent swaps by bubble sort, sharing no code with the release): 2,352 distinct permutations, minimum distance 4, with the number of minimum-distance pairs and the maximum distance as stated in the release. Bundled verify_kendall_codes.py: all 16 codes verified, mutation control rejected. Zenodo DOI 10.5281/zenodo.25218996 checked through the Zenodo API. Prior art checked on 2026-12-15: Table II of Parvaresh et al. in both the arXiv version (2406.06029v1) and the published IEEE version, Tables 1 and 2 of arXiv:2301.11423v2, arXiv:1408.4963, arXiv:1611.07188 and arXiv:2206.10193 (no larger code for these parameters), the Reed–Solomon construction of Shwayyea et al. (IEEE Access 2025, p = 7 example far smaller), and, beyond the sources in PRIOR_ART_PROOF.json, arXiv:2611.14819 (upper bounds only), the code files of Y. M. Chee's kendall-plotkin repository (October 2026, other parameters) and web, OpenAlex and GitHub searches."
+      },
+      "doi": "10.5281/zenodo.25218996",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 2240,
+        "after": 2352,
+        "by": "S. Bereg et al., arXiv:2301.11423",
+        "note": "best published lower bound",
+        "src": "https://arxiv.org/abs/2301.11423"
+      }
+    },
+    {
+      "id": "kendall-tau-code-n8-d5-714",
+      "kind": "permutation-code",
+      "family": "kendall-tau-permutation-codes-s7-s8",
+      "release": "combinatorial-designs",
+      "subdir": "releases/285-record-kendall-tau-permutation-codes-s7-s8",
+      "commit": "97a3665a8f55700d86f2862d36520540d36844d3",
+      "target": "Kendall τ permutation code size P(8, 5) (lower bound)",
+      "ours": "permutation code of length 8 with minimum Kendall τ-distance 5, 714 codewords",
+      "points": [
+        "P(8, 5) ≥ 714: 714 permutations of 8 symbols, minimum Kendall τ-distance 5 over all 254,541 pairs (3,654 pairs at distance 5, maximum distance 28); invariant under a group of 21 left translations, closed under reversal · file releases/285-record-kendall-tau-permutation-codes-s7-s8/codes/pk_n8_d5_m714.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "F. Parvaresh, R. Sobhani, A. Abdollahi, J. Bagherian, F. Jafari, M. Khatami, IEEE Trans. Inf. Theory 71(6), June 2025, Table II (published version): 672 codewords found by the authors",
+          "source": "https://doi.org/10.1109/TIT.2025.3561119",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "S. Bereg, W. Bumpass, M. Haghpanah, B. Malouf, I. H. Sudborough, arXiv:2301.11423v2 (2023), Table 1: 672 codewords",
+          "source": "https://arxiv.org/abs/2301.11423",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "42 codewords above the best earlier lower bound 672; best published upper bound 1,152. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/285-record-kendall-tau-permutation-codes-s7-s8 at commit 97a3665 (= tag v1.28.0): SHA-256 of all 23 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition in C, counting adjacent swaps by bubble sort, sharing no code with the release): 714 distinct permutations, minimum distance 5, with the number of minimum-distance pairs and the maximum distance as stated in the release. Bundled verify_kendall_codes.py: all 16 codes verified, mutation control rejected. Zenodo DOI 10.5281/zenodo.25218996 checked through the Zenodo API. Prior art checked on 2026-12-15: Table II of Parvaresh et al. in both the arXiv version (2406.06029v1) and the published IEEE version, Tables 1 and 2 of arXiv:2301.11423v2, arXiv:1408.4963, arXiv:1611.07188 and arXiv:2206.10193 (no larger code for these parameters), the Reed–Solomon construction of Shwayyea et al. (IEEE Access 2025, p = 7 example far smaller), and, beyond the sources in PRIOR_ART_PROOF.json, arXiv:2611.14819 (upper bounds only), the code files of Y. M. Chee's kendall-plotkin repository (October 2026, other parameters) and web, OpenAlex and GitHub searches."
+      },
+      "doi": "10.5281/zenodo.25218996",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 672,
+        "after": 714,
+        "by": "S. Bereg et al., arXiv:2301.11423",
+        "note": "best published lower bound",
+        "src": "https://arxiv.org/abs/2301.11423"
+      }
+    },
+    {
+      "id": "kendall-tau-code-n8-d6-462",
+      "kind": "permutation-code",
+      "family": "kendall-tau-permutation-codes-s7-s8",
+      "release": "combinatorial-designs",
+      "subdir": "releases/285-record-kendall-tau-permutation-codes-s7-s8",
+      "commit": "97a3665a8f55700d86f2862d36520540d36844d3",
+      "target": "Kendall τ permutation code size P(8, 6) (lower bound)",
+      "ours": "permutation code of length 8 with minimum Kendall τ-distance 6, 462 codewords",
+      "points": [
+        "P(8, 6) ≥ 462: 462 permutations of 8 symbols, minimum Kendall τ-distance 6 over all 106,491 pairs (4,998 pairs at distance 6, maximum distance 26); invariant under a group of 21 left translations · file releases/285-record-kendall-tau-permutation-codes-s7-s8/codes/pk_n8_d6_m462.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "F. Parvaresh, R. Sobhani, A. Abdollahi, J. Bagherian, F. Jafari, M. Khatami, IEEE Trans. Inf. Theory 71(6), June 2025, Table II (published version): 392 codewords found by the authors",
+          "source": "https://doi.org/10.1109/TIT.2025.3561119",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "S. Bereg, W. Bumpass, M. Haghpanah, B. Malouf, I. H. Sudborough, arXiv:2301.11423v2 (2023), Table 1: 448 codewords",
+          "source": "https://arxiv.org/abs/2301.11423",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "14 codewords above the best earlier lower bound 448; best published upper bound 720. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/285-record-kendall-tau-permutation-codes-s7-s8 at commit 97a3665 (= tag v1.28.0): SHA-256 of all 23 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition in C, counting adjacent swaps by bubble sort, sharing no code with the release): 462 distinct permutations, minimum distance 6, with the number of minimum-distance pairs and the maximum distance as stated in the release. Bundled verify_kendall_codes.py: all 16 codes verified, mutation control rejected. Zenodo DOI 10.5281/zenodo.25218996 checked through the Zenodo API. Prior art checked on 2026-12-15: Table II of Parvaresh et al. in both the arXiv version (2406.06029v1) and the published IEEE version, Tables 1 and 2 of arXiv:2301.11423v2, arXiv:1408.4963, arXiv:1611.07188 and arXiv:2206.10193 (no larger code for these parameters), the Reed–Solomon construction of Shwayyea et al. (IEEE Access 2025, p = 7 example far smaller), and, beyond the sources in PRIOR_ART_PROOF.json, arXiv:2611.14819 (upper bounds only), the code files of Y. M. Chee's kendall-plotkin repository (October 2026, other parameters) and web, OpenAlex and GitHub searches."
+      },
+      "doi": "10.5281/zenodo.25218996",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 448,
+        "after": 462,
+        "by": "S. Bereg et al., arXiv:2301.11423",
+        "note": "best published lower bound",
+        "src": "https://arxiv.org/abs/2301.11423"
+      }
+    },
+    {
+      "id": "kendall-tau-code-n8-d7-194",
+      "kind": "permutation-code",
+      "family": "kendall-tau-permutation-codes-s7-s8",
+      "release": "combinatorial-designs",
+      "subdir": "releases/285-record-kendall-tau-permutation-codes-s7-s8",
+      "commit": "97a3665a8f55700d86f2862d36520540d36844d3",
+      "target": "Kendall τ permutation code size P(8, 7) (lower bound)",
+      "ours": "permutation code of length 8 with minimum Kendall τ-distance 7, 194 codewords",
+      "points": [
+        "P(8, 7) ≥ 194: 194 permutations of 8 symbols, minimum Kendall τ-distance 7 over all 18,721 pairs (879 pairs at distance 7, maximum distance 27) · file releases/285-record-kendall-tau-permutation-codes-s7-s8/codes/pk_n8_d7_m194.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "F. Parvaresh, R. Sobhani, A. Abdollahi, J. Bagherian, F. Jafari, M. Khatami, IEEE Trans. Inf. Theory 71(6), June 2025, Table II (published version): 168 codewords found by the authors",
+          "source": "https://doi.org/10.1109/TIT.2025.3561119",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "S. Bereg, W. Bumpass, M. Haghpanah, B. Malouf, I. H. Sudborough, arXiv:2301.11423v2 (2023), Table 1: 168 codewords",
+          "source": "https://arxiv.org/abs/2301.11423",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "26 codewords above the best earlier lower bound 168; best published upper bound 363. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/285-record-kendall-tau-permutation-codes-s7-s8 at commit 97a3665 (= tag v1.28.0): SHA-256 of all 23 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition in C, counting adjacent swaps by bubble sort, sharing no code with the release): 194 distinct permutations, minimum distance 7, with the number of minimum-distance pairs and the maximum distance as stated in the release. Bundled verify_kendall_codes.py: all 16 codes verified, mutation control rejected. Zenodo DOI 10.5281/zenodo.25218996 checked through the Zenodo API. Prior art checked on 2026-12-15: Table II of Parvaresh et al. in both the arXiv version (2406.06029v1) and the published IEEE version, Tables 1 and 2 of arXiv:2301.11423v2, arXiv:1408.4963, arXiv:1611.07188 and arXiv:2206.10193 (no larger code for these parameters), the Reed–Solomon construction of Shwayyea et al. (IEEE Access 2025, p = 7 example far smaller), and, beyond the sources in PRIOR_ART_PROOF.json, arXiv:2611.14819 (upper bounds only), the code files of Y. M. Chee's kendall-plotkin repository (October 2026, other parameters) and web, OpenAlex and GitHub searches."
+      },
+      "doi": "10.5281/zenodo.25218996",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 168,
+        "after": 194,
+        "by": "S. Bereg et al., arXiv:2301.11423",
+        "note": "best published lower bound",
+        "src": "https://arxiv.org/abs/2301.11423"
+      }
+    },
+    {
+      "id": "kendall-tau-code-n8-d8-140",
+      "kind": "permutation-code",
+      "family": "kendall-tau-permutation-codes-s7-s8",
+      "release": "combinatorial-designs",
+      "subdir": "releases/285-record-kendall-tau-permutation-codes-s7-s8",
+      "commit": "97a3665a8f55700d86f2862d36520540d36844d3",
+      "target": "Kendall τ permutation code size P(8, 8) (lower bound)",
+      "ours": "permutation code of length 8 with minimum Kendall τ-distance 8, 140 codewords",
+      "points": [
+        "P(8, 8) ≥ 140: 140 permutations of 8 symbols, minimum Kendall τ-distance 8 over all 9,730 pairs (1,302 pairs at distance 8, maximum distance 28); invariant under a group of 7 left translations, closed under reversal · file releases/285-record-kendall-tau-permutation-codes-s7-s8/codes/pk_n8_d8_m140.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "F. Parvaresh, R. Sobhani, A. Abdollahi, J. Bagherian, F. Jafari, M. Khatami, IEEE Trans. Inf. Theory 71(6), June 2025, Table II (published version): 126 codewords found by the authors; code rebuilt from Table VI and re-checked by us",
+          "source": "https://doi.org/10.1109/TIT.2025.3561119",
+          "recounted": true,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "S. Bereg, W. Bumpass, M. Haghpanah, B. Malouf, I. H. Sudborough, arXiv:2301.11423v2 (2023), Table 2: 115 codewords",
+          "source": "https://arxiv.org/abs/2301.11423",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "14 codewords above the best earlier lower bound 126; best published upper bound 242. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/285-record-kendall-tau-permutation-codes-s7-s8 at commit 97a3665 (= tag v1.28.0): SHA-256 of all 23 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition in C, counting adjacent swaps by bubble sort, sharing no code with the release): 140 distinct permutations, minimum distance 8, with the number of minimum-distance pairs and the maximum distance as stated in the release. Bundled verify_kendall_codes.py: all 16 codes verified, mutation control rejected. Zenodo DOI 10.5281/zenodo.25218996 checked through the Zenodo API. Prior art checked on 2026-12-15: Table II of Parvaresh et al. in both the arXiv version (2406.06029v1) and the published IEEE version, Tables 1 and 2 of arXiv:2301.11423v2, arXiv:1408.4963, arXiv:1611.07188 and arXiv:2206.10193 (no larger code for these parameters), the Reed–Solomon construction of Shwayyea et al. (IEEE Access 2025, p = 7 example far smaller), and, beyond the sources in PRIOR_ART_PROOF.json, arXiv:2611.14819 (upper bounds only), the code files of Y. M. Chee's kendall-plotkin repository (October 2026, other parameters) and web, OpenAlex and GitHub searches. The release README and PRIOR_ART_PROOF.json quote 115 as the earlier bound, which is the value in the 2024 arXiv version (v1) of Parvaresh et al.; the published version lists 126, and the 126-word code rebuilt from the subgroup generators and coset representatives in its Table VI has minimum distance 8 over all pairs."
+      },
+      "doi": "10.5281/zenodo.25218996",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 126,
+        "after": 140,
+        "by": "F. Parvaresh et al. (IEEE Trans. Inf. Theory 2025)",
+        "note": "best published lower bound",
+        "src": "https://doi.org/10.1109/TIT.2025.3561119"
+      }
+    },
+    {
+      "id": "kendall-tau-code-n8-d9-64",
+      "kind": "permutation-code",
+      "family": "kendall-tau-permutation-codes-s7-s8",
+      "release": "combinatorial-designs",
+      "subdir": "releases/285-record-kendall-tau-permutation-codes-s7-s8",
+      "commit": "97a3665a8f55700d86f2862d36520540d36844d3",
+      "target": "Kendall τ permutation code size P(8, 9) (lower bound)",
+      "ours": "permutation code of length 8 with minimum Kendall τ-distance 9, 64 codewords",
+      "points": [
+        "P(8, 9) ≥ 64: 64 permutations of 8 symbols, minimum Kendall τ-distance 9 over all 2,016 pairs (240 pairs at distance 9, maximum distance 27); invariant under a group of 8 left translations · file releases/285-record-kendall-tau-permutation-codes-s7-s8/codes/pk_n8_d9_m64.txt",
+        "ties, does not beat, the 64-word code of Parvaresh et al. (June 2025)"
+      ],
+      "compared_with": [
+        {
+          "text": "F. Parvaresh, R. Sobhani, A. Abdollahi, J. Bagherian, F. Jafari, M. Khatami, IEEE Trans. Inf. Theory 71(6), June 2025, Table II (published version): 64 codewords found by the authors; code rebuilt from Table VI and re-checked by us",
+          "source": "https://doi.org/10.1109/TIT.2025.3561119",
+          "recounted": true,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "S. Bereg, W. Bumpass, M. Haghpanah, B. Malouf, I. H. Sudborough, arXiv:2301.11423v2 (2023), Table 2: 57 codewords",
+          "source": "https://arxiv.org/abs/2301.11423",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "other-public",
+      "holder": "F. Parvaresh et al. (IEEE Trans. Inf. Theory 2025)",
+      "better": {
+        "name": "F. Parvaresh et al.",
+        "summary": "64 codewords, published June 2025, before the VerifyHash 64-word code, which ties it",
+        "where": "F. Parvaresh, R. Sobhani, A. Abdollahi, J. Bagherian, F. Jafari, M. Khatami, Improved Bounds on the Size of Permutation Codes Under Kendall τ-Metric, IEEE Trans. Inf. Theory 71(6):4156–4166, June 2025, Tables II and VI",
+        "url": "https://doi.org/10.1109/TIT.2025.3561119",
+        "file": "https://sciold.ui.ac.ir/~a.abdollahi/PDF/Abdollahi-2025-Improved-Bounds-Kendall.pdf",
+        "verified": "2026-12-15",
+        "how": "code rebuilt from the generators of H and the coset representatives S_H in Table VI (d = 9): |H| = 16, 64 distinct permutations as the union of 4 cosets, minimum Kendall τ-distance 9 over all 2,016 pairs"
+      },
+      "note": "ties, does not beat: the published IEEE version of Parvaresh et al. (June 2025) already has 64 codewords, so the record stays with the first publication. Not counted as ours; best upper bound 141",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/285-record-kendall-tau-permutation-codes-s7-s8 at commit 97a3665 (= tag v1.28.0): SHA-256 of all 23 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition in C, counting adjacent swaps by bubble sort, sharing no code with the release): 64 distinct permutations, minimum distance 9, with the number of minimum-distance pairs and the maximum distance as stated in the release. Bundled verify_kendall_codes.py: all 16 codes verified, mutation control rejected. Zenodo DOI 10.5281/zenodo.25218996 checked through the Zenodo API. Prior art checked on 2026-12-15: Table II of Parvaresh et al. in both the arXiv version (2406.06029v1) and the published IEEE version, Tables 1 and 2 of arXiv:2301.11423v2, arXiv:1408.4963, arXiv:1611.07188 and arXiv:2206.10193 (no larger code for these parameters), the Reed–Solomon construction of Shwayyea et al. (IEEE Access 2025, p = 7 example far smaller), and, beyond the sources in PRIOR_ART_PROOF.json, arXiv:2611.14819 (upper bounds only), the code files of Y. M. Chee's kendall-plotkin repository (October 2026, other parameters) and web, OpenAlex and GitHub searches. The release README and PRIOR_ART_PROOF.json quote 57 as the earlier bound, which is the value in the 2024 arXiv version (v1) of Parvaresh et al.; the published version lists 64, and the 64-word code rebuilt from the subgroup generators and coset representatives in its Table VI has minimum distance 9 over all pairs."
+      },
+      "doi": "10.5281/zenodo.25218996"
+    },
+    {
+      "id": "kendall-tau-code-n8-d10-56",
+      "kind": "permutation-code",
+      "family": "kendall-tau-permutation-codes-s7-s8",
+      "release": "combinatorial-designs",
+      "subdir": "releases/285-record-kendall-tau-permutation-codes-s7-s8",
+      "commit": "97a3665a8f55700d86f2862d36520540d36844d3",
+      "target": "Kendall τ permutation code size P(8, 10) (lower bound)",
+      "ours": "permutation code of length 8 with minimum Kendall τ-distance 10, 56 codewords",
+      "points": [
+        "P(8, 10) ≥ 56: 56 permutations of 8 symbols, minimum Kendall τ-distance 10 over all 1,540 pairs (518 pairs at distance 10, maximum distance 28); invariant under a group of 7 left translations, closed under reversal · file releases/285-record-kendall-tau-permutation-codes-s7-s8/codes/pk_n8_d10_m56.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "F. Parvaresh, R. Sobhani, A. Abdollahi, J. Bagherian, F. Jafari, M. Khatami, IEEE Trans. Inf. Theory 71(6), June 2025, Table II (published version): 49 codewords found by the authors; code rebuilt from Table VI and re-checked by us",
+          "source": "https://doi.org/10.1109/TIT.2025.3561119",
+          "recounted": true,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "S. Bereg, W. Bumpass, M. Haghpanah, B. Malouf, I. H. Sudborough, arXiv:2301.11423v2 (2023), Table 2: 43 codewords",
+          "source": "https://arxiv.org/abs/2301.11423",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "7 codewords above the best earlier lower bound 49; best published upper bound 99. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/285-record-kendall-tau-permutation-codes-s7-s8 at commit 97a3665 (= tag v1.28.0): SHA-256 of all 23 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition in C, counting adjacent swaps by bubble sort, sharing no code with the release): 56 distinct permutations, minimum distance 10, with the number of minimum-distance pairs and the maximum distance as stated in the release. Bundled verify_kendall_codes.py: all 16 codes verified, mutation control rejected. Zenodo DOI 10.5281/zenodo.25218996 checked through the Zenodo API. Prior art checked on 2026-12-15: Table II of Parvaresh et al. in both the arXiv version (2406.06029v1) and the published IEEE version, Tables 1 and 2 of arXiv:2301.11423v2, arXiv:1408.4963, arXiv:1611.07188 and arXiv:2206.10193 (no larger code for these parameters), the Reed–Solomon construction of Shwayyea et al. (IEEE Access 2025, p = 7 example far smaller), and, beyond the sources in PRIOR_ART_PROOF.json, arXiv:2611.14819 (upper bounds only), the code files of Y. M. Chee's kendall-plotkin repository (October 2026, other parameters) and web, OpenAlex and GitHub searches. The release README and PRIOR_ART_PROOF.json quote 48 as the earlier bound, which is the value in the 2024 arXiv version (v1) of Parvaresh et al.; the published version lists 49, and the 49-word code rebuilt from the subgroup generators and coset representatives in its Table VI has minimum distance 10 over all pairs."
+      },
+      "doi": "10.5281/zenodo.25218996",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 49,
+        "after": 56,
+        "by": "F. Parvaresh et al. (IEEE Trans. Inf. Theory 2025)",
+        "note": "best published lower bound",
+        "src": "https://doi.org/10.1109/TIT.2025.3561119"
+      }
+    },
+    {
+      "id": "kendall-tau-code-n8-d11-28",
+      "kind": "permutation-code",
+      "family": "kendall-tau-permutation-codes-s7-s8",
+      "release": "combinatorial-designs",
+      "subdir": "releases/285-record-kendall-tau-permutation-codes-s7-s8",
+      "commit": "97a3665a8f55700d86f2862d36520540d36844d3",
+      "target": "Kendall τ permutation code size P(8, 11) (lower bound)",
+      "ours": "permutation code of length 8 with minimum Kendall τ-distance 11, 28 codewords",
+      "points": [
+        "P(8, 11) ≥ 28: 28 permutations of 8 symbols, minimum Kendall τ-distance 11 over all 378 pairs (84 pairs at distance 11, maximum distance 23); invariant under a group of 7 left translations · file releases/285-record-kendall-tau-permutation-codes-s7-s8/codes/pk_n8_d11_m28.txt",
+        "ties, does not beat, the 28-word code of Parvaresh et al. (June 2025)"
+      ],
+      "compared_with": [
+        {
+          "text": "F. Parvaresh, R. Sobhani, A. Abdollahi, J. Bagherian, F. Jafari, M. Khatami, IEEE Trans. Inf. Theory 71(6), June 2025, Table II (published version): 28 codewords found by the authors; code rebuilt from Table VI and re-checked by us",
+          "source": "https://doi.org/10.1109/TIT.2025.3561119",
+          "recounted": true,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "S. Bereg, W. Bumpass, M. Haghpanah, B. Malouf, I. H. Sudborough, arXiv:2301.11423v2 (2023), Table 2: 26 codewords",
+          "source": "https://arxiv.org/abs/2301.11423",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "other-public",
+      "holder": "F. Parvaresh et al. (IEEE Trans. Inf. Theory 2025)",
+      "better": {
+        "name": "F. Parvaresh et al.",
+        "summary": "28 codewords, published June 2025, before the VerifyHash 28-word code, which ties it",
+        "where": "F. Parvaresh, R. Sobhani, A. Abdollahi, J. Bagherian, F. Jafari, M. Khatami, Improved Bounds on the Size of Permutation Codes Under Kendall τ-Metric, IEEE Trans. Inf. Theory 71(6):4156–4166, June 2025, Tables II and VI",
+        "url": "https://doi.org/10.1109/TIT.2025.3561119",
+        "file": "https://sciold.ui.ac.ir/~a.abdollahi/PDF/Abdollahi-2025-Improved-Bounds-Kendall.pdf",
+        "verified": "2026-12-15",
+        "how": "code rebuilt from the generators of H and the coset representatives S_H in Table VI (d = 11): |H| = 7, 28 distinct permutations as the union of 4 cosets, minimum Kendall τ-distance 11 over all 378 pairs"
+      },
+      "note": "ties, does not beat: the published IEEE version of Parvaresh et al. (June 2025) already has 28 codewords, so the record stays with the first publication. Not counted as ours; best upper bound 64",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/285-record-kendall-tau-permutation-codes-s7-s8 at commit 97a3665 (= tag v1.28.0): SHA-256 of all 23 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition in C, counting adjacent swaps by bubble sort, sharing no code with the release): 28 distinct permutations, minimum distance 11, with the number of minimum-distance pairs and the maximum distance as stated in the release. Bundled verify_kendall_codes.py: all 16 codes verified, mutation control rejected. Zenodo DOI 10.5281/zenodo.25218996 checked through the Zenodo API. Prior art checked on 2026-12-15: Table II of Parvaresh et al. in both the arXiv version (2406.06029v1) and the published IEEE version, Tables 1 and 2 of arXiv:2301.11423v2, arXiv:1408.4963, arXiv:1611.07188 and arXiv:2206.10193 (no larger code for these parameters), the Reed–Solomon construction of Shwayyea et al. (IEEE Access 2025, p = 7 example far smaller), and, beyond the sources in PRIOR_ART_PROOF.json, arXiv:2611.14819 (upper bounds only), the code files of Y. M. Chee's kendall-plotkin repository (October 2026, other parameters) and web, OpenAlex and GitHub searches. The release README and PRIOR_ART_PROOF.json quote 26 as the earlier bound, which is the value in the 2024 arXiv version (v1) of Parvaresh et al.; the published version lists 28, and the 28-word code rebuilt from the subgroup generators and coset representatives in its Table VI has minimum distance 11 over all pairs."
+      },
+      "doi": "10.5281/zenodo.25218996"
+    },
+    {
+      "id": "kendall-tau-code-n8-d13-17",
+      "kind": "permutation-code",
+      "family": "kendall-tau-permutation-codes-s7-s8",
+      "release": "combinatorial-designs",
+      "subdir": "releases/285-record-kendall-tau-permutation-codes-s7-s8",
+      "commit": "97a3665a8f55700d86f2862d36520540d36844d3",
+      "target": "Kendall τ permutation code size P(8, 13) (lower bound)",
+      "ours": "permutation code of length 8 with minimum Kendall τ-distance 13, 17 codewords",
+      "points": [
+        "P(8, 13) ≥ 17: 17 permutations of 8 symbols, minimum Kendall τ-distance 13 over all 136 pairs (38 pairs at distance 13, maximum distance 28) · file releases/285-record-kendall-tau-permutation-codes-s7-s8/codes/pk_n8_d13_m17.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "F. Parvaresh, R. Sobhani, A. Abdollahi, J. Bagherian, F. Jafari, M. Khatami, IEEE Trans. Inf. Theory 71(6), June 2025, Table II (published version): 14 codewords found by the authors",
+          "source": "https://doi.org/10.1109/TIT.2025.3561119",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "S. Bereg, W. Bumpass, M. Haghpanah, B. Malouf, I. H. Sudborough, arXiv:2301.11423v2 (2023), Table 2: 15 codewords",
+          "source": "https://arxiv.org/abs/2301.11423",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "2 codewords above the best earlier lower bound 15; best published upper bound 32. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/285-record-kendall-tau-permutation-codes-s7-s8 at commit 97a3665 (= tag v1.28.0): SHA-256 of all 23 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition in C, counting adjacent swaps by bubble sort, sharing no code with the release): 17 distinct permutations, minimum distance 13, with the number of minimum-distance pairs and the maximum distance as stated in the release. Bundled verify_kendall_codes.py: all 16 codes verified, mutation control rejected. Zenodo DOI 10.5281/zenodo.25218996 checked through the Zenodo API. Prior art checked on 2026-12-15: Table II of Parvaresh et al. in both the arXiv version (2406.06029v1) and the published IEEE version, Tables 1 and 2 of arXiv:2301.11423v2, arXiv:1408.4963, arXiv:1611.07188 and arXiv:2206.10193 (no larger code for these parameters), the Reed–Solomon construction of Shwayyea et al. (IEEE Access 2025, p = 7 example far smaller), and, beyond the sources in PRIOR_ART_PROOF.json, arXiv:2611.14819 (upper bounds only), the code files of Y. M. Chee's kendall-plotkin repository (October 2026, other parameters) and web, OpenAlex and GitHub searches."
+      },
+      "doi": "10.5281/zenodo.25218996",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 15,
+        "after": 17,
+        "by": "S. Bereg et al., arXiv:2301.11423",
+        "note": "best published lower bound",
+        "src": "https://arxiv.org/abs/2301.11423"
+      }
     }
   ],
   "repository": "https://github.com/verifyhash/records",
