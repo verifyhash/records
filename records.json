@@ -2070,6 +2070,19 @@
       },
       "doi": "10.5281/zenodo.25237584",
       "page": null
+    },
+    {
+      "id": "binius-tower-grostl-latticefold-tuov",
+      "title": "Binius binary tower, Grøstl-256, LatticeFold/Goldilocks, LaBRADOR and TUOV circuits (zero-NOT)",
+      "kind": "circuit",
+      "intro": "24 zero-NOT straight-line Boolean circuits (5 pure {XOR}, 18 pure {AND, XOR}, 1 {AND, XOR, XNOR}; 0 NOT, 0 dead gates, 0 unused inputs) covering Binius Wiedemann binary tower fields T_3..T_7, Grøstl-256 MixBytes and 512-bit round core, LatticeFold/Goldilocks (p = 2^64 − 2^32 + 1) and LaBRADOR (q = 2^32 − 5) modular adders and Solinas reducers, and TUOV 2×2 matrix inversions over GF(16) and GF(256). Highlights: Grøstl MixBytes in 384 XOR at depth 10 (beating the 432-XOR spec formula by 11.1% and our earlier 392-XOR circuit) and 536 XOR at exact D_min = 5; Wiedemann tower inversions for T_4..T_7 in 104 / 284 / 689 / 1,589 AND (AD 7..13); T_7 Frobenius squaring in 591 XOR; explicit AES <-> T_3 field isomorphism pair (11 / 12 XOR); Goldilocks modular addition in 190 AND or AD 8 and 128→64 Solinas reduction in 318 AND; LaBRADOR modular addition in 94 AND or AD 7 and 64→32 Solinas reduction in 161 AND; and TUOV 2×2 matrix inversion in 59 AND (GF(16)) and 176 AND (GF(256)). Circuits tied or beaten by earlier published bounds or earlier VerifyHash releases (T_3..T_7 multipliers, T_3 inversion at 32 AND, and the 2,048-AND Grøstl-256 single-round core) are listed as not counted. LSB-first bit order. Gates · AND gates · gate depth · AND-depth.",
+      "release": "boolean-circuits",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_circuits.py, 24/24 PASS, including official SHA-3 Grøstl-256 KATs for '' and 'abc' through 10-round P_512/Q_512 and 24/24 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 24 gate lists in releases/314-binius-tower-grostl-latticefold-tuov-circuits at commit e4e37a3 (= tag v1.45.0): all 31 entries in SHA256SUMS matched; gates, AND, XOR, XNOR, NOT (0 throughout), gate depth, AND-depth, basis, topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file headers for all 24. Functional correctness verified against from-scratch reference arithmetic: Wiedemann binary tower T_3..T_7 multiplication (1,024 vectors each, including all basis pairs for T_3/T_4) and inversion (exhaustive 256/256 for T_3, 1,024 vectors including 0->0 and x*inv(x)=1 for T_4..T_7), exhaustive 256/256 linearity, mutual-inverse and homomorphism checks for the AES<->T_3 isomorphism pair, 128 basis + 1,024 random vectors for T_7 Frobenius squaring, 64 basis + 1,024 random columns for both Grøstl MixBytes circuits, 514 full 512-bit states for grostl256_round_512, 4,096 boundary+random vectors each for Goldilocks/LaBRADOR modular adders and Solinas reducers, and 4,096 vectors (including 256+ singular matrices mapping to 0) each for TUOV GF(16)/GF(256) 2x2 matrix inversion; 0 mismatches. Zenodo DOI 10.5281/zenodo.25239075 checked (VerifyHash, 2026-12-15, version 1.45.0, linked to boolean-circuits v1.45.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: Diamond & Posen (ePrint 2023/1784), ePrint 2026/2877, GOATNetwork/bitcoin-stark-verifier issue #22, Cenk & Özbudak (J. Complexity 2010), Ballet et al. (Russ. Math. Surveys 2021, arXiv 1906.07456), Boyar & Peralta (ePrint 2009/191), NIST Circuit Complexity / usnistgov/Circuits, Swapnil-jain/gf2m-circuits, Grøstl SHA-3 Round 3 spec & Byte Slicing Grøstl (SECRYPT 2011), TUOV NIST PQC spec & Kannwischer et al. (TCHES 2023), and LatticeFold (ePrint 2024/257) / LaBRADOR (ePrint 2022/1341)."
+      },
+      "doi": "10.5281/zenodo.25239075",
+      "page": null
     }
   ],
   "records": [
@@ -6276,9 +6289,9 @@
           "checked": "2026-12-12"
         }
       ],
-      "standing": "first-published",
+      "standing": "not-a-record",
       "holder": "VerifyHash",
-      "note": null,
+      "note": "superseded on both fewest AND (191 → 190 AND) and lowest AND-depth (AD 9 → 8) by VerifyHash's later release (binius314-goldilocks-modadd, doi:10.5281/zenodo.25239075); earlier 732-gate / GD-19 Pareto points kept for reference",
       "verified": {
         "date": "2026-12-12",
         "how": "independent evaluator run on all 20 gate lists at commit b20d8f1: bitsliced evaluation of 24,900 vectors per binary 31-bit circuit, 20,070 per M31 squaring circuit and 38,496 per Goldilocks circuit (all pairs of boundary values 0, 1, 2, p − 1, p − 2, (p ± 1)/2, 2^k mod p and p − 2^k, plus 20,000 random canonical vectors), all outputs equal to the reference result mod p; gate counts, gate depth, AND-depth and dead gates recomputed and matched to circuits/index.json; Zenodo DOI and SHA256SUMS checked"
@@ -54704,9 +54717,9 @@
           "checked": "2026-12-14"
         }
       ],
-      "standing": "first-published",
+      "standing": "not-a-record",
       "holder": "VerifyHash",
-      "note": "392 XOR at depth 10 or 440 XOR at depth 6; no published SLP for this matrix was found. No optimality is claimed",
+      "note": "superseded on both min-XOR (392 → 384 XOR at depth 10) and min-depth (GD 6 → exact D_min = 5) by VerifyHash's later release (binius314-grostl-mixbytes, doi:10.5281/zenodo.25239075); earlier 392-XOR / 440-XOR (GD 6) points kept for reference",
       "verified": {
         "date": "2026-12-14",
         "how": "independent evaluator (written from scratch, sharing no code with the release) run one circuit at a time, in batches of at most 4,096 vectors (peak RSS 118 MiB), on all 29 gate lists in releases/246-iso-sm3-sha3-finalists-caesar-acorn-morus-circuits at commit c16ed48 (= tag v1.29.0): all 36 files in SHA256SUMS matched; gates, AND, XOR, XNOR, gate depth, AND-depth, the {AND, XOR, XNOR} basis (0 NOT), topological order, zero dead gates and no unused inputs recomputed and matched to circuits/index.json, the file headers and the file-name tags for all 29. Function, against reference implementations written from the specifications and first checked on published test vectors (SM3 'abc' and 'abcd'×16 digests; Grøstl-256 and Grøstl-512 of the empty message, built from the reference P and Q; JH-256 of the empty message, built from the reference E8; the all-zero Threefish-256 and Threefish-512 Skein 1.3 vectors; the ACORN-128v3 all-zero empty tag 835e5317…; the MORUS-640-128 and MORUS-1280-128 empty-message tags from the Linux kernel testmgr.h vectors): SM3 compression on 513 vectors (IV + 'abc' block, all-0, all-1, 510 random); Grøstl P512 / Q512 / P1024 / Q1024 on 256 states each (all-0, all-1, 254 random; byte k at column k div 8, row k mod 8, bits LSB-first); MixBytes on all 64 unit vectors, all-0, all-1 and 960 random columns; JH E8 on 128 states (MSB-first bits); JH S0 / S1 on all 16 inputs; Threefish-256 / -512 encryption on 256 (key, tweak, plaintext) triples incl. all-zero; ACORN-128v3 32-step update on 512 random (state, message) vectors, initialization on 128 and empty-AEAD tag on 64 (key, nonce) pairs incl. all-zero; MORUS StateUpdate on 512 random (state, message) vectors and 16-round initialization on 256 (key, nonce) pairs incl. the kernel test vector; 0 mismatches, and changing the last gate's type was detected on every circuit. Zenodo DOI 10.5281/zenodo.25195292 checked (VerifyHash, 2026-12-14, version 1.29.0, same title, linked to the boolean-circuits v1.29.0 GitHub release; its metadata also links a repository named iso-sm3-sha3-finalists-caesar-acorn-morus-circuits, which we did not use). The bundled verifier was not run"
@@ -71571,6 +71584,436 @@
         "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
       },
       "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "binius314-grostl-mixbytes",
+      "kind": "circuit",
+      "family": "binius-tower-grostl-latticefold-tuov",
+      "release": "boolean-circuits",
+      "subdir": "releases/314-binius-tower-grostl-latticefold-tuov-circuits",
+      "commit": "e4e37a37d6f2980c44b565b56f3e569b135dab43",
+      "target": "Grøstl MixBytes column transform, 8×8 circulant MDS matrix circ(2, 2, 3, 4, 5, 3, 5, 7) over GF(2^8)/0x11B (64 in → 64), fewest XOR and exact D_min = 5",
+      "ours": "384 XOR @ depth 10; 536 XOR @ exact D_min = 5",
+      "points": [
+        "384 g · 0 AND · GD 10 · AD 0 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/grostl_mixbytes_col_minxor.slp",
+        "536 g · 0 AND · GD 5 · AD 0 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/grostl_mixbytes_col_d5.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Grøstl SHA-3 Round 3 specification (Gauravaram et al., 2011) and Byte Slicing Grøstl (SECRYPT 2011): 48 byte-XORs + 16 doublings per column = 432 bit-XORs",
+          "source": "https://www.groestl.info/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "VerifyHash earlier release (groestl-mixbytes, doi:10.5281/zenodo.25195292): 392 XOR @ GD 10 and 440 XOR @ GD 6; beaten here by 384 XOR @ GD 10 and exact D_min = 5",
+          "source": "https://doi.org/10.5281/zenodo.25195292",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Horner shift identity s_1[i] = s_0[i+3 mod 8] gives 384 XOR at depth 10; exact D_min = ceil(log_2 25) = 5 witness in 536 XOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_circuits.py, 24/24 PASS, including official SHA-3 Grøstl-256 KATs for '' and 'abc' through 10-round P_512/Q_512 and 24/24 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 24 gate lists in releases/314-binius-tower-grostl-latticefold-tuov-circuits at commit e4e37a3 (= tag v1.45.0): all 31 entries in SHA256SUMS matched; gates, AND, XOR, XNOR, NOT (0 throughout), gate depth, AND-depth, basis, topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file headers for all 24. Functional correctness verified against from-scratch reference arithmetic: Wiedemann binary tower T_3..T_7 multiplication (1,024 vectors each, including all basis pairs for T_3/T_4) and inversion (exhaustive 256/256 for T_3, 1,024 vectors including 0->0 and x*inv(x)=1 for T_4..T_7), exhaustive 256/256 linearity, mutual-inverse and homomorphism checks for the AES<->T_3 isomorphism pair, 128 basis + 1,024 random vectors for T_7 Frobenius squaring, 64 basis + 1,024 random columns for both Grøstl MixBytes circuits, 514 full 512-bit states for grostl256_round_512, 4,096 boundary+random vectors each for Goldilocks/LaBRADOR modular adders and Solinas reducers, and 4,096 vectors (including 256+ singular matrices mapping to 0) each for TUOV GF(16)/GF(256) 2x2 matrix inversion; 0 mismatches. Zenodo DOI 10.5281/zenodo.25239075 checked (VerifyHash, 2026-12-15, version 1.45.0, linked to boolean-circuits v1.45.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: Diamond & Posen (ePrint 2023/1784), ePrint 2026/2877, GOATNetwork/bitcoin-stark-verifier issue #22, Cenk & Özbudak (J. Complexity 2010), Ballet et al. (Russ. Math. Surveys 2021, arXiv 1906.07456), Boyar & Peralta (ePrint 2009/191), NIST Circuit Complexity / usnistgov/Circuits, Swapnil-jain/gf2m-circuits, Grøstl SHA-3 Round 3 spec & Byte Slicing Grøstl (SECRYPT 2011), TUOV NIST PQC spec & Kannwischer et al. (TCHES 2023), and LatticeFold (ePrint 2024/257) / LaBRADOR (ePrint 2022/1341)."
+      },
+      "doi": "10.5281/zenodo.25239075",
+      "headline": {
+        "metric": "XOR",
+        "before": 432,
+        "after": 384,
+        "by": "Grøstl spec / Byte Slicing Grøstl (2011)",
+        "src": "https://www.groestl.info/",
+        "note": "48 byte-XORs + 16 doublings per column"
+      }
+    },
+    {
+      "id": "binius314-t4-gf65536-inv",
+      "kind": "circuit",
+      "family": "binius-tower-grostl-latticefold-tuov",
+      "release": "boolean-circuits",
+      "subdir": "releases/314-binius-tower-grostl-latticefold-tuov-circuits",
+      "commit": "e4e37a37d6f2980c44b565b56f3e569b135dab43",
+      "target": "Binius Wiedemann binary tower T_4 = GF(2^16) inversion x → x^(2^16 − 2) (0 → 0), pure {AND, XOR} (16 in → 16)",
+      "ours": "559 gates · 104 AND · GD 45",
+      "points": [
+        "559 g · 104 AND · GD 45 · AD 7 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/binius_t4_gf65536_inv.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Karatsuba tower descent baseline: 113 AND; Diamond & Posen (Binius, EUROCRYPT 2025, ePrint 2023/1784) defines T_0..T_7 with no published gate list or AND count for tower inversion; VerifyHash earlier polynomial-basis GF(2^16) inverter (ag-gf216-inv) uses 300 AND",
+          "source": "https://eprint.iacr.org/2023/1784",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "tower-norm descent terminating at a 5-AND, AD-3 normal-basis T_2 inverter",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_circuits.py, 24/24 PASS, including official SHA-3 Grøstl-256 KATs for '' and 'abc' through 10-round P_512/Q_512 and 24/24 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 24 gate lists in releases/314-binius-tower-grostl-latticefold-tuov-circuits at commit e4e37a3 (= tag v1.45.0): all 31 entries in SHA256SUMS matched; gates, AND, XOR, XNOR, NOT (0 throughout), gate depth, AND-depth, basis, topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file headers for all 24. Functional correctness verified against from-scratch reference arithmetic: Wiedemann binary tower T_3..T_7 multiplication (1,024 vectors each, including all basis pairs for T_3/T_4) and inversion (exhaustive 256/256 for T_3, 1,024 vectors including 0->0 and x*inv(x)=1 for T_4..T_7), exhaustive 256/256 linearity, mutual-inverse and homomorphism checks for the AES<->T_3 isomorphism pair, 128 basis + 1,024 random vectors for T_7 Frobenius squaring, 64 basis + 1,024 random columns for both Grøstl MixBytes circuits, 514 full 512-bit states for grostl256_round_512, 4,096 boundary+random vectors each for Goldilocks/LaBRADOR modular adders and Solinas reducers, and 4,096 vectors (including 256+ singular matrices mapping to 0) each for TUOV GF(16)/GF(256) 2x2 matrix inversion; 0 mismatches. Zenodo DOI 10.5281/zenodo.25239075 checked (VerifyHash, 2026-12-15, version 1.45.0, linked to boolean-circuits v1.45.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: Diamond & Posen (ePrint 2023/1784), ePrint 2026/2877, GOATNetwork/bitcoin-stark-verifier issue #22, Cenk & Özbudak (J. Complexity 2010), Ballet et al. (Russ. Math. Surveys 2021, arXiv 1906.07456), Boyar & Peralta (ePrint 2009/191), NIST Circuit Complexity / usnistgov/Circuits, Swapnil-jain/gf2m-circuits, Grøstl SHA-3 Round 3 spec & Byte Slicing Grøstl (SECRYPT 2011), TUOV NIST PQC spec & Kannwischer et al. (TCHES 2023), and LatticeFold (ePrint 2024/257) / LaBRADOR (ePrint 2022/1341)."
+      },
+      "doi": "10.5281/zenodo.25239075"
+    },
+    {
+      "id": "binius314-t5-gf2p32-inv",
+      "kind": "circuit",
+      "family": "binius-tower-grostl-latticefold-tuov",
+      "release": "boolean-circuits",
+      "subdir": "releases/314-binius-tower-grostl-latticefold-tuov-circuits",
+      "commit": "e4e37a37d6f2980c44b565b56f3e569b135dab43",
+      "target": "Binius Wiedemann binary tower T_5 = GF(2^32) inversion x → x^(2^32 − 2) (0 → 0), pure {AND, XOR} (32 in → 32)",
+      "ours": "2,314 gates · 284 AND · GD 76",
+      "points": [
+        "2,314 g · 284 AND · GD 76 · AD 9 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/binius_t5_gf2p32_inv.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Karatsuba tower descent baseline: 356 AND; no published gate-level netlist for Wiedemann T_5 inversion found; VerifyHash earlier polynomial-basis GF(2^32) inverter (ag-gf232-inv) uses 945 AND",
+          "source": "https://eprint.iacr.org/2023/1784",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "tower-norm descent with shared linear evaluation across lift multiplications",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_circuits.py, 24/24 PASS, including official SHA-3 Grøstl-256 KATs for '' and 'abc' through 10-round P_512/Q_512 and 24/24 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 24 gate lists in releases/314-binius-tower-grostl-latticefold-tuov-circuits at commit e4e37a3 (= tag v1.45.0): all 31 entries in SHA256SUMS matched; gates, AND, XOR, XNOR, NOT (0 throughout), gate depth, AND-depth, basis, topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file headers for all 24. Functional correctness verified against from-scratch reference arithmetic: Wiedemann binary tower T_3..T_7 multiplication (1,024 vectors each, including all basis pairs for T_3/T_4) and inversion (exhaustive 256/256 for T_3, 1,024 vectors including 0->0 and x*inv(x)=1 for T_4..T_7), exhaustive 256/256 linearity, mutual-inverse and homomorphism checks for the AES<->T_3 isomorphism pair, 128 basis + 1,024 random vectors for T_7 Frobenius squaring, 64 basis + 1,024 random columns for both Grøstl MixBytes circuits, 514 full 512-bit states for grostl256_round_512, 4,096 boundary+random vectors each for Goldilocks/LaBRADOR modular adders and Solinas reducers, and 4,096 vectors (including 256+ singular matrices mapping to 0) each for TUOV GF(16)/GF(256) 2x2 matrix inversion; 0 mismatches. Zenodo DOI 10.5281/zenodo.25239075 checked (VerifyHash, 2026-12-15, version 1.45.0, linked to boolean-circuits v1.45.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: Diamond & Posen (ePrint 2023/1784), ePrint 2026/2877, GOATNetwork/bitcoin-stark-verifier issue #22, Cenk & Özbudak (J. Complexity 2010), Ballet et al. (Russ. Math. Surveys 2021, arXiv 1906.07456), Boyar & Peralta (ePrint 2009/191), NIST Circuit Complexity / usnistgov/Circuits, Swapnil-jain/gf2m-circuits, Grøstl SHA-3 Round 3 spec & Byte Slicing Grøstl (SECRYPT 2011), TUOV NIST PQC spec & Kannwischer et al. (TCHES 2023), and LatticeFold (ePrint 2024/257) / LaBRADOR (ePrint 2022/1341)."
+      },
+      "doi": "10.5281/zenodo.25239075"
+    },
+    {
+      "id": "binius314-t6-gf2p64-inv",
+      "kind": "circuit",
+      "family": "binius-tower-grostl-latticefold-tuov",
+      "release": "boolean-circuits",
+      "subdir": "releases/314-binius-tower-grostl-latticefold-tuov-circuits",
+      "commit": "e4e37a37d6f2980c44b565b56f3e569b135dab43",
+      "target": "Binius Wiedemann binary tower T_6 = GF(2^64) inversion x → x^(2^64 − 2) (0 → 0), pure {AND, XOR} (64 in → 64)",
+      "ours": "9,220 gates · 689 AND · GD 117",
+      "points": [
+        "9,220 g · 689 AND · GD 117 · AD 11 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/binius_t6_gf2p64_inv.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Karatsuba tower descent baseline: 1,085 AND; no published gate-level netlist for Wiedemann T_6 inversion found; also fewer AND and lower GD than VerifyHash earlier polynomial-basis GF(2^64) inverters (pqc288-preon-gf64-inv at 702 AND / GD 170; ag-gf264-inv at 2,376 AND)",
+          "source": "https://eprint.iacr.org/2023/1784",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "tower-norm descent using CRT bilinear subfield multipliers",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_circuits.py, 24/24 PASS, including official SHA-3 Grøstl-256 KATs for '' and 'abc' through 10-round P_512/Q_512 and 24/24 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 24 gate lists in releases/314-binius-tower-grostl-latticefold-tuov-circuits at commit e4e37a3 (= tag v1.45.0): all 31 entries in SHA256SUMS matched; gates, AND, XOR, XNOR, NOT (0 throughout), gate depth, AND-depth, basis, topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file headers for all 24. Functional correctness verified against from-scratch reference arithmetic: Wiedemann binary tower T_3..T_7 multiplication (1,024 vectors each, including all basis pairs for T_3/T_4) and inversion (exhaustive 256/256 for T_3, 1,024 vectors including 0->0 and x*inv(x)=1 for T_4..T_7), exhaustive 256/256 linearity, mutual-inverse and homomorphism checks for the AES<->T_3 isomorphism pair, 128 basis + 1,024 random vectors for T_7 Frobenius squaring, 64 basis + 1,024 random columns for both Grøstl MixBytes circuits, 514 full 512-bit states for grostl256_round_512, 4,096 boundary+random vectors each for Goldilocks/LaBRADOR modular adders and Solinas reducers, and 4,096 vectors (including 256+ singular matrices mapping to 0) each for TUOV GF(16)/GF(256) 2x2 matrix inversion; 0 mismatches. Zenodo DOI 10.5281/zenodo.25239075 checked (VerifyHash, 2026-12-15, version 1.45.0, linked to boolean-circuits v1.45.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: Diamond & Posen (ePrint 2023/1784), ePrint 2026/2877, GOATNetwork/bitcoin-stark-verifier issue #22, Cenk & Özbudak (J. Complexity 2010), Ballet et al. (Russ. Math. Surveys 2021, arXiv 1906.07456), Boyar & Peralta (ePrint 2009/191), NIST Circuit Complexity / usnistgov/Circuits, Swapnil-jain/gf2m-circuits, Grøstl SHA-3 Round 3 spec & Byte Slicing Grøstl (SECRYPT 2011), TUOV NIST PQC spec & Kannwischer et al. (TCHES 2023), and LatticeFold (ePrint 2024/257) / LaBRADOR (ePrint 2022/1341)."
+      },
+      "doi": "10.5281/zenodo.25239075"
+    },
+    {
+      "id": "binius314-t7-gf2p128-inv",
+      "kind": "circuit",
+      "family": "binius-tower-grostl-latticefold-tuov",
+      "release": "boolean-circuits",
+      "subdir": "releases/314-binius-tower-grostl-latticefold-tuov-circuits",
+      "commit": "e4e37a37d6f2980c44b565b56f3e569b135dab43",
+      "target": "Binius Wiedemann binary tower T_7 = GF(2^128) inversion x → x^(2^128 − 2) (0 → 0), pure {AND, XOR} (128 in → 128)",
+      "ours": "35,506 gates · 1,589 AND · GD 167",
+      "points": [
+        "35,506 g · 1,589 AND · GD 167 · AD 13 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/binius_t7_gf2p128_inv.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Karatsuba tower descent baseline: 3,272 AND (Karatsuba Itoh–Tsujii: 24,057 AND); no published gate-level netlist for Wiedemann T_7 inversion found; 3.98× fewer AND than VerifyHash earlier polynomial-basis GF(2^128) inverter (ag-ghash-inv at 6,330 AND)",
+          "source": "https://eprint.iacr.org/2023/1784",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "tower-norm descent using CRT bilinear subfield multipliers",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_circuits.py, 24/24 PASS, including official SHA-3 Grøstl-256 KATs for '' and 'abc' through 10-round P_512/Q_512 and 24/24 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 24 gate lists in releases/314-binius-tower-grostl-latticefold-tuov-circuits at commit e4e37a3 (= tag v1.45.0): all 31 entries in SHA256SUMS matched; gates, AND, XOR, XNOR, NOT (0 throughout), gate depth, AND-depth, basis, topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file headers for all 24. Functional correctness verified against from-scratch reference arithmetic: Wiedemann binary tower T_3..T_7 multiplication (1,024 vectors each, including all basis pairs for T_3/T_4) and inversion (exhaustive 256/256 for T_3, 1,024 vectors including 0->0 and x*inv(x)=1 for T_4..T_7), exhaustive 256/256 linearity, mutual-inverse and homomorphism checks for the AES<->T_3 isomorphism pair, 128 basis + 1,024 random vectors for T_7 Frobenius squaring, 64 basis + 1,024 random columns for both Grøstl MixBytes circuits, 514 full 512-bit states for grostl256_round_512, 4,096 boundary+random vectors each for Goldilocks/LaBRADOR modular adders and Solinas reducers, and 4,096 vectors (including 256+ singular matrices mapping to 0) each for TUOV GF(16)/GF(256) 2x2 matrix inversion; 0 mismatches. Zenodo DOI 10.5281/zenodo.25239075 checked (VerifyHash, 2026-12-15, version 1.45.0, linked to boolean-circuits v1.45.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: Diamond & Posen (ePrint 2023/1784), ePrint 2026/2877, GOATNetwork/bitcoin-stark-verifier issue #22, Cenk & Özbudak (J. Complexity 2010), Ballet et al. (Russ. Math. Surveys 2021, arXiv 1906.07456), Boyar & Peralta (ePrint 2009/191), NIST Circuit Complexity / usnistgov/Circuits, Swapnil-jain/gf2m-circuits, Grøstl SHA-3 Round 3 spec & Byte Slicing Grøstl (SECRYPT 2011), TUOV NIST PQC spec & Kannwischer et al. (TCHES 2023), and LatticeFold (ePrint 2024/257) / LaBRADOR (ePrint 2022/1341)."
+      },
+      "doi": "10.5281/zenodo.25239075"
+    },
+    {
+      "id": "binius314-t7-square",
+      "kind": "circuit",
+      "family": "binius-tower-grostl-latticefold-tuov",
+      "release": "boolean-circuits",
+      "subdir": "releases/314-binius-tower-grostl-latticefold-tuov-circuits",
+      "commit": "e4e37a37d6f2980c44b565b56f3e569b135dab43",
+      "target": "Binius Wiedemann binary tower T_7 = GF(2^128) Frobenius squaring x → x^2, pure {XOR} (128 in → 128)",
+      "ours": "591 XOR · GD 12",
+      "points": [
+        "591 g · 0 AND · GD 12 · AD 0 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/binius_t7_square.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Recursive Wiedemann squaring formula: 769 XOR (naive dense 128×128 matrix: 1,917 XOR); no published flat gate list or XOR count for T_7 squaring found. Context only.",
+          "source": "https://eprint.iacr.org/2023/1784",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "pure-{XOR} straight-line program",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_circuits.py, 24/24 PASS, including official SHA-3 Grøstl-256 KATs for '' and 'abc' through 10-round P_512/Q_512 and 24/24 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 24 gate lists in releases/314-binius-tower-grostl-latticefold-tuov-circuits at commit e4e37a3 (= tag v1.45.0): all 31 entries in SHA256SUMS matched; gates, AND, XOR, XNOR, NOT (0 throughout), gate depth, AND-depth, basis, topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file headers for all 24. Functional correctness verified against from-scratch reference arithmetic: Wiedemann binary tower T_3..T_7 multiplication (1,024 vectors each, including all basis pairs for T_3/T_4) and inversion (exhaustive 256/256 for T_3, 1,024 vectors including 0->0 and x*inv(x)=1 for T_4..T_7), exhaustive 256/256 linearity, mutual-inverse and homomorphism checks for the AES<->T_3 isomorphism pair, 128 basis + 1,024 random vectors for T_7 Frobenius squaring, 64 basis + 1,024 random columns for both Grøstl MixBytes circuits, 514 full 512-bit states for grostl256_round_512, 4,096 boundary+random vectors each for Goldilocks/LaBRADOR modular adders and Solinas reducers, and 4,096 vectors (including 256+ singular matrices mapping to 0) each for TUOV GF(16)/GF(256) 2x2 matrix inversion; 0 mismatches. Zenodo DOI 10.5281/zenodo.25239075 checked (VerifyHash, 2026-12-15, version 1.45.0, linked to boolean-circuits v1.45.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: Diamond & Posen (ePrint 2023/1784), ePrint 2026/2877, GOATNetwork/bitcoin-stark-verifier issue #22, Cenk & Özbudak (J. Complexity 2010), Ballet et al. (Russ. Math. Surveys 2021, arXiv 1906.07456), Boyar & Peralta (ePrint 2009/191), NIST Circuit Complexity / usnistgov/Circuits, Swapnil-jain/gf2m-circuits, Grøstl SHA-3 Round 3 spec & Byte Slicing Grøstl (SECRYPT 2011), TUOV NIST PQC spec & Kannwischer et al. (TCHES 2023), and LatticeFold (ePrint 2024/257) / LaBRADOR (ePrint 2022/1341)."
+      },
+      "doi": "10.5281/zenodo.25239075"
+    },
+    {
+      "id": "binius314-aes-t3-iso",
+      "kind": "circuit",
+      "family": "binius-tower-grostl-latticefold-tuov",
+      "release": "boolean-circuits",
+      "subdir": "releases/314-binius-tower-grostl-latticefold-tuov-circuits",
+      "commit": "e4e37a37d6f2980c44b565b56f3e569b135dab43",
+      "target": "Binius explicit field isomorphism pair GF(2^8)_AES ↔ Wiedemann tower T_3, pure {XOR} (8 in → 8)",
+      "ours": "11 XOR (GD 3) / 12 XOR (GD 4)",
+      "points": [
+        "AES → T_3: 11 g · 0 AND · GD 3 · AD 0 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/binius_aes_to_t3_iso.slp",
+        "T_3 → AES: 12 g · 0 AND · GD 4 · AD 0 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/binius_t3_to_aes_iso.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Naive dense 8×8 binary matrices: 19 / 21 XOR; no published minimal-XOR SLP pair for GF(2^8)_AES ↔ T_3 found. Context only.",
+          "source": "https://eprint.iacr.org/2023/1784",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "verified as mutual inverses and GF(2)-linear field homomorphisms across all 256 elements",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_circuits.py, 24/24 PASS, including official SHA-3 Grøstl-256 KATs for '' and 'abc' through 10-round P_512/Q_512 and 24/24 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 24 gate lists in releases/314-binius-tower-grostl-latticefold-tuov-circuits at commit e4e37a3 (= tag v1.45.0): all 31 entries in SHA256SUMS matched; gates, AND, XOR, XNOR, NOT (0 throughout), gate depth, AND-depth, basis, topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file headers for all 24. Functional correctness verified against from-scratch reference arithmetic: Wiedemann binary tower T_3..T_7 multiplication (1,024 vectors each, including all basis pairs for T_3/T_4) and inversion (exhaustive 256/256 for T_3, 1,024 vectors including 0->0 and x*inv(x)=1 for T_4..T_7), exhaustive 256/256 linearity, mutual-inverse and homomorphism checks for the AES<->T_3 isomorphism pair, 128 basis + 1,024 random vectors for T_7 Frobenius squaring, 64 basis + 1,024 random columns for both Grøstl MixBytes circuits, 514 full 512-bit states for grostl256_round_512, 4,096 boundary+random vectors each for Goldilocks/LaBRADOR modular adders and Solinas reducers, and 4,096 vectors (including 256+ singular matrices mapping to 0) each for TUOV GF(16)/GF(256) 2x2 matrix inversion; 0 mismatches. Zenodo DOI 10.5281/zenodo.25239075 checked (VerifyHash, 2026-12-15, version 1.45.0, linked to boolean-circuits v1.45.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: Diamond & Posen (ePrint 2023/1784), ePrint 2026/2877, GOATNetwork/bitcoin-stark-verifier issue #22, Cenk & Özbudak (J. Complexity 2010), Ballet et al. (Russ. Math. Surveys 2021, arXiv 1906.07456), Boyar & Peralta (ePrint 2009/191), NIST Circuit Complexity / usnistgov/Circuits, Swapnil-jain/gf2m-circuits, Grøstl SHA-3 Round 3 spec & Byte Slicing Grøstl (SECRYPT 2011), TUOV NIST PQC spec & Kannwischer et al. (TCHES 2023), and LatticeFold (ePrint 2024/257) / LaBRADOR (ePrint 2022/1341)."
+      },
+      "doi": "10.5281/zenodo.25239075"
+    },
+    {
+      "id": "binius314-goldilocks-modadd",
+      "kind": "circuit",
+      "family": "binius-tower-grostl-latticefold-tuov",
+      "release": "boolean-circuits",
+      "subdir": "releases/314-binius-tower-grostl-latticefold-tuov-circuits",
+      "commit": "e4e37a37d6f2980c44b565b56f3e569b135dab43",
+      "target": "LatticeFold / Goldilocks modular addition (a + b) mod (2^64 − 2^32 + 1), pure {AND, XOR} (128 in → 64)",
+      "ours": "759 gates · 190 AND · GD 194 (min-AND); 1,848 gates · 815 AND · GD 23 · AD 8 (low-AD)",
+      "points": [
+        "759 g · 190 AND · GD 194 · AD 65 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/goldilocks_add_minand.slp",
+        "1,848 g · 815 AND · GD 23 · AD 8 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/goldilocks_add_lowad.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published classical Boolean {AND, XOR} netlist for Goldilocks modular addition found outside VerifyHash (earlier zkstark-goldilocks-modadd: 191 AND / AD 66 and 806 AND / AD 9; beaten here on fewest AND 191 → 190 and lowest AND-depth AD 9 → 8). Quantum/Toffoli work (arXiv 2407.20167) is not directly comparable. Context only.",
+          "source": "https://eprint.iacr.org/2024/257",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "CSA-parallel shifted-Sklansky prefix tree achieves AD 8 in pure {AND, XOR}",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_circuits.py, 24/24 PASS, including official SHA-3 Grøstl-256 KATs for '' and 'abc' through 10-round P_512/Q_512 and 24/24 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 24 gate lists in releases/314-binius-tower-grostl-latticefold-tuov-circuits at commit e4e37a3 (= tag v1.45.0): all 31 entries in SHA256SUMS matched; gates, AND, XOR, XNOR, NOT (0 throughout), gate depth, AND-depth, basis, topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file headers for all 24. Functional correctness verified against from-scratch reference arithmetic: Wiedemann binary tower T_3..T_7 multiplication (1,024 vectors each, including all basis pairs for T_3/T_4) and inversion (exhaustive 256/256 for T_3, 1,024 vectors including 0->0 and x*inv(x)=1 for T_4..T_7), exhaustive 256/256 linearity, mutual-inverse and homomorphism checks for the AES<->T_3 isomorphism pair, 128 basis + 1,024 random vectors for T_7 Frobenius squaring, 64 basis + 1,024 random columns for both Grøstl MixBytes circuits, 514 full 512-bit states for grostl256_round_512, 4,096 boundary+random vectors each for Goldilocks/LaBRADOR modular adders and Solinas reducers, and 4,096 vectors (including 256+ singular matrices mapping to 0) each for TUOV GF(16)/GF(256) 2x2 matrix inversion; 0 mismatches. Zenodo DOI 10.5281/zenodo.25239075 checked (VerifyHash, 2026-12-15, version 1.45.0, linked to boolean-circuits v1.45.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: Diamond & Posen (ePrint 2023/1784), ePrint 2026/2877, GOATNetwork/bitcoin-stark-verifier issue #22, Cenk & Özbudak (J. Complexity 2010), Ballet et al. (Russ. Math. Surveys 2021, arXiv 1906.07456), Boyar & Peralta (ePrint 2009/191), NIST Circuit Complexity / usnistgov/Circuits, Swapnil-jain/gf2m-circuits, Grøstl SHA-3 Round 3 spec & Byte Slicing Grøstl (SECRYPT 2011), TUOV NIST PQC spec & Kannwischer et al. (TCHES 2023), and LatticeFold (ePrint 2024/257) / LaBRADOR (ePrint 2022/1341)."
+      },
+      "doi": "10.5281/zenodo.25239075"
+    },
+    {
+      "id": "binius314-goldilocks-reduce128",
+      "kind": "circuit",
+      "family": "binius-tower-grostl-latticefold-tuov",
+      "release": "boolean-circuits",
+      "subdir": "releases/314-binius-tower-grostl-latticefold-tuov-circuits",
+      "commit": "e4e37a37d6f2980c44b565b56f3e569b135dab43",
+      "target": "LatticeFold / Goldilocks 128-to-64 Solinas modular reduction x mod (2^64 − 2^32 + 1), pure {AND, XOR} (128 in → 64)",
+      "ours": "1,360 gates · 318 AND · GD 483",
+      "points": [
+        "1,360 g · 318 AND · GD 483 · AD 165 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/goldilocks_reduce128.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published classical pure-{AND, XOR} Solinas reducer netlist for Goldilocks p = 2^64 − 2^32 + 1 found. Context only.",
+          "source": "https://eprint.iacr.org/2024/257",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "exact full-range 128-bit reduction using 2^64 ≡ 2^32 − 1 and 2^96 ≡ −1 (mod p)",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_circuits.py, 24/24 PASS, including official SHA-3 Grøstl-256 KATs for '' and 'abc' through 10-round P_512/Q_512 and 24/24 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 24 gate lists in releases/314-binius-tower-grostl-latticefold-tuov-circuits at commit e4e37a3 (= tag v1.45.0): all 31 entries in SHA256SUMS matched; gates, AND, XOR, XNOR, NOT (0 throughout), gate depth, AND-depth, basis, topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file headers for all 24. Functional correctness verified against from-scratch reference arithmetic: Wiedemann binary tower T_3..T_7 multiplication (1,024 vectors each, including all basis pairs for T_3/T_4) and inversion (exhaustive 256/256 for T_3, 1,024 vectors including 0->0 and x*inv(x)=1 for T_4..T_7), exhaustive 256/256 linearity, mutual-inverse and homomorphism checks for the AES<->T_3 isomorphism pair, 128 basis + 1,024 random vectors for T_7 Frobenius squaring, 64 basis + 1,024 random columns for both Grøstl MixBytes circuits, 514 full 512-bit states for grostl256_round_512, 4,096 boundary+random vectors each for Goldilocks/LaBRADOR modular adders and Solinas reducers, and 4,096 vectors (including 256+ singular matrices mapping to 0) each for TUOV GF(16)/GF(256) 2x2 matrix inversion; 0 mismatches. Zenodo DOI 10.5281/zenodo.25239075 checked (VerifyHash, 2026-12-15, version 1.45.0, linked to boolean-circuits v1.45.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: Diamond & Posen (ePrint 2023/1784), ePrint 2026/2877, GOATNetwork/bitcoin-stark-verifier issue #22, Cenk & Özbudak (J. Complexity 2010), Ballet et al. (Russ. Math. Surveys 2021, arXiv 1906.07456), Boyar & Peralta (ePrint 2009/191), NIST Circuit Complexity / usnistgov/Circuits, Swapnil-jain/gf2m-circuits, Grøstl SHA-3 Round 3 spec & Byte Slicing Grøstl (SECRYPT 2011), TUOV NIST PQC spec & Kannwischer et al. (TCHES 2023), and LatticeFold (ePrint 2024/257) / LaBRADOR (ePrint 2022/1341)."
+      },
+      "doi": "10.5281/zenodo.25239075"
+    },
+    {
+      "id": "binius314-labrador-modadd",
+      "kind": "circuit",
+      "family": "binius-tower-grostl-latticefold-tuov",
+      "release": "boolean-circuits",
+      "subdir": "releases/314-binius-tower-grostl-latticefold-tuov-circuits",
+      "commit": "e4e37a37d6f2980c44b565b56f3e569b135dab43",
+      "target": "LaBRADOR modular addition (a + b) mod (2^32 − 5), pure {AND, XOR} (64 in → 32)",
+      "ours": "347 gates · 94 AND · GD 98 (min-AND); 687 gates · 335 AND · GD 17 · AD 7 (low-AD)",
+      "points": [
+        "347 g · 94 AND · GD 98 · AD 33 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/labrador_q32m5_add_minand.slp",
+        "687 g · 335 AND · GD 17 · AD 7 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/labrador_q32m5_add_lowad.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published classical Boolean {AND, XOR} netlist for LaBRADOR q = 2^32 − 5 modular addition found (Beullens & Seiler, CRYPTO 2023, ePrint 2022/1341). Context only.",
+          "source": "https://eprint.iacr.org/2022/1341",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "CSA-parallel shifted-Sklansky prefix tree achieves AD 7 in pure {AND, XOR}",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_circuits.py, 24/24 PASS, including official SHA-3 Grøstl-256 KATs for '' and 'abc' through 10-round P_512/Q_512 and 24/24 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 24 gate lists in releases/314-binius-tower-grostl-latticefold-tuov-circuits at commit e4e37a3 (= tag v1.45.0): all 31 entries in SHA256SUMS matched; gates, AND, XOR, XNOR, NOT (0 throughout), gate depth, AND-depth, basis, topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file headers for all 24. Functional correctness verified against from-scratch reference arithmetic: Wiedemann binary tower T_3..T_7 multiplication (1,024 vectors each, including all basis pairs for T_3/T_4) and inversion (exhaustive 256/256 for T_3, 1,024 vectors including 0->0 and x*inv(x)=1 for T_4..T_7), exhaustive 256/256 linearity, mutual-inverse and homomorphism checks for the AES<->T_3 isomorphism pair, 128 basis + 1,024 random vectors for T_7 Frobenius squaring, 64 basis + 1,024 random columns for both Grøstl MixBytes circuits, 514 full 512-bit states for grostl256_round_512, 4,096 boundary+random vectors each for Goldilocks/LaBRADOR modular adders and Solinas reducers, and 4,096 vectors (including 256+ singular matrices mapping to 0) each for TUOV GF(16)/GF(256) 2x2 matrix inversion; 0 mismatches. Zenodo DOI 10.5281/zenodo.25239075 checked (VerifyHash, 2026-12-15, version 1.45.0, linked to boolean-circuits v1.45.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: Diamond & Posen (ePrint 2023/1784), ePrint 2026/2877, GOATNetwork/bitcoin-stark-verifier issue #22, Cenk & Özbudak (J. Complexity 2010), Ballet et al. (Russ. Math. Surveys 2021, arXiv 1906.07456), Boyar & Peralta (ePrint 2009/191), NIST Circuit Complexity / usnistgov/Circuits, Swapnil-jain/gf2m-circuits, Grøstl SHA-3 Round 3 spec & Byte Slicing Grøstl (SECRYPT 2011), TUOV NIST PQC spec & Kannwischer et al. (TCHES 2023), and LatticeFold (ePrint 2024/257) / LaBRADOR (ePrint 2022/1341)."
+      },
+      "doi": "10.5281/zenodo.25239075"
+    },
+    {
+      "id": "binius314-labrador-reduce64",
+      "kind": "circuit",
+      "family": "binius-tower-grostl-latticefold-tuov",
+      "release": "boolean-circuits",
+      "subdir": "releases/314-binius-tower-grostl-latticefold-tuov-circuits",
+      "commit": "e4e37a37d6f2980c44b565b56f3e569b135dab43",
+      "target": "LaBRADOR 64-to-32 Solinas modular reduction x mod (2^32 − 5), pure {AND, XOR} (64 in → 32)",
+      "ours": "647 gates · 161 AND · GD 193",
+      "points": [
+        "647 g · 161 AND · GD 193 · AD 65 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/labrador_q32m5_reduce64.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published classical pure-{AND, XOR} Solinas reducer netlist for LaBRADOR q = 2^32 − 5 found. Context only.",
+          "source": "https://eprint.iacr.org/2022/1341",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "exact full-range 64-bit reduction via 3:2 CSA + sparse +5 fold",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_circuits.py, 24/24 PASS, including official SHA-3 Grøstl-256 KATs for '' and 'abc' through 10-round P_512/Q_512 and 24/24 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 24 gate lists in releases/314-binius-tower-grostl-latticefold-tuov-circuits at commit e4e37a3 (= tag v1.45.0): all 31 entries in SHA256SUMS matched; gates, AND, XOR, XNOR, NOT (0 throughout), gate depth, AND-depth, basis, topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file headers for all 24. Functional correctness verified against from-scratch reference arithmetic: Wiedemann binary tower T_3..T_7 multiplication (1,024 vectors each, including all basis pairs for T_3/T_4) and inversion (exhaustive 256/256 for T_3, 1,024 vectors including 0->0 and x*inv(x)=1 for T_4..T_7), exhaustive 256/256 linearity, mutual-inverse and homomorphism checks for the AES<->T_3 isomorphism pair, 128 basis + 1,024 random vectors for T_7 Frobenius squaring, 64 basis + 1,024 random columns for both Grøstl MixBytes circuits, 514 full 512-bit states for grostl256_round_512, 4,096 boundary+random vectors each for Goldilocks/LaBRADOR modular adders and Solinas reducers, and 4,096 vectors (including 256+ singular matrices mapping to 0) each for TUOV GF(16)/GF(256) 2x2 matrix inversion; 0 mismatches. Zenodo DOI 10.5281/zenodo.25239075 checked (VerifyHash, 2026-12-15, version 1.45.0, linked to boolean-circuits v1.45.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: Diamond & Posen (ePrint 2023/1784), ePrint 2026/2877, GOATNetwork/bitcoin-stark-verifier issue #22, Cenk & Özbudak (J. Complexity 2010), Ballet et al. (Russ. Math. Surveys 2021, arXiv 1906.07456), Boyar & Peralta (ePrint 2009/191), NIST Circuit Complexity / usnistgov/Circuits, Swapnil-jain/gf2m-circuits, Grøstl SHA-3 Round 3 spec & Byte Slicing Grøstl (SECRYPT 2011), TUOV NIST PQC spec & Kannwischer et al. (TCHES 2023), and LatticeFold (ePrint 2024/257) / LaBRADOR (ePrint 2022/1341)."
+      },
+      "doi": "10.5281/zenodo.25239075"
+    },
+    {
+      "id": "binius314-tuov-gf16-mat2x2-inv",
+      "kind": "circuit",
+      "family": "binius-tower-grostl-latticefold-tuov",
+      "release": "boolean-circuits",
+      "subdir": "releases/314-binius-tower-grostl-latticefold-tuov-circuits",
+      "commit": "e4e37a37d6f2980c44b565b56f3e569b135dab43",
+      "target": "TUOV 2×2 matrix inversion over GF(16) = F_2[x]/(x^4 + x + 1) (singular → 0), pure {AND, XOR} (16 in → 16)",
+      "ours": "190 gates · 59 AND · GD 21",
+      "points": [
+        "190 g · 59 AND · GD 21 · AD 5 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/tuov_gf16_mat2x2_inv.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "TUOV NIST PQC spec (Ding et al., 2023) and Kannwischer et al. (TCHES 2023) report Cortex-M4 cycle counts for blocked Gaussian elimination, not Boolean gate counts; schoolbook 2×2 inversion costs 107 AND. No published gate-level netlist found. Context only.",
+          "source": "https://kannwischer.eu/papers/2023_ov-impl.pdf",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "shared linear evaluation of det(M)^(-1) across all four adjugate products; singular matrices map identically to 0",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_circuits.py, 24/24 PASS, including official SHA-3 Grøstl-256 KATs for '' and 'abc' through 10-round P_512/Q_512 and 24/24 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 24 gate lists in releases/314-binius-tower-grostl-latticefold-tuov-circuits at commit e4e37a3 (= tag v1.45.0): all 31 entries in SHA256SUMS matched; gates, AND, XOR, XNOR, NOT (0 throughout), gate depth, AND-depth, basis, topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file headers for all 24. Functional correctness verified against from-scratch reference arithmetic: Wiedemann binary tower T_3..T_7 multiplication (1,024 vectors each, including all basis pairs for T_3/T_4) and inversion (exhaustive 256/256 for T_3, 1,024 vectors including 0->0 and x*inv(x)=1 for T_4..T_7), exhaustive 256/256 linearity, mutual-inverse and homomorphism checks for the AES<->T_3 isomorphism pair, 128 basis + 1,024 random vectors for T_7 Frobenius squaring, 64 basis + 1,024 random columns for both Grøstl MixBytes circuits, 514 full 512-bit states for grostl256_round_512, 4,096 boundary+random vectors each for Goldilocks/LaBRADOR modular adders and Solinas reducers, and 4,096 vectors (including 256+ singular matrices mapping to 0) each for TUOV GF(16)/GF(256) 2x2 matrix inversion; 0 mismatches. Zenodo DOI 10.5281/zenodo.25239075 checked (VerifyHash, 2026-12-15, version 1.45.0, linked to boolean-circuits v1.45.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: Diamond & Posen (ePrint 2023/1784), ePrint 2026/2877, GOATNetwork/bitcoin-stark-verifier issue #22, Cenk & Özbudak (J. Complexity 2010), Ballet et al. (Russ. Math. Surveys 2021, arXiv 1906.07456), Boyar & Peralta (ePrint 2009/191), NIST Circuit Complexity / usnistgov/Circuits, Swapnil-jain/gf2m-circuits, Grøstl SHA-3 Round 3 spec & Byte Slicing Grøstl (SECRYPT 2011), TUOV NIST PQC spec & Kannwischer et al. (TCHES 2023), and LatticeFold (ePrint 2024/257) / LaBRADOR (ePrint 2022/1341)."
+      },
+      "doi": "10.5281/zenodo.25239075"
+    },
+    {
+      "id": "binius314-tuov-gf256-mat2x2-inv",
+      "kind": "circuit",
+      "family": "binius-tower-grostl-latticefold-tuov",
+      "release": "boolean-circuits",
+      "subdir": "releases/314-binius-tower-grostl-latticefold-tuov-circuits",
+      "commit": "e4e37a37d6f2980c44b565b56f3e569b135dab43",
+      "target": "TUOV 2×2 matrix inversion over GF(256) = F_2[x]/(x^8 + x^4 + x^3 + x + 1) (singular → 0), pure {AND, XOR} (32 in → 32)",
+      "ours": "818 gates · 176 AND · GD 43",
+      "points": [
+        "818 g · 176 AND · GD 43 · AD 7 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/tuov_gf256_mat2x2_inv.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "TUOV NIST PQC spec (Ding et al., 2023) and Kannwischer et al. (TCHES 2023) report Cortex-M4 cycle counts, not Boolean gate counts; Karatsuba 2×2 inversion costs 194 AND (schoolbook 416 AND). No published gate-level netlist found. Context only.",
+          "source": "https://kannwischer.eu/papers/2023_ov-impl.pdf",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "shared linear evaluation of det(M)^(-1) across all four adjugate products; singular matrices map identically to 0",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_circuits.py, 24/24 PASS, including official SHA-3 Grøstl-256 KATs for '' and 'abc' through 10-round P_512/Q_512 and 24/24 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 24 gate lists in releases/314-binius-tower-grostl-latticefold-tuov-circuits at commit e4e37a3 (= tag v1.45.0): all 31 entries in SHA256SUMS matched; gates, AND, XOR, XNOR, NOT (0 throughout), gate depth, AND-depth, basis, topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file headers for all 24. Functional correctness verified against from-scratch reference arithmetic: Wiedemann binary tower T_3..T_7 multiplication (1,024 vectors each, including all basis pairs for T_3/T_4) and inversion (exhaustive 256/256 for T_3, 1,024 vectors including 0->0 and x*inv(x)=1 for T_4..T_7), exhaustive 256/256 linearity, mutual-inverse and homomorphism checks for the AES<->T_3 isomorphism pair, 128 basis + 1,024 random vectors for T_7 Frobenius squaring, 64 basis + 1,024 random columns for both Grøstl MixBytes circuits, 514 full 512-bit states for grostl256_round_512, 4,096 boundary+random vectors each for Goldilocks/LaBRADOR modular adders and Solinas reducers, and 4,096 vectors (including 256+ singular matrices mapping to 0) each for TUOV GF(16)/GF(256) 2x2 matrix inversion; 0 mismatches. Zenodo DOI 10.5281/zenodo.25239075 checked (VerifyHash, 2026-12-15, version 1.45.0, linked to boolean-circuits v1.45.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: Diamond & Posen (ePrint 2023/1784), ePrint 2026/2877, GOATNetwork/bitcoin-stark-verifier issue #22, Cenk & Özbudak (J. Complexity 2010), Ballet et al. (Russ. Math. Surveys 2021, arXiv 1906.07456), Boyar & Peralta (ePrint 2009/191), NIST Circuit Complexity / usnistgov/Circuits, Swapnil-jain/gf2m-circuits, Grøstl SHA-3 Round 3 spec & Byte Slicing Grøstl (SECRYPT 2011), TUOV NIST PQC spec & Kannwischer et al. (TCHES 2023), and LatticeFold (ePrint 2024/257) / LaBRADOR (ePrint 2022/1341)."
+      },
+      "doi": "10.5281/zenodo.25239075"
+    },
+    {
+      "id": "binius314-tower-mul-t3inv-grostlround-dominated",
+      "kind": "circuit",
+      "family": "binius-tower-grostl-latticefold-tuov",
+      "release": "boolean-circuits",
+      "subdir": "releases/314-binius-tower-grostl-latticefold-tuov-circuits",
+      "commit": "e4e37a37d6f2980c44b565b56f3e569b135dab43",
+      "target": "Binius T_3..T_7 multipliers (24/60/135/300/669 AND, AD 1), T_3 inversion (32 AND, AD 5), and Grøstl-256 512-bit round core (2,048 AND, AD 5) tied or beaten by earlier bounds or VerifyHash releases (7 circuits)",
+      "ours": "T_3..T_7 mul: 24 / 60 / 135 / 300 / 669 AND; T_3 inv: 32 AND; Grøstl round: 2,048 AND",
+      "points": [
+        "T_3 mul: 153 g · 24 AND · GD 11 · AD 1 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/binius_t3_gf256_mul.slp",
+        "T_4 mul: 676 g · 60 AND · GD 14 · AD 1 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/binius_t4_gf65536_mul.slp",
+        "T_5 mul: 2,788 g · 135 AND · GD 19 · AD 1 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/binius_t5_gf2p32_mul.slp",
+        "T_6 mul: 10,849 g · 300 AND · GD 25 · AD 1 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/binius_t6_gf2p64_mul.slp",
+        "T_7 mul: 43,630 g · 669 AND · GD 27 · AD 1 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/binius_t7_gf2p128_mul.slp",
+        "T_3 inv: 127 g · 32 AND · GD 20 · AD 5 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/binius_t3_gf256_inv.slp",
+        "Grøstl round: 12,800 g · 2,048 AND · GD 36 · AD 5 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/grostl256_round_512.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "T_3/T_4/T_5 multipliers tie Cenk & Özbudak (J. Complexity 2010) bilinear bounds (24 / 60 / 135 AND); T_6 (300 AND) is beaten by ag-gf264-mul (297 AND); T_7 (669 AND, 43,630 g) is beaten in every metric by VerifyHash's earlier ag-binius-tower-mul (636 AND, 19,882 g, GD 25); T_3 inv (32 AND) ties Boyar–Peralta (32 AND) and is beaten by Milad Nasr (28 AND, AD 4); Grøstl round (2,048 AND) matches 64× Boyar–Peralta and is beaten in AND/round by VerifyHash's earlier groestl-p512 / groestl-q512 (1,792 AND/round)",
+          "source": "https://arxiv.org/abs/1906.07456",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "all 7 circuits verified and shipped in the same release, not counted as records because they tie published bounds or are beaten by earlier VerifyHash releases (T_7 mul beats external Karatsuba 2,187 AND and GOATNetwork 837 AND, but VerifyHash already holds 636 AND in ag-binius-tower-mul)",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_circuits.py, 24/24 PASS, including official SHA-3 Grøstl-256 KATs for '' and 'abc' through 10-round P_512/Q_512 and 24/24 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 24 gate lists in releases/314-binius-tower-grostl-latticefold-tuov-circuits at commit e4e37a3 (= tag v1.45.0): all 31 entries in SHA256SUMS matched; gates, AND, XOR, XNOR, NOT (0 throughout), gate depth, AND-depth, basis, topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file headers for all 24. Functional correctness verified against from-scratch reference arithmetic: Wiedemann binary tower T_3..T_7 multiplication (1,024 vectors each, including all basis pairs for T_3/T_4) and inversion (exhaustive 256/256 for T_3, 1,024 vectors including 0->0 and x*inv(x)=1 for T_4..T_7), exhaustive 256/256 linearity, mutual-inverse and homomorphism checks for the AES<->T_3 isomorphism pair, 128 basis + 1,024 random vectors for T_7 Frobenius squaring, 64 basis + 1,024 random columns for both Grøstl MixBytes circuits, 514 full 512-bit states for grostl256_round_512, 4,096 boundary+random vectors each for Goldilocks/LaBRADOR modular adders and Solinas reducers, and 4,096 vectors (including 256+ singular matrices mapping to 0) each for TUOV GF(16)/GF(256) 2x2 matrix inversion; 0 mismatches. Zenodo DOI 10.5281/zenodo.25239075 checked (VerifyHash, 2026-12-15, version 1.45.0, linked to boolean-circuits v1.45.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: Diamond & Posen (ePrint 2023/1784), ePrint 2026/2877, GOATNetwork/bitcoin-stark-verifier issue #22, Cenk & Özbudak (J. Complexity 2010), Ballet et al. (Russ. Math. Surveys 2021, arXiv 1906.07456), Boyar & Peralta (ePrint 2009/191), NIST Circuit Complexity / usnistgov/Circuits, Swapnil-jain/gf2m-circuits, Grøstl SHA-3 Round 3 spec & Byte Slicing Grøstl (SECRYPT 2011), TUOV NIST PQC spec & Kannwischer et al. (TCHES 2023), and LatticeFold (ePrint 2024/257) / LaBRADOR (ePrint 2022/1341)."
+      },
+      "doi": "10.5281/zenodo.25239075"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
