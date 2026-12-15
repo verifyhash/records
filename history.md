@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-15
 
-**69 verified release(s) published.**
+**70 verified release(s) published.**
 
+- **[`349` — Maximal independent vertex sets in the n x n torus grid graph: exact values for n = 12 to 18 (OEIS A321250)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.78.0)** · `2026-12-15T17:34:26Z` — DOI [`10.5281/zenodo.25249005`](https://doi.org/10.5281/zenodo.25249005) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/349-maximal-independent-sets-torus-grid-n12-n18/SHA256SUMS.ots)
+  - Prior best beaten: OEIS A321250 (https://oeis.org/A321250, updated 2026-06-28) gives exact terms only up to n = 11: a(11) = 682849731586 (contributed by Jash Doshi, 2026-06-23), with keywords 'nonn,more' and no extended… ([oeis.org](https://oeis.org/A321250), [oeis.org](https://oeis.org/search?q=id:A321250&fmt=text), [oeis.org](https://oeis.org/A321250/b321250.txt))
 - **[`348` — Number of maximal independent vertex sets in the 12 x 12 and 13 x 13 torus grid graphs](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.77.0)** · `2026-12-15T17:22:27Z` — DOI [`10.5281/zenodo.25248643`](https://doi.org/10.5281/zenodo.25248643) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/348-maximal-independent-sets-torus-grid-n12-n13/SHA256SUMS.ots)
   - Prior best beaten: OEIS A321250 (revision #40, 2026-06-28, https://oeis.org/A321250) lists exact terms a(1)..a(11) only, with largest known term a(11) = 682849731586 contributed by Jash Doshi (2026-06-23, also documente… ([oeis.org](https://oeis.org/A321250), [oeis.org](https://oeis.org/search?q=id:A321250&fmt=text), [oeis.org](https://oeis.org/A321250/b321250.txt))
 - **[`347` — Number of dominating induced trees in the grid graph P_m x P_n: exact values for m = 5..10, n up to 120](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.76.0)** · `2026-12-15T16:26:33Z` — DOI [`10.5281/zenodo.25246599`](https://doi.org/10.5281/zenodo.25246599) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/347-dominating-induced-trees-grid-a360846/SHA256SUMS.ots)

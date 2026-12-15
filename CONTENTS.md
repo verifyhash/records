@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**278 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-15 17:33 UTC`).
+**279 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-15 17:40 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -132,6 +132,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `349` | `2026-12-15 17:34:26 UTC` | [**`maximal-independent-sets-torus-grid-n12-n18`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.78.0) | [`10.5281/zenodo.25249005`](https://doi.org/10.5281/zenodo.25249005) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/349-maximal-independent-sets-torus-grid-n12-n18/SHA256SUMS.ots) | Maximal independent vertex sets in the n x n torus grid graph: exact values for n = 12 to 18 (OEIS A321250) |
 | `348` | `2026-12-15 17:22:27 UTC` | [**`maximal-independent-sets-torus-grid-n12-n13`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.77.0) | [`10.5281/zenodo.25248643`](https://doi.org/10.5281/zenodo.25248643) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/348-maximal-independent-sets-torus-grid-n12-n13/SHA256SUMS.ots) | Number of maximal independent vertex sets in the 12 x 12 and 13 x 13 torus grid graphs |
 | `347` | `2026-12-15 16:26:33 UTC` | [**`dominating-induced-trees-grid-a360846`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.76.0) | [`10.5281/zenodo.25246599`](https://doi.org/10.5281/zenodo.25246599) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/347-dominating-induced-trees-grid-a360846/SHA256SUMS.ots) | Number of dominating induced trees in the grid graph P_m x P_n: exact values for m = 5..10, n up to 120 |
 | `345` | `2026-12-15 15:27:23 UTC` | [**`minimum-dominating-sets-grid-p8-p9-n120`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.75.0) | [`10.5281/zenodo.25244764`](https://doi.org/10.5281/zenodo.25244764) | [`#980292`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/345-minimum-dominating-sets-grid-p8-p9-n120/SHA256SUMS.ots) | Number of minimum dominating sets of the grid graphs P_8 x P_n and P_9 x P_n for n = 1..120 (OEIS A350820) |
