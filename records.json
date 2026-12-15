@@ -1796,6 +1796,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25223235",
       "page": null
+    },
+    {
+      "id": "isosceles-free-grid-19",
+      "title": "Isosceles-free subset of the 19 × 19 grid: 34 points (a(19) ≥ 34, OEIS A271907)",
+      "kind": "geometry",
+      "intro": "OEIS A271907: a(n) is the largest number of points of the n × n square grid with no three forming an isosceles triangle of nonzero area (collinear triples are allowed, as in A271914). An explicit set of 34 points of the 19 × 19 grid gives a(19) ≥ 34. The OEIS entry lists a(1) to a(12) = 20 only; the strongest published lower bound we found is a(19) ≥ 32, implied by monotonicity from f(18) = 32 plotted in Figure 13 of PatternBoost (arXiv:2411.00566, under the stricter convention that also forbids flat isosceles triples; Figure 13 has no point at n = 19 or n = 20). Lower bound only: 34 is not claimed optimal. The release is in releases/280-isosceles-free-grid-19-lower-bound of the combinatorial-designs repository. Points = size of the set (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25223516",
+      "page": null
     }
   ],
   "records": [
@@ -67326,6 +67335,57 @@
         "by": "Howard, Ionascu & Woolbright, JIS 2009",
         "note": "⌊(7n² + 4n)/11⌋ = 129; matches OEIS A103139 lower bound 117, proved exact",
         "src": "https://arxiv.org/abs/0801.0833"
+      }
+    },
+    {
+      "id": "isosceles-free-grid-19-34",
+      "kind": "geometry",
+      "family": "isosceles-free-grid-19",
+      "release": "combinatorial-designs",
+      "subdir": "releases/280-isosceles-free-grid-19-lower-bound",
+      "commit": "02168293fc1fd4b3168071d9331768cd1fd3807c",
+      "target": "Maximum number of points a(19) in the 19 × 19 grid with no isosceles triangle (lower bound)",
+      "ours": "34 points of the 19 × 19 grid with no isosceles triangle of nonzero area",
+      "points": [
+        "a(19) ≥ 34: 34 grid points (all in the two outermost rings), none of the C(34, 3) = 5,984 triples forms an isosceles triangle of nonzero area (contains 6 flat equally spaced collinear triples, permitted by A271907) · file releases/280-isosceles-free-grid-19-lower-bound/sets/isosceles_free_19x19_34.txt",
+        "verifier releases/280-isosceles-free-grid-19-lower-bound/verify_isosceles_free.py · prior-art record releases/280-isosceles-free-grid-19-lower-bound/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "F. Charton, J. S. Ellenberg, A. Z. Wagner & G. Williamson, PatternBoost (arXiv:2411.00566, 2024), Section 4.1, Figure 13: f(18) = 32 under the stricter flat-forbidding convention implies a(19) ≥ 32 by monotonicity (no point plotted at n = 19 or n = 20; explicit Figure 12 value f(16) = 28 implies a(19) ≥ 28)",
+          "source": "https://arxiv.org/abs/2411.00566",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A271907 (with A. C. Özgen’s witness file a271907.txt): terms listed for n ≤ 12 only, a(12) = 20, which implies a(19) ≥ 20 by monotonicity",
+          "source": "https://oeis.org/A271907",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "B. Georgiev, J. Gómez-Serrano, T. Tao & A. Z. Wagner, AlphaEvolve (arXiv:2511.02864, 2025), Problem 6.59: stricter-convention values for n = 16 (28), 32, 64, 100 only",
+          "source": "https://arxiv.org/abs/2511.02864",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "2 above the bound 32 implied by monotonicity from PatternBoost’s plotted f(18) = 32 (6 above the explicitly tabulated f(16) = 28, and 14 above OEIS A271907’s a(12) = 20); lower bound only, not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/280-isosceles-free-grid-19-lower-bound at commit 0216829 (= tag v1.32.0): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from the definition, sharing no code with the release): sets/isosceles_free_19x19_34.txt is a 19 × 19 grid with 34 points, exhaustive check of all C(34, 3) = 5,984 triples found 0 nonzero-area isosceles triangles and 6 flat (equally spaced collinear) triples (permitted by A271907), and no single grid point can be added without creating a nonzero-area isosceles triangle. Bundled verify_isosceles_free.py: passed (281/281 equidistant-apex mutation insertions rejected, wrong n/k/removed/duplicate rejected, printing [VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25223516 checked through the Zenodo API (version 1.32.0, same title). Prior art checked on 2026-12-15: live OEIS A271907 JSON entry (12 terms ending at a(12) = 20) and Özgen’s a271907.txt (confirming collinear triples are allowed as in A271914), web search for A271907 / 19 × 19 isosceles-free grid bounds (no value ≥ 34 found), and PRIOR_ART_PROOF.json sources (OEIS A271907, a271907.txt, A271914; arXiv:2411.00566 PatternBoost Fig. 11–13, arXiv:2511.02864 AlphaEvolve, arXiv:2503.11061, arXiv:2606.26399, arXiv:2611.35008, arXiv:2601.14465; GitHub repos alphaevolve_repository_of_problems, mendel-evolve, grid_no_isosceles_bigbang, proving-ground-isosceles-grid; Zenodo and ePrint searches)."
+      },
+      "doi": "10.5281/zenodo.25223516",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 32,
+        "after": 34,
+        "by": "PatternBoost, arXiv:2411.00566",
+        "note": "32 is the bound implied by monotonicity from plotted f(18) = 32; n = 19 is not listed",
+        "src": "https://arxiv.org/abs/2411.00566"
       }
     }
   ],
