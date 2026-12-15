@@ -1031,12 +1031,12 @@
       "page": null
     },
     {
-      "id": "binary-covering-codes-r12",
-      "title": "Binary linear covering code of covering radius 2 and codimension 12 (upper bound on ℓ_2(12, 2) = s_2(11, 1))",
+      "id": "binary-covering-codes-r12-r14",
+      "title": "Binary linear covering codes of covering radius 2 and codimension 12 and 14 (upper bounds on ℓ_2(12, 2) = s_2(11, 1) and ℓ_2(14, 2) = s_2(13, 1))",
       "kind": "code",
-      "intro": "An explicit 12 × 105 binary parity-check matrix of a [105, 93, 3]_2 linear code with covering radius 2: every nonzero syndrome in F_2^12 is a column or the sum of two columns. Equivalently, the 105 columns form a 1-saturating set in PG(11, 2), so ℓ_2(12, 2) = s_2(11, 1) ≤ 105. The best published value we found is 107, from Davydov and Drozhzhina-Labinskaya (IEEE Trans. Inf. Theory 40(4), 1994), which is still the r = 12 entry in the tables of best known binary covering codes of radius 2 in Davydov, Marcugini and Pambianco (arXiv:2511.02542) and Davydov, Marcugini, Pambianco and Wu (arXiv:2609.16078 v2, October 2026). The code is locally optimal (deleting any column leaves a syndrome uncovered) and invariant under an order-5 linear map. The sphere-covering bound gives ℓ_2(12, 2) ≥ 91; 105 is not claimed optimal. Length n = number of columns (lower is better).",
-      "release": "record-binary-linear-covering-code-r12",
-      "doi": "10.5281/zenodo.25143376",
+      "intro": "Two explicit binary parity-check matrices of linear codes with covering radius 2: a 12 × 104 matrix of a [104, 92, 3]_2 code and a 14 × 212 matrix of a [212, 198, 3]_2 code, where every nonzero syndrome in F_2^r is a column or the sum of two columns. Equivalently, their columns form minimal 1-saturating sets in PG(11, 2) and PG(13, 2), establishing ℓ_2(12, 2) = s_2(11, 1) ≤ 104 and ℓ_2(14, 2) = s_2(13, 1) ≤ 212. The best published values we found are 107 for r = 12 and 215 for r = 14, both from the family 27·2^(r/2−4) − 1 of Davydov and Drozhzhina-Labinskaya (IEEE Trans. Inf. Theory 40(4), 1994), which are still the r = 12 and r = 14 entries in Table 5.1 of Davydov, Marcugini, Pambianco and Wu (arXiv:2609.16078 v2, October 2026) and in Davydov, Marcugini and Pambianco (arXiv:2511.02542, IEEE Trans. Inf. Theory 72(10), 2026); the newer families in those papers and in Wu (arXiv:2608.27494) explicitly exclude r = 12 and r = 14. The r = 12 code also supersedes our earlier [105, 93, 3]_2 code (record-binary-linear-covering-code-r12, doi:10.5281/zenodo.25143376) by one column. Both codes are minimal (deleting any single column leaves uncovered syndromes). The sphere-covering lower bounds are ℓ_2(12, 2) ≥ 91 and ℓ_2(14, 2) ≥ 181; neither code is claimed optimal. Length n = number of columns (lower is better).",
+      "release": "finite-geometry-records",
+      "doi": "10.5281/zenodo.25232721",
       "page": null
     },
     {
@@ -35628,40 +35628,82 @@
       }
     },
     {
-      "id": "binary-covering-code-r12-R2-n105",
+      "id": "binary-covering-code-r12-R2-n104",
       "kind": "covering-code",
-      "family": "binary-covering-codes-r12",
-      "release": "record-binary-linear-covering-code-r12",
-      "commit": "0ac9df37300e31be439f4de367bae4483a98f0e6",
+      "family": "binary-covering-codes-r12-r14",
+      "release": "finite-geometry-records",
+      "subdir": "releases/293-record-binary-linear-covering-codes-r12-r14",
+      "commit": "f7ccba7e9d83c733d15e8ff41304f3d708f90e3a",
       "target": "Shortest binary linear covering code with codimension r = 12 and covering radius R = 2, ℓ_2(12, 2) = s_2(11, 1)",
-      "ours": "[105, 93, 3]_2 code, covering radius 2",
+      "ours": "[104, 92, 3]_2 code, covering radius 2",
       "points": [
-        "[105, 93, 3]_2 code with covering radius 2: rank 12, all 4,095 nonzero syndromes covered by at most two columns, 30 codewords of weight 3 · file codes/H_r12_R2_n105.txt",
-        "minimal 1-saturating 105-set in PG(11, 2) (locally optimal) · covering density 5566/4096 ≈ 1.358887 (was 5779/4096 ≈ 1.410889)"
+        "[104, 92, 3]_2 code with covering radius 2: rank 12, all 4,095 nonzero syndromes covered by at most two columns (multiplicity 1 to 13), 26 codewords of weight 3 · file releases/293-record-binary-linear-covering-codes-r12-r14/codes/cov2_r12_n104_H.txt",
+        "minimal 1-saturating 104-set in PG(11, 2) (deleting any single column leaves at least 23 uncovered syndromes) · covering density 5461/4096 ≈ 1.333252 (was 5779/4096 ≈ 1.410889 published; supersedes our earlier [105, 93, 3]_2 code, doi:10.5281/zenodo.25143376)",
+        "verifier releases/293-record-binary-linear-covering-codes-r12-r14/verify_covering_codes.py · prior-art record releases/293-record-binary-linear-covering-codes-r12-r14/PRIOR_ART_PROOF.json"
       ],
       "compared_with": [
         {
-          "text": "Davydov, Drozhzhina-Labinskaya, IEEE Trans. Inf. Theory 40(4) (1994) 1270–1279: [107, 95]_2 2 code, ℓ_2(12, 2) ≤ 107; still listed as best known for r = 12 in arXiv:2609.16078 v2 (2026) and arXiv:2511.02542 (2025)",
+          "text": "Davydov, Drozhzhina-Labinskaya, IEEE Trans. Inf. Theory 40(4) (1994) 1270–1279: [107, 95]_2 2 code (φ(12) = 27·2^(12/2−4) − 1 = 107, density 5779/4096 ≈ 1.41089); still listed as best known for r = 12 in Table 5.1 of Davydov, Marcugini, Pambianco and Wu, arXiv:2609.16078 v2 (Oct. 2026) and in arXiv:2511.02542 (IEEE Trans. Inf. Theory 72(10), 2026)",
           "source": "https://arxiv.org/abs/2609.16078",
           "recounted": false,
-          "checked": "2026-12-13"
+          "checked": "2026-12-15"
         }
       ],
       "standing": "ahead",
       "holder": "VerifyHash",
-      "note": "105 is 2 below the published upper bound 107; ℓ_2(12, 2) = s_2(11, 1) ≤ 105. Not claimed optimal (sphere-covering bound 91)",
+      "note": "104 is 3 below the published upper bound 107 (and 1 below our earlier 105-column release, doi:10.5281/zenodo.25143376); ℓ_2(12, 2) = s_2(11, 1) ≤ 104. Not claimed optimal (sphere-covering lower bound 91)",
       "verified": {
-        "date": "2026-12-13",
-        "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the column file at commit 0ac9df3 (= tag v1.0.0): SHA256SUMS matched (all 8 files OK); 105 distinct nonzero 12-bit columns, identical to the 12 × 105 matrix file; GF(2) rank 12; every one of the 4,095 nonzero syndromes is a column or a sum of two columns (0 uncovered), multiplicity histogram matched codes/index.json; 30 weight-3 codewords; deleting any single column leaves a syndrome uncovered (locally optimal); the column set is invariant under the order-5 map x, y ↦ 8x, 8y in GF(16) = GF(2)[t]/(t^4 + t + 1); density (1 + 105 + 5460)/4096 = 5566/4096. Zenodo DOI 10.5281/zenodo.25143376 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release). arXiv sources read: 2609.16078 v2 and 2511.02542 list r = 12 → 107 (1.41089, Davydov and Drozhzhina-Labinskaya 1994), and their families 26·2^(r/2−4)−1 and 51·2^(r/2−5)−1 are stated only for r = 10, 18, 20 and r ≥ 28; arXiv:2608.27494 (S. Wu) excludes r = 12 from its scope; a web search found nothing shorter. The bundled Python verifier was not run"
+        "date": "2026-12-15",
+        "how": "releases/293-record-binary-linear-covering-codes-r12-r14 at commit f7ccba7 (= tag v1.13.0 of finite-geometry-records): SHA-256 of all 9 files in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (Python, written from the definitions, sharing no code with the release) on codes/cov2_r12_n104_H.txt: 12 × 104 binary parity-check matrix with 104 distinct nonzero columns matching codes/index.json, GF(2) rank 12, d = 3 with A_3 = 26 weight-3 codewords, all 4,096 syndromes in F_2^12 covered by at most two columns (0 uncovered, nonzero multiplicity in [1, 13]), covering density (1 + 104 + 5356)/4096 = 5461/4096 ≈ 1.333252, minimal under all 104 single-column deletions (minimum 23 uncovered syndromes; deleting the last column leaves 77 uncovered). Bundled verify_covering_codes.py: passed in full (cov2_r12_n104: [104, 92, 3]_2 R=2, rank=12, A3=26, uncov=0/4096, density=5461/4096, min_del_uncov=23, mutation caught with 77 uncovered; VERIFY PASS). Zenodo DOI 10.5281/zenodo.25232721 verified via doi.org redirect and DataCite API (VerifyHash, version 1.13.0, 2026, same title, linked to finite-geometry-records v1.13.0). Prior art checked on 2026-12-15: live arXiv:2609.16078 (Davydov, Marcugini, Pambianco and Wu, Oct. 2026; Table 5.1 lists r = 12 → 107 from Davydov and Drozhzhina-Labinskaya 1994, and its new R = 2 family is restricted to r = 10, 18, 20 and r = 2t ≥ 28), live arXiv:2511.02542 (R = 2 family restricted to r = 18, 20 and r ≥ 28), live arXiv:2608.27494 (S. Wu, r = 10, excludes r = 12), web search, and PRIOR_ART_PROOF.json sources (IEEE TIT 1994 DOI 10.1109/18.335937, arXiv:1802.04214, 0811.1322, 2108.13609, Kéri and Litsyn tables); no published result below 107 found."
       },
-      "doi": "10.5281/zenodo.25143376",
+      "doi": "10.5281/zenodo.25232721",
       "headline": {
         "metric": "columns",
         "higher": false,
         "before": 107,
-        "after": 105,
+        "after": 104,
         "by": "Davydov & Drozhzhina-Labinskaya 1994, as listed in arXiv:2609.16078 v2",
         "note": "best known for r = 12, R = 2",
+        "src": "https://arxiv.org/abs/2609.16078"
+      }
+    },
+    {
+      "id": "binary-covering-code-r14-R2-n212",
+      "kind": "covering-code",
+      "family": "binary-covering-codes-r12-r14",
+      "release": "finite-geometry-records",
+      "subdir": "releases/293-record-binary-linear-covering-codes-r12-r14",
+      "commit": "f7ccba7e9d83c733d15e8ff41304f3d708f90e3a",
+      "target": "Shortest binary linear covering code with codimension r = 14 and covering radius R = 2, ℓ_2(14, 2) = s_2(13, 1)",
+      "ours": "[212, 198, 3]_2 code, covering radius 2",
+      "points": [
+        "[212, 198, 3]_2 code with covering radius 2: rank 14, all 16,383 nonzero syndromes covered by at most two columns (multiplicity 1 to 20), 140 codewords of weight 3 · file releases/293-record-binary-linear-covering-codes-r12-r14/codes/cov2_r14_n212_H.txt",
+        "minimal 1-saturating 212-set in PG(13, 2) (deleting any single column leaves at least 4 uncovered syndromes) · covering density 22579/16384 ≈ 1.378113 (was 23221/16384 ≈ 1.417297 published)",
+        "verifier releases/293-record-binary-linear-covering-codes-r12-r14/verify_covering_codes.py · prior-art record releases/293-record-binary-linear-covering-codes-r12-r14/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Davydov, Drozhzhina-Labinskaya, IEEE Trans. Inf. Theory 40(4) (1994) 1270–1279: [215, 201]_2 2 code (φ(14) = 27·2^(14/2−4) − 1 = 215, density 23221/16384 ≈ 1.41730); still listed as best known for r = 14 in Table 5.1 of Davydov, Marcugini, Pambianco and Wu, arXiv:2609.16078 v2 (Oct. 2026) and in arXiv:2511.02542 (IEEE Trans. Inf. Theory 72(10), 2026)",
+          "source": "https://arxiv.org/abs/2609.16078",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "212 is 3 below the published upper bound 215; ℓ_2(14, 2) = s_2(13, 1) ≤ 212. Not claimed optimal (sphere-covering lower bound 181)",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/293-record-binary-linear-covering-codes-r12-r14 at commit f7ccba7 (= tag v1.13.0 of finite-geometry-records): SHA-256 of all 9 files in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (Python, written from the definitions, sharing no code with the release) on codes/cov2_r14_n212_H.txt: 14 × 212 binary parity-check matrix with 212 distinct nonzero columns matching codes/index.json, GF(2) rank 14, d = 3 with A_3 = 140 weight-3 codewords, all 16,384 syndromes in F_2^14 covered by at most two columns (0 uncovered, nonzero multiplicity in [1, 20]), covering density (1 + 212 + 22366)/16384 = 22579/16384 ≈ 1.378113, minimal under all 212 single-column deletions (minimum 4 uncovered syndromes; deleting the last column leaves 145 uncovered). Bundled verify_covering_codes.py: passed in full (cov2_r14_n212: [212, 198, 3]_2 R=2, rank=14, A3=140, uncov=0/16384, density=22579/16384, min_del_uncov=4, mutation caught with 145 uncovered; VERIFY PASS). Zenodo DOI 10.5281/zenodo.25232721 verified via doi.org redirect and DataCite API (VerifyHash, version 1.13.0, 2026, same title, linked to finite-geometry-records v1.13.0). Prior art checked on 2026-12-15: live arXiv:2609.16078 (Davydov, Marcugini, Pambianco and Wu, Oct. 2026; Table 5.1 lists r = 14 → 215 from Davydov and Drozhzhina-Labinskaya 1994, and its new R = 2 family is restricted to r = 10, 18, 20 and r = 2t ≥ 28), live arXiv:2511.02542 (R = 2 family restricted to r = 18, 20 and r ≥ 28), live arXiv:2608.27494 (S. Wu, r = 10, excludes r = 14), web search, and PRIOR_ART_PROOF.json sources (IEEE TIT 1994 DOI 10.1109/18.335937, arXiv:1802.04214, 0811.1322, 2108.13609, Kéri and Litsyn tables); no published result below 215 found."
+      },
+      "doi": "10.5281/zenodo.25232721",
+      "headline": {
+        "metric": "columns",
+        "higher": false,
+        "before": 215,
+        "after": 212,
+        "by": "Davydov & Drozhzhina-Labinskaya 1994, as listed in arXiv:2609.16078 v2",
+        "note": "best known for r = 14, R = 2",
         "src": "https://arxiv.org/abs/2609.16078"
       }
     },
