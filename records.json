@@ -1697,6 +1697,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25212408",
       "page": null
+    },
+    {
+      "id": "binary-3-deletion-codes-n16-n18",
+      "title": "Binary 3-deletion-correcting codes of lengths 16 and 18 (lower bounds on L_2(16, 3) and L_2(18, 3))",
+      "kind": "code",
+      "intro": "L_2(n, 3) is the largest size of a binary code of length n that corrects any 3 deletions, that is, whose words have pairwise disjoint sets of length-(n − 3) subsequences (equivalently, pairwise longest common subsequence at most n − 4). Our release gives explicit codes with 44 words at n = 16 and 85 words at n = 18. Both are above the best values in Table 2 of Weindel and Heckel, arXiv:2504.00613v2 (42 and 81; LP upper bounds 99 and 273), but neither is a record: mizopl published a 44-word code of length 16 on 26 November 2026 and Nelson Le Pezennec an 88-word code of length 18 on 28 November 2026, both before our release of 14 December 2026. The release's README and prior-art record do not list these two results. We re-checked both codes on every deletion ball and every pair of words. The release is in releases/272-record-binary-3-deletion-codes-n16-n18 of the combinatorial-designs repository. Size = number of codewords (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25213686",
+      "page": null
     }
   ],
   "records": [
@@ -65360,6 +65369,120 @@
         "note": "at c = 1; table reaches d = 5 from c = 2",
         "src": "https://eaqecc.codetables.de/qutrit.php"
       }
+    },
+    {
+      "id": "deletion-code-l2-n16-s3-44",
+      "kind": "deletion-code",
+      "family": "binary-3-deletion-codes-n16-n18",
+      "release": "combinatorial-designs",
+      "subdir": "releases/272-record-binary-3-deletion-codes-n16-n18",
+      "commit": "ebf1400a45f1306643f3525135f385eb77a5fd0d",
+      "target": "Binary 3-deletion-correcting code size L_2(16, 3) (lower bound)",
+      "ours": "binary 3-deletion-correcting code of length 16, 44 codewords",
+      "points": [
+        "L_2(16, 3) ≥ 44: 44 words, closed under complement and reversal, 2,270 of 8,192 length-13 subsequences covered · file releases/272-record-binary-3-deletion-codes-n16-n18/codes/L2_16_3_M44.txt",
+        "ties, does not beat, mizopl's 44-word code of 26 November 2026"
+      ],
+      "compared_with": [
+        {
+          "text": "mizopl, V3R1T4S pull request #1248 (opened 26 Nov 2026, merged 7 Dec 2026): 44 codewords; re-checked by us",
+          "source": "https://github.com/elder-plinius/V3R1T4S/pull/1248",
+          "recounted": true,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Zhenting Jin, HyperDel (codebook first published 6 Dec 2026): 44 codewords; re-checked by us",
+          "source": "https://github.com/nanfengking/hyperdel-codes/blob/2d8ebceae138dccd76c39009eeeb0db7010d72ac/codebooks/binary_s3/D2_n16_s3_size44.txt",
+          "recounted": true,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "jasonahorn, V3R1T4S pull request #997 (7 Nov 2026): 43 codewords; re-checked by us",
+          "source": "https://github.com/elder-plinius/V3R1T4S/pull/997",
+          "recounted": true,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "F. Weindel, R. Heckel, LLM-Guided Search for Deletion-Correcting Codes, arXiv:2504.00613v2 (June 2026), Table 2: 42 at n = 16 (OnlineMIS); LP upper bound 99",
+          "source": "https://arxiv.org/html/2504.00613v2",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "C. D. Rosin, CPro1, arXiv:2505.23881 (May 2025), Table 1(c): 42 codewords",
+          "source": "https://arxiv.org/abs/2505.23881",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "other-public",
+      "holder": "mizopl (V3R1T4S pull request #1248)",
+      "better": {
+        "name": "mizopl",
+        "summary": "44 codewords, published 26 November 2026, before the VerifyHash 44-word code, which ties it",
+        "where": "GitHub elder-plinius/V3R1T4S, pull request #1248 (merged 7 December 2026), short-binary-multiple-deletion-code-records/2026-11-26-mizopl-2580ff8b",
+        "url": "https://github.com/elder-plinius/V3R1T4S/pull/1248",
+        "file": "https://github.com/elder-plinius/V3R1T4S/blob/dc71d96b5a643122fbb9a92f8363eb19ddbcc357/known-knowns/short-binary-multiple-deletion-code-records/2026-11-26-mizopl-2580ff8b/object/code_16_3_44_klein4.txt",
+        "verified": "2026-12-15",
+        "how": "codebook fetched at merge commit dc71d96 (SHA-256 2580ff8b…b816); independent checker: 44 distinct binary words of length 16, all length-13 deletion balls pairwise disjoint (2,344 subsequences in total), maximum LCS 12 over all 946 pairs. Not the same code as ours, also up to complement and reversal (12 words in common). The bundled Lean proofs were not run"
+      },
+      "note": "ties, does not beat: mizopl published a 44-word code on 26 November 2026, before our release of 14 December 2026, so the record stays with the first publication. Not counted as ours; not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/272-record-binary-3-deletion-codes-n16-n18 at commit ebf1400: SHA-256 of all 9 files listed in SHA256SUMS matched; independent check (written from the definition, dynamic-programming longest common subsequence over all 946 pairs, sharing no code with the release): 44 distinct binary words of length 16, maximum pairwise LCS 12 = n − 4, so the code corrects 3 deletions. The bundled verifier verify_deletion_codes.py was also run and passed ([VERIFY PASS]: all deletion balls disjoint, 2,270 subsequences covered, 2/2 mutation controls rejected). Tag v1.26.0 resolves to commit ebf1400; Zenodo DOI 10.5281/zenodo.25213686 checked through the Zenodo API (version 1.26.0, same title and bounds). Prior-art sources from PRIOR_ART_PROOF.json checked: Table 2 of arXiv:2504.00613v2 and the sota2.com table read live, Table 1(c) of arXiv:2505.23881 and Table II of arXiv:2602.08952 (3 deletions up to n = 11 only) read, and the titles of arXiv:1211.3128, arXiv:2606.01245 and arXiv:2610.11609 confirmed. A further web and GitHub search found the results by mizopl, jasonahorn (n = 16), Le Pezennec (n = 18) and HyperDel that the release does not list"
+      },
+      "doi": "10.5281/zenodo.25213686"
+    },
+    {
+      "id": "deletion-code-l2-n18-s3-85",
+      "kind": "deletion-code",
+      "family": "binary-3-deletion-codes-n16-n18",
+      "release": "combinatorial-designs",
+      "subdir": "releases/272-record-binary-3-deletion-codes-n16-n18",
+      "commit": "ebf1400a45f1306643f3525135f385eb77a5fd0d",
+      "target": "Binary 3-deletion-correcting code size L_2(18, 3) (lower bound)",
+      "ours": "binary 3-deletion-correcting code of length 18, 85 codewords",
+      "points": [
+        "L_2(18, 3) ≥ 85: 85 words, 6,767 of 32,768 length-15 subsequences covered · file releases/272-record-binary-3-deletion-codes-n16-n18/codes/L2_18_3_M85.txt",
+        "3 words fewer than Nelson Le Pezennec's 88-word code of 28 November 2026"
+      ],
+      "compared_with": [
+        {
+          "text": "N. Le Pezennec, Exact sizes and certified bounds for short binary and quaternary deletion-correcting codes (28 Nov 2026), doi:10.5281/zenodo.24633131: 88 codewords; re-checked by us",
+          "source": "https://github.com/NelsonSonel/deletion-codes-exact-bounds",
+          "recounted": true,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Zhenting Jin, HyperDel (December 2026): 88 codewords; re-checked by us. Its README also reports a peak of 89 from a search run, with no codebook that we found, so 89 is not used here",
+          "source": "https://github.com/nanfengking/hyperdel-codes/blob/2d8ebceae138dccd76c39009eeeb0db7010d72ac/codebooks/binary_s3/D2_n18_s3_size88.txt",
+          "recounted": true,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "F. Weindel, R. Heckel, LLM-Guided Search for Deletion-Correcting Codes, arXiv:2504.00613v2 (June 2026), Table 2: 81 at n = 18 (their search over s ∈ {1, 2}); LP upper bound 273",
+          "source": "https://arxiv.org/html/2504.00613v2",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "other-public",
+      "holder": "Nelson Le Pezennec (doi:10.5281/zenodo.24633131)",
+      "better": {
+        "name": "Nelson Le Pezennec",
+        "summary": "88 codewords, 3 more than the VerifyHash 85-word code, published 28 November 2026",
+        "where": "N. Le Pezennec, Exact sizes and certified bounds for short binary and quaternary deletion-correcting codes (preprint, 28 November 2026), Table 1; doi:10.5281/zenodo.24633131",
+        "url": "https://github.com/NelsonSonel/deletion-codes-exact-bounds",
+        "file": "https://github.com/NelsonSonel/deletion-codes-exact-bounds/blob/37c5b2654c6d17b5cc9b792539a96a73ec62cfd8/certs/certs_lower/m3_18_code.json",
+        "verified": "2026-12-15",
+        "how": "codebook fetched at commit 37c5b26 (SHA-256 af2482e2…9b16); independent checker: 88 distinct binary words of length 18, all length-15 deletion balls pairwise disjoint (6,929 subsequences in total), maximum LCS 14 over all 3,828 pairs. The paper source states M_3(18) ≥ 88. The Lean proof was not run. HyperDel's separate 88-word code passed the same check"
+      },
+      "note": "beaten before release: Nelson Le Pezennec published an 88-word code on 28 November 2026, before our 85-word code of 14 December 2026. Not counted as ours",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/272-record-binary-3-deletion-codes-n16-n18 at commit ebf1400: SHA-256 of all 9 files listed in SHA256SUMS matched; independent check (written from the definition, dynamic-programming longest common subsequence over all 3,570 pairs, sharing no code with the release): 85 distinct binary words of length 18, maximum pairwise LCS 14 = n − 4, so the code corrects 3 deletions. The bundled verifier verify_deletion_codes.py was also run and passed ([VERIFY PASS]: all deletion balls disjoint, 6,767 subsequences covered, 2/2 mutation controls rejected). Tag v1.26.0 resolves to commit ebf1400; Zenodo DOI 10.5281/zenodo.25213686 checked through the Zenodo API (version 1.26.0, same title and bounds). Prior-art sources from PRIOR_ART_PROOF.json checked: Table 2 of arXiv:2504.00613v2 and the sota2.com table read live, Table 1(c) of arXiv:2505.23881 and Table II of arXiv:2602.08952 (3 deletions up to n = 11 only) read, and the titles of arXiv:1211.3128, arXiv:2606.01245 and arXiv:2610.11609 confirmed. A further web and GitHub search found the results by mizopl, jasonahorn (n = 16), Le Pezennec (n = 18) and HyperDel that the release does not list"
+      },
+      "doi": "10.5281/zenodo.25213686"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
