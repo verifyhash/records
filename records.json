@@ -2119,6 +2119,32 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25241052",
       "page": null
+    },
+    {
+      "id": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "title": "Isogeny PQC prime-field addition chains (CSIDH-512, CTIDH, dCTIDH-2047, SQIsign)",
+      "kind": "chain",
+      "intro": "Constant-time prime-field addition chains for CSIDH-512 / CTIDH-511 / CTIDH-512, CTIDH-1024, CTIDH-2048, all four dCTIDH-2047 primes (m1l226, m4l205, m6l194, m7l188), and SQIsign2D-West / NIST Round 2 & Round 3 primes (p5248, p324_3, p65376, p27500, p664_17). None of these exponents is listed at additionchains.com. All 14 CTIDH/dCTIDH chains strictly reduce total operations and multiplications vs high-ctidh-20210523 (Banegas et al., TCHES 2021) and PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025, ePrint 2025/107), including -14 to -27 ops on CTIDH fp_inv, -26 to -56 ops on CTIDH fp_sqrt, and -33 to -55 ops on dCTIDH-2047. For SQIsign, 7 new rows (p5248, p65376, and p324_3 is_square) are listed here and p664_17 is_square improves our earlier row above from 681 to 680 steps; the remaining 7 SQIsign chains in the release tie or are already beaten by our earlier SQIsign release or tie the-sqisign, and the 4 small-modulus ALTEQ/VOX/FOX reference chains are not counted as records.",
+      "release": "boolean-circuits",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "doi": "10.5281/zenodo.25241550",
+      "page": null
+    },
+    {
+      "id": "pqc-alteq-vox-blissb-xmss-circuits",
+      "title": "ALTEQ, VOX/FOX, BLISS-B and XMSS/LMS Boolean-masking-ready circuits (zero-NOT)",
+      "kind": "circuit",
+      "intro": "23 verified zero-NOT straight-line Boolean circuits over {AND, XOR, XNOR} (0 NOT, 0 dead gates) targeting Boolean masking (ISW, DOM, HPC2) for ALTEQ (F_{2^32-5}), VOX-128/FOX-I (F_251), VOX-192 (F_1021), FOX-III (F_4093), BLISS-B CDT and Bernoulli exponential samplers, and NIST SP 800-208 XMSS/LMS (WOTS+ w=16 checksum, fused single SHA-256 round, and full 64-round SHA-256 compression at AD 505 / GD 1,310). Twenty standalone first-published targets are listed below; xmss_sha256_compress_low_ad (179,244 g · 63,304 AND · GD 1,310 · AD 505) and alteq_f2p32m5_reduce64 (1,072 g · 410 AND · GD 32 · AD 13) are added as new Pareto points on existing rows (sha256-var-iv and binius314-labrador-reduce64) rather than double-counted, and alteq_f2p32m5_add shares modulus 2^32 − 5 with binius314-labrador-modadd. Gates · AND gates · gate depth · AND-depth.",
+      "release": "boolean-circuits",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550",
+      "page": null
     }
   ],
   "records": [
@@ -4191,7 +4217,8 @@
       "points": [
         "111,985 g · 22,266 AND · d 5,236 · AD 1,607",
         "112,441 g · 22,596 AND · d 5,188 · AD 1,596",
-        "181,843 g · AD 455"
+        "181,843 g · AD 455",
+        "179,244 g · 63,304 AND · GD 1,310 · AD 505 · zero-NOT {AND, XOR, XNOR} · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/xmss_sha256_compress_low_ad.slp"
       ],
       "compared_with": [
         {
@@ -40705,29 +40732,29 @@
       "id": "sqisign-p664-17-legendre-p-minus1-div2-681",
       "kind": "addition-chain",
       "family": "sqisign-pairing-ecc-addition-chains",
-      "release": "addition-chains",
-      "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
-      "doi": "10.5281/zenodo.25175881",
+      "release": "boolean-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
       "field": "SQIsign p664_17 (L5)",
       "computes": "Legendre exponent (p − 1)/2 (is_square)",
       "ours": {
-        "length": 681,
+        "length": 680,
         "S": 666,
-        "M": 15
+        "M": 14
       },
-      "compared_with": "the-sqisign sat64 682 = 666S + 16M · the-sqisign ref (modarith) 687 = 663S + 24M",
+      "compared_with": "the-sqisign sat64 682 = 666S + 16M · earlier VerifyHash (doi:10.5281/zenodo.25175881) 681 = 666S + 15M",
       "source": null,
       "holder": "VerifyHash",
       "standing": "ahead",
       "proof": {
-        "repo": "addition-chains",
-        "commit": "7a4dc1f2b81992a83136a859b71ad134a08250d5",
-        "file": "releases/214-sqisign-pairing-ecc-addition-chains/chains/sqisign_p664_17_legendre_p_minus1_div2.json",
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/sqisign_p664_17_is_square.chain",
         "modulus": "0x10ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-        "modulus_name": "SQIsign NIST level 5 prime 17 · 2^664 − 1",
+        "modulus_name": "SQIsign NIST Round 3 level 5 prime 17 · 2^664 − 1",
         "formula": "(m-1)/2",
         "exponent": "0x87fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-        "format": "JSON ops list: ops[k] = [i, j] means a[k+1] = a[i] + a[j], a[0] = 1"
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
       },
       "previous_best": {
         "length": 682,
@@ -40739,24 +40766,25 @@
       "headline": {
         "metric": "steps",
         "before": 682,
-        "after": 681,
+        "after": 680,
         "by": "the-sqisign sat64 (fp_generic.c)",
         "note": "pow_ones + fp_exp3div4 generic chain",
         "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
       },
       "verified": {
-        "date": "2026-12-14",
-        "how": "independent replay of sqisign_p664_17_legendre_p_minus1_div2.json at the pinned commit from a[0] = 1: last value equals (p-1)/2 for the modulus in the release, 666 squarings + 15 multiplications = 681; Zenodo DOI checked; additionchains.com (LargeChains.html, updated 13 Dec 2026, and LargeChains/additional-exponents.csv, 14 Dec 2026) has no entry for this exponent; the sat64 baseline was recounted by simulating pow_ones / fp_exp3div4 / fp_sqrt / fp_is_square / fp_inv in src/gf/sat64/lvlx/fp_generic.c at the-sqisign commit f417ebd4c2c336ad6a9feb6f9255f95fc03acc41 with the level parameters (C, T) from fp_generic_params.h: 666 squarings + 16 multiplications = 682; the ref (modarith) count is as stated in the release (not recounted)"
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
       },
       "listed": {
         "name": "VerifyHash (vs the-sqisign sat64, not on additionchains.com)",
-        "length": 681,
+        "length": 680,
         "S": 666,
-        "M": 15,
-        "verified": "2026-12-14",
+        "M": 14,
+        "verified": "2026-12-15",
         "listed_since": null
       },
-      "target": "SQIsign p664_17 (L5) Legendre exponent (p − 1)/2 (is_square)"
+      "target": "SQIsign p664_17 (L5) Legendre exponent (p − 1)/2 (is_square)",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits"
     },
     {
       "id": "sqisign-p664-17-inv-p-minus2-681",
@@ -71952,9 +71980,10 @@
       "subdir": "releases/314-binius-tower-grostl-latticefold-tuov-circuits",
       "commit": "e4e37a37d6f2980c44b565b56f3e569b135dab43",
       "target": "LaBRADOR 64-to-32 Solinas modular reduction x mod (2^32 − 5), pure {AND, XOR} (64 in → 32)",
-      "ours": "647 gates · 161 AND · GD 193",
+      "ours": "647 gates · 161 AND · GD 193 (min-AND); 1,072 gates · 410 AND · GD 32 · AD 13 (low-AD)",
       "points": [
-        "647 g · 161 AND · GD 193 · AD 65 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/labrador_q32m5_reduce64.slp"
+        "647 g · 161 AND · GD 193 · AD 65 · file releases/314-binius-tower-grostl-latticefold-tuov-circuits/circuits/labrador_q32m5_reduce64.slp",
+        "1,072 g · 410 AND · GD 32 · AD 13 · {AND, XOR, XNOR} (low-depth) · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/alteq_f2p32m5_reduce64.slp"
       ],
       "compared_with": [
         {
@@ -72515,6 +72544,1804 @@
         "note": "prior best published lower bound for a(16)",
         "src": "https://mathmasterzach.pages.dev/Math/A350547.html"
       }
+    },
+    {
+      "id": "isog274-ctidh-512-fp-inv",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "CSIDH-512 / CTIDH-511 / CTIDH-512",
+      "computes": "fp_inv (p-2)",
+      "ours": {
+        "length": 590,
+        "S": 505,
+        "M": 85
+      },
+      "compared_with": "high-ctidh-20210523 (fp_inv512.c) 604 = 507S + 97M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/ctidh_512_fp_inv.chain",
+        "modulus": "0x65b48e8f740f89bffc8ab0d15e3e4c4ab42d083aedc88c425afbfcc69322c9cda7aac6c567f35507516730cc1f0b4f25c2721bf457aca8351b81b90533c6c87b",
+        "modulus_name": "CSIDH-512 / CTIDH-511 / CTIDH-512 (511-bit prime)",
+        "formula": "m-2",
+        "exponent": "0x65b48e8f740f89bffc8ab0d15e3e4c4ab42d083aedc88c425afbfcc69322c9cda7aac6c567f35507516730cc1f0b4f25c2721bf457aca8351b81b90533c6c879",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 604,
+        "by": "high-ctidh-20210523 (Banegas et al., TCHES 2021)",
+        "S": 507,
+        "M": 97,
+        "src": "https://ctidh.isogeny.org/"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 604,
+        "after": 590,
+        "by": "high-ctidh-20210523 (Banegas et al., TCHES 2021)",
+        "note": "high-ctidh-20210523 (fp_inv512.c)",
+        "src": "https://ctidh.isogeny.org/"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs high-ctidh-20210523 (Banegas et al., TCHES 2021), not on additionchains.com)",
+        "length": 590,
+        "S": 505,
+        "M": 85,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "CSIDH-512 / CTIDH-511 / CTIDH-512 fp_inv (p-2)"
+    },
+    {
+      "id": "isog274-ctidh-512-fp-sqrt",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "CSIDH-512 / CTIDH-511 / CTIDH-512",
+      "computes": "fp_sqrt ((p+1)/4)",
+      "ours": {
+        "length": 576,
+        "S": 503,
+        "M": 73
+      },
+      "compared_with": "high-ctidh-20210523 (fp_sqrt512.c) 602 = 506S + 96M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/ctidh_512_fp_sqrt.chain",
+        "modulus": "0x65b48e8f740f89bffc8ab0d15e3e4c4ab42d083aedc88c425afbfcc69322c9cda7aac6c567f35507516730cc1f0b4f25c2721bf457aca8351b81b90533c6c87b",
+        "modulus_name": "CSIDH-512 / CTIDH-511 / CTIDH-512 (511-bit prime)",
+        "formula": "(m+1)/4",
+        "exponent": "0x196d23a3dd03e26fff22ac34578f9312ad0b420ebb72231096beff31a4c8b27369eab1b159fcd541d459cc3307c2d3c9709c86fd15eb2a0d46e06e414cf1b21f",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 602,
+        "by": "high-ctidh-20210523 (Banegas et al., TCHES 2021)",
+        "S": 506,
+        "M": 96,
+        "src": "https://ctidh.isogeny.org/"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 602,
+        "after": 576,
+        "by": "high-ctidh-20210523 (Banegas et al., TCHES 2021)",
+        "note": "high-ctidh-20210523 (fp_sqrt512.c)",
+        "src": "https://ctidh.isogeny.org/"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs high-ctidh-20210523 (Banegas et al., TCHES 2021), not on additionchains.com)",
+        "length": 576,
+        "S": 503,
+        "M": 73,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "CSIDH-512 / CTIDH-511 / CTIDH-512 fp_sqrt ((p+1)/4)"
+    },
+    {
+      "id": "isog274-ctidh-1024-fp-inv",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "CTIDH-1024",
+      "computes": "fp_inv (p-2)",
+      "ours": {
+        "length": 1170,
+        "S": 1017,
+        "M": 153
+      },
+      "compared_with": "high-ctidh-20210523 (fp_inv1024.c) 1188 = 1014S + 174M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/ctidh_1024_fp_inv.chain",
+        "modulus": "0xece55ed427012a9d89dec879007ebd7216c22bc86f21a080683cf25db31ad5bf06de2471cf9386e4d6c594a8ad82d2df811d9c419ec83297611ad4f90441c800978dbeed90a2b58b97c56d1de81ede56b317c5431541f40642aca4d5a313709c2cab6a0e287f1bd514ba72cb8d89fd3a1d81eebbc3d344ddbe34c5460e36453",
+        "modulus_name": "CTIDH-1024 (1020-bit prime)",
+        "formula": "m-2",
+        "exponent": "0xece55ed427012a9d89dec879007ebd7216c22bc86f21a080683cf25db31ad5bf06de2471cf9386e4d6c594a8ad82d2df811d9c419ec83297611ad4f90441c800978dbeed90a2b58b97c56d1de81ede56b317c5431541f40642aca4d5a313709c2cab6a0e287f1bd514ba72cb8d89fd3a1d81eebbc3d344ddbe34c5460e36451",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 1188,
+        "by": "high-ctidh-20210523 (Banegas et al., TCHES 2021)",
+        "S": 1014,
+        "M": 174,
+        "src": "https://ctidh.isogeny.org/"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 1188,
+        "after": 1170,
+        "by": "high-ctidh-20210523 (Banegas et al., TCHES 2021)",
+        "note": "high-ctidh-20210523 (fp_inv1024.c)",
+        "src": "https://ctidh.isogeny.org/"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs high-ctidh-20210523 (Banegas et al., TCHES 2021), not on additionchains.com)",
+        "length": 1170,
+        "S": 1017,
+        "M": 153,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "CTIDH-1024 fp_inv (p-2)"
+    },
+    {
+      "id": "isog274-ctidh-1024-fp-sqrt",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "CTIDH-1024",
+      "computes": "fp_sqrt ((p+1)/4)",
+      "ours": {
+        "length": 1147,
+        "S": 1010,
+        "M": 137
+      },
+      "compared_with": "high-ctidh-20210523 (fp_sqrt1024.c) 1187 = 1013S + 174M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/ctidh_1024_fp_sqrt.chain",
+        "modulus": "0xece55ed427012a9d89dec879007ebd7216c22bc86f21a080683cf25db31ad5bf06de2471cf9386e4d6c594a8ad82d2df811d9c419ec83297611ad4f90441c800978dbeed90a2b58b97c56d1de81ede56b317c5431541f40642aca4d5a313709c2cab6a0e287f1bd514ba72cb8d89fd3a1d81eebbc3d344ddbe34c5460e36453",
+        "modulus_name": "CTIDH-1024 (1020-bit prime)",
+        "formula": "(m+1)/4",
+        "exponent": "0x3b3957b509c04aa76277b21e401faf5c85b08af21bc868201a0f3c976cc6b56fc1b7891c73e4e1b935b1652a2b60b4b7e047671067b20ca5d846b53e4110720025e36fbb6428ad62e5f15b477a07b795acc5f150c5507d0190ab293568c4dc270b2ada838a1fc6f5452e9cb2e3627f4e87607baef0f4d1376f8d3151838d915",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 1187,
+        "by": "high-ctidh-20210523 (Banegas et al., TCHES 2021)",
+        "S": 1013,
+        "M": 174,
+        "src": "https://ctidh.isogeny.org/"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 1187,
+        "after": 1147,
+        "by": "high-ctidh-20210523 (Banegas et al., TCHES 2021)",
+        "note": "high-ctidh-20210523 (fp_sqrt1024.c)",
+        "src": "https://ctidh.isogeny.org/"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs high-ctidh-20210523 (Banegas et al., TCHES 2021), not on additionchains.com)",
+        "length": 1147,
+        "S": 1010,
+        "M": 137,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "CTIDH-1024 fp_sqrt ((p+1)/4)"
+    },
+    {
+      "id": "isog274-ctidh-2048-fp-inv",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "CTIDH-2048",
+      "computes": "fp_inv (p-2)",
+      "ours": {
+        "length": 2331,
+        "S": 2042,
+        "M": 289
+      },
+      "compared_with": "high-ctidh-20210523 (fp_inv2048.c) 2358 = 2041S + 317M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/ctidh_2048_fp_inv.chain",
+        "modulus": "0x438efcab10254c6497fefc90e8196ed94d8854e8b3e19c53ddffdcf1aee53f12dbd1fc2133770253584eb12932f72abb33a8779a1ec8b8c2b8523d6a302abf284dd6024bf2f8feab6557ebe96d91aeddc68049793337525393e73abd17e3aa46095ac8a9f3ce2b0c30d2edfe50198c647d84f102b5fde2eae33586d1208a10179844e5c09baf59ec0da1783672767abb88c691b2d452a8ac7c4cb419996f45e75377d53e856cc9a39796620b3ad8a5d458e89497ef35bbb92842bbe4dbacc65e44084e1a73c76cb244454e851cf305aba7bec86fabaf787f6478407d7a9a56eee111b0d22ab8ecaa95a98036c813c788dc703f0cd8c4d9187790d615ea034943",
+        "modulus_name": "CTIDH-2048 (2047-bit prime)",
+        "formula": "m-2",
+        "exponent": "0x438efcab10254c6497fefc90e8196ed94d8854e8b3e19c53ddffdcf1aee53f12dbd1fc2133770253584eb12932f72abb33a8779a1ec8b8c2b8523d6a302abf284dd6024bf2f8feab6557ebe96d91aeddc68049793337525393e73abd17e3aa46095ac8a9f3ce2b0c30d2edfe50198c647d84f102b5fde2eae33586d1208a10179844e5c09baf59ec0da1783672767abb88c691b2d452a8ac7c4cb419996f45e75377d53e856cc9a39796620b3ad8a5d458e89497ef35bbb92842bbe4dbacc65e44084e1a73c76cb244454e851cf305aba7bec86fabaf787f6478407d7a9a56eee111b0d22ab8ecaa95a98036c813c788dc703f0cd8c4d9187790d615ea034941",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 2358,
+        "by": "high-ctidh-20210523 (Banegas et al., TCHES 2021)",
+        "S": 2041,
+        "M": 317,
+        "src": "https://ctidh.isogeny.org/"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 2358,
+        "after": 2331,
+        "by": "high-ctidh-20210523 (Banegas et al., TCHES 2021)",
+        "note": "high-ctidh-20210523 (fp_inv2048.c)",
+        "src": "https://ctidh.isogeny.org/"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs high-ctidh-20210523 (Banegas et al., TCHES 2021), not on additionchains.com)",
+        "length": 2331,
+        "S": 2042,
+        "M": 289,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "CTIDH-2048 fp_inv (p-2)"
+    },
+    {
+      "id": "isog274-ctidh-2048-fp-sqrt",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "CTIDH-2048",
+      "computes": "fp_sqrt ((p+1)/4)",
+      "ours": {
+        "length": 2300,
+        "S": 2038,
+        "M": 262
+      },
+      "compared_with": "high-ctidh-20210523 (fp_sqrt2048.c) 2356 = 2040S + 316M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/ctidh_2048_fp_sqrt.chain",
+        "modulus": "0x438efcab10254c6497fefc90e8196ed94d8854e8b3e19c53ddffdcf1aee53f12dbd1fc2133770253584eb12932f72abb33a8779a1ec8b8c2b8523d6a302abf284dd6024bf2f8feab6557ebe96d91aeddc68049793337525393e73abd17e3aa46095ac8a9f3ce2b0c30d2edfe50198c647d84f102b5fde2eae33586d1208a10179844e5c09baf59ec0da1783672767abb88c691b2d452a8ac7c4cb419996f45e75377d53e856cc9a39796620b3ad8a5d458e89497ef35bbb92842bbe4dbacc65e44084e1a73c76cb244454e851cf305aba7bec86fabaf787f6478407d7a9a56eee111b0d22ab8ecaa95a98036c813c788dc703f0cd8c4d9187790d615ea034943",
+        "modulus_name": "CTIDH-2048 (2047-bit prime)",
+        "formula": "(m+1)/4",
+        "exponent": "0x10e3bf2ac409531925ffbf243a065bb65362153a2cf86714f77ff73c6bb94fc4b6f47f084cddc094d613ac4a4cbdcaaeccea1de687b22e30ae148f5a8c0aafca13758092fcbe3faad955fafa5b646bb771a0125e4ccdd494e4f9ceaf45f8ea918256b22a7cf38ac30c34bb7f940663191f613c40ad7f78bab8cd61b448228405e611397026ebd67b03685e0d9c9d9eaee231a46cb514aa2b1f132d06665bd179d4ddf54fa15b3268e5e59882ceb62975163a2525fbcd6eee4a10aef936eb3197910213869cf1db2c911153a1473cc16ae9efb21beaebde1fd91e101f5ea695bbb8446c348aae3b2aa56a600db204f1e2371c0fc3363136461de435857a80d251",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 2356,
+        "by": "high-ctidh-20210523 (Banegas et al., TCHES 2021)",
+        "S": 2040,
+        "M": 316,
+        "src": "https://ctidh.isogeny.org/"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 2356,
+        "after": 2300,
+        "by": "high-ctidh-20210523 (Banegas et al., TCHES 2021)",
+        "note": "high-ctidh-20210523 (fp_sqrt2048.c)",
+        "src": "https://ctidh.isogeny.org/"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs high-ctidh-20210523 (Banegas et al., TCHES 2021), not on additionchains.com)",
+        "length": 2300,
+        "S": 2038,
+        "M": 262,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "CTIDH-2048 fp_sqrt ((p+1)/4)"
+    },
+    {
+      "id": "isog274-dctidh-2047m1l226-fp-inv",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "dCTIDH-2047m1l226",
+      "computes": "fp_inv (p-2)",
+      "ours": {
+        "length": 2326,
+        "S": 2042,
+        "M": 284
+      },
+      "compared_with": "PaZeZeVaAt/dCTIDH (fp_inv2047m1l226.c) 2359 = 2040S + 319M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/dctidh_2047m1l226_fp_inv.chain",
+        "modulus": "0x4b5882ea64ea57e72dd1afc034e7a37808aa77cdce5cca520fe4aea834b8f3323336ccfc4dd810415c935f8b2c251c395d89b511362ee752aacddf254a1ceff1c1b8b0ac479fc5ebbe13d52039838268215b3ca607652a9557963f8a2ef281c01b493e97510173ba85dd61c29f9ea3fa67d90f84820f37405cfe8bddcaaf7214af0d91a49ad1fcf6556d82dfb25a19e01235fff9c3496720dfe30228dc090a5e5aa0c7a8e51c618f25261b882c99a8915872fd3292cf37253eb36ebf24eb264f46c02600030671e22c433638fe69f531d3b3cde44a99ebd880b1d7895deabe609f825d7bea428f5431da9904076e6a70cb336e65dd9ab972ffffffffffffffff",
+        "modulus_name": "dCTIDH-2047m1l226 (2047-bit prime)",
+        "formula": "m-2",
+        "exponent": "0x4b5882ea64ea57e72dd1afc034e7a37808aa77cdce5cca520fe4aea834b8f3323336ccfc4dd810415c935f8b2c251c395d89b511362ee752aacddf254a1ceff1c1b8b0ac479fc5ebbe13d52039838268215b3ca607652a9557963f8a2ef281c01b493e97510173ba85dd61c29f9ea3fa67d90f84820f37405cfe8bddcaaf7214af0d91a49ad1fcf6556d82dfb25a19e01235fff9c3496720dfe30228dc090a5e5aa0c7a8e51c618f25261b882c99a8915872fd3292cf37253eb36ebf24eb264f46c02600030671e22c433638fe69f531d3b3cde44a99ebd880b1d7895deabe609f825d7bea428f5431da9904076e6a70cb336e65dd9ab972fffffffffffffffd",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 2359,
+        "by": "PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025)",
+        "S": 2040,
+        "M": 319,
+        "src": "https://github.com/PaZeZeVaAt/dCTIDH/blob/main/src/common/fp/fp_inv2047m1l226.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 2359,
+        "after": 2326,
+        "by": "PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025)",
+        "note": "fp_inv2047m1l226.c",
+        "src": "https://github.com/PaZeZeVaAt/dCTIDH/blob/main/src/common/fp/fp_inv2047m1l226.c"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025), not on additionchains.com)",
+        "length": 2326,
+        "S": 2042,
+        "M": 284,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "dCTIDH-2047m1l226 fp_inv (p-2)"
+    },
+    {
+      "id": "isog274-dctidh-2047m1l226-fp-sqrt",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "dCTIDH-2047m1l226",
+      "computes": "fp_sqrt ((p+1)/4)",
+      "ours": {
+        "length": 2292,
+        "S": 2038,
+        "M": 254
+      },
+      "compared_with": "PaZeZeVaAt/dCTIDH (fp_sqrt2047m1l226.c) 2347 = 2038S + 309M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/dctidh_2047m1l226_fp_sqrt.chain",
+        "modulus": "0x4b5882ea64ea57e72dd1afc034e7a37808aa77cdce5cca520fe4aea834b8f3323336ccfc4dd810415c935f8b2c251c395d89b511362ee752aacddf254a1ceff1c1b8b0ac479fc5ebbe13d52039838268215b3ca607652a9557963f8a2ef281c01b493e97510173ba85dd61c29f9ea3fa67d90f84820f37405cfe8bddcaaf7214af0d91a49ad1fcf6556d82dfb25a19e01235fff9c3496720dfe30228dc090a5e5aa0c7a8e51c618f25261b882c99a8915872fd3292cf37253eb36ebf24eb264f46c02600030671e22c433638fe69f531d3b3cde44a99ebd880b1d7895deabe609f825d7bea428f5431da9904076e6a70cb336e65dd9ab972ffffffffffffffff",
+        "modulus_name": "dCTIDH-2047m1l226 (2047-bit prime)",
+        "formula": "(m+1)/4",
+        "exponent": "0x12d620ba993a95f9cb746bf00d39e8de022a9df37397329483f92baa0d2e3ccc8ccdb33f137604105724d7e2cb09470e57626d444d8bb9d4aab377c952873bfc706e2c2b11e7f17aef84f5480e60e09a0856cf2981d94aa555e58fe28bbca07006d24fa5d4405ceea1775870a7e7a8fe99f643e12083cdd0173fa2f772abdc852bc3646926b47f3d955b60b7ec968678048d7ffe70d259c837f8c08a3702429796a831ea39471863c94986e20b266a24561cbf4ca4b3cdc94facdbafc93ac993d1b0098000c19c788b10cd8e3f9a7d4c74ecf37912a67af6202c75e2577aaf9827e0975efa90a3d50c76a64101db9a9c32ccdb997766ae5cc000000000000000",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 2347,
+        "by": "PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025)",
+        "S": 2038,
+        "M": 309,
+        "src": "https://github.com/PaZeZeVaAt/dCTIDH/blob/main/src/common/fp/fp_sqrt2047m1l226.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 2347,
+        "after": 2292,
+        "by": "PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025)",
+        "note": "fp_sqrt2047m1l226.c",
+        "src": "https://github.com/PaZeZeVaAt/dCTIDH/blob/main/src/common/fp/fp_sqrt2047m1l226.c"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025), not on additionchains.com)",
+        "length": 2292,
+        "S": 2038,
+        "M": 254,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "dCTIDH-2047m1l226 fp_sqrt ((p+1)/4)"
+    },
+    {
+      "id": "isog274-dctidh-2047m4l205-fp-inv",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "dCTIDH-2047m4l205",
+      "computes": "fp_inv (p-2)",
+      "ours": {
+        "length": 2326,
+        "S": 2043,
+        "M": 283
+      },
+      "compared_with": "PaZeZeVaAt/dCTIDH (fp_inv2047m4l205.c) 2365 = 2040S + 325M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/dctidh_2047m4l205_fp_inv.chain",
+        "modulus": "0x62ca8e4940beb54403bb8113fd5d04fc3f2984ea81d9792ac94d3d5fa62195f7479bcc1ade9e4cf05db504f97874a290a385bcb2634ad356c9a012412a5eefc5d1ab62bf343fb41169244731f08ef704dea7dde66d649bc5257bdc9e804ca1232efd60a4ef9977ec76ab1a893ef0172f34200732173c278c42038d7e455d7fe41d451948a69ffc9e4afc2ab8e0429efd5933b684f5e64af8209c86229e2503e4ab2adcc5639f78b37c488858bbc362a56bf9fb0e5bd535b3a81f27571ad5d0bc2ef53604bf0b9387963ae2fe11a8b30ed063cb0414a282262955610465b7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "dCTIDH-2047m4l205 (2047-bit prime)",
+        "formula": "m-2",
+        "exponent": "0x62ca8e4940beb54403bb8113fd5d04fc3f2984ea81d9792ac94d3d5fa62195f7479bcc1ade9e4cf05db504f97874a290a385bcb2634ad356c9a012412a5eefc5d1ab62bf343fb41169244731f08ef704dea7dde66d649bc5257bdc9e804ca1232efd60a4ef9977ec76ab1a893ef0172f34200732173c278c42038d7e455d7fe41d451948a69ffc9e4afc2ab8e0429efd5933b684f5e64af8209c86229e2503e4ab2adcc5639f78b37c488858bbc362a56bf9fb0e5bd535b3a81f27571ad5d0bc2ef53604bf0b9387963ae2fe11a8b30ed063cb0414a282262955610465b7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 2365,
+        "by": "PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025)",
+        "S": 2040,
+        "M": 325,
+        "src": "https://github.com/PaZeZeVaAt/dCTIDH/blob/main/src/common/fp/fp_inv2047m4l205.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 2365,
+        "after": 2326,
+        "by": "PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025)",
+        "note": "fp_inv2047m4l205.c",
+        "src": "https://github.com/PaZeZeVaAt/dCTIDH/blob/main/src/common/fp/fp_inv2047m4l205.c"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025), not on additionchains.com)",
+        "length": 2326,
+        "S": 2043,
+        "M": 283,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "dCTIDH-2047m4l205 fp_inv (p-2)"
+    },
+    {
+      "id": "isog274-dctidh-2047m4l205-fp-sqrt",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "dCTIDH-2047m4l205",
+      "computes": "fp_sqrt ((p+1)/4)",
+      "ours": {
+        "length": 2274,
+        "S": 2037,
+        "M": 237
+      },
+      "compared_with": "PaZeZeVaAt/dCTIDH (fp_sqrt2047m4l205.c) 2318 = 2038S + 280M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/dctidh_2047m4l205_fp_sqrt.chain",
+        "modulus": "0x62ca8e4940beb54403bb8113fd5d04fc3f2984ea81d9792ac94d3d5fa62195f7479bcc1ade9e4cf05db504f97874a290a385bcb2634ad356c9a012412a5eefc5d1ab62bf343fb41169244731f08ef704dea7dde66d649bc5257bdc9e804ca1232efd60a4ef9977ec76ab1a893ef0172f34200732173c278c42038d7e455d7fe41d451948a69ffc9e4afc2ab8e0429efd5933b684f5e64af8209c86229e2503e4ab2adcc5639f78b37c488858bbc362a56bf9fb0e5bd535b3a81f27571ad5d0bc2ef53604bf0b9387963ae2fe11a8b30ed063cb0414a282262955610465b7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "dCTIDH-2047m4l205 (2047-bit prime)",
+        "formula": "(m+1)/4",
+        "exponent": "0x18b2a392502fad5100eee044ff57413f0fca613aa0765e4ab2534f57e988657dd1e6f306b7a7933c176d413e5e1d28a428e16f2c98d2b4d5b26804904a97bbf1746ad8afcd0fed045a4911cc7c23bdc137a9f7799b5926f1495ef727a0132848cbbf58293be65dfb1daac6a24fbc05cbcd0801cc85cf09e31080e35f91575ff90751465229a7ff2792bf0aae3810a7bf564ceda13d7992be08272188a78940f92acab73158e7de2cdf1222162ef0d8a95afe7ec396f54d6cea07c9d5c6b5742f0bbd4d812fc2e4e1e58eb8bf846a2cc3b418f2c10528a0898a555841196e00000000000000000000000000000000000000000000000000000000000000000000",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 2318,
+        "by": "PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025)",
+        "S": 2038,
+        "M": 280,
+        "src": "https://github.com/PaZeZeVaAt/dCTIDH/blob/main/src/common/fp/fp_sqrt2047m4l205.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 2318,
+        "after": 2274,
+        "by": "PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025)",
+        "note": "fp_sqrt2047m4l205.c",
+        "src": "https://github.com/PaZeZeVaAt/dCTIDH/blob/main/src/common/fp/fp_sqrt2047m4l205.c"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025), not on additionchains.com)",
+        "length": 2274,
+        "S": 2037,
+        "M": 237,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "dCTIDH-2047m4l205 fp_sqrt ((p+1)/4)"
+    },
+    {
+      "id": "isog274-dctidh-2047m6l194-fp-inv",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "dCTIDH-2047m6l194",
+      "computes": "fp_inv (p-2)",
+      "ours": {
+        "length": 2322,
+        "S": 2043,
+        "M": 279
+      },
+      "compared_with": "PaZeZeVaAt/dCTIDH (fp_inv2047m6l194.c) 2365 = 2041S + 324M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/dctidh_2047m6l194_fp_inv.chain",
+        "modulus": "0x44865706f14d93180088ef521fb9bb94dd293ec0a068274e3d437c0cc96147c8b72a1c4b011b2a64be64585bf42917ac7388d3f24a1bd018e7258b20d8e4207615ebb5442f84dd734331b79976871e2d5ca39cb55635cfb2b68d129db23630153971e6dee197101475de67ceb9df3e8502f1b1714e5b4fb410c05b78802d2051e4f78c3436cb7c5588b5145f0b10af23d4e4460a7b4238bb3ef38bf8f4cc53bdcbdfa2daa8e74975917384af300d371b8e026ed9f368069d05f9a0f21145a4acf182321720af02f71b908af37d000377ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "dCTIDH-2047m6l194 (2047-bit prime)",
+        "formula": "m-2",
+        "exponent": "0x44865706f14d93180088ef521fb9bb94dd293ec0a068274e3d437c0cc96147c8b72a1c4b011b2a64be64585bf42917ac7388d3f24a1bd018e7258b20d8e4207615ebb5442f84dd734331b79976871e2d5ca39cb55635cfb2b68d129db23630153971e6dee197101475de67ceb9df3e8502f1b1714e5b4fb410c05b78802d2051e4f78c3436cb7c5588b5145f0b10af23d4e4460a7b4238bb3ef38bf8f4cc53bdcbdfa2daa8e74975917384af300d371b8e026ed9f368069d05f9a0f21145a4acf182321720af02f71b908af37d000377fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 2365,
+        "by": "PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025)",
+        "S": 2041,
+        "M": 324,
+        "src": "https://github.com/PaZeZeVaAt/dCTIDH/blob/main/src/common/fp/fp_inv2047m6l194.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 2365,
+        "after": 2322,
+        "by": "PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025)",
+        "note": "fp_inv2047m6l194.c",
+        "src": "https://github.com/PaZeZeVaAt/dCTIDH/blob/main/src/common/fp/fp_inv2047m6l194.c"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025), not on additionchains.com)",
+        "length": 2322,
+        "S": 2043,
+        "M": 279,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "dCTIDH-2047m6l194 fp_inv (p-2)"
+    },
+    {
+      "id": "isog274-dctidh-2047m6l194-fp-sqrt",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "dCTIDH-2047m6l194",
+      "computes": "fp_sqrt ((p+1)/4)",
+      "ours": {
+        "length": 2258,
+        "S": 2037,
+        "M": 221
+      },
+      "compared_with": "PaZeZeVaAt/dCTIDH (fp_sqrt2047m6l194.c) 2299 = 2039S + 260M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/dctidh_2047m6l194_fp_sqrt.chain",
+        "modulus": "0x44865706f14d93180088ef521fb9bb94dd293ec0a068274e3d437c0cc96147c8b72a1c4b011b2a64be64585bf42917ac7388d3f24a1bd018e7258b20d8e4207615ebb5442f84dd734331b79976871e2d5ca39cb55635cfb2b68d129db23630153971e6dee197101475de67ceb9df3e8502f1b1714e5b4fb410c05b78802d2051e4f78c3436cb7c5588b5145f0b10af23d4e4460a7b4238bb3ef38bf8f4cc53bdcbdfa2daa8e74975917384af300d371b8e026ed9f368069d05f9a0f21145a4acf182321720af02f71b908af37d000377ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "dCTIDH-2047m6l194 (2047-bit prime)",
+        "formula": "(m+1)/4",
+        "exponent": "0x112195c1bc5364c600223bd487ee6ee5374a4fb0281a09d38f50df03325851f22dca8712c046ca992f991616fd0a45eb1ce234fc9286f40639c962c83639081d857aed510be1375cd0cc6de65da1c78b5728e72d558d73ecada344a76c8d8c054e5c79b7b865c4051d7799f3ae77cfa140bc6c5c5396d3ed043016de200b4814793de30d0db2df15622d4517c2c42bc8f53911829ed08e2ecfbce2fe3d3314ef72f7e8b6aa39d25d645ce12bcc034dc6e3809bb67cda01a7417e683c8451692b3c608c85c82bc0bdc6e422bcdf4000de000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 2299,
+        "by": "PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025)",
+        "S": 2039,
+        "M": 260,
+        "src": "https://github.com/PaZeZeVaAt/dCTIDH/blob/main/src/common/fp/fp_sqrt2047m6l194.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 2299,
+        "after": 2258,
+        "by": "PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025)",
+        "note": "fp_sqrt2047m6l194.c",
+        "src": "https://github.com/PaZeZeVaAt/dCTIDH/blob/main/src/common/fp/fp_sqrt2047m6l194.c"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025), not on additionchains.com)",
+        "length": 2258,
+        "S": 2037,
+        "M": 221,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "dCTIDH-2047m6l194 fp_sqrt ((p+1)/4)"
+    },
+    {
+      "id": "isog274-dctidh-2047m7l188-fp-inv",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "dCTIDH-2047m7l188",
+      "computes": "fp_inv (p-2)",
+      "ours": {
+        "length": 2326,
+        "S": 2044,
+        "M": 282
+      },
+      "compared_with": "PaZeZeVaAt/dCTIDH (fp_inv2047m7l188.c) 2372 = 2042S + 330M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/dctidh_2047m7l188_fp_inv.chain",
+        "modulus": "0x739a199813602f5953e678c5f5d9768d628a0ca54a584b542da13a370bc11b14c9341a3b27cd22b6974bee85e60d4765d1fa253d07e714b2f17c971e086093a67d8c979cb272334a84ded2d6ffeab144f387032fe7c7aa443ce02fa223c2c0f87a09467acc4356116dc9de0773988ba861fee929097b18483ff6da1a685448a8bf0ad4ace3bdce0751222129bbcf0a64acc896bb8a819992fc18236edac1633c1c6f4d88b55c0275ad1914cb78495fba4d17aa4175667633b7057521324fb4b2384a0754ada123f3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "dCTIDH-2047m7l188 (2047-bit prime)",
+        "formula": "m-2",
+        "exponent": "0x739a199813602f5953e678c5f5d9768d628a0ca54a584b542da13a370bc11b14c9341a3b27cd22b6974bee85e60d4765d1fa253d07e714b2f17c971e086093a67d8c979cb272334a84ded2d6ffeab144f387032fe7c7aa443ce02fa223c2c0f87a09467acc4356116dc9de0773988ba861fee929097b18483ff6da1a685448a8bf0ad4ace3bdce0751222129bbcf0a64acc896bb8a819992fc18236edac1633c1c6f4d88b55c0275ad1914cb78495fba4d17aa4175667633b7057521324fb4b2384a0754ada123f3fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 2372,
+        "by": "PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025)",
+        "S": 2042,
+        "M": 330,
+        "src": "https://github.com/PaZeZeVaAt/dCTIDH/blob/main/src/common/fp/fp_inv2047m7l188.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 2372,
+        "after": 2326,
+        "by": "PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025)",
+        "note": "fp_inv2047m7l188.c",
+        "src": "https://github.com/PaZeZeVaAt/dCTIDH/blob/main/src/common/fp/fp_inv2047m7l188.c"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025), not on additionchains.com)",
+        "length": 2326,
+        "S": 2044,
+        "M": 282,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "dCTIDH-2047m7l188 fp_inv (p-2)"
+    },
+    {
+      "id": "isog274-dctidh-2047m7l188-fp-sqrt",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "dCTIDH-2047m7l188",
+      "computes": "fp_sqrt ((p+1)/4)",
+      "ours": {
+        "length": 2252,
+        "S": 2037,
+        "M": 215
+      },
+      "compared_with": "PaZeZeVaAt/dCTIDH (fp_sqrt2047m7l188.c) 2296 = 2040S + 256M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/dctidh_2047m7l188_fp_sqrt.chain",
+        "modulus": "0x739a199813602f5953e678c5f5d9768d628a0ca54a584b542da13a370bc11b14c9341a3b27cd22b6974bee85e60d4765d1fa253d07e714b2f17c971e086093a67d8c979cb272334a84ded2d6ffeab144f387032fe7c7aa443ce02fa223c2c0f87a09467acc4356116dc9de0773988ba861fee929097b18483ff6da1a685448a8bf0ad4ace3bdce0751222129bbcf0a64acc896bb8a819992fc18236edac1633c1c6f4d88b55c0275ad1914cb78495fba4d17aa4175667633b7057521324fb4b2384a0754ada123f3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "dCTIDH-2047m7l188 (2047-bit prime)",
+        "formula": "(m+1)/4",
+        "exponent": "0x1ce6866604d80bd654f99e317d765da358a28329529612d50b684e8dc2f046c5324d068ec9f348ada5d2fba1798351d9747e894f41f9c52cbc5f25c7821824e99f6325e72c9c8cd2a137b4b5bffaac513ce1c0cbf9f1ea910f380be888f0b03e1e82519eb310d5845b727781dce622ea187fba4a425ec6120ffdb6869a15122a2fc2b52b38ef7381d448884a6ef3c2992b3225aee2a06664bf0608dbb6b058cf071bd3622d57009d6b464532de1257ee9345ea905d599d8cedc15d484c93ed2c8e1281d52b6848fd0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 2296,
+        "by": "PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025)",
+        "S": 2040,
+        "M": 256,
+        "src": "https://github.com/PaZeZeVaAt/dCTIDH/blob/main/src/common/fp/fp_sqrt2047m7l188.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 2296,
+        "after": 2252,
+        "by": "PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025)",
+        "note": "fp_sqrt2047m7l188.c",
+        "src": "https://github.com/PaZeZeVaAt/dCTIDH/blob/main/src/common/fp/fp_sqrt2047m7l188.c"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs PaZeZeVaAt/dCTIDH (Campos et al., TCHES 2025), not on additionchains.com)",
+        "length": 2252,
+        "S": 2037,
+        "M": 215,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "dCTIDH-2047m7l188 fp_sqrt ((p+1)/4)"
+    },
+    {
+      "id": "isog274-sqisign-p5248-exp3div4",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "SQIsign2D-West / NIST R2 Level I (p5248)",
+      "computes": "fp_exp3div4 ((p-3)/4)",
+      "ours": {
+        "length": 259,
+        "S": 247,
+        "M": 12
+      },
+      "compared_with": "SQISign/the-sqisign (fp_generic.c pow_ones) 261 = 247S + 14M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/sqisign_p5248_exp3div4.chain",
+        "modulus": "0x4ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "SQIsign2D-West / NIST R2 Level I (p5248) (251-bit prime)",
+        "formula": "(m-3)/4",
+        "exponent": "0x13fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 261,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "S": 247,
+        "M": 14,
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 261,
+        "after": 259,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "note": "pow_ones generic chain",
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs the-sqisign sat64 (fp_generic.c), not on additionchains.com)",
+        "length": 259,
+        "S": 247,
+        "M": 12,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "SQIsign2D-West / NIST R2 Level I (p5248) fp_exp3div4 ((p-3)/4)"
+    },
+    {
+      "id": "isog274-sqisign-p5248-fp-inv",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "SQIsign2D-West / NIST R2 Level I (p5248)",
+      "computes": "fp_inv (p-2)",
+      "ours": {
+        "length": 262,
+        "S": 249,
+        "M": 13
+      },
+      "compared_with": "SQISign/the-sqisign (fp_generic.c fp_inv) 264 = 249S + 15M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/sqisign_p5248_fp_inv.chain",
+        "modulus": "0x4ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "SQIsign2D-West / NIST R2 Level I (p5248) (251-bit prime)",
+        "formula": "m-2",
+        "exponent": "0x4fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 264,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "S": 249,
+        "M": 15,
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 264,
+        "after": 262,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "note": "pow_ones generic chain",
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs the-sqisign sat64 (fp_generic.c), not on additionchains.com)",
+        "length": 262,
+        "S": 249,
+        "M": 13,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "SQIsign2D-West / NIST R2 Level I (p5248) fp_inv (p-2)"
+    },
+    {
+      "id": "isog274-sqisign-p5248-is-square",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "SQIsign2D-West / NIST R2 Level I (p5248)",
+      "computes": "fp_is_square ((p-1)/2)",
+      "ours": {
+        "length": 261,
+        "S": 248,
+        "M": 13
+      },
+      "compared_with": "SQISign/the-sqisign (fp_generic.c fp_is_square) 263 = 248S + 15M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/sqisign_p5248_is_square.chain",
+        "modulus": "0x4ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "SQIsign2D-West / NIST R2 Level I (p5248) (251-bit prime)",
+        "formula": "(m-1)/2",
+        "exponent": "0x27fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 263,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "S": 248,
+        "M": 15,
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 263,
+        "after": 261,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "note": "pow_ones generic chain",
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs the-sqisign sat64 (fp_generic.c), not on additionchains.com)",
+        "length": 261,
+        "S": 248,
+        "M": 13,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "SQIsign2D-West / NIST R2 Level I (p5248) fp_is_square ((p-1)/2)"
+    },
+    {
+      "id": "isog274-sqisign-p324-3-is-square",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "NIST R3 SQIsign Level I (p324_3)",
+      "computes": "fp_is_square ((p-1)/2)",
+      "ours": {
+        "length": 335,
+        "S": 323,
+        "M": 12
+      },
+      "compared_with": "SQISign/the-sqisign (fp_generic.c fp_is_square) 336 = 323S + 13M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/sqisign_p324_3_is_square.chain",
+        "modulus": "0x2fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "NIST R3 SQIsign Level I (p324_3) (326-bit prime)",
+        "formula": "(m-1)/2",
+        "exponent": "0x17ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 336,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "S": 323,
+        "M": 13,
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 336,
+        "after": 335,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "note": "pow_ones generic chain",
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs the-sqisign sat64 (fp_generic.c), not on additionchains.com)",
+        "length": 335,
+        "S": 323,
+        "M": 12,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "NIST R3 SQIsign Level I (p324_3) fp_is_square ((p-1)/2)"
+    },
+    {
+      "id": "isog274-sqisign-p65376-exp3div4",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "SQIsign2D-West / NIST R2 Level III (p65376)",
+      "computes": "fp_exp3div4 ((p-3)/4)",
+      "ours": {
+        "length": 392,
+        "S": 379,
+        "M": 13
+      },
+      "compared_with": "SQISign/the-sqisign (fp_generic.c pow_ones) 394 = 379S + 15M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/sqisign_p65376_exp3div4.chain",
+        "modulus": "0x40ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "SQIsign2D-West / NIST R2 Level III (p65376) (383-bit prime)",
+        "formula": "(m-3)/4",
+        "exponent": "0x103fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 394,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "S": 379,
+        "M": 15,
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 394,
+        "after": 392,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "note": "pow_ones generic chain",
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs the-sqisign sat64 (fp_generic.c), not on additionchains.com)",
+        "length": 392,
+        "S": 379,
+        "M": 13,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "SQIsign2D-West / NIST R2 Level III (p65376) fp_exp3div4 ((p-3)/4)"
+    },
+    {
+      "id": "isog274-sqisign-p65376-fp-inv",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "SQIsign2D-West / NIST R2 Level III (p65376)",
+      "computes": "fp_inv (p-2)",
+      "ours": {
+        "length": 395,
+        "S": 381,
+        "M": 14
+      },
+      "compared_with": "SQISign/the-sqisign (fp_generic.c fp_inv) 397 = 381S + 16M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/sqisign_p65376_fp_inv.chain",
+        "modulus": "0x40ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "SQIsign2D-West / NIST R2 Level III (p65376) (383-bit prime)",
+        "formula": "m-2",
+        "exponent": "0x40fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 397,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "S": 381,
+        "M": 16,
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 397,
+        "after": 395,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "note": "pow_ones generic chain",
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs the-sqisign sat64 (fp_generic.c), not on additionchains.com)",
+        "length": 395,
+        "S": 381,
+        "M": 14,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "SQIsign2D-West / NIST R2 Level III (p65376) fp_inv (p-2)"
+    },
+    {
+      "id": "isog274-sqisign-p65376-is-square",
+      "kind": "addition-chain",
+      "family": "isogeny-pqc-ctidh-sqisign-addition-chains",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "doi": "10.5281/zenodo.25241550",
+      "field": "SQIsign2D-West / NIST R2 Level III (p65376)",
+      "computes": "fp_is_square ((p-1)/2)",
+      "ours": {
+        "length": 393,
+        "S": 380,
+        "M": 13
+      },
+      "compared_with": "SQISign/the-sqisign (fp_generic.c fp_is_square) 396 = 380S + 16M",
+      "source": null,
+      "holder": "VerifyHash",
+      "standing": "ahead",
+      "proof": {
+        "repo": "boolean-circuits",
+        "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+        "file": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/chains/sqisign_p65376_is_square.chain",
+        "modulus": "0x40ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "modulus_name": "SQIsign2D-West / NIST R2 Level III (p65376) (383-bit prime)",
+        "formula": "(m-1)/2",
+        "exponent": "0x207fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "format": "SQR/MUL straight-line chain (.chain), r0 = x"
+      },
+      "previous_best": {
+        "length": 396,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "S": 380,
+        "M": 16,
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "headline": {
+        "metric": "steps",
+        "before": 396,
+        "after": 393,
+        "by": "the-sqisign sat64 (fp_generic.c)",
+        "note": "pow_ones generic chain",
+        "src": "https://github.com/SQISign/the-sqisign/blob/f417ebd4c2c336ad6a9feb6f9255f95fc03acc41/src/gf/sat64/lvlx/fp_generic.c"
+      },
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 33/33 chains PASS, 0 dead steps, 33/33 final-step mutations caught) and an independent replay verifier written from scratch (sharing no code with the release) passed on all 33 .chain files in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; SQR, MUL, total length, topological order, 0 dead steps and final symbolic exponent (p-2, (p+1)/4, (p-3)/4, or (p-1)/2) recomputed and matched to chains/index.json for all 33. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: additionchains.com (LargeChains.html, no entries for CSIDH/CTIDH/dCTIDH/SQIsign primes), high-ctidh-20210523 (Banegas et al., IACR TCHES 2021(4):351-387, https://ctidh.isogeny.org/), PaZeZeVaAt/dCTIDH (Campos et al., IACR TCHES 2025, ePrint 2025/107; all 8 fp_inv/fp_sqrt C files recounted directly from GitHub main), SQISign/the-sqisign (src/gf/sat64/lvlx/fp_generic.c pow_ones) and SQISign/sqisign2d-west-ac24 (Basso et al., ASIACRYPT 2024, ePrint 2024/760), ePrint 2026/2221, ePrint 2019/837, mmcloughlin/addchain, and JJChiDguez/csidh_withstrategies."
+      },
+      "listed": {
+        "name": "VerifyHash (vs the-sqisign sat64 (fp_generic.c), not on additionchains.com)",
+        "length": 393,
+        "S": 380,
+        "M": 13,
+        "verified": "2026-12-15",
+        "listed_since": null
+      },
+      "target": "SQIsign2D-West / NIST R2 Level III (p65376) fp_is_square ((p-1)/2)"
+    },
+    {
+      "id": "isog274-alteq-f2p32m5-sub",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "ALTEQ (F_{2^32-5}) — Canonical modular subtraction (a - b) mod (2^32 - 5) (64 in → 32)",
+      "ours": "802 gates · 341 AND · GD 17 · AD 7",
+      "points": [
+        "802 g · 341 AND · GD 17 · AD 7 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/alteq_f2p32m5_sub.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published {AND, XOR, XNOR} gate-level netlist for ALTEQ F_{2^32-5} found. Context only.",
+          "source": "https://www.pqcalteq.org/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 341 AND, 400 XOR, 61 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-alteq-f2p32m5-sqr",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "ALTEQ (F_{2^32-5}) — Canonical modular squaring a^2 mod (2^32 - 5) (32 in → 32)",
+      "ours": "5,097 gates · 1,613 AND · GD 47 · AD 18",
+      "points": [
+        "5,097 g · 1,613 AND · GD 47 · AD 18 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/alteq_f2p32m5_sqr.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published {AND, XOR, XNOR} gate-level netlist for ALTEQ F_{2^32-5} found. Context only.",
+          "source": "https://www.pqcalteq.org/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 1,613 AND, 3,479 XOR, 5 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-alteq-f2p32m5-mul",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "ALTEQ (F_{2^32-5}) — Canonical modular multiplication (a * b) mod (2^32 - 5) (64 in → 32)",
+      "ours": "9,140 gates · 2,844 AND · GD 51 · AD 20",
+      "points": [
+        "9,140 g · 2,844 AND · GD 51 · AD 20 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/alteq_f2p32m5_mul.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published {AND, XOR, XNOR} gate-level netlist for ALTEQ F_{2^32-5} found. Context only.",
+          "source": "https://www.pqcalteq.org/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 2,844 AND, 6,291 XOR, 5 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-vox-f251-add",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "VOX-128 / FOX-I (F_251) — Canonical modular addition (a + b) mod 251 (16 in → 8)",
+      "ours": "131 gates · 51 AND · GD 13 · AD 6",
+      "points": [
+        "131 g · 51 AND · GD 13 · AD 6 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/vox_f251_add.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published {AND, XOR, XNOR} gate-level netlist for VOX/FOX prime-field arithmetic found. Context only.",
+          "source": "https://vox-sign.com/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 51 AND, 73 XOR, 7 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-vox-f251-sqr",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "VOX-128 / FOX-I (F_251) — Canonical modular squaring a^2 mod 251 (8 in → 8)",
+      "ours": "492 gates · 167 AND · GD 35 · AD 14",
+      "points": [
+        "492 g · 167 AND · GD 35 · AD 14 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/vox_f251_sqr.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published {AND, XOR, XNOR} gate-level netlist for VOX/FOX prime-field arithmetic found. Context only.",
+          "source": "https://vox-sign.com/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 167 AND, 320 XOR, 5 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-vox-f251-mul",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "VOX-128 / FOX-I (F_251) — Canonical modular multiplication (a * b) mod 251 (16 in → 8)",
+      "ours": "727 gates · 243 AND · GD 40 · AD 16",
+      "points": [
+        "727 g · 243 AND · GD 40 · AD 16 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/vox_f251_mul.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published {AND, XOR, XNOR} gate-level netlist for VOX/FOX prime-field arithmetic found. Context only.",
+          "source": "https://vox-sign.com/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 243 AND, 479 XOR, 5 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-vox-f251-inv",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "VOX-128 / FOX-I (F_251) — Canonical modular inversion a^249 mod 251 (0 -> 0) (8 in → 8)",
+      "ours": "5,860 gates · 1,974 AND · GD 370 · AD 148",
+      "points": [
+        "5,860 g · 1,974 AND · GD 370 · AD 148 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/vox_f251_inv.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published {AND, XOR, XNOR} gate-level netlist for VOX/FOX prime-field arithmetic found. Context only.",
+          "source": "https://vox-sign.com/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 1,974 AND, 3,836 XOR, 50 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-vox-f1021-add",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "VOX-192 (F_1021) — Canonical modular addition (a + b) mod 1021 (20 in → 10)",
+      "ours": "166 gates · 65 AND · GD 16 · AD 7",
+      "points": [
+        "166 g · 65 AND · GD 16 · AD 7 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/vox_f1021_add.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published {AND, XOR, XNOR} gate-level netlist for VOX/FOX prime-field arithmetic found. Context only.",
+          "source": "https://vox-sign.com/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 65 AND, 94 XOR, 7 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-vox-f1021-sqr",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "VOX-192 (F_1021) — Canonical modular squaring a^2 mod 1021 (10 in → 10)",
+      "ours": "626 gates · 207 AND · GD 35 · AD 14",
+      "points": [
+        "626 g · 207 AND · GD 35 · AD 14 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/vox_f1021_sqr.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published {AND, XOR, XNOR} gate-level netlist for VOX/FOX prime-field arithmetic found. Context only.",
+          "source": "https://vox-sign.com/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 207 AND, 415 XOR, 4 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-vox-f1021-mul",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "VOX-192 (F_1021) — Canonical modular multiplication (a * b) mod 1021 (20 in → 10)",
+      "ours": "1,007 gates · 327 AND · GD 39 · AD 16",
+      "points": [
+        "1,007 g · 327 AND · GD 39 · AD 16 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/vox_f1021_mul.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published {AND, XOR, XNOR} gate-level netlist for VOX/FOX prime-field arithmetic found. Context only.",
+          "source": "https://vox-sign.com/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 327 AND, 676 XOR, 4 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-vox-f1021-inv",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "VOX-192 (F_1021) — Canonical modular inversion a^1019 mod 1021 (0 -> 0) (10 in → 10)",
+      "ours": "10,043 gates · 3,291 AND · GD 475 · AD 192",
+      "points": [
+        "10,043 g · 3,291 AND · GD 475 · AD 192 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/vox_f1021_inv.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published {AND, XOR, XNOR} gate-level netlist for VOX/FOX prime-field arithmetic found. Context only.",
+          "source": "https://vox-sign.com/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 3,291 AND, 6,700 XOR, 52 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-fox-f4093-add",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "FOX-III (F_4093) — Canonical modular addition (a + b) mod 4093 (24 in → 12)",
+      "ours": "208 gates · 84 AND · GD 16 · AD 7",
+      "points": [
+        "208 g · 84 AND · GD 16 · AD 7 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/fox_f4093_add.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published {AND, XOR, XNOR} gate-level netlist for FOX-III F_4093 arithmetic found. Context only.",
+          "source": "https://vox-sign.com/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 84 AND, 117 XOR, 7 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-fox-f4093-sqr",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "FOX-III (F_4093) — Canonical modular squaring a^2 mod 4093 (12 in → 12)",
+      "ours": "860 gates · 283 AND · GD 35 · AD 14",
+      "points": [
+        "860 g · 283 AND · GD 35 · AD 14 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/fox_f4093_sqr.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published {AND, XOR, XNOR} gate-level netlist for FOX-III F_4093 arithmetic found. Context only.",
+          "source": "https://vox-sign.com/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 283 AND, 573 XOR, 4 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-fox-f4093-mul",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "FOX-III (F_4093) — Canonical modular multiplication (a * b) mod 4093 (24 in → 12)",
+      "ours": "1,407 gates · 455 AND · GD 40 · AD 16",
+      "points": [
+        "1,407 g · 455 AND · GD 40 · AD 16 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/fox_f4093_mul.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published {AND, XOR, XNOR} gate-level netlist for FOX-III F_4093 arithmetic found. Context only.",
+          "source": "https://vox-sign.com/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 455 AND, 948 XOR, 4 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-blissb-cdt-16bit",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "BLISS-B (Ducas CHES 2014) — Constant-time 16-bit D_{sigma_2}^+ CDT discrete Gaussian sampler (4 thresholds) (16 in → 3)",
+      "ours": "94 gates · 38 AND · GD 11 · AD 4",
+      "points": [
+        "94 g · 38 AND · GD 11 · AD 4 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/blissb_cdt_16bit.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published {AND, XOR, XNOR} gate-level netlist for BLISS-B CDT / Bernoulli samplers (Ducas, CHES 2014) found. Context only.",
+          "source": "https://eprint.iacr.org/2014/257",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 38 AND, 40 XOR, 16 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-blissb-cdt-32bit",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "BLISS-B (Ducas CHES 2014) — Constant-time 32-bit D_{sigma_2}^+ CDT discrete Gaussian sampler (5 thresholds) (32 in → 3)",
+      "ours": "209 gates · 96 AND · GD 13 · AD 5",
+      "points": [
+        "209 g · 96 AND · GD 13 · AD 5 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/blissb_cdt_32bit.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published {AND, XOR, XNOR} gate-level netlist for BLISS-B CDT / Bernoulli samplers (Ducas, CHES 2014) found. Context only.",
+          "source": "https://eprint.iacr.org/2014/257",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 96 AND, 81 XOR, 32 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-blissb-cdt-64bit",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "BLISS-B (Ducas CHES 2014) — Constant-time 64-bit D_{sigma_2}^+ CDT discrete Gaussian sampler (8 thresholds) (64 in → 4)",
+      "ours": "583 gates · 286 AND · GD 17 · AD 6",
+      "points": [
+        "583 g · 286 AND · GD 17 · AD 6 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/blissb_cdt_64bit.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published {AND, XOR, XNOR} gate-level netlist for BLISS-B CDT / Bernoulli samplers (Ducas, CHES 2014) found. Context only.",
+          "source": "https://eprint.iacr.org/2014/257",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 286 AND, 221 XOR, 76 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-blissb-bernoulli-exp-32bit",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "BLISS-B (BLISS-BI sigma=215) — 8-channel 32-bit shared-prefix Bernoulli exp(-2^i/(2*215^2)) comparator bank (32 in → 8)",
+      "ours": "298 gates · 151 AND · GD 11 · AD 5",
+      "points": [
+        "298 g · 151 AND · GD 11 · AD 5 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/blissb_bernoulli_exp_32bit.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No published {AND, XOR, XNOR} gate-level netlist for BLISS-B CDT / Bernoulli samplers (Ducas, CHES 2014) found. Context only.",
+          "source": "https://eprint.iacr.org/2014/257",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 151 AND, 111 XOR, 36 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-xmss-wots-checksum-w16",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "NIST SP 800-208 XMSS / LMS — WOTS+ (w=16, len_1=64) 256-bit message to 10-bit Winternitz checksum (256 in → 10)",
+      "ours": "1,249 gates · 261 AND · GD 33 · AD 11",
+      "points": [
+        "1,249 g · 261 AND · GD 33 · AD 11 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/xmss_wots_checksum_w16.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No directly comparable published zero-NOT {AND, XOR, XNOR} gate-level netlist for this NIST SP 800-208 XMSS/LMS primitive found. Context only.",
+          "source": "https://csrc.nist.gov/pubs/sp/800/208/final",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 261 AND, 816 XOR, 172 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "isog274-xmss-sha256-round-fused",
+      "kind": "circuit",
+      "family": "pqc-alteq-vox-blissb-xmss-circuits",
+      "release": "boolean-circuits",
+      "subdir": "releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits",
+      "commit": "d77557fb7a2c1d2950a87eb4b9fa2d1e0353fc23",
+      "target": "NIST SP 800-208 XMSS / LMS — Single fused SHA-256 round (round 0, K_0 folded, 1-AND Ch/Maj, CSA + Sklansky) (288 in → 64)",
+      "ours": "2,060 gates · 602 AND · GD 23 · AD 9",
+      "points": [
+        "2,060 g · 602 AND · GD 23 · AD 9 · file releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits/circuits/xmss_sha256_round_fused.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No directly comparable published zero-NOT {AND, XOR, XNOR} gate-level netlist for this NIST SP 800-208 XMSS/LMS primitive found. Context only.",
+          "source": "https://csrc.nist.gov/pubs/sp/800/208/final",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "{AND, XOR, XNOR} (0 NOT, 0 dead gates): 602 AND, 1,432 XOR, 26 XNOR",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
+      },
+      "doi": "10.5281/zenodo.25241550"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
