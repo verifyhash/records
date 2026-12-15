@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-15
 
-**68 verified release(s) published.**
+**69 verified release(s) published.**
 
+- **[`348` — Number of maximal independent vertex sets in the 12 x 12 and 13 x 13 torus grid graphs](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.77.0)** · `2026-12-15T17:22:27Z` — DOI [`10.5281/zenodo.25248643`](https://doi.org/10.5281/zenodo.25248643) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/348-maximal-independent-sets-torus-grid-n12-n13/SHA256SUMS.ots)
+  - Prior best beaten: OEIS A321250 (revision #40, 2026-06-28, https://oeis.org/A321250) lists exact terms a(1)..a(11) only, with largest known term a(11) = 682849731586 contributed by Jash Doshi (2026-06-23, also documente… ([oeis.org](https://oeis.org/A321250), [oeis.org](https://oeis.org/search?q=id:A321250&fmt=text), [oeis.org](https://oeis.org/A321250/b321250.txt))
 - **[`347` — Number of dominating induced trees in the grid graph P_m x P_n: exact values for m = 5..10, n up to 120](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.76.0)** · `2026-12-15T16:26:33Z` — DOI [`10.5281/zenodo.25246599`](https://doi.org/10.5281/zenodo.25246599) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/347-dominating-induced-trees-grid-a360846/SHA256SUMS.ots)
   - Prior best beaten: OEIS A360846 by Andrew Howroyd (Feb 2023, https://oeis.org/A360846 and https://oeis.org/A360846/b360846.txt): 435 terms covering antidiagonals 1..29 (all cells with m+n<=30), with only the symmetry fo… ([oeis.org](https://oeis.org/A360846), [oeis.org](https://oeis.org/A360846/b360846.txt), [oeis.org](https://oeis.org/A360847))
 - **[`346` — Record Rank-53 Ternary Integer Bilinear Decomposition for 5x5 Upper-Triangular by Skew+Diag Matrix Multiplication (uw-555)](https://github.com/verifyhash/bilinear-and-fmm/releases/tag/v1.2.0)** · `2026-12-15T15:44:21Z` — DOI [`10.5281/zenodo.25245261`](https://doi.org/10.5281/zenodo.25245261) — [`.ots`](https://github.com/verifyhash/bilinear-and-fmm/raw/main/releases/346-record-uw555-integer-bilinear-rank/SHA256SUMS.ots)
