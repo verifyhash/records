@@ -1832,6 +1832,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25226900",
       "page": null
+    },
+    {
+      "id": "no-three-adjacent-a181018-n19-n20",
+      "title": "No three adjacent ones in a line in a binary matrix: a(19) = 182 and a(20) = 202 (OEIS A181018)",
+      "kind": "geometry",
+      "intro": "OEIS A181018: a(n) is the maximum number of 1s in an n × n 0/1 matrix with no three consecutive 1s in any row, column or diagonal (either direction). Explicit matrices attain a(19) ≥ 182 and a(20) ≥ 202, and an exhaustive strip-and-join dynamic-programming proof establishes the matching upper bounds a(19) ≤ 182 and a(20) ≤ 202, proving the exact values a(19) = 182 and a(20) = 202. Published exact terms in OEIS A181018 end at a(16) = 130 (Peter J. Taylor, Jan 2016); for n = 19 and n = 20 the strongest published result found is the general lower bound a(n) ≥ ⌈n²/2⌉ (Juhani Heino, crediting Jaakko Himberg, Aug 2015), giving 181 and 200, with no published exact value or nontrivial upper bound. The release is in releases/315-no-three-adjacent-a181018-n19-n20-exact of the combinatorial-designs repository. Ones = number of 1s in the n × n binary matrix (higher is better; exact values proven optimal).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25227550",
+      "page": null
     }
   ],
   "records": [
@@ -67583,6 +67592,86 @@
         "by": "E. Specht, Packomania (cci table, 30-Nov-2026)",
         "note": "best listed radius for n = 1850",
         "src": "https://www.packomania.com/cci/txt/radius.txt"
+      }
+    },
+    {
+      "id": "no-three-adjacent-a181018-n19-182",
+      "kind": "geometry",
+      "family": "no-three-adjacent-a181018-n19-n20",
+      "release": "combinatorial-designs",
+      "subdir": "releases/315-no-three-adjacent-a181018-n19-n20-exact",
+      "commit": "1e6fae5b2fa1b350cd817a849e294f533c89f218",
+      "target": "Maximum number of 1s a(19) in a 19 × 19 binary matrix with no three adjacent in a line (exact)",
+      "ours": "a(19) = 182 (exact): explicit 19 × 19 binary matrix with 182 ones and exhaustive strip-DP proof that a(19) ≤ 182",
+      "points": [
+        "a(19) ≥ 182: explicit 19 × 19 binary matrix with 182 ones and no three consecutive ones in any row, column or diagonal · file releases/315-no-three-adjacent-a181018-n19-n20-exact/sets/n19_k182.txt",
+        "a(19) ≤ 182 (exact): exhaustive strip-and-join dynamic programming (strip maxima M(9) = 88, M(10) = 98; calibrated on a(6..13) = 20, 26, 36, 42, 52, 64, 74, 86) proves no 19 × 19 matrix has 183 ones",
+        "verifier releases/315-no-three-adjacent-a181018-n19-n20-exact/verify_no_three_adjacent.py · prior-art record releases/315-no-three-adjacent-a181018-n19-n20-exact/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A181018 (Juhani Heino, crediting Jaakko Himberg, Aug 2015): general lower bound a(n) ≥ ⌈n²/2⌉ gives a(19) ≥ 181; exact terms in A181018 end at a(16) = 130 (Peter J. Taylor, Jan 2016), with no published exact value or nontrivial upper bound for n = 19",
+          "source": "https://oeis.org/A181018",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Exact value a(19) = 182: 1 above the published OEIS A181018 lower bound ⌈19²/2⌉ = 181, with matching exhaustive upper-bound proof; published exact terms end at a(16) = 130",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/315-no-three-adjacent-a181018-n19-n20-exact at commit 1e6fae5 (= tag v1.35.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from the definition, sharing no code with the release): sets/n19_k182.txt is a 19 × 19 binary matrix with 182 ones and sets/n20_k202.txt is a 20 × 20 binary matrix with 202 ones, neither contains three consecutive ones in any row, column or diagonal, and both are maximal (no single 0 can be flipped to 1); a separate row-by-row DP independently reproduced a(1..6) = [1, 4, 6, 9, 16, 20]; the bitmask forbidden-cell formula forb, SOS DP strip_tables, heavy_strips backtracking, split-and-flip half-matrix reduction and bottom-strip join in verify_no_three_adjacent.py were audited for soundness. Bundled verify_no_three_adjacent.py: passed in full (verified both matrices and rejected all damaged copies across all four directions and format/count mutations; calibrated on OEIS A181018 a(6..13) = [20, 26, 36, 42, 52, 64, 74, 86]; proved a(19) = 182 with strip maxima [13, 26, 32, 41, 52, 60, 69, 78, 88, 98] and a(20) = 202 with strip maxima [14, 28, 34, 43, 56, 63, 72, 84, 92, 102] in 48s, printing [VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25227550 checked through the Zenodo API (VerifyHash, version 1.35.0, 2026-12-15, same title, supplement to combinatorial-designs v1.35.0). Prior art checked on 2026-12-15: live OEIS A181018 JSON (revision 81, 2025-10-06: data end at a(16) = 130; formulas ⌈2n/3⌉², 2k(2k+1) for n = 3k, and ⌈n²/2⌉ from Heino/Himberg 2015 giving 181 for n = 19 and 200 for n = 20), live b181018.txt (n = 1..16), live b181019.txt (496 terms, diagonal reaches n = 16 only), web searches for A181018 a(19)/a(20), and PRIOR_ART_PROOF.json sources (a181018.java.txt, a181018.py.txt, OEIS A181019, A181020, A181021, A260090, arXiv:2512.11469, arXiv:2507.04007, ePrint/GitHub/Code Golf/Zenodo)."
+      },
+      "doi": "10.5281/zenodo.25227550",
+      "headline": {
+        "metric": "ones",
+        "higher": true,
+        "before": 181,
+        "after": 182,
+        "by": "OEIS A181018 (Heino / Himberg, 2015)",
+        "note": "⌈n²/2⌉ = 181 lower bound; a(19) not listed, now proved exact",
+        "src": "https://oeis.org/A181018"
+      }
+    },
+    {
+      "id": "no-three-adjacent-a181018-n20-202",
+      "kind": "geometry",
+      "family": "no-three-adjacent-a181018-n19-n20",
+      "release": "combinatorial-designs",
+      "subdir": "releases/315-no-three-adjacent-a181018-n19-n20-exact",
+      "commit": "1e6fae5b2fa1b350cd817a849e294f533c89f218",
+      "target": "Maximum number of 1s a(20) in a 20 × 20 binary matrix with no three adjacent in a line (exact)",
+      "ours": "a(20) = 202 (exact): explicit 20 × 20 binary matrix with 202 ones and exhaustive strip-DP proof that a(20) ≤ 202",
+      "points": [
+        "a(20) ≥ 202: explicit 20 × 20 binary matrix with 202 ones and no three consecutive ones in any row, column or diagonal · file releases/315-no-three-adjacent-a181018-n19-n20-exact/sets/n20_k202.txt",
+        "a(20) ≤ 202 (exact): exhaustive strip-and-join dynamic programming (strip maximum M(10) = 102; calibrated on a(6..13) = 20, 26, 36, 42, 52, 64, 74, 86) proves no 20 × 20 matrix has 203 ones",
+        "verifier releases/315-no-three-adjacent-a181018-n19-n20-exact/verify_no_three_adjacent.py · prior-art record releases/315-no-three-adjacent-a181018-n19-n20-exact/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A181018 (Juhani Heino, crediting Jaakko Himberg, Aug 2015): general lower bound a(n) ≥ ⌈n²/2⌉ gives a(20) ≥ 200; exact terms in A181018 end at a(16) = 130 (Peter J. Taylor, Jan 2016), with no published exact value or nontrivial upper bound for n = 20",
+          "source": "https://oeis.org/A181018",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Exact value a(20) = 202: 2 above the published OEIS A181018 lower bound ⌈20²/2⌉ = 200, with matching exhaustive upper-bound proof; published exact terms end at a(16) = 130",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/315-no-three-adjacent-a181018-n19-n20-exact at commit 1e6fae5 (= tag v1.35.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from the definition, sharing no code with the release): sets/n19_k182.txt is a 19 × 19 binary matrix with 182 ones and sets/n20_k202.txt is a 20 × 20 binary matrix with 202 ones, neither contains three consecutive ones in any row, column or diagonal, and both are maximal (no single 0 can be flipped to 1); a separate row-by-row DP independently reproduced a(1..6) = [1, 4, 6, 9, 16, 20]; the bitmask forbidden-cell formula forb, SOS DP strip_tables, heavy_strips backtracking, split-and-flip half-matrix reduction and bottom-strip join in verify_no_three_adjacent.py were audited for soundness. Bundled verify_no_three_adjacent.py: passed in full (verified both matrices and rejected all damaged copies across all four directions and format/count mutations; calibrated on OEIS A181018 a(6..13) = [20, 26, 36, 42, 52, 64, 74, 86]; proved a(19) = 182 with strip maxima [13, 26, 32, 41, 52, 60, 69, 78, 88, 98] and a(20) = 202 with strip maxima [14, 28, 34, 43, 56, 63, 72, 84, 92, 102] in 48s, printing [VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25227550 checked through the Zenodo API (VerifyHash, version 1.35.0, 2026-12-15, same title, supplement to combinatorial-designs v1.35.0). Prior art checked on 2026-12-15: live OEIS A181018 JSON (revision 81, 2025-10-06: data end at a(16) = 130; formulas ⌈2n/3⌉², 2k(2k+1) for n = 3k, and ⌈n²/2⌉ from Heino/Himberg 2015 giving 181 for n = 19 and 200 for n = 20), live b181018.txt (n = 1..16), live b181019.txt (496 terms, diagonal reaches n = 16 only), web searches for A181018 a(19)/a(20), and PRIOR_ART_PROOF.json sources (a181018.java.txt, a181018.py.txt, OEIS A181019, A181020, A181021, A260090, arXiv:2512.11469, arXiv:2507.04007, ePrint/GitHub/Code Golf/Zenodo)."
+      },
+      "doi": "10.5281/zenodo.25227550",
+      "headline": {
+        "metric": "ones",
+        "higher": true,
+        "before": 200,
+        "after": 202,
+        "by": "OEIS A181018 (Heino / Himberg, 2015)",
+        "note": "⌈n²/2⌉ = 200 lower bound; a(20) not listed, now proved exact",
+        "src": "https://oeis.org/A181018"
       }
     }
   ],
