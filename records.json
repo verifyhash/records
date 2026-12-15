@@ -2154,6 +2154,15 @@
       },
       "doi": "10.5281/zenodo.25241550",
       "page": null
+    },
+    {
+      "id": "minimal-dominating-sets-grid-graph-rows-4-5",
+      "title": "Number of minimal dominating sets in the grid graph P_4 × P_n (n ≤ 46) and P_5 × P_n (n ≤ 34) (OEIS A286847)",
+      "kind": "geometry",
+      "intro": "OEIS A286847: T(m, n) is the number of inclusion-minimal dominating sets in the m × n grid graph P_m × P_n (subsets D ⊆ V such that every vertex has a neighbour in D and every v ∈ D has a private neighbour u ∈ N[v] with N[u] ∩ D = {v}). Exact column-transfer dynamic programming gives all 46 exact terms T(4, n) for n = 1..46 (up to T(4, 46) = 50,222,907,476,464,482,898,969,205,093) and all 34 exact terms T(5, n) for n = 1..34 (up to T(5, 34) = 331,444,834,897,766,459,234,846,419), adding 53 new exact cells (32 in row 4, 21 in row 5) beyond the live OEIS A286847 b-file (Andrew Howroyd, 153 terms = antidiagonals 1..17, covering m + n ≤ 18, which stops at T(4, 14) = 500,260,465 and T(5, 13) = 12,429,415,244). Dedicated OEIS row sequences exist only for rows 1–3 (A253412, A290379, A286848) and the main diagonal A290382 covers n = 0..12. The release is in releases/340-minimal-dominating-sets-grid-graph-rows-4-5 of the combinatorial-designs repository. Exact terms = number of exact row terms T(m, n) computed from n = 1 (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25242261",
+      "page": null
     }
   ],
   "records": [
@@ -74453,6 +74462,96 @@
         "how": "both the bundled verifier (verify_isogeny_pqc_circuits.py, 23/23 circuits PASS, 0 NOT, 0 dead gates, 23/23 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 2,048 vectors) passed on all 23 .slp gate lists in releases/274-pqc-isogeny-ctidh-sqisign-chains-alteq-vox-blissb-xmss-circuits at commit d77557f (= tag v1.46.0): all 64 entries in SHA256SUMS matched; AND, XOR, XNOR, NOT (0 throughout), total gates, AND-depth, gate depth, topological order and 0 dead gates recomputed and matched to circuits/index.json for all 23. Functional correctness verified against from-scratch reference arithmetic: ALTEQ F_{2^32-5} add/sub/reduce64/sqr/mul (1,024 random vectors each), VOX/FOX F_251, F_1021 and F_4093 add/mul (1,024 random pairs each) and exhaustive sqr/inv over every field element (251/1,021/4,093 inputs), BLISS-B 16/32/64-bit CDT and 32-bit Bernoulli exp (boundary thresholds +/-1 plus 1,024 random vectors each), XMSS WOTS+ w=16 checksum (1,024 random 256-bit messages), single fused SHA-256 round (512 random rounds), and full 64-round SHA-256 compression against Python hashlib.sha256 on NIST FIPS 180-4 KATs ('', 'abc', and 2-block message); 0 mismatches. Zenodo DOI 10.5281/zenodo.25241550 checked (VerifyHash, 2026-12-15, version 1.46.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (SHA-256 IV256+input512, 22,632 AND, AD 1,607, GD 5,458), Bristol Fashion sha256.txt (22,573 AND, 110,644 XOR, AD 1,607), TinyGMW (CCS 2015), ShallowCC (ESORICS 2016), SynCirc (ePrint 2026/561), ALTEQ & VOX/FOX NIST PQC specs, BLISS-B (Ducas, CHES 2014), and NIST SP 800-208 / RFC 8391 (XMSS) / RFC 8554 (LMS)."
       },
       "doi": "10.5281/zenodo.25241550"
+    },
+    {
+      "id": "minimal-dominating-sets-grid-row4-n46",
+      "kind": "geometry",
+      "family": "minimal-dominating-sets-grid-graph-rows-4-5",
+      "release": "combinatorial-designs",
+      "subdir": "releases/340-minimal-dominating-sets-grid-graph-rows-4-5",
+      "commit": "81ebce7893981e772b55cd3c89dcb357e3b55dc2",
+      "target": "Exact number of minimal dominating sets T(4, n) in the grid graph P_4 × P_n (OEIS A286847, row 4)",
+      "ours": "46 exact terms (n = 1..46), 32 new beyond OEIS A286847 (n ≤ 14)",
+      "points": [
+        "T(4, n) exact for n = 1..46 (32 new terms n = 15..46; T(4, 15) = 2,108,846,262; T(4, 46) = 50,222,907,476,464,482,898,969,205,093); all 14 overlapping terms n = 1..14 match OEIS A286847 b-file identically · file releases/340-minimal-dominating-sets-grid-graph-rows-4-5/graphs/minimal_dominating_sets_grid.json",
+        "verifier releases/340-minimal-dominating-sets-grid-graph-rows-4-5/verify_minimal_dominating_sets_grid.py · prior-art record releases/340-minimal-dominating-sets-grid-graph-rows-4-5/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A286847 / b286847.txt (Andrew Howroyd, 153 terms = antidiagonals 1..17, m + n ≤ 18): publishes row 4 only up to T(4, 14) = 500,260,465 and row 5 only up to T(5, 13) = 12,429,415,244",
+          "source": "https://oeis.org/A286847/b286847.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A290382 (main diagonal T(n, n), n = 0..12) and row sequences A253412 / A290379 / A286848 (rows 1–3 only; no dedicated OEIS sequence exists for rows 4 or 5)",
+          "source": "https://oeis.org/A286847",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+32 new exact terms (n = 15..46) beyond the live OEIS A286847 b-file frontier n = 14",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/340-minimal-dominating-sets-grid-graph-rows-4-5 at commit 81ebce7893981e772b55cd3c89dcb357e3b55dc2 (= annotated tag v1.70.0 of combinatorial-designs): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch using an independent 4-bitmask (A, B, W, N) column-transfer DP sharing no code with the release): recomputed all 46 exact terms of T(4, n) for n = 1..46 (T(4, 46) = 50,222,907,476,464,482,898,969,205,093) and all 34 exact terms of T(5, n) for n = 1..34 (T(5, 34) = 331,444,834,897,766,459,234,846,419), matching graphs/minimal_dominating_sets_grid.json and all 53 README table rows identically; cross-checked against live OEIS b286847.txt (all 27 direct overlapping cells and all 50 unique cells including transposes match identically). Bundled verify_minimal_dominating_sets_grid.py: passed all 3 stages (exhaustive brute force from the definition on every grid with m*n ≤ 20 matching the DP, full recomputation of all 80 staged values with transpose symmetry, 3 fail-closed mutation rejections, and 4 independent anchors T(2,2)=6, T(3,3)=16, T(4,4)=306, T(4,5)=1167) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25242261 checked via the Zenodo API (version 1.70.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A286847 and b286847.txt (153 terms = antidiagonals 1..17, m + n ≤ 18, ending at T(4, 14) = 500,260,465 and T(5, 13) = 12,429,415,244), live OEIS A290382 (main diagonal n = 0..12), live OEIS A286848 (row 3), live OEIS search for \"minimal dominating sets\" grid (confirming no dedicated row-4 or row-5 sequence exists), arXiv:2408.08053 (Mertens 2024, domination polynomials / minimum dominating sets, not inclusion-minimal), MathWorld MinimalDominatingSet, web search for T(4, 15) / T(5, 14), and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25242261",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 14,
+        "after": 46,
+        "by": "OEIS A286847 (Howroyd)",
+        "note": "b-file covers m + n ≤ 18, so row 4 stops at T(4, 14) = 500,260,465",
+        "src": "https://oeis.org/A286847/b286847.txt"
+      }
+    },
+    {
+      "id": "minimal-dominating-sets-grid-row5-n34",
+      "kind": "geometry",
+      "family": "minimal-dominating-sets-grid-graph-rows-4-5",
+      "release": "combinatorial-designs",
+      "subdir": "releases/340-minimal-dominating-sets-grid-graph-rows-4-5",
+      "commit": "81ebce7893981e772b55cd3c89dcb357e3b55dc2",
+      "target": "Exact number of minimal dominating sets T(5, n) in the grid graph P_5 × P_n (OEIS A286847, row 5)",
+      "ours": "34 exact terms (n = 1..34), 21 new beyond OEIS A286847 (n ≤ 13)",
+      "points": [
+        "T(5, n) exact for n = 1..34 (21 new terms n = 14..34; T(5, 14) = 75,299,621,511; T(5, 34) = 331,444,834,897,766,459,234,846,419); all 13 overlapping terms n = 1..13 match OEIS A286847 b-file identically · file releases/340-minimal-dominating-sets-grid-graph-rows-4-5/graphs/minimal_dominating_sets_grid.json",
+        "verifier releases/340-minimal-dominating-sets-grid-graph-rows-4-5/verify_minimal_dominating_sets_grid.py · prior-art record releases/340-minimal-dominating-sets-grid-graph-rows-4-5/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A286847 / b286847.txt (Andrew Howroyd, 153 terms = antidiagonals 1..17, m + n ≤ 18): publishes row 4 only up to T(4, 14) = 500,260,465 and row 5 only up to T(5, 13) = 12,429,415,244",
+          "source": "https://oeis.org/A286847/b286847.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A290382 (main diagonal T(n, n), n = 0..12) and row sequences A253412 / A290379 / A286848 (rows 1–3 only; no dedicated OEIS sequence exists for rows 4 or 5)",
+          "source": "https://oeis.org/A286847",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+21 new exact terms (n = 14..34) beyond the live OEIS A286847 b-file frontier n = 13",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/340-minimal-dominating-sets-grid-graph-rows-4-5 at commit 81ebce7893981e772b55cd3c89dcb357e3b55dc2 (= annotated tag v1.70.0 of combinatorial-designs): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch using an independent 4-bitmask (A, B, W, N) column-transfer DP sharing no code with the release): recomputed all 46 exact terms of T(4, n) for n = 1..46 (T(4, 46) = 50,222,907,476,464,482,898,969,205,093) and all 34 exact terms of T(5, n) for n = 1..34 (T(5, 34) = 331,444,834,897,766,459,234,846,419), matching graphs/minimal_dominating_sets_grid.json and all 53 README table rows identically; cross-checked against live OEIS b286847.txt (all 27 direct overlapping cells and all 50 unique cells including transposes match identically). Bundled verify_minimal_dominating_sets_grid.py: passed all 3 stages (exhaustive brute force from the definition on every grid with m*n ≤ 20 matching the DP, full recomputation of all 80 staged values with transpose symmetry, 3 fail-closed mutation rejections, and 4 independent anchors T(2,2)=6, T(3,3)=16, T(4,4)=306, T(4,5)=1167) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25242261 checked via the Zenodo API (version 1.70.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A286847 and b286847.txt (153 terms = antidiagonals 1..17, m + n ≤ 18, ending at T(4, 14) = 500,260,465 and T(5, 13) = 12,429,415,244), live OEIS A290382 (main diagonal n = 0..12), live OEIS A286848 (row 3), live OEIS search for \"minimal dominating sets\" grid (confirming no dedicated row-4 or row-5 sequence exists), arXiv:2408.08053 (Mertens 2024, domination polynomials / minimum dominating sets, not inclusion-minimal), MathWorld MinimalDominatingSet, web search for T(4, 15) / T(5, 14), and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25242261",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 13,
+        "after": 34,
+        "by": "OEIS A286847 (Howroyd)",
+        "note": "b-file covers m + n ≤ 18, so row 5 stops at T(5, 13) = 12,429,415,244",
+        "src": "https://oeis.org/A286847/b286847.txt"
+      }
     }
   ],
   "repository": "https://github.com/verifyhash/records",
