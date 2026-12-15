@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-15
 
-**67 verified release(s) published.**
+**68 verified release(s) published.**
 
+- **[`347` — Number of dominating induced trees in the grid graph P_m x P_n: exact values for m = 5..10, n up to 120](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.76.0)** · `2026-12-15T16:26:33Z` — DOI [`10.5281/zenodo.25246599`](https://doi.org/10.5281/zenodo.25246599) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/347-dominating-induced-trees-grid-a360846/SHA256SUMS.ots)
+  - Prior best beaten: OEIS A360846 by Andrew Howroyd (Feb 2023, https://oeis.org/A360846 and https://oeis.org/A360846/b360846.txt): 435 terms covering antidiagonals 1..29 (all cells with m+n<=30), with only the symmetry fo… ([oeis.org](https://oeis.org/A360846), [oeis.org](https://oeis.org/A360846/b360846.txt), [oeis.org](https://oeis.org/A360847))
 - **[`346` — Record Rank-53 Ternary Integer Bilinear Decomposition for 5x5 Upper-Triangular by Skew+Diag Matrix Multiplication (uw-555)](https://github.com/verifyhash/bilinear-and-fmm/releases/tag/v1.2.0)** · `2026-12-15T15:44:21Z` — DOI [`10.5281/zenodo.25245261`](https://doi.org/10.5281/zenodo.25245261) — [`.ots`](https://github.com/verifyhash/bilinear-and-fmm/raw/main/releases/346-record-uw555-integer-bilinear-rank/SHA256SUMS.ots)
   - uw-555 direct bilinear Z_T rank 53 (-1 vs ISSAC 2026 Z & Q WR 54; max|c|=1 vs 3 over Z and division-free vs Q; 299 naive adds vs 385 Z / 458 Q; unconstrained rec)
   - Prior best beaten: K. Khoruzhii, P. Gelß, and S. Pokutta, 'Faster Algorithms for Structured Matrix Multiplication , https://arxiv.org/abs/2511.10786, https://github.com/khoruzhii/flip-cpd): rank 54 for uw-555 over Z (uw… ([arXiv:2511.10786](https://arxiv.org/abs/2511.10786), [GitHub flip-cpd](https://github.com/khoruzhii/flip-cpd), [Lille FMM](https://fmm.univ-lille.fr/))
