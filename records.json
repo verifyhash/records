@@ -1868,6 +1868,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25229279",
       "page": null
+    },
+    {
+      "id": "edit-metric-codes-q2-q3-q4",
+      "title": "Fixed-length edit-metric (Levenshtein) codes E_q(n, d) for q ∈ {2, 3, 4} (13 table cells improved)",
+      "kind": "code",
+      "intro": "E_q(n, d) is the largest size of a fixed-length code C ⊆ Σ_q^n whose codewords have pairwise unit-cost Levenshtein edit distance (minimum number of single-symbol insertions, deletions, and substitutions) at least d. Our release gives 13 explicit codes (2,040 codewords total) across quaternary DNA (q = 4), ternary (q = 3), and binary (q = 2) alphabets, each strictly improving the best-known lower bound in the consolidated Houghten (Brock University) and Yeung edit-metric code tables (abrahamyeung.com/edit-codes, updated 2026-12-05): E_4(9, 4) ≥ 544 (+24), E_4(9, 5) ≥ 112 (+12), E_4(10, 5) ≥ 256 (+7), E_3(7, 4) ≥ 23 (+1, narrowing 23 ≤ E_3(7, 4) ≤ 24 to gap 1), E_3(8, 4) ≥ 51 (+6), E_3(9, 4) ≥ 105 (+8), E_3(9, 5) ≥ 29 (+3), E_3(10, 4) ≥ 237 (+23), E_3(10, 5) ≥ 57 (+3), E_3(11, 4) ≥ 531 (+6), E_3(11, 7) ≥ 15 (+2), E_3(12, 7) ≥ 24 (+4), and E_2(12, 4) ≥ 56 (+1). We checked every pair of codewords in all 13 codes. The release is in releases/302-record-edit-metric-codes-q2-q3-q4 of the combinatorial-designs repository. Size = number of codewords (higher is better); lower bounds only, not claimed optimal.",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25233017",
+      "page": null
     }
   ],
   "records": [
@@ -67992,6 +68001,512 @@
         "by": "OEIS A357359",
         "note": "⌊(2n² − 1)/3⌋ = 450 (also Pike–Zou decycling bound); tightened to exact a(n) = (2n − 3)(n + 1)/3 for all n ≡ 5 (mod 6) and n ≡ 2 (mod 6) ≤ 302",
         "src": "https://oeis.org/A357359"
+      }
+    },
+    {
+      "id": "edit-code-q4-n9-d4-544",
+      "kind": "edit-code",
+      "family": "edit-metric-codes-q2-q3-q4",
+      "release": "combinatorial-designs",
+      "subdir": "releases/302-record-edit-metric-codes-q2-q3-q4",
+      "commit": "16e60e401bb2fb7edc234271ed16475e63b0686b",
+      "target": "Quaternary (DNA) edit-metric code size E_4(9, 4) (lower bound)",
+      "ours": "quaternary (DNA) edit-metric code of length 9 with minimum Levenshtein distance 4, 544 codewords",
+      "points": [
+        "E_4(9, 4) ≥ 544: 544 words of length 9 over alphabet {A,C,G,T}, minimum Levenshtein distance 4 over all 147,696 pairs (15,102 pairs at distance 4, maximum distance 9); invariant under an order-24 subgroup of S_4 × C_2 (12 reversing, 29 orbits) · file releases/302-record-edit-metric-codes-q2-q3-q4/codes/edit_q4_n9_d4_M544.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "A. Yeung, Coding Agents for Coding Theory, NeurIPS 2026 MATH-AI Workshop (arXiv:2609.39081, Sept 2026): E_4(9, 4) ≥ 520 (improving Houghten's 495); upper bound 2,048",
+          "source": "https://arxiv.org/abs/2609.39081",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "A. Yeung consolidated edit-metric code bounds table (updated 2026-12-05, incorporating S. K. Houghten's Brock University tables): 520–2,048",
+          "source": "https://abrahamyeung.com/edit-codes",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+24 codewords above the best earlier lower bound 520; best published upper bound 2,048 (gap 1,504). Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/302-record-edit-metric-codes-q2-q3-q4 at commit 16e60e4 (= tag v1.39.0): SHA-256 of all 20 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the dynamic-programming definition of unit-cost Levenshtein edit distance, sharing no code with the release): 544 distinct words of length 9 over {A,C,G,T}, minimum pairwise edit distance 4 across all 147,696 pairs, with 15,102 minimum-distance pairs, maximum distance 9, and full pairwise distance distribution matching codes/index.json. Bundled verify_edit_codes.py: all 13 codes (2,040 codewords) and both mutation controls verified ([VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25233017 checked through the Zenodo API (version 1.39.0, matching title). Prior-art sources checked on 2026-12-15: abrahamyeung.com/edit-codes (updated 2026-12-05) fetched and parsed directly (confirming all 13 prior lower bounds and all 13 upper bounds with zero discrepancy), plus PRIOR_ART_PROOF.json sources (Yeung arXiv:2609.39081, Weindel & Heckel arXiv:2504.00613, Xie & Chen arXiv:2611.16835, Brock University tables via Yeung's copy) and independent web and GitHub searches (no competing public code at or above 544 for E_4(9, 4))."
+      },
+      "doi": "10.5281/zenodo.25233017",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 520,
+        "after": 544,
+        "by": "A. Yeung (arXiv:2609.39081, 2026)",
+        "note": "best published lower bound",
+        "src": "https://arxiv.org/abs/2609.39081"
+      }
+    },
+    {
+      "id": "edit-code-q4-n9-d5-112",
+      "kind": "edit-code",
+      "family": "edit-metric-codes-q2-q3-q4",
+      "release": "combinatorial-designs",
+      "subdir": "releases/302-record-edit-metric-codes-q2-q3-q4",
+      "commit": "16e60e401bb2fb7edc234271ed16475e63b0686b",
+      "target": "Quaternary (DNA) edit-metric code size E_4(9, 5) (lower bound)",
+      "ours": "quaternary (DNA) edit-metric code of length 9 with minimum Levenshtein distance 5, 112 codewords",
+      "points": [
+        "E_4(9, 5) ≥ 112: 112 words of length 9 over alphabet {A,C,G,T}, minimum Levenshtein distance 5 over all 6,216 pairs (1,824 pairs at distance 5, maximum distance 9); invariant under an order-12 subgroup of S_4 × C_2 (0 reversing, 10 orbits) · file releases/302-record-edit-metric-codes-q2-q3-q4/codes/edit_q4_n9_d5_M112.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "A. Yeung, Coding Agents for Coding Theory, NeurIPS 2026 MATH-AI Workshop (arXiv:2609.39081, Sept 2026): E_4(9, 5) ≥ 100 (improving Houghten's 97); upper bound 384",
+          "source": "https://arxiv.org/abs/2609.39081",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "A. Yeung consolidated edit-metric code bounds table (updated 2026-12-05, incorporating S. K. Houghten's Brock University tables): 100–384",
+          "source": "https://abrahamyeung.com/edit-codes",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+12 codewords above the best earlier lower bound 100; best published upper bound 384 (gap 272). Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/302-record-edit-metric-codes-q2-q3-q4 at commit 16e60e4 (= tag v1.39.0): SHA-256 of all 20 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the dynamic-programming definition of unit-cost Levenshtein edit distance, sharing no code with the release): 112 distinct words of length 9 over {A,C,G,T}, minimum pairwise edit distance 5 across all 6,216 pairs, with 1,824 minimum-distance pairs, maximum distance 9, and full pairwise distance distribution matching codes/index.json. Bundled verify_edit_codes.py: all 13 codes (2,040 codewords) and both mutation controls verified ([VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25233017 checked through the Zenodo API (version 1.39.0, matching title). Prior-art sources checked on 2026-12-15: abrahamyeung.com/edit-codes (updated 2026-12-05) fetched and parsed directly (confirming all 13 prior lower bounds and all 13 upper bounds with zero discrepancy), plus PRIOR_ART_PROOF.json sources (Yeung arXiv:2609.39081, Weindel & Heckel arXiv:2504.00613, Xie & Chen arXiv:2611.16835, Brock University tables via Yeung's copy) and independent web and GitHub searches (no competing public code at or above 112 for E_4(9, 5))."
+      },
+      "doi": "10.5281/zenodo.25233017",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 100,
+        "after": 112,
+        "by": "A. Yeung (arXiv:2609.39081, 2026)",
+        "note": "best published lower bound",
+        "src": "https://arxiv.org/abs/2609.39081"
+      }
+    },
+    {
+      "id": "edit-code-q4-n10-d5-256",
+      "kind": "edit-code",
+      "family": "edit-metric-codes-q2-q3-q4",
+      "release": "combinatorial-designs",
+      "subdir": "releases/302-record-edit-metric-codes-q2-q3-q4",
+      "commit": "16e60e401bb2fb7edc234271ed16475e63b0686b",
+      "target": "Quaternary (DNA) edit-metric code size E_4(10, 5) (lower bound)",
+      "ours": "quaternary (DNA) edit-metric code of length 10 with minimum Levenshtein distance 5, 256 codewords",
+      "points": [
+        "E_4(10, 5) ≥ 256: 256 words of length 10 over alphabet {A,C,G,T}, minimum Levenshtein distance 5 over all 32,640 pairs (5,250 pairs at distance 5, maximum distance 10); invariant under an order-24 subgroup of S_4 × C_2 (12 reversing, 14 orbits) · file releases/302-record-edit-metric-codes-q2-q3-q4/codes/edit_q4_n10_d5_M256.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "S. K. Houghten, Brock University edit-metric code tables (reproduced in A. Yeung's consolidated table, updated 2026-12-05): E_4(10, 5) ≥ 249; upper bound 1,536",
+          "source": "https://abrahamyeung.com/edit-codes",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+7 codewords above the best earlier lower bound 249; best published upper bound 1,536 (gap 1,280). Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/302-record-edit-metric-codes-q2-q3-q4 at commit 16e60e4 (= tag v1.39.0): SHA-256 of all 20 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the dynamic-programming definition of unit-cost Levenshtein edit distance, sharing no code with the release): 256 distinct words of length 10 over {A,C,G,T}, minimum pairwise edit distance 5 across all 32,640 pairs, with 5,250 minimum-distance pairs, maximum distance 10, and full pairwise distance distribution matching codes/index.json. Bundled verify_edit_codes.py: all 13 codes (2,040 codewords) and both mutation controls verified ([VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25233017 checked through the Zenodo API (version 1.39.0, matching title). Prior-art sources checked on 2026-12-15: abrahamyeung.com/edit-codes (updated 2026-12-05) fetched and parsed directly (confirming all 13 prior lower bounds and all 13 upper bounds with zero discrepancy), plus PRIOR_ART_PROOF.json sources (Yeung arXiv:2609.39081, Weindel & Heckel arXiv:2504.00613, Xie & Chen arXiv:2611.16835, Brock University tables via Yeung's copy) and independent web and GitHub searches (no competing public code at or above 256 for E_4(10, 5))."
+      },
+      "doi": "10.5281/zenodo.25233017",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 249,
+        "after": 256,
+        "by": "S. K. Houghten (Brock University table)",
+        "note": "best published lower bound",
+        "src": "https://abrahamyeung.com/edit-codes"
+      }
+    },
+    {
+      "id": "edit-code-q3-n7-d4-23",
+      "kind": "edit-code",
+      "family": "edit-metric-codes-q2-q3-q4",
+      "release": "combinatorial-designs",
+      "subdir": "releases/302-record-edit-metric-codes-q2-q3-q4",
+      "commit": "16e60e401bb2fb7edc234271ed16475e63b0686b",
+      "target": "Ternary edit-metric code size E_3(7, 4) (lower bound)",
+      "ours": "ternary edit-metric code of length 7 with minimum Levenshtein distance 4, 23 codewords",
+      "points": [
+        "E_3(7, 4) ≥ 23: 23 words of length 7 over alphabet {0,1,2}, minimum Levenshtein distance 4 over all 253 pairs (157 pairs at distance 4, maximum distance 7); invariant under an order-2 subgroup of S_3 × C_2 (1 reversing, 14 orbits) · file releases/302-record-edit-metric-codes-q2-q3-q4/codes/edit_q3_n7_d4_M23.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "A. Yeung consolidated edit-metric code bounds table (updated 2026-12-05; entry dated 2026-10-30): E_3(7, 4) ≥ 22 (improving S. K. Houghten's Brock University table value 21); upper bound 24",
+          "source": "https://abrahamyeung.com/edit-codes",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+1 codewords above the best earlier lower bound 22 (gap 1 to upper bound 24). Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/302-record-edit-metric-codes-q2-q3-q4 at commit 16e60e4 (= tag v1.39.0): SHA-256 of all 20 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the dynamic-programming definition of unit-cost Levenshtein edit distance, sharing no code with the release): 23 distinct words of length 7 over {0,1,2}, minimum pairwise edit distance 4 across all 253 pairs, with 157 minimum-distance pairs, maximum distance 7, and full pairwise distance distribution matching codes/index.json. Bundled verify_edit_codes.py: all 13 codes (2,040 codewords) and both mutation controls verified ([VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25233017 checked through the Zenodo API (version 1.39.0, matching title). Prior-art sources checked on 2026-12-15: abrahamyeung.com/edit-codes (updated 2026-12-05) fetched and parsed directly (confirming all 13 prior lower bounds and all 13 upper bounds with zero discrepancy), plus PRIOR_ART_PROOF.json sources (Yeung arXiv:2609.39081, Weindel & Heckel arXiv:2504.00613, Xie & Chen arXiv:2611.16835, Brock University tables via Yeung's copy) and independent web and GitHub searches (no competing public code at or above 23 for E_3(7, 4))."
+      },
+      "doi": "10.5281/zenodo.25233017",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 22,
+        "after": 23,
+        "by": "A. Yeung table (2026-10-30)",
+        "note": "best published lower bound",
+        "src": "https://abrahamyeung.com/edit-codes"
+      }
+    },
+    {
+      "id": "edit-code-q3-n8-d4-51",
+      "kind": "edit-code",
+      "family": "edit-metric-codes-q2-q3-q4",
+      "release": "combinatorial-designs",
+      "subdir": "releases/302-record-edit-metric-codes-q2-q3-q4",
+      "commit": "16e60e401bb2fb7edc234271ed16475e63b0686b",
+      "target": "Ternary edit-metric code size E_3(8, 4) (lower bound)",
+      "ours": "ternary edit-metric code of length 8 with minimum Levenshtein distance 4, 51 codewords",
+      "points": [
+        "E_3(8, 4) ≥ 51: 51 words of length 8 over alphabet {0,1,2}, minimum Levenshtein distance 4 over all 1,275 pairs (570 pairs at distance 4, maximum distance 8); invariant under an order-6 subgroup of S_3 × C_2 (3 reversing, 14 orbits) · file releases/302-record-edit-metric-codes-q2-q3-q4/codes/edit_q3_n8_d4_M51.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "A. Yeung consolidated edit-metric code bounds table (updated 2026-12-05; entry dated 2026-10-30): E_3(8, 4) ≥ 45 (improving S. K. Houghten's Brock University table value 41); upper bound 72",
+          "source": "https://abrahamyeung.com/edit-codes",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+6 codewords above the best earlier lower bound 45; best published upper bound 72 (gap 21). Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/302-record-edit-metric-codes-q2-q3-q4 at commit 16e60e4 (= tag v1.39.0): SHA-256 of all 20 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the dynamic-programming definition of unit-cost Levenshtein edit distance, sharing no code with the release): 51 distinct words of length 8 over {0,1,2}, minimum pairwise edit distance 4 across all 1,275 pairs, with 570 minimum-distance pairs, maximum distance 8, and full pairwise distance distribution matching codes/index.json. Bundled verify_edit_codes.py: all 13 codes (2,040 codewords) and both mutation controls verified ([VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25233017 checked through the Zenodo API (version 1.39.0, matching title). Prior-art sources checked on 2026-12-15: abrahamyeung.com/edit-codes (updated 2026-12-05) fetched and parsed directly (confirming all 13 prior lower bounds and all 13 upper bounds with zero discrepancy), plus PRIOR_ART_PROOF.json sources (Yeung arXiv:2609.39081, Weindel & Heckel arXiv:2504.00613, Xie & Chen arXiv:2611.16835, Brock University tables via Yeung's copy) and independent web and GitHub searches (no competing public code at or above 51 for E_3(8, 4))."
+      },
+      "doi": "10.5281/zenodo.25233017",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 45,
+        "after": 51,
+        "by": "A. Yeung table (2026-10-30)",
+        "note": "best published lower bound",
+        "src": "https://abrahamyeung.com/edit-codes"
+      }
+    },
+    {
+      "id": "edit-code-q3-n9-d4-105",
+      "kind": "edit-code",
+      "family": "edit-metric-codes-q2-q3-q4",
+      "release": "combinatorial-designs",
+      "subdir": "releases/302-record-edit-metric-codes-q2-q3-q4",
+      "commit": "16e60e401bb2fb7edc234271ed16475e63b0686b",
+      "target": "Ternary edit-metric code size E_3(9, 4) (lower bound)",
+      "ours": "ternary edit-metric code of length 9 with minimum Levenshtein distance 4, 105 codewords",
+      "points": [
+        "E_3(9, 4) ≥ 105: 105 words of length 9 over alphabet {0,1,2}, minimum Levenshtein distance 4 over all 5,460 pairs (1,632 pairs at distance 4, maximum distance 9); invariant under an order-12 subgroup of S_3 × C_2 (6 reversing, 11 orbits) · file releases/302-record-edit-metric-codes-q2-q3-q4/codes/edit_q3_n9_d4_M105.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "A. Yeung consolidated edit-metric code bounds table (updated 2026-12-05; entry dated 2026-10-30): E_3(9, 4) ≥ 97 (improving S. K. Houghten's Brock University table value 88); upper bound 216",
+          "source": "https://abrahamyeung.com/edit-codes",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+8 codewords above the best earlier lower bound 97; best published upper bound 216 (gap 111). Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/302-record-edit-metric-codes-q2-q3-q4 at commit 16e60e4 (= tag v1.39.0): SHA-256 of all 20 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the dynamic-programming definition of unit-cost Levenshtein edit distance, sharing no code with the release): 105 distinct words of length 9 over {0,1,2}, minimum pairwise edit distance 4 across all 5,460 pairs, with 1,632 minimum-distance pairs, maximum distance 9, and full pairwise distance distribution matching codes/index.json. Bundled verify_edit_codes.py: all 13 codes (2,040 codewords) and both mutation controls verified ([VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25233017 checked through the Zenodo API (version 1.39.0, matching title). Prior-art sources checked on 2026-12-15: abrahamyeung.com/edit-codes (updated 2026-12-05) fetched and parsed directly (confirming all 13 prior lower bounds and all 13 upper bounds with zero discrepancy), plus PRIOR_ART_PROOF.json sources (Yeung arXiv:2609.39081, Weindel & Heckel arXiv:2504.00613, Xie & Chen arXiv:2611.16835, Brock University tables via Yeung's copy) and independent web and GitHub searches (no competing public code at or above 105 for E_3(9, 4))."
+      },
+      "doi": "10.5281/zenodo.25233017",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 97,
+        "after": 105,
+        "by": "A. Yeung table (2026-10-30)",
+        "note": "best published lower bound",
+        "src": "https://abrahamyeung.com/edit-codes"
+      }
+    },
+    {
+      "id": "edit-code-q3-n9-d5-29",
+      "kind": "edit-code",
+      "family": "edit-metric-codes-q2-q3-q4",
+      "release": "combinatorial-designs",
+      "subdir": "releases/302-record-edit-metric-codes-q2-q3-q4",
+      "commit": "16e60e401bb2fb7edc234271ed16475e63b0686b",
+      "target": "Ternary edit-metric code size E_3(9, 5) (lower bound)",
+      "ours": "ternary edit-metric code of length 9 with minimum Levenshtein distance 5, 29 codewords",
+      "points": [
+        "E_3(9, 5) ≥ 29: 29 words of length 9 over alphabet {0,1,2}, minimum Levenshtein distance 5 over all 406 pairs (235 pairs at distance 5, maximum distance 9); trivial stabilizer in S_3 × C_2 (29 orbits) · file releases/302-record-edit-metric-codes-q2-q3-q4/codes/edit_q3_n9_d5_M29.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "A. Yeung consolidated edit-metric code bounds table (updated 2026-12-05; entry dated 2026-10-30): E_3(9, 5) ≥ 26 (improving S. K. Houghten's Brock University table value 25); upper bound 72",
+          "source": "https://abrahamyeung.com/edit-codes",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+3 codewords above the best earlier lower bound 26; best published upper bound 72 (gap 43). Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/302-record-edit-metric-codes-q2-q3-q4 at commit 16e60e4 (= tag v1.39.0): SHA-256 of all 20 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the dynamic-programming definition of unit-cost Levenshtein edit distance, sharing no code with the release): 29 distinct words of length 9 over {0,1,2}, minimum pairwise edit distance 5 across all 406 pairs, with 235 minimum-distance pairs, maximum distance 9, and full pairwise distance distribution matching codes/index.json. Bundled verify_edit_codes.py: all 13 codes (2,040 codewords) and both mutation controls verified ([VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25233017 checked through the Zenodo API (version 1.39.0, matching title). Prior-art sources checked on 2026-12-15: abrahamyeung.com/edit-codes (updated 2026-12-05) fetched and parsed directly (confirming all 13 prior lower bounds and all 13 upper bounds with zero discrepancy), plus PRIOR_ART_PROOF.json sources (Yeung arXiv:2609.39081, Weindel & Heckel arXiv:2504.00613, Xie & Chen arXiv:2611.16835, Brock University tables via Yeung's copy) and independent web and GitHub searches (no competing public code at or above 29 for E_3(9, 5))."
+      },
+      "doi": "10.5281/zenodo.25233017",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 26,
+        "after": 29,
+        "by": "A. Yeung table (2026-10-30)",
+        "note": "best published lower bound",
+        "src": "https://abrahamyeung.com/edit-codes"
+      }
+    },
+    {
+      "id": "edit-code-q3-n10-d4-237",
+      "kind": "edit-code",
+      "family": "edit-metric-codes-q2-q3-q4",
+      "release": "combinatorial-designs",
+      "subdir": "releases/302-record-edit-metric-codes-q2-q3-q4",
+      "commit": "16e60e401bb2fb7edc234271ed16475e63b0686b",
+      "target": "Ternary edit-metric code size E_3(10, 4) (lower bound)",
+      "ours": "ternary edit-metric code of length 10 with minimum Levenshtein distance 4, 237 codewords",
+      "points": [
+        "E_3(10, 4) ≥ 237: 237 words of length 10 over alphabet {0,1,2}, minimum Levenshtein distance 4 over all 27,966 pairs (4,548 pairs at distance 4, maximum distance 10); invariant under an order-12 subgroup of S_3 × C_2 (6 reversing, 26 orbits) · file releases/302-record-edit-metric-codes-q2-q3-q4/codes/edit_q3_n10_d4_M237.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "A. Yeung consolidated edit-metric code bounds table (updated 2026-12-05; entry dated 2026-10-30): E_3(10, 4) ≥ 214 (improving S. K. Houghten's Brock University table value 202); upper bound 648",
+          "source": "https://abrahamyeung.com/edit-codes",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+23 codewords above the best earlier lower bound 214; best published upper bound 648 (gap 411). Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/302-record-edit-metric-codes-q2-q3-q4 at commit 16e60e4 (= tag v1.39.0): SHA-256 of all 20 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the dynamic-programming definition of unit-cost Levenshtein edit distance, sharing no code with the release): 237 distinct words of length 10 over {0,1,2}, minimum pairwise edit distance 4 across all 27,966 pairs, with 4,548 minimum-distance pairs, maximum distance 10, and full pairwise distance distribution matching codes/index.json. Bundled verify_edit_codes.py: all 13 codes (2,040 codewords) and both mutation controls verified ([VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25233017 checked through the Zenodo API (version 1.39.0, matching title). Prior-art sources checked on 2026-12-15: abrahamyeung.com/edit-codes (updated 2026-12-05) fetched and parsed directly (confirming all 13 prior lower bounds and all 13 upper bounds with zero discrepancy), plus PRIOR_ART_PROOF.json sources (Yeung arXiv:2609.39081, Weindel & Heckel arXiv:2504.00613, Xie & Chen arXiv:2611.16835, Brock University tables via Yeung's copy) and independent web and GitHub searches (no competing public code at or above 237 for E_3(10, 4))."
+      },
+      "doi": "10.5281/zenodo.25233017",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 214,
+        "after": 237,
+        "by": "A. Yeung table (2026-10-30)",
+        "note": "best published lower bound",
+        "src": "https://abrahamyeung.com/edit-codes"
+      }
+    },
+    {
+      "id": "edit-code-q3-n10-d5-57",
+      "kind": "edit-code",
+      "family": "edit-metric-codes-q2-q3-q4",
+      "release": "combinatorial-designs",
+      "subdir": "releases/302-record-edit-metric-codes-q2-q3-q4",
+      "commit": "16e60e401bb2fb7edc234271ed16475e63b0686b",
+      "target": "Ternary edit-metric code size E_3(10, 5) (lower bound)",
+      "ours": "ternary edit-metric code of length 10 with minimum Levenshtein distance 5, 57 codewords",
+      "points": [
+        "E_3(10, 5) ≥ 57: 57 words of length 10 over alphabet {0,1,2}, minimum Levenshtein distance 5 over all 1,596 pairs (642 pairs at distance 5, maximum distance 10); invariant under an order-6 subgroup of S_3 × C_2 (0 reversing, 10 orbits) · file releases/302-record-edit-metric-codes-q2-q3-q4/codes/edit_q3_n10_d5_M57.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "A. Yeung consolidated edit-metric code bounds table (updated 2026-12-05; entry dated 2026-11-03): E_3(10, 5) ≥ 54 (improving S. K. Houghten's Brock University table value 49); upper bound 216",
+          "source": "https://abrahamyeung.com/edit-codes",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+3 codewords above the best earlier lower bound 54; best published upper bound 216 (gap 159). Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/302-record-edit-metric-codes-q2-q3-q4 at commit 16e60e4 (= tag v1.39.0): SHA-256 of all 20 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the dynamic-programming definition of unit-cost Levenshtein edit distance, sharing no code with the release): 57 distinct words of length 10 over {0,1,2}, minimum pairwise edit distance 5 across all 1,596 pairs, with 642 minimum-distance pairs, maximum distance 10, and full pairwise distance distribution matching codes/index.json. Bundled verify_edit_codes.py: all 13 codes (2,040 codewords) and both mutation controls verified ([VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25233017 checked through the Zenodo API (version 1.39.0, matching title). Prior-art sources checked on 2026-12-15: abrahamyeung.com/edit-codes (updated 2026-12-05) fetched and parsed directly (confirming all 13 prior lower bounds and all 13 upper bounds with zero discrepancy), plus PRIOR_ART_PROOF.json sources (Yeung arXiv:2609.39081, Weindel & Heckel arXiv:2504.00613, Xie & Chen arXiv:2611.16835, Brock University tables via Yeung's copy) and independent web and GitHub searches (no competing public code at or above 57 for E_3(10, 5))."
+      },
+      "doi": "10.5281/zenodo.25233017",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 54,
+        "after": 57,
+        "by": "A. Yeung table (2026-11-03)",
+        "note": "best published lower bound",
+        "src": "https://abrahamyeung.com/edit-codes"
+      }
+    },
+    {
+      "id": "edit-code-q3-n11-d4-531",
+      "kind": "edit-code",
+      "family": "edit-metric-codes-q2-q3-q4",
+      "release": "combinatorial-designs",
+      "subdir": "releases/302-record-edit-metric-codes-q2-q3-q4",
+      "commit": "16e60e401bb2fb7edc234271ed16475e63b0686b",
+      "target": "Ternary edit-metric code size E_3(11, 4) (lower bound)",
+      "ours": "ternary edit-metric code of length 11 with minimum Levenshtein distance 4, 531 codewords",
+      "points": [
+        "E_3(11, 4) ≥ 531: 531 words of length 11 over alphabet {0,1,2}, minimum Levenshtein distance 4 over all 140,715 pairs (12,429 pairs at distance 4, maximum distance 11); invariant under an order-12 subgroup of S_3 × C_2 (6 reversing, 51 orbits) · file releases/302-record-edit-metric-codes-q2-q3-q4/codes/edit_q3_n11_d4_M531.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "A. Yeung consolidated edit-metric code bounds table (updated 2026-12-05; entry dated 2026-11-03): E_3(11, 4) ≥ 525 (improving S. K. Houghten's Brock University table value 471); upper bound 1,944",
+          "source": "https://abrahamyeung.com/edit-codes",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+6 codewords above the best earlier lower bound 525; best published upper bound 1,944 (gap 1,413). Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/302-record-edit-metric-codes-q2-q3-q4 at commit 16e60e4 (= tag v1.39.0): SHA-256 of all 20 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the dynamic-programming definition of unit-cost Levenshtein edit distance, sharing no code with the release): 531 distinct words of length 11 over {0,1,2}, minimum pairwise edit distance 4 across all 140,715 pairs, with 12,429 minimum-distance pairs, maximum distance 11, and full pairwise distance distribution matching codes/index.json. Bundled verify_edit_codes.py: all 13 codes (2,040 codewords) and both mutation controls verified ([VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25233017 checked through the Zenodo API (version 1.39.0, matching title). Prior-art sources checked on 2026-12-15: abrahamyeung.com/edit-codes (updated 2026-12-05) fetched and parsed directly (confirming all 13 prior lower bounds and all 13 upper bounds with zero discrepancy), plus PRIOR_ART_PROOF.json sources (Yeung arXiv:2609.39081, Weindel & Heckel arXiv:2504.00613, Xie & Chen arXiv:2611.16835, Brock University tables via Yeung's copy) and independent web and GitHub searches (no competing public code at or above 531 for E_3(11, 4))."
+      },
+      "doi": "10.5281/zenodo.25233017",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 525,
+        "after": 531,
+        "by": "A. Yeung table (2026-11-03)",
+        "note": "best published lower bound",
+        "src": "https://abrahamyeung.com/edit-codes"
+      }
+    },
+    {
+      "id": "edit-code-q3-n11-d7-15",
+      "kind": "edit-code",
+      "family": "edit-metric-codes-q2-q3-q4",
+      "release": "combinatorial-designs",
+      "subdir": "releases/302-record-edit-metric-codes-q2-q3-q4",
+      "commit": "16e60e401bb2fb7edc234271ed16475e63b0686b",
+      "target": "Ternary edit-metric code size E_3(11, 7) (lower bound)",
+      "ours": "ternary edit-metric code of length 11 with minimum Levenshtein distance 7, 15 codewords",
+      "points": [
+        "E_3(11, 7) ≥ 15: 15 words of length 11 over alphabet {0,1,2}, minimum Levenshtein distance 7 over all 105 pairs (84 pairs at distance 7, maximum distance 9); invariant under an order-6 subgroup of S_3 × C_2 (3 reversing, 3 orbits) · file releases/302-record-edit-metric-codes-q2-q3-q4/codes/edit_q3_n11_d7_M15.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "A. Yeung consolidated edit-metric code bounds table (updated 2026-12-05; entry dated 2026-11-07): E_3(11, 7) ≥ 13 (improving S. K. Houghten's Brock University table value 11); upper bound 36",
+          "source": "https://abrahamyeung.com/edit-codes",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+2 codewords above the best earlier lower bound 13; best published upper bound 36 (gap 21). Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/302-record-edit-metric-codes-q2-q3-q4 at commit 16e60e4 (= tag v1.39.0): SHA-256 of all 20 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the dynamic-programming definition of unit-cost Levenshtein edit distance, sharing no code with the release): 15 distinct words of length 11 over {0,1,2}, minimum pairwise edit distance 7 across all 105 pairs, with 84 minimum-distance pairs, maximum distance 9, and full pairwise distance distribution matching codes/index.json. Bundled verify_edit_codes.py: all 13 codes (2,040 codewords) and both mutation controls verified ([VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25233017 checked through the Zenodo API (version 1.39.0, matching title). Prior-art sources checked on 2026-12-15: abrahamyeung.com/edit-codes (updated 2026-12-05) fetched and parsed directly (confirming all 13 prior lower bounds and all 13 upper bounds with zero discrepancy), plus PRIOR_ART_PROOF.json sources (Yeung arXiv:2609.39081, Weindel & Heckel arXiv:2504.00613, Xie & Chen arXiv:2611.16835, Brock University tables via Yeung's copy) and independent web and GitHub searches (no competing public code at or above 15 for E_3(11, 7))."
+      },
+      "doi": "10.5281/zenodo.25233017",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 13,
+        "after": 15,
+        "by": "A. Yeung table (2026-11-07)",
+        "note": "best published lower bound",
+        "src": "https://abrahamyeung.com/edit-codes"
+      }
+    },
+    {
+      "id": "edit-code-q3-n12-d7-24",
+      "kind": "edit-code",
+      "family": "edit-metric-codes-q2-q3-q4",
+      "release": "combinatorial-designs",
+      "subdir": "releases/302-record-edit-metric-codes-q2-q3-q4",
+      "commit": "16e60e401bb2fb7edc234271ed16475e63b0686b",
+      "target": "Ternary edit-metric code size E_3(12, 7) (lower bound)",
+      "ours": "ternary edit-metric code of length 12 with minimum Levenshtein distance 7, 24 codewords",
+      "points": [
+        "E_3(12, 7) ≥ 24: 24 words of length 12 over alphabet {0,1,2}, minimum Levenshtein distance 7 over all 276 pairs (201 pairs at distance 7, maximum distance 10); invariant under an order-6 subgroup of S_3 × C_2 (3 reversing, 5 orbits) · file releases/302-record-edit-metric-codes-q2-q3-q4/codes/edit_q3_n12_d7_M24.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "S. K. Houghten, Brock University ternary edit-metric code table (reproduced in A. Yeung's consolidated table, updated 2026-12-05): E_3(12, 7) ≥ 20; upper bound 108",
+          "source": "https://abrahamyeung.com/edit-codes",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+4 codewords above the best earlier lower bound 20; best published upper bound 108 (gap 84). Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/302-record-edit-metric-codes-q2-q3-q4 at commit 16e60e4 (= tag v1.39.0): SHA-256 of all 20 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the dynamic-programming definition of unit-cost Levenshtein edit distance, sharing no code with the release): 24 distinct words of length 12 over {0,1,2}, minimum pairwise edit distance 7 across all 276 pairs, with 201 minimum-distance pairs, maximum distance 10, and full pairwise distance distribution matching codes/index.json. Bundled verify_edit_codes.py: all 13 codes (2,040 codewords) and both mutation controls verified ([VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25233017 checked through the Zenodo API (version 1.39.0, matching title). Prior-art sources checked on 2026-12-15: abrahamyeung.com/edit-codes (updated 2026-12-05) fetched and parsed directly (confirming all 13 prior lower bounds and all 13 upper bounds with zero discrepancy), plus PRIOR_ART_PROOF.json sources (Yeung arXiv:2609.39081, Weindel & Heckel arXiv:2504.00613, Xie & Chen arXiv:2611.16835, Brock University tables via Yeung's copy) and independent web and GitHub searches (no competing public code at or above 24 for E_3(12, 7))."
+      },
+      "doi": "10.5281/zenodo.25233017",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 20,
+        "after": 24,
+        "by": "S. K. Houghten (Brock University table)",
+        "note": "best published lower bound",
+        "src": "https://abrahamyeung.com/edit-codes"
+      }
+    },
+    {
+      "id": "edit-code-q2-n12-d4-56",
+      "kind": "edit-code",
+      "family": "edit-metric-codes-q2-q3-q4",
+      "release": "combinatorial-designs",
+      "subdir": "releases/302-record-edit-metric-codes-q2-q3-q4",
+      "commit": "16e60e401bb2fb7edc234271ed16475e63b0686b",
+      "target": "Binary edit-metric code size E_2(12, 4) (lower bound)",
+      "ours": "binary edit-metric code of length 12 with minimum Levenshtein distance 4, 56 codewords",
+      "points": [
+        "E_2(12, 4) ≥ 56: 56 words of length 12 over alphabet {0,1}, minimum Levenshtein distance 4 over all 1,540 pairs (669 pairs at distance 4, maximum distance 12); invariant under an order-4 subgroup of S_2 × C_2 (2 reversing, 16 orbits) · file releases/302-record-edit-metric-codes-q2-q3-q4/codes/edit_q2_n12_d4_M56.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "A. Yeung consolidated edit-metric code bounds table (updated 2026-12-05; entry dated 2026-10-30): E_2(12, 4) ≥ 55 (improving S. K. Houghten's Brock University table value 54); upper bound 84",
+          "source": "https://abrahamyeung.com/edit-codes",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+1 codewords above the best earlier lower bound 55; best published upper bound 84 (gap 28). Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/302-record-edit-metric-codes-q2-q3-q4 at commit 16e60e4 (= tag v1.39.0): SHA-256 of all 20 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the dynamic-programming definition of unit-cost Levenshtein edit distance, sharing no code with the release): 56 distinct words of length 12 over {0,1}, minimum pairwise edit distance 4 across all 1,540 pairs, with 669 minimum-distance pairs, maximum distance 12, and full pairwise distance distribution matching codes/index.json. Bundled verify_edit_codes.py: all 13 codes (2,040 codewords) and both mutation controls verified ([VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25233017 checked through the Zenodo API (version 1.39.0, matching title). Prior-art sources checked on 2026-12-15: abrahamyeung.com/edit-codes (updated 2026-12-05) fetched and parsed directly (confirming all 13 prior lower bounds and all 13 upper bounds with zero discrepancy), plus PRIOR_ART_PROOF.json sources (Yeung arXiv:2609.39081, Weindel & Heckel arXiv:2504.00613, Xie & Chen arXiv:2611.16835, Brock University tables via Yeung's copy) and independent web and GitHub searches (no competing public code at or above 56 for E_2(12, 4))."
+      },
+      "doi": "10.5281/zenodo.25233017",
+      "headline": {
+        "metric": "codewords",
+        "higher": true,
+        "before": 55,
+        "after": 56,
+        "by": "A. Yeung table (2026-10-30)",
+        "note": "best published lower bound",
+        "src": "https://abrahamyeung.com/edit-codes"
       }
     }
   ],
