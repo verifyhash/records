@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**265 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-15 13:42 UTC`).
+**266 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-15 13:50 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -130,6 +130,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `338` | `2026-12-15 13:42:26 UTC` | [**`hexagonal-equilateral-free-a350547-n10-n11-n14-n16`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.68.0) | [`10.5281/zenodo.25241052`](https://doi.org/10.5281/zenodo.25241052) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16/SHA256SUMS.ots) | Equilateral-triangle-free point sets in hexagonal sections of the triangular lattice: a(10) >= 67, a(11) >= 75, a(14) >= 100, a(16) >= 120 (OEIS A350547) |
 | `337` | `2026-12-15 13:01:39 UTC` | [**`hexagonal-equilateral-free-a350547-n19`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.67.0) | [`10.5281/zenodo.25239278`](https://doi.org/10.5281/zenodo.25239278) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/337-hexagonal-equilateral-free-a350547-n19/SHA256SUMS.ots) | Equilateral-triangle-free point sets in a side-19 hexagonal section of the triangular lattice (A350547): a(19) >= 148 |
 | `336` | `2026-12-15 13:01:16 UTC` | [**`hexagonal-equilateral-free-a350547-n17`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.66.0) | [`10.5281/zenodo.25239266`](https://doi.org/10.5281/zenodo.25239266) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/336-hexagonal-equilateral-free-a350547-n17/SHA256SUMS.ots) | A350547: a(17) >= 128 — equilateral-triangle-free point set in the hexagonal section of side 17 |
 | `335` | `2026-12-15 13:00:50 UTC` | [**`hexagonal-equilateral-free-a350547-n12-n15-n18-n20`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.65.0) | [`10.5281/zenodo.25239245`](https://doi.org/10.5281/zenodo.25239245) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/335-hexagonal-equilateral-free-a350547-n12-n15-n18-n20/SHA256SUMS.ots) | Equilateral-triangle-free point sets in hexagonal sections of the triangular lattice: a(12) >= 85, a(15) >= 112, a(18) >= 140, a(20) >= 158 (OEIS A350547) |

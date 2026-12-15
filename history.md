@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-15
 
-**56 verified release(s) published.**
+**57 verified release(s) published.**
 
+- **[`338` — Equilateral-triangle-free point sets in hexagonal sections of the triangular lattice: a(10) >= 67, a(11) >= 75, a(14) >= 100, a(16) >= 120 (OEIS A350547)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.68.0)** · `2026-12-15T13:42:26Z` — DOI [`10.5281/zenodo.25241052`](https://doi.org/10.5281/zenodo.25241052) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16/SHA256SUMS.ots)
+  - Prior best beaten: Z. DeStefano, Notes on A350547 (https://mathmasterzach.pages.dev/Math/A350547.html): a(10) >= 66, a(11) >= 74, a(14) >= 98, a(16) >= 116 (also a(12) >= 82, a(13) >= 94, a(15) >= 106, a(17) >= 126, a(1… ([oeis.org](https://oeis.org/A350547), [oeis.org](https://oeis.org/search?q=id:A350547&fmt=text), [mathmasterzach.pages.d](https://mathmasterzach.pages.dev/Math/A350547.html))
 - **[`337` — Equilateral-triangle-free point sets in a side-19 hexagonal section of the triangular lattice (A350547): a(19) >= 148](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.67.0)** · `2026-12-15T13:01:39Z` — DOI [`10.5281/zenodo.25239278`](https://doi.org/10.5281/zenodo.25239278) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/337-hexagonal-equilateral-free-a350547-n19/SHA256SUMS.ots)
   - Prior best beaten: a(19) >= 136 on Zachary DeStefano's companion table (https://mathmasterzach.pages.dev/Math/A350547.html); OEIS A350547 (https://oeis.org/A350547, rev #27, Jan 21, 2022) lists only exact values for n=0… ([oeis.org](https://oeis.org/A350547), [oeis.org](https://oeis.org/search?q=id:A350547&fmt=text), [oeis.org](https://oeis.org/history?seq=A350547))
 - **[`336` — A350547: a(17) >= 128 — equilateral-triangle-free point set in the hexagonal section of side 17](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.66.0)** · `2026-12-15T13:01:16Z` — DOI [`10.5281/zenodo.25239266`](https://doi.org/10.5281/zenodo.25239266) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/336-hexagonal-equilateral-free-a350547-n17/SHA256SUMS.ots)
