@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-15
 
-**22 verified release(s) published.**
+**23 verified release(s) published.**
 
+- **[`293` — New Upper Bounds on Binary Linear Radius-2 Covering Codes for Codimensions r=12 and r=14: l_2(12,2) <= 104 and l_2(14,2) <= 212](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.13.0)** · `2026-12-15T10:21:30Z` — DOI [`10.5281/zenodo.25232721`](https://doi.org/10.5281/zenodo.25232721) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/293-record-binary-linear-covering-codes-r12-r14/SHA256SUMS.ots)
+  - l_2(12,2) <= 104 (-3 vs 107, -1 vs #140 105; density 5461/4096 = 1.33325); l_2(14,2) <= 212 (-3 vs 215; density 22579/16384 = 1.37811)
+  - Prior best beaten: Best directly comparable published results: l_2(12,2) <= 107 (density 5779/4096 ~ 1.41089) and l_2(14,2) <= 215 (density 23221/16384 ~ 1.41730). Both come from the family phi(r) = 27*2^(r/2-4)-1 (vali… ([arXiv:2609.16078](https://arxiv.org/abs/2609.16078), [arXiv:2511.02542](https://arxiv.org/abs/2511.02542), [arXiv:2608.27494](https://arxiv.org/abs/2608.27494))
 - **[`317` — Longest induced paths in the n X n torus grid: exact values for n = 2 mod 3](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.38.0)** · `2026-12-15T08:45:38Z` — DOI [`10.5281/zenodo.25229279`](https://doi.org/10.5281/zenodo.25229279) — BTC [`#980259`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/317-torus-grid-longest-induced-path-a357359-two-mod-three/SHA256SUMS.ots)
   - Prior best beaten: OEIS A357359 (https://oeis.org/A357359): exact terms only for n=3..9, the general upper bound a(n) <= (2n^2-1)/3, and a(n) >= A357358(n)-1. Since A357358(14)=126, this already gave a(14) >= 125, which… ([oeis.org](https://oeis.org/A357359), [oeis.org](https://oeis.org/A357358), [oeis.org](https://oeis.org/A357358/b357358.txt))
 - **[`316` — No three adjacent ones in a line in a binary matrix: a(21) = 222, a(22) = 244 and a(24) = 290 (OEIS A181018)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.37.0)** · `2026-12-15T08:14:59Z` — DOI [`10.5281/zenodo.25228533`](https://doi.org/10.5281/zenodo.25228533) — BTC [`#980255`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/316-no-three-adjacent-a181018-n21-n22-n24-exact/SHA256SUMS.ots)
