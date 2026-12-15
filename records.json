@@ -2110,6 +2110,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25239278",
       "page": null
+    },
+    {
+      "id": "hexagonal-equilateral-free-a350547-n10-n11-n14-n16",
+      "title": "Equilateral-triangle-free point sets in hexagonal sections of the triangular lattice: a(10) ≥ 67, a(11) ≥ 75, a(14) ≥ 100 and a(16) ≥ 120 (OEIS A350547)",
+      "kind": "geometry",
+      "intro": "OEIS A350547: a(n) is the maximum size of a subset of the hexagonal section H(n) = { (a, b, c) ∈ Z³ : a + b + c = 0, max(|a|, |b|, |c|) ≤ n } (3n² + 3n + 1 lattice points, A003215) of the triangular lattice containing no three points forming an equilateral triangle of any size or orientation (including tilted triangles). Four explicit maximal configurations establish a(10) ≥ 67, a(11) ≥ 75, a(14) ≥ 100 and a(16) ≥ 120, strictly improving the strongest previously published lower bounds 66, 74, 98 and 116 on Z. DeStefano's A350547 page (OEIS A350547 lists exact a(0..6) = 1, 4, 9, 15, 22, 28, 36 and lower bounds a(7) ≥ 44, a(8) ≥ 52, a(9) ≥ 60, and Devin Liu gives a(9) ≥ 61). No exact value of a(n) for n ≥ 7 is claimed. The release is in releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16 of the combinatorial-designs repository. Points = size of the equilateral-triangle-free subset (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25241052",
+      "page": null
     }
   ],
   "records": [
@@ -72324,6 +72333,186 @@
         "after": 148,
         "by": "Z. DeStefano (A350547)",
         "note": "prior best published lower bound for a(19)",
+        "src": "https://mathmasterzach.pages.dev/Math/A350547.html"
+      }
+    },
+    {
+      "id": "hexagonal-equilateral-free-a350547-n10-67",
+      "kind": "geometry",
+      "family": "hexagonal-equilateral-free-a350547-n10-n11-n14-n16",
+      "release": "combinatorial-designs",
+      "subdir": "releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16",
+      "commit": "b626549daa5c7b304e8c6f49ab9a943e834192ee",
+      "target": "Maximum equilateral-triangle-free subset a(10) of the hexagonal lattice section H(10) (lower bound, OEIS A350547)",
+      "ours": "67 points in H(10) (331 lattice points) with no equilateral triangle",
+      "points": [
+        "a(10) ≥ 67: 67 distinct points in H(10) (|H(10)| = 331), none of the C(67, 3) = 47,905 triples equilateral (axis-aligned or tilted); maximal (0 addable points in H(10) \\ S) · file releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16/sets/hex_n10_67.txt",
+        "verifier releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16/verify_a350547.py · prior-art record releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Z. DeStefano (Notes on A350547): strongest published lower bound for n = 10 is a(10) ≥ 66 (lists a(10..20) ≥ 66, 74, 82, 94, 98, 106, 116, 126, 132, 136, 142)",
+          "source": "https://mathmasterzach.pages.dev/Math/A350547.html",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A350547 (Z. DeStefano, Jan 2022): exact a(0..6) = 1, 4, 9, 15, 22, 28, 36 and lower bounds a(7) ≥ 44, a(8) ≥ 52, a(9) ≥ 60 (no terms for n ≥ 10); Devin Liu (2026-12-11, doi:10.5281/zenodo.25098600) gives a(9) ≥ 61",
+          "source": "https://oeis.org/A350547",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+1 point above Z. DeStefano's published lower bound a(10) ≥ 66; no exact value of a(10) is claimed",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16 at commit b626549daa5c7b304e8c6f49ab9a943e834192ee (= tag v1.68.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from scratch from the lattice definition, sharing no code with the release): 67 distinct cube-coordinate points satisfying a + b + c = 0 and max(|a|, |b|, |c|) ≤ 10; all C(67, 3) = 47,905 triples checked via exact 2D Cartesian squared distance dX² + 3dY² (X = 3a, Y = b − c) and independently via O(k²) 60-degree rotation lookup R(a, b, c) = (−c, −a, −b), confirming 0 equilateral triangles (axis-aligned or tilted); maximality (0 addable points in H(10) \\ S) confirmed. Bundled verify_a350547.py: passed on all 4 sets (all 47,905 triples for n = 10 checked under both 60-degree rotation and equal-squared-distance criteria), with fail-closed mutation tests (axis-aligned and tilted equilateral triangles) passing and printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25241052 checked via the Zenodo API (version 1.68.0, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A350547 entry (exact a(0..6) = 1, 4, 9, 15, 22, 28, 36; comments give a(7..9) ≥ 44, 52, 60), live Z. DeStefano A350547 page (a(10) ≥ 66, a(11) ≥ 74, a(14) ≥ 98, a(16) ≥ 116), live Zenodo API search for A350547 (all other records cover disjoint n), web search for A350547 lower bounds, and PRIOR_ART_PROOF.json sources (OEIS A350547, A008893, A240114; Z. DeStefano; Zenodo 25098600, 25239245, 25239266, 25239278; arXiv)."
+      },
+      "doi": "10.5281/zenodo.25241052",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 66,
+        "after": 67,
+        "by": "Z. DeStefano (A350547)",
+        "note": "prior best published lower bound for a(10)",
+        "src": "https://mathmasterzach.pages.dev/Math/A350547.html"
+      }
+    },
+    {
+      "id": "hexagonal-equilateral-free-a350547-n11-75",
+      "kind": "geometry",
+      "family": "hexagonal-equilateral-free-a350547-n10-n11-n14-n16",
+      "release": "combinatorial-designs",
+      "subdir": "releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16",
+      "commit": "b626549daa5c7b304e8c6f49ab9a943e834192ee",
+      "target": "Maximum equilateral-triangle-free subset a(11) of the hexagonal lattice section H(11) (lower bound, OEIS A350547)",
+      "ours": "75 points in H(11) (397 lattice points) with no equilateral triangle",
+      "points": [
+        "a(11) ≥ 75: 75 distinct points in H(11) (|H(11)| = 397), none of the C(75, 3) = 67,525 triples equilateral (axis-aligned or tilted); maximal (0 addable points in H(11) \\ S) · file releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16/sets/hex_n11_75.txt",
+        "verifier releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16/verify_a350547.py · prior-art record releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Z. DeStefano (Notes on A350547): strongest published lower bound for n = 11 is a(11) ≥ 74 (lists a(10..20) ≥ 66, 74, 82, 94, 98, 106, 116, 126, 132, 136, 142)",
+          "source": "https://mathmasterzach.pages.dev/Math/A350547.html",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A350547 (Z. DeStefano, Jan 2022): exact a(0..6) = 1, 4, 9, 15, 22, 28, 36 and lower bounds a(7) ≥ 44, a(8) ≥ 52, a(9) ≥ 60 (no terms for n ≥ 10); Devin Liu (2026-12-11, doi:10.5281/zenodo.25098600) gives a(9) ≥ 61",
+          "source": "https://oeis.org/A350547",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+1 point above Z. DeStefano's published lower bound a(11) ≥ 74; no exact value of a(11) is claimed",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16 at commit b626549daa5c7b304e8c6f49ab9a943e834192ee (= tag v1.68.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from scratch from the lattice definition, sharing no code with the release): 75 distinct cube-coordinate points satisfying a + b + c = 0 and max(|a|, |b|, |c|) ≤ 11; all C(75, 3) = 67,525 triples checked via exact 2D Cartesian squared distance dX² + 3dY² (X = 3a, Y = b − c) and independently via O(k²) 60-degree rotation lookup R(a, b, c) = (−c, −a, −b), confirming 0 equilateral triangles (axis-aligned or tilted); maximality (0 addable points in H(11) \\ S) confirmed. Bundled verify_a350547.py: passed on all 4 sets (all 67,525 triples for n = 11 checked under both 60-degree rotation and equal-squared-distance criteria), with fail-closed mutation tests (axis-aligned and tilted equilateral triangles) passing and printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25241052 checked via the Zenodo API (version 1.68.0, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A350547 entry (exact a(0..6) = 1, 4, 9, 15, 22, 28, 36; comments give a(7..9) ≥ 44, 52, 60), live Z. DeStefano A350547 page (a(10) ≥ 66, a(11) ≥ 74, a(14) ≥ 98, a(16) ≥ 116), live Zenodo API search for A350547 (all other records cover disjoint n), web search for A350547 lower bounds, and PRIOR_ART_PROOF.json sources (OEIS A350547, A008893, A240114; Z. DeStefano; Zenodo 25098600, 25239245, 25239266, 25239278; arXiv)."
+      },
+      "doi": "10.5281/zenodo.25241052",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 74,
+        "after": 75,
+        "by": "Z. DeStefano (A350547)",
+        "note": "prior best published lower bound for a(11)",
+        "src": "https://mathmasterzach.pages.dev/Math/A350547.html"
+      }
+    },
+    {
+      "id": "hexagonal-equilateral-free-a350547-n14-100",
+      "kind": "geometry",
+      "family": "hexagonal-equilateral-free-a350547-n10-n11-n14-n16",
+      "release": "combinatorial-designs",
+      "subdir": "releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16",
+      "commit": "b626549daa5c7b304e8c6f49ab9a943e834192ee",
+      "target": "Maximum equilateral-triangle-free subset a(14) of the hexagonal lattice section H(14) (lower bound, OEIS A350547)",
+      "ours": "100 points in H(14) (631 lattice points) with no equilateral triangle",
+      "points": [
+        "a(14) ≥ 100: 100 distinct points in H(14) (|H(14)| = 631), none of the C(100, 3) = 161,700 triples equilateral (axis-aligned or tilted); maximal (0 addable points in H(14) \\ S) · file releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16/sets/hex_n14_100.txt",
+        "verifier releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16/verify_a350547.py · prior-art record releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Z. DeStefano (Notes on A350547): strongest published lower bound for n = 14 is a(14) ≥ 98 (lists a(10..20) ≥ 66, 74, 82, 94, 98, 106, 116, 126, 132, 136, 142)",
+          "source": "https://mathmasterzach.pages.dev/Math/A350547.html",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A350547 (Z. DeStefano, Jan 2022): exact a(0..6) = 1, 4, 9, 15, 22, 28, 36 and lower bounds a(7) ≥ 44, a(8) ≥ 52, a(9) ≥ 60 (no terms for n ≥ 10); Devin Liu (2026-12-11, doi:10.5281/zenodo.25098600) gives a(9) ≥ 61",
+          "source": "https://oeis.org/A350547",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+2 points above Z. DeStefano's published lower bound a(14) ≥ 98; no exact value of a(14) is claimed",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16 at commit b626549daa5c7b304e8c6f49ab9a943e834192ee (= tag v1.68.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from scratch from the lattice definition, sharing no code with the release): 100 distinct cube-coordinate points satisfying a + b + c = 0 and max(|a|, |b|, |c|) ≤ 14; all C(100, 3) = 161,700 triples checked via exact 2D Cartesian squared distance dX² + 3dY² (X = 3a, Y = b − c) and independently via O(k²) 60-degree rotation lookup R(a, b, c) = (−c, −a, −b), confirming 0 equilateral triangles (axis-aligned or tilted); maximality (0 addable points in H(14) \\ S) confirmed. Bundled verify_a350547.py: passed on all 4 sets (all 161,700 triples for n = 14 checked under both 60-degree rotation and equal-squared-distance criteria), with fail-closed mutation tests (axis-aligned and tilted equilateral triangles) passing and printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25241052 checked via the Zenodo API (version 1.68.0, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A350547 entry (exact a(0..6) = 1, 4, 9, 15, 22, 28, 36; comments give a(7..9) ≥ 44, 52, 60), live Z. DeStefano A350547 page (a(10) ≥ 66, a(11) ≥ 74, a(14) ≥ 98, a(16) ≥ 116), live Zenodo API search for A350547 (all other records cover disjoint n), web search for A350547 lower bounds, and PRIOR_ART_PROOF.json sources (OEIS A350547, A008893, A240114; Z. DeStefano; Zenodo 25098600, 25239245, 25239266, 25239278; arXiv)."
+      },
+      "doi": "10.5281/zenodo.25241052",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 98,
+        "after": 100,
+        "by": "Z. DeStefano (A350547)",
+        "note": "prior best published lower bound for a(14)",
+        "src": "https://mathmasterzach.pages.dev/Math/A350547.html"
+      }
+    },
+    {
+      "id": "hexagonal-equilateral-free-a350547-n16-120",
+      "kind": "geometry",
+      "family": "hexagonal-equilateral-free-a350547-n10-n11-n14-n16",
+      "release": "combinatorial-designs",
+      "subdir": "releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16",
+      "commit": "b626549daa5c7b304e8c6f49ab9a943e834192ee",
+      "target": "Maximum equilateral-triangle-free subset a(16) of the hexagonal lattice section H(16) (lower bound, OEIS A350547)",
+      "ours": "120 points in H(16) (817 lattice points) with no equilateral triangle",
+      "points": [
+        "a(16) ≥ 120: 120 distinct points in H(16) (|H(16)| = 817), none of the C(120, 3) = 280,840 triples equilateral (axis-aligned or tilted); maximal (0 addable points in H(16) \\ S) · file releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16/sets/hex_n16_120.txt",
+        "verifier releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16/verify_a350547.py · prior-art record releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Z. DeStefano (Notes on A350547): strongest published lower bound for n = 16 is a(16) ≥ 116 (lists a(10..20) ≥ 66, 74, 82, 94, 98, 106, 116, 126, 132, 136, 142)",
+          "source": "https://mathmasterzach.pages.dev/Math/A350547.html",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A350547 (Z. DeStefano, Jan 2022): exact a(0..6) = 1, 4, 9, 15, 22, 28, 36 and lower bounds a(7) ≥ 44, a(8) ≥ 52, a(9) ≥ 60 (no terms for n ≥ 10); Devin Liu (2026-12-11, doi:10.5281/zenodo.25098600) gives a(9) ≥ 61",
+          "source": "https://oeis.org/A350547",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+4 points above Z. DeStefano's published lower bound a(16) ≥ 116; no exact value of a(16) is claimed",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/338-hexagonal-equilateral-free-a350547-n10-n11-n14-n16 at commit b626549daa5c7b304e8c6f49ab9a943e834192ee (= tag v1.68.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from scratch from the lattice definition, sharing no code with the release): 120 distinct cube-coordinate points satisfying a + b + c = 0 and max(|a|, |b|, |c|) ≤ 16; all C(120, 3) = 280,840 triples checked via exact 2D Cartesian squared distance dX² + 3dY² (X = 3a, Y = b − c) and independently via O(k²) 60-degree rotation lookup R(a, b, c) = (−c, −a, −b), confirming 0 equilateral triangles (axis-aligned or tilted); maximality (0 addable points in H(16) \\ S) confirmed. Bundled verify_a350547.py: passed on all 4 sets (all 280,840 triples for n = 16 checked under both 60-degree rotation and equal-squared-distance criteria), with fail-closed mutation tests (axis-aligned and tilted equilateral triangles) passing and printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25241052 checked via the Zenodo API (version 1.68.0, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A350547 entry (exact a(0..6) = 1, 4, 9, 15, 22, 28, 36; comments give a(7..9) ≥ 44, 52, 60), live Z. DeStefano A350547 page (a(10) ≥ 66, a(11) ≥ 74, a(14) ≥ 98, a(16) ≥ 116), live Zenodo API search for A350547 (all other records cover disjoint n), web search for A350547 lower bounds, and PRIOR_ART_PROOF.json sources (OEIS A350547, A008893, A240114; Z. DeStefano; Zenodo 25098600, 25239245, 25239266, 25239278; arXiv)."
+      },
+      "doi": "10.5281/zenodo.25241052",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 116,
+        "after": 120,
+        "by": "Z. DeStefano (A350547)",
+        "note": "prior best published lower bound for a(16)",
         "src": "https://mathmasterzach.pages.dev/Math/A350547.html"
       }
     }
