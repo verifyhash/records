@@ -1670,6 +1670,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25212119",
       "page": null
+    },
+    {
+      "id": "crossing-free-matchings-23-points",
+      "title": "Point sets of 23 points with many crossing-free matchings: a(23) ≥ 430896504 (OEIS A063550)",
+      "kind": "geometry",
+      "intro": "OEIS A063550: a(n) is the largest number of crossing-free matchings on a set of n points in the plane in general position, a matching being floor(n/2) pairwise non-intersecting segments with endpoints in the set and no common endpoint. An explicit set of 23 integer points in general position (no three collinear) has exactly 430,896,504 crossing-free matchings with 11 segments (out of 23 · 21!! = 316,234,143,225 matchings with 11 segments), so a(23) ≥ 430896504; 23 points in convex position give 23 · C_11 = 1,352,078, and the García–Noy–Tejel double chain with chain sizes 11 and 12 gives 257,038,860 (computed by the release's exact counter, not a published value). The live OEIS entry lists only a(1..10) = 1, 1, 3, 3, 14, 12, 79, 56, 497, 311; the Algorithmica 2024 order-type tables (Aichholzer et al.) stop at n = 10 and the Asinowski–Rote constructions (Comput. Geom. 68 (2018)) are asymptotic only, so no explicit published value or lower bound for n = 23 was found. The release is in releases/270-crossing-free-matchings-23-points-430896504 of the combinatorial-designs repository. Lower bound only; not claimed optimal. Matchings = number of crossing-free matchings with floor(n/2) segments (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25212303",
+      "page": null
     }
   ],
   "records": [
@@ -64598,6 +64607,63 @@
         "after": 28751563,
         "by": "OEIS A063550 (no value for n = 22)",
         "note": "first explicit lower bound for a(22)",
+        "src": "https://oeis.org/A063550"
+      }
+    },
+    {
+      "id": "cfm-a063550-n23-430896504",
+      "kind": "geometry",
+      "family": "crossing-free-matchings-23-points",
+      "release": "combinatorial-designs",
+      "commit": "38d2ca0f18450876c104153d8f4e988094cc2e50",
+      "target": "Largest number of crossing-free matchings with floor(n/2) segments on n = 23 points in the plane, OEIS A063550 (lower bound)",
+      "ours": "23 integer points in general position with 430,896,504 crossing-free 11-segment matchings: a(23) ≥ 430896504",
+      "points": [
+        "a(23) ≥ 430896504: 23 points, no three collinear, exactly 430,896,504 of the 316,234,143,225 matchings with 11 segments are crossing-free · file releases/270-crossing-free-matchings-23-points-430896504/sets/points_n23.txt",
+        "verifier releases/270-crossing-free-matchings-23-points-430896504/verify_crossing_free_matchings.py · prior-art record releases/270-crossing-free-matchings-23-points-430896504/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A063550 (live entry): data a(1..10) = 1, 1, 3, 3, 14, 12, 79, 56, 497, 311; no value or bound for n ≥ 11. Context only",
+          "source": "https://oeis.org/A063550",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "O. Aichholzer et al., Algorithmica (2024), doi:10.1007/s00453-023-01147-7: exhaustive counts over the order-type database for n ≤ 10 only (no value for n = 23). Context only",
+          "source": "https://link.springer.com/article/10.1007/s00453-023-01147-7",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "A. García, M. Noy, J. Tejel, Comput. Geom. 16(4) (2000), double chain Θ*(3^n): asymptotic; the release's own exact count for the (11,12) double chain on 23 points is 257,038,860, which is not a published value. Context only",
+          "source": "https://doi.org/10.1016/S0925-7721(00)00010-9",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "A. Asinowski, G. Rote, 'Point sets with many non-crossing matchings', Comput. Geom. 68 (2018), arXiv:1502.04925: asymptotic constructions (double zigzag chain about 3.0532^n, double r-chains up to about 3.0930^n); no explicit count for n = 23. Context only",
+          "source": "https://arxiv.org/abs/1502.04925",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "subdir": "releases/270-crossing-free-matchings-23-points-430896504",
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "no explicit published value or lower bound for a(23) was found (OEIS A063550 stops at n = 10; the order-type tables stop at n = 10; published bounds are asymptotic), so this is first published, not a claimed improvement over a published value. Lower bound only; not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "independent checker (written from the definition in C, sharing no code with the release; plain backtracking without memoisation, exact 128-bit integer orientation tests; sanity-checked on convex 9- and 10-point sets: 126 and 42) run on releases/270-crossing-free-matchings-23-points-430896504/sets/points_n23.txt at commit 38d2ca0 (= tag v1.23.0 of combinatorial-designs): SHA-256 of all 7 files listed in releases/270-crossing-free-matchings-23-points-430896504/SHA256SUMS matched (README.md, PRIOR_ART_PROOF.json and the point file included); 23 distinct integer points, no three collinear (exact integer orientation test over all 1,771 triples); for each of the 23 choices of unmatched point, every perfect matching of the other 22 points enumerated with exact proper-crossing tests: 430,896,504 crossing-free 11-segment matchings in total, equal to the claim. The bundled verifier verify_crossing_free_matchings.py was also run and passed ([VERIFY PASS]: n = 23, 316,234,143,225 matchings with 11 segments, 430,896,504 crossing-free; collinear-point mutation rejected; perturbed-coordinate mutation recounted 420,128,986). Zenodo DOI 10.5281/zenodo.25212303 checked through the Zenodo API (VerifyHash, version 1.23.0, 2026-12-14, same title, supplement to the combinatorial-designs v1.23.0 GitHub release); the v1.23.0 tag resolves to commit 38d2ca0. Live OEIS A063550 data fetched on 2026-12-15: a(1..10) = 1, 1, 3, 3, 14, 12, 79, 56, 497, 311 only. Prior-art sources listed in PRIOR_ART_PROOF.json (OEIS A063550, arXiv:1502.04925 and the Asinowski–Rote paper, arXiv:1012.5664, arXiv:1902.09841, Algorithmica 2024 order-type tables (doi 10.1007/s00453-023-01147-7), Aichholzer et al. SODA 2006 'On the number of plane graphs') were checked, with no explicit published value or lower bound for n = 23 found. The release's double-chain (11,12) figure of 257,038,860 is a count produced by the release's own counter, not a published value, so it is not used as the baseline"
+      },
+      "doi": "10.5281/zenodo.25212303",
+      "headline": {
+        "metric": "crossing-free matchings",
+        "higher": true,
+        "before": null,
+        "after": 430896504,
+        "by": "OEIS A063550 (no value for n = 23)",
+        "note": "first explicit lower bound for a(23)",
         "src": "https://oeis.org/A063550"
       }
     }
