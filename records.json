@@ -2003,6 +2003,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25234981",
       "page": null
+    },
+    {
+      "id": "torus-grid-longest-induced-path-a357359-multiples-of-three-upper",
+      "title": "An upper bound for induced paths in the n × n torus grid, n divisible by 3 (OEIS A357359)",
+      "kind": "geometry",
+      "intro": "OEIS A357359: a(n) is the maximum number of vertices in an induced (chordless) path in the n × n torus grid graph C_n × C_n. A clean-row and staircase charging proof establishes the general upper bound a(n) ≤ ⌊(6n² − n − 3)/9⌋ for every n ≥ 4. For n divisible by 3 this gives a(n) ≤ 2n²/3 − ⌈(n + 3)/9⌉, strictly improving on the published OEIS A357359 / Pike–Zou decycling upper bound ⌊(2n² − 1)/3⌋ = 2n²/3 − 1 for every n ≥ 9 divisible by 3 by about n/9 vertices (e.g. a(24) ≤ 381 vs 383, a(27) ≤ 482 vs 485, a(30) ≤ 596 vs 599, a(33) ≤ 722 vs 725, a(36) ≤ 859 vs 863, a(39) ≤ 1,009 vs 1,013, a(42) ≤ 1,171 vs 1,175, a(45) ≤ 1,344 vs 1,349, and a(48) ≤ 1,530 vs 1,535). Published exact terms in OEIS A357359 end at a(9) = 50. Only the upper bounds are new here (the accompanying path files of length (2n − 3)(n + 1)/3 come from the earlier VerifyHash multiples-of-3 lower-bound release, and no exact value is claimed; earlier VerifyHash releases have exact values for n = 12, 15, 18, 21 and stronger bounds for n not divisible by 3). The release is in releases/322-torus-grid-longest-induced-path-a357359-multiples-of-three-upper of the combinatorial-designs repository. Vertices = upper bound on the number of vertices in an induced path (lower is tighter).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25235059",
+      "page": null
     }
   ],
   "records": [
@@ -70427,6 +70436,53 @@
         "by": "OEIS A181018 (Heino / Himberg, 2015)",
         "note": "⌈n²/2⌉ general lower bound (481 at n = 31, 512 at n = 32); improved to a(n) ≥ n²/2 + 2 for all even n ≥ 18 and a(n) ≥ (n² + 3)/2 for all odd n ≥ 17",
         "src": "https://oeis.org/A181018"
+      }
+    },
+    {
+      "id": "torus-grid-longest-induced-path-a357359-multiples-of-three-upper",
+      "kind": "geometry",
+      "family": "torus-grid-longest-induced-path-a357359-multiples-of-three-upper",
+      "release": "combinatorial-designs",
+      "commit": "5423665687e7b11e91b7179bfe1ad334051df0aa",
+      "subdir": "releases/322-torus-grid-longest-induced-path-a357359-multiples-of-three-upper",
+      "target": "Longest induced path a(n) in the n × n torus grid C_n × C_n for every n ≥ 9 divisible by 3 (upper bound)",
+      "ours": "a(n) ≤ ⌊(6n² − n − 3)/9⌋ = 2n²/3 − ⌈(n + 3)/9⌉ for every n ≥ 4 with 3 | n (strictly below 2n²/3 − 1 for all n ≥ 9 divisible by 3; e.g. a(24) ≤ 381, a(27) ≤ 482, ..., a(48) ≤ 1,530)",
+      "points": [
+        "Clean-row and staircase charging proof establishing S ≥ n/3 empty-empty edges and hence a(n) ≤ ⌊(6n² − n − 3)/9⌋ for every n ≥ 4 (for 3 | n, a(n) ≤ 2n²/3 − ⌈(n + 3)/9⌉)",
+        "Strictly tightens the OEIS A357359 / Pike–Zou decycling upper bound ⌊(2n² − 1)/3⌋ = 2n²/3 − 1 for every n ≥ 9 divisible by 3 by about n/9 vertices (383→381 at n=24, 485→482 at n=27, 599→596 at n=30, 725→722 at n=33, 863→859 at n=36, 1013→1009 at n=39, 1175→1171 at n=42, 1349→1344 at n=45, 1535→1530 at n=48)",
+        "Charging argument cross-checked on all clean lines of the bundled path files sets/n24.txt .. n48.txt, all induced paths for n = 4 (304 paths) and n = 5 (4,324 paths), and 3,000 further induced-path-union sets for n = 6..24 · files releases/322-torus-grid-longest-induced-path-a357359-multiples-of-three-upper/sets/n24.txt .. n48.txt",
+        "verifier releases/322-torus-grid-longest-induced-path-a357359-multiples-of-three-upper/verify_torus_multiples_of_three_upper.py · prior-art record releases/322-torus-grid-longest-induced-path-a357359-multiples-of-three-upper/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A357359 (Pontus von Brömssen, rev. 9): exact terms listed for n = 3 to 9 only (5, 8, 14, 21, 28, 39, 50) and general upper bound a(n) ≤ ⌊(2n² − 1)/3⌋ = 2n²/3 − 1 for 3 | n (383 at n = 24, 485 at n = 27, ..., 1,535 at n = 48)",
+          "source": "https://oeis.org/A357359",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "David A. Pike and Yubo Zou (2005), Decycling Cartesian products of two cycles, SIAM J. Discrete Math. 19(3), 651–663: decycling number ⌈(n² + 2)/3⌉ for n ≠ 4 yields the same induced-forest upper bound a(n) ≤ 2n²/3 − 1 when 3 | n",
+          "source": "https://doi.org/10.1137/S089548010444016X",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Clean-row and staircase charging proof establishing a(n) ≤ ⌊(6n² − n − 3)/9⌋ = 2n²/3 − ⌈(n + 3)/9⌉ for all n ≥ 4 with 3 | n, strictly improving on the OEIS A357359 / Pike–Zou upper bound 2n²/3 − 1 for every n ≥ 9 divisible by 3 (e.g. 383 → 381 at n = 24, 1,535 → 1,530 at n = 48)",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/322-torus-grid-longest-induced-path-a357359-multiples-of-three-upper at commit 5423665687e7b11e91b7179bfe1ad334051df0aa (= tag v1.57.0 of combinatorial-designs): SHA-256 of all 15 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from the definition of C_n × C_n, sharing no code with the release): verified the bound arithmetic ⌊(6n² − n − 3)/9⌋ = 2n²/3 − ⌈(n + 3)/9⌉ and strict improvement over ⌊(2n² − 1)/3⌋ for all n ≥ 9 divisible by 3 up to n = 3,000, verified all README table values for n = 24..48 (381..1,530 vs OEIS 383..1,535), independently verified all 9 bundled path files sets/n24.txt .. sets/n48.txt have exact length (2n − 3)(n + 1)/3 and are valid induced paths in C_n × C_n, and audited every step of the clean-row existence, run-length, Type 1 / Type 2 charging, and disjointness proof in README.md and found it sound. Bundled verify_torus_multiples_of_three_upper.py: passed in full (checked all 9 path files and mutation rejections, verified charging on all clean lines of the 9 path files, all 304 induced paths for n = 4, all 4,324 induced paths for n = 5, and 3,000 further induced-path-union sets for n = 6..24, checked arithmetic for n ≤ 3,000, and printed [VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25235059 checked via the Zenodo API (VerifyHash, version 1.57.0, 2026-12-15, matching title). Prior art checked on 2026-12-15: live OEIS A357359 (rev. 9: data a(3..9) = 5, 8, 14, 21, 28, 39, 50 and upper bound a(n) ≤ (2n² − 1)/3), Pike & Zou (2005, SIAM J. Discrete Math. 19(3), 651–663, decycling number ⌈(n² + 2)/3⌉), web search for A357359 and torus-grid induced-path upper bounds, and PRIOR_ART_PROOF.json sources (OEIS A357359, A357358, A331968, A357357, A357234; arXiv:2301.01152, arXiv:2610.20034)."
+      },
+      "doi": "10.5281/zenodo.25235059",
+      "headline": {
+        "metric": "vertices (upper bound at n = 24)",
+        "higher": false,
+        "before": 383,
+        "after": 381,
+        "by": "OEIS A357359",
+        "note": "⌊(2n² − 1)/3⌋ = 383 (also Pike–Zou decycling bound); tightened to ⌊(6n² − n − 3)/9⌋ = 2n²/3 − ⌈(n + 3)/9⌉ for all n ≥ 9 divisible by 3",
+        "src": "https://oeis.org/A357359"
       }
     }
   ],
