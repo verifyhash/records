@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-15
 
-**71 verified release(s) published.**
+**72 verified release(s) published.**
 
+- **[`351` — Maximal independent sets in the m x n rectangular grid graph: exact counts for m = 17 and m = 18](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.80.0)** · `2026-12-15T20:43:10Z` — DOI [`10.5281/zenodo.25254229`](https://doi.org/10.5281/zenodo.25254229) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/351-maximal-independent-sets-grid-graph-rows-17-18/SHA256SUMS.ots)
+  - Prior best beaten: OEIS A197054 b-file by Andrew Howroyd (https://oeis.org/A197054/b197054.txt, 780 terms = first 39 antidiagonals covering m + n <= 40, stopping at T(17, 23) and T(18, 22)); OEIS A197048 b-file (https:/… ([oeis.org](https://oeis.org/A293177), [oeis.org](https://oeis.org/A197054), [oeis.org](https://oeis.org/A197054/b197054.txt))
 - **[`350` — Maximal independent sets in the m x n rectangular grid graph: exact counts for m = 8..16](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.79.0)** · `2026-12-15T20:06:33Z` — DOI [`10.5281/zenodo.25253304`](https://doi.org/10.5281/zenodo.25253304) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/350-maximal-independent-sets-grid-graph-m8-16/SHA256SUMS.ots)
   - Prior best beaten: OEIS A197054 b-file (Andrew Howroyd, 780 terms = first 39 antidiagonals, m+n<=40, https://oeis.org/A197054/b197054.txt); OEIS A293177 (52 terms, m<=10, n<=8, https://oeis.org/A293177); OEIS A197048 b-… ([oeis.org](https://oeis.org/A293177), [oeis.org](https://oeis.org/A197054), [oeis.org](https://oeis.org/A197054/b197054.txt))
 - **[`349` — Maximal independent vertex sets in the n x n torus grid graph: exact values for n = 12 to 18 (OEIS A321250)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.78.0)** · `2026-12-15T17:34:26Z` — DOI [`10.5281/zenodo.25249005`](https://doi.org/10.5281/zenodo.25249005) — BTC [`#980304`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/349-maximal-independent-sets-torus-grid-n12-n18/SHA256SUMS.ots), [`#980307`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/349-maximal-independent-sets-torus-grid-n12-n18/SHA256SUMS.ots)
