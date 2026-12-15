@@ -38350,6 +38350,58 @@
       }
     },
     {
+      "id": "hierocrypt3-s8-low-and",
+      "kind": "circuit",
+      "family": "sbox",
+      "release": null,
+      "commit": null,
+      "target": "CRYPTREC Hierocrypt-3 S8 S-box (x^247 in GF(2^8) mod x^8 + x^6 + x^5 + x + 1 (0x163), then xor 0x07), fewest AND over {AND, XOR, XNOR}",
+      "ours": null,
+      "points": [],
+      "compared_with": [
+        {
+          "text": "Milad Nasr, contributed to the NIST Circuit Complexity Project (usnistgov/Circuits, 2026-09-24), and NIST's derived variants: AES S-box circuits with 28 AND at AND-depth 4 (aes-sbox-a28-ad4-g132-gd23 as contributed; derived aes-sbox-a28-ad4-g134-gd20: 134 g · GD 20, also g141-gd16 and g153-gd15), 28 AND at AND-depth 5 (aes-sbox-a28-ad5-g128-gd20: 128 g · GD 20) and 35 AND at AND-depth 3 (aes-sbox-a35-ad3-g147-gd20: 147 g · GD 20, down to g157-gd15). Hierocrypt-3 S8 is x^247 = (x^-1)^8 over GF(2^8)/0x163 followed by xor 0x07, and x -> x^8 is GF(2)-linear, so S8 is affine-equivalent to GF(2^8) inversion and the AES S-box core carries over at the same AND count and AND-depth with XOR-only changes: 28 AND · AD 4, 28 AND · AD 5 and 35 AND · AD 3 as pure {AND, XOR, XNOR}",
+          "source": "https://github.com/usnistgov/Circuits/blob/12030e3187853d670158608d986568416b425307/data/slp/aes/aes-sbox/README.md",
+          "recounted": true,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "The NIST Circuit Complexity list states \"[Inv]SBox (over AND, XOR, XNOR): A<=27, G<=99/GD<=15, G<=115/GD<=10\" as the project's open target, not as a posted circuit: no 27-AND AES S-box or inverse S-box exists in the repository, where the lowest AND count posted is 28 for both. A reading of that goal line as an existing A<=27 entry was checked against the live page and the repository and does not hold",
+          "source": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+          "recounted": true,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Bilgin, De Meyer, Duval, Levi and Standaert, \"Low AND Depth and Efficient Inverses: a Guide on S-boxes for Low-latency Masking\", IACR Transactions on Symmetric Cryptology 2020(1):144-184 (doi:10.46586/tosc.v2020.i1.144-184), is the standard reference on AND-depth and AND-count for low-latency masked S-boxes and their inverses. Bibliographic record only: the full text was not reachable from here, so no count from it is quoted or compared. Context only",
+          "source": "https://doi.org/10.46586/tosc.v2020.i1.144-184",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "No published gate-level AND/XOR/XNOR netlist with AND count and AND-depth was found for the other S-boxes audited alongside this one: LS-Designs Fantomas S5/S8, Robin/iSCREAM and SCREAMv3 (the FSE 2014, FELICS and CAESAR submissions give bitsliced formulae, 11-12 AND at AND-depth 4 or 6, for the 8-bit S-boxes, not a counted netlist for every point), FOX/IDEA-NXT, ICEBERG and SC2000 S4. Those targets are not part of this row. Context only",
+          "source": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "others-only",
+      "holder": "Milad Nasr (via the NIST Circuit Complexity Project)",
+      "note": "VerifyHash has published no circuit for this target. An unreleased VerifyHash bundle of 60 S-box straight-line programs for LS-Designs (Fantomas, Robin/iSCREAM, SCREAMv3), FOX/IDEA-NXT, ICEBERG, Hierocrypt-3 and SC2000 was audited before release; its Hierocrypt-3 rows (28 AND at AND-depth 5, 35 AND at AND-depth 3) tie Nasr's AND counts and are beaten on AND-depth at 28 AND, so nothing here is counted as ours. The claim that the NIST list holds a 27-AND S-box, one AND below those rows, was checked and is wrong: A<=27 is that project's stated goal and the lowest AND count posted there is 28.",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "independent evaluator on the .circ.txt gate lists at usnistgov/Circuits commit 12030e3 (aes-sbox a28-ad4-g134-gd20, a28-ad5-g128-gd20 and a35-ad3-g147-gd20), one circuit at a time, all 256 inputs each (U0/S0 = most significant bit), against a FIPS 197 S-box reference built from scratch as the affine map of x^-1 in GF(2^8)/0x11b: 256/256 correct for each, and A/AD/G/GD recomputed as 28/4/134/20 (65 XOR, 41 XNOR), 28/5/128/20 (73 XOR, 27 XNOR) and 35/3/147/20 (76 XOR, 36 XNOR), matching the file names and the NIST tables, with no NOT gates. Hierocrypt-3 S8 rebuilt from the cipher definition as x^247 in GF(2^8)/0x163 then xor 0x07: a bijection, first entries 07 06 1c 2c 21 ad 37 50 matching the published table, and x^247 = (x^-1)^8 verified on all 256 inputs with x -> x^8 GF(2)-linear, so the AES S-box core transfers to S8 at the same AND count and AND-depth through linear maps only. Prior art checked on the live NIST Circuit Complexity list and the usnistgov/Circuits repository on 2026-12-15 (lowest posted AND count 28 for both S-box and inverse S-box; A<=27 appears only as the project's goal), plus the Crossref record for ToSC 2020(1):144-184"
+      },
+      "better": {
+        "name": "Milad Nasr",
+        "summary": "28 AND at AND-depth 4, 28 AND at AND-depth 5 and 35 AND at AND-depth 3 for the AES S-box over {AND, XOR, XNOR} with no NOT gates (e.g. 28 AND · AD 4 · 134 g · GD 20; 28 AND · AD 5 · 128 g · GD 20; 35 AND · AD 3 · 147 g · GD 20); Hierocrypt-3 S8 is affine-equivalent to GF(2^8) inversion, so these carry over to S8 at the same AND count and AND-depth with XOR-only changes, and 28 is the lowest AND count published for this core",
+        "where": "NIST Circuit Complexity Project, usnistgov/Circuits, data/slp/aes/aes-sbox (contributed 2026-09-24; NIST-derived variants in the same directory)",
+        "url": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+        "file": "https://github.com/usnistgov/Circuits/blob/12030e3187853d670158608d986568416b425307/data/slp/aes/aes-sbox/aes-sbox-a28-ad4-g134-gd20-xx106-41.circ.txt",
+        "verified": "2026-12-15",
+        "how": "the three gate lists evaluated on all 256 inputs against an independently built FIPS 197 S-box reference, 256/256 correct, with 28/4/134/20, 28/5/128/20 and 35/3/147/20 for AND count, AND-depth, gate count and gate depth recomputed and equal to the file names and the NIST tables; the transfer to Hierocrypt-3 S8 checked by verifying x^247 = (x^-1)^8 over GF(2^8)/0x163 on all 256 inputs and the GF(2)-linearity of x -> x^8"
+      }
+    },
+    {
       "id": "skinny8-ad3",
       "kind": "circuit",
       "family": "sbox",
