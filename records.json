@@ -1909,7 +1909,7 @@
       "id": "kings-half-dependence-a103139-n24-n36-lower-bounds",
       "title": "Half-dependent kings on n × n boards (n = 24, 26–36): twelve improved lower bounds for OEIS A103139",
       "kind": "geometry",
-      "intro": "OEIS A103139 (Woolbright sequence): a(n) is the maximum number of kings on an n × n chessboard such that every king attacks at most as many kings as empty squares (equivalently, at most 1, 2 or 4 occupied neighbours for a corner, edge or interior king). Twelve explicit maximal boards establish a(24) ≥ 346, a(26) ≥ 407, a(27) ≥ 440, a(28) ≥ 472, a(29) ≥ 507, a(30) ≥ 542, a(31) ≥ 579, a(32) ≥ 617, a(33) ≥ 658, a(34) ≥ 696, a(35) ≥ 740 and a(36) ≥ 781, strictly improving the best published lower bounds (345, 405, 438, 471, 504, 540, 576, 614, 654, 694, 735 and 777 from OEIS A103139 rev. #30 and Ionascu, Pritikin & Wright, arXiv:math/0608140, Figure 1c for n = 34; exact values end at a(11) = 73). All twelve boards are maximal (no further king can be added without violating half-dependence); no upper bounds are proved in this release. The release is in releases/300-kings-half-dependence-a103139-n24-n36-lower-bounds of the combinatorial-designs repository. Count = number of half-dependent kings on the n × n board (higher is better); lower bounds only, not claimed optimal.",
+      "intro": "OEIS A103139 (Woolbright sequence): a(n) is the maximum number of kings on an n × n chessboard such that every king attacks at most as many kings as empty squares (equivalently, at most 1, 2 or 4 occupied neighbours for a corner, edge or interior king). Twelve explicit maximal boards establish a(24) ≥ 346, a(26) ≥ 407, a(27) ≥ 440, a(28) ≥ 472, a(29) ≥ 508, a(30) ≥ 542, a(31) ≥ 579, a(32) ≥ 617, a(33) ≥ 658, a(34) ≥ 696, a(35) ≥ 740 and a(36) ≥ 781, strictly improving the best published lower bounds (345, 405, 438, 471, 504, 540, 576, 614, 654, 694, 735 and 777 from OEIS A103139 rev. #30 and Ionascu, Pritikin & Wright, arXiv:math/0608140, Figure 1c for n = 34; exact values end at a(11) = 73). For n = 29, the 508-king board supersedes our earlier 507-king board (releases/300, v1.43.0, doi:10.5281/zenodo.25234519). All twelve boards are maximal (no further king can be added without violating half-dependence); no upper bounds are proved in these releases. The releases are in releases/300-kings-half-dependence-a103139-n24-n36-lower-bounds (n = 24, 26–28, 30–36) and releases/306-kings-half-dependence-a103139-n29-k508 (n = 29, v1.48.0, doi:10.5281/zenodo.25234697) of the combinatorial-designs repository. Count = number of half-dependent kings on the n × n board (higher is better); lower bounds only, not claimed optimal.",
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25234519",
       "page": null
@@ -69222,21 +69222,21 @@
       }
     },
     {
-      "id": "kings-half-dependence-a103139-n29-507",
+      "id": "kings-half-dependence-a103139-n29-508",
       "kind": "geometry",
       "family": "kings-half-dependence-a103139-n24-n36-lower-bounds",
       "release": "combinatorial-designs",
-      "subdir": "releases/300-kings-half-dependence-a103139-n24-n36-lower-bounds",
-      "commit": "8c81a6323497cebf47c2f3f2ca6778ab524cbbd4",
+      "subdir": "releases/306-kings-half-dependence-a103139-n29-k508",
+      "commit": "aaf2b5ce2647e6209b522f9e188ca6799a1272d9",
       "target": "Maximum number of half-dependent kings a(29) on the 29 × 29 board (lower bound)",
-      "ours": "a(29) ≥ 507: explicit maximal 507-king half-dependent board on the 29 × 29 grid",
+      "ours": "a(29) ≥ 508: explicit maximal 508-king half-dependent board on the 29 × 29 grid (left-right and top-bottom reflection symmetric)",
       "points": [
-        "a(29) ≥ 507: explicit 29 × 29 board with 507 kings, every king attacking at most as many kings as empty squares (at most 1, 2 or 4 occupied neighbours for corner, edge or interior kings), maximal (no single empty square can be added) · file releases/300-kings-half-dependence-a103139-n24-n36-lower-bounds/sets/n29_k507.txt",
-        "verifier releases/300-kings-half-dependence-a103139-n24-n36-lower-bounds/verify_kings_half_dependence.py · prior-art record releases/300-kings-half-dependence-a103139-n24-n36-lower-bounds/PRIOR_ART_PROOF.json"
+        "a(29) ≥ 508: explicit 29 × 29 board with 508 kings, every king attacking at most as many kings as empty squares (at most 1, 2 or 4 occupied neighbours for corner, edge or interior kings), maximal (no single empty square can be added), left-right and top-bottom reflection symmetric · file releases/306-kings-half-dependence-a103139-n29-k508/sets/n29_k508.txt",
+        "verifier releases/306-kings-half-dependence-a103139-n29-k508/verify_kings_half_dependence.py · prior-art record releases/306-kings-half-dependence-a103139-n29-k508/PRIOR_ART_PROOF.json"
       ],
       "compared_with": [
         {
-          "text": "OEIS A103139 (Woolbright sequence, rev. #30): comment lists lower bound a(29) ≥ 504 (exact values end at a(11) = 73), consistent with Ionascu, Pritikin & Wright (arXiv:math/0608140 / Amer. Math. Monthly 115, 2008), Howard, Ionascu & Woolbright (JIS 12, 2009), and Bullington, Eroh & Winters (JIS 17, 2014)",
+          "text": "OEIS A103139 (Woolbright sequence, rev. #30): comment lists lower bound a(29) ≥ 504 (exact values end at a(11) = 73), matching ⌈(3n² − 7)/5⌉ = 504 of Ionascu, Pritikin & Wright (arXiv:math/0608140 / Amer. Math. Monthly 115, 2008), and consistent with Howard, Ionascu & Woolbright (JIS 12, 2009) and Bullington, Eroh & Winters (JIS 17, 2014)",
           "source": "https://oeis.org/A103139",
           "recounted": false,
           "checked": "2026-12-15"
@@ -69244,17 +69244,17 @@
       ],
       "standing": "ahead",
       "holder": "VerifyHash",
-      "note": "Improves the OEIS A103139 lower bound on a(29) from 504 to 507 (+3 kings); lower bound only, no upper bound is proved in this release",
+      "note": "Improves the OEIS A103139 lower bound on a(29) from 504 to 508 (+4 kings), superseding our earlier 507-king board (combinatorial-designs v1.43.0, doi:10.5281/zenodo.25234519); lower bound only, no upper bound is proved in this release",
       "verified": {
         "date": "2026-12-15",
-        "how": "releases/300-kings-half-dependence-a103139-n24-n36-lower-bounds at commit 8c81a63 (= tag v1.43.0): SHA-256 of all 18 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from the definition, sharing no code with the release): sets/n29_k507.txt is a 29 × 29 grid with 507 kings, every king has at most as many occupied Moore neighbours as empty neighbours, and no single empty square can be turned into a king without violating half-dependence. Bundled verify_kings_half_dependence.py: passed in full (n=29: 507 kings, rule holds for every king; 672 damaged copies rejected; [VERIFY PASS]). DOI 10.5281/zenodo.25234519 matches README.md and CITATION.cff at commit 8c81a63. Prior-art sources checked on 2026-12-15: live OEIS A103139 text record (rev. #30: exact values end at a(11) = 73; comment lists lower bounds following 59 as 73, 86, 102, 117, 136, 153, 173, 195, 216, 239, 266, 289, 318, 345, 375, 405, 438, 471, 504, 540, 576, 614, 654, 693, 735, 777 giving 504 for n = 29), PRIOR_ART_PROOF.json sources (OEIS A103139 and history, Ionascu, Pritikin & Wright arXiv:math/0608140 / Amer. Math. Monthly 115, Howard, Ionascu & Woolbright JIS 12, Bullington, Eroh & Winters arXiv:1201.4624 / JIS 17, OEIS A101201), and independent web search (no published non-toroidal lower bound >= 507 for n = 29 found)."
+        "how": "releases/306-kings-half-dependence-a103139-n29-k508 at commit aaf2b5c (= tag v1.48.0 of combinatorial-designs): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from the definition, sharing no code with the release): sets/n29_k508.txt is a 29 × 29 grid with 508 kings, every king has at most as many occupied Moore neighbours as empty neighbours, no single empty square can be turned into a king without violating half-dependence (maximal), and both left-right and top-bottom reflection symmetries hold. Bundled verify_kings_half_dependence.py: passed in full (n=29: 508 kings, rule holds for every king; 670 damaged copies rejected; [VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25234697 matches README.md and CITATION.cff and was verified via the Zenodo API (version 1.48.0, published 2026-12-15, linked to combinatorial-designs v1.48.0). Prior-art sources checked on 2026-12-15: live OEIS A103139 text record (rev. #30: exact values end at a(11) = 73; comment lists lower bounds following 59 as 73, 86, 102, 117, 136, 153, 173, 195, 216, 239, 266, 289, 318, 345, 375, 405, 438, 471, 504, 540, 576, 614, 654, 693, 735, 777 giving 504 for n = 29), PRIOR_ART_PROOF.json sources (OEIS A103139, Ionascu, Pritikin & Wright arXiv:math/0608140 / Amer. Math. Monthly 115 (2008) 820–836 giving ⌈(3n² − 7)/5⌉ = 504, Howard, Ionascu & Woolbright JIS 12, Bullington, Eroh & Winters arXiv:1201.4624 / JIS 17, OpenAlex citations and Zenodo query), and independent web search (no published non-toroidal lower bound >= 508 for n = 29 found; replaces VerifyHash’s earlier 507-king board)."
       },
-      "doi": "10.5281/zenodo.25234519",
+      "doi": "10.5281/zenodo.25234697",
       "headline": {
         "metric": "kings",
         "higher": true,
         "before": 504,
-        "after": 507,
+        "after": 508,
         "by": "OEIS A103139",
         "note": "lower bound for n = 29; exact values end at a(11) = 73",
         "src": "https://oeis.org/A103139"
