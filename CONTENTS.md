@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**196 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-15 06:35 UTC`).
+**196 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-15 06:43 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
