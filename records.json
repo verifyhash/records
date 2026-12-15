@@ -1724,6 +1724,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25218996",
       "page": null
+    },
+    {
+      "id": "isosceles-free-grid-10x14",
+      "title": "Isosceles-free point set in the 10 × 14 grid: 22 points (T(10,14) ≥ 22, OEIS A271914)",
+      "kind": "geometry",
+      "intro": "OEIS A271914: T(n, k) is the largest number of points of the n × k grid with no three forming an isosceles triangle of nonzero area (collinear triples are allowed). An explicit set of 22 points of the 10 × 14 grid gives T(10,14) = T(14,10) ≥ 22. The OEIS table lists exact values for n + k ≤ 23 only, so this cell (n + k = 24) has no published value that we found; the comparison is with 20, the bound implied by the listed T(10,13) = T(9,14) = 20, since T cannot decrease when the grid grows. Lower bound only: the conjectured upper bound n + k − 1 is 23, and 22 is not claimed optimal. The release is in releases/277-isosceles-free-grid-10x14-22-points of the combinatorial-designs repository. Points = size of the set (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25219670",
+      "page": null
     }
   ],
   "records": [
@@ -66746,6 +66755,51 @@
         "by": "S. Bereg et al., arXiv:2301.11423",
         "note": "best published lower bound",
         "src": "https://arxiv.org/abs/2301.11423"
+      }
+    },
+    {
+      "id": "isosceles-free-grid-10x14-22",
+      "kind": "geometry",
+      "family": "isosceles-free-grid-10x14",
+      "release": "combinatorial-designs",
+      "subdir": "releases/277-isosceles-free-grid-10x14-22-points",
+      "commit": "d7a6603031229a1316c21f6c552e8ea623bfe240",
+      "target": "Maximum number of points T(10,14) in the 10 × 14 grid with no isosceles triangle (lower bound)",
+      "ours": "22 points of the 10 × 14 grid with no isosceles triangle",
+      "points": [
+        "T(10,14) ≥ 22: 22 grid points, none of the C(22, 3) = 1,540 triples forms an isosceles triangle of nonzero area · file releases/277-isosceles-free-grid-10x14-22-points/sets/grid_10x14_22.txt",
+        "verifier releases/277-isosceles-free-grid-10x14-22-points/verify_isosceles_free.py · prior-art record releases/277-isosceles-free-grid-10x14-22-points/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A271914, b-file by C. W. Wu and A. C. Özgen (253 terms, n + k ≤ 23): T(10,14) not listed; T(10,13) = T(9,14) = 20 imply T(10,14) ≥ 20",
+          "source": "https://oeis.org/A271914/b271914.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "C. W. Wu, Counting the number of isosceles triangles in rectangular regular grids, arXiv:1605.00180, Lemma 4: T(m, k) ≤ T(n, k) for m ≤ n (the monotonicity used above) and T(n, k) ≥ max(n, k), which gives only 14",
+          "source": "https://arxiv.org/abs/1605.00180",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "2 above the bound 20 implied by the published table; no explicit published value or bound for this cell was found. Conjectured upper bound 23; not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/277-isosceles-free-grid-10x14-22-points at commit d7a6603 (= tag v1.29.0): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from the definition, sharing no code with the release): 10 rows of 14 cells, 22 chosen points, all 1,540 triples enumerated with exact integer squared distances, no non-collinear triple with two equal sides (30 equally spaced collinear triples, which the definition allows). Bundled verify_isosceles_free.py: passed, mutation tests rejected, no single point can be added. Zenodo DOI 10.5281/zenodo.25219670 checked through the Zenodo API (VerifyHash, version 1.29.0, same title). Prior art checked on 2026-12-15: live OEIS A271914 entry and b-file (parsed in full: 253 terms, T(10,13) = T(9,14) = 20, no n + k = 24 term), Özgen's witness file a271914_2.txt, arXiv:1605.00180 Section 6, text searches of arXiv:2611.35008, 2610.04194, 2606.26399, 2511.02864, 2503.11061 and 2601.14465 (no 10 × 14 value), the A271914 pull requests in lefttosolve2/open-math-agents (general conjectures and T(6,12) only), the juice-jpg three-row proof (T(n,3) only), and web, GitHub and Zenodo searches. PRIOR_ART_PROOF.json lists the release's own sources."
+      },
+      "doi": "10.5281/zenodo.25219670",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 20,
+        "after": 22,
+        "by": "OEIS A271914",
+        "note": "bound implied by the listed T(10,13) = T(9,14) = 20; this cell is not listed",
+        "src": "https://oeis.org/A271914"
       }
     }
   ],
