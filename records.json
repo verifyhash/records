@@ -1877,6 +1877,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25233017",
       "page": null
+    },
+    {
+      "id": "digital-nets-gf7-gf8-gf9",
+      "title": "Digital (t, m, s)-nets, linear ordered orthogonal arrays, and dual NRT-metric codes over GF(7), GF(8), and GF(9) (5 parameter cells improved)",
+      "kind": "code",
+      "intro": "A digital (t, m, s)-net over F_q is defined by s explicit m × m generating matrices C_1, ..., C_s over F_q of strength k = m − t (equivalently a linear ordered orthogonal array OOA(q^m, s, F_q, T = k, k) and the dual of a linear NRT-metric code [(s, k), sk − m, k + 1]_q). Our release gives five explicit full-rank strength-4 digital nets strictly improving both the MinT database (Schürer & Schmid, University of Salzburg) and Quantavane's November 2026 records across all five cells: (1, 5, 17) over GF(7) (vs Quantavane 15, MinT 13; UB 28), (1, 5, 19) over GF(8) (vs Quantavane 17, MinT 14; UB 34), (1, 5, 20) over GF(9) (vs Quantavane 18, MinT 16; UB 42), (2, 6, 34) over GF(7) (vs Quantavane 31, MinT 30 / constructive 21; UB 79), and (2, 6, 39) over GF(8) (vs Quantavane 38, MinT 36 / constructive 28; UB 101). Every weak composition d_1 + ... + d_s = 4 (198,990 linear-independence checks in total) was verified exhaustively. Because each net meets the published MinT lower bound t_LB (valid for both digital and arbitrary nets), s-reductions permanently establish exact optimal quality t_opt(m, s', q) = t_LB (LB == UB) for 10 newly settled parameter cells beyond all prior art (20 beyond MinT). The release is in releases/323-record-mint-digital-nets-gf7-gf8-gf9 of the combinatorial-designs repository. Dimension s = number of factors/coordinates (higher is better); s_max(t, m, q) remains open up to the MinT upper bound.",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25234431",
+      "page": null
     }
   ],
   "records": [
@@ -68507,6 +68516,226 @@
         "by": "A. Yeung table (2026-10-30)",
         "note": "best published lower bound",
         "src": "https://abrahamyeung.com/edit-codes"
+      }
+    },
+    {
+      "id": "digital-net-gf7-t1-m5-s17",
+      "kind": "digital-net",
+      "family": "digital-nets-gf7-gf8-gf9",
+      "release": "combinatorial-designs",
+      "subdir": "releases/323-record-mint-digital-nets-gf7-gf8-gf9",
+      "commit": "55ec596e4b652c37cb00d0587218afdd3650c97d",
+      "target": "Digital (1, 5, s)-net over GF(7) (maximum dimension s)",
+      "ours": "explicit full-rank digital (1, 5, 17)-net over GF(7) (strength k = 4, 7^5 = 16,807 points), equivalent to OOA(7^5, 17, F_7, T=4, k=4) and dual NRT code [(17, 4), 63, 5]_7",
+      "points": [
+        "(1, 5, 17)-net over GF(7) = Z/7Z: 17 invertible 5×5 generating matrices (full rank 5), stacked 5×68 parity-check matrix of rank 5; all 4,845 weak compositions of strength k = 4 verified linearly independent; closes exact t_opt(5, s', 7) = 1 for s' ∈ {16, 17} (2 cells beyond all prior art; {14..17} beyond MinT) · file releases/323-record-mint-digital-nets-gf7-gf8-gf9/arrays/net_gf7_t1_m5_s17.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Quantavane (15 Nov 2026): digital (1, 5, 15)-net over F_7 (s = 15)",
+          "source": "https://quantavane.com/achievements/nets-and-orthogonal-arrays/mint-digital-1-5-s-net-over-f-7/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "MinT database (Schürer & Schmid, University of Salzburg): digital (1, 5, 13)-net over F_7 (shift-net with 8x m-reduction) (s = 13); upper bound s ≤ 28",
+          "source": "http://mint.sbg.ac.at/query.php?b=7&t=1&m=5",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+2 dimensions above Quantavane (15) and +4 above MinT (13); MinT upper bound s ≤ 28. Exact t_opt(5, s', 7) = 1 permanently settled for s' ∈ {16, 17} (2 cells beyond all prior art; {14..17} beyond MinT) since no (0, 5, s)-net exists in base 7 for s ≥ 9 (index-unity OA / Bush bound s ≤ q + 1 = 8); s_max(1, 5, 7) remains open up to 28",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/323-record-mint-digital-nets-gf7-gf8-gf9 at commit 55ec596 (= tag v1.40.0): SHA-256 of all 12 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from scratch over GF(7) = Z/7Z with exhaustive field-axiom verification, sharing no code with the release): confirmed all 17 generating matrices are 5×5 over GF(7) of full rank 5, stacked 5×68 parity-check matrix has rank 5, and all 4,845 weak compositions d_1 + ... + d_17 = 4 have rank 4 over GF(7). Bundled verify_digital_nets.py: all 5 witnesses (198,990 weak compositions), Gaussian-elimination cross-checks, and mutation-rejection controls passed (ALL 5 WITNESSES VERIFIED PASS). Zenodo DOI 10.5281/zenodo.25234431 verified through the Zenodo API (version 1.40.0, matching title). Prior-art sources checked on 2026-12-15: live MinT query (http://mint.sbg.ac.at/query.php?b=7&t=1&m=5, confirming best s = 13, UB s ≤ 28, and lower-bound non-existence cell), live Quantavane record page (https://quantavane.com/achievements/nets-and-orthogonal-arrays/mint-digital-1-5-s-net-over-f-7/, HTTP 200, confirming s = 15), plus PRIOR_ART_PROOF.json literature (Bierbrauer–Edel–Schmid 2002, Bierbrauer–Edel 2005, Castoldi–Moura–Panario–Stevens arXiv:2208.00333, QMCSoftware/LDData) and independent web search (no competing public construction at or above s = 17)."
+      },
+      "doi": "10.5281/zenodo.25234431",
+      "headline": {
+        "metric": "dimensions",
+        "higher": true,
+        "before": 15,
+        "after": 17,
+        "by": "Quantavane (Nov 2026)",
+        "note": "MinT best 13; UB 28",
+        "src": "https://quantavane.com/achievements/nets-and-orthogonal-arrays/mint-digital-1-5-s-net-over-f-7/"
+      }
+    },
+    {
+      "id": "digital-net-gf8-t1-m5-s19",
+      "kind": "digital-net",
+      "family": "digital-nets-gf7-gf8-gf9",
+      "release": "combinatorial-designs",
+      "subdir": "releases/323-record-mint-digital-nets-gf7-gf8-gf9",
+      "commit": "55ec596e4b652c37cb00d0587218afdd3650c97d",
+      "target": "Digital (1, 5, s)-net over GF(8) (maximum dimension s)",
+      "ours": "explicit full-rank digital (1, 5, 19)-net over GF(8) (strength k = 4, 8^5 = 32,768 points), equivalent to OOA(8^5, 19, F_8, T=4, k=4) and dual NRT code [(19, 4), 71, 5]_8",
+      "points": [
+        "(1, 5, 19)-net over GF(8) = F_2[x]/(x^3 + x + 1): 19 invertible 5×5 generating matrices (full rank 5), stacked 5×76 parity-check matrix of rank 5; all 7,315 weak compositions of strength k = 4 verified linearly independent; closes exact t_opt(5, s', 8) = 1 for s' ∈ {18, 19} (2 cells beyond all prior art; {15..19} beyond MinT) · file releases/323-record-mint-digital-nets-gf7-gf8-gf9/arrays/net_gf8_t1_m5_s19.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Quantavane (15 Nov 2026): digital (1, 5, 17)-net over F_8 (s = 17)",
+          "source": "https://quantavane.com/achievements/nets-and-orthogonal-arrays/mint-digital-1-5-s-net-over-f-8/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "MinT database (Schürer & Schmid, University of Salzburg): digital (1, 5, 14)-net over F_8 (Niederreiter–Xing II/III over van der Geer–van der Vlugt tower) (s = 14); upper bound s ≤ 34",
+          "source": "http://mint.sbg.ac.at/query.php?b=8&t=1&m=5",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+2 dimensions above Quantavane (17) and +5 above MinT (14); MinT upper bound s ≤ 34. Exact t_opt(5, s', 8) = 1 permanently settled for s' ∈ {18, 19} (2 cells beyond all prior art; {15..19} beyond MinT) since no (0, 5, s)-net exists in base 8 for s ≥ 10 (mutually orthogonal hypercube / generalized Rao bound s ≤ q + 1 = 9); s_max(1, 5, 8) remains open up to 34",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/323-record-mint-digital-nets-gf7-gf8-gf9 at commit 55ec596 (= tag v1.40.0): SHA-256 of all 12 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from scratch over GF(8) = F_2[x]/(x^3 + x + 1) with exhaustive field-axiom verification, sharing no code with the release): confirmed all 19 generating matrices are 5×5 over GF(8) of full rank 5, stacked 5×76 parity-check matrix has rank 5, and all 7,315 weak compositions d_1 + ... + d_19 = 4 have rank 4 over GF(8). Bundled verify_digital_nets.py: all 5 witnesses (198,990 weak compositions), Gaussian-elimination cross-checks, and mutation-rejection controls passed (ALL 5 WITNESSES VERIFIED PASS). Zenodo DOI 10.5281/zenodo.25234431 verified through the Zenodo API (version 1.40.0, matching title). Prior-art sources checked on 2026-12-15: live MinT query (http://mint.sbg.ac.at/query.php?b=8&t=1&m=5, confirming best s = 14, UB s ≤ 34, and lower-bound non-existence cell), live Quantavane record page (https://quantavane.com/achievements/nets-and-orthogonal-arrays/mint-digital-1-5-s-net-over-f-8/, HTTP 200, confirming s = 17), plus PRIOR_ART_PROOF.json literature (Bierbrauer–Edel–Schmid 2002, Bierbrauer–Edel 2005, Castoldi–Moura–Panario–Stevens arXiv:2208.00333, QMCSoftware/LDData) and independent web search (no competing public construction at or above s = 19)."
+      },
+      "doi": "10.5281/zenodo.25234431",
+      "headline": {
+        "metric": "dimensions",
+        "higher": true,
+        "before": 17,
+        "after": 19,
+        "by": "Quantavane (Nov 2026)",
+        "note": "MinT best 14; UB 34",
+        "src": "https://quantavane.com/achievements/nets-and-orthogonal-arrays/mint-digital-1-5-s-net-over-f-8/"
+      }
+    },
+    {
+      "id": "digital-net-gf9-t1-m5-s20",
+      "kind": "digital-net",
+      "family": "digital-nets-gf7-gf8-gf9",
+      "release": "combinatorial-designs",
+      "subdir": "releases/323-record-mint-digital-nets-gf7-gf8-gf9",
+      "commit": "55ec596e4b652c37cb00d0587218afdd3650c97d",
+      "target": "Digital (1, 5, s)-net over GF(9) (maximum dimension s)",
+      "ours": "explicit full-rank digital (1, 5, 20)-net over GF(9) (strength k = 4, 9^5 = 59,049 points), equivalent to OOA(9^5, 20, F_9, T=4, k=4) and dual NRT code [(20, 4), 75, 5]_9",
+      "points": [
+        "(1, 5, 20)-net over GF(9) = F_3[i]/(i^2 + 1): 20 invertible 5×5 generating matrices (full rank 5), stacked 5×80 parity-check matrix of rank 5; all 8,855 weak compositions of strength k = 4 verified linearly independent; closes exact t_opt(5, s', 9) = 1 for s' ∈ {19, 20} (2 cells beyond all prior art; {17..20} beyond MinT) · file releases/323-record-mint-digital-nets-gf7-gf8-gf9/arrays/net_gf9_t1_m5_s20.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Quantavane (15 Nov 2026): digital (1, 5, 18)-net over F_9 (s = 18)",
+          "source": "https://quantavane.com/achievements/nets-and-orthogonal-arrays/mint-digital-1-5-s-net-over-f-9/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "MinT database (Schürer & Schmid, University of Salzburg): digital (1, 5, 16)-net over F_9 (Niederreiter–Xing II/III over Garcia–Quoos function field) (s = 16); upper bound s ≤ 42",
+          "source": "http://mint.sbg.ac.at/query.php?b=9&t=1&m=5",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+2 dimensions above Quantavane (18) and +4 above MinT (16); MinT upper bound s ≤ 42. Exact t_opt(5, s', 9) = 1 permanently settled for s' ∈ {19, 20} (2 cells beyond all prior art; {17..20} beyond MinT) since no (0, 5, s)-net exists in base 9 for s ≥ 11 (index-unity OA / Bush bound s ≤ q + 1 = 10); s_max(1, 5, 9) remains open up to 42",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/323-record-mint-digital-nets-gf7-gf8-gf9 at commit 55ec596 (= tag v1.40.0): SHA-256 of all 12 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from scratch over GF(9) = F_3[i]/(i^2 + 1) with exhaustive field-axiom verification, sharing no code with the release): confirmed all 20 generating matrices are 5×5 over GF(9) of full rank 5, stacked 5×80 parity-check matrix has rank 5, and all 8,855 weak compositions d_1 + ... + d_20 = 4 have rank 4 over GF(9). Bundled verify_digital_nets.py: all 5 witnesses (198,990 weak compositions), Gaussian-elimination cross-checks, and mutation-rejection controls passed (ALL 5 WITNESSES VERIFIED PASS). Zenodo DOI 10.5281/zenodo.25234431 verified through the Zenodo API (version 1.40.0, matching title). Prior-art sources checked on 2026-12-15: live MinT query (http://mint.sbg.ac.at/query.php?b=9&t=1&m=5, confirming best s = 16, UB s ≤ 42, and lower-bound non-existence cell), live Quantavane record page (https://quantavane.com/achievements/nets-and-orthogonal-arrays/mint-digital-1-5-s-net-over-f-9/, HTTP 200, confirming s = 18), plus PRIOR_ART_PROOF.json literature (Bierbrauer–Edel–Schmid 2002, Bierbrauer–Edel 2005, Castoldi–Moura–Panario–Stevens arXiv:2208.00333, QMCSoftware/LDData) and independent web search (no competing public construction at or above s = 20)."
+      },
+      "doi": "10.5281/zenodo.25234431",
+      "headline": {
+        "metric": "dimensions",
+        "higher": true,
+        "before": 18,
+        "after": 20,
+        "by": "Quantavane (Nov 2026)",
+        "note": "MinT best 16; UB 42",
+        "src": "https://quantavane.com/achievements/nets-and-orthogonal-arrays/mint-digital-1-5-s-net-over-f-9/"
+      }
+    },
+    {
+      "id": "digital-net-gf7-t2-m6-s34",
+      "kind": "digital-net",
+      "family": "digital-nets-gf7-gf8-gf9",
+      "release": "combinatorial-designs",
+      "subdir": "releases/323-record-mint-digital-nets-gf7-gf8-gf9",
+      "commit": "55ec596e4b652c37cb00d0587218afdd3650c97d",
+      "target": "Digital (2, 6, s)-net over GF(7) (maximum dimension s)",
+      "ours": "explicit full-rank digital (2, 6, 34)-net over GF(7) (strength k = 4, 7^6 = 117,649 points), equivalent to OOA(7^6, 34, F_7, T=4, k=4) and dual NRT code [(34, 4), 130, 5]_7",
+      "points": [
+        "(2, 6, 34)-net over GF(7) = Z/7Z: 34 invertible 6×6 generating matrices (full rank 6), stacked 6×136 parity-check matrix of rank 6; all 66,045 weak compositions of strength k = 4 verified linearly independent; closes exact t_opt(6, s', 7) = 2 for s' ∈ {32, 33, 34} (3 cells beyond all prior art; {31..34} beyond MinT) · file releases/323-record-mint-digital-nets-gf7-gf8-gf9/arrays/net_gf7_t2_m6_s34.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Quantavane (15 Nov 2026): digital (2, 6, 31)-net over F_7 (s = 31)",
+          "source": "https://quantavane.com/achievements/nets-and-orthogonal-arrays/mint-digital-2-6-s-net-over-f-7/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "MinT database (Schürer & Schmid, University of Salzburg): digital (2, 6, 30)-net over F_7 (non-constructive Gilbert–Varshamov embedding of Danev–Olsson OOA; best constructive MinT entry is s = 21) (s = 30); upper bound s ≤ 79",
+          "source": "http://mint.sbg.ac.at/query.php?b=7&t=2&m=6",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+3 dimensions above Quantavane (31) and +4 above MinT (30); MinT upper bound s ≤ 79. Exact t_opt(6, s', 7) = 2 permanently settled for s' ∈ {32, 33, 34} (3 cells beyond all prior art; {31..34} beyond MinT) since no (1, 6, s)-net exists in base 7 for s ≥ 28 (OOA linear programming bound); s_max(2, 6, 7) remains open up to 79",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/323-record-mint-digital-nets-gf7-gf8-gf9 at commit 55ec596 (= tag v1.40.0): SHA-256 of all 12 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from scratch over GF(7) = Z/7Z with exhaustive field-axiom verification, sharing no code with the release): confirmed all 34 generating matrices are 6×6 over GF(7) of full rank 6, stacked 6×136 parity-check matrix has rank 6, and all 66,045 weak compositions d_1 + ... + d_34 = 4 have rank 4 over GF(7). Bundled verify_digital_nets.py: all 5 witnesses (198,990 weak compositions), Gaussian-elimination cross-checks, and mutation-rejection controls passed (ALL 5 WITNESSES VERIFIED PASS). Zenodo DOI 10.5281/zenodo.25234431 verified through the Zenodo API (version 1.40.0, matching title). Prior-art sources checked on 2026-12-15: live MinT query (http://mint.sbg.ac.at/query.php?b=7&t=2&m=6, confirming best s = 30, UB s ≤ 79, and lower-bound non-existence cell), live Quantavane record page (https://quantavane.com/achievements/nets-and-orthogonal-arrays/mint-digital-2-6-s-net-over-f-7/, HTTP 200, confirming s = 31), plus PRIOR_ART_PROOF.json literature (Bierbrauer–Edel–Schmid 2002, Bierbrauer–Edel 2005, Castoldi–Moura–Panario–Stevens arXiv:2208.00333, QMCSoftware/LDData) and independent web search (no competing public construction at or above s = 34)."
+      },
+      "doi": "10.5281/zenodo.25234431",
+      "headline": {
+        "metric": "dimensions",
+        "higher": true,
+        "before": 31,
+        "after": 34,
+        "by": "Quantavane (Nov 2026)",
+        "note": "MinT best 30; UB 79",
+        "src": "https://quantavane.com/achievements/nets-and-orthogonal-arrays/mint-digital-2-6-s-net-over-f-7/"
+      }
+    },
+    {
+      "id": "digital-net-gf8-t2-m6-s39",
+      "kind": "digital-net",
+      "family": "digital-nets-gf7-gf8-gf9",
+      "release": "combinatorial-designs",
+      "subdir": "releases/323-record-mint-digital-nets-gf7-gf8-gf9",
+      "commit": "55ec596e4b652c37cb00d0587218afdd3650c97d",
+      "target": "Digital (2, 6, s)-net over GF(8) (maximum dimension s)",
+      "ours": "explicit full-rank digital (2, 6, 39)-net over GF(8) (strength k = 4, 8^6 = 262,144 points), equivalent to OOA(8^6, 39, F_8, T=4, k=4) and dual NRT code [(39, 4), 150, 5]_8",
+      "points": [
+        "(2, 6, 39)-net over GF(8) = F_2[x]/(x^3 + x + 1): 39 invertible 6×6 generating matrices (full rank 6), stacked 6×156 parity-check matrix of rank 6; all 111,930 weak compositions of strength k = 4 verified linearly independent; closes exact t_opt(6, s', 8) = 2 for s' = 39 (1 cell beyond all prior art; {37..39} beyond MinT) · file releases/323-record-mint-digital-nets-gf7-gf8-gf9/arrays/net_gf8_t2_m6_s39.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Quantavane (15 Nov 2026): digital (2, 6, 38)-net over F_8 (s = 38)",
+          "source": "https://quantavane.com/achievements/nets-and-orthogonal-arrays/mint-digital-2-6-s-net-over-f-8/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "MinT database (Schürer & Schmid, University of Salzburg): digital (2, 6, 36)-net over F_8 (non-constructive Gilbert–Varshamov embedding of Danev–Olsson OOA; best constructive MinT entry is s = 28) (s = 36); upper bound s ≤ 101",
+          "source": "http://mint.sbg.ac.at/query.php?b=8&t=2&m=6",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+1 dimensions above Quantavane (38) and +3 above MinT (36); MinT upper bound s ≤ 101. Exact t_opt(6, s', 8) = 2 permanently settled for s' = 39 (1 cell beyond all prior art; {37..39} beyond MinT) since no (1, 6, s)-net exists in base 8 for s ≥ 34 (OOA linear programming bound); s_max(2, 6, 8) remains open up to 101",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/323-record-mint-digital-nets-gf7-gf8-gf9 at commit 55ec596 (= tag v1.40.0): SHA-256 of all 12 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from scratch over GF(8) = F_2[x]/(x^3 + x + 1) with exhaustive field-axiom verification, sharing no code with the release): confirmed all 39 generating matrices are 6×6 over GF(8) of full rank 6, stacked 6×156 parity-check matrix has rank 6, and all 111,930 weak compositions d_1 + ... + d_39 = 4 have rank 4 over GF(8). Bundled verify_digital_nets.py: all 5 witnesses (198,990 weak compositions), Gaussian-elimination cross-checks, and mutation-rejection controls passed (ALL 5 WITNESSES VERIFIED PASS). Zenodo DOI 10.5281/zenodo.25234431 verified through the Zenodo API (version 1.40.0, matching title). Prior-art sources checked on 2026-12-15: live MinT query (http://mint.sbg.ac.at/query.php?b=8&t=2&m=6, confirming best s = 36, UB s ≤ 101, and lower-bound non-existence cell), live Quantavane record page (https://quantavane.com/achievements/nets-and-orthogonal-arrays/mint-digital-2-6-s-net-over-f-8/, HTTP 200, confirming s = 38), plus PRIOR_ART_PROOF.json literature (Bierbrauer–Edel–Schmid 2002, Bierbrauer–Edel 2005, Castoldi–Moura–Panario–Stevens arXiv:2208.00333, QMCSoftware/LDData) and independent web search (no competing public construction at or above s = 39)."
+      },
+      "doi": "10.5281/zenodo.25234431",
+      "headline": {
+        "metric": "dimensions",
+        "higher": true,
+        "before": 38,
+        "after": 39,
+        "by": "Quantavane (Nov 2026)",
+        "note": "MinT best 36; UB 101",
+        "src": "https://quantavane.com/achievements/nets-and-orthogonal-arrays/mint-digital-2-6-s-net-over-f-8/"
       }
     }
   ],
