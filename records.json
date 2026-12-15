@@ -2244,6 +2244,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25248643",
       "page": null
+    },
+    {
+      "id": "maximal-independent-sets-torus-grid-n12-n18",
+      "title": "Maximal independent vertex sets in the n × n torus grid graph: exact values for n = 12 to 18 (OEIS A321250)",
+      "kind": "geometry",
+      "intro": "OEIS A321250: a(n) is the number of maximal independent vertex sets (= independent dominating sets) in the n × n torus grid graph C_n □ C_n. Exact pending-witness column-automaton transfer evaluation in arbitrary-precision integer arithmetic extends the sequence by 7 new exact terms from a(12) = 122,265,164,050,812 through a(18) = 49,975,965,335,413,310,423,754,562,481,042 (32 decimal digits), advancing 7 terms beyond the live OEIS A321250 listing (revision #40, 2026-06-28, which stops at a(11) = 682,849,731,586 by Jash Doshi, with no pending draft, no extended b-file, and no formula or generating function; arXiv:2506.22317 proves only even parity). Supersedes VerifyHash’s earlier v1.77.0 release (n = 12..13). The release is in releases/349-maximal-independent-sets-torus-grid-n12-n18 of the combinatorial-designs repository. Exact terms = number of exact sequence terms a(n) known from n = 1 (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25249005",
+      "page": null
     }
   ],
   "records": [
@@ -76425,19 +76434,55 @@
           "checked": "2026-12-15"
         }
       ],
-      "standing": "ahead",
+      "standing": "not-a-record",
       "holder": "VerifyHash",
-      "note": "+2 new exact terms (a(12) = 122,265,164,050,812 and a(13) = 34,294,930,940,467,990) beyond the live OEIS A321250 frontier n = 11",
+      "note": "superseded by VerifyHash’s later release (maximal-independent-sets-torus-grid-a321250-n18, doi:10.5281/zenodo.25249005), which extends OEIS A321250 to n = 18 (7 new exact terms a(12)..a(18)); kept as the earlier result",
       "verified": {
         "date": "2026-12-15",
         "how": "releases/348-maximal-independent-sets-torus-grid-n12-n13 at commit 54253bb788aaca894f59429578bb170c69c3dea9 (= annotated tag v1.77.0 of combinatorial-designs): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using an independent 3-state-per-row {in S, dominated, undominated} frontier automaton in exact 128-bit unsigned integer arithmetic sharing no code with the release): recomputed a(3)..a(13) in 2.4s, matching all 9 published terms a(3)..a(11) of live OEIS A321250 (b321250.txt) and both new terms a(12) = 122,265,164,050,812 and a(13) = 34,294,930,940,467,990 in graphs/A321250.txt and README.md with 0 mismatches (both even, matching Theorem 2.6 of arXiv:2506.22317). Bundled verify_a321250.py (--lanes 512): passed in full (68s; exhaustive brute-force enumeration for n = 3, 4, exact transfer-matrix trace for n = 3..13, even-parity checks, unreduced symmetry checks for n = 5, 6, 7, and fail-closed mutation and tamper tests) and printed [VERIFY PASS] n=3..13 exact. Zenodo DOI 10.5281/zenodo.25248643 verified via the Zenodo API (version 1.77.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A321250 text and synthesized b321250.txt (revision #40, 2026-06-28: lists a(1)..a(11) only, ending at a(11) = 682,849,731,586 by Jash Doshi, 2026-06-23, confirmed in github.com/c0mpli/maya contributions.md), live oeis.org/draft/A321250 (no pending changes), arXiv:2506.22317 (parity only), web search for A321250 / 122265164050812 / 34294930940467990, and PRIOR_ART_PROOF.json sources."
       },
-      "doi": "10.5281/zenodo.25248643",
+      "doi": "10.5281/zenodo.25248643"
+    },
+    {
+      "id": "maximal-independent-sets-torus-grid-a321250-n18",
+      "kind": "geometry",
+      "family": "maximal-independent-sets-torus-grid-n12-n18",
+      "release": "combinatorial-designs",
+      "subdir": "releases/349-maximal-independent-sets-torus-grid-n12-n18",
+      "commit": "f555ed3f74c54eb7d6298de42d71793c40776e27",
+      "target": "Exact number of maximal independent vertex sets a(n) in the n × n torus grid graph C_n □ C_n (OEIS A321250)",
+      "ours": "18 exact terms (n = 1..18), 7 new beyond OEIS A321250 (n ≤ 11)",
+      "points": [
+        "a(12) = 122,265,164,050,812, a(13) = 34,294,930,940,467,990, a(14) = 15,007,362,511,642,378,782, a(15) = 10,289,219,526,381,559,930,246, a(16) = 11,122,192,025,311,990,468,545,994, a(17) = 18,822,822,216,102,241,104,230,441,092, a(18) = 49,975,965,335,413,310,423,754,562,481,042 (7 new exact terms beyond n ≤ 11); all 11 published terms a(1)..a(11) reproduced identically · file releases/349-maximal-independent-sets-torus-grid-n12-n18/graphs/a321250.txt",
+        "verifier releases/349-maximal-independent-sets-torus-grid-n12-n18/verify_a321250.py · prior-art record releases/349-maximal-independent-sets-torus-grid-n12-n18/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A321250 (revision #40, 2026-06-28; a(11) = 682,849,731,586 by Jash Doshi, 2026-06-23): lists exact terms a(1)..a(11) only, with keywords nonn,more, no extended b-file, no pending draft, and no formula or generating function",
+          "source": "https://oeis.org/A321250",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "arXiv:2506.22317 (Statistics of maximal independent sets in grid-like graphs, Theorem 2.6): proves even parity only with no exact counts for C_n □ C_n at n ≥ 12",
+          "source": "https://arxiv.org/abs/2506.22317",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+7 new exact terms (a(12)..a(18), reaching a(18) = 49,975,965,335,413,310,423,754,562,481,042) beyond the live OEIS A321250 frontier n = 11",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/349-maximal-independent-sets-torus-grid-n12-n18 at commit f555ed3f74c54eb7d6298de42d71793c40776e27 (= annotated tag v1.78.0 of combinatorial-designs): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using a cell-by-cell 3-state {dominated, in S, needs right witness} frontier DP with dihedral stabilizer reduction in exact 128-bit unsigned integer arithmetic sharing no code with the release): recomputed every term a(3)..a(18) in 61s total (n=18 in 51.0s), matching all 9 published terms a(3)..a(11) of live OEIS A321250 and all 7 new terms a(12)..a(18) in graphs/a321250.txt and README.md with 0 mismatches (all 7 new terms are even, matching Theorem 2.6 of arXiv:2506.22317). Bundled verify_a321250.py: passed in full (brute-force enumeration for n = 3, 4; ordered-column-pair transfer trace vs pending-witness column automaton agreement for n = 3..7; exact recomputation for n = 3..12; fail-closed mutation tests dropping domination and horizontal independence) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25249005 verified via the Zenodo API (version 1.78.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A321250 text (revision #40, 2026-06-28: lists a(1)..a(11) only, ending at a(11) = 682,849,731,586 by Jash Doshi, 2026-06-23, keywords nonn,more, no extended b-file), live oeis.org/draft/A321250 (no pending changes), arXiv:2506.22317 (parity only), web search for A321250 and the new term values, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25249005",
       "headline": {
         "metric": "exact terms",
         "higher": true,
         "before": 11,
-        "after": 13,
+        "after": 18,
         "by": "OEIS A321250 (Doshi / Weisstein / Howroyd)",
         "note": "revision #40 stops at a(11) = 682,849,731,586",
         "src": "https://oeis.org/A321250"
