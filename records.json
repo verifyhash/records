@@ -2181,6 +2181,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25242449",
       "page": null
+    },
+    {
+      "id": "hexagonal-equilateral-free-a350547-n23-n40",
+      "title": "Equilateral-triangle-free point sets in hexagonal sections of the triangular lattice: a(23) ≥ 179, a(24) ≥ 189, a(26) ≥ 206, a(28) ≥ 228, a(30) ≥ 250, a(32) ≥ 264, a(34) ≥ 288, a(36) ≥ 312, a(38) ≥ 335 and a(40) ≥ 352 (OEIS A350547)",
+      "kind": "geometry",
+      "intro": "OEIS A350547: a(n) is the maximum size of a subset of the hexagonal section H(n) = { (a, b) ∈ Z² : max(|a|, |b|, |a − b|) ≤ n } (3n² + 3n + 1 lattice points, A003215) of the triangular lattice containing no three points forming an equilateral triangle of any size or orientation (including tilted triangles). Ten explicit configurations establish a(23) ≥ 179, a(24) ≥ 189, a(26) ≥ 206, a(28) ≥ 228, a(30) ≥ 250, a(32) ≥ 264, a(34) ≥ 288, a(36) ≥ 312, a(38) ≥ 335 and a(40) ≥ 352, strictly improving the strongest prior published lower bounds: 175 for n = 23..30 (monotonicity from VerifyHash's a(22) ≥ 175, doi:10.5281/zenodo.25242202) and 201 for n = 32..40 (monotonicity from VerifyHash's a(31) ≥ 201, doi:10.5281/zenodo.25242398; OEIS A350547 lists exact a(0..6) = 1, 4, 9, 15, 22, 28, 36 and lower bounds a(7..9) ≥ 44, 52, 60, Devin Liu gives a(9) ≥ 61, Z. DeStefano's companion table stops at a(20) ≥ 142, and Z. Polansky's 2019 thesis gives 12² = 144 equilateral-triangle-free points in P_49 ⊂ H(49)). No exact value of a(n) for n ≥ 7 is claimed. The release is in releases/343-hexagonal-equilateral-free-a350547-n23-n40 of the combinatorial-designs repository. Points = size of the equilateral-triangle-free subset (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25242911",
+      "page": null
     }
   ],
   "records": [
@@ -74842,6 +74851,606 @@
         "by": "OEIS A286847 (Howroyd)",
         "note": "b-file covers m + n ≤ 18, so row 6 stops at T(6, 12) = 155,844,519,542",
         "src": "https://oeis.org/A286847/b286847.txt"
+      }
+    },
+    {
+      "id": "hexagonal-equilateral-free-a350547-n23-179",
+      "kind": "geometry",
+      "family": "hexagonal-equilateral-free-a350547-n23-n40",
+      "release": "combinatorial-designs",
+      "subdir": "releases/343-hexagonal-equilateral-free-a350547-n23-n40",
+      "commit": "77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd",
+      "target": "Maximum equilateral-triangle-free subset a(23) of the hexagonal lattice section H(23) (lower bound, OEIS A350547)",
+      "ours": "179 points in H(23) (1,657 lattice points) with no equilateral triangle",
+      "points": [
+        "a(23) ≥ 179: 179 distinct points in H(23) (|H(23)| = 1,657), none of the C(179, 3) = 939,929 triples equilateral (axis-aligned or tilted); maximal (0 addable points in H(23) \\ S) · file releases/343-hexagonal-equilateral-free-a350547-n23-n40/sets/hex_n23_179.txt",
+        "verifier releases/343-hexagonal-equilateral-free-a350547-n23-n40/verify_a350547_n23_n40.py · prior-art record releases/343-hexagonal-equilateral-free-a350547-n23-n40/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash (A350547, doi:10.5281/zenodo.25242202, 2026-12-15): a(22) ≥ 175 implies a(23)..a(30) ≥ 175 by monotonicity (strongest prior published bound for n = 23..30)",
+          "source": "https://doi.org/10.5281/zenodo.25242202",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. DeStefano (Notes on A350547): companion table stops at a(20) ≥ 142 (implies a(n) ≥ 142 for n ≥ 21 by monotonicity; no values or bounds listed for n ≥ 21)",
+          "source": "https://mathmasterzach.pages.dev/Math/A350547.html",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. Polansky (2019 honors thesis, cited on OEIS A240114): constructs 12² = 144 equilateral-triangle-free points in P_49 ⊂ H(49)",
+          "source": "https://www.sas.rochester.edu/mth/undergraduate/honorspaperspdfs/zachpolansky19.pdf",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A350547 (Z. DeStefano, Jan 2022): exact a(0..6) = 1, 4, 9, 15, 22, 28, 36 and lower bounds a(7) ≥ 44, a(8) ≥ 52, a(9) ≥ 60 (no terms for n ≥ 10); Devin Liu (2026-12-11, doi:10.5281/zenodo.25098600) gives a(9) ≥ 61",
+          "source": "https://oeis.org/A350547",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+4 points above the strongest prior published bound 175 (monotonicity from VerifyHash's a(22) ≥ 175, doi:10.5281/zenodo.25242202; +37 above monotonicity from Z. DeStefano's a(20) ≥ 142); no exact value or upper bound for a(23) is claimed",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/343-hexagonal-equilateral-free-a350547-n23-n40 at commit 77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd (= tag v1.73.0 of combinatorial-designs): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from scratch from the lattice definition, sharing no code with the release): 179 distinct Eisenstein-integer points (a, b) with cube coordinates (a, −b, b − a) summing to 0 and max(|a|, |b|, |a − b|) ≤ 23 (|H(23)| = 1,657); exhaustive pairwise ±60-degree rotation check in exact 2D integer Cartesian coordinates (X, Y) = (2a − b, b) with squared-distance metric dX² + 3dY² confirmed 0 equilateral triangles (axis-aligned or tilted) among all C(179, 3) = 939,929 triples; maximality (0 addable points in H(23) \\ S) confirmed. Bundled verify_a350547_n23_n40.py: passed on all 10 sets (n = 23, 24, 26, 28, 30, 32, 34, 36, 38, 40) via exhaustive ordered-pair Eisenstein rotation checks, with all fail-closed mutation tests (axis-aligned triangle, tilted triangle, insertion maximality, region membership) rejected and printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25242911 checked via the Zenodo API (version 1.73.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A350547 b-file (exact a(0..6) = 1, 4, 9, 15, 22, 28, 36), live Z. DeStefano A350547 page (stops at a(20) ≥ 142), live Zenodo API search for A350547 (prior VerifyHash 25242202 gives a(22) ≥ 175 and 25242398 gives a(31) ≥ 201), web search for A350547 lower bounds, and PRIOR_ART_PROOF.json sources (OEIS A350547, A240114; Z. DeStefano; Devin Liu 25098600; VerifyHash 25242202 and 25242398; Z. Polansky 2019 thesis; arXiv:2405.00923, arXiv:2611.20408)."
+      },
+      "doi": "10.5281/zenodo.25242911",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 175,
+        "after": 179,
+        "by": "VerifyHash (A350547)",
+        "note": "monotonicity from earlier a(22) ≥ 175 (Z. DeStefano table stops at a(20) ≥ 142; n = 23 not listed)",
+        "src": "https://doi.org/10.5281/zenodo.25242202"
+      }
+    },
+    {
+      "id": "hexagonal-equilateral-free-a350547-n24-189",
+      "kind": "geometry",
+      "family": "hexagonal-equilateral-free-a350547-n23-n40",
+      "release": "combinatorial-designs",
+      "subdir": "releases/343-hexagonal-equilateral-free-a350547-n23-n40",
+      "commit": "77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd",
+      "target": "Maximum equilateral-triangle-free subset a(24) of the hexagonal lattice section H(24) (lower bound, OEIS A350547)",
+      "ours": "189 points in H(24) (1,801 lattice points) with no equilateral triangle",
+      "points": [
+        "a(24) ≥ 189: 189 distinct points in H(24) (|H(24)| = 1,801), none of the C(189, 3) = 1,107,414 triples equilateral (axis-aligned or tilted); 1 addable point remains in H(24) \\ S · file releases/343-hexagonal-equilateral-free-a350547-n23-n40/sets/hex_n24_189.txt",
+        "verifier releases/343-hexagonal-equilateral-free-a350547-n23-n40/verify_a350547_n23_n40.py · prior-art record releases/343-hexagonal-equilateral-free-a350547-n23-n40/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash (A350547, doi:10.5281/zenodo.25242202, 2026-12-15): a(22) ≥ 175 implies a(23)..a(30) ≥ 175 by monotonicity (strongest prior published bound for n = 23..30)",
+          "source": "https://doi.org/10.5281/zenodo.25242202",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. DeStefano (Notes on A350547): companion table stops at a(20) ≥ 142 (implies a(n) ≥ 142 for n ≥ 21 by monotonicity; no values or bounds listed for n ≥ 21)",
+          "source": "https://mathmasterzach.pages.dev/Math/A350547.html",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. Polansky (2019 honors thesis, cited on OEIS A240114): constructs 12² = 144 equilateral-triangle-free points in P_49 ⊂ H(49)",
+          "source": "https://www.sas.rochester.edu/mth/undergraduate/honorspaperspdfs/zachpolansky19.pdf",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A350547 (Z. DeStefano, Jan 2022): exact a(0..6) = 1, 4, 9, 15, 22, 28, 36 and lower bounds a(7) ≥ 44, a(8) ≥ 52, a(9) ≥ 60 (no terms for n ≥ 10); Devin Liu (2026-12-11, doi:10.5281/zenodo.25098600) gives a(9) ≥ 61",
+          "source": "https://oeis.org/A350547",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+14 points above the strongest prior published bound 175 (monotonicity from VerifyHash's a(22) ≥ 175, doi:10.5281/zenodo.25242202; +47 above monotonicity from Z. DeStefano's a(20) ≥ 142); no exact value or upper bound for a(24) is claimed",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/343-hexagonal-equilateral-free-a350547-n23-n40 at commit 77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd (= tag v1.73.0 of combinatorial-designs): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from scratch from the lattice definition, sharing no code with the release): 189 distinct Eisenstein-integer points (a, b) with cube coordinates (a, −b, b − a) summing to 0 and max(|a|, |b|, |a − b|) ≤ 24 (|H(24)| = 1,801); exhaustive pairwise ±60-degree rotation check in exact 2D integer Cartesian coordinates (X, Y) = (2a − b, b) with squared-distance metric dX² + 3dY² confirmed 0 equilateral triangles (axis-aligned or tilted) among all C(189, 3) = 1,107,414 triples; insertion scan confirmed 1 addable point in H(24) \\ S (non-maximal but valid equilateral-free subset of size 189). Bundled verify_a350547_n23_n40.py: passed on all 10 sets (n = 23, 24, 26, 28, 30, 32, 34, 36, 38, 40) via exhaustive ordered-pair Eisenstein rotation checks, with all fail-closed mutation tests (axis-aligned triangle, tilted triangle, insertion maximality, region membership) rejected and printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25242911 checked via the Zenodo API (version 1.73.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A350547 b-file (exact a(0..6) = 1, 4, 9, 15, 22, 28, 36), live Z. DeStefano A350547 page (stops at a(20) ≥ 142), live Zenodo API search for A350547 (prior VerifyHash 25242202 gives a(22) ≥ 175 and 25242398 gives a(31) ≥ 201), web search for A350547 lower bounds, and PRIOR_ART_PROOF.json sources (OEIS A350547, A240114; Z. DeStefano; Devin Liu 25098600; VerifyHash 25242202 and 25242398; Z. Polansky 2019 thesis; arXiv:2405.00923, arXiv:2611.20408)."
+      },
+      "doi": "10.5281/zenodo.25242911",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 175,
+        "after": 189,
+        "by": "VerifyHash (A350547)",
+        "note": "monotonicity from earlier a(22) ≥ 175 (Z. DeStefano table stops at a(20) ≥ 142; n = 24 not listed)",
+        "src": "https://doi.org/10.5281/zenodo.25242202"
+      }
+    },
+    {
+      "id": "hexagonal-equilateral-free-a350547-n26-206",
+      "kind": "geometry",
+      "family": "hexagonal-equilateral-free-a350547-n23-n40",
+      "release": "combinatorial-designs",
+      "subdir": "releases/343-hexagonal-equilateral-free-a350547-n23-n40",
+      "commit": "77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd",
+      "target": "Maximum equilateral-triangle-free subset a(26) of the hexagonal lattice section H(26) (lower bound, OEIS A350547)",
+      "ours": "206 points in H(26) (2,107 lattice points) with no equilateral triangle",
+      "points": [
+        "a(26) ≥ 206: 206 distinct points in H(26) (|H(26)| = 2,107), none of the C(206, 3) = 1,435,820 triples equilateral (axis-aligned or tilted); maximal (0 addable points in H(26) \\ S) · file releases/343-hexagonal-equilateral-free-a350547-n23-n40/sets/hex_n26_206.txt",
+        "verifier releases/343-hexagonal-equilateral-free-a350547-n23-n40/verify_a350547_n23_n40.py · prior-art record releases/343-hexagonal-equilateral-free-a350547-n23-n40/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash (A350547, doi:10.5281/zenodo.25242202, 2026-12-15): a(22) ≥ 175 implies a(23)..a(30) ≥ 175 by monotonicity (strongest prior published bound for n = 23..30)",
+          "source": "https://doi.org/10.5281/zenodo.25242202",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. DeStefano (Notes on A350547): companion table stops at a(20) ≥ 142 (implies a(n) ≥ 142 for n ≥ 21 by monotonicity; no values or bounds listed for n ≥ 21)",
+          "source": "https://mathmasterzach.pages.dev/Math/A350547.html",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. Polansky (2019 honors thesis, cited on OEIS A240114): constructs 12² = 144 equilateral-triangle-free points in P_49 ⊂ H(49)",
+          "source": "https://www.sas.rochester.edu/mth/undergraduate/honorspaperspdfs/zachpolansky19.pdf",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A350547 (Z. DeStefano, Jan 2022): exact a(0..6) = 1, 4, 9, 15, 22, 28, 36 and lower bounds a(7) ≥ 44, a(8) ≥ 52, a(9) ≥ 60 (no terms for n ≥ 10); Devin Liu (2026-12-11, doi:10.5281/zenodo.25098600) gives a(9) ≥ 61",
+          "source": "https://oeis.org/A350547",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+31 points above the strongest prior published bound 175 (monotonicity from VerifyHash's a(22) ≥ 175, doi:10.5281/zenodo.25242202; +64 above monotonicity from Z. DeStefano's a(20) ≥ 142); no exact value or upper bound for a(26) is claimed",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/343-hexagonal-equilateral-free-a350547-n23-n40 at commit 77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd (= tag v1.73.0 of combinatorial-designs): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from scratch from the lattice definition, sharing no code with the release): 206 distinct Eisenstein-integer points (a, b) with cube coordinates (a, −b, b − a) summing to 0 and max(|a|, |b|, |a − b|) ≤ 26 (|H(26)| = 2,107); exhaustive pairwise ±60-degree rotation check in exact 2D integer Cartesian coordinates (X, Y) = (2a − b, b) with squared-distance metric dX² + 3dY² confirmed 0 equilateral triangles (axis-aligned or tilted) among all C(206, 3) = 1,435,820 triples; maximality (0 addable points in H(26) \\ S) confirmed. Bundled verify_a350547_n23_n40.py: passed on all 10 sets (n = 23, 24, 26, 28, 30, 32, 34, 36, 38, 40) via exhaustive ordered-pair Eisenstein rotation checks, with all fail-closed mutation tests (axis-aligned triangle, tilted triangle, insertion maximality, region membership) rejected and printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25242911 checked via the Zenodo API (version 1.73.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A350547 b-file (exact a(0..6) = 1, 4, 9, 15, 22, 28, 36), live Z. DeStefano A350547 page (stops at a(20) ≥ 142), live Zenodo API search for A350547 (prior VerifyHash 25242202 gives a(22) ≥ 175 and 25242398 gives a(31) ≥ 201), web search for A350547 lower bounds, and PRIOR_ART_PROOF.json sources (OEIS A350547, A240114; Z. DeStefano; Devin Liu 25098600; VerifyHash 25242202 and 25242398; Z. Polansky 2019 thesis; arXiv:2405.00923, arXiv:2611.20408)."
+      },
+      "doi": "10.5281/zenodo.25242911",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 175,
+        "after": 206,
+        "by": "VerifyHash (A350547)",
+        "note": "monotonicity from earlier a(22) ≥ 175 (Z. DeStefano table stops at a(20) ≥ 142; n = 26 not listed)",
+        "src": "https://doi.org/10.5281/zenodo.25242202"
+      }
+    },
+    {
+      "id": "hexagonal-equilateral-free-a350547-n28-228",
+      "kind": "geometry",
+      "family": "hexagonal-equilateral-free-a350547-n23-n40",
+      "release": "combinatorial-designs",
+      "subdir": "releases/343-hexagonal-equilateral-free-a350547-n23-n40",
+      "commit": "77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd",
+      "target": "Maximum equilateral-triangle-free subset a(28) of the hexagonal lattice section H(28) (lower bound, OEIS A350547)",
+      "ours": "228 points in H(28) (2,437 lattice points) with no equilateral triangle",
+      "points": [
+        "a(28) ≥ 228: 228 distinct points in H(28) (|H(28)| = 2,437), none of the C(228, 3) = 1,949,476 triples equilateral (axis-aligned or tilted); maximal (0 addable points in H(28) \\ S) · file releases/343-hexagonal-equilateral-free-a350547-n23-n40/sets/hex_n28_228.txt",
+        "verifier releases/343-hexagonal-equilateral-free-a350547-n23-n40/verify_a350547_n23_n40.py · prior-art record releases/343-hexagonal-equilateral-free-a350547-n23-n40/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash (A350547, doi:10.5281/zenodo.25242202, 2026-12-15): a(22) ≥ 175 implies a(23)..a(30) ≥ 175 by monotonicity (strongest prior published bound for n = 23..30)",
+          "source": "https://doi.org/10.5281/zenodo.25242202",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. DeStefano (Notes on A350547): companion table stops at a(20) ≥ 142 (implies a(n) ≥ 142 for n ≥ 21 by monotonicity; no values or bounds listed for n ≥ 21)",
+          "source": "https://mathmasterzach.pages.dev/Math/A350547.html",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. Polansky (2019 honors thesis, cited on OEIS A240114): constructs 12² = 144 equilateral-triangle-free points in P_49 ⊂ H(49)",
+          "source": "https://www.sas.rochester.edu/mth/undergraduate/honorspaperspdfs/zachpolansky19.pdf",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A350547 (Z. DeStefano, Jan 2022): exact a(0..6) = 1, 4, 9, 15, 22, 28, 36 and lower bounds a(7) ≥ 44, a(8) ≥ 52, a(9) ≥ 60 (no terms for n ≥ 10); Devin Liu (2026-12-11, doi:10.5281/zenodo.25098600) gives a(9) ≥ 61",
+          "source": "https://oeis.org/A350547",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+53 points above the strongest prior published bound 175 (monotonicity from VerifyHash's a(22) ≥ 175, doi:10.5281/zenodo.25242202; +86 above monotonicity from Z. DeStefano's a(20) ≥ 142); no exact value or upper bound for a(28) is claimed",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/343-hexagonal-equilateral-free-a350547-n23-n40 at commit 77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd (= tag v1.73.0 of combinatorial-designs): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from scratch from the lattice definition, sharing no code with the release): 228 distinct Eisenstein-integer points (a, b) with cube coordinates (a, −b, b − a) summing to 0 and max(|a|, |b|, |a − b|) ≤ 28 (|H(28)| = 2,437); exhaustive pairwise ±60-degree rotation check in exact 2D integer Cartesian coordinates (X, Y) = (2a − b, b) with squared-distance metric dX² + 3dY² confirmed 0 equilateral triangles (axis-aligned or tilted) among all C(228, 3) = 1,949,476 triples; maximality (0 addable points in H(28) \\ S) confirmed. Bundled verify_a350547_n23_n40.py: passed on all 10 sets (n = 23, 24, 26, 28, 30, 32, 34, 36, 38, 40) via exhaustive ordered-pair Eisenstein rotation checks, with all fail-closed mutation tests (axis-aligned triangle, tilted triangle, insertion maximality, region membership) rejected and printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25242911 checked via the Zenodo API (version 1.73.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A350547 b-file (exact a(0..6) = 1, 4, 9, 15, 22, 28, 36), live Z. DeStefano A350547 page (stops at a(20) ≥ 142), live Zenodo API search for A350547 (prior VerifyHash 25242202 gives a(22) ≥ 175 and 25242398 gives a(31) ≥ 201), web search for A350547 lower bounds, and PRIOR_ART_PROOF.json sources (OEIS A350547, A240114; Z. DeStefano; Devin Liu 25098600; VerifyHash 25242202 and 25242398; Z. Polansky 2019 thesis; arXiv:2405.00923, arXiv:2611.20408)."
+      },
+      "doi": "10.5281/zenodo.25242911",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 175,
+        "after": 228,
+        "by": "VerifyHash (A350547)",
+        "note": "monotonicity from earlier a(22) ≥ 175 (Z. DeStefano table stops at a(20) ≥ 142; n = 28 not listed)",
+        "src": "https://doi.org/10.5281/zenodo.25242202"
+      }
+    },
+    {
+      "id": "hexagonal-equilateral-free-a350547-n30-250",
+      "kind": "geometry",
+      "family": "hexagonal-equilateral-free-a350547-n23-n40",
+      "release": "combinatorial-designs",
+      "subdir": "releases/343-hexagonal-equilateral-free-a350547-n23-n40",
+      "commit": "77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd",
+      "target": "Maximum equilateral-triangle-free subset a(30) of the hexagonal lattice section H(30) (lower bound, OEIS A350547)",
+      "ours": "250 points in H(30) (2,791 lattice points) with no equilateral triangle",
+      "points": [
+        "a(30) ≥ 250: 250 distinct points in H(30) (|H(30)| = 2,791), none of the C(250, 3) = 2,573,000 triples equilateral (axis-aligned or tilted); maximal (0 addable points in H(30) \\ S) · file releases/343-hexagonal-equilateral-free-a350547-n23-n40/sets/hex_n30_250.txt",
+        "verifier releases/343-hexagonal-equilateral-free-a350547-n23-n40/verify_a350547_n23_n40.py · prior-art record releases/343-hexagonal-equilateral-free-a350547-n23-n40/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash (A350547, doi:10.5281/zenodo.25242202, 2026-12-15): a(22) ≥ 175 implies a(23)..a(30) ≥ 175 by monotonicity (strongest prior published bound for n = 23..30)",
+          "source": "https://doi.org/10.5281/zenodo.25242202",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. DeStefano (Notes on A350547): companion table stops at a(20) ≥ 142 (implies a(n) ≥ 142 for n ≥ 21 by monotonicity; no values or bounds listed for n ≥ 21)",
+          "source": "https://mathmasterzach.pages.dev/Math/A350547.html",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. Polansky (2019 honors thesis, cited on OEIS A240114): constructs 12² = 144 equilateral-triangle-free points in P_49 ⊂ H(49)",
+          "source": "https://www.sas.rochester.edu/mth/undergraduate/honorspaperspdfs/zachpolansky19.pdf",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A350547 (Z. DeStefano, Jan 2022): exact a(0..6) = 1, 4, 9, 15, 22, 28, 36 and lower bounds a(7) ≥ 44, a(8) ≥ 52, a(9) ≥ 60 (no terms for n ≥ 10); Devin Liu (2026-12-11, doi:10.5281/zenodo.25098600) gives a(9) ≥ 61",
+          "source": "https://oeis.org/A350547",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+75 points above the strongest prior published bound 175 (monotonicity from VerifyHash's a(22) ≥ 175, doi:10.5281/zenodo.25242202; +108 above monotonicity from Z. DeStefano's a(20) ≥ 142); no exact value or upper bound for a(30) is claimed",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/343-hexagonal-equilateral-free-a350547-n23-n40 at commit 77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd (= tag v1.73.0 of combinatorial-designs): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from scratch from the lattice definition, sharing no code with the release): 250 distinct Eisenstein-integer points (a, b) with cube coordinates (a, −b, b − a) summing to 0 and max(|a|, |b|, |a − b|) ≤ 30 (|H(30)| = 2,791); exhaustive pairwise ±60-degree rotation check in exact 2D integer Cartesian coordinates (X, Y) = (2a − b, b) with squared-distance metric dX² + 3dY² confirmed 0 equilateral triangles (axis-aligned or tilted) among all C(250, 3) = 2,573,000 triples; maximality (0 addable points in H(30) \\ S) confirmed. Bundled verify_a350547_n23_n40.py: passed on all 10 sets (n = 23, 24, 26, 28, 30, 32, 34, 36, 38, 40) via exhaustive ordered-pair Eisenstein rotation checks, with all fail-closed mutation tests (axis-aligned triangle, tilted triangle, insertion maximality, region membership) rejected and printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25242911 checked via the Zenodo API (version 1.73.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A350547 b-file (exact a(0..6) = 1, 4, 9, 15, 22, 28, 36), live Z. DeStefano A350547 page (stops at a(20) ≥ 142), live Zenodo API search for A350547 (prior VerifyHash 25242202 gives a(22) ≥ 175 and 25242398 gives a(31) ≥ 201), web search for A350547 lower bounds, and PRIOR_ART_PROOF.json sources (OEIS A350547, A240114; Z. DeStefano; Devin Liu 25098600; VerifyHash 25242202 and 25242398; Z. Polansky 2019 thesis; arXiv:2405.00923, arXiv:2611.20408)."
+      },
+      "doi": "10.5281/zenodo.25242911",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 175,
+        "after": 250,
+        "by": "VerifyHash (A350547)",
+        "note": "monotonicity from earlier a(22) ≥ 175 (Z. DeStefano table stops at a(20) ≥ 142; n = 30 not listed)",
+        "src": "https://doi.org/10.5281/zenodo.25242202"
+      }
+    },
+    {
+      "id": "hexagonal-equilateral-free-a350547-n32-264",
+      "kind": "geometry",
+      "family": "hexagonal-equilateral-free-a350547-n23-n40",
+      "release": "combinatorial-designs",
+      "subdir": "releases/343-hexagonal-equilateral-free-a350547-n23-n40",
+      "commit": "77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd",
+      "target": "Maximum equilateral-triangle-free subset a(32) of the hexagonal lattice section H(32) (lower bound, OEIS A350547)",
+      "ours": "264 points in H(32) (3,169 lattice points) with no equilateral triangle",
+      "points": [
+        "a(32) ≥ 264: 264 distinct points in H(32) (|H(32)| = 3,169), none of the C(264, 3) = 3,031,864 triples equilateral (axis-aligned or tilted); maximal (0 addable points in H(32) \\ S) · file releases/343-hexagonal-equilateral-free-a350547-n23-n40/sets/hex_n32_264.txt",
+        "verifier releases/343-hexagonal-equilateral-free-a350547-n23-n40/verify_a350547_n23_n40.py · prior-art record releases/343-hexagonal-equilateral-free-a350547-n23-n40/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash (A350547, doi:10.5281/zenodo.25242398, 2026-12-15): a(31) ≥ 201 implies a(32)..a(40) ≥ 201 by monotonicity (strongest prior published bound for n = 32..40)",
+          "source": "https://doi.org/10.5281/zenodo.25242398",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "VerifyHash (A350547, doi:10.5281/zenodo.25242202, 2026-12-15): a(22) ≥ 175 implies a(23)..a(30) ≥ 175 by monotonicity (strongest prior published bound for n = 23..30)",
+          "source": "https://doi.org/10.5281/zenodo.25242202",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. DeStefano (Notes on A350547): companion table stops at a(20) ≥ 142 (implies a(n) ≥ 142 for n ≥ 21 by monotonicity; no values or bounds listed for n ≥ 21)",
+          "source": "https://mathmasterzach.pages.dev/Math/A350547.html",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. Polansky (2019 honors thesis, cited on OEIS A240114): constructs 12² = 144 equilateral-triangle-free points in P_49 ⊂ H(49)",
+          "source": "https://www.sas.rochester.edu/mth/undergraduate/honorspaperspdfs/zachpolansky19.pdf",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A350547 (Z. DeStefano, Jan 2022): exact a(0..6) = 1, 4, 9, 15, 22, 28, 36 and lower bounds a(7) ≥ 44, a(8) ≥ 52, a(9) ≥ 60 (no terms for n ≥ 10); Devin Liu (2026-12-11, doi:10.5281/zenodo.25098600) gives a(9) ≥ 61",
+          "source": "https://oeis.org/A350547",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+63 points above the strongest prior published bound 201 (monotonicity from VerifyHash's a(31) ≥ 201, doi:10.5281/zenodo.25242398; +122 above monotonicity from Z. DeStefano's a(20) ≥ 142); no exact value or upper bound for a(32) is claimed",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/343-hexagonal-equilateral-free-a350547-n23-n40 at commit 77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd (= tag v1.73.0 of combinatorial-designs): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from scratch from the lattice definition, sharing no code with the release): 264 distinct Eisenstein-integer points (a, b) with cube coordinates (a, −b, b − a) summing to 0 and max(|a|, |b|, |a − b|) ≤ 32 (|H(32)| = 3,169); exhaustive pairwise ±60-degree rotation check in exact 2D integer Cartesian coordinates (X, Y) = (2a − b, b) with squared-distance metric dX² + 3dY² confirmed 0 equilateral triangles (axis-aligned or tilted) among all C(264, 3) = 3,031,864 triples; maximality (0 addable points in H(32) \\ S) confirmed. Bundled verify_a350547_n23_n40.py: passed on all 10 sets (n = 23, 24, 26, 28, 30, 32, 34, 36, 38, 40) via exhaustive ordered-pair Eisenstein rotation checks, with all fail-closed mutation tests (axis-aligned triangle, tilted triangle, insertion maximality, region membership) rejected and printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25242911 checked via the Zenodo API (version 1.73.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A350547 b-file (exact a(0..6) = 1, 4, 9, 15, 22, 28, 36), live Z. DeStefano A350547 page (stops at a(20) ≥ 142), live Zenodo API search for A350547 (prior VerifyHash 25242202 gives a(22) ≥ 175 and 25242398 gives a(31) ≥ 201), web search for A350547 lower bounds, and PRIOR_ART_PROOF.json sources (OEIS A350547, A240114; Z. DeStefano; Devin Liu 25098600; VerifyHash 25242202 and 25242398; Z. Polansky 2019 thesis; arXiv:2405.00923, arXiv:2611.20408)."
+      },
+      "doi": "10.5281/zenodo.25242911",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 201,
+        "after": 264,
+        "by": "VerifyHash (A350547)",
+        "note": "monotonicity from earlier a(31) ≥ 201 (Z. DeStefano table stops at a(20) ≥ 142; n = 32 not listed)",
+        "src": "https://doi.org/10.5281/zenodo.25242398"
+      }
+    },
+    {
+      "id": "hexagonal-equilateral-free-a350547-n34-288",
+      "kind": "geometry",
+      "family": "hexagonal-equilateral-free-a350547-n23-n40",
+      "release": "combinatorial-designs",
+      "subdir": "releases/343-hexagonal-equilateral-free-a350547-n23-n40",
+      "commit": "77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd",
+      "target": "Maximum equilateral-triangle-free subset a(34) of the hexagonal lattice section H(34) (lower bound, OEIS A350547)",
+      "ours": "288 points in H(34) (3,571 lattice points) with no equilateral triangle",
+      "points": [
+        "a(34) ≥ 288: 288 distinct points in H(34) (|H(34)| = 3,571), none of the C(288, 3) = 3,939,936 triples equilateral (axis-aligned or tilted); maximal (0 addable points in H(34) \\ S) · file releases/343-hexagonal-equilateral-free-a350547-n23-n40/sets/hex_n34_288.txt",
+        "verifier releases/343-hexagonal-equilateral-free-a350547-n23-n40/verify_a350547_n23_n40.py · prior-art record releases/343-hexagonal-equilateral-free-a350547-n23-n40/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash (A350547, doi:10.5281/zenodo.25242398, 2026-12-15): a(31) ≥ 201 implies a(32)..a(40) ≥ 201 by monotonicity (strongest prior published bound for n = 32..40)",
+          "source": "https://doi.org/10.5281/zenodo.25242398",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "VerifyHash (A350547, doi:10.5281/zenodo.25242202, 2026-12-15): a(22) ≥ 175 implies a(23)..a(30) ≥ 175 by monotonicity (strongest prior published bound for n = 23..30)",
+          "source": "https://doi.org/10.5281/zenodo.25242202",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. DeStefano (Notes on A350547): companion table stops at a(20) ≥ 142 (implies a(n) ≥ 142 for n ≥ 21 by monotonicity; no values or bounds listed for n ≥ 21)",
+          "source": "https://mathmasterzach.pages.dev/Math/A350547.html",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. Polansky (2019 honors thesis, cited on OEIS A240114): constructs 12² = 144 equilateral-triangle-free points in P_49 ⊂ H(49)",
+          "source": "https://www.sas.rochester.edu/mth/undergraduate/honorspaperspdfs/zachpolansky19.pdf",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A350547 (Z. DeStefano, Jan 2022): exact a(0..6) = 1, 4, 9, 15, 22, 28, 36 and lower bounds a(7) ≥ 44, a(8) ≥ 52, a(9) ≥ 60 (no terms for n ≥ 10); Devin Liu (2026-12-11, doi:10.5281/zenodo.25098600) gives a(9) ≥ 61",
+          "source": "https://oeis.org/A350547",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+87 points above the strongest prior published bound 201 (monotonicity from VerifyHash's a(31) ≥ 201, doi:10.5281/zenodo.25242398; +146 above monotonicity from Z. DeStefano's a(20) ≥ 142); no exact value or upper bound for a(34) is claimed",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/343-hexagonal-equilateral-free-a350547-n23-n40 at commit 77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd (= tag v1.73.0 of combinatorial-designs): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from scratch from the lattice definition, sharing no code with the release): 288 distinct Eisenstein-integer points (a, b) with cube coordinates (a, −b, b − a) summing to 0 and max(|a|, |b|, |a − b|) ≤ 34 (|H(34)| = 3,571); exhaustive pairwise ±60-degree rotation check in exact 2D integer Cartesian coordinates (X, Y) = (2a − b, b) with squared-distance metric dX² + 3dY² confirmed 0 equilateral triangles (axis-aligned or tilted) among all C(288, 3) = 3,939,936 triples; maximality (0 addable points in H(34) \\ S) confirmed. Bundled verify_a350547_n23_n40.py: passed on all 10 sets (n = 23, 24, 26, 28, 30, 32, 34, 36, 38, 40) via exhaustive ordered-pair Eisenstein rotation checks, with all fail-closed mutation tests (axis-aligned triangle, tilted triangle, insertion maximality, region membership) rejected and printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25242911 checked via the Zenodo API (version 1.73.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A350547 b-file (exact a(0..6) = 1, 4, 9, 15, 22, 28, 36), live Z. DeStefano A350547 page (stops at a(20) ≥ 142), live Zenodo API search for A350547 (prior VerifyHash 25242202 gives a(22) ≥ 175 and 25242398 gives a(31) ≥ 201), web search for A350547 lower bounds, and PRIOR_ART_PROOF.json sources (OEIS A350547, A240114; Z. DeStefano; Devin Liu 25098600; VerifyHash 25242202 and 25242398; Z. Polansky 2019 thesis; arXiv:2405.00923, arXiv:2611.20408)."
+      },
+      "doi": "10.5281/zenodo.25242911",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 201,
+        "after": 288,
+        "by": "VerifyHash (A350547)",
+        "note": "monotonicity from earlier a(31) ≥ 201 (Z. DeStefano table stops at a(20) ≥ 142; n = 34 not listed)",
+        "src": "https://doi.org/10.5281/zenodo.25242398"
+      }
+    },
+    {
+      "id": "hexagonal-equilateral-free-a350547-n36-312",
+      "kind": "geometry",
+      "family": "hexagonal-equilateral-free-a350547-n23-n40",
+      "release": "combinatorial-designs",
+      "subdir": "releases/343-hexagonal-equilateral-free-a350547-n23-n40",
+      "commit": "77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd",
+      "target": "Maximum equilateral-triangle-free subset a(36) of the hexagonal lattice section H(36) (lower bound, OEIS A350547)",
+      "ours": "312 points in H(36) (3,997 lattice points) with no equilateral triangle",
+      "points": [
+        "a(36) ≥ 312: 312 distinct points in H(36) (|H(36)| = 3,997), none of the C(312, 3) = 5,013,320 triples equilateral (axis-aligned or tilted); maximal (0 addable points in H(36) \\ S) · file releases/343-hexagonal-equilateral-free-a350547-n23-n40/sets/hex_n36_312.txt",
+        "verifier releases/343-hexagonal-equilateral-free-a350547-n23-n40/verify_a350547_n23_n40.py · prior-art record releases/343-hexagonal-equilateral-free-a350547-n23-n40/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash (A350547, doi:10.5281/zenodo.25242398, 2026-12-15): a(31) ≥ 201 implies a(32)..a(40) ≥ 201 by monotonicity (strongest prior published bound for n = 32..40)",
+          "source": "https://doi.org/10.5281/zenodo.25242398",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "VerifyHash (A350547, doi:10.5281/zenodo.25242202, 2026-12-15): a(22) ≥ 175 implies a(23)..a(30) ≥ 175 by monotonicity (strongest prior published bound for n = 23..30)",
+          "source": "https://doi.org/10.5281/zenodo.25242202",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. DeStefano (Notes on A350547): companion table stops at a(20) ≥ 142 (implies a(n) ≥ 142 for n ≥ 21 by monotonicity; no values or bounds listed for n ≥ 21)",
+          "source": "https://mathmasterzach.pages.dev/Math/A350547.html",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. Polansky (2019 honors thesis, cited on OEIS A240114): constructs 12² = 144 equilateral-triangle-free points in P_49 ⊂ H(49)",
+          "source": "https://www.sas.rochester.edu/mth/undergraduate/honorspaperspdfs/zachpolansky19.pdf",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A350547 (Z. DeStefano, Jan 2022): exact a(0..6) = 1, 4, 9, 15, 22, 28, 36 and lower bounds a(7) ≥ 44, a(8) ≥ 52, a(9) ≥ 60 (no terms for n ≥ 10); Devin Liu (2026-12-11, doi:10.5281/zenodo.25098600) gives a(9) ≥ 61",
+          "source": "https://oeis.org/A350547",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+111 points above the strongest prior published bound 201 (monotonicity from VerifyHash's a(31) ≥ 201, doi:10.5281/zenodo.25242398; +170 above monotonicity from Z. DeStefano's a(20) ≥ 142); no exact value or upper bound for a(36) is claimed",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/343-hexagonal-equilateral-free-a350547-n23-n40 at commit 77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd (= tag v1.73.0 of combinatorial-designs): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from scratch from the lattice definition, sharing no code with the release): 312 distinct Eisenstein-integer points (a, b) with cube coordinates (a, −b, b − a) summing to 0 and max(|a|, |b|, |a − b|) ≤ 36 (|H(36)| = 3,997); exhaustive pairwise ±60-degree rotation check in exact 2D integer Cartesian coordinates (X, Y) = (2a − b, b) with squared-distance metric dX² + 3dY² confirmed 0 equilateral triangles (axis-aligned or tilted) among all C(312, 3) = 5,013,320 triples; maximality (0 addable points in H(36) \\ S) confirmed. Bundled verify_a350547_n23_n40.py: passed on all 10 sets (n = 23, 24, 26, 28, 30, 32, 34, 36, 38, 40) via exhaustive ordered-pair Eisenstein rotation checks, with all fail-closed mutation tests (axis-aligned triangle, tilted triangle, insertion maximality, region membership) rejected and printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25242911 checked via the Zenodo API (version 1.73.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A350547 b-file (exact a(0..6) = 1, 4, 9, 15, 22, 28, 36), live Z. DeStefano A350547 page (stops at a(20) ≥ 142), live Zenodo API search for A350547 (prior VerifyHash 25242202 gives a(22) ≥ 175 and 25242398 gives a(31) ≥ 201), web search for A350547 lower bounds, and PRIOR_ART_PROOF.json sources (OEIS A350547, A240114; Z. DeStefano; Devin Liu 25098600; VerifyHash 25242202 and 25242398; Z. Polansky 2019 thesis; arXiv:2405.00923, arXiv:2611.20408)."
+      },
+      "doi": "10.5281/zenodo.25242911",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 201,
+        "after": 312,
+        "by": "VerifyHash (A350547)",
+        "note": "monotonicity from earlier a(31) ≥ 201 (Z. DeStefano table stops at a(20) ≥ 142; n = 36 not listed)",
+        "src": "https://doi.org/10.5281/zenodo.25242398"
+      }
+    },
+    {
+      "id": "hexagonal-equilateral-free-a350547-n38-335",
+      "kind": "geometry",
+      "family": "hexagonal-equilateral-free-a350547-n23-n40",
+      "release": "combinatorial-designs",
+      "subdir": "releases/343-hexagonal-equilateral-free-a350547-n23-n40",
+      "commit": "77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd",
+      "target": "Maximum equilateral-triangle-free subset a(38) of the hexagonal lattice section H(38) (lower bound, OEIS A350547)",
+      "ours": "335 points in H(38) (4,447 lattice points) with no equilateral triangle",
+      "points": [
+        "a(38) ≥ 335: 335 distinct points in H(38) (|H(38)| = 4,447), none of the C(335, 3) = 6,209,895 triples equilateral (axis-aligned or tilted); maximal (0 addable points in H(38) \\ S) · file releases/343-hexagonal-equilateral-free-a350547-n23-n40/sets/hex_n38_335.txt",
+        "verifier releases/343-hexagonal-equilateral-free-a350547-n23-n40/verify_a350547_n23_n40.py · prior-art record releases/343-hexagonal-equilateral-free-a350547-n23-n40/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash (A350547, doi:10.5281/zenodo.25242398, 2026-12-15): a(31) ≥ 201 implies a(32)..a(40) ≥ 201 by monotonicity (strongest prior published bound for n = 32..40)",
+          "source": "https://doi.org/10.5281/zenodo.25242398",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "VerifyHash (A350547, doi:10.5281/zenodo.25242202, 2026-12-15): a(22) ≥ 175 implies a(23)..a(30) ≥ 175 by monotonicity (strongest prior published bound for n = 23..30)",
+          "source": "https://doi.org/10.5281/zenodo.25242202",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. DeStefano (Notes on A350547): companion table stops at a(20) ≥ 142 (implies a(n) ≥ 142 for n ≥ 21 by monotonicity; no values or bounds listed for n ≥ 21)",
+          "source": "https://mathmasterzach.pages.dev/Math/A350547.html",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. Polansky (2019 honors thesis, cited on OEIS A240114): constructs 12² = 144 equilateral-triangle-free points in P_49 ⊂ H(49)",
+          "source": "https://www.sas.rochester.edu/mth/undergraduate/honorspaperspdfs/zachpolansky19.pdf",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A350547 (Z. DeStefano, Jan 2022): exact a(0..6) = 1, 4, 9, 15, 22, 28, 36 and lower bounds a(7) ≥ 44, a(8) ≥ 52, a(9) ≥ 60 (no terms for n ≥ 10); Devin Liu (2026-12-11, doi:10.5281/zenodo.25098600) gives a(9) ≥ 61",
+          "source": "https://oeis.org/A350547",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+134 points above the strongest prior published bound 201 (monotonicity from VerifyHash's a(31) ≥ 201, doi:10.5281/zenodo.25242398; +193 above monotonicity from Z. DeStefano's a(20) ≥ 142); no exact value or upper bound for a(38) is claimed",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/343-hexagonal-equilateral-free-a350547-n23-n40 at commit 77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd (= tag v1.73.0 of combinatorial-designs): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from scratch from the lattice definition, sharing no code with the release): 335 distinct Eisenstein-integer points (a, b) with cube coordinates (a, −b, b − a) summing to 0 and max(|a|, |b|, |a − b|) ≤ 38 (|H(38)| = 4,447); exhaustive pairwise ±60-degree rotation check in exact 2D integer Cartesian coordinates (X, Y) = (2a − b, b) with squared-distance metric dX² + 3dY² confirmed 0 equilateral triangles (axis-aligned or tilted) among all C(335, 3) = 6,209,895 triples; maximality (0 addable points in H(38) \\ S) confirmed. Bundled verify_a350547_n23_n40.py: passed on all 10 sets (n = 23, 24, 26, 28, 30, 32, 34, 36, 38, 40) via exhaustive ordered-pair Eisenstein rotation checks, with all fail-closed mutation tests (axis-aligned triangle, tilted triangle, insertion maximality, region membership) rejected and printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25242911 checked via the Zenodo API (version 1.73.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A350547 b-file (exact a(0..6) = 1, 4, 9, 15, 22, 28, 36), live Z. DeStefano A350547 page (stops at a(20) ≥ 142), live Zenodo API search for A350547 (prior VerifyHash 25242202 gives a(22) ≥ 175 and 25242398 gives a(31) ≥ 201), web search for A350547 lower bounds, and PRIOR_ART_PROOF.json sources (OEIS A350547, A240114; Z. DeStefano; Devin Liu 25098600; VerifyHash 25242202 and 25242398; Z. Polansky 2019 thesis; arXiv:2405.00923, arXiv:2611.20408)."
+      },
+      "doi": "10.5281/zenodo.25242911",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 201,
+        "after": 335,
+        "by": "VerifyHash (A350547)",
+        "note": "monotonicity from earlier a(31) ≥ 201 (Z. DeStefano table stops at a(20) ≥ 142; n = 38 not listed)",
+        "src": "https://doi.org/10.5281/zenodo.25242398"
+      }
+    },
+    {
+      "id": "hexagonal-equilateral-free-a350547-n40-352",
+      "kind": "geometry",
+      "family": "hexagonal-equilateral-free-a350547-n23-n40",
+      "release": "combinatorial-designs",
+      "subdir": "releases/343-hexagonal-equilateral-free-a350547-n23-n40",
+      "commit": "77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd",
+      "target": "Maximum equilateral-triangle-free subset a(40) of the hexagonal lattice section H(40) (lower bound, OEIS A350547)",
+      "ours": "352 points in H(40) (4,921 lattice points) with no equilateral triangle",
+      "points": [
+        "a(40) ≥ 352: 352 distinct points in H(40) (|H(40)| = 4,921), none of the C(352, 3) = 7,207,200 triples equilateral (axis-aligned or tilted); maximal (0 addable points in H(40) \\ S) · file releases/343-hexagonal-equilateral-free-a350547-n23-n40/sets/hex_n40_352.txt",
+        "verifier releases/343-hexagonal-equilateral-free-a350547-n23-n40/verify_a350547_n23_n40.py · prior-art record releases/343-hexagonal-equilateral-free-a350547-n23-n40/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash (A350547, doi:10.5281/zenodo.25242398, 2026-12-15): a(31) ≥ 201 implies a(32)..a(40) ≥ 201 by monotonicity (strongest prior published bound for n = 32..40)",
+          "source": "https://doi.org/10.5281/zenodo.25242398",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "VerifyHash (A350547, doi:10.5281/zenodo.25242202, 2026-12-15): a(22) ≥ 175 implies a(23)..a(30) ≥ 175 by monotonicity (strongest prior published bound for n = 23..30)",
+          "source": "https://doi.org/10.5281/zenodo.25242202",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. DeStefano (Notes on A350547): companion table stops at a(20) ≥ 142 (implies a(n) ≥ 142 for n ≥ 21 by monotonicity; no values or bounds listed for n ≥ 21)",
+          "source": "https://mathmasterzach.pages.dev/Math/A350547.html",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Z. Polansky (2019 honors thesis, cited on OEIS A240114): constructs 12² = 144 equilateral-triangle-free points in P_49 ⊂ H(49)",
+          "source": "https://www.sas.rochester.edu/mth/undergraduate/honorspaperspdfs/zachpolansky19.pdf",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A350547 (Z. DeStefano, Jan 2022): exact a(0..6) = 1, 4, 9, 15, 22, 28, 36 and lower bounds a(7) ≥ 44, a(8) ≥ 52, a(9) ≥ 60 (no terms for n ≥ 10); Devin Liu (2026-12-11, doi:10.5281/zenodo.25098600) gives a(9) ≥ 61",
+          "source": "https://oeis.org/A350547",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+151 points above the strongest prior published bound 201 (monotonicity from VerifyHash's a(31) ≥ 201, doi:10.5281/zenodo.25242398; +210 above monotonicity from Z. DeStefano's a(20) ≥ 142); no exact value or upper bound for a(40) is claimed",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/343-hexagonal-equilateral-free-a350547-n23-n40 at commit 77cce7b9730c9e3e034764e6d0ed44efdbb0e9cd (= tag v1.73.0 of combinatorial-designs): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from scratch from the lattice definition, sharing no code with the release): 352 distinct Eisenstein-integer points (a, b) with cube coordinates (a, −b, b − a) summing to 0 and max(|a|, |b|, |a − b|) ≤ 40 (|H(40)| = 4,921); exhaustive pairwise ±60-degree rotation check in exact 2D integer Cartesian coordinates (X, Y) = (2a − b, b) with squared-distance metric dX² + 3dY² confirmed 0 equilateral triangles (axis-aligned or tilted) among all C(352, 3) = 7,207,200 triples; maximality (0 addable points in H(40) \\ S) confirmed. Bundled verify_a350547_n23_n40.py: passed on all 10 sets (n = 23, 24, 26, 28, 30, 32, 34, 36, 38, 40) via exhaustive ordered-pair Eisenstein rotation checks, with all fail-closed mutation tests (axis-aligned triangle, tilted triangle, insertion maximality, region membership) rejected and printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25242911 checked via the Zenodo API (version 1.73.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A350547 b-file (exact a(0..6) = 1, 4, 9, 15, 22, 28, 36), live Z. DeStefano A350547 page (stops at a(20) ≥ 142), live Zenodo API search for A350547 (prior VerifyHash 25242202 gives a(22) ≥ 175 and 25242398 gives a(31) ≥ 201), web search for A350547 lower bounds, and PRIOR_ART_PROOF.json sources (OEIS A350547, A240114; Z. DeStefano; Devin Liu 25098600; VerifyHash 25242202 and 25242398; Z. Polansky 2019 thesis; arXiv:2405.00923, arXiv:2611.20408)."
+      },
+      "doi": "10.5281/zenodo.25242911",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 201,
+        "after": 352,
+        "by": "VerifyHash (A350547)",
+        "note": "monotonicity from earlier a(31) ≥ 201 (Z. DeStefano table stops at a(20) ≥ 142; n = 40 not listed)",
+        "src": "https://doi.org/10.5281/zenodo.25242398"
       }
     }
   ],
