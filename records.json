@@ -1913,6 +1913,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25234519",
       "page": null
+    },
+    {
+      "id": "torus-kings-4-dependence-a101201-n16-n18",
+      "title": "Kings on the n × n torus attacking at most four others: a(14) ≥ 116, a(16) = 153, a(17) ≥ 172 and a(18) = 194 (OEIS A101201)",
+      "kind": "geometry",
+      "intro": "OEIS A101201: a(n) is the maximum number of kings in the toroidal king's graph on an n × n board such that each king attacks at most four other kings. Explicit maximal boards beyond the last listed OEIS term a(13) = 100 establish a(14) ≥ 116, a(16) = 153, a(17) ≥ 172 and a(18) = 194. The two equalities a(16) = 153 and a(18) = 194 match Joel Cruz Cabrera's published upper bound a(n) ≤ ⌊3n²/5⌋ for n ≥ 3 (cited, not proved in this release; formalized in Lean 4 at joelcanary/lattice-density-lean, Palomar PALOMAR-2026-11-26-000025); for n = 14 (116 vs ⌊3·14²/5⌋ = 117) and n = 17 (172 vs ⌊3·17²/5⌋ = 173), only lower bounds are claimed. OEIS A101201 (rev. #39, Dec 11 2026) lists exact values only through a(13) = 100 (plus a(5k) = 15k²), with no published values or lower bounds for n = 14, 16, 17 or 18. The release is in releases/301-torus-kings-4-dependence-a101201-n16-n18 of the combinatorial-designs repository. Count = number of 4-dependent kings on the n × n torus (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25234539",
+      "page": null
     }
   ],
   "records": [
@@ -69510,6 +69519,186 @@
         "by": "OEIS A103139",
         "note": "lower bound for n = 36; exact values end at a(11) = 73",
         "src": "https://oeis.org/A103139"
+      }
+    },
+    {
+      "id": "torus-kings-4-dependence-a101201-n14-116",
+      "kind": "geometry",
+      "family": "torus-kings-4-dependence-a101201-n16-n18",
+      "release": "combinatorial-designs",
+      "subdir": "releases/301-torus-kings-4-dependence-a101201-n16-n18",
+      "commit": "c6878d6371bbf39a6ca04198fece9b5667a8db57",
+      "target": "Maximum number of 4-dependent kings a(14) on the 14 × 14 torus (OEIS A101201, lower bound)",
+      "ours": "a(14) ≥ 116: explicit maximal 116-king board on the 14 × 14 torus (cited upper bound ⌊3n²/5⌋ = 117)",
+      "points": [
+        "a(14) ≥ 116: explicit 14 × 14 toroidal board with 116 kings, every king attacking at most 4 others, maximal (no single empty square can be added; cited upper bound ⌊3·14²/5⌋ = 117) · file releases/301-torus-kings-4-dependence-a101201-n16-n18/sets/n14_k116.txt",
+        "verifier releases/301-torus-kings-4-dependence-a101201-n16-n18/verify_torus_kings.py · prior-art record releases/301-torus-kings-4-dependence-a101201-n16-n18/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A101201 (rev. #39, Dec 11 2026): exact values listed only through a(13) = 100 (0, 2, 5, 9, 15, 21, 28, 37, 47, 60, 71, 86, 100); no value or lower bound listed for n = 14, 16, 17 or 18. Context only",
+          "source": "https://oeis.org/A101201",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Joel Cruz Cabrera (Nov 26 2026, Palomar PALOMAR-2026-11-26-000025, Lean 4 formalization at joelcanary/lattice-density-lean): proved upper bound a(n) ≤ ⌊3n²/5⌋ for n ≥ 3 (giving 117 for n = 14) with equality a(5k) = 15k² when 5 | n. Cited for upper bound; no construction for n = 14",
+          "source": "https://github.com/joelcanary/lattice-density-lean",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "First published explicit lower bound for a(14) in OEIS A101201 (exact listed terms end at a(13) = 100); lower bound only (1 below Joel Cruz Cabrera's cited upper bound ⌊3·14²/5⌋ = 117), not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/301-torus-kings-4-dependence-a101201-n16-n18 at commit c6878d6 (= tag v1.44.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from the definition, sharing no code with the release): sets/n14_k116.txt is a 14 × 14 toroidal grid with 116 kings, every king has at most 4 occupied Moore neighbours modulo 14 (max degree 4), no single empty cell can be turned into a king without violating the degree-4 rule (maximal), and ⌊3·14²/5⌋ = 117. Bundled verify_torus_kings.py: passed in full (n=14: 116 kings, each attacking at most 4; floor(3n^2/5)=117; damaged copies rejected; [VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25234539 verified via the Zenodo API (version 1.44.0, 2026-12-15, matching title) and CITATION.cff at commit c6878d6. Prior-art sources checked on 2026-12-15: live OEIS A101201 text record and b101201.txt (rev. #39, Dec 11 2026: exact values end at a(13) = 100; formula gives Joel Cruz Cabrera's upper bound a(n) ≤ ⌊3n²/5⌋ for n ≥ 3 with a(5k) = 15k²), PRIOR_ART_PROOF.json sources (OEIS A101201, joelcanary/lattice-density-lean, Palomar PALOMAR-2026-11-26-000025, OEIS A400317, OEIS A103139, arXiv:math/0608140), and web search (no published value or lower bound for n = 14 found)."
+      },
+      "doi": "10.5281/zenodo.25234539",
+      "headline": {
+        "metric": "kings",
+        "higher": true,
+        "before": null,
+        "after": 116,
+        "by": "OEIS A101201 (no value for n = 14)",
+        "note": "first published lower bound for a(14) (cited upper bound ⌊3n²/5⌋ = 117)",
+        "src": "https://oeis.org/A101201"
+      }
+    },
+    {
+      "id": "torus-kings-4-dependence-a101201-n16-153",
+      "kind": "geometry",
+      "family": "torus-kings-4-dependence-a101201-n16-n18",
+      "release": "combinatorial-designs",
+      "subdir": "releases/301-torus-kings-4-dependence-a101201-n16-n18",
+      "commit": "c6878d6371bbf39a6ca04198fece9b5667a8db57",
+      "target": "Maximum number of 4-dependent kings a(16) on the 16 × 16 torus (OEIS A101201, exact via cited upper bound)",
+      "ours": "a(16) = 153: explicit maximal 153-king board on the 16 × 16 torus matching the cited upper bound ⌊3n²/5⌋ = 153",
+      "points": [
+        "a(16) = 153: explicit 16 × 16 toroidal board with 153 kings, every king attacking at most 4 others, maximal (no single empty square can be added), attaining Joel Cruz Cabrera's cited upper bound ⌊3·16²/5⌋ = 153 · file releases/301-torus-kings-4-dependence-a101201-n16-n18/sets/n16_k153.txt",
+        "verifier releases/301-torus-kings-4-dependence-a101201-n16-n18/verify_torus_kings.py · prior-art record releases/301-torus-kings-4-dependence-a101201-n16-n18/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A101201 (rev. #39, Dec 11 2026): exact values listed only through a(13) = 100 (0, 2, 5, 9, 15, 21, 28, 37, 47, 60, 71, 86, 100); no value or lower bound listed for n = 14, 16, 17 or 18. Context only",
+          "source": "https://oeis.org/A101201",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Joel Cruz Cabrera (Nov 26 2026, Palomar PALOMAR-2026-11-26-000025, Lean 4 formalization at joelcanary/lattice-density-lean): proved upper bound a(n) ≤ ⌊3n²/5⌋ for n ≥ 3 (giving 153 for n = 16) with equality a(5k) = 15k² when 5 | n. Cited for upper bound; no construction for n = 16",
+          "source": "https://github.com/joelcanary/lattice-density-lean",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "First published explicit construction and exact value for a(16) in OEIS A101201 (exact listed terms end at a(13) = 100); equality a(16) = 153 rests on Joel Cruz Cabrera's cited upper bound a(n) ≤ ⌊3n²/5⌋ for n ≥ 3",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/301-torus-kings-4-dependence-a101201-n16-n18 at commit c6878d6 (= tag v1.44.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from the definition, sharing no code with the release): sets/n16_k153.txt is a 16 × 16 toroidal grid with 153 kings, every king has at most 4 occupied Moore neighbours modulo 16 (max degree 4), no single empty cell can be turned into a king without violating the degree-4 rule (maximal), and ⌊3·16²/5⌋ = 153. Bundled verify_torus_kings.py: passed in full (n=16: 153 kings, each attacking at most 4; floor(3n^2/5)=153; damaged copies rejected; [VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25234539 verified via the Zenodo API (version 1.44.0, 2026-12-15, matching title) and CITATION.cff at commit c6878d6. Prior-art sources checked on 2026-12-15: live OEIS A101201 text record and b101201.txt (rev. #39, Dec 11 2026: exact values end at a(13) = 100; formula gives Joel Cruz Cabrera's upper bound a(n) ≤ ⌊3n²/5⌋ for n ≥ 3 with a(5k) = 15k²), PRIOR_ART_PROOF.json sources (OEIS A101201, joelcanary/lattice-density-lean, Palomar PALOMAR-2026-11-26-000025, OEIS A400317, OEIS A103139, arXiv:math/0608140), and web search (no published value or lower bound for n = 16 found)."
+      },
+      "doi": "10.5281/zenodo.25234539",
+      "headline": {
+        "metric": "kings",
+        "higher": true,
+        "before": null,
+        "after": 153,
+        "by": "OEIS A101201 (no value for n = 16)",
+        "note": "first published exact value for a(16) (attaining cited upper bound ⌊3n²/5⌋ = 153)",
+        "src": "https://oeis.org/A101201"
+      }
+    },
+    {
+      "id": "torus-kings-4-dependence-a101201-n17-172",
+      "kind": "geometry",
+      "family": "torus-kings-4-dependence-a101201-n16-n18",
+      "release": "combinatorial-designs",
+      "subdir": "releases/301-torus-kings-4-dependence-a101201-n16-n18",
+      "commit": "c6878d6371bbf39a6ca04198fece9b5667a8db57",
+      "target": "Maximum number of 4-dependent kings a(17) on the 17 × 17 torus (OEIS A101201, lower bound)",
+      "ours": "a(17) ≥ 172: explicit maximal 172-king board on the 17 × 17 torus (cited upper bound ⌊3n²/5⌋ = 173)",
+      "points": [
+        "a(17) ≥ 172: explicit 17 × 17 toroidal board with 172 kings, every king attacking at most 4 others, maximal (no single empty square can be added; cited upper bound ⌊3·17²/5⌋ = 173) · file releases/301-torus-kings-4-dependence-a101201-n16-n18/sets/n17_k172.txt",
+        "verifier releases/301-torus-kings-4-dependence-a101201-n16-n18/verify_torus_kings.py · prior-art record releases/301-torus-kings-4-dependence-a101201-n16-n18/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A101201 (rev. #39, Dec 11 2026): exact values listed only through a(13) = 100 (0, 2, 5, 9, 15, 21, 28, 37, 47, 60, 71, 86, 100); no value or lower bound listed for n = 14, 16, 17 or 18. Context only",
+          "source": "https://oeis.org/A101201",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Joel Cruz Cabrera (Nov 26 2026, Palomar PALOMAR-2026-11-26-000025, Lean 4 formalization at joelcanary/lattice-density-lean): proved upper bound a(n) ≤ ⌊3n²/5⌋ for n ≥ 3 (giving 173 for n = 17) with equality a(5k) = 15k² when 5 | n. Cited for upper bound; no construction for n = 17",
+          "source": "https://github.com/joelcanary/lattice-density-lean",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "First published explicit lower bound for a(17) in OEIS A101201 (exact listed terms end at a(13) = 100); lower bound only (1 below Joel Cruz Cabrera's cited upper bound ⌊3·17²/5⌋ = 173), not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/301-torus-kings-4-dependence-a101201-n16-n18 at commit c6878d6 (= tag v1.44.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from the definition, sharing no code with the release): sets/n17_k172.txt is a 17 × 17 toroidal grid with 172 kings, every king has at most 4 occupied Moore neighbours modulo 17 (max degree 4), no single empty cell can be turned into a king without violating the degree-4 rule (maximal), and ⌊3·17²/5⌋ = 173. Bundled verify_torus_kings.py: passed in full (n=17: 172 kings, each attacking at most 4; floor(3n^2/5)=173; damaged copies rejected; [VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25234539 verified via the Zenodo API (version 1.44.0, 2026-12-15, matching title) and CITATION.cff at commit c6878d6. Prior-art sources checked on 2026-12-15: live OEIS A101201 text record and b101201.txt (rev. #39, Dec 11 2026: exact values end at a(13) = 100; formula gives Joel Cruz Cabrera's upper bound a(n) ≤ ⌊3n²/5⌋ for n ≥ 3 with a(5k) = 15k²), PRIOR_ART_PROOF.json sources (OEIS A101201, joelcanary/lattice-density-lean, Palomar PALOMAR-2026-11-26-000025, OEIS A400317, OEIS A103139, arXiv:math/0608140), and web search (no published value or lower bound for n = 17 found)."
+      },
+      "doi": "10.5281/zenodo.25234539",
+      "headline": {
+        "metric": "kings",
+        "higher": true,
+        "before": null,
+        "after": 172,
+        "by": "OEIS A101201 (no value for n = 17)",
+        "note": "first published lower bound for a(17) (cited upper bound ⌊3n²/5⌋ = 173)",
+        "src": "https://oeis.org/A101201"
+      }
+    },
+    {
+      "id": "torus-kings-4-dependence-a101201-n18-194",
+      "kind": "geometry",
+      "family": "torus-kings-4-dependence-a101201-n16-n18",
+      "release": "combinatorial-designs",
+      "subdir": "releases/301-torus-kings-4-dependence-a101201-n16-n18",
+      "commit": "c6878d6371bbf39a6ca04198fece9b5667a8db57",
+      "target": "Maximum number of 4-dependent kings a(18) on the 18 × 18 torus (OEIS A101201, exact via cited upper bound)",
+      "ours": "a(18) = 194: explicit maximal 194-king board on the 18 × 18 torus matching the cited upper bound ⌊3n²/5⌋ = 194",
+      "points": [
+        "a(18) = 194: explicit 18 × 18 toroidal board with 194 kings, every king attacking at most 4 others, maximal (no single empty square can be added), attaining Joel Cruz Cabrera's cited upper bound ⌊3·18²/5⌋ = 194 · file releases/301-torus-kings-4-dependence-a101201-n16-n18/sets/n18_k194.txt",
+        "verifier releases/301-torus-kings-4-dependence-a101201-n16-n18/verify_torus_kings.py · prior-art record releases/301-torus-kings-4-dependence-a101201-n16-n18/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A101201 (rev. #39, Dec 11 2026): exact values listed only through a(13) = 100 (0, 2, 5, 9, 15, 21, 28, 37, 47, 60, 71, 86, 100); no value or lower bound listed for n = 14, 16, 17 or 18. Context only",
+          "source": "https://oeis.org/A101201",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Joel Cruz Cabrera (Nov 26 2026, Palomar PALOMAR-2026-11-26-000025, Lean 4 formalization at joelcanary/lattice-density-lean): proved upper bound a(n) ≤ ⌊3n²/5⌋ for n ≥ 3 (giving 194 for n = 18) with equality a(5k) = 15k² when 5 | n. Cited for upper bound; no construction for n = 18",
+          "source": "https://github.com/joelcanary/lattice-density-lean",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "First published explicit construction and exact value for a(18) in OEIS A101201 (exact listed terms end at a(13) = 100); equality a(18) = 194 rests on Joel Cruz Cabrera's cited upper bound a(n) ≤ ⌊3n²/5⌋ for n ≥ 3",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/301-torus-kings-4-dependence-a101201-n16-n18 at commit c6878d6 (= tag v1.44.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from the definition, sharing no code with the release): sets/n18_k194.txt is a 18 × 18 toroidal grid with 194 kings, every king has at most 4 occupied Moore neighbours modulo 18 (max degree 4), no single empty cell can be turned into a king without violating the degree-4 rule (maximal), and ⌊3·18²/5⌋ = 194. Bundled verify_torus_kings.py: passed in full (n=18: 194 kings, each attacking at most 4; floor(3n^2/5)=194; damaged copies rejected; [VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25234539 verified via the Zenodo API (version 1.44.0, 2026-12-15, matching title) and CITATION.cff at commit c6878d6. Prior-art sources checked on 2026-12-15: live OEIS A101201 text record and b101201.txt (rev. #39, Dec 11 2026: exact values end at a(13) = 100; formula gives Joel Cruz Cabrera's upper bound a(n) ≤ ⌊3n²/5⌋ for n ≥ 3 with a(5k) = 15k²), PRIOR_ART_PROOF.json sources (OEIS A101201, joelcanary/lattice-density-lean, Palomar PALOMAR-2026-11-26-000025, OEIS A400317, OEIS A103139, arXiv:math/0608140), and web search (no published value or lower bound for n = 18 found)."
+      },
+      "doi": "10.5281/zenodo.25234539",
+      "headline": {
+        "metric": "kings",
+        "higher": true,
+        "before": null,
+        "after": 194,
+        "by": "OEIS A101201 (no value for n = 18)",
+        "note": "first published exact value for a(18) (attaining cited upper bound ⌊3n²/5⌋ = 194)",
+        "src": "https://oeis.org/A101201"
       }
     }
   ],
