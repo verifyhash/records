@@ -1751,6 +1751,15 @@
       "release": null,
       "doi": null,
       "page": null
+    },
+    {
+      "id": "max-triangulations-12-20-points",
+      "title": "Point sets of 12 to 20 points with many triangulations (OEIS A063545)",
+      "kind": "geometry",
+      "intro": "OEIS A063545: a(n) is the largest number of triangulations of a set of n points in the plane; here the points are in general position (no three collinear). The OEIS entry lists a(3) to a(11) = 1, 2, 5, 14, 42, 150, 780, 4550, 26888 and nothing for n ≥ 12. Oswin Aichholzer's page \"Counting Triangulations - Olympics\" (TU Graz) gives the best examples found for up to 20 points, with coordinate files: 168,942 (n = 12), 1,098,904 (13), 7,281,984 (14), 49,789,428 (15), 342,305,320 (16), 2,410,168,190 (17), 17,309,628,327 (18), 124,724,759,130 (19) and 918,462,742,512 (20). Santos and Seidel (2003) quote its n = 18 value as the greatest known. These are lower bounds for a(n), not proven optimal. VerifyHash has no release for this target. Triangulations = exact number of triangulations of the point set (higher is better).",
+      "release": null,
+      "doi": null,
+      "page": null
     }
   ],
   "records": [
@@ -66911,6 +66920,52 @@
         "file": null,
         "verified": "2026-12-15",
         "how": "values read from the Figure 13 plot image in the arXiv source and confirmed attainable with separately found point sets; paper-only, no point sets published for these two sizes"
+      }
+    },
+    {
+      "id": "max-triangulations-12-20-points",
+      "kind": "geometry",
+      "family": "max-triangulations-12-20-points",
+      "release": null,
+      "commit": null,
+      "target": "Largest number of triangulations a(n) of n points in general position in the plane, n = 12 to 20 (lower bounds)",
+      "ours": null,
+      "points": [],
+      "compared_with": [
+        {
+          "text": "O. Aichholzer, Counting Triangulations - Olympics (TU Graz web page), table \"Best examples (so far) for up to 20 vertices\", maximizing sets: 168,942 (n = 12), 1,098,904 (13), 7,281,984 (14), 49,789,428 (15), 342,305,320 (16), 2,410,168,190 (17), 17,309,628,327 (18), 124,724,759,130 (19) and 918,462,742,512 (20)",
+          "source": "http://www.ist.tugraz.at/staff/aichholzer/research/rp/triangulations/counting/",
+          "recounted": true,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "F. Santos and R. Seidel, A better upper bound on the number of triangulations of a planar point set, J. Combin. Theory Ser. A 102(1):186-193, 2003 (arXiv:math/0204045), Section 2: \"The greatest number of triangulations for n = 18 known so far is 17 309 628 327\", citing O. Aichholzer and H. Krasser, The point set order type data base, CCCG 2001, and the Counting Triangulations page",
+          "source": "https://arxiv.org/abs/math/0204045",
+          "recounted": true,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A063545: terms listed for n = 3 to 11 only, a(11) = 26888",
+          "source": "https://oeis.org/A063545",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "others-only",
+      "holder": "Oswin Aichholzer (TU Graz, Counting Triangulations page)",
+      "note": "VerifyHash has published no point set for this target. An unreleased VerifyHash bundle for n = 12 to 20 was audited before release: its reported counts equal Aichholzer's at n = 12 and 14 and are lower at n = 13, 15, 18 and 20. Its reported counts at n = 16, 17 and 19 are higher, but those sets are not public and were not re-checked for this row, so they are not counted. The holder is for the best published values.",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "table read from the archived copy of the page (https://web.archive.org/web/20250912025219/http://www.ist.tugraz.at/staff/aichholzer/research/rp/triangulations/counting/); the live server timed out. The coordinate files set12.xy to set20.xy were taken from 2003 and 2004 archive copies of the page's earlier address (www.igi.tugraz.at/oaich/triangulations/counting/). Each set was checked to have n points with no three collinear (convex hull of 3 points) and its triangulations were counted exactly with a separately written integer-only sweep over marked monotone paths, once in the given orientation and once rotated by 90 degrees: all nine counts equal the table in both orientations. The same program gives 26,888 for the page's 11-point set, matching OEIS a(11). The n = 18 quotation was read in the text of arXiv:math/0204045. Two web searches found no larger published value for n = 12 to 20"
+      },
+      "better": {
+        "name": "Oswin Aichholzer",
+        "summary": "a(12) ≥ 168,942, a(13) ≥ 1,098,904, a(14) ≥ 7,281,984, a(15) ≥ 49,789,428, a(16) ≥ 342,305,320, a(17) ≥ 2,410,168,190, a(18) ≥ 17,309,628,327, a(19) ≥ 124,724,759,130, a(20) ≥ 918,462,742,512, with point coordinates",
+        "where": "Counting Triangulations - Olympics, TU Graz, table of best examples for up to 20 vertices",
+        "url": "https://web.archive.org/web/20250912025219/http://www.ist.tugraz.at/staff/aichholzer/research/rp/triangulations/counting/",
+        "file": "https://web.archive.org/web/20030912021851id_/http://www.igi.tugraz.at:80/oaich/triangulations/counting/set18.xy",
+        "verified": "2026-12-15",
+        "how": "all nine published point sets recounted exactly in two orientations, equal to the table; the linked file is the 18-point set, the others are set12.xy to set20.xy in the same directory"
       }
     }
   ],
