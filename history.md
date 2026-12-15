@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-15
 
-**75 verified release(s) published.**
+**76 verified release(s) published.**
 
+- **[`355` — (K_2,K_{1,5})-URD(180;9,102)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.84.0)** · `2026-12-15T23:44:16Z` — DOI [`10.5281/zenodo.25260205`](https://doi.org/10.5281/zenodo.25260205) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/355-uniformly-resolvable-k2-k15-urd-180/SHA256SUMS.ots)
+  - Prior best beaten: Jehyun Lee and Melissa Keranen, 'Uniformly resolvable decompositions of K_v into 1-factors and odd n-star factors' (arXiv:2504.15148, 2025-04-21, https://arxiv.org/abs/2504.15148, Theorem 5.2): for od… ([arXiv:2504.15148](https://arxiv.org/abs/2504.15148), [arXiv:2504.15148v1](https://arxiv.org/html/2504.15148v1), [arXiv:2504.15142](https://arxiv.org/abs/2504.15142))
 - **[`354` — Maximum induced trees in the n x n grid graph, n = 16 to 20](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.83.0)** · `2026-12-15T23:13:53Z` — DOI [`10.5281/zenodo.25259398`](https://doi.org/10.5281/zenodo.25259398) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/354-max-induced-tree-grid-16-to-20/SHA256SUMS.ots)
   - Prior best beaten: OEIS A360921 (https://oeis.org/A360921, last updated 2026-09-28; b-file https://oeis.org/A360921/b360921.txt) lists exactly 15 terms a(1..15) = 1, 3, 7, 12, 19, 26, 36, 46, 59, 72, 87, 102, 120, 138, … ([oeis.org](https://oeis.org/A360921), [oeis.org](https://oeis.org/A360921/b360921.txt), [oeis.org](https://oeis.org/A360920))
 - **[`353` — Uniformly resolvable (K_2, K_{1,5})-decompositions URD(K_v; r, s) of K_54, K_66 and K_78](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.82.0)** · `2026-12-15T23:06:22Z` — DOI [`10.5281/zenodo.25259085`](https://doi.org/10.5281/zenodo.25259085) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/353-uniformly-resolvable-k2-k15-urd-54-66-78/SHA256SUMS.ots)

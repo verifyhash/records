@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**284 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-15 23:43 UTC`).
+**285 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-15 23:46 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -132,6 +132,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `355` | `2026-12-15 23:44:16 UTC` | [**`uniformly-resolvable-k2-k15-urd-180`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.84.0) | [`10.5281/zenodo.25260205`](https://doi.org/10.5281/zenodo.25260205) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/355-uniformly-resolvable-k2-k15-urd-180/SHA256SUMS.ots) | (K_2,K_{1,5})-URD(180;9,102) |
 | `354` | `2026-12-15 23:13:53 UTC` | [**`max-induced-tree-grid-16-to-20`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.83.0) | [`10.5281/zenodo.25259398`](https://doi.org/10.5281/zenodo.25259398) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/354-max-induced-tree-grid-16-to-20/SHA256SUMS.ots) | Maximum induced trees in the n x n grid graph, n = 16 to 20 |
 | `353` | `2026-12-15 23:06:22 UTC` | [**`uniformly-resolvable-k2-k15-urd-54-66-78`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.82.0) | [`10.5281/zenodo.25259085`](https://doi.org/10.5281/zenodo.25259085) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/353-uniformly-resolvable-k2-k15-urd-54-66-78/SHA256SUMS.ots) | Uniformly resolvable (K_2, K_{1,5})-decompositions URD(K_v; r, s) of K_54, K_66 and K_78 |
 | `352` | `2026-12-15 21:20:46 UTC` | [**`maximal-independent-sets-king-graph-11-12-x-n`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.81.0) | [`10.5281/zenodo.25255453`](https://doi.org/10.5281/zenodo.25255453) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/352-maximal-independent-sets-king-graph-11-12-x-n/SHA256SUMS.ots) | Maximal independent sets in the 11 x n and 12 x n king graphs, n <= 2000 |
