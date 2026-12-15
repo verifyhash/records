@@ -2208,6 +2208,15 @@
       "release": "bilinear-and-fmm",
       "doi": "10.5281/zenodo.25244627",
       "page": null
+    },
+    {
+      "id": "minimum-dominating-sets-grid-p8-p9-n120",
+      "title": "Number of minimum dominating sets of the grid graphs P_8 × P_n and P_9 × P_n for n = 1..120 (OEIS A350820)",
+      "kind": "geometry",
+      "intro": "OEIS A350820: T(m, n) is the number of minimum dominating sets (dominating sets of smallest cardinality γ(P_m × P_n)) in the m × n grid graph P_m × P_n. Exact column-transfer dynamic programming in the (min, count) semiring gives all 120 exact pairs (γ(P_m × P_n), T(m, n)) for row m = 8 (n = 1..120, up to γ(P_8 × P_120) = 226, T(8, 120) = 262,592) and row m = 9 (n = 1..120, up to γ(P_9 × P_120) = 252, T(9, 120) = 95,944,704), adding 169 new exact cells (84 in row 8 for n = 37..120, 85 in row 9 for n = 36..120) beyond the live OEIS A350820 b-file (Andrew Howroyd / Stephan Mertens, 946 terms = antidiagonals covering m + n ≤ 44, which stops at T(8, 36) = 218,568 and T(9, 35) = 781,563) and Mertens (arXiv:2408.08053, Tables 3 & 5). Dedicated OEIS row sequences exist only for rows 1–4 (A347633, A347558, A350821, A350822) and the main diagonal A347632 covers only n = 1..22. The release is in releases/345-minimum-dominating-sets-grid-p8-p9-n120 of the combinatorial-designs repository. Exact terms = number of exact row terms T(m, n) computed from n = 1 (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25244764",
+      "page": null
     }
   ],
   "records": [
@@ -75955,6 +75964,96 @@
         "by": "Khoruzhii, Gelß, and Pokutta (ISSAC 2026)",
         "note": "Z & Q best (arXiv:2511.10786)",
         "src": "https://arxiv.org/abs/2511.10786"
+      }
+    },
+    {
+      "id": "minimum-dominating-sets-grid-p8-n120",
+      "kind": "geometry",
+      "family": "minimum-dominating-sets-grid-p8-p9-n120",
+      "release": "combinatorial-designs",
+      "subdir": "releases/345-minimum-dominating-sets-grid-p8-p9-n120",
+      "commit": "f9b04cf909693452d7e35fa93559b9bbc6530171",
+      "target": "Exact number of minimum dominating sets T(8, n) in the grid graph P_8 × P_n (OEIS A350820, row 8)",
+      "ours": "120 exact terms (n = 1..120), 84 new beyond OEIS A350820 (n ≤ 36)",
+      "points": [
+        "T(8, n) and γ(P_8 × P_n) exact for n = 1..120 (84 new terms n = 37..120; T(8, 37) = 916,850 with γ = 71; T(8, 60) = 3,265,312 with γ = 114; T(8, 120) = 262,592 with γ = 226); all 36 overlapping terms n = 1..36 match OEIS A350820 b-file identically · file releases/345-minimum-dominating-sets-grid-p8-p9-n120/graphs/A350820_rows_m8_m9.txt",
+        "verifier releases/345-minimum-dominating-sets-grid-p8-p9-n120/verify_mds_count_grid.py · prior-art record releases/345-minimum-dominating-sets-grid-p8-p9-n120/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A350820 / b350820.txt (Andrew Howroyd / Stephan Mertens, 946 terms = antidiagonals covering m + n ≤ 44) and Mertens, arXiv:2408.08053 (Tables 3 & 5): publish row 8 only up to T(8, 36) = 218,568 (γ = 69) and row 9 only up to T(9, 35) = 781,563 (γ = 75)",
+          "source": "https://oeis.org/A350820/b350820.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A347632 (main diagonal T(n, n), n = 1..22, a(22) = 200,997,249,200) and row sequences A347633 / A347558 / A350821 / A350822 (rows 1–4 only; no dedicated OEIS sequence exists for rows 8 or 9)",
+          "source": "https://oeis.org/A350820",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+84 new exact terms (n = 37..120) beyond the live OEIS A350820 b-file / Mertens (arXiv:2408.08053) frontier n = 36",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/345-minimum-dominating-sets-grid-p8-p9-n120 at commit f9b04cf909693452d7e35fa93559b9bbc6530171 (= annotated tag v1.75.0 of combinatorial-designs): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using an independent 3-state-per-row {in D, dominated, undominated} column-transfer DP in 128-bit integer arithmetic sharing no code with the release): recomputed all 240 exact pairs (γ(P_m × P_n), T(m, n)) for m = 8, 9 and n = 1..120 (including T(8, 37) = 916,850, T(8, 120) = 262,592, T(9, 36) = 465,440, T(9, 120) = 95,944,704), matching graphs/A350820_rows_m8_m9.txt and all README table rows with 0 mismatches; cross-checked against live OEIS b350820.txt (all 71 overlapping cells flagged P — 36 in row 8, 35 in row 9 — match identically, and all 169 cells flagged N lie strictly beyond m + n ≤ 44). Bundled verify_mds_count_grid.py: passed all 3 stages (exhaustive brute-force validation on all grids with m*n ≤ 20 plus transpose consistency, full recomputation of all 240 rows for m = 8, 9 and n = 1..120, and fail-closed mutation tests) and printed [VERIFY PASS] 240 values of gamma(P_m x P_n) and T(m,n) recomputed exactly (169 of them new beyond the published m+n<=44 range). Zenodo DOI 10.5281/zenodo.25244764 checked via the Zenodo API (version 1.75.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A350820 and b350820.txt (946 terms = antidiagonals covering m + n ≤ 44, ending row 8 at T(8, 36) = 218,568 and row 9 at T(9, 35) = 781,563; dedicated row sequences only for rows 1–4: A347633, A347558, A350821, A350822), live OEIS A347632 (main diagonal n = 1..22, a(22) = 200,997,249,200), live OEIS A350823 (domination numbers b-file, 276 terms), arXiv:2408.08053 (Mertens 2024, Domination Polynomials of the Grid, the Cylinder, the Torus, and the King Graph), web search for T(8, 37) = 916850 / T(9, 36) = 465440, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25244764",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 36,
+        "after": 120,
+        "by": "OEIS A350820 (Mertens / Howroyd)",
+        "note": "b-file and arXiv:2408.08053 cover m + n ≤ 44, so row 8 stops at T(8, 36) = 218,568",
+        "src": "https://oeis.org/A350820/b350820.txt"
+      }
+    },
+    {
+      "id": "minimum-dominating-sets-grid-p9-n120",
+      "kind": "geometry",
+      "family": "minimum-dominating-sets-grid-p8-p9-n120",
+      "release": "combinatorial-designs",
+      "subdir": "releases/345-minimum-dominating-sets-grid-p8-p9-n120",
+      "commit": "f9b04cf909693452d7e35fa93559b9bbc6530171",
+      "target": "Exact number of minimum dominating sets T(9, n) in the grid graph P_9 × P_n (OEIS A350820, row 9)",
+      "ours": "120 exact terms (n = 1..120), 85 new beyond OEIS A350820 (n ≤ 35)",
+      "points": [
+        "T(9, n) and γ(P_9 × P_n) exact for n = 1..120 (85 new terms n = 36..120; T(9, 36) = 465,440 with γ = 77; T(9, 60) = 3,170,320 with γ = 127; T(9, 120) = 95,944,704 with γ = 252); all 35 overlapping terms n = 1..35 match OEIS A350820 b-file identically · file releases/345-minimum-dominating-sets-grid-p8-p9-n120/graphs/A350820_rows_m8_m9.txt",
+        "verifier releases/345-minimum-dominating-sets-grid-p8-p9-n120/verify_mds_count_grid.py · prior-art record releases/345-minimum-dominating-sets-grid-p8-p9-n120/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A350820 / b350820.txt (Andrew Howroyd / Stephan Mertens, 946 terms = antidiagonals covering m + n ≤ 44) and Mertens, arXiv:2408.08053 (Tables 3 & 5): publish row 8 only up to T(8, 36) = 218,568 (γ = 69) and row 9 only up to T(9, 35) = 781,563 (γ = 75)",
+          "source": "https://oeis.org/A350820/b350820.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A347632 (main diagonal T(n, n), n = 1..22, a(22) = 200,997,249,200) and row sequences A347633 / A347558 / A350821 / A350822 (rows 1–4 only; no dedicated OEIS sequence exists for rows 8 or 9)",
+          "source": "https://oeis.org/A350820",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+85 new exact terms (n = 36..120) beyond the live OEIS A350820 b-file / Mertens (arXiv:2408.08053) frontier n = 35",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/345-minimum-dominating-sets-grid-p8-p9-n120 at commit f9b04cf909693452d7e35fa93559b9bbc6530171 (= annotated tag v1.75.0 of combinatorial-designs): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using an independent 3-state-per-row {in D, dominated, undominated} column-transfer DP in 128-bit integer arithmetic sharing no code with the release): recomputed all 240 exact pairs (γ(P_m × P_n), T(m, n)) for m = 8, 9 and n = 1..120 (including T(8, 37) = 916,850, T(8, 120) = 262,592, T(9, 36) = 465,440, T(9, 120) = 95,944,704), matching graphs/A350820_rows_m8_m9.txt and all README table rows with 0 mismatches; cross-checked against live OEIS b350820.txt (all 71 overlapping cells flagged P — 36 in row 8, 35 in row 9 — match identically, and all 169 cells flagged N lie strictly beyond m + n ≤ 44). Bundled verify_mds_count_grid.py: passed all 3 stages (exhaustive brute-force validation on all grids with m*n ≤ 20 plus transpose consistency, full recomputation of all 240 rows for m = 8, 9 and n = 1..120, and fail-closed mutation tests) and printed [VERIFY PASS] 240 values of gamma(P_m x P_n) and T(m,n) recomputed exactly (169 of them new beyond the published m+n<=44 range). Zenodo DOI 10.5281/zenodo.25244764 checked via the Zenodo API (version 1.75.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A350820 and b350820.txt (946 terms = antidiagonals covering m + n ≤ 44, ending row 8 at T(8, 36) = 218,568 and row 9 at T(9, 35) = 781,563; dedicated row sequences only for rows 1–4: A347633, A347558, A350821, A350822), live OEIS A347632 (main diagonal n = 1..22, a(22) = 200,997,249,200), live OEIS A350823 (domination numbers b-file, 276 terms), arXiv:2408.08053 (Mertens 2024, Domination Polynomials of the Grid, the Cylinder, the Torus, and the King Graph), web search for T(8, 37) = 916850 / T(9, 36) = 465440, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25244764",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 35,
+        "after": 120,
+        "by": "OEIS A350820 (Mertens / Howroyd)",
+        "note": "b-file and arXiv:2408.08053 cover m + n ≤ 44, so row 9 stops at T(9, 35) = 781,563",
+        "src": "https://oeis.org/A350820/b350820.txt"
       }
     }
   ],
