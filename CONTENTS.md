@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**274 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-15 15:25 UTC`).
+**275 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-15 15:31 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -131,6 +131,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `345` | `2026-12-15 15:27:23 UTC` | [**`minimum-dominating-sets-grid-p8-p9-n120`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.75.0) | [`10.5281/zenodo.25244764`](https://doi.org/10.5281/zenodo.25244764) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/345-minimum-dominating-sets-grid-p8-p9-n120/SHA256SUMS.ots) | Number of minimum dominating sets of the grid graphs P_8 x P_n and P_9 x P_n for n = 1..120 (OEIS A350820) |
 | `344` | `2026-12-15 14:46:27 UTC` | [**`hexagonal-equilateral-free-a350547-n44-n50`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.74.0) | [`10.5281/zenodo.25243209`](https://doi.org/10.5281/zenodo.25243209) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/344-hexagonal-equilateral-free-a350547-n44-n50/SHA256SUMS.ots) | Equilateral-triangle-free point sets in hexagonal sections of the triangular lattice, side lengths n = 44 to 50 (OEIS A350547) |
 | `343` | `2026-12-15 14:38:27 UTC` | [**`hexagonal-equilateral-free-a350547-n23-n40`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.73.0) | [`10.5281/zenodo.25242911`](https://doi.org/10.5281/zenodo.25242911) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/343-hexagonal-equilateral-free-a350547-n23-n40/SHA256SUMS.ots) | Equilateral-triangle-free point sets in hexagonal sections of the triangular lattice: n = 23, 24, 26, 28, 30, 32, 34, 36, 38, 40 |
 | `342` | `2026-12-15 14:26:13 UTC` | [**`minimal-dominating-sets-grid-6-by-n`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.72.0) | [`10.5281/zenodo.25242449`](https://doi.org/10.5281/zenodo.25242449) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/342-minimal-dominating-sets-grid-6-by-n/SHA256SUMS.ots) | Number of minimal dominating sets of the grid graph P_6 x P_n for n = 1..20 |

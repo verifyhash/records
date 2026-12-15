@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-15
 
-**65 verified release(s) published.**
+**66 verified release(s) published.**
 
+- **[`345` — Number of minimum dominating sets of the grid graphs P_8 x P_n and P_9 x P_n for n = 1..120 (OEIS A350820)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.75.0)** · `2026-12-15T15:27:23Z` — DOI [`10.5281/zenodo.25244764`](https://doi.org/10.5281/zenodo.25244764) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/345-minimum-dominating-sets-grid-p8-p9-n120/SHA256SUMS.ots)
+  - Prior best beaten: OEIS A350820 b-file (946 terms, Stephan Mertens / Andrew Howroyd, https://oeis.org/A350820 and https://oeis.org/A350820/b350820.txt) and Stephan Mertens, 'Domination Polynomials of the Grid, the Cylin… ([oeis.org](https://oeis.org/A350820), [oeis.org](https://oeis.org/A350820/b350820.txt), [oeis.org](https://oeis.org/A347632))
 - **[`334` — Record Rank-65 Ternary Integer Bilinear Decomposition for 5x5 Skew+Diag Matrix Multiplication (ww-555)](https://github.com/verifyhash/bilinear-and-fmm/releases/tag/v1.1.0)** · `2026-12-15T15:23:57Z` — DOI [`10.5281/zenodo.25244627`](https://doi.org/10.5281/zenodo.25244627) — [`.ots`](https://github.com/verifyhash/bilinear-and-fmm/raw/main/releases/334-record-structured-mm-integer-ranks/SHA256SUMS.ots)
   - ww-555 exact ternary Z_T rank 65 (-3 vs ISSAC 2026 Z and Q WR 68; 432 vs 602 naive adds; max|c| 1 vs 4)
   - Prior best beaten: K. Khoruzhii, P. Gelß, and S. Pokutta, 'Faster Algorithms for Structured Matrix Multiplication , ISSAC '26 (pp. 227-236) / arXiv:2511.10786, https://github.com/khoruzhii/flip-cpd: rank 68 over Z (ww-5… ([arXiv:2511.10786](https://arxiv.org/abs/2511.10786), [GitHub flip-cpd](https://github.com/khoruzhii/flip-cpd), [Lille FMM](https://fmm.univ-lille.fr/))
