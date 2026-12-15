@@ -2226,6 +2226,15 @@
       "release": "bilinear-and-fmm",
       "doi": "10.5281/zenodo.25245261",
       "page": null
+    },
+    {
+      "id": "dominating-induced-trees-grid-a360846",
+      "title": "Number of dominating induced trees in the grid graph P_m × P_n for m = 5..10, n ≤ 120 (OEIS A360846)",
+      "kind": "geometry",
+      "intro": "OEIS A360846: T(m, n) is the number of dominating induced trees (vertex sets D whose induced subgraph G[D] is connected and acyclic and which dominate every vertex of G) in the m × n grid graph P_m × P_n. Exact column-transfer dynamic programming in arbitrary-precision integer arithmetic computes 585 new exact cells across rows m = 5..10 up to n = 120 (95 new terms in row 5 for n = 26..120, 96 in row 6 for n = 25..120, 97 in row 7 for n = 24..120, 98 in row 8 for n = 23..120, 99 in row 9 for n = 22..120, and 100 in row 10 for n = 21..120, reaching 261 decimal digits at T(10, 120)), extending well beyond the live OEIS A360846 b-file (Andrew Howroyd, Feb 2023, 435 terms = antidiagonals 1..29 covering m + n ≤ 30, with only the symmetry T(n, m) = T(m, n) and no closed form or recurrence for m ≥ 3). Main diagonal OEIS A360847 covers only n ≤ 14 (m + n ≤ 28) and OEIS A360848 covers only row m = 2. The release is in releases/347-dominating-induced-trees-grid-a360846 of the combinatorial-designs repository. Exact terms = number of exact row terms T(m, n) known from n = 1 (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25246599",
+      "page": null
     }
   ],
   "records": [
@@ -76108,6 +76117,276 @@
         "by": "Khoruzhii, Gelß, and Pokutta (ISSAC 2026)",
         "note": "Z & Q best (arXiv:2511.10786)",
         "src": "https://arxiv.org/abs/2511.10786"
+      }
+    },
+    {
+      "id": "dominating-induced-trees-grid-a360846-row5-n120",
+      "kind": "geometry",
+      "family": "dominating-induced-trees-grid-a360846",
+      "release": "combinatorial-designs",
+      "subdir": "releases/347-dominating-induced-trees-grid-a360846",
+      "commit": "dd0966cc69d69c855b9246d50ca35158c8ee57b6",
+      "target": "Exact number of dominating induced trees T(5, n) in the grid graph P_5 × P_n (OEIS A360846, row 5)",
+      "ours": "120 exact terms (n = 1..120), 95 new beyond OEIS A360846 (n ≤ 25)",
+      "points": [
+        "T(5, n) exact for n = 26..120 (95 new terms beyond m + n ≤ 30; first new T(5, 26) = 170,762,672,784,877,741,352,262,319; T(5, 120) has 122 decimal digits); all 25 published terms n = 1..25 reproduced identically · file releases/347-dominating-induced-trees-grid-a360846/graphs/a360846_rows_5_10.txt",
+        "verifier releases/347-dominating-induced-trees-grid-a360846/verify_dominating_induced_trees_grid.py · prior-art record releases/347-dominating-induced-trees-grid-a360846/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A360846 / b360846.txt (Andrew Howroyd, Feb 2023, 435 terms = antidiagonals 1..29 covering m + n ≤ 30, with only T(n, m) = T(m, n) and no closed form or recurrence for m ≥ 3)",
+          "source": "https://oeis.org/A360846/b360846.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A360847 (main diagonal T(n, n), n = 1..14) and OEIS A360848 (row m = 2 only; no dedicated OEIS sequence exists for rows m ≥ 3)",
+          "source": "https://oeis.org/A360846",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+95 new exact terms (n = 26..120) beyond the live OEIS A360846 b-file frontier n = 25",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/347-dominating-induced-trees-grid-a360846 at commit dd0966cc69d69c855b9246d50ca35158c8ee57b6 (= annotated tag v1.76.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python using an independent cell-by-cell frontier DP with component canonicalization and cycle/domination constraints, sharing no code or column-transfer structure with the release): recomputed all T(m, n) for m = 1..10 and n = 1..120, verified symmetry T(m, n) = T(n, m) for 1 ≤ m, n ≤ 10, reproduced all 245 overlapping cells of live OEIS b360846.txt (whose 435 terms match graphs/b360846.txt identically), and reproduced all 585 new staged cells in graphs/a360846_rows_5_10.txt with 0 mismatches. Bundled verify_dominating_induced_trees_grid.py: passed all checks (7 exhaustive brute-force small-grid cross-checks, symmetry check, all 245 published OEIS cells in range, all 585 staged values, and fail-closed mutation tests) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25246599 verified via the Zenodo API (version 1.76.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A360846 and b360846.txt (Andrew Howroyd, Feb 2023, 435 terms = antidiagonals 1..29 covering m + n ≤ 30, with only T(n, m) = T(m, n) and no closed form or recurrence for m ≥ 3), live OEIS A360847 (main diagonal T(n, n), n = 1..14), live OEIS A360848 (row m = 2 only), OEIS text/sequence searches for \"dominating induced trees\", 766,7629,78981,820308, 2685,46032,820308,14605388, and 170762672784877741352262319 (no other sequences), web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25246599",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 25,
+        "after": 120,
+        "by": "OEIS A360846 (Howroyd)",
+        "note": "b-file covers m + n ≤ 30, so row 5 stops at T(5, 25) = 16,462,762,133,307,992,632,992,708",
+        "src": "https://oeis.org/A360846/b360846.txt"
+      }
+    },
+    {
+      "id": "dominating-induced-trees-grid-a360846-row6-n120",
+      "kind": "geometry",
+      "family": "dominating-induced-trees-grid-a360846",
+      "release": "combinatorial-designs",
+      "subdir": "releases/347-dominating-induced-trees-grid-a360846",
+      "commit": "dd0966cc69d69c855b9246d50ca35158c8ee57b6",
+      "target": "Exact number of dominating induced trees T(6, n) in the grid graph P_6 × P_n (OEIS A360846, row 6)",
+      "ours": "120 exact terms (n = 1..120), 96 new beyond OEIS A360846 (n ≤ 24)",
+      "points": [
+        "T(6, n) exact for n = 25..120 (96 new terms beyond m + n ≤ 30; first new T(6, 25) = 8,044,328,079,112,918,533,427,413,033,497; T(6, 120) has 150 decimal digits); all 24 published terms n = 1..24 reproduced identically · file releases/347-dominating-induced-trees-grid-a360846/graphs/a360846_rows_5_10.txt",
+        "verifier releases/347-dominating-induced-trees-grid-a360846/verify_dominating_induced_trees_grid.py · prior-art record releases/347-dominating-induced-trees-grid-a360846/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A360846 / b360846.txt (Andrew Howroyd, Feb 2023, 435 terms = antidiagonals 1..29 covering m + n ≤ 30, with only T(n, m) = T(m, n) and no closed form or recurrence for m ≥ 3)",
+          "source": "https://oeis.org/A360846/b360846.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A360847 (main diagonal T(n, n), n = 1..14) and OEIS A360848 (row m = 2 only; no dedicated OEIS sequence exists for rows m ≥ 3)",
+          "source": "https://oeis.org/A360846",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+96 new exact terms (n = 25..120) beyond the live OEIS A360846 b-file frontier n = 24",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/347-dominating-induced-trees-grid-a360846 at commit dd0966cc69d69c855b9246d50ca35158c8ee57b6 (= annotated tag v1.76.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python using an independent cell-by-cell frontier DP with component canonicalization and cycle/domination constraints, sharing no code or column-transfer structure with the release): recomputed all T(m, n) for m = 1..10 and n = 1..120, verified symmetry T(m, n) = T(n, m) for 1 ≤ m, n ≤ 10, reproduced all 245 overlapping cells of live OEIS b360846.txt (whose 435 terms match graphs/b360846.txt identically), and reproduced all 585 new staged cells in graphs/a360846_rows_5_10.txt with 0 mismatches. Bundled verify_dominating_induced_trees_grid.py: passed all checks (7 exhaustive brute-force small-grid cross-checks, symmetry check, all 245 published OEIS cells in range, all 585 staged values, and fail-closed mutation tests) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25246599 verified via the Zenodo API (version 1.76.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A360846 and b360846.txt (Andrew Howroyd, Feb 2023, 435 terms = antidiagonals 1..29 covering m + n ≤ 30, with only T(n, m) = T(m, n) and no closed form or recurrence for m ≥ 3), live OEIS A360847 (main diagonal T(n, n), n = 1..14), live OEIS A360848 (row m = 2 only), OEIS text/sequence searches for \"dominating induced trees\", 766,7629,78981,820308, 2685,46032,820308,14605388, and 170762672784877741352262319 (no other sequences), web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25246599",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 24,
+        "after": 120,
+        "by": "OEIS A360846 (Howroyd)",
+        "note": "b-file covers m + n ≤ 30, so row 6 stops at T(6, 24) = 452,905,723,313,881,428,964,529,313,748",
+        "src": "https://oeis.org/A360846/b360846.txt"
+      }
+    },
+    {
+      "id": "dominating-induced-trees-grid-a360846-row7-n120",
+      "kind": "geometry",
+      "family": "dominating-induced-trees-grid-a360846",
+      "release": "combinatorial-designs",
+      "subdir": "releases/347-dominating-induced-trees-grid-a360846",
+      "commit": "dd0966cc69d69c855b9246d50ca35158c8ee57b6",
+      "target": "Exact number of dominating induced trees T(7, n) in the grid graph P_7 × P_n (OEIS A360846, row 7)",
+      "ours": "120 exact terms (n = 1..120), 97 new beyond OEIS A360846 (n ≤ 23)",
+      "points": [
+        "T(7, n) exact for n = 24..120 (97 new terms beyond m + n ≤ 30; first new T(7, 24) = 124,640,862,691,481,578,862,486,944,367,191,542; T(7, 120) has 178 decimal digits); all 23 published terms n = 1..23 reproduced identically · file releases/347-dominating-induced-trees-grid-a360846/graphs/a360846_rows_5_10.txt",
+        "verifier releases/347-dominating-induced-trees-grid-a360846/verify_dominating_induced_trees_grid.py · prior-art record releases/347-dominating-induced-trees-grid-a360846/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A360846 / b360846.txt (Andrew Howroyd, Feb 2023, 435 terms = antidiagonals 1..29 covering m + n ≤ 30, with only T(n, m) = T(m, n) and no closed form or recurrence for m ≥ 3)",
+          "source": "https://oeis.org/A360846/b360846.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A360847 (main diagonal T(n, n), n = 1..14) and OEIS A360848 (row m = 2 only; no dedicated OEIS sequence exists for rows m ≥ 3)",
+          "source": "https://oeis.org/A360846",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+97 new exact terms (n = 24..120) beyond the live OEIS A360846 b-file frontier n = 23",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/347-dominating-induced-trees-grid-a360846 at commit dd0966cc69d69c855b9246d50ca35158c8ee57b6 (= annotated tag v1.76.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python using an independent cell-by-cell frontier DP with component canonicalization and cycle/domination constraints, sharing no code or column-transfer structure with the release): recomputed all T(m, n) for m = 1..10 and n = 1..120, verified symmetry T(m, n) = T(n, m) for 1 ≤ m, n ≤ 10, reproduced all 245 overlapping cells of live OEIS b360846.txt (whose 435 terms match graphs/b360846.txt identically), and reproduced all 585 new staged cells in graphs/a360846_rows_5_10.txt with 0 mismatches. Bundled verify_dominating_induced_trees_grid.py: passed all checks (7 exhaustive brute-force small-grid cross-checks, symmetry check, all 245 published OEIS cells in range, all 585 staged values, and fail-closed mutation tests) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25246599 verified via the Zenodo API (version 1.76.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A360846 and b360846.txt (Andrew Howroyd, Feb 2023, 435 terms = antidiagonals 1..29 covering m + n ≤ 30, with only T(n, m) = T(m, n) and no closed form or recurrence for m ≥ 3), live OEIS A360847 (main diagonal T(n, n), n = 1..14), live OEIS A360848 (row m = 2 only), OEIS text/sequence searches for \"dominating induced trees\", 766,7629,78981,820308, 2685,46032,820308,14605388, and 170762672784877741352262319 (no other sequences), web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25246599",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 23,
+        "after": 120,
+        "by": "OEIS A360846 (Howroyd)",
+        "note": "b-file covers m + n ≤ 30, so row 7 stops at T(7, 23) = 4,106,465,707,468,972,973,728,508,522,032,451",
+        "src": "https://oeis.org/A360846/b360846.txt"
+      }
+    },
+    {
+      "id": "dominating-induced-trees-grid-a360846-row8-n120",
+      "kind": "geometry",
+      "family": "dominating-induced-trees-grid-a360846",
+      "release": "combinatorial-designs",
+      "subdir": "releases/347-dominating-induced-trees-grid-a360846",
+      "commit": "dd0966cc69d69c855b9246d50ca35158c8ee57b6",
+      "target": "Exact number of dominating induced trees T(8, n) in the grid graph P_8 × P_n (OEIS A360846, row 8)",
+      "ours": "120 exact terms (n = 1..120), 98 new beyond OEIS A360846 (n ≤ 22)",
+      "points": [
+        "T(8, n) exact for n = 23..120 (98 new terms beyond m + n ≤ 30; first new T(8, 23) = 647,180,364,080,360,430,302,915,396,219,669,474,631; T(8, 120) has 206 decimal digits); all 22 published terms n = 1..22 reproduced identically · file releases/347-dominating-induced-trees-grid-a360846/graphs/a360846_rows_5_10.txt",
+        "verifier releases/347-dominating-induced-trees-grid-a360846/verify_dominating_induced_trees_grid.py · prior-art record releases/347-dominating-induced-trees-grid-a360846/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A360846 / b360846.txt (Andrew Howroyd, Feb 2023, 435 terms = antidiagonals 1..29 covering m + n ≤ 30, with only T(n, m) = T(m, n) and no closed form or recurrence for m ≥ 3)",
+          "source": "https://oeis.org/A360846/b360846.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A360847 (main diagonal T(n, n), n = 1..14) and OEIS A360848 (row m = 2 only; no dedicated OEIS sequence exists for rows m ≥ 3)",
+          "source": "https://oeis.org/A360846",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+98 new exact terms (n = 23..120) beyond the live OEIS A360846 b-file frontier n = 22",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/347-dominating-induced-trees-grid-a360846 at commit dd0966cc69d69c855b9246d50ca35158c8ee57b6 (= annotated tag v1.76.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python using an independent cell-by-cell frontier DP with component canonicalization and cycle/domination constraints, sharing no code or column-transfer structure with the release): recomputed all T(m, n) for m = 1..10 and n = 1..120, verified symmetry T(m, n) = T(n, m) for 1 ≤ m, n ≤ 10, reproduced all 245 overlapping cells of live OEIS b360846.txt (whose 435 terms match graphs/b360846.txt identically), and reproduced all 585 new staged cells in graphs/a360846_rows_5_10.txt with 0 mismatches. Bundled verify_dominating_induced_trees_grid.py: passed all checks (7 exhaustive brute-force small-grid cross-checks, symmetry check, all 245 published OEIS cells in range, all 585 staged values, and fail-closed mutation tests) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25246599 verified via the Zenodo API (version 1.76.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A360846 and b360846.txt (Andrew Howroyd, Feb 2023, 435 terms = antidiagonals 1..29 covering m + n ≤ 30, with only T(n, m) = T(m, n) and no closed form or recurrence for m ≥ 3), live OEIS A360847 (main diagonal T(n, n), n = 1..14), live OEIS A360848 (row m = 2 only), OEIS text/sequence searches for \"dominating induced trees\", 766,7629,78981,820308, 2685,46032,820308,14605388, and 170762672784877741352262319 (no other sequences), web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25246599",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 22,
+        "after": 120,
+        "by": "OEIS A360846 (Howroyd)",
+        "note": "b-file covers m + n ≤ 30, so row 8 stops at T(8, 22) = 12,493,630,021,720,569,363,466,699,520,138,005,148",
+        "src": "https://oeis.org/A360846/b360846.txt"
+      }
+    },
+    {
+      "id": "dominating-induced-trees-grid-a360846-row9-n120",
+      "kind": "geometry",
+      "family": "dominating-induced-trees-grid-a360846",
+      "release": "combinatorial-designs",
+      "subdir": "releases/347-dominating-induced-trees-grid-a360846",
+      "commit": "dd0966cc69d69c855b9246d50ca35158c8ee57b6",
+      "target": "Exact number of dominating induced trees T(9, n) in the grid graph P_9 × P_n (OEIS A360846, row 9)",
+      "ours": "120 exact terms (n = 1..120), 99 new beyond OEIS A360846 (n ≤ 21)",
+      "points": [
+        "T(9, n) exact for n = 22..120 (99 new terms beyond m + n ≤ 30; first new T(9, 22) = 1,139,259,770,177,164,421,594,857,529,370,967,495,825,043; T(9, 120) has 233 decimal digits); all 21 published terms n = 1..21 reproduced identically · file releases/347-dominating-induced-trees-grid-a360846/graphs/a360846_rows_5_10.txt",
+        "verifier releases/347-dominating-induced-trees-grid-a360846/verify_dominating_induced_trees_grid.py · prior-art record releases/347-dominating-induced-trees-grid-a360846/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A360846 / b360846.txt (Andrew Howroyd, Feb 2023, 435 terms = antidiagonals 1..29 covering m + n ≤ 30, with only T(n, m) = T(m, n) and no closed form or recurrence for m ≥ 3)",
+          "source": "https://oeis.org/A360846/b360846.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A360847 (main diagonal T(n, n), n = 1..14) and OEIS A360848 (row m = 2 only; no dedicated OEIS sequence exists for rows m ≥ 3)",
+          "source": "https://oeis.org/A360846",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+99 new exact terms (n = 22..120) beyond the live OEIS A360846 b-file frontier n = 21",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/347-dominating-induced-trees-grid-a360846 at commit dd0966cc69d69c855b9246d50ca35158c8ee57b6 (= annotated tag v1.76.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python using an independent cell-by-cell frontier DP with component canonicalization and cycle/domination constraints, sharing no code or column-transfer structure with the release): recomputed all T(m, n) for m = 1..10 and n = 1..120, verified symmetry T(m, n) = T(n, m) for 1 ≤ m, n ≤ 10, reproduced all 245 overlapping cells of live OEIS b360846.txt (whose 435 terms match graphs/b360846.txt identically), and reproduced all 585 new staged cells in graphs/a360846_rows_5_10.txt with 0 mismatches. Bundled verify_dominating_induced_trees_grid.py: passed all checks (7 exhaustive brute-force small-grid cross-checks, symmetry check, all 245 published OEIS cells in range, all 585 staged values, and fail-closed mutation tests) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25246599 verified via the Zenodo API (version 1.76.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A360846 and b360846.txt (Andrew Howroyd, Feb 2023, 435 terms = antidiagonals 1..29 covering m + n ≤ 30, with only T(n, m) = T(m, n) and no closed form or recurrence for m ≥ 3), live OEIS A360847 (main diagonal T(n, n), n = 1..14), live OEIS A360848 (row m = 2 only), OEIS text/sequence searches for \"dominating induced trees\", 766,7629,78981,820308, 2685,46032,820308,14605388, and 170762672784877741352262319 (no other sequences), web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25246599",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 21,
+        "after": 120,
+        "by": "OEIS A360846 (Howroyd)",
+        "note": "b-file covers m + n ≤ 30, so row 9 stops at T(9, 21) = 12,898,166,108,076,484,099,873,092,316,700,976,605,563",
+        "src": "https://oeis.org/A360846/b360846.txt"
+      }
+    },
+    {
+      "id": "dominating-induced-trees-grid-a360846-row10-n120",
+      "kind": "geometry",
+      "family": "dominating-induced-trees-grid-a360846",
+      "release": "combinatorial-designs",
+      "subdir": "releases/347-dominating-induced-trees-grid-a360846",
+      "commit": "dd0966cc69d69c855b9246d50ca35158c8ee57b6",
+      "target": "Exact number of dominating induced trees T(10, n) in the grid graph P_10 × P_n (OEIS A360846, row 10)",
+      "ours": "120 exact terms (n = 1..120), 100 new beyond OEIS A360846 (n ≤ 20)",
+      "points": [
+        "T(10, n) exact for n = 21..120 (100 new terms beyond m + n ≤ 30; first new T(10, 21) = 684,453,408,029,533,884,165,721,645,809,444,274,234,967,789; T(10, 120) has 261 decimal digits); all 20 published terms n = 1..20 reproduced identically · file releases/347-dominating-induced-trees-grid-a360846/graphs/a360846_rows_5_10.txt",
+        "verifier releases/347-dominating-induced-trees-grid-a360846/verify_dominating_induced_trees_grid.py · prior-art record releases/347-dominating-induced-trees-grid-a360846/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A360846 / b360846.txt (Andrew Howroyd, Feb 2023, 435 terms = antidiagonals 1..29 covering m + n ≤ 30, with only T(n, m) = T(m, n) and no closed form or recurrence for m ≥ 3)",
+          "source": "https://oeis.org/A360846/b360846.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A360847 (main diagonal T(n, n), n = 1..14) and OEIS A360848 (row m = 2 only; no dedicated OEIS sequence exists for rows m ≥ 3)",
+          "source": "https://oeis.org/A360846",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+100 new exact terms (n = 21..120) beyond the live OEIS A360846 b-file frontier n = 20",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/347-dominating-induced-trees-grid-a360846 at commit dd0966cc69d69c855b9246d50ca35158c8ee57b6 (= annotated tag v1.76.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python using an independent cell-by-cell frontier DP with component canonicalization and cycle/domination constraints, sharing no code or column-transfer structure with the release): recomputed all T(m, n) for m = 1..10 and n = 1..120, verified symmetry T(m, n) = T(n, m) for 1 ≤ m, n ≤ 10, reproduced all 245 overlapping cells of live OEIS b360846.txt (whose 435 terms match graphs/b360846.txt identically), and reproduced all 585 new staged cells in graphs/a360846_rows_5_10.txt with 0 mismatches. Bundled verify_dominating_induced_trees_grid.py: passed all checks (7 exhaustive brute-force small-grid cross-checks, symmetry check, all 245 published OEIS cells in range, all 585 staged values, and fail-closed mutation tests) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25246599 verified via the Zenodo API (version 1.76.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A360846 and b360846.txt (Andrew Howroyd, Feb 2023, 435 terms = antidiagonals 1..29 covering m + n ≤ 30, with only T(n, m) = T(m, n) and no closed form or recurrence for m ≥ 3), live OEIS A360847 (main diagonal T(n, n), n = 1..14), live OEIS A360848 (row m = 2 only), OEIS text/sequence searches for \"dominating induced trees\", 766,7629,78981,820308, 2685,46032,820308,14605388, and 170762672784877741352262319 (no other sequences), web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25246599",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 20,
+        "after": 120,
+        "by": "OEIS A360846 (Howroyd)",
+        "note": "b-file covers m + n ≤ 30, so row 10 stops at T(10, 20) = 4,547,417,983,775,741,871,088,389,933,490,739,767,400,654",
+        "src": "https://oeis.org/A360846/b360846.txt"
       }
     }
   ],
