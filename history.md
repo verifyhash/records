@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-15
 
-**23 verified release(s) published.**
+**24 verified release(s) published.**
 
+- **[`302` — Thirteen New Record Fixed-Length Edit-Metric Codes E_q(n, d) for q in {2, 3, 4}](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.39.0)** · `2026-12-15T10:28:34Z` — DOI [`10.5281/zenodo.25233017`](https://doi.org/10.5281/zenodo.25233017) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/302-record-edit-metric-codes-q2-q3-q4/SHA256SUMS.ots)
+  - 13 new E_q(n,d) lower bounds (q in {2,3,4}): E_4(9,4)>=544 (+24), E_4(9,5)>=112 (+12), E_4(10,5)>=256 (+7), E_3(7,4)>=23 (gap 1 to UB 24), E_3(10,4)>=237 (+23), E_3(11,4)>=531 (+6), E_2(12,4)>=56 (+1)
+  - Prior best beaten: The consolidated Houghten (Brock University) / Yeung best-known lower-bound tables as of the 2026-12-05 snapshot, which I fetched and read directly at https://abrahamyeung.com/edit-codes. Cell by cell… ([abrahamyeung.com](https://abrahamyeung.com/edit-codes), [arXiv:2609.39081](https://arxiv.org/abs/2609.39081), [cosc.brocku.ca](https://www.cosc.brocku.ca/~shoughten/ternaryedit.html))
 - **[`293` — New Upper Bounds on Binary Linear Radius-2 Covering Codes for Codimensions r=12 and r=14: l_2(12,2) <= 104 and l_2(14,2) <= 212](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.13.0)** · `2026-12-15T10:21:30Z` — DOI [`10.5281/zenodo.25232721`](https://doi.org/10.5281/zenodo.25232721) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/293-record-binary-linear-covering-codes-r12-r14/SHA256SUMS.ots)
   - l_2(12,2) <= 104 (-3 vs 107, -1 vs #140 105; density 5461/4096 = 1.33325); l_2(14,2) <= 212 (-3 vs 215; density 22579/16384 = 1.37811)
   - Prior best beaten: Best directly comparable published results: l_2(12,2) <= 107 (density 5779/4096 ~ 1.41089) and l_2(14,2) <= 215 (density 23221/16384 ~ 1.41730). Both come from the family phi(r) = 27*2^(r/2-4)-1 (vali… ([arXiv:2609.16078](https://arxiv.org/abs/2609.16078), [arXiv:2511.02542](https://arxiv.org/abs/2511.02542), [arXiv:2608.27494](https://arxiv.org/abs/2608.27494))
