@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**273 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-15 15:21 UTC`).
+**274 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-15 15:25 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -52,6 +52,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `334` | `2026-12-15 15:23:57 UTC` | [**`bilinear-and-fmm`**](https://github.com/verifyhash/bilinear-and-fmm/releases/tag/v1.1.0) | [`10.5281/zenodo.25244627`](https://doi.org/10.5281/zenodo.25244627) | [`.ots`](https://github.com/verifyhash/bilinear-and-fmm/raw/main/releases/334-record-structured-mm-integer-ranks/SHA256SUMS.ots) | ww-555 exact ternary Z_T rank 65 (-3 vs ISSAC 2026 Z and Q WR 68; 432 vs 602 naive adds; max\|c\| 1 vs 4) |
 | `287` | `2026-12-15 02:35:07 UTC` | [**`bilinear-and-fmm`**](https://github.com/verifyhash/bilinear-and-fmm/releases/tag/v1.0.0) | [`10.5281/zenodo.25219402`](https://doi.org/10.5281/zenodo.25219402) | [`#980221`](https://github.com/verifyhash/bilinear-and-fmm/raw/main/releases/287-f3-negacyclic-c6-and-f9-jet-ring-bilinear-rank-records/SHA256SUMS.ots) | R_{F_3}(F_3[x]/(x^6+1)) <= 14 (prev 15, -1); R_{F_3}(F_9[t]/(t^2)) <= 8 (prev 9, -1); C_12 <= 24, C_12^- <= 28, C_24 <= 52 |
 | `161` | `2026-12-13 10:40:47 UTC` | [**`bilinear-rank-truncated-cyclic-wave3`**](https://github.com/verifyhash/bilinear-rank-truncated-cyclic-wave3/releases/tag/v1.0.0) | [`10.5281/zenodo.25151292`](https://doi.org/10.5281/zenodo.25151292) | [`#979965`](https://github.com/verifyhash/bilinear-rank-truncated-cyclic-wave3/raw/main/SHA256SUMS.ots) | 51 verified tensors (50 symmetric): F_3 T_14..T_27 (42..94), C_18^- (54), C_21 (62), C_27 (94); F_2 C_12..C_28 (29..92); F_5 T_6..T_11 (12..27), … |
 | `160` | `2026-12-13 10:15:30 UTC` | [**`fmm-5x7x25-rank617`**](https://github.com/verifyhash/fmm-5x7x25-rank617/releases/tag/v1.0.0) | [`10.5281/zenodo.25150838`](https://doi.org/10.5281/zenodo.25150838) | [`#979963`](https://github.com/verifyhash/fmm-5x7x25-rank617/raw/main/SHA256SUMS.ots) | Matrix multiplication scheme for 5x7x25 with 617 multiplications |

@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-15
 
-**64 verified release(s) published.**
+**65 verified release(s) published.**
 
+- **[`334` — Record Rank-65 Ternary Integer Bilinear Decomposition for 5x5 Skew+Diag Matrix Multiplication (ww-555)](https://github.com/verifyhash/bilinear-and-fmm/releases/tag/v1.1.0)** · `2026-12-15T15:23:57Z` — DOI [`10.5281/zenodo.25244627`](https://doi.org/10.5281/zenodo.25244627) — [`.ots`](https://github.com/verifyhash/bilinear-and-fmm/raw/main/releases/334-record-structured-mm-integer-ranks/SHA256SUMS.ots)
+  - ww-555 exact ternary Z_T rank 65 (-3 vs ISSAC 2026 Z and Q WR 68; 432 vs 602 naive adds; max|c| 1 vs 4)
+  - Prior best beaten: K. Khoruzhii, P. Gelß, and S. Pokutta, 'Faster Algorithms for Structured Matrix Multiplication , ISSAC '26 (pp. 227-236) / arXiv:2511.10786, https://github.com/khoruzhii/flip-cpd: rank 68 over Z (ww-5… ([arXiv:2511.10786](https://arxiv.org/abs/2511.10786), [GitHub flip-cpd](https://github.com/khoruzhii/flip-cpd), [Lille FMM](https://fmm.univ-lille.fr/))
 - **[`344` — Equilateral-triangle-free point sets in hexagonal sections of the triangular lattice, side lengths n = 44 to 50 (OEIS A350547)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.74.0)** · `2026-12-15T14:46:27Z` — DOI [`10.5281/zenodo.25243209`](https://doi.org/10.5281/zenodo.25243209) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/344-hexagonal-equilateral-free-a350547-n44-n50/SHA256SUMS.ots)
   - Prior best beaten: OEIS A350547 (https://oeis.org/A350547) gives exact values only for n=0..6 (up to a(6)=36) and lower bounds a(7)>=44, a(8)>=52, a(9)>=60; Zachary DeStefano's companion table (https://mathmasterzach.pa… ([oeis.org](https://oeis.org/A350547), [oeis.org](https://oeis.org/search?q=id:A350547&fmt=text), [mathmasterzach.pages.d](https://mathmasterzach.pages.dev/Math/A350547.html))
 - **[`343` — Equilateral-triangle-free point sets in hexagonal sections of the triangular lattice: n = 23, 24, 26, 28, 30, 32, 34, 36, 38, 40](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.73.0)** · `2026-12-15T14:38:27Z` — DOI [`10.5281/zenodo.25242911`](https://doi.org/10.5281/zenodo.25242911) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/343-hexagonal-equilateral-free-a350547-n23-n40/SHA256SUMS.ots)
