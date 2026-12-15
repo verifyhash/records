@@ -1652,6 +1652,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25202168",
       "page": null
+    },
+    {
+      "id": "crossing-free-matchings-17-points",
+      "title": "Point sets of 17 points with many crossing-free matchings: a(17) ≥ 1138723 (OEIS A063550)",
+      "kind": "geometry",
+      "intro": "OEIS A063550: a(n) is the largest number of crossing-free matchings on a set of n points in the plane in general position, a matching being floor(n/2) pairwise non-intersecting segments with endpoints in the set and no common endpoint. An explicit set of 17 integer points in general position (no three collinear) has exactly 1,138,723 crossing-free matchings with 8 segments (out of 17 · 15!! = 34,459,425 matchings with 8 segments), so a(17) ≥ 1138723; 17 points in convex position give 17 · C_8 = 24,310. The live OEIS entry lists only a(1..10) = 1, 1, 3, 3, 14, 12, 79, 56, 497, 311, and the literature we found is asymptotic only (Sharir–Welzl, SIAM J. Comput. 36 (2006); García–Noy–Tejel, Comput. Geom. 16 (2000); Asinowski–Rote, Comput. Geom. 68 (2018)), so no explicit published value or lower bound for n = 17 was found. The release is in releases/261-crossing-free-matchings-17-points of the combinatorial-designs repository. Lower bound only; not claimed optimal. Matchings = number of crossing-free matchings with floor(n/2) segments (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25212061",
+      "page": null
     }
   ],
   "records": [
@@ -64383,6 +64392,51 @@
         "by": "E. Specht, Packomania (ccq table, 04-Jul-2011)",
         "note": "best listed radius for n = 413",
         "src": "https://www.packomania.com/ccq/txt/radius.txt"
+      }
+    },
+    {
+      "id": "cfm-a063550-n17-1138723",
+      "kind": "geometry",
+      "family": "crossing-free-matchings-17-points",
+      "release": "combinatorial-designs",
+      "commit": "c208918752144226c145ff3f3ca55dd35efdddb1",
+      "target": "Largest number of crossing-free matchings with floor(n/2) segments on n = 17 points in the plane, OEIS A063550 (lower bound)",
+      "ours": "17 integer points in general position with 1,138,723 crossing-free 8-segment matchings: a(17) ≥ 1138723",
+      "points": [
+        "a(17) ≥ 1138723: 17 points, no three collinear, exactly 1,138,723 of the 34,459,425 matchings with 8 segments are crossing-free · file releases/261-crossing-free-matchings-17-points/sets/points_n17.txt",
+        "verifier releases/261-crossing-free-matchings-17-points/verify_crossing_free_matchings.py · prior-art record releases/261-crossing-free-matchings-17-points/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A063550 (live entry): data a(1..10) = 1, 1, 3, 3, 14, 12, 79, 56, 497, 311; no value or bound for n ≥ 11. Context only",
+          "source": "https://oeis.org/A063550",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "A. Asinowski, G. Rote, 'Point sets with many non-crossing matchings', Comput. Geom. 68 (2018), arXiv:1502.04925: Ω(3.0930^n) crossing-free perfect matchings for even n (asymptotic; no explicit value for n = 17); also M. Sharir, E. Welzl, SIAM J. Comput. 36(3) (2006) and A. García, M. Noy, J. Tejel, Comput. Geom. 16 (2000). Context only",
+          "source": "https://arxiv.org/abs/1502.04925",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "subdir": "releases/261-crossing-free-matchings-17-points",
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "no explicit published value or lower bound for a(17) was found (OEIS A063550 stops at n = 10; published bounds are asymptotic), so this is first published, not a claimed improvement. Lower bound only; not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "independent checker (written from the definition, sharing no code with the release) run on releases/261-crossing-free-matchings-17-points/sets/points_n17.txt at commit c208918 (= tag v1.21.0 of combinatorial-designs): SHA-256 of all 7 files listed in releases/261-crossing-free-matchings-17-points/SHA256SUMS matched (README.md, PRIOR_ART_PROOF.json and the point file included); 17 distinct integer points, no three collinear (exact integer orientation test over all 680 triples); for each of the 17 choices of unmatched point, every perfect matching of the other 16 points enumerated by backtracking with exact proper-crossing tests between segments with 4 distinct endpoints: 1,138,723 crossing-free 8-segment matchings in total, equal to the claim. The bundled verifier verify_crossing_free_matchings.py was also run and passed ([VERIFY PASS]: 34,459,425 matchings with 8 segments, 1,138,723 crossing-free; collinear-point mutation rejected; perturbed-coordinate mutation recounted 845,124). Zenodo DOI 10.5281/zenodo.25212061 checked through the Zenodo API (VerifyHash, version 1.21.0, 2026-12-14, same title, supplement to the combinatorial-designs v1.21.0 GitHub release); the v1.21.0 tag resolves to commit c208918. Live OEIS A063550 data fetched on 2026-12-15: a(1..10) = 1, 1, 3, 3, 14, 12, 79, 56, 497, 311 only. Prior-art sources listed in PRIOR_ART_PROOF.json (OEIS A063550 and A063549, arXiv:1502.04925 and the Asinowski–Rote paper, arXiv:1701.05909, arXiv:1502.05332, Algorithmica 2023 order-type tables (doi 10.1007/s00453-023-01147-7, PMC10927806), arXiv:2101.03928, ETH research collection 20.500.11850/39870) and a separate web search were checked, with no explicit published value or lower bound for n = 17 found. The release README also shows a second DOI badge (10.5281/zenodo.25206351) that does not resolve; the DOI recorded here is the one the Zenodo API links to v1.21.0"
+      },
+      "doi": "10.5281/zenodo.25212061",
+      "headline": {
+        "metric": "crossing-free matchings",
+        "higher": true,
+        "before": null,
+        "after": 1138723,
+        "by": "OEIS A063550 (no value for n = 17)",
+        "note": "first explicit lower bound for a(17)",
+        "src": "https://oeis.org/A063550"
       }
     }
   ],
