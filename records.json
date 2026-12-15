@@ -2289,6 +2289,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25259085",
       "page": null
+    },
+    {
+      "id": "max-induced-tree-grid-16-to-20",
+      "title": "Maximum induced trees in the n × n grid graph, n = 16..20 (OEIS A360921)",
+      "kind": "geometry",
+      "intro": "OEIS A360921: a(n) is the maximum number of vertices in an induced tree (connected, acyclic induced subgraph) of the n × n grid graph P_n × P_n. Five explicit induced trees establish exact values a(16) = 180, a(17) = 203, a(18) = 226, a(19) = 252 and a(20) = 278, each attaining the proven upper bound n² − A354673(n) from G. Alkauskas's decycling number theorem (arXiv:2610.20034), confirming Andrew Howroyd's conjecture a(n) = n² − A354673(n) for n = 16..20 and extending the live OEIS A360921 frontier from 15 exact terms (n ≤ 15, ending at a(15) = 159) to 20 exact terms (n ≤ 20). The release is in releases/354-max-induced-tree-grid-16-to-20 of the combinatorial-designs repository. Exact terms = number of exact sequence terms a(n) established from n = 1 (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25259398",
+      "page": null
     }
   ],
   "records": [
@@ -77242,6 +77251,51 @@
         "by": "J. Lee & M. Keranen (arXiv:2504.15148v1)",
         "note": "Theorem 5.1 settles r ≥ m + n − 1 = 17 (s ≤ 36); settles unique remaining open pair (r, s) = (7, 42)",
         "src": "https://arxiv.org/abs/2504.15148"
+      }
+    },
+    {
+      "id": "max-induced-tree-grid-a360921-n20",
+      "kind": "geometry",
+      "family": "max-induced-tree-grid-16-to-20",
+      "release": "combinatorial-designs",
+      "subdir": "releases/354-max-induced-tree-grid-16-to-20",
+      "commit": "74d5b4103b6789ce7e0ea2988b95a07c2f0eaa92",
+      "target": "Maximum number of vertices a(n) in an induced tree in the n × n grid graph P_n × P_n (OEIS A360921)",
+      "ours": "20 exact terms (n = 1..20), 5 new beyond OEIS A360921 (n ≤ 15): a(16) = 180, a(17) = 203, a(18) = 226, a(19) = 252, a(20) = 278",
+      "points": [
+        "Explicit induced trees attaining the proven upper bound n² − A354673(n): a(16) = 180 (|E| = 179), a(17) = 203 (|E| = 202), a(18) = 226 (|E| = 225), a(19) = 252 (|E| = 251), a(20) = 278 (|E| = 277), confirming Andrew Howroyd's conjecture a(n) = n² − A354673(n) for n = 16..20 · witness files releases/354-max-induced-tree-grid-16-to-20/graphs/tree_16x16_180.txt .. tree_20x20_278.txt",
+        "verifier releases/354-max-induced-tree-grid-16-to-20/verify_max_induced_tree_grid.py · prior-art record releases/354-max-induced-tree-grid-16-to-20/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A360921 (revision #10, 2026-09-28; b-file b360921.txt): lists exactly 15 terms a(1..15) = 1, 3, 7, 12, 19, 26, 36, 46, 59, 72, 87, 102, 120, 138, 159 with keyword more, no pending draft, and marks a(n) = n² − A354673(n) as a Conjecture (Andrew Howroyd, 2026-07-25); main diagonal of OEIS A360920 (29 antidiagonals) also stops at T(15, 15) = 159",
+          "source": "https://oeis.org/A360921",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "G. Alkauskas, 'Maximal subsets of n × n board without cycles', arXiv:2610.20034 (2026-10-14): proves the complementary decycling number A354673(n) = ceil(n²/3 − n/6 + 4/3) − ceil(n/2) for all n ≥ 3 (induced forests, connectivity not required), yielding the upper bound a(n) ≤ n² − A354673(n) without mentioning A360921 or claiming connectivity",
+          "source": "https://arxiv.org/abs/2610.20034",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+5 new exact terms a(16..20) = 180, 203, 226, 252, 278 attaining the proven decycling upper bound n² − A354673(n) beyond the live OEIS A360921 frontier n = 15",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/354-max-induced-tree-grid-16-to-20 at commit 74d5b4103b6789ce7e0ea2988b95a07c2f0eaa92 (= annotated tag v1.83.0 of combinatorial-designs): SHA-256 of all 11 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): parsed all 5 n × n grids graphs/tree_16x16_180.txt .. tree_20x20_278.txt, verified exact dimensions and alphabet {'O', '.'}, built the induced 4-neighbor subgraph in P_n × P_n, and confirmed via BFS that every witness is a single connected acyclic component with |V| = 180, 203, 226, 252, 278 and |E| = |V| − 1 = 179, 202, 225, 251, 277, each matching the exact integer upper bound n² − (ceil((2n² − n + 8)/6) − ceil(n/2)) = n² − A354673(n). Bundled verify_max_induced_tree_grid.py: passed in full (rebuilt each induced subgraph, verified connectivity, |E| = |V| − 1, optimality against n² − A354673(n), reproduced published terms of A354673 and A360921, passed all fail-closed mutation tests, and printed [VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25259398 verified via the Zenodo API (version 1.83.0, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A360921 text (revision #10, 2026-09-28) and b360921.txt (15 terms ending at a(15) = 159, keyword more, a(n) = n² − A354673(n) marked Conjecture), live oeis.org/draft/A360921 (no pending changes), live OEIS A360920 (29 antidiagonals, main diagonal stops at T(15, 15) = 159), live OEIS A354673, arXiv:2610.20034 abstract (Alkauskas, induced forests / decycling number only), web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25259398",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 15,
+        "after": 20,
+        "by": "OEIS A360921 (Howroyd)",
+        "note": "revision #10 stops at a(15) = 159",
+        "src": "https://oeis.org/A360921"
       }
     }
   ],
