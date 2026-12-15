@@ -2172,6 +2172,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25242398",
       "page": null
+    },
+    {
+      "id": "minimal-dominating-sets-grid-6-by-n",
+      "title": "Number of minimal dominating sets in the grid graph P_6 × P_n (n ≤ 20) (OEIS A286847)",
+      "kind": "geometry",
+      "intro": "OEIS A286847: T(m, n) is the number of inclusion-minimal dominating sets in the m × n grid graph P_m × P_n (subsets D ⊆ V such that every vertex has a neighbour in D and every v ∈ D has a private neighbour u ∈ N[v] with N[u] ∩ D = {v}). Exact column-transfer dynamic programming gives all 20 exact terms T(6, n) for n = 1..20 (from T(6, 1) = 7 up to T(6, 20) = 5,210,887,228,731,228,969), adding 8 new exact cells (n = 13..20, starting at T(6, 13) = 1,358,137,487,670) beyond the live OEIS A286847 b-file (Andrew Howroyd, 153 terms = antidiagonals 1..17, covering m + n ≤ 18, which publishes row 6 only up to T(6, 12) = 155,844,519,542). Dedicated OEIS row sequences exist only for rows 1–3 (A253412, A290379, A286848) and the main diagonal A290382 (n = 0..12) intersects row 6 only at T(6, 6) = 349,178. The release is in releases/342-minimal-dominating-sets-grid-6-by-n of the combinatorial-designs repository. Exact terms = number of exact row terms T(6, n) computed from n = 1 (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25242449",
+      "page": null
     }
   ],
   "records": [
@@ -74788,6 +74797,51 @@
         "by": "VerifyHash (A350547)",
         "note": "monotonicity from earlier a(22) ≥ 175 (Z. DeStefano table stops at a(20) ≥ 142; n = 49 not listed)",
         "src": "https://doi.org/10.5281/zenodo.25242202"
+      }
+    },
+    {
+      "id": "minimal-dominating-sets-grid-row6-n20",
+      "kind": "geometry",
+      "family": "minimal-dominating-sets-grid-6-by-n",
+      "release": "combinatorial-designs",
+      "subdir": "releases/342-minimal-dominating-sets-grid-6-by-n",
+      "commit": "e905b723558f39cfefacf06ee994313098270a9c",
+      "target": "Exact number of minimal dominating sets T(6, n) in the grid graph P_6 × P_n (OEIS A286847, row 6)",
+      "ours": "20 exact terms (n = 1..20), 8 new beyond OEIS A286847 (n ≤ 12)",
+      "points": [
+        "T(6, n) exact for n = 1..20 (8 new terms n = 13..20; T(6, 13) = 1,358,137,487,670; T(6, 20) = 5,210,887,228,731,228,969); all 12 overlapping terms n = 1..12 match OEIS A286847 b-file identically · file releases/342-minimal-dominating-sets-grid-6-by-n/graphs/minimal_dominating_sets_grid.json",
+        "verifier releases/342-minimal-dominating-sets-grid-6-by-n/verify_mds_grid.py · prior-art record releases/342-minimal-dominating-sets-grid-6-by-n/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A286847 / b286847.txt (Andrew Howroyd, 153 terms = antidiagonals 1..17, m + n ≤ 18): publishes row 6 only up to T(6, 12) = 155,844,519,542",
+          "source": "https://oeis.org/A286847/b286847.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A290382 (main diagonal T(n, n), n = 0..12, intersecting row 6 only at T(6, 6) = 349,178) and row sequences A253412 / A290379 / A286848 (rows 1–3 only; no dedicated OEIS sequence exists for row 6)",
+          "source": "https://oeis.org/A286847",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+8 new exact terms (n = 13..20) beyond the live OEIS A286847 b-file frontier n = 12",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/342-minimal-dominating-sets-grid-6-by-n at commit e905b723558f39cfefacf06ee994313098270a9c (= annotated tag v1.72.0 of combinatorial-designs): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch using an independent 4-bitmask (prev_D, prev_need, cur_D, cur_need) column-transfer DP sharing no code with the release): recomputed all 20 exact terms of T(6, n) for n = 1..20 (from T(6, 1) = 7 to T(6, 20) = 5,210,887,228,731,228,969), matching graphs/minimal_dominating_sets_grid.json and all 20 README table rows identically; cross-checked against live OEIS b286847.txt (all 12 overlapping cells T(6, 1..12) match identically). Bundled verify_mds_grid.py: passed all checks (exhaustive brute force agreeing with DP and OEIS for k ≤ 3, n ≤ 4; full recomputation and calibration of row k = 6 up to n = 20; fail-closed mutation tests) and printed [VERIFY PASS] 20 values of T(k,n) verified exactly. Zenodo DOI 10.5281/zenodo.25242449 checked via the Zenodo API (version 1.72.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A286847 and b286847.txt (153 terms = antidiagonals 1..17, m + n ≤ 18, ending row 6 at T(6, 12) = 155,844,519,542), live OEIS A290382 (main diagonal n = 0..12, intersecting row 6 only at T(6, 6) = 349,178), live OEIS search for \"minimal dominating sets\" grid (confirming no dedicated row-6 sequence exists), web search for T(6, 13) = 1358137487670 / T(6, 14) = 11847523461189, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25242449",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 12,
+        "after": 20,
+        "by": "OEIS A286847 (Howroyd)",
+        "note": "b-file covers m + n ≤ 18, so row 6 stops at T(6, 12) = 155,844,519,542",
+        "src": "https://oeis.org/A286847/b286847.txt"
       }
     }
   ],
