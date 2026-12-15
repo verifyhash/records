@@ -1733,6 +1733,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25219670",
       "page": null
+    },
+    {
+      "id": "isosceles-free-grid-17-18",
+      "title": "Isosceles-free point sets in the 17 × 17 and 18 × 18 grids: 30 and 32 points (OEIS A271907)",
+      "kind": "geometry",
+      "intro": "OEIS A271907: a(n) is the largest number of points of the n × n grid with no three forming an isosceles triangle; by the convention of the companion table A271914, only triangles of nonzero area count. The OEIS table stops at n = 12. PatternBoost (2024) studies the stricter function f(n), which also forbids flat (equally spaced collinear) triples, and plots f(17) = 30 and f(18) = 32. Every set valid for f(n) is valid for a(n), so a(17) ≥ 30 and a(18) ≥ 32. These are lower bounds for a(n): the paper's optimality statement is about the stricter f(n). VerifyHash has no release for this target. Points = size of the set (higher is better).",
+      "release": null,
+      "doi": null,
+      "page": null
     }
   ],
   "records": [
@@ -66800,6 +66809,52 @@
         "by": "OEIS A271914",
         "note": "bound implied by the listed T(10,13) = T(9,14) = 20; this cell is not listed",
         "src": "https://oeis.org/A271914"
+      }
+    },
+    {
+      "id": "isosceles-free-grid-17-18",
+      "kind": "geometry",
+      "family": "isosceles-free-grid-17-18",
+      "release": null,
+      "commit": null,
+      "target": "Maximum number of points a(17) and a(18) in the 17 × 17 and 18 × 18 grids with no isosceles triangle (lower bounds)",
+      "ours": null,
+      "points": [],
+      "compared_with": [
+        {
+          "text": "F. Charton, J. S. Ellenberg, A. Z. Wagner, G. Williamson, PatternBoost: Constructions in Mathematics with a Little Help from AI, arXiv:2411.00566 (2024), Section 4.1, Figure 13: f(17) = 30 and f(18) = 32 (values read from the plot), with flat triples also forbidden",
+          "source": "https://arxiv.org/abs/2411.00566",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "J. S. Ellenberg et al., Generative Modeling for Mathematical Discovery, arXiv:2503.11061 (2025), Table 5 (same stricter convention): maximum known 28 at n = 16 and 36 at n = 21, no entry for n = 17 or 18; implies only a(17), a(18) ≥ 28",
+          "source": "https://arxiv.org/abs/2503.11061",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A271907: terms listed for n ≤ 12 only, a(12) = 20, which implies only a(17), a(18) ≥ 20",
+          "source": "https://oeis.org/A271907",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "others-only",
+      "holder": "F. Charton, J. S. Ellenberg, A. Z. Wagner and G. Williamson (PatternBoost, arXiv:2411.00566)",
+      "note": "VerifyHash has published no point set for this target. The paper gives the two values only as plotted points, without the point sets. It says SAT solvers find optimal sets for n up to about 32, under the stricter convention; optimality for A271907 is not claimed",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "plot image of Figure 13 (pics/plot1.png in the arXiv LaTeX source) measured: marker centres calibrated on f(4) = 6 and f(32) = 56, which the paper states in text, give 29.94 at n = 17 and a marker centred near 32 at n = 18 (split by the fitted line into pieces at 32.10 and 31.85); the same calibration reproduces the stated f(5) to f(10), f(16) = 28 and f(27) = 48. Both sizes were confirmed attainable: a separate local search found a 30-point set in the 17 × 17 grid and a 32-point set in the 18 × 18 grid, and an exhaustive check of all C(30, 3) = 4,060 and C(32, 3) = 4,960 triples found three different pairwise distances in each, so no isosceles triple, flat ones included. 17 × 17 (row,column from 0): 4,4 12,4 1,10 15,10 2,13 14,13 1,3 15,3 0,16 16,16 0,5 16,5 0,2 16,2 7,1 9,1 7,12 9,12 7,16 9,16 3,13 13,13 7,15 9,15 7,0 9,0 1,4 15,4 4,3 12,3. 18 × 18: 4,11 13,6 0,13 17,4 5,0 12,17 0,2 17,15 6,16 11,1 2,0 15,17 1,2 16,15 1,11 16,6 1,5 16,12 5,1 12,16 2,1 15,16 0,5 17,12 4,17 13,0 4,12 13,5 6,13 11,4 5,13 12,4. Text of arXiv:2503.11061, arXiv:2511.02864, arXiv:2606.26399 and arXiv:2611.35008 keyword-searched and two web searches run: no larger value for n = 17 or 18 found"
+      },
+      "better": {
+        "name": "F. Charton, J. S. Ellenberg, A. Z. Wagner and G. Williamson",
+        "summary": "a(17) ≥ 30 and a(18) ≥ 32, from the plotted values f(17) = 30 and f(18) = 32 under the stricter convention that also forbids flat triples; no point sets published",
+        "where": "PatternBoost, arXiv:2411.00566 (2024), Section 4.1, Figure 13",
+        "url": "https://arxiv.org/abs/2411.00566",
+        "file": null,
+        "verified": "2026-12-15",
+        "how": "values read from the Figure 13 plot image in the arXiv source and confirmed attainable with separately found point sets; paper-only, no point sets published for these two sizes"
       }
     }
   ],
