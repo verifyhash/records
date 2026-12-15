@@ -2021,6 +2021,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25235077",
       "page": null
+    },
+    {
+      "id": "no-three-adjacent-a181018-all-n-upper-bound",
+      "title": "No three adjacent ones in a line in a binary matrix: a(n) ≤ n²/2 + n/6 + O(1), so a(n) ~ n²/2 (OEIS A181018)",
+      "kind": "geometry",
+      "intro": "OEIS A181018: a(n) is the largest number of 1s in an n × n binary matrix with no three consecutive 1s in any row, column or diagonal. A transfer-matrix excess proof on vertical strips of widths 10, 11, and 12 (closing with period p = 8 at s = 24, 23, 23 respectively) establishes the general upper bound a(n) ≤ n²/2 + 2⌈n/12⌉ for every even n ≥ 61 and a(n) ≤ n²/2 + 2⌈n/12⌉ + 11/2 for every odd n ≥ 61, proving a(n) = n²/2 + O(n) and hence a(n)/n² → 1/2 (matching the OEIS A181018 lower bound ⌈n²/2⌉ by Juhani Heino / Jaakko Himberg to leading order). Published exact terms in OEIS A181018 end at a(16) = 130 with no general upper bound formula; finite-block tiling from a(16) = 130 gives density 130/256 = 0.50781 (a(64) ≤ 2,080 → 2,060, a(80) ≤ 3,250 → 3,214, a(96) ≤ 4,680 → 4,624, a(160) ≤ 13,000 → 12,828) and the lowest-density entry in OEIS A181019, T(15, 15) = 114, gives density 114/225 = 0.50667 (a(75) ≤ 2,850 → 2,832, a(150) ≤ 11,400 → 11,276). The theorem is not claimed to be sharp (the gap to the lower bound grows like n/6). The release is in releases/325-no-three-adjacent-a181018-all-n-upper-bound of the combinatorial-designs repository. Ones = upper bound on the number of 1s in an n × n binary matrix (lower is tighter).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25235155",
+      "page": null
     }
   ],
   "records": [
@@ -70539,6 +70548,52 @@
         "by": "OEIS A357359",
         "note": "⌊(2n² − 1)/3⌋ = 240 (also Pike–Zou decycling bound); tightened to ⌊(10n² − 4n − 3)/15⌋ = 2n(n − 1)/3 − 1 + ⌊(2n + 4)/5⌋ for all n ≥ 10 with n ≡ 1 (mod 3)",
         "src": "https://oeis.org/A357359"
+      }
+    },
+    {
+      "id": "no-three-adjacent-a181018-all-n-upper-bound",
+      "kind": "geometry",
+      "family": "no-three-adjacent-a181018-all-n-upper-bound",
+      "release": "combinatorial-designs",
+      "commit": "51c72b824086cf19695f12e1844fd4fb59d6b6ad",
+      "subdir": "releases/325-no-three-adjacent-a181018-all-n-upper-bound",
+      "target": "Maximum number of 1s a(n) in an n × n binary matrix with no three adjacent in a line for all n ≥ 61 (upper bound, OEIS A181018)",
+      "ours": "a(n) ≤ n²/2 + 2⌈n/12⌉ (even n ≥ 61) and a(n) ≤ n²/2 + 2⌈n/12⌉ + 11/2 (odd n ≥ 61), proving a(n) = n²/2 + O(n) and a(n) ~ n²/2",
+      "points": [
+        "Transfer-matrix excess bounds E(m, w) = 2M(m, w) − mw with period p = 8: E(m, 10) ≤ 4 (even) / 6 (odd) for m ≥ 3 (closes at s = 24), E(m, 11) ≤ 6 (even) / 5 (odd) for m ≥ 13 (closes at s = 23), E(m, 12) ≤ 4 for m ≥ 6 (closes at s = 23) · constants releases/325-no-three-adjacent-a181018-all-n-upper-bound/sets/strip_bounds.json",
+        "Strip decomposition of n ≥ 61 columns into t = ⌈n/12⌉ strips of widths 10, 11, 12 yields a(n) ≤ n²/2 + 2⌈n/12⌉ (even n) and a(n) ≤ n²/2 + 2⌈n/12⌉ + 11/2 (odd n), strictly beating a(16) = 130 block tiling (2,080 → 2,060 at n = 64, 3,250 → 3,214 at n = 80, 4,680 → 4,624 at n = 96, 13,000 → 12,828 at n = 160) and T(15, 15) = 114 tiling (2,850 → 2,832 at n = 75, 11,400 → 11,276 at n = 150)",
+        "verifier releases/325-no-three-adjacent-a181018-all-n-upper-bound/verify_no_three_adjacent_upper_bound.py · prior-art record releases/325-no-three-adjacent-a181018-all-n-upper-bound/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A181018 (rev. #81, Oct 6 2025): exact terms end at a(16) = 130 (Peter J. Taylor, Jan 2016) and lower bound a(n) ≥ ⌈n²/2⌉ (Juhani Heino / Jaakko Himberg, Aug 2015), with no general upper bound formula; 16 × 16 block tiling from a(16) = 130 gives a(16k) ≤ 130k² (density 130/256 = 0.50781; 2,080 at n = 64, 3,250 at n = 80, 4,680 at n = 96, 13,000 at n = 160)",
+          "source": "https://oeis.org/A181018",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A181019 (rev. #21, b181019.txt up to n + k = 32): lowest-density published rectangular entry is T(15, 15) = a(15) = 114, giving 15 × 15 block tiling density 114/225 = 0.50667 (2,850 at n = 75, 11,400 at n = 150), strictly worse than n²/2 + O(n)",
+          "source": "https://oeis.org/A181019",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Transfer-matrix strip-excess proof establishing a(n) ≤ n²/2 + 2⌈n/12⌉ (even n ≥ 61) and a(n) ≤ n²/2 + 2⌈n/12⌉ + 11/2 (odd n ≥ 61), proving a(n) = n²/2 + O(n) and a(n) ~ n²/2, strictly improving on finite-block tilings from OEIS A181018 (a(16) = 130: 2,080 → 2,060 at n = 64, 13,000 → 12,828 at n = 160) and A181019 (T(15, 15) = 114: 2,850 → 2,832 at n = 75, 11,400 → 11,276 at n = 150)",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/325-no-three-adjacent-a181018-all-n-upper-bound at commit 51c72b824086cf19695f12e1844fd4fb59d6b6ad (= tag v1.59.0 of combinatorial-designs): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch from the definition of A181018, sharing no code with the release): independent transfer-matrix DP matched OEIS A181018 exact diagonal values a(2..8) = 4, 6, 9, 16, 20, 26, 36 and a(10) = 52 and independently confirmed width-10 closure at s = 24, p = 8 with E(m, 10) ≤ 4 (even m ≥ 3) and ≤ 6 (odd m ≥ 3); verified strip decomposition and bound arithmetic for all n = 61..3,000, verified all README table values (n = 64, 80, 96, 160) and 15 × 15 tiling comparisons (n = 75, 90, 120, 150), and audited every step of the transfer-operator monotonicity, forbidden-cell mask, SOS DP, mirror-symmetry, and strip-cutting proof in README.md and found it sound. Bundled verify_no_three_adjacent_upper_bound.py: passed in full (verified small-board tables against plain enumeration for w = 3, 4, 5, recomputed strip closures for w = 10, 11, 12 at s = 24, 23, 23 with p = 8, checked strip cutting for n = 61..300, confirmed all mutation tests rejected, and printed [VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25235155 checked via the Zenodo API (VerifyHash, version 1.59.0, 2026-12-15, matching title). Prior art checked on 2026-12-15: live OEIS A181018 (rev. #81: data a(1..16) = 1..130, lower bounds only, no general upper bound), live OEIS A181019 (rev. #21 and b181019.txt: 496 entries up to n + k = 32, lowest density T(15, 15) = 114 at 0.506667), web search for A181018 upper bounds, and PRIOR_ART_PROOF.json sources (OEIS A181018, A181019, A261212, A260090, A381749, A219760, A225623; arXiv API)."
+      },
+      "doi": "10.5281/zenodo.25235155",
+      "headline": {
+        "metric": "ones (upper bound at n = 64)",
+        "higher": false,
+        "before": 2080,
+        "after": 2060,
+        "by": "OEIS A181018",
+        "note": "16 × 16 block tiling from a(16) = 130 gives a(64) ≤ 2,080 (density 0.50781; best A181019 block T(15, 15) = 114 has density 0.50667); tightened to a(n) ≤ n²/2 + 2⌈n/12⌉ (even n ≥ 61) and n²/2 + 2⌈n/12⌉ + 11/2 (odd n ≥ 61), proving a(n) ~ n²/2",
+        "src": "https://oeis.org/A181018"
       }
     }
   ],
