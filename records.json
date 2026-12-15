@@ -1772,9 +1772,9 @@
     },
     {
       "id": "triangular-grid-no-three-in-line-23-27",
-      "title": "No three in line on the triangular grids of side 23, 25, 26 and 27: 30, 33, 34 and 35 points (OEIS A234349)",
+      "title": "No three in line on the triangular grids of side 23, 26 and 27: 30, 34 and 35 points (OEIS A234349)",
       "kind": "geometry",
-      "intro": "OEIS A234349: a(n) is the largest number of points of the triangular grid of side n (n points along each edge, n(n + 1)/2 in total) with no three collinear, at any angle. Explicit sets give a(23) ≥ 30, a(25) ≥ 33, a(26) ≥ 34 and a(27) ≥ 35. The OEIS entry lists a(1) to a(21) only, and we found no value or bound published by others for these four sides; the comparison is with 28, the bound implied by the listed a(21) = 28, since a(n) cannot decrease when the grid grows. This release gives lower bounds only: its counting argument gives upper bounds 31, 34, 35 and 36, each one above the set found. The release is in releases/294-triangular-grid-no-three-in-line-a234349-n23-n27 of the finite-geometry-records repository. Points = size of the set (higher is better).",
+      "intro": "OEIS A234349: a(n) is the largest number of points of the triangular grid of side n (n points along each edge, n(n + 1)/2 in total) with no three collinear, at any angle. Explicit sets give a(23) ≥ 30, a(26) ≥ 34 and a(27) ≥ 35 (the side-25 set from the same release was subsequently proved exact, a(25) = 33, in releases/296-triangular-grid-no-three-in-line-a234349-n25-exact, DOI 10.5281/zenodo.25225562). The OEIS entry lists a(1) to a(21) only, and we found no value or bound published by others for these sides; the comparison is with 28, the bound implied by the listed a(21) = 28, since a(n) cannot decrease when the grid grows. This release gives lower bounds only: its counting argument gives upper bounds 31, 35 and 36, each one above the set found. The release is in releases/294-triangular-grid-no-three-in-line-a234349-n23-n27 of the finite-geometry-records repository. Points = size of the set (higher is better).",
       "release": "finite-geometry-records",
       "doi": "10.5281/zenodo.25221280",
       "page": null
@@ -1786,6 +1786,15 @@
       "intro": "OEIS A234349: a(n) is the largest number of points of the triangular grid of side n (n points along each edge, n(n + 1)/2 in total) with no three collinear, at any angle. An explicit set of 32 points of the side-24 grid (300 points) gives a(24) ≥ 32, and the coordinate-sum upper bound 3 f(m) ≤ m(n − 1) gives 3 · 256 = 768 > 759 = 33 · 23 for m = 33, so a(24) ≤ 32 and a(24) = 32 is exact. The OEIS entry lists a(1) to a(21) only, so a(24) has no published value or bound from others that we found; the comparison is with 28, the bound implied by the listed a(21) = 28, since a(n) cannot decrease when the grid grows. The release is in releases/291-triangular-grid-no-three-in-line-a234349-n24 of the finite-geometry-records repository. Points = size of the set (higher is better).",
       "release": "finite-geometry-records",
       "doi": "10.5281/zenodo.25221967",
+      "page": null
+    },
+    {
+      "id": "triangular-grid-no-three-in-line-25",
+      "title": "No three in line on the triangular grid of side 25: 33 points (a(25) = 33, OEIS A234349)",
+      "kind": "geometry",
+      "intro": "OEIS A234349: a(n) is the largest number of points of the triangular grid of side n (n points along each edge, n(n + 1)/2 in total) with no three collinear, at any angle. An explicit set of 33 points of the side-25 grid (325 points, first released in releases/294-triangular-grid-no-three-in-line-a234349-n23-n27, DOI 10.5281/zenodo.25221280) gives a(25) ≥ 33, and an exhaustive computer-assisted proof shows that no 34-point set exists (a(25) ≤ 33), establishing the exact value a(25) = 33. The OEIS entry lists a(1) to a(21) only, so a(25) has no published value or upper bound from others that we found; the comparison is with 28, the bound implied by the listed a(21) = 28, since a(n) cannot decrease when the grid grows. The release is in releases/296-triangular-grid-no-three-in-line-a234349-n25-exact of the finite-geometry-records repository. Points = size of the set (higher is better).",
+      "release": "finite-geometry-records",
+      "doi": "10.5281/zenodo.25225562",
       "page": null
     },
     {
@@ -67119,45 +67128,52 @@
     {
       "id": "triangular-grid-no-three-in-line-25-33",
       "kind": "geometry",
-      "family": "triangular-grid-no-three-in-line-23-27",
+      "family": "triangular-grid-no-three-in-line-25",
       "release": "finite-geometry-records",
-      "subdir": "releases/294-triangular-grid-no-three-in-line-a234349-n23-n27",
-      "commit": "922ea8831fc74fe384a551ac46c5af041a7a59eb",
-      "target": "Maximum number of points a(25) in the triangular grid of side 25 with no three collinear (lower bound)",
-      "ours": "33 points in the triangular grid of side 25 with no three collinear",
+      "subdir": "releases/296-triangular-grid-no-three-in-line-a234349-n25-exact",
+      "commit": "f3c4555f985ccd37d820493ade6c750a38fd27ec",
+      "target": "Maximum number of points a(25) in the triangular grid of side 25 with no three collinear (exact)",
+      "ours": "a(25) = 33 (exact): 33 points in the triangular grid of side 25 with no three collinear, with exhaustive proof that no 34-point set exists",
       "points": [
-        "a(25) ≥ 33: 33 points (i, j) with i, j ≥ 0 and i + j ≤ 24, none of the C(33, 3) = 5,456 triples collinear; symmetric under the reflection (i, j) → (j, i) · file releases/294-triangular-grid-no-three-in-line-a234349-n23-n27/sets/n25_k33.txt",
-        "verifier releases/294-triangular-grid-no-three-in-line-a234349-n23-n27/verify_triangular_no_three_in_line.py · prior-art record releases/294-triangular-grid-no-three-in-line-a234349-n23-n27/PRIOR_ART_PROOF.json"
+        "a(25) ≥ 33: 33 points (i, j) with i, j ≥ 0 and i + j ≤ 24, none of the C(33, 3) = 5,456 triples collinear; symmetric under the reflection (i, j) → (j, i) · file releases/296-triangular-grid-no-three-in-line-a234349-n25-exact/sets/n25_k33.txt (originally released in releases/294-triangular-grid-no-three-in-line-a234349-n23-n27, DOI 10.5281/zenodo.25221280)",
+        "a(25) ≤ 33 (exact): any 34-point set on side 25 must place exactly 2 points on each of the 51 lines i = v, j = v, k = v (0 ≤ v ≤ 16), confining all points to a 217-point regular hexagon with 9 points per side; exhaustive enumeration over all 20 symmetry-reduced boundary pair types on i = 0 explores 87,194,862 cases and finds 0 completions (controls n = 4, 7, 10, 13, 16, 22 match OEIS A234349, A194136 and a(22) = 29)",
+        "verifier releases/296-triangular-grid-no-three-in-line-a234349-n25-exact/verify_triangular_no_three_in_line.py · prior-art record releases/296-triangular-grid-no-three-in-line-a234349-n25-exact/PRIOR_ART_PROOF.json"
       ],
       "compared_with": [
         {
-          "text": "OEIS A234349 (H. Ludwig, 2013; a(17) to a(21) from R. Pratt, 2015): terms listed for n ≤ 21 only, a(21) = 28, which implies a(25) ≥ 28",
+          "text": "OEIS A234349 (H. Ludwig, 2013; a(17) to a(21) from R. Pratt, 2015): terms listed for n ≤ 21 only, a(21) = 28, which implies a(25) ≥ 28; no published value or upper bound for a(25)",
           "source": "https://oeis.org/A234349",
           "recounted": false,
           "checked": "2026-12-15"
         },
         {
-          "text": "OEIS A194136 (R. H. Hardin), number of ways to place k points on the same grid with no three collinear: b-file of 267 terms, which does not reach n = 25, k = 33",
+          "text": "OEIS A194136 (R. H. Hardin), number of ways to place k points on the same grid with no three collinear: b-file of 267 terms, which does not reach n = 25",
           "source": "https://oeis.org/A194136/b194136.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Earlier VerifyHash lower bound (v1.9.0, DOI 10.5281/zenodo.25221280): same 33-point set giving a(25) ≥ 33 with counting upper bound a(25) ≤ 34; this release proves a(25) ≤ 33 so a(25) = 33 is exact",
+          "source": "https://doi.org/10.5281/zenodo.25221280",
           "recounted": false,
           "checked": "2026-12-15"
         }
       ],
       "standing": "ahead",
       "holder": "VerifyHash",
-      "note": "5 above the bound 28 implied by the published a(21) = 28; no value or bound for a(25) published by others was found. Upper bound 34 from the counting argument; this release does not claim 33 is optimal",
+      "note": "Exact value a(25) = 33: 5 above the bound 28 implied by the published a(21) = 28, and closes the upper bound a(25) ≤ 33 left open by the earlier VerifyHash lower bound (DOI 10.5281/zenodo.25221280)",
       "verified": {
         "date": "2026-12-15",
-        "how": "releases/294-triangular-grid-no-three-in-line-a234349-n23-n27 at commit 922ea88 (= tag v1.9.0): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from the definition, sharing no code with the release): 33 distinct points inside the side-25 grid; the 528 point pairs span 528 different lines, so no three points are collinear; the reflection symmetry holds and none of the other 292 grid points can be added. Bundled verify_triangular_no_three_in_line.py: passed on all 5,456 triples, three mutated sets rejected. Upper bound 34 rederived: each of the three barycentric coordinates takes each value at most twice, so 35 points would need a coordinate sum of at least 867, above the actual 840. Zenodo DOI 10.5281/zenodo.25221280 checked through the Zenodo API (version 1.9.0, same title). Prior art checked on 2026-12-15: live OEIS A234349 entry, b-file (ends at a(21) = 28) and revision history (last data extension July 2015), A194136 and A234350 entries and b-files, A007401 and A007402 entries, keyword searches of the text of arXiv:2501.19385 (points to A194136, gives no values), 2512.11469, 2602.07751, 2605.09215, 2606.26399 and 2609.25133 (no mention of this grid's sequences), and web and GitHub searches (no value or bound for a(25) from others found). PRIOR_ART_PROOF.json lists the release's own sources."
+        "how": "releases/296-triangular-grid-no-three-in-line-a234349-n25-exact at commit f3c4555 (= tag v1.12.0): SHA-256 of all 7 files listed in SHA256SUMS matched, and sets/n25_k33.txt is byte-identical to v1.9.0. Both the independent check and the release's bundled verifier passed. Independent check (written from the definition, sharing no code with the release): 33 distinct points inside the side-25 grid (i, j ≥ 0, i + j ≤ 24); the 528 point pairs span 528 distinct canonical lines, so no three points are collinear; reflection symmetry (i, j) → (j, i) holds and none of the other 292 grid points can be added; coordinate-sum equality for n = 3r + 1, T = 2r + 1 and 2T points rederived (for n = 25, r = 8, T = 17, |P| = 217, 6 hexagon sides of 9 points each, 20 boundary pair types under D_6) and the symmetry reduction, depth-4 sharding, and backtracking pruning audited line by line. Bundled verify_triangular_no_three_in_line.py: passed in full (33-point set verified on all C(33, 3) = 5,456 triples, three mutated sets rejected; controls n = 4 → 1 set, n = 7 → 6 sets matching A194136, n = 10 → 0, n = 13 → 0, n = 16 → 6 matching plain search without symmetry, n = 22 → 0 sets in 4,573,349 cases; n = 25 exhaustive search over 1,200 jobs and 87,194,862 cases found 0 sets of 34 points, printing [VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25225562 checked through the Zenodo API (version 1.12.0, same title, published 2026-12-15). Prior art checked on 2026-12-15: live OEIS A234349 entry (revision #22, 2026-12-06: data ends at a(21) = 28, last data extension Rob Pratt 2015), live OEIS A194136 b-file (ends at index 267), web search for A234349 and side-25 triangular grid no-three-in-line, and PRIOR_ART_PROOF.json sources (OEIS A007401, Zenodo A234349 records, arXiv:2606.26399, 2311.13183, 2609.25133, 2606.02843, 2602.07751, Wikipedia, and IACR ePrint)."
       },
-      "doi": "10.5281/zenodo.25221280",
+      "doi": "10.5281/zenodo.25225562",
       "headline": {
         "metric": "points",
         "higher": true,
         "before": 28,
         "after": 33,
         "by": "OEIS A234349",
-        "note": "28 is the bound implied by the listed a(21) = 28; a(25) is not listed",
+        "note": "28 is the bound implied by the listed a(21) = 28; a(25) is not listed, now proved exact",
         "src": "https://oeis.org/A234349"
       }
     },
