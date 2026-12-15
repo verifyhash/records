@@ -1994,6 +1994,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25234967",
       "page": null
+    },
+    {
+      "id": "no-three-adjacent-a181018-all-n-lower-bound",
+      "title": "No three adjacent ones in a line in a binary matrix: a(n) ≥ n²/2 + 2 for even n and (n² + 3)/2 for odd n, all n ≥ 17 (OEIS A181018)",
+      "kind": "geometry",
+      "intro": "OEIS A181018: a(n) is the largest number of 1s in an n × n binary matrix with no three consecutive 1s in any row, column or diagonal. An explicit band-extension construction with proof establishes the lower bound a(n) ≥ n²/2 + 2 for every even n ≥ 18 and a(n) ≥ (n² + 3)/2 for every odd n ≥ 17, improving the strongest general lower bound in OEIS A181018 (a(n) ≥ ⌈n²/2⌉ from the 4 × 2 periodic block [1100; 0011] by Juhani Heino / Jaakko Himberg, Aug 2015) by 2 for every even n and by 1 for every odd n. Explicit matrices for n = 17..30 settle n = 17..22 and supply repeatable row and column bands (periods p, q dividing 8) for all eight residue classes n = 23..30 mod 8, extending to every n ≥ 23 (e.g. a(31) ≥ 482, a(32) ≥ 514, a(33) ≥ 546, a(34) ≥ 580, a(35) ≥ 614, a(36) ≥ 650, a(37) ≥ 686, a(38) ≥ 724, a(39) ≥ 762, a(40) ≥ 802). Published exact terms in OEIS A181018 end at a(16) = 130. Only lower bounds are claimed here; no upper bound is proved in this release. The release is in releases/321-no-three-adjacent-a181018-all-n-lower-bound of the combinatorial-designs repository. Ones = number of 1s in an n × n binary matrix (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25234981",
+      "page": null
     }
   ],
   "records": [
@@ -70378,6 +70387,46 @@
         "by": "OEIS A357359 / A357234",
         "note": "A357234(21) ≥ 275 planar lower bound at n = 22 (Beregovsky explicit A331968(21) = 271, planar upper bound = 307); improved to a(n) ≥ 2n(n − 1)/3 − 1 for all n ≥ 10 with n ≡ 4 (mod 6)",
         "src": "https://oeis.org/A357359"
+      }
+    },
+    {
+      "id": "no-three-adjacent-a181018-all-n-lower-bound",
+      "kind": "geometry",
+      "family": "no-three-adjacent-a181018-all-n-lower-bound",
+      "release": "combinatorial-designs",
+      "commit": "01a3e7bc71e5466194a4344d6a2d84763b539423",
+      "subdir": "releases/321-no-three-adjacent-a181018-all-n-lower-bound",
+      "target": "Maximum number of 1s a(n) in an n × n binary matrix with no three adjacent in a line for all n ≥ 17 (lower bound, OEIS A181018)",
+      "ours": "a(n) ≥ n²/2 + 2 (even n ≥ 18) and a(n) ≥ (n² + 3)/2 (odd n ≥ 17): explicit matrices for n = 17..30 with repeatable row and column bands on n = 23..30 extending to every n ≥ 23",
+      "points": [
+        "a(n) ≥ n²/2 + 2 for all even n ≥ 18 and a(n) ≥ (n² + 3)/2 for all odd n ≥ 17 (e.g. a(31) ≥ 482, a(32) ≥ 514, a(33) ≥ 546, a(34) ≥ 580, a(35) ≥ 614, a(36) ≥ 650, a(37) ≥ 686, a(38) ≥ 724, a(39) ≥ 762, a(40) ≥ 802) · explicit matrices releases/321-no-three-adjacent-a181018-all-n-lower-bound/sets/n17_k146.txt .. sets/n30_k452.txt",
+        "repeatable row and column bands (p, q | 8) on all eight residue classes n = 23..30 mod 8 · parameters releases/321-no-three-adjacent-a181018-all-n-lower-bound/sets/bands.txt",
+        "verifier releases/321-no-three-adjacent-a181018-all-n-lower-bound/verify_no_three_adjacent_all_n.py · prior-art record releases/321-no-three-adjacent-a181018-all-n-lower-bound/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A181018 (rev. #81, Oct 6 2025): exact terms end at a(16) = 130; strongest general lower bound for all n ≥ 17 is a(n) ≥ ⌈n²/2⌉ via the 4 × 2 periodic block [1100; 0011] (Juhani Heino, crediting Jaakko Himberg, Aug 11 2015), giving 481 at n = 31, 512 at n = 32, ..., 800 at n = 40; alongside a(n) ≥ ⌈2n/3⌉² and a(3k) ≥ 2k(2k + 1) (M. F. Hasler, Jul 17 2015)",
+          "source": "https://oeis.org/A181018",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Proved general lower bound a(n) ≥ n²/2 + 2 for all even n ≥ 18 and a(n) ≥ (n² + 3)/2 for all odd n ≥ 17, strictly beating the OEIS A181018 general lower bound ⌈n²/2⌉ by 2 for every even n and by 1 for every odd n (481 → 482 at n = 31, 512 → 514 at n = 32, ..., 800 → 802 at n = 40)",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/321-no-three-adjacent-a181018-all-n-lower-bound at commit 01a3e7b (= tag v1.56.0 of combinatorial-designs): SHA-256 of all 21 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from the definition, sharing no code with the release): all 14 matrices sets/n17_k146.txt .. sets/n30_k452.txt are square 0/1 matrices with exact count t(n) = n²/2 + 2 (even) or (n² + 3)/2 (odd) and no three consecutive 1s in any row, column or diagonal; all 8 band tuples (r, p, c, q) in sets/bands.txt for n = 23..30 satisfy p | 8, q | 8, condition (1) (rows r, r+1 equal rows r+p, r+p+1 and columns c, c+1 equal columns c+q, c+q+1) and condition (2) (ones in the p rows = p*n/2, in the q columns = q*n/2, and in the p × q intersection = p*q/2); independently expanded boards for t = 1, 2 (N = 31..46) passed cell-by-cell with exact count t(N); the band-insertion proof and count identity t(n) + 8tn + 32t² = t(n + 8t) in README.md were audited and found sound. Bundled verify_no_three_adjacent_all_n.py: passed in full (verified boards n = 17..30, rejected 32,060 damaged copies, verified repeatable row/column bands for n = 23..30, rejected 1,568 broken bands, verified grown boards n = 23..150 cell by cell, and printed [VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25234981 checked through the Zenodo API (VerifyHash, version 1.56.0, 2026-12-15, same title). Prior art checked on 2026-12-15: live OEIS A181018 text (rev. #81, Oct 6 2025: exact terms end at a(16) = 130; general lower bounds ⌈n²/2⌉ from Heino/Himberg 2015, ⌈2n/3⌉² and 2k(2k + 1) from Hasler 2015), web search for A181018 lower bounds, and PRIOR_ART_PROOF.json sources (OEIS A181018, A181018 history, a181018.py.txt, a181018.java.txt, OEIS A181019 and b181019.txt, Code Golf Stack Exchange #68678 and #76633)."
+      },
+      "doi": "10.5281/zenodo.25234981",
+      "headline": {
+        "metric": "ones (lower bound at n = 31)",
+        "higher": true,
+        "before": 481,
+        "after": 482,
+        "by": "OEIS A181018 (Heino / Himberg, 2015)",
+        "note": "⌈n²/2⌉ general lower bound (481 at n = 31, 512 at n = 32); improved to a(n) ≥ n²/2 + 2 for all even n ≥ 18 and a(n) ≥ (n² + 3)/2 for all odd n ≥ 17",
+        "src": "https://oeis.org/A181018"
       }
     }
   ],
