@@ -2057,6 +2057,19 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25235681",
       "page": null
+    },
+    {
+      "id": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "title": "FuLeeca, EagleSign, DME-Sign, PROV, MIRA, Preon, Picnic3, REDOG and ENHANCED-pqsigRM circuits (pure {AND, XOR})",
+      "kind": "circuit",
+      "intro": "38 pure-{AND, XOR} straight-line-program circuits (0 NOT, 0 XNOR, 0 dead gates, 0 unused inputs, f(0) = 0) for seven NIST PQC Additional Signatures / Round-3 Alternate schemes (FuLeeca, EagleSign, DME-Sign, PROV, MIRA/Mirath, Preon, Picnic3) and two K-PQC candidates (REDOG, ENHANCED-pqsigRM). Highlights: FuLeeca F_65521 Lee weight and signed-magnitude in 27 AND (and MUX-free canonical arithmetic); EagleSign Z_12289 centered infinity norm in 23 AND and negation in 25 AND; DME-Sign GF(2^48) multiplication (224 AND, AD=1), norm to GF(2^24) (105 AND, AD=1), inversion (507 AND, AD=9) and GF((2^48)^2) multiplication (672 AND, AD=1); Preon GF(2^64) norm to GF(2^32) (135 AND, AD=1) and tower-field inversion in 702 AND / 8,561 gates (AD=10, 3.38× fewer AND than our earlier AD=8 GF(2^64) inverter); PROV GF(256) cube (16 AND, AD=1) and norm to GF(16) (9 AND, AD=1); MIRA GF(16) cube (4 AND, AD=1); K-PQC REDOG GF(2^59) multiplication (282 AND, AD=1); and ENHANCED-pqsigRM majority voters MAJ_15 (11 AND, AD=3) and MAJ_31 (26 AND, AD=4) matching the Boyar–Peralta bound n − HW(n). Circuits tied or beaten by earlier VerifyHash releases (7 EagleSign mod-12289 arithmetic/NTT circuits, 3 GF(16)/GF(256) matrix products, Preon GF(2^64) multiplication at 312 AND vs 297 AND, and 2 Picnic3 LowMC S-box layers) are listed as not counted. LSB-first bit order. Gates · AND gates · gate depth · AND-depth.",
+      "release": "boolean-circuits",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584",
+      "page": null
     }
   ],
   "records": [
@@ -70932,6 +70945,632 @@
         "note": "planar (n − 1) × (n − 1) embedding from A357357 a_grid(17) = 180 gives a_torus(18) ≥ 180 (and A357358 ends at n = 14); explicit families give a(n) ≥ 2n(n − 1)/3 for n ≡ 0 (mod 3) and n ≡ 1 (mod 6), a(n) ≥ 2n(n − 1)/3 − 4 for n ≡ 4 (mod 6), plus exact a(19) = 228",
         "src": "https://oeis.org/A357358"
       }
+    },
+    {
+      "id": "pqc288-fuleeca-lee-weight",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "FuLeeca F_65521 (p = 2^16 − 15) Lee weight wt_L(x) = min(x, 65521 − x) and signed-magnitude (wt_L(x), 1[x > 32760]), x in [0, 65520] (16 in → 15 / 16)",
+      "ours": "72 gates · 27 AND · GD 33",
+      "points": [
+        "72 g · 27 AND · GD 33 · AD 17 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/fuleeca_lee_weight_minand_a27_ad17_g72_gd33.slp",
+        "118 g · 43 AND · GD 19 · AD 9 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/fuleeca_lee_weight_minad_a43_ad9_g118_gd19.slp",
+        "72 g · 27 AND · GD 33 · AD 17 (with sign bit) · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/fuleeca_centered_sign_minand_a27_ad17_g72_gd33.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Ritterhoff et al., FuLeeca (ePrint 2023/377) and Hörmann–van Woerden (ePrint 2024/353) give no Boolean gate-level circuit or AND count for F_65521 Lee weight. No mod-65521 circuit in NIST Circuits or Bristol Fashion.",
+          "source": "https://eprint.iacr.org/2023/377",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-fuleeca-fp-neg",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "FuLeeca F_65521 canonical negation (−x) mod 65521, x in [0, 65520] (16 in → 16)",
+      "ours": "102 gates · 29 AND · GD 36",
+      "points": [
+        "102 g · 29 AND · GD 36 · AD 18 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/fuleeca_fp_neg_a29_ad18_g102_gd36.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No comparable gate-level circuit or exact AND count found in NIST usnistgov/Circuits (data/slp), Bristol Fashion MPC-Circuits, or the scheme specification literature.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-fuleeca-fp-sub",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "FuLeeca F_65521 canonical subtraction (a − b) mod 65521, a, b in [0, 65520] (32 in → 16)",
+      "ours": "136 gates · 31 AND · GD 75",
+      "points": [
+        "136 g · 31 AND · GD 75 · AD 31 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/fuleeca_fp_sub_minand_a31_ad31_g136_gd75.slp",
+        "305 g · 98 AND · GD 26 · AD 10 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/fuleeca_fp_sub_minad_a98_ad10_g305_gd26.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No comparable gate-level circuit or exact AND count found in NIST usnistgov/Circuits (data/slp), Bristol Fashion MPC-Circuits, or the scheme specification literature.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-fuleeca-fp-add",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "FuLeeca F_65521 canonical addition (a + b) mod 65521, a, b in [0, 65520] (32 in → 16)",
+      "ours": "150 gates · 46 AND · GD 70",
+      "points": [
+        "150 g · 46 AND · GD 70 · AD 34 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/fuleeca_fp_add_minand_a46_ad34_g150_gd70.slp",
+        "198 g · 105 AND · GD 24 · AD 15 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/fuleeca_fp_add_minad_a105_ad15_g198_gd24.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No comparable gate-level circuit or exact AND count found in NIST usnistgov/Circuits (data/slp), Bristol Fashion MPC-Circuits, or the scheme specification literature.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-fuleeca-fp-sq",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "FuLeeca F_65521 canonical squaring a^2 mod 65521, a in [0, 65520] (16 in → 16)",
+      "ours": "1,138 gates · 354 AND · GD 140",
+      "points": [
+        "1,138 g · 354 AND · GD 140 · AD 65 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/fuleeca_fp_sq_a354_ad65_g1138_gd140.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No comparable gate-level circuit or exact AND count found in NIST usnistgov/Circuits (data/slp), Bristol Fashion MPC-Circuits, or the scheme specification literature.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-fuleeca-fp-mul",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "FuLeeca F_65521 canonical multiplication (a · b) mod 65521, a, b in [0, 65520] (32 in → 16)",
+      "ours": "2,018 gates · 625 AND · GD 144",
+      "points": [
+        "2,018 g · 625 AND · GD 144 · AD 66 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/fuleeca_fp_mul_a625_ad66_g2018_gd144.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No comparable gate-level circuit or exact AND count found in NIST usnistgov/Circuits (data/slp), Bristol Fashion MPC-Circuits, or the scheme specification literature.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-eaglesign-centered-abs",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "EagleSign Z_12289 (q = 3 · 2^12 + 1) centered infinity norm min(x, 12289 − x), x in [0, 12288] (14 in → 13)",
+      "ours": "70 gates · 23 AND · GD 23",
+      "points": [
+        "70 g · 23 AND · GD 23 · AD 16 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/eaglesign_q12289_centered_abs_minand_a23_ad16_g70_gd23.slp",
+        "79 g · 32 AND · GD 16 · AD 9 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/eaglesign_q12289_centered_abs_minad_a32_ad9_g79_gd16.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No comparable gate-level circuit or exact AND count found in NIST usnistgov/Circuits (data/slp), Bristol Fashion MPC-Circuits, or the scheme specification literature.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-eaglesign-neg",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "EagleSign Z_12289 canonical negation (−x) mod 12289, x in [0, 12288] (14 in → 14)",
+      "ours": "81 gates · 25 AND · GD 24",
+      "points": [
+        "81 g · 25 AND · GD 24 · AD 16 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/eaglesign_q12289_neg_a25_ad16_g81_gd24.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No comparable gate-level circuit or exact AND count found in NIST usnistgov/Circuits (data/slp), Bristol Fashion MPC-Circuits, or the scheme specification literature.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-dme-gf48-mul",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "DME-Sign GF(2^48) = F_2[t]/(t^48 + t^17 + t^2 + t + 1) multiplication a · b, pure {AND, XOR}, AND-depth 1 (96 in → 48)",
+      "ours": "3,457 gates · 224 AND · GD 26",
+      "points": [
+        "3,457 g · 224 AND · GD 26 · AD 1 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/dme_gf48_mul_a224_ad1_g3457_gd26.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Schoolbook GF(2^48) multiplication: 48^2 = 2,304 AND at AD=1 (10.3× more AND). Bilinear lower bound (J. Cryptology 26:280–312): ≥ 3.52 · 48 = 169 AND. No explicit GF(2^48) netlist in NIST Circuits or Bristol Fashion.",
+          "source": "https://link.springer.com/article/10.1007/s00145-012-9124-7",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-dme-gf48-norm24",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "DME-Sign norm N: GF(2^48) → GF(2^24) = F_2[u]/(u^24 + u^4 + u^3 + u + 1), AND-depth 1 (48 in → 24)",
+      "ours": "1,726 gates · 105 AND · GD 32",
+      "points": [
+        "1,726 g · 105 AND · GD 32 · AD 1 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/dme_gf48_norm24_a105_ad1_g1726_gd32.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No comparable gate-level circuit or exact AND count found in NIST usnistgov/Circuits (data/slp), Bristol Fashion MPC-Circuits, or the scheme specification literature.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-dme-gf48-inv",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "DME-Sign GF(2^48) inversion x → x^(2^48 − 2) (0 → 0) mod (t^48 + t^17 + t^2 + t + 1) (48 in → 48)",
+      "ours": "5,223 gates · 507 AND · GD 145",
+      "points": [
+        "5,223 g · 507 AND · GD 145 · AD 9 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/dme_gf48_inv_a507_ad9_g5223_gd145.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No comparable gate-level circuit or exact AND count found in NIST usnistgov/Circuits (data/slp), Bristol Fashion MPC-Circuits, or the scheme specification literature.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-dme-gf48-ext2-mul",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "DME-Sign quadratic extension GF((2^48)^2) = GF(2^48)[u]/(u^2 + t u + 1) multiplication, AND-depth 1 (192 in → 96)",
+      "ours": "10,658 gates · 672 AND · GD 29",
+      "points": [
+        "10,658 g · 672 AND · GD 29 · AD 1 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/dme_gf48_ext2_mul_a672_ad1_g10658_gd29.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No comparable gate-level circuit or exact AND count found in NIST usnistgov/Circuits (data/slp), Bristol Fashion MPC-Circuits, or the scheme specification literature.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-prov-gf256-cube",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "PROV GF(256) = F_2[x]/(x^8 + x^4 + x^3 + x + 1) cube x → x^3, AND-depth 1 (8 in → 8)",
+      "ours": "176 gates · 16 AND · GD 20",
+      "points": [
+        "176 g · 16 AND · GD 20 · AD 1 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/prov_gf256_cube_a16_ad1_g176_gd20.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "NIST usnistgov/Circuits gf256-84310-mult.slp over the same polynomial x^8 + x^4 + x^3 + x + 1 uses 48 AND (117 g, AD=1) for general multiplication; bilinear rank μ_2(8) = 24. No explicit GF(256) cube netlist in NIST Circuits or Bristol Fashion.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-prov-gf256-norm16",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "PROV norm N: GF(256) → GF(16) = F_2[u]/(u^4 + u + 1), AND-depth 1 (8 in → 4)",
+      "ours": "57 gates · 9 AND · GD 11",
+      "points": [
+        "57 g · 9 AND · GD 11 · AD 1 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/prov_gf256_norm16_a9_ad1_g57_gd11.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No comparable gate-level circuit or exact AND count found in NIST usnistgov/Circuits (data/slp), Bristol Fashion MPC-Circuits, or the scheme specification literature.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-mira-gf16-cube",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "MIRA / Mirath GF(16) = F_2[x]/(x^4 + x + 1) cube x → x^3, AND-depth 1 (4 in → 4)",
+      "ours": "31 gates · 4 AND · GD 11",
+      "points": [
+        "31 g · 4 AND · GD 11 · AD 1 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/mira_gf16_cube_a4_ad1_g31_gd11.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No comparable gate-level circuit or exact AND count found in NIST usnistgov/Circuits (data/slp), Bristol Fashion MPC-Circuits, or the scheme specification literature.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-preon-gf64-norm32",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "Preon norm N: GF(2^64) → GF(2^32) = F_2[u]/(u^32 + u^7 + u^3 + u^2 + 1), AND-depth 1 (64 in → 32)",
+      "ours": "2,671 gates · 135 AND · GD 32",
+      "points": [
+        "2,671 g · 135 AND · GD 32 · AD 1 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/preon_gf64_norm32_a135_ad1_g2671_gd32.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "No comparable gate-level circuit or exact AND count found in NIST usnistgov/Circuits (data/slp), Bristol Fashion MPC-Circuits, or the scheme specification literature.",
+          "source": "https://github.com/usnistgov/Circuits",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-preon-gf64-inv",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "Preon GF(2^64) = F_2[x]/(x^64 + x^4 + x^3 + x + 1) inversion x → x^(2^64 − 2) (0 → 0), fewest AND (64 in → 64)",
+      "ours": "8,561 gates · 702 AND · GD 170",
+      "points": [
+        "8,561 g · 702 AND · GD 170 · AD 10 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/preon_gf64_inv_a702_ad10_g8561_gd170.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "VerifyHash, earlier Chudnovsky-type Itoh–Tsujii release (ag-gf264-inv, doi:10.5281/zenodo.25113543): 46,826 g · 2,376 AND · GD 163 · AD 8. This tower-field inverter uses 3.38× fewer AND (70.5% fewer) and 5.47× fewer total gates, at AD 10 vs 8.",
+          "source": "https://doi.org/10.5281/zenodo.25113543",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-redog-gf59-mul",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "K-PQC REDOG GF(2^59) = F_2[x]/(x^59 + x^7 + x^4 + x^2 + 1) multiplication a · b, pure {AND, XOR}, AND-depth 1 (118 in → 59)",
+      "ours": "4,994 gates · 282 AND · GD 27",
+      "points": [
+        "4,994 g · 282 AND · GD 27 · AD 1 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/redog_gf59_mul_a282_ad1_g4994_gd27.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Schoolbook GF(2^59) multiplication: 59^2 = 3,481 AND at AD=1 (12.3× more AND). Bilinear lower bound (J. Cryptology 26:280–312): ≥ 3.52 · 59 = 208 AND. No explicit GF(2^59) netlist in NIST Circuits or Bristol Fashion.",
+          "source": "https://link.springer.com/article/10.1007/s00145-012-9124-7",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-pqsigrm-maj15-maj31",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "K-PQC ENHANCED-pqsigRM Reed–Muller majority voters MAJ_15 (HW(x) ≥ 8) and MAJ_31 (HW(x) ≥ 16), pure {AND, XOR} (15 in → 1; 31 in → 1)",
+      "ours": "MAJ_15: 60 gates · 11 AND · GD 13; MAJ_31: 148 gates · 26 AND · GD 20",
+      "points": [
+        "MAJ_15: 60 g · 11 AND · GD 13 · AD 3 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/pqsigrm_rm_maj15_a11_ad3_g60_gd13.slp",
+        "MAJ_31: 148 g · 26 AND · GD 20 · AD 4 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/pqsigrm_rm_maj31_a26_ad4_g148_gd20.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Boyar & Peralta, TCS 396(1–3):223–246 (2008): exact multiplicative complexity bound n − HW(n) = 11 for MAJ_15 and 26 for MAJ_31; these explicit pure-{AND, XOR} netlists match the bound. No MAJ_15 / MAJ_31 netlists in NIST Circuits or Bristol Fashion.",
+          "source": "https://doi.org/10.1016/j.tcs.2008.01.021",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": null,
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-eaglesign-arith-dominated",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "EagleSign Z_12289 arithmetic and NTT butterfly tied or beaten by our earlier FN-DSA masked circuits: sub, add, sq, mul and Cooley–Tukey butterfly (7 circuits)",
+      "ours": "sub 111 g · 27 AND (GD 57); add 156 g · 40 AND; sq 1,077 g · 316 AND; mul 1,745 g · 524 AND; CT butterfly 1,997 g · 590 AND",
+      "points": [
+        "sub min-AND: 111 g · 27 AND · GD 57 · AD 27 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/eaglesign_q12289_sub_minand_a27_ad27_g111_gd57.slp",
+        "sub min-AD: 206 g · 74 AND · GD 23 · AD 10 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/eaglesign_q12289_sub_minad_a74_ad10_g206_gd23.slp",
+        "add min-AND: 156 g · 40 AND · GD 68 · AD 28 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/eaglesign_q12289_add_minand_a40_ad28_g156_gd68.slp",
+        "add min-AD: 206 g · 86 AND · GD 23 · AD 11 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/eaglesign_q12289_add_minad_a86_ad11_g206_gd23.slp",
+        "sq: 1,077 g · 316 AND · GD 161 · AD 69 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/eaglesign_q12289_sq_a316_ad69_g1077_gd161.slp",
+        "mul: 1,745 g · 524 AND · GD 166 · AD 70 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/eaglesign_q12289_mul_a524_ad70_g1745_gd166.slp",
+        "CT butterfly: 1,997 g · 590 AND · GD 209 · AD 85 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/eaglesign_q12289_ct_butterfly_a590_ad85_g1997_gd209.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Earlier VerifyHash FN-DSA masked release (fndsa-masked, doi:10.5281/zenodo.25152629) already achieves 27 AND / 111 g for sub (and AD 5), 29 AND for add, 238 AND for sq, 418 AND for mul and 473 AND for CT butterfly; not counted as new records.",
+          "source": "https://doi.org/10.5281/zenodo.25152629",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "tied (sub min-AND: 27 AND / 111 g, GD 57 vs 70) or beaten on AND / AD by our earlier fndsa-masked release",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
+    },
+    {
+      "id": "pqc288-mat-gf64mul-lowmc-dominated",
+      "kind": "circuit",
+      "family": "pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog",
+      "release": "boolean-circuits",
+      "subdir": "releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits",
+      "commit": "499aaa55540a33168155e52b172069be84b5c9ca",
+      "target": "PROV / MIRA matrix products (GF(256) 2×2, GF(16) 2×2 and 3×3), Preon GF(2^64) multiplication (312 AND) and Picnic3-L1 LowMC S-box / InvS-box layers (6 circuits)",
+      "ours": "GF(256) 2×2: 168 AND; GF(16) 2×2 / 3×3: 63 / 207 AND; GF(2^64) mul: 312 AND; Picnic3 LowMC layers: 129 AND",
+      "points": [
+        "PROV GF(256) 2×2: 1,096 g · 168 AND · GD 14 · AD 1 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/prov_gf256_mat2x2_mul_a168_ad1_g1096_gd14.slp",
+        "MIRA GF(16) 2×2: 331 g · 63 AND · GD 9 · AD 1 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/mira_gf16_mat2x2_mul_a63_ad1_g331_gd9.slp",
+        "MIRA GF(16) 3×3: 1,171 g · 207 AND · GD 12 · AD 1 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/mira_gf16_mat3x3_mul_a207_ad1_g1171_gd12.slp",
+        "Preon GF(2^64) mul: 5,720 g · 312 AND · GD 27 · AD 1 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/preon_gf64_mul_a312_ad1_g5720_gd27.slp",
+        "Picnic3 LowMC S-box layer: 344 g · 129 AND · GD 3 · AD 1 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/picnic3_lowmc_sbox_layer_l1_a129_ad1_g344_gd3.slp",
+        "Picnic3 LowMC InvS-box layer: 344 g · 129 AND · GD 3 · AD 1 · file releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/circuits/picnic3_lowmc_invsbox_layer_l1_a129_ad1_g344_gd3.slp"
+      ],
+      "compared_with": [
+        {
+          "text": "Earlier VerifyHash releases already hold GF(256) 2×2 (168 AND, 972 g in mayo-uov), GF(16) 2×2 and 3×3 (63 AND / 289 g and 207 AND / 1,069 g), GF(2^64) mul (297 AND in ag-gf2n), and the 3-AND LowMC S-box (Albrecht et al., EUROCRYPT 2015); not counted as new records.",
+          "source": "https://doi.org/10.5281/zenodo.25113543",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "VerifyHash",
+      "note": "tied or beaten by earlier VerifyHash releases (mayo-uov, pqc-hqc-snova-fips203-204, ag-gf2n, fhe-mpc-kreyvium-trivium-lowmc-qarma)",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_pqc_sig_circuits.py, 38/38 PASS, 38/38 last-gate mutations caught) and an independent evaluator written from scratch (sharing no code with the release, run sequentially one circuit at a time in batches of at most 4,096 vectors) passed on all 38 gate lists in releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits at commit 499aaa5 (= tag v1.44.0): all 45 entries in SHA256SUMS matched; gates, AND, XOR, gate depth, AND-depth, pure {AND, XOR} basis (0 NOT, 0 XNOR), topological order, zero dead gates and zero unused inputs recomputed and matched to circuits/index.json and file-name tags for all 38. Functional correctness verified against from-scratch reference arithmetic: exhaustive over all 65,521 elements of F_65521 (FuLeeca Lee weight, centered sign, negation, squaring), all 12,289 elements of Z_12289 (EagleSign centered abs, negation, squaring), all 256 elements of GF(256) (PROV cube and norm), all 16 elements of GF(16) (MIRA cube), and all 32,768 inputs of MAJ_15; 4,096 boundary and random vectors for all multi-input and wide-field circuits (including subfield embedding checks for GF(2^48)->GF(2^24), GF(2^64)->GF(2^32) and GF(256)->GF(16) norms, and x*inv(x)=1 for GF(2^48) and GF(2^64) inversions); 0 mismatches and 38/38 last-gate XOR<->AND mutations caught. Zenodo DOI 10.5281/zenodo.25237584 checked (VerifyHash, 2026-12-15, version 1.44.0, linked to boolean-circuits v1.44.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: NIST usnistgov/Circuits (data/slp/gf/ and polymult/), Bristol Fashion MPC-Circuits, IACR ePrint 2023/377, 2024/353, 2024/333, 2015/094, 2018/091, 2023/385, 2026/1784, Find-Peralta (IEEE TC), Boyar-Peralta (TCS 2008), Montgomery (IEEE TC 2005), Cenk-Ozbudak (J. Complexity 2010), Ballet-Pieltant (J. Complexity 2011), and J. Cryptology 26:280-312."
+      },
+      "doi": "10.5281/zenodo.25237584"
     }
   ],
   "repository": "https://github.com/verifyhash/records",
