@@ -1886,6 +1886,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25234431",
       "page": null
+    },
+    {
+      "id": "kings-half-dependence-a103139-n16-lower-bound",
+      "title": "Half-dependent kings on the 16 × 16 board: a(16) ≥ 154 (OEIS A103139)",
+      "kind": "geometry",
+      "intro": "OEIS A103139 (Woolbright sequence): a(n) is the maximum number of kings on an n × n chessboard such that every king attacks at most as many kings as empty squares (equivalently, at most 1, 2 or 4 occupied neighbours for a corner, edge or interior king). An explicit 154-king board establishes a(16) ≥ 154, strictly improving the previous lower bound a(16) ≥ 153 listed in OEIS A103139 (rev. #30, where exact values end at a(11) = 73). The board is maximal (no further king can be added without violating half-dependence); no upper bound is proved in this release. The release is in releases/298-kings-half-dependence-a103139-n16-lower-bound of the combinatorial-designs repository. Count = number of half-dependent kings on the 16 × 16 board (higher is better); lower bound only, not claimed optimal.",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25234470",
+      "page": null
     }
   ],
   "records": [
@@ -68736,6 +68745,45 @@
         "by": "Quantavane (Nov 2026)",
         "note": "MinT best 36; UB 101",
         "src": "https://quantavane.com/achievements/nets-and-orthogonal-arrays/mint-digital-2-6-s-net-over-f-8/"
+      }
+    },
+    {
+      "id": "kings-half-dependence-a103139-n16-154",
+      "kind": "geometry",
+      "family": "kings-half-dependence-a103139-n16-lower-bound",
+      "release": "combinatorial-designs",
+      "subdir": "releases/298-kings-half-dependence-a103139-n16-lower-bound",
+      "commit": "f2f1351e5d9da1019b8d7b9d1bc26878e3e07dbc",
+      "target": "Maximum number of half-dependent kings a(16) on the 16 × 16 board (lower bound)",
+      "ours": "a(16) ≥ 154: explicit maximal 154-king half-dependent board on the 16 × 16 grid",
+      "points": [
+        "a(16) ≥ 154: explicit 16 × 16 board with 154 kings, every king attacking at most as many kings as empty squares (at most 1, 2 or 4 occupied neighbours for corner, edge or interior kings), and maximal (no single empty square can be added) · file releases/298-kings-half-dependence-a103139-n16-lower-bound/sets/n16_k154.txt",
+        "verifier releases/298-kings-half-dependence-a103139-n16-lower-bound/verify_kings_half_dependence.py · prior-art record releases/298-kings-half-dependence-a103139-n16-lower-bound/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A103139 (Woolbright sequence, rev. #30): comment lists lower bound a(16) ≥ 153 (exact values end at a(11) = 73), consistent with Ionascu, Pritikin & Wright (arXiv:math/0608140 / Amer. Math. Monthly 115, 2008), Howard, Ionascu & Woolbright (JIS 12, 2009), and Bullington, Eroh & Winters (JIS 17, 2014)",
+          "source": "https://oeis.org/A103139",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Improves the OEIS A103139 lower bound on a(16) from 153 to 154 (+1 king); lower bound only, no upper bound is proved in this release",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/298-kings-half-dependence-a103139-n16-lower-bound at commit f2f1351 (= tag v1.41.0): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from the definition, sharing no code with the release): sets/n16_k154.txt is a 16 × 16 grid with 154 kings, every king has at most as many occupied Moore neighbours as empty neighbours, and no single empty square can be turned into a king without violating half-dependence. Bundled verify_kings_half_dependence.py: passed in full (n=16: 154 kings, rule holds for every king; 208 damaged copies rejected; [VERIFY PASS]). DOI 10.5281/zenodo.25234470 matches README.md and CITATION.cff at commit f2f1351. Prior-art sources checked on 2026-12-15: live OEIS A103139 text record (rev. #30: exact values end at a(11) = 73; comment lists lower bounds following 59 as 73, 86, 102, 117, 136, 153, ... giving 153 for n = 16), PRIOR_ART_PROOF.json sources (OEIS A103139 and history, Ionascu, Pritikin & Wright arXiv:math/0608140 / Amer. Math. Monthly 115, Howard, Ionascu & Woolbright JIS 12, Bullington, Eroh & Winters arXiv:1201.4624 / JIS 17), and independent web search (no published lower bound >= 154 for n = 16 found)."
+      },
+      "doi": "10.5281/zenodo.25234470",
+      "headline": {
+        "metric": "kings",
+        "higher": true,
+        "before": 153,
+        "after": 154,
+        "by": "OEIS A103139",
+        "note": "lower bound for n = 16; exact values end at a(11) = 73",
+        "src": "https://oeis.org/A103139"
       }
     }
   ],
