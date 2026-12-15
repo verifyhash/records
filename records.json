@@ -2271,6 +2271,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25254229",
       "page": null
+    },
+    {
+      "id": "maximal-independent-sets-king-graph-11-12-x-n",
+      "title": "Maximal independent sets in the 11 × n and 12 × n king graphs, n ≤ 2000 (OEIS A332347)",
+      "kind": "geometry",
+      "intro": "OEIS A332347: T(m, n) is the number of maximal independent sets (equivalently, minimal vertex covers) in the m × n king graph. Exact transfer-matrix dynamic programming and minimal linear recurrences (order 564 for m = 11, order 961 for m = 12) settle 3,959 new exact cells across two rows: m = 11 (n = 22..2000, 1,979 new terms; T(11, 2000) has 2,244 decimal digits) and m = 12 (n = 21..2000, 1,980 new terms; T(12, 2000) has 2,442 decimal digits), while reproducing all 41 published overlap cells identically. Advances strictly beyond the live OEIS A332347 b-file (Andrew Howroyd, 496 terms covering antidiagonals m + n ≤ 32, stopping at T(11, 21) and T(12, 20)), OEIS A288956 (main diagonal T(n, n) for n ≤ 18), and fixed-width OEIS row generating functions (published only for m ≤ 4: A000931, A107383, A332348, A332349). The release is in releases/352-maximal-independent-sets-king-graph-11-12-x-n of the combinatorial-designs repository. Exact terms = number of exact row terms T(m, n) known from n = 1 (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25255453",
+      "page": null
     }
   ],
   "records": [
@@ -76999,6 +77008,96 @@
         "by": "OEIS A197054 (Howroyd)",
         "note": "b-file covers m + n ≤ 40, so row 18 stops at T(18, 22) = 1,678,168,796,373,263,322,421,309,420,073,850,084,996",
         "src": "https://oeis.org/A197054/b197054.txt"
+      }
+    },
+    {
+      "id": "maximal-independent-sets-king-a332347-row11-n2000",
+      "kind": "geometry",
+      "family": "maximal-independent-sets-king-graph-11-12-x-n",
+      "release": "combinatorial-designs",
+      "subdir": "releases/352-maximal-independent-sets-king-graph-11-12-x-n",
+      "commit": "2176d696bf40620a72133dbfcb2bfc879e38a369",
+      "target": "Exact number of maximal independent sets T(11, n) in the 11 × n king graph (OEIS A332347, row 11)",
+      "ours": "2,000 exact terms (n = 1..2000) + minimal linear recurrence (order 564), 1,979 new beyond OEIS A332347 (n ≤ 21)",
+      "points": [
+        "T(11, n) exact for n = 22..2000 (1,979 new terms beyond m + n ≤ 32; first new T(11, 22) = 10,000,157,147,595,186,310,550,231; T(11, 2000) has 2,244 decimal digits) plus minimal linear recurrence of order 564 (largest integer coefficient 102 digits); all 21 published terms n = 1..21 reproduced identically · files releases/352-maximal-independent-sets-king-graph-11-12-x-n/graphs/king_mis_T_m11.txt, releases/352-maximal-independent-sets-king-graph-11-12-x-n/graphs/king_mis_recurrences.json",
+        "verifier releases/352-maximal-independent-sets-king-graph-11-12-x-n/verify_king_mis_rows_11_12.py · prior-art record releases/352-maximal-independent-sets-king-graph-11-12-x-n/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A332347 / b332347.txt (Andrew Howroyd, 496 terms covering antidiagonals m + n ≤ 32, stopping at T(11, 21) = 755,812,525,343,885,682,905,563 and T(12, 20) = 5,912,522,817,179,907,812,265,262): no published exact value for m ∈ {11, 12} with m + n ≥ 33",
+          "source": "https://oeis.org/A332347/b332347.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A288956 (main diagonal T(n, n), n ≤ 18) and fixed-width OEIS sequences A000931 / A107383 / A332348 / A332349 (row generating functions published only for m ≤ 4)",
+          "source": "https://oeis.org/A332347",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+1,979 new exact terms (n = 22..2000) and exact order-564 minimal linear recurrence beyond the live OEIS A332347 b-file frontier n = 21",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/352-maximal-independent-sets-king-graph-11-12-x-n at commit 2176d696bf40620a72133dbfcb2bfc879e38a369 (= annotated tag v1.81.0 of combinatorial-designs): SHA-256 of all 9 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python using an independent (chosen, undominated) column-frontier transfer automaton sharing no code with the release’s (prev_col, cur_col) representation: 1,860 states / 34,893 transitions for m = 11 and 3,594 states / 88,302 transitions for m = 12): recomputed exact integer T(11, n) and T(12, n) for all n = 1..60 and full-range modular DP for all n = 1..2000 under two fresh 61-bit primes (2305843009213693951 and 2305843009213693921), matching graphs/king_mis_T_m11.txt, graphs/king_mis_T_m12.txt, recurrence orders (564 and 961) and max coefficient digit counts (102 and 192) in graphs/king_mis_recurrences.json, and every sample value and digit count in README.md with 0 mismatches, confirming symmetry T(11, 12) = T(12, 11) and cross-checking all 41 overlapping cells against live OEIS b332347.txt. Bundled verify_king_mis_rows_11_12.py: ran in full (16.6s; brute-force model sanity check, exact DP and OEIS cross-check for rows 11 and 12, exact order-564 and order-961 integer recurrences verified on all 1,436 and 1,039 post-seed terms up to n = 2000, modular DP across the full seed ranges mod 2147483647 and 1000000007, and 3/3 fail-closed mutation tests) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25255453 verified via the Zenodo API (version 1.81.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A332347 / b332347.txt (496 terms covering m + n ≤ 32, stopping at T(11, 21) and T(12, 20); OEIS search confirmed zero hits for T(11, 22) and T(12, 21)), live OEIS A288956 (n ≤ 18), live OEIS A332348 / A332349 (m = 3, 4), Wolfram MathWorld, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25255453",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 21,
+        "after": 2000,
+        "by": "OEIS A332347 (Howroyd)",
+        "note": "b-file covers m + n ≤ 32, so row 11 stops at T(11, 21) = 755,812,525,343,885,682,905,563",
+        "src": "https://oeis.org/A332347/b332347.txt"
+      }
+    },
+    {
+      "id": "maximal-independent-sets-king-a332347-row12-n2000",
+      "kind": "geometry",
+      "family": "maximal-independent-sets-king-graph-11-12-x-n",
+      "release": "combinatorial-designs",
+      "subdir": "releases/352-maximal-independent-sets-king-graph-11-12-x-n",
+      "commit": "2176d696bf40620a72133dbfcb2bfc879e38a369",
+      "target": "Exact number of maximal independent sets T(12, n) in the 12 × n king graph (OEIS A332347, row 12)",
+      "ours": "2,000 exact terms (n = 1..2000) + minimal linear recurrence (order 961), 1,980 new beyond OEIS A332347 (n ≤ 20)",
+      "points": [
+        "T(12, n) exact for n = 21..2000 (1,980 new terms beyond m + n ≤ 32; first new T(12, 21) = 98,314,116,165,928,696,710,196,832; T(12, 2000) has 2,442 decimal digits) plus minimal linear recurrence of order 961 (largest integer coefficient 192 digits); all 20 published terms n = 1..20 reproduced identically · files releases/352-maximal-independent-sets-king-graph-11-12-x-n/graphs/king_mis_T_m12.txt, releases/352-maximal-independent-sets-king-graph-11-12-x-n/graphs/king_mis_recurrences.json",
+        "verifier releases/352-maximal-independent-sets-king-graph-11-12-x-n/verify_king_mis_rows_11_12.py · prior-art record releases/352-maximal-independent-sets-king-graph-11-12-x-n/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A332347 / b332347.txt (Andrew Howroyd, 496 terms covering antidiagonals m + n ≤ 32, stopping at T(11, 21) = 755,812,525,343,885,682,905,563 and T(12, 20) = 5,912,522,817,179,907,812,265,262): no published exact value for m ∈ {11, 12} with m + n ≥ 33",
+          "source": "https://oeis.org/A332347/b332347.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A288956 (main diagonal T(n, n), n ≤ 18) and fixed-width OEIS sequences A000931 / A107383 / A332348 / A332349 (row generating functions published only for m ≤ 4)",
+          "source": "https://oeis.org/A332347",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+1,980 new exact terms (n = 21..2000) and exact order-961 minimal linear recurrence beyond the live OEIS A332347 b-file frontier n = 20",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/352-maximal-independent-sets-king-graph-11-12-x-n at commit 2176d696bf40620a72133dbfcb2bfc879e38a369 (= annotated tag v1.81.0 of combinatorial-designs): SHA-256 of all 9 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python using an independent (chosen, undominated) column-frontier transfer automaton sharing no code with the release’s (prev_col, cur_col) representation: 1,860 states / 34,893 transitions for m = 11 and 3,594 states / 88,302 transitions for m = 12): recomputed exact integer T(11, n) and T(12, n) for all n = 1..60 and full-range modular DP for all n = 1..2000 under two fresh 61-bit primes (2305843009213693951 and 2305843009213693921), matching graphs/king_mis_T_m11.txt, graphs/king_mis_T_m12.txt, recurrence orders (564 and 961) and max coefficient digit counts (102 and 192) in graphs/king_mis_recurrences.json, and every sample value and digit count in README.md with 0 mismatches, confirming symmetry T(11, 12) = T(12, 11) and cross-checking all 41 overlapping cells against live OEIS b332347.txt. Bundled verify_king_mis_rows_11_12.py: ran in full (16.6s; brute-force model sanity check, exact DP and OEIS cross-check for rows 11 and 12, exact order-564 and order-961 integer recurrences verified on all 1,436 and 1,039 post-seed terms up to n = 2000, modular DP across the full seed ranges mod 2147483647 and 1000000007, and 3/3 fail-closed mutation tests) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25255453 verified via the Zenodo API (version 1.81.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A332347 / b332347.txt (496 terms covering m + n ≤ 32, stopping at T(11, 21) and T(12, 20); OEIS search confirmed zero hits for T(11, 22) and T(12, 21)), live OEIS A288956 (n ≤ 18), live OEIS A332348 / A332349 (m = 3, 4), Wolfram MathWorld, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25255453",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 20,
+        "after": 2000,
+        "by": "OEIS A332347 (Howroyd)",
+        "note": "b-file covers m + n ≤ 32, so row 12 stops at T(12, 20) = 5,912,522,817,179,907,812,265,262",
+        "src": "https://oeis.org/A332347/b332347.txt"
       }
     }
   ],
