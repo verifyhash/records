@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-15
 
-**52 verified release(s) published.**
+**53 verified release(s) published.**
 
+- **[`314` — Low-AND and Low-Depth Boolean Circuits for Binius Binary Tower Fields, Grøstl-256, LatticeFold/Goldilocks, LaBRADOR, and TUOV](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.45.0)** · `2026-12-15T12:55:18Z` — DOI [`10.5281/zenodo.25239075`](https://doi.org/10.5281/zenodo.25239075) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/314-binius-tower-grostl-latticefold-tuov-circuits/SHA256SUMS.ots)
+  - 24 zero-NOT SLP circuits: Binius T_3..T_7 mult 24/60/135/300/669 ANDs (AD=1) & inv 32/104/284/689/1589 ANDs; Grøstl MixBytes 384 XOR / 536 XOR at D_min=5 + 512-bit round (2048 AND, AD=5); Goldilocks AD=8 & reduce128 318 AND; LaBRADOR AD=7 & reduce64 161 AND; TUOV 2x2 inv 59/176 AND
+  - Prior best beaten: For Binius/Wiedemann binary-tower multiplication the strongest directly comparable published figure is 2,187 AND gates for F_{2^128} (recursive Karatsuba down the tower, 3 base products per level), st… ([ePrint 2023/1784](https://eprint.iacr.org/2023/1784.pdf), [ePrint 2026/2877](https://eprint.iacr.org/2026/2877.pdf), [GitHub bitcoin-stark-verifi](https://github.com/GOATNetwork/bitcoin-stark-verifier/issues/22))
 - **[`288` — Pure-{AND, XOR} Low-AND Boolean SLP Circuits for NIST PQC Additional Signatures (FuLeeca, EagleSign, DME-Sign, PROV, MIRA, Preon, Picnic3) and K-PQC (REDOG, ENHANCED-pqsigRM)](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.44.0)** · `2026-12-15T12:22:03Z` — DOI [`10.5281/zenodo.25237584`](https://doi.org/10.5281/zenodo.25237584) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/288-pqc-sig-fuleeca-eaglesign-dme-mira-preon-redog-circuits/SHA256SUMS.ots)
   - 38 pure-{AND,XOR} SLP circuits: FuLeeca Lee wt 27A, EagleSign |x|_c 23A & NTT butterfly 590A, DME GF(2^48) mul 224A/AD1 & inv 507A/AD9, REDOG GF(2^59) mul 282A/AD1, Preon GF(2^64) mul 312A/AD1 & inv 702A/AD10, GF(16)/GF(256) cube 4A/16A AD1
   - Prior best beaten: No directly comparable published gate-level netlist or exact AND/depth metric exists for ANY of the 38 primitives. The closest concrete public artifacts, all verified by reading them directly: (1) NIS… ([GitHub Circuits](https://github.com/usnistgov/Circuits), [nigelsmart.github.io](https://nigelsmart.github.io/MPC-Circuits/), [ePrint 2023/377](https://eprint.iacr.org/2023/377))

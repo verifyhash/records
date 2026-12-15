@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**261 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-15 12:51 UTC`).
+**262 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-15 12:59 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -97,6 +97,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `314` | `2026-12-15 12:55:18 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.45.0) | [`10.5281/zenodo.25239075`](https://doi.org/10.5281/zenodo.25239075) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/314-binius-tower-grostl-latticefold-tuov-circuits/SHA256SUMS.ots) | 24 zero-NOT SLP circuits: Binius T_3..T_7 mult 24/60/135/300/669 ANDs (AD=1) & inv 32/104/284/689/1589 ANDs; Grøstl MixBytes 384 XOR / 536 XOR at… |
 | `222` | `2026-12-14 05:54:38 UTC` | [**`addition-chains`**](https://github.com/verifyhash/addition-chains/releases/tag/v1.2.0) | [`10.5281/zenodo.25178274`](https://doi.org/10.5281/zenodo.25178274) | [`#980096`](https://github.com/verifyhash/addition-chains/raw/main/releases/222-ecc-zk-addition-chains-gnark-botan/SHA256SUMS.ots) | 11 active production chains: aggregate -56 ops (-55 M, -1 S) vs pinned live upstream (gnark-crypto BN254/Grumpkin cbrt -9..-11 ops, secp256k1/r1 … |
 | `214` | `2026-12-14 04:08:02 UTC` | [**`addition-chains`**](https://github.com/verifyhash/addition-chains/releases/tag/v1.1.0) | [`10.5281/zenodo.25175881`](https://doi.org/10.5281/zenodo.25175881) | [`#980084`](https://github.com/verifyhash/addition-chains/raw/main/releases/214-sqisign-pairing-ecc-addition-chains/SHA256SUMS.ots) | 31 chains: aggregate -268 ops / -255 multiplications vs strongest pinned live upstream baselines (SQIsign sqrt p324_3/p500_27/p664_17: 324/504/66… |
 | `203` | `2026-12-14 02:04:41 UTC` | [**`addition-chains`**](https://github.com/verifyhash/addition-chains/releases/tag/v1.0.0) | [`10.5281/zenodo.25173360`](https://doi.org/10.5281/zenodo.25173360) | [`#980070`](https://github.com/verifyhash/addition-chains/raw/main/releases/203-zk-stark-field-addition-chains/SHA256SUMS.ots) | 24 chains: aggregate -412 ops / -397 multiplications vs strongest pinned upstream baselines (BLS12-381 Fp2 (p^2-9)/16: 832 vs 891; Fp p-2: 418 vs… |
