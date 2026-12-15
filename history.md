@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-15
 
-**73 verified release(s) published.**
+**74 verified release(s) published.**
 
+- **[`353` — Uniformly resolvable (K_2, K_{1,5})-decompositions URD(K_v; r, s) of K_54, K_66 and K_78](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.82.0)** · `2026-12-15T23:06:22Z` — DOI [`10.5281/zenodo.25259085`](https://doi.org/10.5281/zenodo.25259085) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/353-uniformly-resolvable-k2-k15-urd-54-66-78/SHA256SUMS.ots)
+  - Prior best beaten: J. Lee and M. Keranen, 'Uniformly resolvable decompositions of K_v into 1-factors and odd n-star factors' (arXiv:2504.15148v1, 21 Apr 2025, https://arxiv.org/abs/2504.15148), Theorem 5.1 settles (K_2,… ([arXiv:2504.15148](https://arxiv.org/abs/2504.15148), [arXiv:2504.15148v1](https://arxiv.org/html/2504.15148v1), [arXiv:2504.15142](https://arxiv.org/abs/2504.15142))
 - **[`352` — Maximal independent sets in the 11 x n and 12 x n king graphs, n <= 2000](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.81.0)** · `2026-12-15T21:20:46Z` — DOI [`10.5281/zenodo.25255453`](https://doi.org/10.5281/zenodo.25255453) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/352-maximal-independent-sets-king-graph-11-12-x-n/SHA256SUMS.ots)
   - Prior best beaten: OEIS A332347 (Andrew Howroyd, b-file b332347.txt, 496 terms covering antidiagonals m+n <= 32): T(11,n) published only for n <= 21 (max T(11,21) = 755812525343885682905563) and T(12,n) published only f… ([oeis.org](https://oeis.org/A332347), [oeis.org](https://oeis.org/A332347/b332347.txt), [oeis.org](https://oeis.org/A332348))
 - **[`351` — Maximal independent sets in the m x n rectangular grid graph: exact counts for m = 17 and m = 18](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.80.0)** · `2026-12-15T20:43:10Z` — DOI [`10.5281/zenodo.25254229`](https://doi.org/10.5281/zenodo.25254229) — BTC [`#980323`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/351-maximal-independent-sets-grid-graph-rows-17-18/SHA256SUMS.ots), [`#980324`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/351-maximal-independent-sets-grid-graph-rows-17-18/SHA256SUMS.ots)
