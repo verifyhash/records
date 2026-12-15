@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**192 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-15 02:11 UTC`).
+**194 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-15 02:23 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -122,6 +122,8 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `285` | `2026-12-15 02:14:16 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.28.0) | [`10.5281/zenodo.25218996`](https://doi.org/10.5281/zenodo.25218996) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/285-record-kendall-tau-permutation-codes-s7-s8/SHA256SUMS.ots) | 16 new Kendall-tau permutation code lower bounds in S_7 and S_8 (up to +280 codewords / +21.74% over IEEE TIT 2025 Table II), exhaustively verifi… |
+| `284` | `2026-12-15 02:11:31 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.40.0) | [`10.5281/zenodo.25218955`](https://doi.org/10.5281/zenodo.25218955) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/284-ao-zk-arion-neptune-rescue-circuits/SHA256SUMS.ots) | 19/19 AO inverse S-box addition chains beat mmcloughlin/addchain by -6..-13 ops (-167 total, secp256k1 5^-1 269=254S+15M); Neptune S' 8 lin ops (… |
 | `283` | `2026-12-15 02:08:30 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.23.0) | [`10.5281/zenodo.25218897`](https://doi.org/10.5281/zenodo.25218897) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/283-record-high-distance-qubit-qutrit-eaqecc-codes/SHA256SUMS.ots) | 8 Pareto-independent small-c EAQECC records: q=3 d=7 ([[21,6,7;1]]_3, [[22,9,7;3]]_3) & q=2 up to d=8 ([[33,10,8;1]]_2, [[49,30,6;1]]_2 [-4 ebits… |
 | `276` | `2026-12-15 01:49:44 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.39.0) | [`10.5281/zenodo.25218605`](https://doi.org/10.5281/zenodo.25218605) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/276-telecom-6g-snowv-aegis-rocca-estream-mickey-hc128-sha256-circuits/SHA256SUMS.ots) | 35 zero-NOT .slp circuits: SHA-256 22,266A / AD=507; Fixed-IV SHA-256 21,884A; SHA-512 57,566A / AD=720; MICKEY 2.0 199A/AD=1; Quark f/g 16A/AD=3… |
 | `272` | `2026-12-14 22:13:25 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.26.0) | [`10.5281/zenodo.25213686`](https://doi.org/10.5281/zenodo.25213686) | [`#980196`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/272-record-binary-3-deletion-codes-n16-n18/SHA256SUMS.ots) | L_2(16, 3) >= 44 (+2 over 42); L_2(18, 3) >= 85 (+4 over 81) |
