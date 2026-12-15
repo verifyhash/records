@@ -1967,6 +1967,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25234814",
       "page": null
+    },
+    {
+      "id": "torus-kings-4-dependence-a101201-seven-mod-ten",
+      "title": "Kings on the n × n torus attacking at most four others: a(n) = ⌊3n²/5⌋ for all n ≡ 7 (mod 10), n ≥ 57 (OEIS A101201)",
+      "kind": "geometry",
+      "intro": "Seventh release on OEIS A101201 (earlier releases for n = 14, 16, 17, 18; n = 21, 22; n = 19, 24, 26, 32, 36; n = 23; n ≡ 2, 6 (mod 10); and all remaining residue classes are listed above). OEIS A101201: a(n) is the maximum number of kings in the toroidal king’s graph on an n × n board such that each king attacks at most four other kings. Two explicit maximal boards—a single board for n = 57 with 1,949 = ⌊3·57²/5⌋ kings and a base board for n = 67 with 2,693 = ⌊3·67²/5⌋ kings—close the n ≡ 7 (mod 10) residue class from n ≥ 57 onward, improving by +1 over the earlier VerifyHash boards that reached ⌊3n²/5⌋ − 1. The 67 × 67 base board satisfies the 10-row and 10-column periodic strip-insertion condition (rows 0–1 equal rows 10–11, columns 0–1 equal columns 10–11, rows 0–9 and columns 0–9 each hold 402 kings, and their 10 × 10 intersection holds 60), yielding explicit 4-dependent boards B(t) of size 67 + 10t with 2,693 + 804t + 60t² = ⌊3(67 + 10t)²/5⌋ kings for every t ≥ 0. The upper bound a(n) ≤ ⌊3n²/5⌋ for n ≥ 3 is cited, not proved in this release (Joel Cruz Cabrera, formalized in Lean 4 at joelcanary/lattice-density-lean, Palomar PALOMAR-2026-11-26-000025); the boards alone prove the lower bounds. The sizes n = 27, 37, 47 and the class n ≡ 9 (mod 10) are not decided here. OEIS A101201 (rev. #39, Dec 11 2026) lists exact values only through a(13) = 100 and establishes equality only for 5 | n (a(5k) = 15k²). The release is in releases/311-torus-kings-4-dependence-a101201-seven-mod-ten of the combinatorial-designs repository. Count = number of 4-dependent kings on the n × n torus (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25234841",
+      "page": null
     }
   ],
   "records": [
@@ -70193,6 +70202,51 @@
         "after": 470,
         "by": "OEIS A101201 (no values beyond n = 13 except 5 | n)",
         "note": "first published infinite families a(n) = ⌊3n²/5⌋ for n ≡ 1, 3, 4, 8 (mod 10), n ≥ 18 (attaining cited upper bound) and ≥ ⌊3n²/5⌋ − 1 for n ≡ 7, 9 (mod 10), n ≥ 17",
+        "src": "https://oeis.org/A101201"
+      }
+    },
+    {
+      "id": "torus-kings-4-dependence-a101201-seven-mod-ten",
+      "kind": "geometry",
+      "family": "torus-kings-4-dependence-a101201-seven-mod-ten",
+      "release": "combinatorial-designs",
+      "subdir": "releases/311-torus-kings-4-dependence-a101201-seven-mod-ten",
+      "commit": "7249d43942bf26a247062e1c187e3ac0a993488a",
+      "target": "Maximum number of 4-dependent kings a(n) on the n × n torus for all n ≡ 7 (mod 10), n ≥ 57 (OEIS A101201, exact via cited upper bound)",
+      "ours": "a(n) = ⌊3n²/5⌋ for all n ≡ 7 (mod 10), n ≥ 57: explicit single board a(57) = 1,949 and explicit strip-insertion family a(67 + 10t) = 2,693 + 804t + 60t² for all t ≥ 0",
+      "points": [
+        "Exact values: a(57) = 1,949 and a(67 + 10t) = 2,693 + 804t + 60t² = ⌊3(67 + 10t)²/5⌋ for all t ≥ 0 (attaining Joel Cruz Cabrera’s cited upper bound ⌊3n²/5⌋ and improving by +1 over earlier VerifyHash boards that reached ⌊3n²/5⌋ − 1) · boards releases/311-torus-kings-4-dependence-a101201-seven-mod-ten/sets/n57_k1949.txt, n67_k2693.txt",
+        "verifier releases/311-torus-kings-4-dependence-a101201-seven-mod-ten/verify_torus_kings_seven_mod_ten.py · prior-art record releases/311-torus-kings-4-dependence-a101201-seven-mod-ten/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A101201 (rev. #39, Dec 11 2026): exact values listed only through a(13) = 100 (with a(7) = 28 = ⌊3·7²/5⌋ − 1); no general exact family or values beyond n = 13 except 5 | n. Earlier VerifyHash boards (releases/309) reached ⌊3n²/5⌋ − 1 for n ≡ 7 (mod 10). Context only",
+          "source": "https://oeis.org/A101201",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Joel Cruz Cabrera (Nov 26 2026, Palomar PALOMAR-2026-11-26-000025, Lean 4 formalization at joelcanary/lattice-density-lean): proved upper bound a(n) ≤ ⌊3n²/5⌋ for n ≥ 3 with equality a(5k) = 15k² when 5 | n. Cited for upper bound; no construction for n ≡ 7 (mod 10)",
+          "source": "https://github.com/joelcanary/lattice-density-lean",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "First published exact infinite family for the n ≡ 7 (mod 10) residue class of OEIS A101201, establishing a(n) = ⌊3n²/5⌋ for all n ≡ 7 (mod 10), n ≥ 57 (a(57) = 1,949 and a(67 + 10t) = 2,693 + 804t + 60t² for t ≥ 0, improving by +1 over earlier VerifyHash boards); equality rests on Joel Cruz Cabrera’s cited upper bound a(n) ≤ ⌊3n²/5⌋ for n ≥ 3",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/311-torus-kings-4-dependence-a101201-seven-mod-ten at commit 7249d43 (= tag v1.52.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from the definition, sharing no code with the release): sets/n57_k1949.txt (1,949 kings, deg in [2,4], maximal) and sets/n67_k2693.txt (2,693 kings, deg in [2,4], maximal) are valid toroidal 4-dependent king boards attaining ⌊3n²/5⌋; for n = 67, rows 0–1 equal rows 10–11, columns 0–1 equal columns 10–11, rows 0–9 and columns 0–9 each hold 402 kings, and their 10 × 10 intersection holds 60 kings; the cyclic 3 × 3 window proof and king-count identity 2,693 + 804t + 60t² = ⌊3(67 + 10t)²/5⌋ were audited step by step, and expanded boards B(t) were built and checked cell by cell for t = 0..10 (up to N = 167, k = 16,733). Bundled verify_torus_kings_seven_mod_ten.py: passed in full (n=57 k=1949 ok, n=67+10t base conditions ok and boards t=0..8 checked directly, damaged inputs rejected, [VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25234841 verified via the Zenodo API (version 1.52.0, 2026-12-15, matching title) and CITATION.cff at commit 7249d43. Prior-art sources checked on 2026-12-15: live OEIS A101201 text record (rev. #39, Dec 11 2026: exact values end at a(13) = 100 with a(7) = 28; formula gives Joel Cruz Cabrera’s upper bound a(n) ≤ ⌊3n²/5⌋ for n ≥ 3 with a(5k) = 15k²), live joelcanary/lattice-density-lean README, PRIOR_ART_PROOF.json sources (OEIS A101201, b101201.txt, A400317, joelcanary/lattice-density-lean, Palomar PALOMAR-2026-11-26-000025, arXiv:math/0608140, combinatorial-designs), and web search (no prior published construction attaining ⌊3n²/5⌋ for n ≡ 7 (mod 10), n ≥ 57 found)."
+      },
+      "doi": "10.5281/zenodo.25234841",
+      "headline": {
+        "metric": "kings (first new exact term a(57))",
+        "higher": true,
+        "before": null,
+        "after": 1949,
+        "by": "OEIS A101201 (no values beyond n = 13 except 5 | n)",
+        "note": "first published infinite family attaining a(n) = ⌊3n²/5⌋ for all n ≡ 7 (mod 10), n ≥ 57 (attaining cited upper bound)",
         "src": "https://oeis.org/A101201"
       }
     }
