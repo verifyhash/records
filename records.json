@@ -1841,6 +1841,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25227550",
       "page": null
+    },
+    {
+      "id": "circles-in-circle-records-n1857-n1858",
+      "title": "Equal circles in a circle: 2 table cells improved (n = 1857, 1858)",
+      "kind": "geometry",
+      "intro": "For n = 1857 and 1858, an explicit packing of n equal non-overlapping circles in the unit circle whose common radius is strictly larger than the best radius listed in E. Specht's Packomania table of equal circles in a circle (https://www.packomania.com/cci/, last update 30-Nov-2026) and than its monotone closure max_(m ≥ n) r(m). The gains are 7.612 × 10^−9 (n = 1857) and 6.430 × 10^−10 (n = 1858). No later or larger published value was found for these 2 n (Packomania reports a queue of pending submissions that cannot be checked per n). The release is in releases/292-circles-in-circle-records-n1857-n1858 of the combinatorial-designs repository. Lower bounds on the optimal radius only; not claimed optimal. Radius = common circle radius in the unit circle (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25228301",
+      "page": null
     }
   ],
   "records": [
@@ -67672,6 +67681,84 @@
         "by": "OEIS A181018 (Heino / Himberg, 2015)",
         "note": "⌈n²/2⌉ = 200 lower bound; a(20) not listed, now proved exact",
         "src": "https://oeis.org/A181018"
+      }
+    },
+    {
+      "id": "cci-1857-021716764759",
+      "kind": "geometry",
+      "family": "circles-in-circle-records-n1857-n1858",
+      "release": "combinatorial-designs",
+      "commit": "250d66162b9bf1a91c033ba708e6d638eb2db2e2",
+      "target": "Largest radius of 1857 equal circles packed in the unit circle (lower bound)",
+      "ours": "1857 equal circles in the unit circle with radius 0.021716764759",
+      "points": [
+        "r(1857) ≥ 0.021716764759: 1857 equal circles of radius 0.021716764759 inside the unit circle, no two overlapping · file releases/292-circles-in-circle-records-n1857-n1858/sets/cci_1857.txt",
+        "verifier releases/292-circles-in-circle-records-n1857-n1858/verify_circles_in_circle.py · prior-art record releases/292-circles-in-circle-records-n1857-n1858/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "E. Specht, Packomania, equal circles in a circle (table last updated 30-Nov-2026), radius list: N = 1857, radius 0.021716757147",
+          "source": "https://www.packomania.com/cci/txt/radius.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "subdir": "releases/292-circles-in-circle-records-n1857-n1858",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "radius 0.021716757147 → 0.021716764759 (+7.612e-09) over the live Packomania value; not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "independent checker (written from the definition, sharing no code with the release) run on the 2 coordinate files in releases/292-circles-in-circle-records-n1857-n1858/sets at commit 250d661 (= tag v1.36.0 of combinatorial-designs), one packing at a time: SHA-256 of all 9 files listed in releases/292-circles-in-circle-records-n1857-n1858/SHA256SUMS matched (README.md, PRIOR_ART_PROOF.json and sets/index.json included); every coordinate and the radius from sets/index.json read as an exact multiple of 10^−12; exactly n distinct centres per file; |c_i|^2 ≤ (1 − r)^2 for every centre and |c_i − c_j|^2 ≥ (2r)^2 for every pair (exact integer arithmetic, x-sorted sweep over all pairs closer than 2r in x), both packings valid; the 2 radii are strictly decreasing in n. Packomania radius list (https://www.packomania.com/cci/txt/radius.txt) fetched live on 2026-12-15 (2,735 entries, cci table page 'Last update: 30-Nov-2026'); the live values and monotone closure max_(m ≥ n) r(m) equal the release's prior_radius for both n, and every new radius strictly exceeds both the live listed value for n and the monotone closure (gains +7.612e-09, +6.430e-10 reproduced). Zenodo DOI 10.5281/zenodo.25228301 checked through the Zenodo API (VerifyHash, version 1.36.0, 2026-12-15, same title, supplement to the combinatorial-designs v1.36.0 GitHub release); tag v1.36.0 resolves to commit 250d661. Prior-art sources listed in PRIOR_ART_PROOF.json (Packomania cci, Packomania pending-requests.html, github.com/DaxRay/circle-packing, github.com/Thanh-Van-2001/packomania-records-2026, github.com/Hashirama1337s/moki-julio-circle-packing, github.com/elder-plinius/V3R1T4S, github.com/TheBenMeadows/packing-records, github.com/vidigoat/optimization-records, arXiv:2303.02650, Lai et al. COR 2025, arXiv:2609.05093, eprint.iacr.org) were checked with no stronger published packing found. The bundled verifier verify_circles_in_circle.py was also run and passed (2 packings verified; mutation suites rejected)."
+      },
+      "doi": "10.5281/zenodo.25228301",
+      "headline": {
+        "metric": "radius",
+        "higher": true,
+        "before": 0.021716757147,
+        "after": 0.021716764759,
+        "by": "E. Specht, Packomania (cci table, 30-Nov-2026)",
+        "note": "best listed radius for n = 1857",
+        "src": "https://www.packomania.com/cci/txt/radius.txt"
+      }
+    },
+    {
+      "id": "cci-1858-021711275495",
+      "kind": "geometry",
+      "family": "circles-in-circle-records-n1857-n1858",
+      "release": "combinatorial-designs",
+      "commit": "250d66162b9bf1a91c033ba708e6d638eb2db2e2",
+      "target": "Largest radius of 1858 equal circles packed in the unit circle (lower bound)",
+      "ours": "1858 equal circles in the unit circle with radius 0.021711275495",
+      "points": [
+        "r(1858) ≥ 0.021711275495: 1858 equal circles of radius 0.021711275495 inside the unit circle, no two overlapping · file releases/292-circles-in-circle-records-n1857-n1858/sets/cci_1858.txt",
+        "verifier releases/292-circles-in-circle-records-n1857-n1858/verify_circles_in_circle.py · prior-art record releases/292-circles-in-circle-records-n1857-n1858/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "E. Specht, Packomania, equal circles in a circle (table last updated 30-Nov-2026), radius list: N = 1858, radius 0.021711274852",
+          "source": "https://www.packomania.com/cci/txt/radius.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "subdir": "releases/292-circles-in-circle-records-n1857-n1858",
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "radius 0.021711274852 → 0.021711275495 (+6.430e-10) over the live Packomania value; not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "independent checker (written from the definition, sharing no code with the release) run on the 2 coordinate files in releases/292-circles-in-circle-records-n1857-n1858/sets at commit 250d661 (= tag v1.36.0 of combinatorial-designs), one packing at a time: SHA-256 of all 9 files listed in releases/292-circles-in-circle-records-n1857-n1858/SHA256SUMS matched (README.md, PRIOR_ART_PROOF.json and sets/index.json included); every coordinate and the radius from sets/index.json read as an exact multiple of 10^−12; exactly n distinct centres per file; |c_i|^2 ≤ (1 − r)^2 for every centre and |c_i − c_j|^2 ≥ (2r)^2 for every pair (exact integer arithmetic, x-sorted sweep over all pairs closer than 2r in x), both packings valid; the 2 radii are strictly decreasing in n. Packomania radius list (https://www.packomania.com/cci/txt/radius.txt) fetched live on 2026-12-15 (2,735 entries, cci table page 'Last update: 30-Nov-2026'); the live values and monotone closure max_(m ≥ n) r(m) equal the release's prior_radius for both n, and every new radius strictly exceeds both the live listed value for n and the monotone closure (gains +7.612e-09, +6.430e-10 reproduced). Zenodo DOI 10.5281/zenodo.25228301 checked through the Zenodo API (VerifyHash, version 1.36.0, 2026-12-15, same title, supplement to the combinatorial-designs v1.36.0 GitHub release); tag v1.36.0 resolves to commit 250d661. Prior-art sources listed in PRIOR_ART_PROOF.json (Packomania cci, Packomania pending-requests.html, github.com/DaxRay/circle-packing, github.com/Thanh-Van-2001/packomania-records-2026, github.com/Hashirama1337s/moki-julio-circle-packing, github.com/elder-plinius/V3R1T4S, github.com/TheBenMeadows/packing-records, github.com/vidigoat/optimization-records, arXiv:2303.02650, Lai et al. COR 2025, arXiv:2609.05093, eprint.iacr.org) were checked with no stronger published packing found. The bundled verifier verify_circles_in_circle.py was also run and passed (2 packings verified; mutation suites rejected)."
+      },
+      "doi": "10.5281/zenodo.25228301",
+      "headline": {
+        "metric": "radius",
+        "higher": true,
+        "before": 0.021711274852,
+        "after": 0.021711275495,
+        "by": "E. Specht, Packomania (cci table, 30-Nov-2026)",
+        "note": "best listed radius for n = 1858",
+        "src": "https://www.packomania.com/cci/txt/radius.txt"
       }
     }
   ],
