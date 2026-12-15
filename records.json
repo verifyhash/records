@@ -2217,6 +2217,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25244764",
       "page": null
+    },
+    {
+      "id": "structured-mm-uw-555",
+      "title": "Structured matrix multiplication: 5 × 5 Upper-Triangular × Skew+Diag (uw-555) with 53 multiplications (ternary integer tensor rank)",
+      "kind": "tensor",
+      "intro": "An explicit, exact, division-free bilinear decomposition of rank 53 with strictly ternary integer coefficients in {−1, 0, +1} (valid over Z, Q, R, C, and every commutative ring) for the uw-555 structured matrix multiplication tensor (5 × 5 Upper-Triangular × Skew+Diag → general 5 × 5 output, dimensions 15 × 15 × 25, matching khoruzhii/flip-cpd/scripts/generator.py). Improves by 1 multiplication on both the exact Z rank-54 (max|c| = 3, 385 naive additions) and Q rank-54 (458 naive additions, denominators up to 20; and 502 naive additions, denominators up to 26) upper bounds of Khoruzhii, Gelß, and Pokutta (ISSAC 2026, arXiv:2511.10786), while reducing naive additions to 299 and max|c| to 1. Targets direct bilinear tensor rank without enforcing recursive-block counts (rec); upper bound on the rank, not claimed optimal. Rank = number of multiplications (lower is better).",
+      "release": "bilinear-and-fmm",
+      "doi": "10.5281/zenodo.25245261",
+      "page": null
     }
   ],
   "records": [
@@ -76054,6 +76063,51 @@
         "by": "OEIS A350820 (Mertens / Howroyd)",
         "note": "b-file and arXiv:2408.08053 cover m + n ≤ 44, so row 9 stops at T(9, 35) = 781,563",
         "src": "https://oeis.org/A350820/b350820.txt"
+      }
+    },
+    {
+      "id": "structured-mm-uw-555-rank53",
+      "kind": "bilinear-rank",
+      "family": "structured-mm-uw-555",
+      "release": "bilinear-and-fmm",
+      "subdir": "releases/346-record-uw555-integer-bilinear-rank",
+      "commit": "70b30a01fc2757a8cac3e6dea22836d028717acf",
+      "target": "Bilinear rank of 5 × 5 Upper-Triangular × Skew+Diag matrix multiplication (uw-555, 15 × 15 × 25, over Z / Q)",
+      "ours": "rank 53 (ternary Z_T, max|c| = 1, 299 naive adds, 430 nnz)",
+      "points": [
+        "uw-555 (15 × 15 × 25): 53 multiplications, strictly ternary integer coefficients in {−1, 0, +1} (max|c| = 1), 430 nonzeros (146 U + 125 V + 159 W), 299 naive additions (93 U + 72 V + 134 W) · file releases/346-record-uw555-integer-bilinear-rank/tensors/uw_555_r53_zt.json · all 15 × 15 × 25 = 5,625 tensor entries checked exactly over Z",
+        "direct bilinear tensor rank (valid over Z, Q, R, C, and every commutative ring); recursive block count (rec) not enforced"
+      ],
+      "compared_with": [
+        {
+          "text": "K. Khoruzhii, P. Gelß, and S. Pokutta, Faster Algorithms for Structured Matrix Multiplication via Flip Graph Search (ISSAC 2026, arXiv:2511.10786; khoruzhii/flip-cpd): uw-555 rank 54 over Z (uw-555-rank54-rec-0-9-0-z.txt, max|c| = 3, 385 naive additions) and rank 54 over Q (uw-555-rank54-rec-0-13-0-q.txt, 458 naive additions, denominators up to 20; uw-555-rank54-rec-1-12-0-q.txt, 502 naive additions, denominators up to 26)",
+          "source": "https://github.com/khoruzhii/flip-cpd/blob/main/data/schemes_paper/uw-555-rank54-rec-0-9-0-z.txt",
+          "recounted": true,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Sedoglavic et al., Catalogue of fast matrix multiplication algorithms (fmm.univ-lille.fr) and Dumas–Pernet–Sedoglavic (ISSAC 2020, arXiv:2001.04109): no lower uw-555 structured rank listed",
+          "source": "https://fmm.univ-lille.fr/",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "1 multiplication below both the Z and Q rank-54 upper bounds of Khoruzhii, Gelß, and Pokutta (ISSAC 2026), with max|c| reduced from 3 to 1 (and division-free vs Q denominators up to 20/26) and naive additions reduced from 385 (Z) / 458 (Q) to 299; direct bilinear rank without recursive-block constraint (rec); upper bound on the rank, not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "both the bundled verifier (verify_uw555.py: EXACT Z PASS, rank=53, coeffs in {-1,0,+1}, nnz=430, naive_adds=299, 128 random large-integer matrix products, and fail-closed mutation control PASS) and an independent from-scratch evaluator (sharing no code with the release) passed on releases/346-record-uw555-integer-bilinear-rank/tensors/uw_555_r53_zt.json at commit 70b30a0 (= tag v1.2.0): all 7 SHA256SUMS entries matched; all 15 × 15 × 25 = 5,625 integer tensor entries expanded and verified exact over Z (0 mismatches) against the uw-555 definition (verified identical to khoruzhii/flip-cpd/scripts/generator.py); strict ternary coefficients in {-1, 0, +1} (max|c| = 1), 430 nonzeros (146 U + 125 V + 159 W), 299 naive additions (93 U + 72 V + 134 W), and 256 random large-integer 5 × 5 Upper-Triangular × Skew+Diag matrix products checked with 0 mismatches. Zenodo DOI 10.5281/zenodo.25245261 checked via Zenodo API (VerifyHash, 2026-12-15, version 1.2.0, linked to bilinear-and-fmm v1.2.0). Prior-art sources checked from PRIOR_ART_PROOF.json and live repositories: khoruzhii/flip-cpd (arXiv:2511.10786 / ISSAC 2026) — independently parsed uw-555-rank54-rec-0-9-0-z.txt (rank 54, max|c| = 3, 385 naive additions), uw-555-rank54-rec-0-13-0-q.txt (rank 54, 458 naive additions, denominators up to 20), and uw-555-rank54-rec-1-12-0-q.txt (rank 54, 502 naive additions, denominators up to 26), and verified scripts/generator.py; fmm.univ-lille.fr; Dumas–Pernet–Sedoglavic (ISSAC 2020 / arXiv:2001.04109); eprint.iacr.org; usnistgov/Circuits and Swapnil-jain/gf2m-circuits."
+      },
+      "doi": "10.5281/zenodo.25245261",
+      "headline": {
+        "metric": "multiplications",
+        "higher": false,
+        "before": 54,
+        "after": 53,
+        "by": "Khoruzhii, Gelß, and Pokutta (ISSAC 2026)",
+        "note": "Z & Q best (arXiv:2511.10786)",
+        "src": "https://arxiv.org/abs/2511.10786"
       }
     }
   ],
