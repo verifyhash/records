@@ -2253,6 +2253,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25249005",
       "page": null
+    },
+    {
+      "id": "maximal-independent-sets-grid-graph-m8-16",
+      "title": "Maximal independent sets in the m × n rectangular grid graph: exact counts for m = 8..16 (OEIS A197054 / A293177)",
+      "kind": "geometry",
+      "intro": "OEIS A197054 / A293177: T(m, n) is the number of maximal independent sets (equivalently, independent dominating sets) in the m × n rectangular grid graph P_m □ P_n. Exact transfer-matrix dynamic programming settles 2,228 new exact cells with min(m, n) ≥ 8 and m + n ≥ 41 across nine rows: m = 8 (n = 33..400, T(8, 400) has 319 digits), m = 9 (n = 32..400, 358 digits), m = 10 (n = 31..400, 397 digits), m = 11 (n = 30..400, 436 digits), m = 12 (n = 29..300, 357 digits), m = 13 (n = 28..200, 258 digits), m = 14 (n = 27..200, 277 digits), m = 15 (n = 26..120, 178 digits), and m = 16 (n = 25..60, 95 digits), advancing strictly beyond the live OEIS A197054 b-file (Andrew Howroyd, 780 terms = first 39 antidiagonals covering m + n ≤ 40), OEIS A293177 (52 terms, m ≤ 10, n ≤ 8), OEIS A197048 (main diagonal T(n, n) for n ≤ 22), fixed-width OEIS sequences (widths m ≤ 7 only: A000931, A006355, A197049–A197053), and S. Oh (Discrete Math. 340, 2017, arXiv:1709.03678, Table 1 for m ≤ 10, n ≤ 8 plus a 5-digit floating-point estimate for T(8, 380)). The release is in releases/350-maximal-independent-sets-grid-graph-m8-16 of the combinatorial-designs repository. Exact terms = number of exact row terms T(m, n) known from n = 1 (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25253304",
+      "page": null
     }
   ],
   "records": [
@@ -76486,6 +76495,411 @@
         "by": "OEIS A321250 (Doshi / Weisstein / Howroyd)",
         "note": "revision #40 stops at a(11) = 682,849,731,586",
         "src": "https://oeis.org/A321250"
+      }
+    },
+    {
+      "id": "maximal-independent-sets-grid-a197054-row8-n400",
+      "kind": "geometry",
+      "family": "maximal-independent-sets-grid-graph-m8-16",
+      "release": "combinatorial-designs",
+      "subdir": "releases/350-maximal-independent-sets-grid-graph-m8-16",
+      "commit": "f66fced911211ada7cfd32179ebc8dce60da97b9",
+      "target": "Exact number of maximal independent sets T(8, n) in the rectangular grid graph P_8 □ P_n (OEIS A197054 / A293177, row 8)",
+      "ours": "400 exact terms (n = 1..400), 368 new beyond OEIS A197054 (n ≤ 32)",
+      "points": [
+        "T(8, n) exact for n = 33..400 (368 new terms beyond m + n ≤ 40; first new T(8, 33) = 210,489,447,322,921,728,864,921,604; T(8, 400) has 319 decimal digits); all 32 published terms n = 1..32 reproduced identically · files releases/350-maximal-independent-sets-grid-graph-m8-16/graphs/A293177_extended.txt, releases/350-maximal-independent-sets-grid-graph-m8-16/graphs/new_cells.txt",
+        "verifier releases/350-maximal-independent-sets-grid-graph-m8-16/verify_mis_rect_grid.py · prior-art record releases/350-maximal-independent-sets-grid-graph-m8-16/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A197054 / b197054.txt (Andrew Howroyd, 780 terms = first 39 antidiagonals covering m + n ≤ 40) and OEIS A293177 (52 terms, m ≤ 10, n ≤ 8): no published exact value for min(m, n) ≥ 8 and m + n ≥ 41",
+          "source": "https://oeis.org/A197054/b197054.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A197048 (main diagonal T(n, n), n ≤ 22), fixed-width OEIS sequences A000931 / A006355 / A197049–A197053 (widths m ≤ 7 only), and S. Oh, Discrete Math. 340 (2017) 2762–2768 (arXiv:1709.03678, Table 1 for m ≤ 10, n ≤ 8 plus 5-digit floating-point estimate 2.0932...×10^302 for T(8, 380))",
+          "source": "https://arxiv.org/abs/1709.03678",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+368 new exact terms (n = 33..400) beyond the live OEIS A197054 b-file frontier n = 32",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/350-maximal-independent-sets-grid-graph-m8-16 at commit f66fced911211ada7cfd32179ebc8dce60da97b9 (= annotated tag v1.79.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using an independent cell-by-cell 3-state {in S, dominated, undominated} frontier DP in exact base-10^18 multi-limb integer arithmetic sharing no code with the release): recomputed all 5,280 exact cells across m = 1..16 (m = 1..11 up to n = 400, m = 12 up to n = 300, m = 13..14 up to n = 200, m = 15 up to n = 120, m = 16 up to n = 60) in 27.0s total, matching graphs/A293177_extended.txt (all 5,280 cells), graphs/new_cells.txt (all 2,228 strictly open cells with min(m, n) ≥ 8 and m + n ≥ 41, zero symmetric duplicates), and every value and digit count in README.md with 0 mismatches (including T(8, 380) = 2.09323... × 10^302 matching S. Oh’s 5-digit estimate); cross-checked against live OEIS b197054.txt (all 504 overlapping cells of the 780-term b-file matched) and live OEIS b197048.txt (all 16 overlapping diagonal cells n = 1..16 matched). Bundled verify_mis_rect_grid.py: passed in full (independent pair-state column-transfer DP recomputation of 768 cells for m = 1..12, n ≤ 64 including 170 new cells, 256 symmetry pair checks, 110 published OEIS A293177 triangle checks, and new_cells.txt consistency) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25253304 verified via the Zenodo API (version 1.79.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A197054 / b197054.txt (780 terms = first 39 antidiagonals, m + n ≤ 40), live OEIS A293177 (52 inline terms, m ≤ 10, n ≤ 8, no b-file), live OEIS A197048 / b197048.txt (n ≤ 22), live OEIS A197049–A197053 (widths m = 3..7 only; OEIS search confirmed no fixed-width sequence for m ≥ 8 and zero hits for T(8, 33)), S. Oh (arXiv:1709.03678), arXiv:2506.22317, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25253304",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 32,
+        "after": 400,
+        "by": "OEIS A197054 (Howroyd)",
+        "note": "b-file covers m + n ≤ 40, so row 8 stops at T(8, 32) = 33,716,945,809,984,708,523,845,322",
+        "src": "https://oeis.org/A197054/b197054.txt"
+      }
+    },
+    {
+      "id": "maximal-independent-sets-grid-a197054-row9-n400",
+      "kind": "geometry",
+      "family": "maximal-independent-sets-grid-graph-m8-16",
+      "release": "combinatorial-designs",
+      "subdir": "releases/350-maximal-independent-sets-grid-graph-m8-16",
+      "commit": "f66fced911211ada7cfd32179ebc8dce60da97b9",
+      "target": "Exact number of maximal independent sets T(9, n) in the rectangular grid graph P_9 □ P_n (OEIS A197054 / A293177, row 9)",
+      "ours": "400 exact terms (n = 1..400), 369 new beyond OEIS A197054 (n ≤ 31)",
+      "points": [
+        "T(9, n) exact for n = 32..400 (369 new terms beyond m + n ≤ 40; first new T(9, 32) = 46,946,752,185,573,709,905,368,831,452; T(9, 400) has 358 decimal digits); all 31 published terms n = 1..31 reproduced identically · files releases/350-maximal-independent-sets-grid-graph-m8-16/graphs/A293177_extended.txt, releases/350-maximal-independent-sets-grid-graph-m8-16/graphs/new_cells.txt",
+        "verifier releases/350-maximal-independent-sets-grid-graph-m8-16/verify_mis_rect_grid.py · prior-art record releases/350-maximal-independent-sets-grid-graph-m8-16/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A197054 / b197054.txt (Andrew Howroyd, 780 terms = first 39 antidiagonals covering m + n ≤ 40) and OEIS A293177 (52 terms, m ≤ 10, n ≤ 8): no published exact value for min(m, n) ≥ 8 and m + n ≥ 41",
+          "source": "https://oeis.org/A197054/b197054.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A197048 (main diagonal T(n, n), n ≤ 22), fixed-width OEIS sequences A000931 / A006355 / A197049–A197053 (widths m ≤ 7 only), and S. Oh, Discrete Math. 340 (2017) 2762–2768 (arXiv:1709.03678, Table 1 for m ≤ 10, n ≤ 8 plus 5-digit floating-point estimate 2.0932...×10^302 for T(8, 380))",
+          "source": "https://arxiv.org/abs/1709.03678",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+369 new exact terms (n = 32..400) beyond the live OEIS A197054 b-file frontier n = 31",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/350-maximal-independent-sets-grid-graph-m8-16 at commit f66fced911211ada7cfd32179ebc8dce60da97b9 (= annotated tag v1.79.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using an independent cell-by-cell 3-state {in S, dominated, undominated} frontier DP in exact base-10^18 multi-limb integer arithmetic sharing no code with the release): recomputed all 5,280 exact cells across m = 1..16 (m = 1..11 up to n = 400, m = 12 up to n = 300, m = 13..14 up to n = 200, m = 15 up to n = 120, m = 16 up to n = 60) in 27.0s total, matching graphs/A293177_extended.txt (all 5,280 cells), graphs/new_cells.txt (all 2,228 strictly open cells with min(m, n) ≥ 8 and m + n ≥ 41, zero symmetric duplicates), and every value and digit count in README.md with 0 mismatches (including T(8, 380) = 2.09323... × 10^302 matching S. Oh’s 5-digit estimate); cross-checked against live OEIS b197054.txt (all 504 overlapping cells of the 780-term b-file matched) and live OEIS b197048.txt (all 16 overlapping diagonal cells n = 1..16 matched). Bundled verify_mis_rect_grid.py: passed in full (independent pair-state column-transfer DP recomputation of 768 cells for m = 1..12, n ≤ 64 including 170 new cells, 256 symmetry pair checks, 110 published OEIS A293177 triangle checks, and new_cells.txt consistency) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25253304 verified via the Zenodo API (version 1.79.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A197054 / b197054.txt (780 terms = first 39 antidiagonals, m + n ≤ 40), live OEIS A293177 (52 inline terms, m ≤ 10, n ≤ 8, no b-file), live OEIS A197048 / b197048.txt (n ≤ 22), live OEIS A197049–A197053 (widths m = 3..7 only; OEIS search confirmed no fixed-width sequence for m ≥ 8 and zero hits for T(8, 33)), S. Oh (arXiv:1709.03678), arXiv:2506.22317, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25253304",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 31,
+        "after": 400,
+        "by": "OEIS A197054 (Howroyd)",
+        "note": "b-file covers m + n ≤ 40, so row 9 stops at T(9, 31) = 6,003,406,111,883,497,570,066,125,936",
+        "src": "https://oeis.org/A197054/b197054.txt"
+      }
+    },
+    {
+      "id": "maximal-independent-sets-grid-a197054-row10-n400",
+      "kind": "geometry",
+      "family": "maximal-independent-sets-grid-graph-m8-16",
+      "release": "combinatorial-designs",
+      "subdir": "releases/350-maximal-independent-sets-grid-graph-m8-16",
+      "commit": "f66fced911211ada7cfd32179ebc8dce60da97b9",
+      "target": "Exact number of maximal independent sets T(10, n) in the rectangular grid graph P_10 □ P_n (OEIS A197054 / A293177, row 10)",
+      "ours": "400 exact terms (n = 1..400), 370 new beyond OEIS A197054 (n ≤ 30)",
+      "points": [
+        "T(10, n) exact for n = 31..400 (370 new terms beyond m + n ≤ 40; first new T(10, 31) = 6,660,195,415,946,247,981,722,892,817,982; T(10, 400) has 397 decimal digits); all 30 published terms n = 1..30 reproduced identically · files releases/350-maximal-independent-sets-grid-graph-m8-16/graphs/A293177_extended.txt, releases/350-maximal-independent-sets-grid-graph-m8-16/graphs/new_cells.txt",
+        "verifier releases/350-maximal-independent-sets-grid-graph-m8-16/verify_mis_rect_grid.py · prior-art record releases/350-maximal-independent-sets-grid-graph-m8-16/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A197054 / b197054.txt (Andrew Howroyd, 780 terms = first 39 antidiagonals covering m + n ≤ 40) and OEIS A293177 (52 terms, m ≤ 10, n ≤ 8): no published exact value for min(m, n) ≥ 8 and m + n ≥ 41",
+          "source": "https://oeis.org/A197054/b197054.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A197048 (main diagonal T(n, n), n ≤ 22), fixed-width OEIS sequences A000931 / A006355 / A197049–A197053 (widths m ≤ 7 only), and S. Oh, Discrete Math. 340 (2017) 2762–2768 (arXiv:1709.03678, Table 1 for m ≤ 10, n ≤ 8 plus 5-digit floating-point estimate 2.0932...×10^302 for T(8, 380))",
+          "source": "https://arxiv.org/abs/1709.03678",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+370 new exact terms (n = 31..400) beyond the live OEIS A197054 b-file frontier n = 30",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/350-maximal-independent-sets-grid-graph-m8-16 at commit f66fced911211ada7cfd32179ebc8dce60da97b9 (= annotated tag v1.79.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using an independent cell-by-cell 3-state {in S, dominated, undominated} frontier DP in exact base-10^18 multi-limb integer arithmetic sharing no code with the release): recomputed all 5,280 exact cells across m = 1..16 (m = 1..11 up to n = 400, m = 12 up to n = 300, m = 13..14 up to n = 200, m = 15 up to n = 120, m = 16 up to n = 60) in 27.0s total, matching graphs/A293177_extended.txt (all 5,280 cells), graphs/new_cells.txt (all 2,228 strictly open cells with min(m, n) ≥ 8 and m + n ≥ 41, zero symmetric duplicates), and every value and digit count in README.md with 0 mismatches (including T(8, 380) = 2.09323... × 10^302 matching S. Oh’s 5-digit estimate); cross-checked against live OEIS b197054.txt (all 504 overlapping cells of the 780-term b-file matched) and live OEIS b197048.txt (all 16 overlapping diagonal cells n = 1..16 matched). Bundled verify_mis_rect_grid.py: passed in full (independent pair-state column-transfer DP recomputation of 768 cells for m = 1..12, n ≤ 64 including 170 new cells, 256 symmetry pair checks, 110 published OEIS A293177 triangle checks, and new_cells.txt consistency) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25253304 verified via the Zenodo API (version 1.79.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A197054 / b197054.txt (780 terms = first 39 antidiagonals, m + n ≤ 40), live OEIS A293177 (52 inline terms, m ≤ 10, n ≤ 8, no b-file), live OEIS A197048 / b197048.txt (n ≤ 22), live OEIS A197049–A197053 (widths m = 3..7 only; OEIS search confirmed no fixed-width sequence for m ≥ 8 and zero hits for T(8, 33)), S. Oh (arXiv:1709.03678), arXiv:2506.22317, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25253304",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 30,
+        "after": 400,
+        "by": "OEIS A197054 (Howroyd)",
+        "note": "b-file covers m + n ≤ 40, so row 10 stops at T(10, 30) = 679,893,467,159,412,436,600,018,256,856",
+        "src": "https://oeis.org/A197054/b197054.txt"
+      }
+    },
+    {
+      "id": "maximal-independent-sets-grid-a197054-row11-n400",
+      "kind": "geometry",
+      "family": "maximal-independent-sets-grid-graph-m8-16",
+      "release": "combinatorial-designs",
+      "subdir": "releases/350-maximal-independent-sets-grid-graph-m8-16",
+      "commit": "f66fced911211ada7cfd32179ebc8dce60da97b9",
+      "target": "Exact number of maximal independent sets T(11, n) in the rectangular grid graph P_11 □ P_n (OEIS A197054 / A293177, row 11)",
+      "ours": "400 exact terms (n = 1..400), 371 new beyond OEIS A197054 (n ≤ 29)",
+      "points": [
+        "T(11, n) exact for n = 30..400 (371 new terms beyond m + n ≤ 40; first new T(11, 30) = 603,040,756,363,381,898,664,444,791,031,566; T(11, 400) has 436 decimal digits); all 29 published terms n = 1..29 reproduced identically · files releases/350-maximal-independent-sets-grid-graph-m8-16/graphs/A293177_extended.txt, releases/350-maximal-independent-sets-grid-graph-m8-16/graphs/new_cells.txt",
+        "verifier releases/350-maximal-independent-sets-grid-graph-m8-16/verify_mis_rect_grid.py · prior-art record releases/350-maximal-independent-sets-grid-graph-m8-16/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A197054 / b197054.txt (Andrew Howroyd, 780 terms = first 39 antidiagonals covering m + n ≤ 40) and OEIS A293177 (52 terms, m ≤ 10, n ≤ 8): no published exact value for min(m, n) ≥ 8 and m + n ≥ 41",
+          "source": "https://oeis.org/A197054/b197054.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A197048 (main diagonal T(n, n), n ≤ 22), fixed-width OEIS sequences A000931 / A006355 / A197049–A197053 (widths m ≤ 7 only), and S. Oh, Discrete Math. 340 (2017) 2762–2768 (arXiv:1709.03678, Table 1 for m ≤ 10, n ≤ 8 plus 5-digit floating-point estimate 2.0932...×10^302 for T(8, 380))",
+          "source": "https://arxiv.org/abs/1709.03678",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+371 new exact terms (n = 30..400) beyond the live OEIS A197054 b-file frontier n = 29",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/350-maximal-independent-sets-grid-graph-m8-16 at commit f66fced911211ada7cfd32179ebc8dce60da97b9 (= annotated tag v1.79.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using an independent cell-by-cell 3-state {in S, dominated, undominated} frontier DP in exact base-10^18 multi-limb integer arithmetic sharing no code with the release): recomputed all 5,280 exact cells across m = 1..16 (m = 1..11 up to n = 400, m = 12 up to n = 300, m = 13..14 up to n = 200, m = 15 up to n = 120, m = 16 up to n = 60) in 27.0s total, matching graphs/A293177_extended.txt (all 5,280 cells), graphs/new_cells.txt (all 2,228 strictly open cells with min(m, n) ≥ 8 and m + n ≥ 41, zero symmetric duplicates), and every value and digit count in README.md with 0 mismatches (including T(8, 380) = 2.09323... × 10^302 matching S. Oh’s 5-digit estimate); cross-checked against live OEIS b197054.txt (all 504 overlapping cells of the 780-term b-file matched) and live OEIS b197048.txt (all 16 overlapping diagonal cells n = 1..16 matched). Bundled verify_mis_rect_grid.py: passed in full (independent pair-state column-transfer DP recomputation of 768 cells for m = 1..12, n ≤ 64 including 170 new cells, 256 symmetry pair checks, 110 published OEIS A293177 triangle checks, and new_cells.txt consistency) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25253304 verified via the Zenodo API (version 1.79.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A197054 / b197054.txt (780 terms = first 39 antidiagonals, m + n ≤ 40), live OEIS A293177 (52 inline terms, m ≤ 10, n ≤ 8, no b-file), live OEIS A197048 / b197048.txt (n ≤ 22), live OEIS A197049–A197053 (widths m = 3..7 only; OEIS search confirmed no fixed-width sequence for m ≥ 8 and zero hits for T(8, 33)), S. Oh (arXiv:1709.03678), arXiv:2506.22317, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25253304",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 29,
+        "after": 400,
+        "by": "OEIS A197054 (Howroyd)",
+        "note": "b-file covers m + n ≤ 40, so row 11 stops at T(11, 29) = 49,143,465,281,570,868,583,816,611,147,686",
+        "src": "https://oeis.org/A197054/b197054.txt"
+      }
+    },
+    {
+      "id": "maximal-independent-sets-grid-a197054-row12-n300",
+      "kind": "geometry",
+      "family": "maximal-independent-sets-grid-graph-m8-16",
+      "release": "combinatorial-designs",
+      "subdir": "releases/350-maximal-independent-sets-grid-graph-m8-16",
+      "commit": "f66fced911211ada7cfd32179ebc8dce60da97b9",
+      "target": "Exact number of maximal independent sets T(12, n) in the rectangular grid graph P_12 □ P_n (OEIS A197054 / A293177, row 12)",
+      "ours": "300 exact terms (n = 1..300), 272 new beyond OEIS A197054 (n ≤ 28)",
+      "points": [
+        "T(12, n) exact for n = 29..300 (272 new terms beyond m + n ≤ 40; first new T(12, 29) = 34,788,760,194,995,261,866,150,338,205,779,388; T(12, 300) has 357 decimal digits); all 28 published terms n = 1..28 reproduced identically · files releases/350-maximal-independent-sets-grid-graph-m8-16/graphs/A293177_extended.txt, releases/350-maximal-independent-sets-grid-graph-m8-16/graphs/new_cells.txt",
+        "verifier releases/350-maximal-independent-sets-grid-graph-m8-16/verify_mis_rect_grid.py · prior-art record releases/350-maximal-independent-sets-grid-graph-m8-16/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A197054 / b197054.txt (Andrew Howroyd, 780 terms = first 39 antidiagonals covering m + n ≤ 40) and OEIS A293177 (52 terms, m ≤ 10, n ≤ 8): no published exact value for min(m, n) ≥ 8 and m + n ≥ 41",
+          "source": "https://oeis.org/A197054/b197054.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A197048 (main diagonal T(n, n), n ≤ 22), fixed-width OEIS sequences A000931 / A006355 / A197049–A197053 (widths m ≤ 7 only), and S. Oh, Discrete Math. 340 (2017) 2762–2768 (arXiv:1709.03678, Table 1 for m ≤ 10, n ≤ 8 plus 5-digit floating-point estimate 2.0932...×10^302 for T(8, 380))",
+          "source": "https://arxiv.org/abs/1709.03678",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+272 new exact terms (n = 29..300) beyond the live OEIS A197054 b-file frontier n = 28",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/350-maximal-independent-sets-grid-graph-m8-16 at commit f66fced911211ada7cfd32179ebc8dce60da97b9 (= annotated tag v1.79.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using an independent cell-by-cell 3-state {in S, dominated, undominated} frontier DP in exact base-10^18 multi-limb integer arithmetic sharing no code with the release): recomputed all 5,280 exact cells across m = 1..16 (m = 1..11 up to n = 400, m = 12 up to n = 300, m = 13..14 up to n = 200, m = 15 up to n = 120, m = 16 up to n = 60) in 27.0s total, matching graphs/A293177_extended.txt (all 5,280 cells), graphs/new_cells.txt (all 2,228 strictly open cells with min(m, n) ≥ 8 and m + n ≥ 41, zero symmetric duplicates), and every value and digit count in README.md with 0 mismatches (including T(8, 380) = 2.09323... × 10^302 matching S. Oh’s 5-digit estimate); cross-checked against live OEIS b197054.txt (all 504 overlapping cells of the 780-term b-file matched) and live OEIS b197048.txt (all 16 overlapping diagonal cells n = 1..16 matched). Bundled verify_mis_rect_grid.py: passed in full (independent pair-state column-transfer DP recomputation of 768 cells for m = 1..12, n ≤ 64 including 170 new cells, 256 symmetry pair checks, 110 published OEIS A293177 triangle checks, and new_cells.txt consistency) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25253304 verified via the Zenodo API (version 1.79.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A197054 / b197054.txt (780 terms = first 39 antidiagonals, m + n ≤ 40), live OEIS A293177 (52 inline terms, m ≤ 10, n ≤ 8, no b-file), live OEIS A197048 / b197048.txt (n ≤ 22), live OEIS A197049–A197053 (widths m = 3..7 only; OEIS search confirmed no fixed-width sequence for m ≥ 8 and zero hits for T(8, 33)), S. Oh (arXiv:1709.03678), arXiv:2506.22317, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25253304",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 28,
+        "after": 300,
+        "by": "OEIS A197054 (Howroyd)",
+        "note": "b-file covers m + n ≤ 40, so row 12 stops at T(12, 28) = 2,263,195,930,220,980,216,101,936,617,008,192",
+        "src": "https://oeis.org/A197054/b197054.txt"
+      }
+    },
+    {
+      "id": "maximal-independent-sets-grid-a197054-row13-n200",
+      "kind": "geometry",
+      "family": "maximal-independent-sets-grid-graph-m8-16",
+      "release": "combinatorial-designs",
+      "subdir": "releases/350-maximal-independent-sets-grid-graph-m8-16",
+      "commit": "f66fced911211ada7cfd32179ebc8dce60da97b9",
+      "target": "Exact number of maximal independent sets T(13, n) in the rectangular grid graph P_13 □ P_n (OEIS A197054 / A293177, row 13)",
+      "ours": "200 exact terms (n = 1..200), 173 new beyond OEIS A197054 (n ≤ 27)",
+      "points": [
+        "T(13, n) exact for n = 28..200 (173 new terms beyond m + n ≤ 40; first new T(13, 28) = 1,278,686,240,520,622,729,159,972,506,394,862,954; T(13, 200) has 258 decimal digits); all 27 published terms n = 1..27 reproduced identically · files releases/350-maximal-independent-sets-grid-graph-m8-16/graphs/A293177_extended.txt, releases/350-maximal-independent-sets-grid-graph-m8-16/graphs/new_cells.txt",
+        "verifier releases/350-maximal-independent-sets-grid-graph-m8-16/verify_mis_rect_grid.py · prior-art record releases/350-maximal-independent-sets-grid-graph-m8-16/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A197054 / b197054.txt (Andrew Howroyd, 780 terms = first 39 antidiagonals covering m + n ≤ 40) and OEIS A293177 (52 terms, m ≤ 10, n ≤ 8): no published exact value for min(m, n) ≥ 8 and m + n ≥ 41",
+          "source": "https://oeis.org/A197054/b197054.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A197048 (main diagonal T(n, n), n ≤ 22), fixed-width OEIS sequences A000931 / A006355 / A197049–A197053 (widths m ≤ 7 only), and S. Oh, Discrete Math. 340 (2017) 2762–2768 (arXiv:1709.03678, Table 1 for m ≤ 10, n ≤ 8 plus 5-digit floating-point estimate 2.0932...×10^302 for T(8, 380))",
+          "source": "https://arxiv.org/abs/1709.03678",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+173 new exact terms (n = 28..200) beyond the live OEIS A197054 b-file frontier n = 27",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/350-maximal-independent-sets-grid-graph-m8-16 at commit f66fced911211ada7cfd32179ebc8dce60da97b9 (= annotated tag v1.79.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using an independent cell-by-cell 3-state {in S, dominated, undominated} frontier DP in exact base-10^18 multi-limb integer arithmetic sharing no code with the release): recomputed all 5,280 exact cells across m = 1..16 (m = 1..11 up to n = 400, m = 12 up to n = 300, m = 13..14 up to n = 200, m = 15 up to n = 120, m = 16 up to n = 60) in 27.0s total, matching graphs/A293177_extended.txt (all 5,280 cells), graphs/new_cells.txt (all 2,228 strictly open cells with min(m, n) ≥ 8 and m + n ≥ 41, zero symmetric duplicates), and every value and digit count in README.md with 0 mismatches (including T(8, 380) = 2.09323... × 10^302 matching S. Oh’s 5-digit estimate); cross-checked against live OEIS b197054.txt (all 504 overlapping cells of the 780-term b-file matched) and live OEIS b197048.txt (all 16 overlapping diagonal cells n = 1..16 matched). Bundled verify_mis_rect_grid.py: passed in full (independent pair-state column-transfer DP recomputation of 768 cells for m = 1..12, n ≤ 64 including 170 new cells, 256 symmetry pair checks, 110 published OEIS A293177 triangle checks, and new_cells.txt consistency) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25253304 verified via the Zenodo API (version 1.79.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A197054 / b197054.txt (780 terms = first 39 antidiagonals, m + n ≤ 40), live OEIS A293177 (52 inline terms, m ≤ 10, n ≤ 8, no b-file), live OEIS A197048 / b197048.txt (n ≤ 22), live OEIS A197049–A197053 (widths m = 3..7 only; OEIS search confirmed no fixed-width sequence for m ≥ 8 and zero hits for T(8, 33)), S. Oh (arXiv:1709.03678), arXiv:2506.22317, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25253304",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 27,
+        "after": 200,
+        "by": "OEIS A197054 (Howroyd)",
+        "note": "b-file covers m + n ≤ 40, so row 13 stops at T(13, 27) = 66,406,605,358,657,453,789,028,298,619,454,640",
+        "src": "https://oeis.org/A197054/b197054.txt"
+      }
+    },
+    {
+      "id": "maximal-independent-sets-grid-a197054-row14-n200",
+      "kind": "geometry",
+      "family": "maximal-independent-sets-grid-graph-m8-16",
+      "release": "combinatorial-designs",
+      "subdir": "releases/350-maximal-independent-sets-grid-graph-m8-16",
+      "commit": "f66fced911211ada7cfd32179ebc8dce60da97b9",
+      "target": "Exact number of maximal independent sets T(14, n) in the rectangular grid graph P_14 □ P_n (OEIS A197054 / A293177, row 14)",
+      "ours": "200 exact terms (n = 1..200), 174 new beyond OEIS A197054 (n ≤ 26)",
+      "points": [
+        "T(14, n) exact for n = 27..200 (174 new terms beyond m + n ≤ 40; first new T(14, 27) = 29,954,383,224,635,334,851,127,418,626,304,411,780; T(14, 200) has 277 decimal digits); all 26 published terms n = 1..26 reproduced identically · files releases/350-maximal-independent-sets-grid-graph-m8-16/graphs/A293177_extended.txt, releases/350-maximal-independent-sets-grid-graph-m8-16/graphs/new_cells.txt",
+        "verifier releases/350-maximal-independent-sets-grid-graph-m8-16/verify_mis_rect_grid.py · prior-art record releases/350-maximal-independent-sets-grid-graph-m8-16/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A197054 / b197054.txt (Andrew Howroyd, 780 terms = first 39 antidiagonals covering m + n ≤ 40) and OEIS A293177 (52 terms, m ≤ 10, n ≤ 8): no published exact value for min(m, n) ≥ 8 and m + n ≥ 41",
+          "source": "https://oeis.org/A197054/b197054.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A197048 (main diagonal T(n, n), n ≤ 22), fixed-width OEIS sequences A000931 / A006355 / A197049–A197053 (widths m ≤ 7 only), and S. Oh, Discrete Math. 340 (2017) 2762–2768 (arXiv:1709.03678, Table 1 for m ≤ 10, n ≤ 8 plus 5-digit floating-point estimate 2.0932...×10^302 for T(8, 380))",
+          "source": "https://arxiv.org/abs/1709.03678",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+174 new exact terms (n = 27..200) beyond the live OEIS A197054 b-file frontier n = 26",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/350-maximal-independent-sets-grid-graph-m8-16 at commit f66fced911211ada7cfd32179ebc8dce60da97b9 (= annotated tag v1.79.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using an independent cell-by-cell 3-state {in S, dominated, undominated} frontier DP in exact base-10^18 multi-limb integer arithmetic sharing no code with the release): recomputed all 5,280 exact cells across m = 1..16 (m = 1..11 up to n = 400, m = 12 up to n = 300, m = 13..14 up to n = 200, m = 15 up to n = 120, m = 16 up to n = 60) in 27.0s total, matching graphs/A293177_extended.txt (all 5,280 cells), graphs/new_cells.txt (all 2,228 strictly open cells with min(m, n) ≥ 8 and m + n ≥ 41, zero symmetric duplicates), and every value and digit count in README.md with 0 mismatches (including T(8, 380) = 2.09323... × 10^302 matching S. Oh’s 5-digit estimate); cross-checked against live OEIS b197054.txt (all 504 overlapping cells of the 780-term b-file matched) and live OEIS b197048.txt (all 16 overlapping diagonal cells n = 1..16 matched). Bundled verify_mis_rect_grid.py: passed in full (independent pair-state column-transfer DP recomputation of 768 cells for m = 1..12, n ≤ 64 including 170 new cells, 256 symmetry pair checks, 110 published OEIS A293177 triangle checks, and new_cells.txt consistency) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25253304 verified via the Zenodo API (version 1.79.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A197054 / b197054.txt (780 terms = first 39 antidiagonals, m + n ≤ 40), live OEIS A293177 (52 inline terms, m ≤ 10, n ≤ 8, no b-file), live OEIS A197048 / b197048.txt (n ≤ 22), live OEIS A197049–A197053 (widths m = 3..7 only; OEIS search confirmed no fixed-width sequence for m ≥ 8 and zero hits for T(8, 33)), S. Oh (arXiv:1709.03678), arXiv:2506.22317, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25253304",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 26,
+        "after": 200,
+        "by": "OEIS A197054 (Howroyd)",
+        "note": "b-file covers m + n ≤ 40, so row 14 stops at T(14, 26) = 1,241,857,571,706,442,110,600,959,675,301,541,692",
+        "src": "https://oeis.org/A197054/b197054.txt"
+      }
+    },
+    {
+      "id": "maximal-independent-sets-grid-a197054-row15-n120",
+      "kind": "geometry",
+      "family": "maximal-independent-sets-grid-graph-m8-16",
+      "release": "combinatorial-designs",
+      "subdir": "releases/350-maximal-independent-sets-grid-graph-m8-16",
+      "commit": "f66fced911211ada7cfd32179ebc8dce60da97b9",
+      "target": "Exact number of maximal independent sets T(15, n) in the rectangular grid graph P_15 □ P_n (OEIS A197054 / A293177, row 15)",
+      "ours": "120 exact terms (n = 1..120), 95 new beyond OEIS A197054 (n ≤ 25)",
+      "points": [
+        "T(15, n) exact for n = 26..120 (95 new terms beyond m + n ≤ 40; first new T(15, 26) = 447,214,717,062,258,523,213,308,911,973,488,696,802; T(15, 120) has 178 decimal digits); all 25 published terms n = 1..25 reproduced identically · files releases/350-maximal-independent-sets-grid-graph-m8-16/graphs/A293177_extended.txt, releases/350-maximal-independent-sets-grid-graph-m8-16/graphs/new_cells.txt",
+        "verifier releases/350-maximal-independent-sets-grid-graph-m8-16/verify_mis_rect_grid.py · prior-art record releases/350-maximal-independent-sets-grid-graph-m8-16/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A197054 / b197054.txt (Andrew Howroyd, 780 terms = first 39 antidiagonals covering m + n ≤ 40) and OEIS A293177 (52 terms, m ≤ 10, n ≤ 8): no published exact value for min(m, n) ≥ 8 and m + n ≥ 41",
+          "source": "https://oeis.org/A197054/b197054.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A197048 (main diagonal T(n, n), n ≤ 22), fixed-width OEIS sequences A000931 / A006355 / A197049–A197053 (widths m ≤ 7 only), and S. Oh, Discrete Math. 340 (2017) 2762–2768 (arXiv:1709.03678, Table 1 for m ≤ 10, n ≤ 8 plus 5-digit floating-point estimate 2.0932...×10^302 for T(8, 380))",
+          "source": "https://arxiv.org/abs/1709.03678",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+95 new exact terms (n = 26..120) beyond the live OEIS A197054 b-file frontier n = 25",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/350-maximal-independent-sets-grid-graph-m8-16 at commit f66fced911211ada7cfd32179ebc8dce60da97b9 (= annotated tag v1.79.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using an independent cell-by-cell 3-state {in S, dominated, undominated} frontier DP in exact base-10^18 multi-limb integer arithmetic sharing no code with the release): recomputed all 5,280 exact cells across m = 1..16 (m = 1..11 up to n = 400, m = 12 up to n = 300, m = 13..14 up to n = 200, m = 15 up to n = 120, m = 16 up to n = 60) in 27.0s total, matching graphs/A293177_extended.txt (all 5,280 cells), graphs/new_cells.txt (all 2,228 strictly open cells with min(m, n) ≥ 8 and m + n ≥ 41, zero symmetric duplicates), and every value and digit count in README.md with 0 mismatches (including T(8, 380) = 2.09323... × 10^302 matching S. Oh’s 5-digit estimate); cross-checked against live OEIS b197054.txt (all 504 overlapping cells of the 780-term b-file matched) and live OEIS b197048.txt (all 16 overlapping diagonal cells n = 1..16 matched). Bundled verify_mis_rect_grid.py: passed in full (independent pair-state column-transfer DP recomputation of 768 cells for m = 1..12, n ≤ 64 including 170 new cells, 256 symmetry pair checks, 110 published OEIS A293177 triangle checks, and new_cells.txt consistency) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25253304 verified via the Zenodo API (version 1.79.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A197054 / b197054.txt (780 terms = first 39 antidiagonals, m + n ≤ 40), live OEIS A293177 (52 inline terms, m ≤ 10, n ≤ 8, no b-file), live OEIS A197048 / b197048.txt (n ≤ 22), live OEIS A197049–A197053 (widths m = 3..7 only; OEIS search confirmed no fixed-width sequence for m ≥ 8 and zero hits for T(8, 33)), S. Oh (arXiv:1709.03678), arXiv:2506.22317, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25253304",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 25,
+        "after": 120,
+        "by": "OEIS A197054 (Howroyd)",
+        "note": "b-file covers m + n ≤ 40, so row 15 stops at T(15, 25) = 14,801,019,447,925,942,408,423,718,087,517,830,490",
+        "src": "https://oeis.org/A197054/b197054.txt"
+      }
+    },
+    {
+      "id": "maximal-independent-sets-grid-a197054-row16-n60",
+      "kind": "geometry",
+      "family": "maximal-independent-sets-grid-graph-m8-16",
+      "release": "combinatorial-designs",
+      "subdir": "releases/350-maximal-independent-sets-grid-graph-m8-16",
+      "commit": "f66fced911211ada7cfd32179ebc8dce60da97b9",
+      "target": "Exact number of maximal independent sets T(16, n) in the rectangular grid graph P_16 □ P_n (OEIS A197054 / A293177, row 16)",
+      "ours": "60 exact terms (n = 1..60), 36 new beyond OEIS A197054 (n ≤ 24)",
+      "points": [
+        "T(16, n) exact for n = 25..60 (36 new terms beyond m + n ≤ 40; first new T(16, 25) = 4,254,630,684,539,337,395,630,642,914,594,253,413,940; T(16, 60) has 95 decimal digits); all 24 published terms n = 1..24 reproduced identically · files releases/350-maximal-independent-sets-grid-graph-m8-16/graphs/A293177_extended.txt, releases/350-maximal-independent-sets-grid-graph-m8-16/graphs/new_cells.txt",
+        "verifier releases/350-maximal-independent-sets-grid-graph-m8-16/verify_mis_rect_grid.py · prior-art record releases/350-maximal-independent-sets-grid-graph-m8-16/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A197054 / b197054.txt (Andrew Howroyd, 780 terms = first 39 antidiagonals covering m + n ≤ 40) and OEIS A293177 (52 terms, m ≤ 10, n ≤ 8): no published exact value for min(m, n) ≥ 8 and m + n ≥ 41",
+          "source": "https://oeis.org/A197054/b197054.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A197048 (main diagonal T(n, n), n ≤ 22), fixed-width OEIS sequences A000931 / A006355 / A197049–A197053 (widths m ≤ 7 only), and S. Oh, Discrete Math. 340 (2017) 2762–2768 (arXiv:1709.03678, Table 1 for m ≤ 10, n ≤ 8 plus 5-digit floating-point estimate 2.0932...×10^302 for T(8, 380))",
+          "source": "https://arxiv.org/abs/1709.03678",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+36 new exact terms (n = 25..60) beyond the live OEIS A197054 b-file frontier n = 24",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/350-maximal-independent-sets-grid-graph-m8-16 at commit f66fced911211ada7cfd32179ebc8dce60da97b9 (= annotated tag v1.79.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using an independent cell-by-cell 3-state {in S, dominated, undominated} frontier DP in exact base-10^18 multi-limb integer arithmetic sharing no code with the release): recomputed all 5,280 exact cells across m = 1..16 (m = 1..11 up to n = 400, m = 12 up to n = 300, m = 13..14 up to n = 200, m = 15 up to n = 120, m = 16 up to n = 60) in 27.0s total, matching graphs/A293177_extended.txt (all 5,280 cells), graphs/new_cells.txt (all 2,228 strictly open cells with min(m, n) ≥ 8 and m + n ≥ 41, zero symmetric duplicates), and every value and digit count in README.md with 0 mismatches (including T(8, 380) = 2.09323... × 10^302 matching S. Oh’s 5-digit estimate); cross-checked against live OEIS b197054.txt (all 504 overlapping cells of the 780-term b-file matched) and live OEIS b197048.txt (all 16 overlapping diagonal cells n = 1..16 matched). Bundled verify_mis_rect_grid.py: passed in full (independent pair-state column-transfer DP recomputation of 768 cells for m = 1..12, n ≤ 64 including 170 new cells, 256 symmetry pair checks, 110 published OEIS A293177 triangle checks, and new_cells.txt consistency) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25253304 verified via the Zenodo API (version 1.79.0, 2026-12-15, matching title and DOI). Prior art checked on 2026-12-15: live OEIS A197054 / b197054.txt (780 terms = first 39 antidiagonals, m + n ≤ 40), live OEIS A293177 (52 inline terms, m ≤ 10, n ≤ 8, no b-file), live OEIS A197048 / b197048.txt (n ≤ 22), live OEIS A197049–A197053 (widths m = 3..7 only; OEIS search confirmed no fixed-width sequence for m ≥ 8 and zero hits for T(8, 33)), S. Oh (arXiv:1709.03678), arXiv:2506.22317, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25253304",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 24,
+        "after": 60,
+        "by": "OEIS A197054 (Howroyd)",
+        "note": "b-file covers m + n ≤ 40, so row 16 stops at T(16, 24) = 112,409,099,098,234,029,519,425,214,364,387,240,366",
+        "src": "https://oeis.org/A197054/b197054.txt"
       }
     }
   ],
