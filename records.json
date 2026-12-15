@@ -1778,6 +1778,15 @@
       "release": "finite-geometry-records",
       "doi": "10.5281/zenodo.25221280",
       "page": null
+    },
+    {
+      "id": "triangular-grid-no-three-in-line-24",
+      "title": "No three in line on the triangular grid of side 24: 32 points (a(24) = 32, OEIS A234349)",
+      "kind": "geometry",
+      "intro": "OEIS A234349: a(n) is the largest number of points of the triangular grid of side n (n points along each edge, n(n + 1)/2 in total) with no three collinear, at any angle. An explicit set of 32 points of the side-24 grid (300 points) gives a(24) ≥ 32, and the coordinate-sum upper bound 3 f(m) ≤ m(n − 1) gives 3 · 256 = 768 > 759 = 33 · 23 for m = 33, so a(24) ≤ 32 and a(24) = 32 is exact. The OEIS entry lists a(1) to a(21) only, so a(24) has no published value or bound from others that we found; the comparison is with 28, the bound implied by the listed a(21) = 28, since a(n) cannot decrease when the grid grows. The release is in releases/291-triangular-grid-no-three-in-line-a234349-n24 of the finite-geometry-records repository. Points = size of the set (higher is better).",
+      "release": "finite-geometry-records",
+      "doi": "10.5281/zenodo.25221967",
+      "page": null
     }
   ],
   "records": [
@@ -67215,6 +67224,52 @@
         "after": 35,
         "by": "OEIS A234349",
         "note": "28 is the bound implied by the listed a(21) = 28; a(27) is not listed",
+        "src": "https://oeis.org/A234349"
+      }
+    },
+    {
+      "id": "triangular-grid-no-three-in-line-24-32",
+      "kind": "geometry",
+      "family": "triangular-grid-no-three-in-line-24",
+      "release": "finite-geometry-records",
+      "subdir": "releases/291-triangular-grid-no-three-in-line-a234349-n24",
+      "commit": "4cfb3ab3537cd453b2cca252ac6facfebc069e33",
+      "target": "Maximum number of points a(24) in the triangular grid of side 24 with no three collinear (exact)",
+      "ours": "a(24) = 32 (exact): 32 points in the triangular grid of side 24 with no three collinear, matching the coordinate-sum upper bound a(24) ≤ 32",
+      "points": [
+        "a(24) ≥ 32: 32 points (i, j) with i, j ≥ 0 and i + j ≤ 23, none of the C(32, 3) = 4,960 triples collinear; symmetric under the reflection (i, j) → (j, i) · file releases/291-triangular-grid-no-three-in-line-a234349-n24/sets/n24_k32.txt",
+        "a(24) ≤ 32 (exact): in barycentric coordinates (i, j, k) with i + j + k = 23, each coordinate value occurs at most twice, so m points satisfy 3 f(m) ≤ 23m where f(m) = ∑_{t=0}^{m-1} ⌊t/2⌋; for m = 33, 3 · 256 = 768 > 759 = 33 · 23",
+        "verifier releases/291-triangular-grid-no-three-in-line-a234349-n24/verify_triangular_no_three_in_line.py · prior-art record releases/291-triangular-grid-no-three-in-line-a234349-n24/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A234349 (H. Ludwig, 2013; a(17) to a(21) from R. Pratt, 2015): terms listed for n ≤ 21 only, a(21) = 28, which implies a(24) ≥ 28; no published value or upper bound for a(24)",
+          "source": "https://oeis.org/A234349",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A194136 (R. H. Hardin), number of ways to place k points on the same grid with no three collinear: b-file of 267 terms, which does not reach n = 24",
+          "source": "https://oeis.org/A194136/b194136.txt",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Exact value a(24) = 32: 4 above the bound 28 implied by the published a(21) = 28; no value or bound for a(24) published by others was found. Matches the counting upper bound 3 f(33) = 768 > 759 = 33 · 23, so a(24) = 32 is exact",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/291-triangular-grid-no-three-in-line-a234349-n24 at commit 4cfb3ab (= tag v1.11.0): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from the definition, sharing no code with the release): 32 distinct points inside the side-24 grid (i, j ≥ 0, i + j ≤ 23); the 496 point pairs span 496 distinct canonical lines, so no three points are collinear; reflection symmetry (i, j) → (j, i) holds and each barycentric coordinate value occurs at most twice; upper bound 3 f(33) = 768 > 759 = 33 · 23 rederived, proving a(24) ≤ 32 exact. Bundled verify_triangular_no_three_in_line.py: passed in full (32-point set verified on all C(32, 3) = 4,960 triples, upper bound a(24) = 32 confirmed, three mutated sets rejected, printing [VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25221967 checked through the Zenodo API (same title). Prior art checked on 2026-12-15: live OEIS A234349 entry and b-file (21 terms ending at a(21) = 28, last data extension Rob Pratt 2015), live OEIS A194136 b-file (ends at index 267) and A234350 b-file (ends at index 152), web search for A234349 and side-24 triangular grid no-three-in-line, and PRIOR_ART_PROOF.json sources (OEIS A234349 history/draft, A194136, A234350, GitHub EigenOrbitLLC/research and iwasborninbali, arXiv:2609.25133, 2605.09215, 2501.19385, 2209.01447)."
+      },
+      "doi": "10.5281/zenodo.25221967",
+      "headline": {
+        "metric": "points",
+        "higher": true,
+        "before": 28,
+        "after": 32,
+        "by": "OEIS A234349",
+        "note": "28 is the bound implied by the listed a(21) = 28; a(24) is not listed, proved exact",
         "src": "https://oeis.org/A234349"
       }
     }
