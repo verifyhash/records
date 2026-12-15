@@ -47661,6 +47661,46 @@
       "doi": "10.5281/zenodo.25172914"
     },
     {
+      "id": "kuznyechik-l-step",
+      "kind": "circuit",
+      "family": "kuznyechik",
+      "release": null,
+      "commit": null,
+      "target": "Kuznyechik linear functional l (GOST R 34.12-2015, RFC 7801; 128 → 8 bits, pure {XOR})",
+      "ours": null,
+      "points": [],
+      "compared_with": [
+        {
+          "text": "Eugene Volokitin, jeckside/crypto-circuit-records (commit 21d3b18, 2026-12-15, v3/linear_slp/kuznyechik-l-step/): 168 XOR at exact minimum depth D_min = 7, 167 XOR at depth 8, 166 XOR at depth 9 and 165 XOR at depth 20, pure {XOR}, 0 dead gates",
+          "source": "https://github.com/jeckside/crypto-circuit-records",
+          "recounted": true,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Eugene Volokitin, IACR ePrint 2026/3315 and jeckside/crypto-circuit-records v2.0.0 (circuits/kuznyechik-l-step-xor196-d7.slp): 196 XOR at exact minimum depth D_min = 7, against 415 direct XORs in the RFC 7801 8×128 binary matrix (423 ones, maximum row weight 65)",
+          "source": "https://eprint.iacr.org/2026/3315",
+          "recounted": true,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "others-only",
+      "holder": "Eugene Volokitin (jeckside/crypto-circuit-records)",
+      "note": "VerifyHash has published no circuit for the Kuznyechik l-step linear functional. Maximum output-bit fan-in of the 8×128 RFC 7801 matrix is 65, so D_min = ceil(log2 65) = 7 is the exact theoretical minimum depth.",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "all four v3 .slp files (kuznyechik-l-step-xor168-depth7.slp, xor167-depth8.slp, xor166-depth9.slp, xor165-depth20.slp) and the v2 file (circuits/kuznyechik-l-step-xor196-d7.slp) fetched from jeckside/crypto-circuit-records at commit 21d3b181a70d57c7a0f8d97efd68b781ef509abd and evaluated on all 128 basis vectors (exhaustive for a linear map) against an independent RFC 7801 GF(2^8) mod x^8 + x^7 + x^6 + x + 1 reference with coefficient vector [148, 32, 133, 16, 194, 192, 1, 251, 1, 192, 194, 16, 133, 32, 148, 1] (LSB-first per byte): 0 mismatches in all 5 circuits, 0 dead gates, gate counts and depths (168/7, 167/8, 166/9, 165/20 and 196/7) matched exactly. RFC 7801 8×128 binary matrix row weights recomputed as [59, 57, 54, 44, 42, 40, 62, 65] (423 ones, 415 direct XORs, max weight 65, D_min = 7)"
+      },
+      "better": {
+        "name": "Eugene Volokitin",
+        "summary": "168 XOR · depth 7 (exact D_min = 7), 167 XOR · depth 8, 166 XOR · depth 9, 165 XOR · depth 20 (vs 415 direct XORs; earlier ePrint 2026/3315 v2 circuit: 196 XOR · depth 7)",
+        "where": "jeckside/crypto-circuit-records (GitHub, 2026-12-15, v3/linear_slp/kuznyechik-l-step/; earlier v2 in IACR ePrint 2026/3315)",
+        "url": "https://github.com/jeckside/crypto-circuit-records",
+        "file": "https://github.com/jeckside/crypto-circuit-records/blob/21d3b181a70d57c7a0f8d97efd68b781ef509abd/v3/linear_slp/kuznyechik-l-step/kuznyechik-l-step-xor168-depth7.slp",
+        "verified": "2026-12-15",
+        "how": "all four v3 .slp circuits (168/d7, 167/d8, 166/d9, 165/d20) and the v2 circuit (196/d7) evaluated on all 128 basis vectors against an independent RFC 7801 GF(2^8)/0x1c3 reference; gate counts, depths and 0 dead gates recomputed and matched"
+      }
+    },
+    {
       "id": "cross-exp509",
       "kind": "circuit",
       "family": "cross",
@@ -48619,6 +48659,12 @@
       ],
       "compared_with": [
         {
+          "text": "Marie Bolzer, Sébastien Duval and Marine Minier, A New Tool to Find Lightweight (AND, XOR) Implementations of Quadratic Vectorial Boolean Functions up to Dimension 9, IEEE Trans. Circuits Syst. I 73(1):478–491 (2025), arXiv:2601.08368, Table XII: 20 AND and 109 XOR (129 total gates) at AND-depth 1 for X^5 over GF(2^9) mod X^9 + X^4 + 1 (affine-equivalent to MISTY1/KASUMI S9; 19 AND / 94 XOR for X^3; 18 AND / 100 XOR for X^9; 18 AND / 97 XOR for X^65). 9-bit gate lists are not in the companion repository seduval/implem-quad-sbox; our published S9 circuit uses 18 AND at AND-depth 1 (125 gates for MISTY1, 130 for KASUMI).",
+          "source": "https://arxiv.org/abs/2601.08368",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
           "text": "Algebraic normal form of the MISTY1 S9, recounted by us from the table: 36 distinct quadratic monomials (every pair of the 9 inputs occurs), so 36 AND at AND-depth 1 if each is computed once, and 89 AND if the products of each output bit are computed separately. This is the function's unique polynomial form, not a published gate list or AND count. Context only.",
           "source": "https://www.rfc-editor.org/rfc/rfc2994",
           "recounted": true,
@@ -48653,6 +48699,12 @@
         "130 g · 18 AND · GD 11 · AD 1 · file releases/211-misty1-kasumi-whirlpool-twofish-seed-low-and-circuits/circuits/kasumi_s9_a18_ad1_g130_gd11.slp"
       ],
       "compared_with": [
+        {
+          "text": "Marie Bolzer, Sébastien Duval and Marine Minier, A New Tool to Find Lightweight (AND, XOR) Implementations of Quadratic Vectorial Boolean Functions up to Dimension 9, IEEE Trans. Circuits Syst. I 73(1):478–491 (2025), arXiv:2601.08368, Table XII: 20 AND and 109 XOR (129 total gates) at AND-depth 1 for X^5 over GF(2^9) mod X^9 + X^4 + 1 (affine-equivalent to MISTY1/KASUMI S9; 19 AND / 94 XOR for X^3; 18 AND / 100 XOR for X^9; 18 AND / 97 XOR for X^65). 9-bit gate lists are not in the companion repository seduval/implem-quad-sbox; our published S9 circuit uses 18 AND at AND-depth 1 (125 gates for MISTY1, 130 for KASUMI).",
+          "source": "https://arxiv.org/abs/2601.08368",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
         {
           "text": "Algebraic normal form of the KASUMI S9, recounted by us from the table: 36 distinct quadratic monomials (every pair of the 9 inputs occurs), so 36 AND at AND-depth 1 if each is computed once, and 86 AND if the products of each output bit are computed separately. This is the function's unique polynomial form, not a published gate list or AND count. Context only.",
           "source": "https://github.com/osmocom/libosmocore/blob/master/src/gsm/kasumi.c",
