@@ -896,6 +896,15 @@
       "page": null
     },
     {
+      "id": "small-c-eaqecc-qubit-qutrit",
+      "title": "Entanglement-assisted qubit and qutrit codes [[n, k, d; c]]_q with few entangled pairs (1 ≤ c ≤ 3)",
+      "kind": "code",
+      "intro": "Entanglement-assisted quantum codes [[n, k, d; c]]_q use c pre-shared maximally entangled pairs (non-catalytic setting). Each code here is given by an explicit r × n matrix H over GF(q^2) (GF(4) for qubits, GF(9) for qutrits) with c = rank(H·H^†), k = n − 2r + c and d the Hermitian dual distance. Ten codes with 1 ≤ c ≤ 3: [[35, 26, 4; 1]]_2, [[16, 7, 5; 3]]_2, [[18, 8, 5; 2]]_2, [[22, 9, 5; 1]]_2, [[31, 18, 5; 1]]_2, [[36, 23, 5; 3]]_2, [[16, 4, 6; 2]]_2, [[24, 10, 6; 2]]_2, [[19, 10, 5; 1]]_3, [[20, 11, 5; 1]]_3. Each has minimum distance one above the lower bound in Markus Grassl's EAQECC tables (eaqecc.codetables.de, last change 2025-07-10) at the same n, k and c, and none follows by the applicable propagation rules from those tables or from the codes in Li, Ezerman, Li, Ling and Sun (arXiv:2607.02170, 2026) or Gimenez, Ruano and San-José (arXiv:2304.08121, 2023). All ten are pure; none is claimed optimal. Only the ten explicit codes are counted as records. The release also states 240 improved table cells (170 after also removing cells covered by those two papers), but for qubits that count uses the rule [[n, k, d; c]] → [[n, k + 1, d; c + 1]], which Luo, Ezerman, Grassl and Ling (arXiv:2207.05647, propagation rule 6) state only for q > 2; without it we count 81 cells (79 qubit with n ≤ 64, 2 qutrit with n ≤ 36), or 61 (59 and 2) after also removing cells covered by the two papers. The release is in releases/262-record-qubit-qutrit-small-c-eaqecc-codes of the coding-theory-records repository. Length n · dimension k · minimum distance d (higher d is better) · entangled pairs c.",
+      "release": "coding-theory-records",
+      "doi": null,
+      "page": null
+    },
+    {
       "id": "linear-codes-gf2-k20-k21",
       "title": "Binary linear codes over GF(2) of dimension 20 and 21 (206 ≤ n ≤ 228)",
       "kind": "code",
@@ -64788,6 +64797,516 @@
         "by": "OEIS A063550 (no value for n = 25)",
         "note": "first explicit lower bound for a(25)",
         "src": "https://oeis.org/A063550"
+      }
+    },
+    {
+      "id": "eaqecc-q2-n35-k26-c1-d4",
+      "kind": "linear-code",
+      "family": "small-c-eaqecc-qubit-qutrit",
+      "release": "coding-theory-records",
+      "subdir": "releases/262-record-qubit-qutrit-small-c-eaqecc-codes",
+      "commit": "13f6a26de9cdc05dcfcd8f9ec31c763bfad6277e",
+      "target": "[[35, 26; c = 1]]_2 entanglement-assisted qubit code",
+      "ours": "[[35, 26, 4; 1]]_2",
+      "points": [
+        "[[35, 26, 4; 1]]_2 · pure · H is 5 × 35 over GF(4), rank(H·H^†) = 1, Hermitian hull dimension 4",
+        "7-block co-index-5 quasi-twisted code over GF(4) · file releases/262-record-qubit-qutrit-small-c-eaqecc-codes/codes/eaqecc_q2_n35_k26_d4_c1.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, eaqecc.codetables.de: [[35, 26]]_2 has d = 3 from c = 0 and d = 4 only from c = 3 (last change 2025-07-10)",
+          "source": "https://eaqecc.codetables.de/qubit.php",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Y. Li, M. F. Ezerman, S. Li, S. Ling and Z. Sun, arXiv:2607.02170 (Jul 2026), qubit tables: the only codes with c ≤ 3 are [[9, 2, 5; 3]], [[11, 5, 4; 2]], [[15, 12, 3; 3]], [[17, 12, 3; 1]] and [[17, 14, 3; 3]]; none gives [[35, 26, 4; 1]]_2",
+          "source": "https://arxiv.org/abs/2607.02170",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "P. Gimenez, D. Ruano and R. San-José, arXiv:2304.08121 (2023): no listed code gives [[35, 26, 4; 1]]_2",
+          "source": "https://arxiv.org/abs/2304.08121",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 4 is one above the table's lower bound 3 at c = 1; the table needs c ≥ 3 for d = 4. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "release read at coding-theory-records commit 13f6a26 (= tag v1.21.0): README.md, PRIOR_ART_PROOF.json and codes/index.json; all files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition, sharing no code with the release) run on the 10 matrices one at a time; for this code: rank(H) = 5, rank(H·H^†) = 1, k = n − 2r + c = 26, no 3 or fewer columns of H linearly dependent (exhaustive, by comparing sums of at most 1 columns with each other and with all sums of 2 columns), and the release's weight-4 word lies in the Hermitian dual and outside the row space of H, so d = 4 and the code is pure. Bundled verify_eaqecc_codes.py: ALL CHECKS PASSED (10/10 codes). Prior art checked on 2026-12-15: the live qubit table at eaqecc.codetables.de (last change 2025-07-10); codetables.de stabilizer codes (last change 10.06.2024) that would give this code by length reduction, all with lower bound below 4; the LaTeX sources of arXiv:2607.02170 (all its code tables) and arXiv:2304.08121, whose codes together with the live table do not give this code under the propagation rules of arXiv:2207.05647; arXiv:2211.11147, arXiv:2512.17128 and arXiv:2611.35348 searched for explicit parameters, with no match. PRIOR_ART_PROOF.json also lists an entanglement-assisted quasi-cyclic QLDPC paper (Quantum, 2026), which we did not re-read. The DOI printed in the release README, 10.5281/zenodo.25213147, did not resolve on 2026-12-15, so no DOI is listed"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 3,
+        "after": 4,
+        "by": "Grassl, eaqecc.codetables.de",
+        "note": "at c = 1; table reaches d = 4 from c = 3",
+        "src": "https://eaqecc.codetables.de/qubit.php"
+      }
+    },
+    {
+      "id": "eaqecc-q2-n16-k7-c3-d5",
+      "kind": "linear-code",
+      "family": "small-c-eaqecc-qubit-qutrit",
+      "release": "coding-theory-records",
+      "subdir": "releases/262-record-qubit-qutrit-small-c-eaqecc-codes",
+      "commit": "13f6a26de9cdc05dcfcd8f9ec31c763bfad6277e",
+      "target": "[[16, 7; c = 3]]_2 entanglement-assisted qubit code",
+      "ours": "[[16, 7, 5; 3]]_2",
+      "points": [
+        "[[16, 7, 5; 3]]_2 · pure · H is 6 × 16 over GF(4), rank(H·H^†) = 3, Hermitian hull dimension 3",
+        "Non-isotropic column-extended Hermitian rank-3 matrix over GF(4) · file releases/262-record-qubit-qutrit-small-c-eaqecc-codes/codes/eaqecc_q2_n16_k7_d5_c3.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, eaqecc.codetables.de: [[16, 7]]_2 has d = 4 from c = 0 and d = 5 only from c = 5 (last change 2025-07-10)",
+          "source": "https://eaqecc.codetables.de/qubit.php",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Y. Li, M. F. Ezerman, S. Li, S. Ling and Z. Sun, arXiv:2607.02170 (Jul 2026), qubit tables: the only codes with c ≤ 3 are [[9, 2, 5; 3]], [[11, 5, 4; 2]], [[15, 12, 3; 3]], [[17, 12, 3; 1]] and [[17, 14, 3; 3]]; none gives [[16, 7, 5; 3]]_2",
+          "source": "https://arxiv.org/abs/2607.02170",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "P. Gimenez, D. Ruano and R. San-José, arXiv:2304.08121 (2023): no listed code gives [[16, 7, 5; 3]]_2",
+          "source": "https://arxiv.org/abs/2304.08121",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the table's lower bound 4 at c = 3; the table needs c ≥ 5 for d = 5. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "release read at coding-theory-records commit 13f6a26 (= tag v1.21.0): README.md, PRIOR_ART_PROOF.json and codes/index.json; all files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition, sharing no code with the release) run on the 10 matrices one at a time; for this code: rank(H) = 6, rank(H·H^†) = 3, k = n − 2r + c = 7, no 4 or fewer columns of H linearly dependent (exhaustive, by comparing sums of at most 2 columns with each other), and the release's weight-5 word lies in the Hermitian dual and outside the row space of H, so d = 5 and the code is pure. Bundled verify_eaqecc_codes.py: ALL CHECKS PASSED (10/10 codes). Prior art checked on 2026-12-15: the live qubit table at eaqecc.codetables.de (last change 2025-07-10); codetables.de stabilizer codes (last change 10.06.2024) that would give this code by length reduction, all with lower bound below 5; the LaTeX sources of arXiv:2607.02170 (all its code tables) and arXiv:2304.08121, whose codes together with the live table do not give this code under the propagation rules of arXiv:2207.05647; arXiv:2211.11147, arXiv:2512.17128 and arXiv:2611.35348 searched for explicit parameters, with no match. PRIOR_ART_PROOF.json also lists an entanglement-assisted quasi-cyclic QLDPC paper (Quantum, 2026), which we did not re-read. The DOI printed in the release README, 10.5281/zenodo.25213147, did not resolve on 2026-12-15, so no DOI is listed"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, eaqecc.codetables.de",
+        "note": "at c = 3; table reaches d = 5 from c = 5",
+        "src": "https://eaqecc.codetables.de/qubit.php"
+      }
+    },
+    {
+      "id": "eaqecc-q2-n18-k8-c2-d5",
+      "kind": "linear-code",
+      "family": "small-c-eaqecc-qubit-qutrit",
+      "release": "coding-theory-records",
+      "subdir": "releases/262-record-qubit-qutrit-small-c-eaqecc-codes",
+      "commit": "13f6a26de9cdc05dcfcd8f9ec31c763bfad6277e",
+      "target": "[[18, 8; c = 2]]_2 entanglement-assisted qubit code",
+      "ours": "[[18, 8, 5; 2]]_2",
+      "points": [
+        "[[18, 8, 5; 2]]_2 · pure · H is 6 × 18 over GF(4), rank(H·H^†) = 2, Hermitian hull dimension 4",
+        "3-block co-index-6 quasi-cyclic code over GF(4) · file releases/262-record-qubit-qutrit-small-c-eaqecc-codes/codes/eaqecc_q2_n18_k8_d5_c2.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, eaqecc.codetables.de: [[18, 8]]_2 has d = 4 from c = 0 and d = 5 only from c = 4 (last change 2025-07-10)",
+          "source": "https://eaqecc.codetables.de/qubit.php",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Y. Li, M. F. Ezerman, S. Li, S. Ling and Z. Sun, arXiv:2607.02170 (Jul 2026), qubit tables: the only codes with c ≤ 3 are [[9, 2, 5; 3]], [[11, 5, 4; 2]], [[15, 12, 3; 3]], [[17, 12, 3; 1]] and [[17, 14, 3; 3]]; none gives [[18, 8, 5; 2]]_2",
+          "source": "https://arxiv.org/abs/2607.02170",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "P. Gimenez, D. Ruano and R. San-José, arXiv:2304.08121 (2023): no listed code gives [[18, 8, 5; 2]]_2",
+          "source": "https://arxiv.org/abs/2304.08121",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the table's lower bound 4 at c = 2; the table needs c ≥ 4 for d = 5. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "release read at coding-theory-records commit 13f6a26 (= tag v1.21.0): README.md, PRIOR_ART_PROOF.json and codes/index.json; all files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition, sharing no code with the release) run on the 10 matrices one at a time; for this code: rank(H) = 6, rank(H·H^†) = 2, k = n − 2r + c = 8, no 4 or fewer columns of H linearly dependent (exhaustive, by comparing sums of at most 2 columns with each other), and the release's weight-5 word lies in the Hermitian dual and outside the row space of H, so d = 5 and the code is pure. Bundled verify_eaqecc_codes.py: ALL CHECKS PASSED (10/10 codes). Prior art checked on 2026-12-15: the live qubit table at eaqecc.codetables.de (last change 2025-07-10); codetables.de stabilizer codes (last change 10.06.2024) that would give this code by length reduction, all with lower bound below 5; the LaTeX sources of arXiv:2607.02170 (all its code tables) and arXiv:2304.08121, whose codes together with the live table do not give this code under the propagation rules of arXiv:2207.05647; arXiv:2211.11147, arXiv:2512.17128 and arXiv:2611.35348 searched for explicit parameters, with no match. PRIOR_ART_PROOF.json also lists an entanglement-assisted quasi-cyclic QLDPC paper (Quantum, 2026), which we did not re-read. The DOI printed in the release README, 10.5281/zenodo.25213147, did not resolve on 2026-12-15, so no DOI is listed"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, eaqecc.codetables.de",
+        "note": "at c = 2; table reaches d = 5 from c = 4",
+        "src": "https://eaqecc.codetables.de/qubit.php"
+      }
+    },
+    {
+      "id": "eaqecc-q2-n22-k9-c1-d5",
+      "kind": "linear-code",
+      "family": "small-c-eaqecc-qubit-qutrit",
+      "release": "coding-theory-records",
+      "subdir": "releases/262-record-qubit-qutrit-small-c-eaqecc-codes",
+      "commit": "13f6a26de9cdc05dcfcd8f9ec31c763bfad6277e",
+      "target": "[[22, 9; c = 1]]_2 entanglement-assisted qubit code",
+      "ours": "[[22, 9, 5; 1]]_2",
+      "points": [
+        "[[22, 9, 5; 1]]_2 · pure · H is 7 × 22 over GF(4), rank(H·H^†) = 1, Hermitian hull dimension 6",
+        "Non-isotropic 1-column extension of 3-block co-index-7 HSO quasi-twisted code over GF(4) · file releases/262-record-qubit-qutrit-small-c-eaqecc-codes/codes/eaqecc_q2_n22_k9_d5_c1.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, eaqecc.codetables.de: [[22, 9]]_2 has d = 4 from c = 0 and d = 5 only from c = 2 (last change 2025-07-10)",
+          "source": "https://eaqecc.codetables.de/qubit.php",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Y. Li, M. F. Ezerman, S. Li, S. Ling and Z. Sun, arXiv:2607.02170 (Jul 2026), qubit tables: the only codes with c ≤ 3 are [[9, 2, 5; 3]], [[11, 5, 4; 2]], [[15, 12, 3; 3]], [[17, 12, 3; 1]] and [[17, 14, 3; 3]]; none gives [[22, 9, 5; 1]]_2",
+          "source": "https://arxiv.org/abs/2607.02170",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "P. Gimenez, D. Ruano and R. San-José, arXiv:2304.08121 (2023): no listed code gives [[22, 9, 5; 1]]_2",
+          "source": "https://arxiv.org/abs/2304.08121",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the table's lower bound 4 at c = 1; the table needs c ≥ 2 for d = 5. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "release read at coding-theory-records commit 13f6a26 (= tag v1.21.0): README.md, PRIOR_ART_PROOF.json and codes/index.json; all files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition, sharing no code with the release) run on the 10 matrices one at a time; for this code: rank(H) = 7, rank(H·H^†) = 1, k = n − 2r + c = 9, no 4 or fewer columns of H linearly dependent (exhaustive, by comparing sums of at most 2 columns with each other), and the release's weight-5 word lies in the Hermitian dual and outside the row space of H, so d = 5 and the code is pure. Bundled verify_eaqecc_codes.py: ALL CHECKS PASSED (10/10 codes). Prior art checked on 2026-12-15: the live qubit table at eaqecc.codetables.de (last change 2025-07-10); codetables.de stabilizer codes (last change 10.06.2024) that would give this code by length reduction, all with lower bound below 5; the LaTeX sources of arXiv:2607.02170 (all its code tables) and arXiv:2304.08121, whose codes together with the live table do not give this code under the propagation rules of arXiv:2207.05647; arXiv:2211.11147, arXiv:2512.17128 and arXiv:2611.35348 searched for explicit parameters, with no match. PRIOR_ART_PROOF.json also lists an entanglement-assisted quasi-cyclic QLDPC paper (Quantum, 2026), which we did not re-read. The DOI printed in the release README, 10.5281/zenodo.25213147, did not resolve on 2026-12-15, so no DOI is listed"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, eaqecc.codetables.de",
+        "note": "at c = 1; table reaches d = 5 from c = 2",
+        "src": "https://eaqecc.codetables.de/qubit.php"
+      }
+    },
+    {
+      "id": "eaqecc-q2-n31-k18-c1-d5",
+      "kind": "linear-code",
+      "family": "small-c-eaqecc-qubit-qutrit",
+      "release": "coding-theory-records",
+      "subdir": "releases/262-record-qubit-qutrit-small-c-eaqecc-codes",
+      "commit": "13f6a26de9cdc05dcfcd8f9ec31c763bfad6277e",
+      "target": "[[31, 18; c = 1]]_2 entanglement-assisted qubit code",
+      "ours": "[[31, 18, 5; 1]]_2",
+      "points": [
+        "[[31, 18, 5; 1]]_2 · pure · H is 7 × 31 over GF(4), rank(H·H^†) = 1, Hermitian hull dimension 6",
+        "Non-isotropic 1-column extension of 2-block co-index-15 HSO quasi-cyclic code over GF(4) · file releases/262-record-qubit-qutrit-small-c-eaqecc-codes/codes/eaqecc_q2_n31_k18_d5_c1.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, eaqecc.codetables.de: [[31, 18]]_2 has d = 4 from c = 0 and d = 5 only from c = 3 (last change 2025-07-10)",
+          "source": "https://eaqecc.codetables.de/qubit.php",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Y. Li, M. F. Ezerman, S. Li, S. Ling and Z. Sun, arXiv:2607.02170 (Jul 2026), qubit tables: the only codes with c ≤ 3 are [[9, 2, 5; 3]], [[11, 5, 4; 2]], [[15, 12, 3; 3]], [[17, 12, 3; 1]] and [[17, 14, 3; 3]]; none gives [[31, 18, 5; 1]]_2",
+          "source": "https://arxiv.org/abs/2607.02170",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "P. Gimenez, D. Ruano and R. San-José, arXiv:2304.08121 (2023): no listed code gives [[31, 18, 5; 1]]_2",
+          "source": "https://arxiv.org/abs/2304.08121",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the table's lower bound 4 at c = 1; the table needs c ≥ 3 for d = 5. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "release read at coding-theory-records commit 13f6a26 (= tag v1.21.0): README.md, PRIOR_ART_PROOF.json and codes/index.json; all files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition, sharing no code with the release) run on the 10 matrices one at a time; for this code: rank(H) = 7, rank(H·H^†) = 1, k = n − 2r + c = 18, no 4 or fewer columns of H linearly dependent (exhaustive, by comparing sums of at most 2 columns with each other), and the release's weight-5 word lies in the Hermitian dual and outside the row space of H, so d = 5 and the code is pure. Bundled verify_eaqecc_codes.py: ALL CHECKS PASSED (10/10 codes). Prior art checked on 2026-12-15: the live qubit table at eaqecc.codetables.de (last change 2025-07-10); codetables.de stabilizer codes (last change 10.06.2024) that would give this code by length reduction, all with lower bound below 5; the LaTeX sources of arXiv:2607.02170 (all its code tables) and arXiv:2304.08121, whose codes together with the live table do not give this code under the propagation rules of arXiv:2207.05647; arXiv:2211.11147, arXiv:2512.17128 and arXiv:2611.35348 searched for explicit parameters, with no match. PRIOR_ART_PROOF.json also lists an entanglement-assisted quasi-cyclic QLDPC paper (Quantum, 2026), which we did not re-read. The DOI printed in the release README, 10.5281/zenodo.25213147, did not resolve on 2026-12-15, so no DOI is listed"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, eaqecc.codetables.de",
+        "note": "at c = 1; table reaches d = 5 from c = 3",
+        "src": "https://eaqecc.codetables.de/qubit.php"
+      }
+    },
+    {
+      "id": "eaqecc-q2-n36-k23-c3-d5",
+      "kind": "linear-code",
+      "family": "small-c-eaqecc-qubit-qutrit",
+      "release": "coding-theory-records",
+      "subdir": "releases/262-record-qubit-qutrit-small-c-eaqecc-codes",
+      "commit": "13f6a26de9cdc05dcfcd8f9ec31c763bfad6277e",
+      "target": "[[36, 23; c = 3]]_2 entanglement-assisted qubit code",
+      "ours": "[[36, 23, 5; 3]]_2",
+      "points": [
+        "[[36, 23, 5; 3]]_2 · pure · H is 8 × 36 over GF(4), rank(H·H^†) = 3, Hermitian hull dimension 5",
+        "4-block co-index-9 Hermitian rank-3 quasi-cyclic code over GF(4) · file releases/262-record-qubit-qutrit-small-c-eaqecc-codes/codes/eaqecc_q2_n36_k23_d5_c3.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, eaqecc.codetables.de: [[36, 23]]_2 has d = 4 from c = 0 and d = 5 only from c = 4 (last change 2025-07-10)",
+          "source": "https://eaqecc.codetables.de/qubit.php",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Y. Li, M. F. Ezerman, S. Li, S. Ling and Z. Sun, arXiv:2607.02170 (Jul 2026), qubit tables: the only codes with c ≤ 3 are [[9, 2, 5; 3]], [[11, 5, 4; 2]], [[15, 12, 3; 3]], [[17, 12, 3; 1]] and [[17, 14, 3; 3]]; none gives [[36, 23, 5; 3]]_2",
+          "source": "https://arxiv.org/abs/2607.02170",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "P. Gimenez, D. Ruano and R. San-José, arXiv:2304.08121 (2023): no listed code gives [[36, 23, 5; 3]]_2",
+          "source": "https://arxiv.org/abs/2304.08121",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the table's lower bound 4 at c = 3; the table needs c ≥ 4 for d = 5. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "release read at coding-theory-records commit 13f6a26 (= tag v1.21.0): README.md, PRIOR_ART_PROOF.json and codes/index.json; all files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition, sharing no code with the release) run on the 10 matrices one at a time; for this code: rank(H) = 8, rank(H·H^†) = 3, k = n − 2r + c = 23, no 4 or fewer columns of H linearly dependent (exhaustive, by comparing sums of at most 2 columns with each other), and the release's weight-5 word lies in the Hermitian dual and outside the row space of H, so d = 5 and the code is pure. Bundled verify_eaqecc_codes.py: ALL CHECKS PASSED (10/10 codes). Prior art checked on 2026-12-15: the live qubit table at eaqecc.codetables.de (last change 2025-07-10); codetables.de stabilizer codes (last change 10.06.2024) that would give this code by length reduction, all with lower bound below 5; the LaTeX sources of arXiv:2607.02170 (all its code tables) and arXiv:2304.08121, whose codes together with the live table do not give this code under the propagation rules of arXiv:2207.05647; arXiv:2211.11147, arXiv:2512.17128 and arXiv:2611.35348 searched for explicit parameters, with no match. PRIOR_ART_PROOF.json also lists an entanglement-assisted quasi-cyclic QLDPC paper (Quantum, 2026), which we did not re-read. The DOI printed in the release README, 10.5281/zenodo.25213147, did not resolve on 2026-12-15, so no DOI is listed"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, eaqecc.codetables.de",
+        "note": "at c = 3; table reaches d = 5 from c = 4",
+        "src": "https://eaqecc.codetables.de/qubit.php"
+      }
+    },
+    {
+      "id": "eaqecc-q2-n16-k4-c2-d6",
+      "kind": "linear-code",
+      "family": "small-c-eaqecc-qubit-qutrit",
+      "release": "coding-theory-records",
+      "subdir": "releases/262-record-qubit-qutrit-small-c-eaqecc-codes",
+      "commit": "13f6a26de9cdc05dcfcd8f9ec31c763bfad6277e",
+      "target": "[[16, 4; c = 2]]_2 entanglement-assisted qubit code",
+      "ours": "[[16, 4, 6; 2]]_2",
+      "points": [
+        "[[16, 4, 6; 2]]_2 · pure · H is 7 × 16 over GF(4), rank(H·H^†) = 2, Hermitian hull dimension 5",
+        "Bordered 2-block co-index-7 quasi-twisted code over GF(4) · file releases/262-record-qubit-qutrit-small-c-eaqecc-codes/codes/eaqecc_q2_n16_k4_d6_c2.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, eaqecc.codetables.de: [[16, 4]]_2 has d = 5 from c = 0 and d = 6 only from c = 4 (last change 2025-07-10)",
+          "source": "https://eaqecc.codetables.de/qubit.php",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Y. Li, M. F. Ezerman, S. Li, S. Ling and Z. Sun, arXiv:2607.02170 (Jul 2026), qubit tables: the only codes with c ≤ 3 are [[9, 2, 5; 3]], [[11, 5, 4; 2]], [[15, 12, 3; 3]], [[17, 12, 3; 1]] and [[17, 14, 3; 3]]; none gives [[16, 4, 6; 2]]_2",
+          "source": "https://arxiv.org/abs/2607.02170",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "P. Gimenez, D. Ruano and R. San-José, arXiv:2304.08121 (2023): no listed code gives [[16, 4, 6; 2]]_2",
+          "source": "https://arxiv.org/abs/2304.08121",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the table's lower bound 5 at c = 2; the table needs c ≥ 4 for d = 6. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "release read at coding-theory-records commit 13f6a26 (= tag v1.21.0): README.md, PRIOR_ART_PROOF.json and codes/index.json; all files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition, sharing no code with the release) run on the 10 matrices one at a time; for this code: rank(H) = 7, rank(H·H^†) = 2, k = n − 2r + c = 4, no 5 or fewer columns of H linearly dependent (exhaustive, by comparing sums of at most 2 columns with each other and with all sums of 3 columns), and the release's weight-6 word lies in the Hermitian dual and outside the row space of H, so d = 6 and the code is pure. Bundled verify_eaqecc_codes.py: ALL CHECKS PASSED (10/10 codes). Prior art checked on 2026-12-15: the live qubit table at eaqecc.codetables.de (last change 2025-07-10); codetables.de stabilizer codes (last change 10.06.2024) that would give this code by length reduction, all with lower bound below 6; the LaTeX sources of arXiv:2607.02170 (all its code tables) and arXiv:2304.08121, whose codes together with the live table do not give this code under the propagation rules of arXiv:2207.05647; arXiv:2211.11147, arXiv:2512.17128 and arXiv:2611.35348 searched for explicit parameters, with no match. PRIOR_ART_PROOF.json also lists an entanglement-assisted quasi-cyclic QLDPC paper (Quantum, 2026), which we did not re-read. The DOI printed in the release README, 10.5281/zenodo.25213147, did not resolve on 2026-12-15, so no DOI is listed"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, eaqecc.codetables.de",
+        "note": "at c = 2; table reaches d = 6 from c = 4",
+        "src": "https://eaqecc.codetables.de/qubit.php"
+      }
+    },
+    {
+      "id": "eaqecc-q2-n24-k10-c2-d6",
+      "kind": "linear-code",
+      "family": "small-c-eaqecc-qubit-qutrit",
+      "release": "coding-theory-records",
+      "subdir": "releases/262-record-qubit-qutrit-small-c-eaqecc-codes",
+      "commit": "13f6a26de9cdc05dcfcd8f9ec31c763bfad6277e",
+      "target": "[[24, 10; c = 2]]_2 entanglement-assisted qubit code",
+      "ours": "[[24, 10, 6; 2]]_2",
+      "points": [
+        "[[24, 10, 6; 2]]_2 · pure · H is 8 × 24 over GF(4), rank(H·H^†) = 2, Hermitian hull dimension 6",
+        "3-block co-index-8 quasi-cyclic code over GF(4) · file releases/262-record-qubit-qutrit-small-c-eaqecc-codes/codes/eaqecc_q2_n24_k10_d6_c2.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, eaqecc.codetables.de: [[24, 10]]_2 has d = 5 from c = 0 and d = 6 only from c = 4 (last change 2025-07-10)",
+          "source": "https://eaqecc.codetables.de/qubit.php",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Y. Li, M. F. Ezerman, S. Li, S. Ling and Z. Sun, arXiv:2607.02170 (Jul 2026), qubit tables: the only codes with c ≤ 3 are [[9, 2, 5; 3]], [[11, 5, 4; 2]], [[15, 12, 3; 3]], [[17, 12, 3; 1]] and [[17, 14, 3; 3]]; none gives [[24, 10, 6; 2]]_2",
+          "source": "https://arxiv.org/abs/2607.02170",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "P. Gimenez, D. Ruano and R. San-José, arXiv:2304.08121 (2023): no listed code gives [[24, 10, 6; 2]]_2",
+          "source": "https://arxiv.org/abs/2304.08121",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 6 is one above the table's lower bound 5 at c = 2; the table needs c ≥ 4 for d = 6. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "release read at coding-theory-records commit 13f6a26 (= tag v1.21.0): README.md, PRIOR_ART_PROOF.json and codes/index.json; all files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition, sharing no code with the release) run on the 10 matrices one at a time; for this code: rank(H) = 8, rank(H·H^†) = 2, k = n − 2r + c = 10, no 5 or fewer columns of H linearly dependent (exhaustive, by comparing sums of at most 2 columns with each other and with all sums of 3 columns), and the release's weight-6 word lies in the Hermitian dual and outside the row space of H, so d = 6 and the code is pure. Bundled verify_eaqecc_codes.py: ALL CHECKS PASSED (10/10 codes). Prior art checked on 2026-12-15: the live qubit table at eaqecc.codetables.de (last change 2025-07-10); codetables.de stabilizer codes (last change 10.06.2024) that would give this code by length reduction, all with lower bound below 6; the LaTeX sources of arXiv:2607.02170 (all its code tables) and arXiv:2304.08121, whose codes together with the live table do not give this code under the propagation rules of arXiv:2207.05647; arXiv:2211.11147, arXiv:2512.17128 and arXiv:2611.35348 searched for explicit parameters, with no match. PRIOR_ART_PROOF.json also lists an entanglement-assisted quasi-cyclic QLDPC paper (Quantum, 2026), which we did not re-read. The DOI printed in the release README, 10.5281/zenodo.25213147, did not resolve on 2026-12-15, so no DOI is listed"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 5,
+        "after": 6,
+        "by": "Grassl, eaqecc.codetables.de",
+        "note": "at c = 2; table reaches d = 6 from c = 4",
+        "src": "https://eaqecc.codetables.de/qubit.php"
+      }
+    },
+    {
+      "id": "eaqecc-q3-n19-k10-c1-d5",
+      "kind": "linear-code",
+      "family": "small-c-eaqecc-qubit-qutrit",
+      "release": "coding-theory-records",
+      "subdir": "releases/262-record-qubit-qutrit-small-c-eaqecc-codes",
+      "commit": "13f6a26de9cdc05dcfcd8f9ec31c763bfad6277e",
+      "target": "[[19, 10; c = 1]]_3 entanglement-assisted qutrit code",
+      "ours": "[[19, 10, 5; 1]]_3",
+      "points": [
+        "[[19, 10, 5; 1]]_3 · pure · H is 5 × 19 over GF(9), rank(H·H^†) = 1, Hermitian hull dimension 4",
+        "Hermitian rank-1 4-independent 19-point configuration in PG(4,9) · file releases/262-record-qubit-qutrit-small-c-eaqecc-codes/codes/eaqecc_q3_n19_k10_d5_c1.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, eaqecc.codetables.de: [[19, 10]]_3 has d = 4 from c = 0 and d = 5 only from c = 2 (last change 2025-07-10)",
+          "source": "https://eaqecc.codetables.de/qutrit.php",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Y. Li, M. F. Ezerman, S. Li, S. Ling and Z. Sun, arXiv:2607.02170 (Jul 2026), qutrit tables: all codes have k ≤ 3; none gives [[19, 10, 5; 1]]_3",
+          "source": "https://arxiv.org/abs/2607.02170",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "P. Gimenez, D. Ruano and R. San-José, arXiv:2304.08121 (2023): no listed code gives [[19, 10, 5; 1]]_3",
+          "source": "https://arxiv.org/abs/2304.08121",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the table's lower bound 4 at c = 1; the table needs c ≥ 2 for d = 5. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "release read at coding-theory-records commit 13f6a26 (= tag v1.21.0): README.md, PRIOR_ART_PROOF.json and codes/index.json; all files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition, sharing no code with the release) run on the 10 matrices one at a time; for this code: rank(H) = 5, rank(H·H^†) = 1, k = n − 2r + c = 10, no 4 or fewer columns of H linearly dependent (exhaustive, by comparing sums of at most 2 columns with each other), and the release's weight-5 word lies in the Hermitian dual and outside the row space of H, so d = 5 and the code is pure. Bundled verify_eaqecc_codes.py: ALL CHECKS PASSED (10/10 codes). Prior art checked on 2026-12-15: the live qutrit table at eaqecc.codetables.de (last change 2025-07-10); codetables.de stabilizer codes (last change 10.06.2024) that would give this code by length reduction or by increasing the dimension, all with lower bound below 5; the LaTeX sources of arXiv:2607.02170 (all its code tables) and arXiv:2304.08121, whose codes together with the live table do not give this code under the propagation rules of arXiv:2207.05647; arXiv:2211.11147, arXiv:2512.17128 and arXiv:2611.35348 searched for explicit parameters, with no match. PRIOR_ART_PROOF.json also lists an entanglement-assisted quasi-cyclic QLDPC paper (Quantum, 2026), which we did not re-read. The DOI printed in the release README, 10.5281/zenodo.25213147, did not resolve on 2026-12-15, so no DOI is listed"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, eaqecc.codetables.de",
+        "note": "at c = 1; table reaches d = 5 from c = 2",
+        "src": "https://eaqecc.codetables.de/qutrit.php"
+      }
+    },
+    {
+      "id": "eaqecc-q3-n20-k11-c1-d5",
+      "kind": "linear-code",
+      "family": "small-c-eaqecc-qubit-qutrit",
+      "release": "coding-theory-records",
+      "subdir": "releases/262-record-qubit-qutrit-small-c-eaqecc-codes",
+      "commit": "13f6a26de9cdc05dcfcd8f9ec31c763bfad6277e",
+      "target": "[[20, 11; c = 1]]_3 entanglement-assisted qutrit code",
+      "ours": "[[20, 11, 5; 1]]_3",
+      "points": [
+        "[[20, 11, 5; 1]]_3 · pure · H is 5 × 20 over GF(9), rank(H·H^†) = 1, Hermitian hull dimension 4",
+        "Hermitian rank-1 4-independent 20-point configuration in PG(4,9) · file releases/262-record-qubit-qutrit-small-c-eaqecc-codes/codes/eaqecc_q3_n20_k11_d5_c1.txt"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, eaqecc.codetables.de: [[20, 11]]_3 has d = 4 from c = 0 and d = 5 only from c = 2 (last change 2025-07-10)",
+          "source": "https://eaqecc.codetables.de/qutrit.php",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "Y. Li, M. F. Ezerman, S. Li, S. Ling and Z. Sun, arXiv:2607.02170 (Jul 2026), qutrit tables: all codes have k ≤ 3; none gives [[20, 11, 5; 1]]_3",
+          "source": "https://arxiv.org/abs/2607.02170",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "P. Gimenez, D. Ruano and R. San-José, arXiv:2304.08121 (2023): no listed code gives [[20, 11, 5; 1]]_3",
+          "source": "https://arxiv.org/abs/2304.08121",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 5 is one above the table's lower bound 4 at c = 1; the table needs c ≥ 2 for d = 5. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "release read at coding-theory-records commit 13f6a26 (= tag v1.21.0): README.md, PRIOR_ART_PROOF.json and codes/index.json; all files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent checker (written from the definition, sharing no code with the release) run on the 10 matrices one at a time; for this code: rank(H) = 5, rank(H·H^†) = 1, k = n − 2r + c = 11, no 4 or fewer columns of H linearly dependent (exhaustive, by comparing sums of at most 2 columns with each other), and the release's weight-5 word lies in the Hermitian dual and outside the row space of H, so d = 5 and the code is pure. Bundled verify_eaqecc_codes.py: ALL CHECKS PASSED (10/10 codes). Prior art checked on 2026-12-15: the live qutrit table at eaqecc.codetables.de (last change 2025-07-10); codetables.de stabilizer codes (last change 10.06.2024) that would give this code by length reduction or by increasing the dimension, all with lower bound below 5; the LaTeX sources of arXiv:2607.02170 (all its code tables) and arXiv:2304.08121, whose codes together with the live table do not give this code under the propagation rules of arXiv:2207.05647; arXiv:2211.11147, arXiv:2512.17128 and arXiv:2611.35348 searched for explicit parameters, with no match. PRIOR_ART_PROOF.json also lists an entanglement-assisted quasi-cyclic QLDPC paper (Quantum, 2026), which we did not re-read. The DOI printed in the release README, 10.5281/zenodo.25213147, did not resolve on 2026-12-15, so no DOI is listed"
+      },
+      "doi": null,
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 4,
+        "after": 5,
+        "by": "Grassl, eaqecc.codetables.de",
+        "note": "at c = 1; table reaches d = 5 from c = 2",
+        "src": "https://eaqecc.codetables.de/qutrit.php"
       }
     }
   ],
