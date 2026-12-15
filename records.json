@@ -1787,6 +1787,15 @@
       "release": "finite-geometry-records",
       "doi": "10.5281/zenodo.25221967",
       "page": null
+    },
+    {
+      "id": "kings-half-dependence-a103139-n14",
+      "title": "Maximum half-dependent sets of kings on the 14 × 14 board: a(14) = 117 (OEIS A103139)",
+      "kind": "geometry",
+      "intro": "OEIS A103139 (Woolbright sequence): a(n) is the maximum number of kings on an n × n chessboard such that every king attacks at most as many kings as empty squares (equivalently, at most 1, 2 or 4 occupied neighbours for a corner, edge or interior king). An explicit 117-king board attains a(14) ≥ 117 (a lower bound already listed in a comment on OEIS A103139), and an exhaustive frontier dynamic-programming proof over all placements (using 2^30 frontier states) establishes the matching upper bound a(14) ≤ 117, proving the exact value a(14) = 117. Published exact values in OEIS A103139 and Ionascu, Pritikin & Wright (arXiv:math/0608140, Table 1) end at a(11) = 73, and the best published finite-board upper bound found is ⌊(7n² + 4n)/11⌋ = 129 (Howard, Ionascu & Woolbright, J. Integer Sequences 12 (2009) 09.1.3, arXiv:0801.0833). The release is in releases/297-kings-half-dependence-a103139-n14 of the combinatorial-designs repository. Upper bound = maximum possible number of kings on the 14 × 14 board (lower is tighter).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25223235",
+      "page": null
     }
   ],
   "records": [
@@ -67271,6 +67280,52 @@
         "by": "OEIS A234349",
         "note": "28 is the bound implied by the listed a(21) = 28; a(24) is not listed, proved exact",
         "src": "https://oeis.org/A234349"
+      }
+    },
+    {
+      "id": "kings-half-dependence-a103139-n14-117",
+      "kind": "geometry",
+      "family": "kings-half-dependence-a103139-n14",
+      "release": "combinatorial-designs",
+      "subdir": "releases/297-kings-half-dependence-a103139-n14",
+      "commit": "4ee20c02cffdf4bf78874aa0b57470281153c516",
+      "target": "Maximum number of half-dependent kings a(14) on the 14 × 14 board (exact)",
+      "ours": "a(14) = 117 (exact): explicit 117-king half-dependent board and exhaustive frontier-DP proof that a(14) ≤ 117",
+      "points": [
+        "a(14) ≥ 117: explicit 14 × 14 board with 117 kings, every king attacking at most as many kings as empty squares (matches the existing OEIS A103139 comment lower bound) · file releases/297-kings-half-dependence-a103139-n14/sets/n14_k117.txt",
+        "a(14) ≤ 117 (exact): exhaustive cell-by-cell frontier dynamic programming over 2^30 states (last 2n + 2 = 30 cells, calibrated on a(1) to a(11) = 1, 2, 6, 9, 15, 22, 28, 39, 49, 59, 73) proves no placement of 118 kings exists",
+        "verifier releases/297-kings-half-dependence-a103139-n14/verify_kings_half_dependence.py · prior-art record releases/297-kings-half-dependence-a103139-n14/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Howard, Ionascu & Woolbright, 'Introduction to the Prisoners and Guards Game', J. Integer Sequences 12 (2009) 09.1.3 (arXiv:0801.0833): finite-board upper bound a(n) ≤ ⌊(7n² + 4n)/11⌋, giving a(14) ≤ 129",
+          "source": "https://arxiv.org/abs/0801.0833",
+          "recounted": false,
+          "checked": "2026-12-15"
+        },
+        {
+          "text": "OEIS A103139 (Woolbright sequence) and Ionascu, Pritikin & Wright (arXiv:math/0608140, Table 1): published exact values end at a(11) = 73; OEIS comment lists lower bound a(14) ≥ 117 with no optimality proof",
+          "source": "https://oeis.org/A103139",
+          "recounted": false,
+          "checked": "2026-12-15"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Exact value a(14) = 117: lowers the published finite-board upper bound from ⌊(7·14² + 4·14)/11⌋ = 129 to 117, matching the OEIS A103139 comment lower bound 117 and establishing optimality; published exact values end at a(11) = 73",
+      "verified": {
+        "date": "2026-12-15",
+        "how": "releases/297-kings-half-dependence-a103139-n14 at commit 4ee20c0 (= tag v1.31.0): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release's bundled verifier passed. Independent check (written from the definition, sharing no code with the release): sets/n14_k117.txt is a 14 × 14 grid with 117 kings, every king has at most as many occupied Moore neighbours as empty neighbours, no single empty square can be added without violating half-dependence, the Howard–Ionascu–Woolbright formula gives ⌊(7·14² + 4·14)/11⌋ = 129, a separate dict-based frontier DP independently reproduced a(1..6) = [1, 2, 6, 9, 15, 22], and the monotonicity pruning rule (removing kings preserves half-dependence, bounding relative counts within 2n + 2) and circular-buffer window of size 2n + 2 = 30 in the verifier were audited for soundness. Bundled verify_kings_half_dependence.py: passed in full (calibrated on a(1..11) = [1, 2, 6, 9, 15, 22, 28, 39, 49, 59, 73], verified the 117-king board and rejected all damaged copies, computed exact maximum over all placements = 117 in 165s, printing [VERIFY PASS]). Zenodo DOI 10.5281/zenodo.25223235 checked through the Zenodo API (same title, published 2026-12-15). Prior art checked on 2026-12-15: live OEIS A103139 JSON entry (11 exact terms ending at a(11) = 73; comment lists lower bounds 73, 86, 102, 117, ...), live arXiv API abstracts for 0801.0833 (Howard, Ionascu & Woolbright upper bound (7n² + 4n)/11) and math/0608140 (Ionascu, Pritikin & Wright), web searches for A103139 / Woolbright sequence / Prisoners and Guards n = 14 (no published exact value or tighter upper bound found), and PRIOR_ART_PROOF.json sources (OEIS A103139, arXiv:math/0608140, arXiv:0801.0833, JIS Vol. 12 and Vol. 17, OEIS A260090, ePrint/GitHub/Zenodo searches)."
+      },
+      "doi": "10.5281/zenodo.25223235",
+      "headline": {
+        "metric": "kings (upper bound)",
+        "higher": false,
+        "before": 129,
+        "after": 117,
+        "by": "Howard, Ionascu & Woolbright, JIS 2009",
+        "note": "⌊(7n² + 4n)/11⌋ = 129; matches OEIS A103139 lower bound 117, proved exact",
+        "src": "https://arxiv.org/abs/0801.0833"
       }
     }
   ],
