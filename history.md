@@ -4,8 +4,11 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-15
 
-**2 verified release(s) published.**
+**3 verified release(s) published.**
 
+- **[`283` — Record High-Distance Small-c Qubit (q=2, up to d=8) and Qutrit (q=3, d=7) Entanglement-Assisted Quantum Error-Correcting Codes ([[n, k, d; c]]_q)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.23.0)** · `2026-12-15T02:08:30Z` — DOI [`10.5281/zenodo.25218897`](https://doi.org/10.5281/zenodo.25218897) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/283-record-high-distance-qubit-qutrit-eaqecc-codes/SHA256SUMS.ots)
+  - 8 Pareto-independent small-c EAQECC records: q=3 d=7 ([[21,6,7;1]]_3, [[22,9,7;3]]_3) & q=2 up to d=8 ([[33,10,8;1]]_2, [[49,30,6;1]]_2 [-4 ebits], [[50,32,6;2]]_2, [[23,8,6;1]]_2, [[36,27,4;1]]_2, [[37,29,4;2]]_2); +998 vs live eaqecc.codetables.de / +56 vs combined 5-source 2026 closure
+  - Prior best beaten: Closest comparable prior work: Grassl's EAQECC tables (https://eaqecc.codetables.de/) and Li–Ezerman–Li–Ling–Sun, arXiv:2607.02170 (2026), which give small-c EA qubit codes for n<=40 and EA qutrit cod… ([arXiv:2607.02170](https://arxiv.org/abs/2607.02170), [arXiv:2610.41183](https://arxiv.org/abs/2610.41183), [arXiv:2606.02137](https://arxiv.org/abs/2606.02137))
 - **[`276` — Zero-NOT Boolean Circuits for FIPS 180-4 (SHA-256/512), 5G/6G Telecom (SNOW-V, Rocca-S), IETF CFRG (AEGIS-128L/256), eSTREAM (MICKEY 2.0, HC-128), ISO/IEC 29192-5 (Lesamnta-LW) & Quark](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.39.0)** · `2026-12-15T01:49:44Z` — DOI [`10.5281/zenodo.25218605`](https://doi.org/10.5281/zenodo.25218605) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/276-telecom-6g-snowv-aegis-rocca-estream-mickey-hc128-sha256-circuits/SHA256SUMS.ots)
   - 35 zero-NOT .slp circuits: SHA-256 22,266A / AD=507; Fixed-IV SHA-256 21,884A; SHA-512 57,566A / AD=720; MICKEY 2.0 199A/AD=1; Quark f/g 16A/AD=3 & h 6A/AD=2; 11 official KATs verified
   - Prior best beaten: SHA-256 (768->256): Bristol Fashion MPC-Circuits sha256.txt, 22,573 AND / AD 1,607, with 1,856 NOT (Goldfeder adders, Campanelli et al. CCS 2017). NIST usnistgov/Circuits sha256-iv256+input512.slp has… ([GitHub Circuits](https://github.com/usnistgov/Circuits), [nigelsmart.github.io](https://nigelsmart.github.io/MPC-Circuits/), [GitHub sha256-circuit](https://www.github.com/matteocam/sha256-circuit))
