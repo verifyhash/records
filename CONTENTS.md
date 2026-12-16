@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**306 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-16 16:19 UTC`).
+**307 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-16 16:22 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -132,6 +132,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `377` | `2026-12-16 16:20:58 UTC` | [**`small-1-2-saturating-sets-pg2q-q19-49`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.20.0) | [`10.5281/zenodo.25299369`](https://doi.org/10.5281/zenodo.25299369) | [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/377-small-1-2-saturating-sets-pg2q-q19-49/SHA256SUMS.ots) | Small (1,2)-saturating sets in PG(2,q) for q = 19, 25, 27, 29, 32, 37, 41, 43, 47, 49 |
 | `376` | `2026-12-16 15:48:12 UTC` | [**`mu-saturating-sets-pg2q-mu2`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.19.0) | [`10.5281/zenodo.25298374`](https://doi.org/10.5281/zenodo.25298374) | [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/376-mu-saturating-sets-pg2q-mu2/SHA256SUMS.ots) | Small minimal (1,2)-saturating sets in PG(2,q) for q = 31, 53, 59, 61, 67, 71, 73 |
 | `375` | `2026-12-16 15:28:16 UTC` | [**`quaternary-conference-matrix-order-58`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.98.0) | [`10.5281/zenodo.25297699`](https://doi.org/10.5281/zenodo.25297699) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/375-quaternary-conference-matrix-order-58/SHA256SUMS.ots) | Quaternary conference matrix of order 58 |
 | `374` | `2026-12-16 14:42:17 UTC` | [**`complete-arc-pg2-307-size-58`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.18.0) | [`10.5281/zenodo.25296037`](https://doi.org/10.5281/zenodo.25296037) | [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/374-complete-arc-pg2-307-size-58/SHA256SUMS.ots) | A complete arc of size 58 in PG(2,307) |
