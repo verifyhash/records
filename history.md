@@ -2,6 +2,13 @@
 
 Chronological log of all publicly verified VerifyHash constructive mathematical and cryptographic releases. Each release is independently audited before publication and permanently archived via GitHub immutable tags, CERN Zenodo DOIs, Software Heritage, and Bitcoin mainnet OpenTimestamps (`.ots`).
 
+## 2026-12-16
+
+**1 verified release(s) published.**
+
+- **[`357` — Uniformly resolvable (K2, K1,5)-URD(96; 5, 54)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.86.0)** · `2026-12-16T00:20:16Z` — DOI [`10.5281/zenodo.25261371`](https://doi.org/10.5281/zenodo.25261371) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/357-uniformly-resolvable-k2-k15-urd-96-5-54/SHA256SUMS.ots)
+  - Prior best beaten: Jehyun Lee and Melissa Keranen, 'Uniformly resolvable decompositions of K_v into 1-factors and odd n-star factors' (arXiv:2504.15148v1, 21 Apr 2025, https://arxiv.org/abs/2504.15148), Theorem 5.2: for… ([arXiv:2504.15148](https://arxiv.org/abs/2504.15148), [arXiv:2504.15148v1](https://arxiv.org/html/2504.15148v1), [arXiv:2504.15142](https://arxiv.org/abs/2504.15142))
+
 ## 2026-12-15
 
 **77 verified release(s) published.**
