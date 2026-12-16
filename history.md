@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-16
 
-**2 verified release(s) published.**
+**3 verified release(s) published.**
 
+- **[`359` — A (K2, K1,5)-uniformly resolvable decomposition URD(24; 3, 12)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.88.0)** · `2026-12-16T01:32:16Z` — DOI [`10.5281/zenodo.25263607`](https://doi.org/10.5281/zenodo.25263607) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/359-urd-k2-5star-24-3-12/SHA256SUMS.ots)
+  - Prior best beaten: Lee & Keranen (Apr 2025), 'Uniformly resolvable decompositions of K_v into 1-factors and odd n-star factors', arXiv:2504.15148 (https://arxiv.org/abs/2504.15148), Theorem 5.2 solves (K_2, K_{1,n})-URD… ([arXiv:2504.15148](https://arxiv.org/abs/2504.15148), [arXiv:2504.15148v1](https://arxiv.org/html/2504.15148v1), [arXiv:2504.15142](https://arxiv.org/abs/2504.15142))
 - **[`358` — Uniformly resolvable (K2,K1,n)-URD(v;r,s) designs with small r for n = 5, 7, 9, 11](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.87.0)** · `2026-12-16T00:38:16Z` — DOI [`10.5281/zenodo.25262045`](https://doi.org/10.5281/zenodo.25262045) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/358-uniformly-resolvable-k2-k1n-urd-small-r-cells/SHA256SUMS.ots)
   - Prior best beaten: Jehyun Lee and Melissa Keranen, 'Uniformly resolvable decompositions of K_v into 1-factors and odd n-star factors' (arXiv:2504.15148, https://arxiv.org/abs/2504.15148, Apr 2025) establishes (K2,K1,n)-… ([arXiv:2504.15148](https://arxiv.org/abs/2504.15148), [arxiv.org](https://arxiv.org/src/2504.15148), [arXiv:2504.15142](https://arxiv.org/abs/2504.15142))
 - **[`357` — Uniformly resolvable (K2, K1,5)-URD(96; 5, 54)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.86.0)** · `2026-12-16T00:20:16Z` — DOI [`10.5281/zenodo.25261371`](https://doi.org/10.5281/zenodo.25261371) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/357-uniformly-resolvable-k2-k15-urd-96-5-54/SHA256SUMS.ots)
