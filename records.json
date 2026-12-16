@@ -1016,7 +1016,7 @@
       "id": "large-caps-pg5-q9",
       "title": "Large cap in PG(5, 9) (lower bound on m_2(5, 9))",
       "kind": "geometry",
-      "intro": "An explicit complete 856-cap in the projective space PG(5, 9) over GF(9) = GF(3)[X]/(X^2 + X + 2): 856 points, no three collinear, every other point of the space on a secant line. Its size is a lower bound on m_2(5, 9), the largest size of a cap; the best listed in Yves Edel's cap table (last changed Nov. 26, 2026) is 840, the (q + 1)(q^2 + 3)-cap of Edel and Bierbrauer (Recursive constructions for large caps, 1999, Theorem 14). The hyperplane x_5 = 0 meets the cap in 12 points, so the other 844 form a cap in AG(5, 9), and Theorem 8 of the same paper (with an 82-point ovoid in PG(3, 9) and the 6,723-cap in PG(6, 9)) gives caps of 69,220 points in PG(8, 9) and 5,674,224 points in PG(11, 9), above the table entries 68,070 and 5,580,100. The cap is also the parity-check matrix of a [856, 850, 4]_9 code. Not claimed optimal. Size = number of points (higher is better).",
+      "intro": "Correction, 16 December 2026: The bounds in this release are not new records. Six days earlier, XunDi Bai published a 920-cap in PG(5,9), larger than our 856. Its 910-point affine part is larger than our 844, and the same product construction then gives 74,630 in PG(8,9) and 6,117,940 in PG(11,9), larger than our 69,220 and 5,674,224. We missed this work when we checked for earlier results. Credit for these bounds belongs to Bai. We thank Yves Edel for pointing it out. The original text follows. An explicit complete 856-cap in the projective space PG(5, 9) over GF(9) = GF(3)[X]/(X^2 + X + 2): 856 points, no three collinear, every other point of the space on a secant line. Its size is a lower bound on m_2(5, 9), the largest size of a cap; the best listed in Yves Edel's cap table (last changed Nov. 26, 2026) is 840, the (q + 1)(q^2 + 3)-cap of Edel and Bierbrauer (Recursive constructions for large caps, 1999, Theorem 14). The hyperplane x_5 = 0 meets the cap in 12 points, so the other 844 form a cap in AG(5, 9), and Theorem 8 of the same paper (with an 82-point ovoid in PG(3, 9) and the 6,723-cap in PG(6, 9)) gives caps of 69,220 points in PG(8, 9) and 5,674,224 points in PG(11, 9), above the table entries 68,070 and 5,580,100. The cap is also the parity-check matrix of a [856, 850, 4]_9 code. Not claimed optimal. Size = number of points (higher is better).",
       "release": "record-m2-5-9-cap-856",
       "doi": "10.5281/zenodo.25147405",
       "page": null
@@ -1025,7 +1025,7 @@
       "id": "large-caps-m2-wave2",
       "title": "Large caps in PG(10, 3) and PG(4, 13) (lower bounds on m_2(10, 3) and m_2(4, 13))",
       "kind": "geometry",
-      "intro": "Two explicit complete caps: a 2,791-cap in PG(10, 3) and a 390-cap in PG(4, 13) (sets of points, no three collinear, every other point of the space on a secant line). Their sizes are lower bounds on m_2(10, 3) and m_2(4, 13), the largest size of a cap; the best listed in Yves Edel's cap table (last changed Nov. 26, 2026) are 2,759, the cap of A. Canli (Quantavane, 2026; before it the 2,744-cap of Edel and Bierbrauer), and 388, the cap of Edel and Bierbrauer (Large caps in small spaces, Des. Codes Cryptogr. 23, 2001). The hyperplane x_10 = 0 meets the 2,791-cap in 534 points, leaving a 2,257-cap in AG(10, 3); the hyperplane x_4 = 0 meets the 390-cap in 2 points, leaving a 388-cap in AG(4, 13), one more than the largest affine part (387) of the 388-cap. The caps are also the parity-check matrices of [2791, 2780, 4]_3 and [390, 385, 4]_13 codes. Bounds in larger spaces from the recursive construction of Edel and Bierbrauer (Theorem 8) are listed with the caps, not counted separately. Not claimed optimal. Size = number of points (higher is better).",
+      "intro": "Correction, 16 December 2026: The 2,791-cap in PG(10,3) is unaffected and is now listed in Yves Edel's table. The PG(4,13) results are not new records: six days earlier, XunDi Bai published a 403-cap in PG(4,13). It is also affine, so it is larger than both our 390-cap and our affine 388-cap. We missed this work when we checked for earlier results. Credit for these bounds belongs to Bai. We thank Yves Edel for pointing it out. The original text follows. Two explicit complete caps: a 2,791-cap in PG(10, 3) and a 390-cap in PG(4, 13) (sets of points, no three collinear, every other point of the space on a secant line). Their sizes are lower bounds on m_2(10, 3) and m_2(4, 13), the largest size of a cap; the best listed in Yves Edel's cap table (last changed Nov. 26, 2026) are 2,759, the cap of A. Canli (Quantavane, 2026; before it the 2,744-cap of Edel and Bierbrauer), and 388, the cap of Edel and Bierbrauer (Large caps in small spaces, Des. Codes Cryptogr. 23, 2001). The hyperplane x_10 = 0 meets the 2,791-cap in 534 points, leaving a 2,257-cap in AG(10, 3); the hyperplane x_4 = 0 meets the 390-cap in 2 points, leaving a 388-cap in AG(4, 13), one more than the largest affine part (387) of the 388-cap. The caps are also the parity-check matrices of [2791, 2780, 4]_3 and [390, 385, 4]_13 codes. Bounds in larger spaces from the recursive construction of Edel and Bierbrauer (Theorem 8) are listed with the caps, not counted separately. Not claimed optimal. Size = number of points (higher is better).",
       "release": "record-largest-caps-m2-wave2",
       "doi": "10.5281/zenodo.25149488",
       "page": null
@@ -1070,7 +1070,7 @@
       "id": "m3-4general-sets-d5",
       "title": "Large 4-general sets in PG(6, 5), PG(4, 9) and PG(4, 7) (lower bounds on m_3(N, q)) and distance-5 linear codes",
       "kind": "geometry",
-      "intro": "Three explicit complete 4-general sets (sets of points spanning the space with no four on a plane, every other point on a plane through three of them): 46 points in PG(6, 5), 21 in PG(4, 9) and 20 in PG(4, 7). As parity-check matrices they give [46, 39, 5]_5, [21, 16, 5]_9 and [20, 15, 5]_7 linear codes (and strength-4 orthogonal arrays OA(5^7, 46, 5, 4), OA(9^5, 21, 9, 4), OA(7^5, 20, 7, 4)); deleting one column gives [45, 38, 5]_5 and [19, 14, 5]_7. Grassl's codetables.de lists d = 4 (upper bound 5) for [46, 39]_5, [45, 38]_5, [21, 16]_9, [20, 15]_7 and [19, 14]_7; its longest listed d = 5 codes with these redundancies are [44, 37, 5]_5 (Edel and Bierbrauer, EB3) and [20, 15, 5]_9 (Edel), so m_3(6, 5) ≥ 46 and m_3(4, 9) ≥ 21. For q = 7 the release states that M. A. de Boer (Almost MDS codes, Des. Codes Cryptogr. 9, 1996) already gave an almost-MDS [20, 15, 5]_7 code, not listed at codetables.de; the 20-point set only matches it and is not counted. Shortened codes are listed with their parent, not counted separately. Not claimed optimal. Size = number of points (higher is better).",
+      "intro": "Correction, 16 December 2026: [21,16,5]_9, [20,15,5]_7 and the shortened [19,14,5]_7 are not new. Joseph Ryan Crawford published codes with the same parameters five days earlier, and the length 20 also matches De Boer (1996). We missed Crawford's work when we checked for earlier results. We know of no earlier [46,39,5]_5 or [45,38,5]_5, so 2 of the 5 improved table entries remain as new results. The original text follows. Three explicit complete 4-general sets (sets of points spanning the space with no four on a plane, every other point on a plane through three of them): 46 points in PG(6, 5), 21 in PG(4, 9) and 20 in PG(4, 7). As parity-check matrices they give [46, 39, 5]_5, [21, 16, 5]_9 and [20, 15, 5]_7 linear codes (and strength-4 orthogonal arrays OA(5^7, 46, 5, 4), OA(9^5, 21, 9, 4), OA(7^5, 20, 7, 4)); deleting one column gives [45, 38, 5]_5 and [19, 14, 5]_7. Grassl's codetables.de lists d = 4 (upper bound 5) for [46, 39]_5, [45, 38]_5, [21, 16]_9, [20, 15]_7 and [19, 14]_7; its longest listed d = 5 codes with these redundancies are [44, 37, 5]_5 (Edel and Bierbrauer, EB3) and [20, 15, 5]_9 (Edel), so m_3(6, 5) ≥ 46 and m_3(4, 9) ≥ 21. For q = 7 the release states that M. A. de Boer (Almost MDS codes, Des. Codes Cryptogr. 9, 1996) already gave an almost-MDS [20, 15, 5]_7 code, not listed at codetables.de; the 20-point set only matches it and is not counted. Shortened codes are listed with their parent, not counted separately. Not claimed optimal. Size = number of points (higher is better).",
       "release": "record-m3-4general-sets-d5-codes",
       "doi": "10.5281/zenodo.25150070",
       "page": null
@@ -1079,7 +1079,7 @@
       "id": "m3-pg6-4general-sets-d5",
       "title": "Large 4-general sets in PG(6, 7), PG(6, 8) and PG(6, 9) (lower bounds on m_3(6, q)) and distance-5 linear codes of redundancy 7",
       "kind": "geometry",
-      "intro": "Three explicit complete 4-general sets (sets of points spanning the space with no four on a plane, every other point on a plane through three of them): 76 points in PG(6, 7), 88 in PG(6, 8) and 105 in PG(6, 9). As parity-check matrices they give [76, 69, 5]_7, [88, 81, 5]_8 and [105, 98, 5]_9 linear codes (and strength-4 orthogonal arrays OA(7^7, 76, 7, 4), OA(8^7, 88, 8, 4), OA(9^7, 105, 9, 4)); deleting trailing columns gives d = 5 codes down to [71, 64, 5]_7, [82, 75, 5]_8 and [97, 90, 5]_9. Grassl's codetables.de lists d = 4 (upper bound 6) at all these lengths; its longest listed d = 5 codes with redundancy 7 are [70, 63, 5]_7 (Edel, Ed), [81, 74, 5]_8 (Grassl, Gra) and [96, 89, 5]_9 (Edel, Ed2, extending and lengthening BCH codes), so m_3(6, 7) ≥ 76, m_3(6, 8) ≥ 88 and m_3(6, 9) ≥ 105. The release counts 22 improved codetables.de entries (3 full codes and 19 shortened ones); shortened codes are listed with their parent, not counted separately. Not claimed optimal. Size = number of points (higher is better). GF(8) = F_2[a]/(a^3 + a + 1), GF(9) = F_3[w]/(w^2 + 2w + 2).",
+      "intro": "Correction, 16 December 2026: Over GF(9), lengths 97 to 101 are not new: omar7550 reported a [101,94,5]_9 code five days earlier, and shortening it gives the others. Our [105,98,5]_9 is therefore a gain of +4 over the earlier best, not +9, and only lengths 102 to 105 are new. We missed this work when we checked for earlier results. We know of no earlier codes matching our GF(7) and GF(8) results, so 17 of the 22 improved table entries remain as new results. The original text follows. Three explicit complete 4-general sets (sets of points spanning the space with no four on a plane, every other point on a plane through three of them): 76 points in PG(6, 7), 88 in PG(6, 8) and 105 in PG(6, 9). As parity-check matrices they give [76, 69, 5]_7, [88, 81, 5]_8 and [105, 98, 5]_9 linear codes (and strength-4 orthogonal arrays OA(7^7, 76, 7, 4), OA(8^7, 88, 8, 4), OA(9^7, 105, 9, 4)); deleting trailing columns gives d = 5 codes down to [71, 64, 5]_7, [82, 75, 5]_8 and [97, 90, 5]_9. Grassl's codetables.de lists d = 4 (upper bound 6) at all these lengths; its longest listed d = 5 codes with redundancy 7 are [70, 63, 5]_7 (Edel, Ed), [81, 74, 5]_8 (Grassl, Gra) and [96, 89, 5]_9 (Edel, Ed2, extending and lengthening BCH codes), so m_3(6, 7) ≥ 76, m_3(6, 8) ≥ 88 and m_3(6, 9) ≥ 105. The release counts 22 improved codetables.de entries (3 full codes and 19 shortened ones); shortened codes are listed with their parent, not counted separately. Not claimed optimal. Size = number of points (higher is better). GF(8) = F_2[a]/(a^3 + a + 1), GF(9) = F_3[w]/(w^2 + 2w + 2).",
       "release": "finite-geometry-records",
       "doi": "10.5281/zenodo.25154894",
       "page": null
@@ -1088,7 +1088,7 @@
       "id": "m4-pg8-5general-sets-d6",
       "title": "Large 5-general sets in PG(8, 7), PG(8, 8) and PG(8, 9) (lower bounds on m_4(8, q)) and distance-6 linear codes of redundancy 9",
       "kind": "geometry",
-      "intro": "Three explicit 5-general sets (sets of points spanning the space with no five in a 3-dimensional subspace, i.e. every five points linearly independent): 75 points in PG(8, 7), 80 in PG(8, 8) and 93 in PG(8, 9). As parity-check matrices they give [75, 66, 6]_7, [80, 71, 6]_8 and [93, 84, 6]_9 linear codes (and strength-5 orthogonal arrays OA(7^9, 75, 7, 5), OA(8^9, 80, 8, 5), OA(9^9, 93, 9, 5)); deleting trailing columns gives d = 6 codes down to [68, 59, 6]_7, [74, 65, 6]_8 and [90, 81, 6]_9. Grassl's codetables.de lists d = 5 (upper bound 7) at all these lengths; its longest listed d = 6 codes with redundancy 9 are [67, 58, 6]_7 (Grassl, Gra), [73, 64, 6]_8 (Daskalov and Hristov, DaH, cyclic) and [89, 80, 6]_9 (Grassl, Gra), so m_4(8, 7) ≥ 75, m_4(8, 8) ≥ 80 and m_4(8, 9) ≥ 93. The release counts 19 improved codetables.de entries (3 full codes and 16 shortened ones); shortened codes are listed with their parent, not counted separately. Completeness of the sets is not claimed. Not claimed optimal. Size = number of points (higher is better). GF(8) = F_2[a]/(a^3 + a + 1), GF(9) = F_3[w]/(w^2 + 2w + 2).",
+      "intro": "Correction, 16 December 2026: The GF(8) results are not new records. In August 2026 Yu, Chen, Sun and Zhu published [81,72,6]_8 and [83,74,6]_8, which are longer than our [80,71,6]_8; shortening them also covers our shorter GF(8) codes. We missed this work when we checked for earlier results. We know of no earlier codes matching our GF(7) and GF(9) results, so 12 of the 19 improved table entries remain as new results. The original text follows. Three explicit 5-general sets (sets of points spanning the space with no five in a 3-dimensional subspace, i.e. every five points linearly independent): 75 points in PG(8, 7), 80 in PG(8, 8) and 93 in PG(8, 9). As parity-check matrices they give [75, 66, 6]_7, [80, 71, 6]_8 and [93, 84, 6]_9 linear codes (and strength-5 orthogonal arrays OA(7^9, 75, 7, 5), OA(8^9, 80, 8, 5), OA(9^9, 93, 9, 5)); deleting trailing columns gives d = 6 codes down to [68, 59, 6]_7, [74, 65, 6]_8 and [90, 81, 6]_9. Grassl's codetables.de lists d = 5 (upper bound 7) at all these lengths; its longest listed d = 6 codes with redundancy 9 are [67, 58, 6]_7 (Grassl, Gra), [73, 64, 6]_8 (Daskalov and Hristov, DaH, cyclic) and [89, 80, 6]_9 (Grassl, Gra), so m_4(8, 7) ≥ 75, m_4(8, 8) ≥ 80 and m_4(8, 9) ≥ 93. The release counts 19 improved codetables.de entries (3 full codes and 16 shortened ones); shortened codes are listed with their parent, not counted separately. Completeness of the sets is not claimed. Not claimed optimal. Size = number of points (higher is better). GF(8) = F_2[a]/(a^3 + a + 1), GF(9) = F_3[w]/(w^2 + 2w + 2).",
       "release": "boolean-circuits",
       "doi": "10.5281/zenodo.25157037",
       "page": null
@@ -1106,7 +1106,7 @@
       "id": "m5-6general-sets-d7",
       "title": "Large 6-general sets in PG(8, 7), PG(9, 7), PG(10, 7) and PG(10, 8) (lower bounds on m_5(N, q)) and distance-7 linear codes of redundancy 9, 10 and 11",
       "kind": "geometry",
-      "intro": "Four explicit 6-general sets (sets of points spanning the space with no six in a 4-dimensional subspace, i.e. every six points linearly independent): 28 points in PG(8, 7), 42 in PG(9, 7), 60 in PG(10, 7) and 81 in PG(10, 8). As parity-check matrices they give [28, 19, 7]_7, [42, 32, 7]_7, [60, 49, 7]_7 and [81, 70, 7]_8 linear codes (and strength-6 orthogonal arrays OA(7^9, 28, 7, 6), OA(7^10, 42, 7, 6), OA(7^11, 60, 7, 6), OA(8^11, 81, 8, 6)); deleting trailing columns gives d = 7 codes down to [56, 45, 7]_7 and [76, 65, 7]_8. Grassl's codetables.de lists d = 6 at all these lengths; its longest listed d = 7 codes with these redundancies are [27, 18, 7]_7 (Daskalov, dual of a quasi-twisted [27, 9, 13]_7 code), [41, 31, 7]_7 (inverse shortening), [55, 44, 7]_7 (extended Goppa code) and [75, 64, 7]_8 (Construction X on cyclic codes of length 73, extended), so m_5(8, 7) ≥ 28, m_5(9, 7) ≥ 42, m_5(10, 7) ≥ 60 and m_5(10, 8) ≥ 81. The release counts 13 improved codetables.de entries (4 full codes and 9 shortened ones); the listed upper bounds are 8 for [28, 19]_7 and [42, 32]_7 and 9 for the others, so d = 7 is not known to be optimal for any of them. Shortened codes are listed with their parent, not counted separately. Completeness of the sets is not claimed. Not claimed optimal. Size = number of points (higher is better). GF(8) = F_2[a]/(a^3 + a + 1).",
+      "intro": "Correction, 16 December 2026: Part of this release is not new. Six days earlier, nondoli11 published [28,19,7]_7, the same as ours; [44,34,7]_7, longer than our [42,32,7]_7; and [79,68,7]_8, which by shortening covers our GF(8) lengths 76 to 78 as well as 79. Our [81,70,7]_8 is therefore a gain of +2, not +6. We missed this work when we checked for earlier results. We know of no earlier [60,49,7]_7, so 7 of the 13 improved table entries remain as new results: lengths 56 to 60 over GF(7) and lengths 80 and 81 over GF(8). The original text follows. Four explicit 6-general sets (sets of points spanning the space with no six in a 4-dimensional subspace, i.e. every six points linearly independent): 28 points in PG(8, 7), 42 in PG(9, 7), 60 in PG(10, 7) and 81 in PG(10, 8). As parity-check matrices they give [28, 19, 7]_7, [42, 32, 7]_7, [60, 49, 7]_7 and [81, 70, 7]_8 linear codes (and strength-6 orthogonal arrays OA(7^9, 28, 7, 6), OA(7^10, 42, 7, 6), OA(7^11, 60, 7, 6), OA(8^11, 81, 8, 6)); deleting trailing columns gives d = 7 codes down to [56, 45, 7]_7 and [76, 65, 7]_8. Grassl's codetables.de lists d = 6 at all these lengths; its longest listed d = 7 codes with these redundancies are [27, 18, 7]_7 (Daskalov, dual of a quasi-twisted [27, 9, 13]_7 code), [41, 31, 7]_7 (inverse shortening), [55, 44, 7]_7 (extended Goppa code) and [75, 64, 7]_8 (Construction X on cyclic codes of length 73, extended), so m_5(8, 7) ≥ 28, m_5(9, 7) ≥ 42, m_5(10, 7) ≥ 60 and m_5(10, 8) ≥ 81. The release counts 13 improved codetables.de entries (4 full codes and 9 shortened ones); the listed upper bounds are 8 for [28, 19]_7 and [42, 32]_7 and 9 for the others, so d = 7 is not known to be optimal for any of them. Shortened codes are listed with their parent, not counted separately. Completeness of the sets is not claimed. Not claimed optimal. Size = number of points (higher is better). GF(8) = F_2[a]/(a^3 + a + 1).",
       "release": "finite-geometry-records",
       "doi": "10.5281/zenodo.25174657",
       "page": null
@@ -1133,7 +1133,7 @@
       "id": "m5-pg9-pg11-pg12-gf3-gf4-d7-codes",
       "title": "6-general sets in PG(11, 4), PG(9, 4) and PG(12, 3) (lower bounds on m_5(11, 4), m_5(9, 4) and m_5(12, 3)): [49, 37, 7]_4, [27, 17, 7]_4 and [43, 30, 7]_3 linear codes",
       "kind": "geometry",
-      "intro": "Three explicit 6-general sets (points spanning the space with every six linearly independent): 49 points in PG(11, 4), 27 in PG(9, 4) and 43 in PG(12, 3). As parity-check matrices they give [49, 37, 7]_4, [27, 17, 7]_4 and [43, 30, 7]_3 linear codes (and strength-6 orthogonal arrays OA(4^12, 49, 4, 6), OA(4^10, 27, 4, 6) and OA(3^13, 43, 3, 6)); deleting trailing columns of the first gives [48, 36, 7]_4 and [47, 35, 7]_4. Grassl's codetables.de lists d = 6 for all five parameters (upper bound 9 for [47, 35]_4 and 8 for the others, entries last modified 2001-12-17); its longest listed d = 7 codes with these redundancies are [46, 34, 7]_4 (Grassl, quasi-cyclic, GraQC), [26, 16, 7]_4 and [42, 29, 7]_3 (both Edel and Bierbrauer, EB3), so m_5(11, 4) ≥ 49, m_5(9, 4) ≥ 27 and m_5(12, 3) ≥ 43. MinT lists the same 46, 26 and 42 (its own constructive entry for redundancy 12 over GF(4) has length 35; the 46 is Grassl's code). The release counts 5 improved codetables.de entries (3 full codes and 2 shortened ones); d = 7 is below the listed upper bounds, so it is not known to be optimal for any of them. Shortened codes are listed with their parent, not counted separately. Not claimed optimal. Size = number of points (higher is better). GF(4) = F_2[w]/(w^2 + w + 1).",
+      "intro": "Correction, 16 December 2026: [47,35,7]_4 is not new: nondoli11 published a code with the same parameters six days earlier. Our [49,37,7]_4 is therefore a gain of +2 over the earlier best, not +3. We missed this work when we checked for earlier results. We know of no earlier codes matching the other four, so 4 of the 5 improved codes remain as new results. The original text follows. Three explicit 6-general sets (points spanning the space with every six linearly independent): 49 points in PG(11, 4), 27 in PG(9, 4) and 43 in PG(12, 3). As parity-check matrices they give [49, 37, 7]_4, [27, 17, 7]_4 and [43, 30, 7]_3 linear codes (and strength-6 orthogonal arrays OA(4^12, 49, 4, 6), OA(4^10, 27, 4, 6) and OA(3^13, 43, 3, 6)); deleting trailing columns of the first gives [48, 36, 7]_4 and [47, 35, 7]_4. Grassl's codetables.de lists d = 6 for all five parameters (upper bound 9 for [47, 35]_4 and 8 for the others, entries last modified 2001-12-17); its longest listed d = 7 codes with these redundancies are [46, 34, 7]_4 (Grassl, quasi-cyclic, GraQC), [26, 16, 7]_4 and [42, 29, 7]_3 (both Edel and Bierbrauer, EB3), so m_5(11, 4) ≥ 49, m_5(9, 4) ≥ 27 and m_5(12, 3) ≥ 43. MinT lists the same 46, 26 and 42 (its own constructive entry for redundancy 12 over GF(4) has length 35; the 46 is Grassl's code). The release counts 5 improved codetables.de entries (3 full codes and 2 shortened ones); d = 7 is below the listed upper bounds, so it is not known to be optimal for any of them. Shortened codes are listed with their parent, not counted separately. Not claimed optimal. Size = number of points (higher is better). GF(4) = F_2[w]/(w^2 + w + 1).",
       "release": "finite-geometry-records",
       "doi": "10.5281/zenodo.25183897",
       "page": null
@@ -36127,6 +36127,12 @@
       ],
       "compared_with": [
         {
+          "text": "X. Bai, New large caps in PG(4,q) and PG(5,q), Zenodo (7 December 2026): 920-cap in PG(5, 9)",
+          "source": "https://doi.org/10.5281/zenodo.24930803",
+          "recounted": true,
+          "checked": "2026-12-16"
+        },
+        {
           "text": "Y. Edel, cap table (last changed Nov. 26, 2026): m_2(5, 9) ≥ 840, m_2(8, 9) ≥ 68,070, m_2(11, 9) ≥ 5,580,100; no AG(5, 9) entry",
           "source": "https://www.yvesedel.de/Matritzen/CAPs/CAPMatIndex.html",
           "recounted": false,
@@ -36139,22 +36145,22 @@
           "checked": "2026-12-13"
         }
       ],
-      "standing": "ahead",
-      "holder": "VerifyHash",
-      "note": "856 is 16 above the listed lower bound 840; m_2(5, 9) ≥ 856. Not claimed optimal",
+      "standing": "other-public",
+      "holder": "XunDi Bai",
+      "note": "superseded before release: Bai's 920-cap is larger than our 856, and its 910-point affine part gives 74,630 in PG(8, 9) and 6,117,940 in PG(11, 9), above our 69,220 and 5,674,224. Not counted as ours (corrected 2026-12-16)",
       "verified": {
         "date": "2026-12-13",
         "how": "independent evaluator (written from the definitions, sharing no code with the release) run on caps/pg5_9_856.txt and caps/ag5_9_844.txt at commit 496211f (= tag v1.0.0): GF(9) = GF(3)[X]/(X^2 + X + 2) built and its field axioms checked; 856 distinct columns, each normalized with last nonzero coordinate 1; rank 6; for all 365,940 pairs of cap points the 8 further points of the secant line were enumerated and normalized: none is a cap point (no three collinear) and together they cover all 65,574 points of PG(5, 9) outside the cap, each at least twice (complete); 12 columns have x_5 = 0 and 844 have x_5 = 1, and the 844 affine points equal caps/ag5_9_844.txt; the Theorem 8 arithmetic was recomputed. SHA256SUMS matched (all 9 files OK); Zenodo DOI 10.5281/zenodo.25147405 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); Edel's cap table fetched live (PG(5, 9) = 840, PG(6, 9) = 6,723, PG(8, 9) = 68,070, PG(11, 9) = 5,580,100) and Theorems 8 and 14 read in the Edel–Bierbrauer paper; a web search found no larger published cap in PG(5, 9). The hyperplane weight distribution was not recomputed, and the bundled Python and Magma verifiers were not run"
       },
       "doi": "10.5281/zenodo.25147405",
-      "headline": {
-        "metric": "points",
-        "higher": true,
-        "before": 840,
-        "after": 856,
-        "by": "Edel & Bierbrauer 1999, Theorem 14 (Edel cap table)",
-        "note": "",
-        "src": "https://www.yvesedel.de/Matritzen/CAPs/CAPMatIndex.html"
+      "better": {
+        "name": "XunDi Bai",
+        "summary": "920 points (in PG(5, 9), published six days before our 856)",
+        "where": "X. Bai, New large caps in PG(4,q) and PG(5,q), Zenodo (7 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24930803",
+        "file": "https://doi.org/10.5281/zenodo.24930803",
+        "verified": "2026-12-16",
+        "how": "checked with our own program: 920 distinct points, no three collinear"
       }
     },
     {
@@ -36223,6 +36229,12 @@
       ],
       "compared_with": [
         {
+          "text": "X. Bai, New large caps in PG(4,q) and PG(5,q), Zenodo (7 December 2026): 403-cap in PG(4, 13), all 403 points affine",
+          "source": "https://doi.org/10.5281/zenodo.24930803",
+          "recounted": true,
+          "checked": "2026-12-16"
+        },
+        {
           "text": "Y. Edel, cap table (last changed Nov. 26, 2026): m_2(10, 3) ≥ 2,759 (A. Canli, 2026), m_2(4, 13) ≥ 388; no affine-cap entries",
           "source": "https://www.yvesedel.de/Matritzen/CAPs/CAPMatIndex.html",
           "recounted": false,
@@ -36235,22 +36247,22 @@
           "checked": "2026-12-13"
         }
       ],
-      "standing": "ahead",
-      "holder": "VerifyHash",
-      "note": "390 is 2 above the listed lower bound 388; m_2(4, 13) ≥ 390. Not claimed optimal",
+      "standing": "other-public",
+      "holder": "XunDi Bai",
+      "note": "superseded before release: Bai's 403-cap is larger than our 390 and our affine 388. Not counted as ours (corrected 2026-12-16)",
       "verified": {
         "date": "2026-12-13",
         "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the four cap files at commit 7c198a1 (= tag v1.0.0), one cap at a time: SHA256SUMS matched (all 11 files OK); entries in F_q (q prime), each column normalized with last nonzero coordinate 1, all columns distinct, rank N + 1; for every pair of cap points all q − 1 further points of the secant line were enumerated and normalized: none is a cap point (no three collinear) and together they cover every point of the space outside the cap (complete; secants per outside point 2–534 in PG(10, 3) and 1–178 in PG(4, 13), as in caps/index.json); the columns with x_N ≠ 0 equal the affine cap files (534 + 2,257 and 2 + 388 points); the dual weight distributions were enumerated over all codewords (PG(10, 3): 171 distinct nonzero weights, 1,729 to 2,257; PG(4, 13): 48, 250 to 388), matching caps/index.json; the Theorem 8 arithmetic was recomputed. Zenodo DOI 10.5281/zenodo.25149488 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); Edel's cap table fetched live (PG(10, 3) = 2,759 [Canli], PG(4, 13) = 388; generator matrices listed for the 2,744-cap in PG(10, 3) and the 388-cap in PG(4, 13)); github.com/arhancanli/quantavane-caps read (2,759-cap in PG(10, 3), no PG(4, 13) cap); a web search found no larger published cap in either space. The hypotheses of Theorem 8 for the corollaries were not rechecked, and the bundled Python and Magma verifiers were not run"
       },
       "doi": "10.5281/zenodo.25149488",
-      "headline": {
-        "metric": "points",
-        "higher": true,
-        "before": 388,
-        "after": 390,
-        "by": "Edel & Bierbrauer 2001 (Edel cap table)",
-        "note": "",
-        "src": "https://www.yvesedel.de/Matritzen/CAPs/CAPMatIndex.html"
+      "better": {
+        "name": "XunDi Bai",
+        "summary": "403 points (in PG(4, 13), published six days before our 390)",
+        "where": "X. Bai, New large caps in PG(4,q) and PG(5,q), Zenodo (7 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24930803",
+        "file": "https://doi.org/10.5281/zenodo.24930803",
+        "verified": "2026-12-16",
+        "how": "checked with our own program: 403 distinct points, no three collinear"
       }
     },
     {
@@ -36639,6 +36651,12 @@
       ],
       "compared_with": [
         {
+          "text": "J. R. Crawford, Linear Code Records over GF(2)-GF(9), Zenodo (8 December 2026): [21, 16, 5]_9 code",
+          "source": "https://doi.org/10.5281/zenodo.24979638",
+          "recounted": true,
+          "checked": "2026-12-16"
+        },
+        {
           "text": "Grassl, codetables.de (2026-12-13): [20, 15, 5]_9 (Y. Edel, stored matrix, last modified 2003-10-02), so m_3(4, 9) ≥ 20; [21, 16]_9 listed with d = 4 (constacyclic), upper bound 5",
           "source": "https://www.codetables.de/BKLC/BKLC.php?q=9&n=21&k=16",
           "recounted": false,
@@ -36657,22 +36675,22 @@
           "checked": "2026-12-13"
         }
       ],
-      "standing": "ahead",
-      "holder": "VerifyHash",
-      "note": "21 is 1 above the 20 from Edel's [20, 15, 5]_9 code listed at codetables.de; m_3(4, 9) ≥ 21. Not claimed optimal",
+      "standing": "other-public",
+      "holder": "Joseph Ryan Crawford",
+      "note": "ties, does not beat: Crawford published a code with the same parameters first. Not counted as ours (corrected 2026-12-16)",
       "verified": {
         "date": "2026-12-13",
         "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the three code files at commit 757688b (= tag v1.0.0), one set at a time: SHA256SUMS matched (all 11 files OK); GF(5) and GF(7) as integers mod q and GF(9) = F_3[w]/(w^2 + w + 2) as stated, field axioms checked; the listed points equal the columns of H, all columns projectively distinct, rank N + 1; every 4-subset of columns has rank 4 (163,185, 5,985 and 4,845 quadruples, none coplanar, so d ≥ 5); a dependent 5-subset exists in each (d = 5) and the stated weight-5 codewords have zero syndrome; all points of every plane through three set points were enumerated and normalized and cover all 19,531, 7,381 and 2,801 points of PG(6, 5), PG(4, 9) and PG(4, 7) (complete); deleting the last column keeps rank N + 1 ([45, 38, 5]_5, [19, 14, 5]_7). The PG(4, 9) and PG(4, 7) sets have up to 7 points on a solid, so they are not NMDS sets, consistent with m'(5, 9) = 16 (Marcugini, Milani and Pambianco, IEEE Trans. Inf. Theory 48, 2002). Zenodo DOI 10.5281/zenodo.25150070 checked (VerifyHash, version 1.0.0, 2026-12-13, linked to the v1.0.0 GitHub release); codetables.de fetched live for [46, 39]_5, [45, 38]_5, [44, 37]_5, [21, 16]_9, [20, 15]_9, [20, 15]_7 and [19, 14]_7; F. Pavese, arXiv:2305.13838 read (PG(4, q) bound q + ⌈2√q⌉ + 1 from elliptic curves, below all three sizes); a web search found no larger published set in PG(6, 5) or PG(4, 9). De Boer's paper (paywalled) was not read, so the q = 7 match rests on the release's statement. The bundled Python and Magma verifiers were not run"
       },
       "doi": "10.5281/zenodo.25150070",
-      "headline": {
-        "metric": "points",
-        "higher": true,
-        "before": 20,
-        "after": 21,
-        "by": "Y. Edel (codetables.de)",
-        "note": "",
-        "src": "https://www.codetables.de/BKLC/BKLC.php?q=9&n=20&k=15"
+      "better": {
+        "name": "Joseph Ryan Crawford",
+        "summary": "[21, 16, 5]_9 (published five days before ours, which ties it)",
+        "where": "J. R. Crawford, Linear Code Records over GF(2)-GF(9), Zenodo (8 December 2026)",
+        "url": "https://doi.org/10.5281/zenodo.24979638",
+        "file": "https://doi.org/10.5281/zenodo.24979638",
+        "verified": "2026-12-16",
+        "how": "checked with our own program: every four columns of the parity-check matrix linearly independent"
       }
     },
     {
@@ -36688,6 +36706,12 @@
         "almost-MDS [20, 15, 5]_7 code and OA(7^5, 20, 7, 4) · deleting a column gives [19, 14, 5]_7 · up to 7 points on a solid"
       ],
       "compared_with": [
+        {
+          "text": "J. R. Crawford, Linear Code Records over GF(2)-GF(9), Zenodo (8 December 2026): [20, 15, 5]_7 code",
+          "source": "https://doi.org/10.5281/zenodo.24979638",
+          "recounted": true,
+          "checked": "2026-12-16"
+        },
         {
           "text": "M. A. de Boer, Almost MDS codes, Des. Codes Cryptogr. 9 (1996) 143–155: an almost-MDS [20, 15, 5]_7 code, as stated by the release (paper not read by us)",
           "source": "https://doi.org/10.1007/BF00124590",
@@ -36813,6 +36837,12 @@
       ],
       "compared_with": [
         {
+          "text": "omar7550, stabilizer-codetables-records, GitHub (8 December 2026): [101, 94, 5]_9 code",
+          "source": "https://github.com/omar7550/stabilizer-codetables-records",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
           "text": "Grassl, codetables.de (2026-12-13): [96, 89, 5]_9 (Edel, Ed2 = Y. Edel, Extending and lengthening BCH-codes, preprint 971007; Bierbrauer and Edel, FFA 3 (1997); last modified 2003-10-27), so m_3(6, 9) ≥ 96; [97, 90]_9 through [105, 98]_9 listed with d = 4, upper bound 6",
           "source": "https://www.codetables.de/BKLC/BKLC.php?q=9&n=96&k=89",
           "recounted": false,
@@ -36827,7 +36857,7 @@
       ],
       "standing": "ahead",
       "holder": "VerifyHash",
-      "note": "105 is 9 above the 96 from the [96, 89, 5]_9 code listed at codetables.de; m_3(6, 9) ≥ 105. Not claimed optimal",
+      "note": "105 is 4 above the 101 from omar7550's [101, 94, 5]_9 code, published five days earlier (codetables.de lists 96); m_3(6, 9) ≥ 105. Lengths 97 to 101 are not new. Not claimed optimal (corrected 2026-12-16)",
       "verified": {
         "date": "2026-12-13",
         "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the three code files in releases/167-record-m3-pg6-4general-sets-d5-codes at commit 69253c0 (= tag v1.0.0), one set at a time: files' SHA-256 matched releases/167-record-m3-pg6-4general-sets-d5-codes/SHA256SUMS; GF(7) as integers mod 7, GF(8) = F_2[a]/(a^3 + a + 1) and GF(9) = F_3[w]/(w^2 + 2w + 2) as stated, field inverses and distributivity checked exhaustively; all columns of H projectively distinct, rank 7; all C(n, 2)(q − 1) points on secant lines (17,100, 26,796 and 43,680) are pairwise distinct and none is a set point, so no three points are collinear and no four coplanar (d ≥ 5); the stated weight-5 codewords have zero syndrome and lie inside the shortest improved prefix (d = 5 for the full and all shortened codes); all points of every plane through three set points were enumerated and normalized and cover all 137,257, 299,593 and 597,871 points of PG(6, 7), PG(6, 8) and PG(6, 9) (complete, 0 uncovered). Zenodo DOI 10.5281/zenodo.25154894 checked (VerifyHash, version 1.0.0, 2026-12-13, same title, linked to the finite-geometry-records v1.0.0 GitHub release); codetables.de fetched live for [70, 63]_7, [71, 64]_7, [76, 69]_7, [81, 74]_8, [82, 75]_8, [88, 81]_8, [96, 89]_9, [97, 90]_9 and [105, 98]_9 (lower bounds 5, 4, 4, 5, 4, 4, 5, 4, 4; upper bound 6 each). No separate literature search beyond codetables.de was run; the release's literature check (Pavese, arXiv:2305.13838; arXiv:2610.03272; Bierbrauer–Edel FFA 3, 1997) was not re-read. The bundled Python and Magma verifiers were not run"
@@ -36836,11 +36866,11 @@
       "headline": {
         "metric": "points",
         "higher": true,
-        "before": 96,
+        "before": 101,
         "after": 105,
-        "by": "Edel Ed2 (codetables.de)",
+        "by": "omar7550 2026",
         "note": "",
-        "src": "https://www.codetables.de/BKLC/BKLC.php?q=9&n=96&k=89"
+        "src": "https://github.com/omar7550/stabilizer-codetables-records"
       }
     },
     {
@@ -36902,6 +36932,12 @@
       ],
       "compared_with": [
         {
+          "text": "C. Yu, H. Chen, Z. Sun, S. Zhu, Constructing Good Abelian Codes via Shift Bounds and Genetic Algorithms, arXiv:2608.18664 (19 August 2026): [81, 72, 6]_8 and [83, 74, 6]_8 codes ([81, 72, 6]_8 checked by us)",
+          "source": "https://arxiv.org/abs/2608.18664",
+          "recounted": true,
+          "checked": "2026-12-16"
+        },
+        {
           "text": "Grassl, codetables.de (2026-12-13): [73, 64, 6]_8 (Daskalov and Hristov, DaH, cyclic code, last modified 2007-07-31), so m_4(8, 8) ≥ 73; [74, 65]_8 through [80, 71]_8 listed with d = 5, upper bound 7",
           "source": "https://www.codetables.de/BKLC/BKLC.php?q=8&n=73&k=64",
           "recounted": false,
@@ -36915,22 +36951,22 @@
         }
       ],
       "subdir": "releases/173-record-m4-pg8-5general-sets-d6-codes",
-      "standing": "ahead",
-      "holder": "VerifyHash",
-      "note": "80 is 7 above the 73 from the [73, 64, 6]_8 code listed at codetables.de; m_4(8, 8) ≥ 80. Not claimed optimal",
+      "standing": "other-public",
+      "holder": "Cong Yu et al.",
+      "note": "superseded before release: Yu et al. have lengths 81 and 83, longer than our 80. Not counted as ours (corrected 2026-12-16)",
       "verified": {
         "date": "2026-12-13",
         "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the three code files in releases/173-record-m4-pg8-5general-sets-d6-codes at commit da7d22e (= tag v1.2.0), one set at a time: files' SHA-256 matched releases/173-record-m4-pg8-5general-sets-d6-codes/SHA256SUMS; GF(7) as integers mod 7, GF(8) = F_2[a]/(a^3 + a + 1) and GF(9) = F_3[w]/(w^2 + 2w + 2) as stated, field axioms checked exhaustively; all columns of H normalized and projectively distinct, rank 9 for the full matrix and the shortest improved prefix; every combination of at most two columns with all nonzero coefficients (zero, q·n singles, C(n, 2)(q − 1)^2 pairs) is distinct, so d ≥ 5, and none of the C(n, 3)(q − 1)^2 three-column combinations with leading coefficient 1 (2,430,900, 4,025,840 and 8,305,024) equals any of them, so there is no nonzero codeword of weight ≤ 5 (every five points independent, d ≥ 6); a mutation control (one column replaced by a sum of four others) was rejected; the stated weight-6 codewords have zero syndrome and lie inside the shortest improved prefix (d = 6 for the full and all shortened codes). Zenodo DOI 10.5281/zenodo.25157037 checked (VerifyHash, version 1.2.0, 2026-12-13, same title, linked to the boolean-circuits v1.2.0 GitHub release); codetables.de fetched live for [67, 58]_7, [68, 59]_7, [75, 66]_7, [76, 67]_7, [73, 64]_8, [74, 65]_8, [80, 71]_8, [89, 80]_9, [90, 81]_9 and [93, 84]_9 (lower bounds 6, 5, 5, 5, 6, 5, 5, 6, 5, 5; upper bound 7 each). No separate literature search beyond codetables.de was run; the release's literature check (arXiv:2611.14433, arXiv:2305.13838, arXiv:1212.5197, Daskalov–Hristov 2003, Bierbrauer–Edel) was not re-read. The bundled Python and Magma verifiers were not run"
       },
       "doi": "10.5281/zenodo.25157037",
-      "headline": {
-        "metric": "points",
-        "higher": true,
-        "before": 73,
-        "after": 80,
-        "by": "Daskalov–Hristov DaH (codetables.de)",
-        "note": "",
-        "src": "https://www.codetables.de/BKLC/BKLC.php?q=8&n=73&k=64"
+      "better": {
+        "name": "Cong Yu et al.",
+        "summary": "[81, 72, 6]_8 and [83, 74, 6]_8 (published in August 2026, longer than our length 80)",
+        "where": "C. Yu, H. Chen, Z. Sun, S. Zhu, Constructing Good Abelian Codes via Shift Bounds and Genetic Algorithms, arXiv:2608.18664 (19 August 2026)",
+        "url": "https://arxiv.org/abs/2608.18664",
+        "file": "https://arxiv.org/abs/2608.18664",
+        "verified": "2026-12-16",
+        "how": "checked with our own program: the [81, 72]_8 code has no nonzero word of weight 5 or less; the [83, 74, 6]_8 code was not checked"
       }
     },
     {
@@ -37127,6 +37163,12 @@
       ],
       "compared_with": [
         {
+          "text": "nondoli11, classical-code-records, GitHub (8 December 2026): [28, 19, 7]_7 code",
+          "source": "https://github.com/nondoli11/classical-code-records",
+          "recounted": true,
+          "checked": "2026-12-16"
+        },
+        {
           "text": "Grassl, codetables.de (2026-12-14): [27, 18, 7]_7 (Daskalov, Da, dual of a quasi-twisted [27, 9, 13]_7 code, last modified 2006-09-05), so m_5(8, 7) ≥ 27; [28, 19]_7 and [29, 20]_7 listed with d = 6, upper bound 8",
           "source": "https://www.codetables.de/BKLC/BKLC.php?q=7&n=27&k=18",
           "recounted": false,
@@ -37140,22 +37182,22 @@
         }
       ],
       "subdir": "releases/209-record-m5-6general-sets-d7-codes",
-      "standing": "ahead",
-      "holder": "VerifyHash",
-      "note": "28 is 1 above the 27 from the [27, 18, 7]_7 code listed at codetables.de; m_5(8, 7) ≥ 28. Not claimed optimal",
+      "standing": "other-public",
+      "holder": "nondoli11",
+      "note": "ties, does not beat: nondoli11 published a code with the same parameters first. Not counted as ours (corrected 2026-12-16)",
       "verified": {
         "date": "2026-12-14",
         "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the four code files in releases/209-record-m5-6general-sets-d7-codes at commit c8bc23f (= tag v1.4.0 of finite-geometry-records), one set at a time: SHA-256 of all 12 files listed in releases/209-record-m5-6general-sets-d7-codes/SHA256SUMS matched; GF(7) as integers mod 7 and GF(8) = F_2[a]/(a^3 + a + 1) as stated, field axioms checked exhaustively; the listed points equal the columns of H, all normalized and projectively distinct; rank 9, 10, 11 and 11 for the full matrix and the shortest improved prefix (28, 42, 56 and 76 columns); all n + C(n, 2)(q − 1) + C(n, 3)(q − 1)^2 combinations of at most three columns with leading coefficient 1 (120,232, 418,488, 1,242,600 and 4,203,441 vectors) are nonzero and pairwise distinct, so there is no nonzero codeword of weight ≤ 6 (every six points independent, d ≥ 7); a mutation control (last column replaced by the sum of five others) was rejected for each set; the stated weight-7 codewords have zero syndrome and lie inside the shortest improved prefix (max index 21, 21, 15, 29), so d = 7 for the full and all shortened codes. DOI 10.5281/zenodo.25174657 checked through the DataCite record (VerifyHash, Zenodo, version 1.4.0, issued 2026-12-14, same title, supplement to the finite-geometry-records v1.4.0 GitHub release); zenodo.org itself refused the automated fetch (HTTP 403). codetables.de fetched live for [27, 18]_7 through [29, 20]_7, [41, 31]_7 through [43, 33]_7, [55, 44]_7 through [61, 50]_7 and [75, 64]_8 through [82, 71]_8: longest d = 7 entries [27, 18, 7]_7 (2006-09-05), [41, 31, 7]_7 (2007-01-04), [55, 44, 7]_7 (2013-11-21) and [75, 64, 7]_8 (2003-04-18); lower bound 6 for every claimed entry, upper bound 8 for [28, 19]_7 and [42, 32]_7 and 9 for the other 11. A web search found no longer [n, n − r, 7]_q code for these q and r; the release's literature check (arXiv:2611.14433, arXiv:2305.13838, arXiv:2610.03272, arXiv:1212.5197, MinT) was not re-read. The bundled Python and Magma verifiers were not run"
       },
       "doi": "10.5281/zenodo.25174657",
-      "headline": {
-        "metric": "points",
-        "higher": true,
-        "before": 27,
-        "after": 28,
-        "by": "Daskalov (codetables.de)",
-        "note": "",
-        "src": "https://www.codetables.de/BKLC/BKLC.php?q=7&n=27&k=18"
+      "better": {
+        "name": "nondoli11",
+        "summary": "[28, 19, 7]_7 (published six days before ours, which ties it)",
+        "where": "nondoli11, classical-code-records, GitHub (8 December 2026)",
+        "url": "https://github.com/nondoli11/classical-code-records",
+        "file": "https://github.com/nondoli11/classical-code-records",
+        "verified": "2026-12-16",
+        "how": "checked with our own program: full rank, minimum distance at least 7"
       }
     },
     {
@@ -37172,6 +37214,12 @@
       ],
       "compared_with": [
         {
+          "text": "nondoli11, classical-code-records, GitHub (8 December 2026): [44, 34, 7]_7 code",
+          "source": "https://github.com/nondoli11/classical-code-records",
+          "recounted": true,
+          "checked": "2026-12-16"
+        },
+        {
           "text": "Grassl, codetables.de (2026-12-14): [41, 31, 7]_7 (inverse shortening from a stored generator matrix, last modified 2007-01-04), so m_5(9, 7) ≥ 41; [42, 32]_7 and [43, 33]_7 listed with d = 6, upper bound 8",
           "source": "https://www.codetables.de/BKLC/BKLC.php?q=7&n=41&k=31",
           "recounted": false,
@@ -37185,22 +37233,22 @@
         }
       ],
       "subdir": "releases/209-record-m5-6general-sets-d7-codes",
-      "standing": "ahead",
-      "holder": "VerifyHash",
-      "note": "42 is 1 above the 41 from the [41, 31, 7]_7 code listed at codetables.de; m_5(9, 7) ≥ 42. Not claimed optimal",
+      "standing": "other-public",
+      "holder": "nondoli11",
+      "note": "superseded before release: nondoli11 has length 44, longer than our 42. Not counted as ours (corrected 2026-12-16)",
       "verified": {
         "date": "2026-12-14",
         "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the four code files in releases/209-record-m5-6general-sets-d7-codes at commit c8bc23f (= tag v1.4.0 of finite-geometry-records), one set at a time: SHA-256 of all 12 files listed in releases/209-record-m5-6general-sets-d7-codes/SHA256SUMS matched; GF(7) as integers mod 7 and GF(8) = F_2[a]/(a^3 + a + 1) as stated, field axioms checked exhaustively; the listed points equal the columns of H, all normalized and projectively distinct; rank 9, 10, 11 and 11 for the full matrix and the shortest improved prefix (28, 42, 56 and 76 columns); all n + C(n, 2)(q − 1) + C(n, 3)(q − 1)^2 combinations of at most three columns with leading coefficient 1 (120,232, 418,488, 1,242,600 and 4,203,441 vectors) are nonzero and pairwise distinct, so there is no nonzero codeword of weight ≤ 6 (every six points independent, d ≥ 7); a mutation control (last column replaced by the sum of five others) was rejected for each set; the stated weight-7 codewords have zero syndrome and lie inside the shortest improved prefix (max index 21, 21, 15, 29), so d = 7 for the full and all shortened codes. DOI 10.5281/zenodo.25174657 checked through the DataCite record (VerifyHash, Zenodo, version 1.4.0, issued 2026-12-14, same title, supplement to the finite-geometry-records v1.4.0 GitHub release); zenodo.org itself refused the automated fetch (HTTP 403). codetables.de fetched live for [27, 18]_7 through [29, 20]_7, [41, 31]_7 through [43, 33]_7, [55, 44]_7 through [61, 50]_7 and [75, 64]_8 through [82, 71]_8: longest d = 7 entries [27, 18, 7]_7 (2006-09-05), [41, 31, 7]_7 (2007-01-04), [55, 44, 7]_7 (2013-11-21) and [75, 64, 7]_8 (2003-04-18); lower bound 6 for every claimed entry, upper bound 8 for [28, 19]_7 and [42, 32]_7 and 9 for the other 11. A web search found no longer [n, n − r, 7]_q code for these q and r; the release's literature check (arXiv:2611.14433, arXiv:2305.13838, arXiv:2610.03272, arXiv:1212.5197, MinT) was not re-read. The bundled Python and Magma verifiers were not run"
       },
       "doi": "10.5281/zenodo.25174657",
-      "headline": {
-        "metric": "points",
-        "higher": true,
-        "before": 41,
-        "after": 42,
-        "by": "codetables.de (Grassl)",
-        "note": "",
-        "src": "https://www.codetables.de/BKLC/BKLC.php?q=7&n=41&k=31"
+      "better": {
+        "name": "nondoli11",
+        "summary": "[44, 34, 7]_7 (published six days before our length 42)",
+        "where": "nondoli11, classical-code-records, GitHub (8 December 2026)",
+        "url": "https://github.com/nondoli11/classical-code-records",
+        "file": "https://github.com/nondoli11/classical-code-records",
+        "verified": "2026-12-16",
+        "how": "checked with our own program: full rank, minimum distance at least 7"
       }
     },
     {
@@ -37262,6 +37310,12 @@
       ],
       "compared_with": [
         {
+          "text": "nondoli11, classical-code-records, GitHub (8 December 2026): [79, 68, 7]_8 code",
+          "source": "https://github.com/nondoli11/classical-code-records",
+          "recounted": true,
+          "checked": "2026-12-16"
+        },
+        {
           "text": "Grassl, codetables.de (2026-12-14): [75, 64, 7]_8 (Construction X on cyclic [73, 64, 6]_8 and [73, 63, 7]_8 codes, extended, last modified 2003-04-18), so m_5(10, 8) ≥ 75; [76, 65]_8 through [82, 71]_8 listed with d = 6, upper bound 9",
           "source": "https://www.codetables.de/BKLC/BKLC.php?q=8&n=75&k=64",
           "recounted": false,
@@ -37277,7 +37331,7 @@
       "subdir": "releases/209-record-m5-6general-sets-d7-codes",
       "standing": "ahead",
       "holder": "VerifyHash",
-      "note": "81 is 6 above the 75 from the [75, 64, 7]_8 code listed at codetables.de; m_5(10, 8) ≥ 81. Not claimed optimal",
+      "note": "81 is 2 above the 79 from nondoli11's [79, 68, 7]_8 code, published six days earlier (codetables.de lists 75); m_5(10, 8) ≥ 81. Lengths 76 to 79 are not new. Not claimed optimal (corrected 2026-12-16)",
       "verified": {
         "date": "2026-12-14",
         "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the four code files in releases/209-record-m5-6general-sets-d7-codes at commit c8bc23f (= tag v1.4.0 of finite-geometry-records), one set at a time: SHA-256 of all 12 files listed in releases/209-record-m5-6general-sets-d7-codes/SHA256SUMS matched; GF(7) as integers mod 7 and GF(8) = F_2[a]/(a^3 + a + 1) as stated, field axioms checked exhaustively; the listed points equal the columns of H, all normalized and projectively distinct; rank 9, 10, 11 and 11 for the full matrix and the shortest improved prefix (28, 42, 56 and 76 columns); all n + C(n, 2)(q − 1) + C(n, 3)(q − 1)^2 combinations of at most three columns with leading coefficient 1 (120,232, 418,488, 1,242,600 and 4,203,441 vectors) are nonzero and pairwise distinct, so there is no nonzero codeword of weight ≤ 6 (every six points independent, d ≥ 7); a mutation control (last column replaced by the sum of five others) was rejected for each set; the stated weight-7 codewords have zero syndrome and lie inside the shortest improved prefix (max index 21, 21, 15, 29), so d = 7 for the full and all shortened codes. DOI 10.5281/zenodo.25174657 checked through the DataCite record (VerifyHash, Zenodo, version 1.4.0, issued 2026-12-14, same title, supplement to the finite-geometry-records v1.4.0 GitHub release); zenodo.org itself refused the automated fetch (HTTP 403). codetables.de fetched live for [27, 18]_7 through [29, 20]_7, [41, 31]_7 through [43, 33]_7, [55, 44]_7 through [61, 50]_7 and [75, 64]_8 through [82, 71]_8: longest d = 7 entries [27, 18, 7]_7 (2006-09-05), [41, 31, 7]_7 (2007-01-04), [55, 44, 7]_7 (2013-11-21) and [75, 64, 7]_8 (2003-04-18); lower bound 6 for every claimed entry, upper bound 8 for [28, 19]_7 and [42, 32]_7 and 9 for the other 11. A web search found no longer [n, n − r, 7]_q code for these q and r; the release's literature check (arXiv:2611.14433, arXiv:2305.13838, arXiv:2610.03272, arXiv:1212.5197, MinT) was not re-read. The bundled Python and Magma verifiers were not run"
@@ -37286,11 +37340,11 @@
       "headline": {
         "metric": "points",
         "higher": true,
-        "before": 75,
+        "before": 79,
         "after": 81,
-        "by": "codetables.de (Grassl)",
+        "by": "nondoli11 2026",
         "note": "",
-        "src": "https://www.codetables.de/BKLC/BKLC.php?q=8&n=75&k=64"
+        "src": "https://github.com/nondoli11/classical-code-records"
       }
     },
     {
@@ -37460,6 +37514,12 @@
       ],
       "compared_with": [
         {
+          "text": "nondoli11, classical-code-records, GitHub (8 December 2026): [47, 35, 7]_4 code",
+          "source": "https://github.com/nondoli11/classical-code-records",
+          "recounted": true,
+          "checked": "2026-12-16"
+        },
+        {
           "text": "Grassl, codetables.de (2026-12-14): [46, 34, 7]_4 (quasi-cyclic code of degree 2, GraQC, last modified 2006-01-09), so m_5(11, 4) ≥ 46; [47, 35]_4, [48, 36]_4, [49, 37]_4 and [50, 38]_4 listed with d = 6 (subcodes of shortened extended BCH [64, 54, 6]_4), upper bound 9, 8, 8 and 8, last modified 2001-12-17",
           "source": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=46&k=34",
           "recounted": false,
@@ -37481,7 +37541,7 @@
       "subdir": "releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes",
       "standing": "ahead",
       "holder": "VerifyHash",
-      "note": "49 is 3 above the 46 from Grassl's quasi-cyclic [46, 34, 7]_4 code listed at codetables.de and MinT; m_5(11, 4) ≥ 49. The release's +14 over MinT refers to MinT's own constructive entry of length 35; MinT also lists the 46. Not claimed optimal",
+      "note": "49 is 2 above the 47 from nondoli11's [47, 35, 7]_4 code, published six days earlier (codetables.de and MinT list 46); m_5(11, 4) ≥ 49. Length 47 is not new. Not claimed optimal (corrected 2026-12-16)",
       "verified": {
         "date": "2026-12-14",
         "how": "independent evaluator (written from the definitions, sharing no code with the release) run on the six code files in releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes at commit f26b308 (= tag v1.7.0 of finite-geometry-records), one set at a time: SHA-256 of all 14 files listed in releases/234-record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes/SHA256SUMS matched; GF(4) = F_2[w]/(w^2 + w + 1) with the stated 0, 1, 2 = w, 3 = w + 1 encoding and GF(3) as integers mod 3, field axioms checked exhaustively; H is 12 × 49 of rank 12 (also rank 12 for the 48- and 47-column prefixes), G is 37 × 49 of rank 37 and H·G^T = 0; the last row of H splits the columns into 42 with x_11 = 0 followed by 7 with x_11 = 1; all 169,393 combinations of one, two or three columns with leading coefficient 1 (49 + 3,528 + 165,816) are nonzero and pairwise distinct, so no six columns are linearly dependent (every six points independent, d ≥ 7); a mutation control (last column replaced by the sum of five others) was rejected; the stated weight-7 codeword (columns 0, 2, 3, 7, 10, 16, 18) has zero syndrome and lies inside the 47-column prefix, so d = 7 for the full and both shortened codes. Zenodo DOI 10.5281/zenodo.25183897 checked through the DataCite and Zenodo records (VerifyHash, version 1.7.0, 2026-12-14, same title, supplement to the finite-geometry-records v1.7.0 GitHub release; a second related link points to a repository verifyhash/record-m5-pg9-pg11-pg12-gf3-gf4-d7-codes that does not exist). codetables.de fetched live for [46, 34]_4 through [50, 38]_4: [46, 34, 7]_4 (GraQC, last modified 2006-01-09, upper bound 9); lower bound 6 for [47, 35]_4 (upper bound 9), [48, 36]_4, [49, 37]_4 and [50, 38]_4 (upper bound 8), each last modified 2001-12-17, so no listed d = 7 code with redundancy 12 is longer than 46. MinT fetched live (database last updated 2024-09-05): longest linear OA(4^12, s, 4, 6) listed has s = 46 (Grassl's GraQC code), MinT's own constructive entry has s = 35, and the listed upper bound is s ≤ 154 by the linear programming bound (the release README's table gives 155 under a Rao sphere-packing heading). No separate literature search was run; the sources named in the release's prior-art file (Braun–Kohnert–Wassermann list of new linear codes, arXiv:2610.03272, arXiv:2509.03337) were not re-read. The bundled Python and Magma verifiers were not run"
@@ -37490,11 +37550,11 @@
       "headline": {
         "metric": "points",
         "higher": true,
-        "before": 46,
+        "before": 47,
         "after": 49,
-        "by": "codetables.de (Grassl)",
+        "by": "nondoli11 2026",
         "note": "",
-        "src": "https://www.codetables.de/BKLC/BKLC.php?q=4&n=46&k=34"
+        "src": "https://github.com/nondoli11/classical-code-records"
       }
     },
     {
@@ -80381,6 +80441,12 @@
       "kind": "lost",
       "text": "HQC GF(2^8)/0x11D inversion: Milad Nasr's AES S-box circuits in the NIST Circuit Complexity Project (28 AND at AND-depth 4, 35 AND at AND-depth 3, contributed 2026-09-24) carry over to 0x11D inversion through the field isomorphism with XOR-only changes, beating our 32-AND and 33-AND (AND-depth 4) circuits. We checked both on all 256 inputs.",
       "link": "/research/#hqc"
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "lost",
+      "text": "Six of our geometry results had already been matched or beaten when we published them: caps in PG(5, 9) and PG(4, 13) by XunDi Bai; codes by Joseph Ryan Crawford ([21, 16, 5]_9), Yu, Chen, Sun and Zhu (GF(8), distance 6) and nondoli11 ([28, 19, 7]_7 and [44, 34, 7]_7). Three others improve on the earlier best by less than we first said. We missed this work and have corrected the entries.",
+      "link": "/math/"
     }
   ]
 }
