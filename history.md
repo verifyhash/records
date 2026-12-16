@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-16
 
-**3 verified release(s) published.**
+**4 verified release(s) published.**
 
+- **[`360` — A [[22, 6, 8; 6]] entanglement-assisted quantum code over GF(2)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.24.0)** · `2026-12-16T01:40:22Z` — DOI [`10.5281/zenodo.25263764`](https://doi.org/10.5281/zenodo.25263764) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/360-eaqecc-qubit-22-6-8-c6/SHA256SUMS.ots)
+  - Prior best beaten: Live Grassl EAQECC qubit table (https://eaqecc.codetables.de/qubit.php, last updated 2025-07-10) lists [[22, 6, 7-12; 6]]_2 (from length reduction of [[28, 6, 7; 0]]_2 on https://codetables.de/QECC/QE… ([codetables.de](https://eaqecc.codetables.de/), [codetables.de](https://eaqecc.codetables.de/qubit.php), [codetables.de](https://eaqecc.codetables.de/qutrit.php))
 - **[`359` — A (K2, K1,5)-uniformly resolvable decomposition URD(24; 3, 12)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.88.0)** · `2026-12-16T01:32:16Z` — DOI [`10.5281/zenodo.25263607`](https://doi.org/10.5281/zenodo.25263607) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/359-urd-k2-5star-24-3-12/SHA256SUMS.ots)
   - Prior best beaten: Lee & Keranen (Apr 2025), 'Uniformly resolvable decompositions of K_v into 1-factors and odd n-star factors', arXiv:2504.15148 (https://arxiv.org/abs/2504.15148), Theorem 5.2 solves (K_2, K_{1,n})-URD… ([arXiv:2504.15148](https://arxiv.org/abs/2504.15148), [arXiv:2504.15148v1](https://arxiv.org/html/2504.15148v1), [arXiv:2504.15142](https://arxiv.org/abs/2504.15142))
 - **[`358` — Uniformly resolvable (K2,K1,n)-URD(v;r,s) designs with small r for n = 5, 7, 9, 11](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.87.0)** · `2026-12-16T00:38:16Z` — DOI [`10.5281/zenodo.25262045`](https://doi.org/10.5281/zenodo.25262045) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/358-uniformly-resolvable-k2-k1n-urd-small-r-cells/SHA256SUMS.ots)
