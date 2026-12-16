@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-16
 
-**8 verified release(s) published.**
+**9 verified release(s) published.**
 
+- **[`365` — Integer Heffter array sets IHS(5,3;4) and IHS(7,3;3)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.93.0)** · `2026-12-16T08:50:17Z` — DOI [`10.5281/zenodo.25278267`](https://doi.org/10.5281/zenodo.25278267) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/365-integer-heffter-array-sets-ihs-m-3-c/SHA256SUMS.ots)
+  - Prior best beaten: Morini & Pellegrini, 'An update on the existence of integer Heffter arrays' (arXiv:2510.08302v1, Oct 2025, https://arxiv.org/abs/2510.08302), building on Pellegrini & Traetta (J. Combin. Des. 33, 2025… ([arXiv:2510.08302](https://arxiv.org/abs/2510.08302), [arXiv:2510.08302v1](https://arxiv.org/html/2510.08302v1), [arXiv:2407.15183](https://arxiv.org/abs/2407.15183))
 - **[`364` — A completely quasi-uniform nested Steiner quadruple system of order 22](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.92.0)** · `2026-12-16T06:00:16Z` — DOI [`10.5281/zenodo.25271719`](https://doi.org/10.5281/zenodo.25271719) — BTC [`#980376`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/364-completely-quasi-uniform-nested-steiner-quadruple-system-22/SHA256SUMS.ots)
   - Prior best beaten: Xiao-Nan Lu, 'Completely (Quasi-)Uniform Nested Boolean Steiner Quadruple Systems', arXiv:2509.06663v3 (revised 2025-11-09, https://arxiv.org/html/2509.06663v3) / Journal of Combinatorial Designs 34(3… ([arXiv:2509.06663](https://arxiv.org/abs/2509.06663), [arXiv:2509.06663v3](https://arxiv.org/html/2509.06663v3), [DOI Source](https://doi.org/10.1002/jcd.22016))
 - **[`363` — Orthogonal double covers of K_31, K_43 and K_47 by Hamiltonian paths](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.91.0)** · `2026-12-16T04:20:16Z` — DOI [`10.5281/zenodo.25267562`](https://doi.org/10.5281/zenodo.25267562) — BTC [`#980366`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/363-odc-k31-k43-k47-hamiltonian-paths/SHA256SUMS.ots), [`#980367`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/363-odc-k31-k43-k47-hamiltonian-paths/SHA256SUMS.ots)
