@@ -2397,6 +2397,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25278267",
       "page": null
+    },
+    {
+      "id": "proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25",
+      "title": "Proper transposed sesqui arrays (20,15,16), (28,21,8) and (30,24,25)",
+      "kind": "geometry",
+      "intro": "A (v, e, -, λ_cc, λ_rc : r × c) transposed sesqui array is a binary, equireplicate r × c row-column design on v symbols (each occurring e = rc/v times) satisfying (CC) (any two distinct columns share λ_cc symbols) and (RC) (any row and any column share λ_rc = e symbols). It is proper if property (RR) fails, i.e. row-pair intersection sizes are not constant. In Table 2 of G. Jäger, K. Markström, D. Shcherbak and L.-D. Öhman (arXiv:2406.16444v1, 2024; J. Combin. Des. 33(9):357–372, 2025, DOI:10.1002/jcd.21991), covering admissible parameter sets with 15 ≤ v ≤ 32, the entries (20, 15, 16), (28, 21, 8) and (30, 24, 25) are marked \"?\" (existence undecided: no example, triple array, construction or non-existence proof known). Explicit proper transposed sesqui arrays settle all three parameter sets. The release is in releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25 of the combinatorial-designs repository.",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25279308",
+      "page": null
     }
   ],
   "records": [
@@ -78841,6 +78850,141 @@
         "by": "Morini & Pellegrini (arXiv:2510.08302v1)",
         "note": "Problem 1 smallest open c ≥ 2 case for m = 7 (support 63)",
         "src": "https://arxiv.org/abs/2510.08302"
+      }
+    },
+    {
+      "id": "proper-transposed-sesqui-array-20-15-16",
+      "kind": "geometry",
+      "family": "proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25",
+      "release": "combinatorial-designs",
+      "subdir": "releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25",
+      "commit": "a7f1d5c2d3e6c1ea8629c9cbbb5db782f6e5d6b2",
+      "target": "Proper transposed sesqui array (20, 15, 16)",
+      "ours": "Exists: explicit 15 × 16 proper transposed sesqui array on 20 symbols (e = 12, λ_cc = 11, λ_rc = 12, row-pair intersection sizes {12, 16})",
+      "points": [
+        "SA^T(20, 12, -, 11, 12 : 15 × 16): binary, equireplicate e = 12, (CC) λ_cc = 11, (RC) λ_rc = 12, (RR) fails with intersection sizes {12, 16} (histogram 90 × 12, 15 × 16) · file releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25/designs/array_20_15_16.txt",
+        "verifier releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25/verify_proper_transposed_sesqui_arrays.py · prior-art record releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "G. Jäger, K. Markström, D. Shcherbak and L.-D. Öhman, Enumeration of Row-Column Designs (arXiv:2406.16444v1, 2024; published as Enumeration and Construction of Row-Column Designs, J. Combin. Des. 33(9):357–372, 2025, DOI:10.1002/jcd.21991), Table 2: existence of proper transposed sesqui array marked \"?\" (undecided; no example, triple array, construction or non-existence proof known)",
+          "source": "https://arxiv.org/abs/2406.16444",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Carptopus, Proper transposed sesqui arrays at all Sylvester–Hadamard powers (MathExplore-Notes, 2026): covers only (4t−2, 2t−1, 2t) for t = 2^k (k ≥ 2), disjoint from (20,15,16), (28,21,8) and (30,24,25)",
+          "source": "https://github.com/Carptopus/MathExplore-Notes/tree/master/research/proper-sesqui-all-powers",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "First published explicit proper transposed sesqui array for (v, r, c) = (20, 15, 16), settling an open \"?\" entry in Table 2 of Jäger, Markström, Shcherbak & Öhman (arXiv:2406.16444v1 / JCD 2025)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25 at commit a7f1d5c2d3e6c1ea8629c9cbbb5db782f6e5d6b2 (= annotated tag v1.94.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python using row/column incidence matrices R and C directly from the row-column design definition, sharing no code with the release): verified designs/array_20_15_16.txt (15 × 16 on 20 symbols, binary, equireplicate e = 12, λ_cc = 11, λ_rc = 12, row-pair intersection histogram {12: 90, 16: 15}), designs/array_28_21_8.txt (21 × 8 on 28 symbols, binary, equireplicate e = 6, λ_cc = 15, λ_rc = 6, row-pair intersection histogram {0: 15, 1: 66, 2: 63, 3: 45, 4: 14, 5: 5, 6: 2}), and designs/array_30_24_25.txt (24 × 25 on 30 symbols, binary, equireplicate e = 20, λ_cc = 19, λ_rc = 20, row-pair intersection histogram {20: 240, 25: 36}), confirming (CC), (RC) and properness (non-constant RR) for all three arrays. Bundled verify_proper_transposed_sesqui_arrays.py: passed on all three arrays, rejected all 12 fail-closed mutation tests (cell swap in column 0, cell retag, drop last row, reverse row 0 across each array) and passed the 4 × 4 Latin square properness control, printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25279308 verified via the Zenodo API (matching title, version 1.94.0, date 2026-12-16) and CITATION.cff at commit a7f1d5c. Prior art checked on 2026-12-16: live arXiv:2406.16444v1 HTML Table 2 (confirming \"?\" for (20,15,16), (28,21,8) and (30,24,25)), Crossref API for DOI:10.1002/jcd.21991 (J. Combin. Des. 33(9):357–372, 2025), live arXiv API query for sesqui arrays (no newer paper covering these parameters), arXiv:2607.20275 (oval-based triple arrays, non-proper and disjoint parameters), Carptopus/MathExplore-Notes proper-sesqui-all-powers README (covers only (4t−2, 2t−1, 2t) for t = 2^k, disjoint from these three parameter sets), web search, and PRIOR_ART_PROOF.json sources (arXiv:2406.16444, arXiv:2406.16444v1 HTML, DOI:10.1002/jcd.21991, diva2:1978163, arXiv:1706.02930, arXiv:2607.20275, Carptopus/MathExplore-Notes)."
+      },
+      "doi": "10.5281/zenodo.25279308",
+      "headline": {
+        "metric": "arrays",
+        "higher": true,
+        "before": null,
+        "after": 1,
+        "by": "Jäger, Markström, Shcherbak & Öhman (arXiv:2406.16444v1 / JCD 2025)",
+        "note": "Table 2 entry \"?\" for (20, 15, 16)",
+        "src": "https://arxiv.org/abs/2406.16444"
+      }
+    },
+    {
+      "id": "proper-transposed-sesqui-array-28-21-8",
+      "kind": "geometry",
+      "family": "proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25",
+      "release": "combinatorial-designs",
+      "subdir": "releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25",
+      "commit": "a7f1d5c2d3e6c1ea8629c9cbbb5db782f6e5d6b2",
+      "target": "Proper transposed sesqui array (28, 21, 8)",
+      "ours": "Exists: explicit 21 × 8 proper transposed sesqui array on 28 symbols (e = 6, λ_cc = 15, λ_rc = 6, row-pair intersection sizes {0, 1, 2, 3, 4, 5, 6})",
+      "points": [
+        "SA^T(28, 6, -, 15, 6 : 21 × 8): binary, equireplicate e = 6, (CC) λ_cc = 15, (RC) λ_rc = 6, (RR) fails with intersection sizes {0, 1, 2, 3, 4, 5, 6} · file releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25/designs/array_28_21_8.txt",
+        "verifier releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25/verify_proper_transposed_sesqui_arrays.py · prior-art record releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "G. Jäger, K. Markström, D. Shcherbak and L.-D. Öhman, Enumeration of Row-Column Designs (arXiv:2406.16444v1, 2024; published as Enumeration and Construction of Row-Column Designs, J. Combin. Des. 33(9):357–372, 2025, DOI:10.1002/jcd.21991), Table 2: existence of proper transposed sesqui array marked \"?\" (undecided; no example, triple array, construction or non-existence proof known)",
+          "source": "https://arxiv.org/abs/2406.16444",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Carptopus, Proper transposed sesqui arrays at all Sylvester–Hadamard powers (MathExplore-Notes, 2026): covers only (4t−2, 2t−1, 2t) for t = 2^k (k ≥ 2), disjoint from (20,15,16), (28,21,8) and (30,24,25)",
+          "source": "https://github.com/Carptopus/MathExplore-Notes/tree/master/research/proper-sesqui-all-powers",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "First published explicit proper transposed sesqui array for (v, r, c) = (28, 21, 8), settling an open \"?\" entry in Table 2 of Jäger, Markström, Shcherbak & Öhman (arXiv:2406.16444v1 / JCD 2025)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25 at commit a7f1d5c2d3e6c1ea8629c9cbbb5db782f6e5d6b2 (= annotated tag v1.94.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python using row/column incidence matrices R and C directly from the row-column design definition, sharing no code with the release): verified designs/array_20_15_16.txt (15 × 16 on 20 symbols, binary, equireplicate e = 12, λ_cc = 11, λ_rc = 12, row-pair intersection histogram {12: 90, 16: 15}), designs/array_28_21_8.txt (21 × 8 on 28 symbols, binary, equireplicate e = 6, λ_cc = 15, λ_rc = 6, row-pair intersection histogram {0: 15, 1: 66, 2: 63, 3: 45, 4: 14, 5: 5, 6: 2}), and designs/array_30_24_25.txt (24 × 25 on 30 symbols, binary, equireplicate e = 20, λ_cc = 19, λ_rc = 20, row-pair intersection histogram {20: 240, 25: 36}), confirming (CC), (RC) and properness (non-constant RR) for all three arrays. Bundled verify_proper_transposed_sesqui_arrays.py: passed on all three arrays, rejected all 12 fail-closed mutation tests (cell swap in column 0, cell retag, drop last row, reverse row 0 across each array) and passed the 4 × 4 Latin square properness control, printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25279308 verified via the Zenodo API (matching title, version 1.94.0, date 2026-12-16) and CITATION.cff at commit a7f1d5c. Prior art checked on 2026-12-16: live arXiv:2406.16444v1 HTML Table 2 (confirming \"?\" for (20,15,16), (28,21,8) and (30,24,25)), Crossref API for DOI:10.1002/jcd.21991 (J. Combin. Des. 33(9):357–372, 2025), live arXiv API query for sesqui arrays (no newer paper covering these parameters), arXiv:2607.20275 (oval-based triple arrays, non-proper and disjoint parameters), Carptopus/MathExplore-Notes proper-sesqui-all-powers README (covers only (4t−2, 2t−1, 2t) for t = 2^k, disjoint from these three parameter sets), web search, and PRIOR_ART_PROOF.json sources (arXiv:2406.16444, arXiv:2406.16444v1 HTML, DOI:10.1002/jcd.21991, diva2:1978163, arXiv:1706.02930, arXiv:2607.20275, Carptopus/MathExplore-Notes)."
+      },
+      "doi": "10.5281/zenodo.25279308",
+      "headline": {
+        "metric": "arrays",
+        "higher": true,
+        "before": null,
+        "after": 1,
+        "by": "Jäger, Markström, Shcherbak & Öhman (arXiv:2406.16444v1 / JCD 2025)",
+        "note": "Table 2 entry \"?\" for (28, 21, 8)",
+        "src": "https://arxiv.org/abs/2406.16444"
+      }
+    },
+    {
+      "id": "proper-transposed-sesqui-array-30-24-25",
+      "kind": "geometry",
+      "family": "proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25",
+      "release": "combinatorial-designs",
+      "subdir": "releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25",
+      "commit": "a7f1d5c2d3e6c1ea8629c9cbbb5db782f6e5d6b2",
+      "target": "Proper transposed sesqui array (30, 24, 25)",
+      "ours": "Exists: explicit 24 × 25 proper transposed sesqui array on 30 symbols (e = 20, λ_cc = 19, λ_rc = 20, row-pair intersection sizes {20, 25})",
+      "points": [
+        "SA^T(30, 20, -, 19, 20 : 24 × 25): binary, equireplicate e = 20, (CC) λ_cc = 19, (RC) λ_rc = 20, (RR) fails with intersection sizes {20, 25} (histogram 240 × 20, 36 × 25) · file releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25/designs/array_30_24_25.txt",
+        "verifier releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25/verify_proper_transposed_sesqui_arrays.py · prior-art record releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "G. Jäger, K. Markström, D. Shcherbak and L.-D. Öhman, Enumeration of Row-Column Designs (arXiv:2406.16444v1, 2024; published as Enumeration and Construction of Row-Column Designs, J. Combin. Des. 33(9):357–372, 2025, DOI:10.1002/jcd.21991), Table 2: existence of proper transposed sesqui array marked \"?\" (undecided; no example, triple array, construction or non-existence proof known)",
+          "source": "https://arxiv.org/abs/2406.16444",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Carptopus, Proper transposed sesqui arrays at all Sylvester–Hadamard powers (MathExplore-Notes, 2026): covers only (4t−2, 2t−1, 2t) for t = 2^k (k ≥ 2), disjoint from (20,15,16), (28,21,8) and (30,24,25)",
+          "source": "https://github.com/Carptopus/MathExplore-Notes/tree/master/research/proper-sesqui-all-powers",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "First published explicit proper transposed sesqui array for (v, r, c) = (30, 24, 25), settling an open \"?\" entry in Table 2 of Jäger, Markström, Shcherbak & Öhman (arXiv:2406.16444v1 / JCD 2025)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25 at commit a7f1d5c2d3e6c1ea8629c9cbbb5db782f6e5d6b2 (= annotated tag v1.94.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python using row/column incidence matrices R and C directly from the row-column design definition, sharing no code with the release): verified designs/array_20_15_16.txt (15 × 16 on 20 symbols, binary, equireplicate e = 12, λ_cc = 11, λ_rc = 12, row-pair intersection histogram {12: 90, 16: 15}), designs/array_28_21_8.txt (21 × 8 on 28 symbols, binary, equireplicate e = 6, λ_cc = 15, λ_rc = 6, row-pair intersection histogram {0: 15, 1: 66, 2: 63, 3: 45, 4: 14, 5: 5, 6: 2}), and designs/array_30_24_25.txt (24 × 25 on 30 symbols, binary, equireplicate e = 20, λ_cc = 19, λ_rc = 20, row-pair intersection histogram {20: 240, 25: 36}), confirming (CC), (RC) and properness (non-constant RR) for all three arrays. Bundled verify_proper_transposed_sesqui_arrays.py: passed on all three arrays, rejected all 12 fail-closed mutation tests (cell swap in column 0, cell retag, drop last row, reverse row 0 across each array) and passed the 4 × 4 Latin square properness control, printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25279308 verified via the Zenodo API (matching title, version 1.94.0, date 2026-12-16) and CITATION.cff at commit a7f1d5c. Prior art checked on 2026-12-16: live arXiv:2406.16444v1 HTML Table 2 (confirming \"?\" for (20,15,16), (28,21,8) and (30,24,25)), Crossref API for DOI:10.1002/jcd.21991 (J. Combin. Des. 33(9):357–372, 2025), live arXiv API query for sesqui arrays (no newer paper covering these parameters), arXiv:2607.20275 (oval-based triple arrays, non-proper and disjoint parameters), Carptopus/MathExplore-Notes proper-sesqui-all-powers README (covers only (4t−2, 2t−1, 2t) for t = 2^k, disjoint from these three parameter sets), web search, and PRIOR_ART_PROOF.json sources (arXiv:2406.16444, arXiv:2406.16444v1 HTML, DOI:10.1002/jcd.21991, diva2:1978163, arXiv:1706.02930, arXiv:2607.20275, Carptopus/MathExplore-Notes)."
+      },
+      "doi": "10.5281/zenodo.25279308",
+      "headline": {
+        "metric": "arrays",
+        "higher": true,
+        "before": null,
+        "after": 1,
+        "by": "Jäger, Markström, Shcherbak & Öhman (arXiv:2406.16444v1 / JCD 2025)",
+        "note": "Table 2 entry \"?\" for (30, 24, 25)",
+        "src": "https://arxiv.org/abs/2406.16444"
       }
     }
   ],
