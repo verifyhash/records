@@ -2424,6 +2424,15 @@
       "release": "finite-geometry-records",
       "doi": "10.5281/zenodo.25288613",
       "page": null
+    },
+    {
+      "id": "complete-arcs-pg2-113-size-30-pg2-131-size-34",
+      "title": "Complete arcs in PG(2, 113) (size 30) and PG(2, 131) (size 34): t_2(2, 113) ≤ 30, t_2(2, 131) ≤ 34",
+      "kind": "geometry",
+      "intro": "In the Desarguesian projective plane PG(2, q) of order q, a k-arc is a set of k points with no three collinear, and it is complete (equivalently saturating) if every point of PG(2, q) lies on at least one secant (a line joining two arc points). The invariant t_2(2, q) denotes the smallest size of a complete arc in PG(2, q). Bartoli, Davydov, Faina, Kreshchuk, Marcugini and Pambianco (arXiv:1312.2155v3, revised 2015-06-28, Table 4 and ancillary dataTable4.csv, entries '113, 33' and '131, 36') established the smallest published upper bounds t_2(2, 113) ≤ 33 and t_2(2, 131) ≤ 36 (with companion FOP/lexiarc and random-arc tables giving 40 and 41 in arXiv:1404.0469v3 and 38 and 41 in arXiv:1405.5862v1). Explicit complete arcs of size 30 in PG(2, 113) (covering all 12,883 points) and size 34 in PG(2, 131) (covering all 17,293 points) lower the upper bounds to t_2(2, 113) ≤ 30 and t_2(2, 131) ≤ 34. The release is in releases/369-complete-arcs-pg2-113-size-30-pg2-131-size-34 of the finite-geometry-records repository.",
+      "release": "finite-geometry-records",
+      "doi": "10.5281/zenodo.25289463",
+      "page": null
     }
   ],
   "records": [
@@ -79090,6 +79099,96 @@
         "higher": false,
         "before": 32,
         "after": 31,
+        "by": "Bartoli, Davydov, Faina, Kreshchuk, Marcugini & Pambianco (arXiv:1312.2155v3)",
+        "note": "Table 4 / dataTable4.csv",
+        "src": "https://arxiv.org/abs/1312.2155"
+      }
+    },
+    {
+      "id": "complete-arc-pg2-113-size-30",
+      "kind": "geometry",
+      "family": "complete-arcs-pg2-113-size-30-pg2-131-size-34",
+      "release": "finite-geometry-records",
+      "subdir": "releases/369-complete-arcs-pg2-113-size-30-pg2-131-size-34",
+      "commit": "502e6781a62be2da9bbe2b5e3609808818d2dccb",
+      "target": "Smallest complete arc in PG(2, 113) (12,883 points): upper bound on t_2(2, 113)",
+      "ours": "t_2(2, 113) ≤ 30: explicit complete 30-arc in PG(2, 113) (no three collinear, all 12,883 points covered by secants)",
+      "points": [
+        "complete 30-arc in PG(2, 113): 30 distinct points over F_113, all 4,060 triple determinants nonzero (435 distinct secants, no three collinear), covering all 113^2 + 113 + 1 = 12,883 points of PG(2, 113) · file releases/369-complete-arcs-pg2-113-size-30-pg2-131-size-34/geometry/complete_arc_pg2_113_size30.txt",
+        "verifier releases/369-complete-arcs-pg2-113-size-30-pg2-131-size-34/verify_complete_arcs.py · prior-art record releases/369-complete-arcs-pg2-113-size-30-pg2-131-size-34/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, G. Faina, A. A. Kreshchuk, S. Marcugini and F. Pambianco, Tables, bounds and graphics of the smallest known sizes of complete arcs in the plane PG(2,q) for all q ≤ 160001 and sporadic q in the interval [160801 ... 430007], arXiv:1312.2155v3 (revised 2015-06-28), Table 4 / ancillary dataTable4.csv (entry '113, 33'): t_2(2, 113) ≤ 33",
+          "source": "https://arxiv.org/abs/1312.2155",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Companion FOP/lexiarc and random-arc tables: t_2(2, 113) ≤ 40 in arXiv:1404.0469v3 (ancillary dataTable3.csv, entry '113, 40') and t_2(2, 113) ≤ 38 in arXiv:1405.5862v1 (ancillary dataTable1.csv, entry '113, 38')",
+          "source": "https://arxiv.org/abs/1405.5862",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the published upper bound on t_2(2, 113) from 33 to 30 (3 fewer points); upper bound only, not claimed optimal",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/369-complete-arcs-pg2-113-size-30-pg2-131-size-34 at commit 502e6781a62be2da9bbe2b5e3609808818d2dccb (= tag v1.15.0 of finite-geometry-records): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): confirmed q = 113 is prime, all 30 points in geometry/complete_arc_pg2_113_size30.txt are nonzero and pairwise distinct in PG(2, 113), all C(30, 2) = 435 cross-product secant lines are distinct (proving no three points are collinear; equivalently all C(30, 3) = 4,060 triple determinants are nonzero mod 113), enumerating all q + 1 points on each secant covers all 113^2 + 113 + 1 = 12,883 points of PG(2, 113), and dropping any single point leaves between 45 and 71 uncovered points. Bundled verify_complete_arcs.py: verified 30 distinct points, no three collinear, all 12,883 points covered, all 30 single-point deletions break completeness, and collinearity mutation test rejected, printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25289463 verified via the Zenodo API (matching title, version 1.15.0, date 2026-12-16) and CITATION.cff at commit 502e678. Prior art checked on 2026-12-16: live ancillary CSVs arXiv:1312.2155/anc/dataTable4.csv (entry '113, 33'), arXiv:1404.0469v3/anc/dataTable3.csv (entry '113, 40'), and arXiv:1405.5862v1/anc/dataTable1.csv (entry '113, 38'), web search for complete arcs in PG(2, 113) and t_2(2, 113), and PRIOR_ART_PROOF.json sources (arXiv:1312.2155, arXiv:1404.0469, arXiv:1405.5862, Zenodo search)."
+      },
+      "doi": "10.5281/zenodo.25289463",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 33,
+        "after": 30,
+        "by": "Bartoli, Davydov, Faina, Kreshchuk, Marcugini & Pambianco (arXiv:1312.2155v3)",
+        "note": "Table 4 / dataTable4.csv",
+        "src": "https://arxiv.org/abs/1312.2155"
+      }
+    },
+    {
+      "id": "complete-arc-pg2-131-size-34",
+      "kind": "geometry",
+      "family": "complete-arcs-pg2-113-size-30-pg2-131-size-34",
+      "release": "finite-geometry-records",
+      "subdir": "releases/369-complete-arcs-pg2-113-size-30-pg2-131-size-34",
+      "commit": "502e6781a62be2da9bbe2b5e3609808818d2dccb",
+      "target": "Smallest complete arc in PG(2, 131) (17,293 points): upper bound on t_2(2, 131)",
+      "ours": "t_2(2, 131) ≤ 34: explicit complete 34-arc in PG(2, 131) (no three collinear, all 17,293 points covered by secants)",
+      "points": [
+        "complete 34-arc in PG(2, 131): 34 distinct points over F_131, all 5,984 triple determinants nonzero (561 distinct secants, no three collinear), covering all 131^2 + 131 + 1 = 17,293 points of PG(2, 131) · file releases/369-complete-arcs-pg2-113-size-30-pg2-131-size-34/geometry/complete_arc_pg2_131_size34.txt",
+        "verifier releases/369-complete-arcs-pg2-113-size-30-pg2-131-size-34/verify_complete_arcs.py · prior-art record releases/369-complete-arcs-pg2-113-size-30-pg2-131-size-34/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, G. Faina, A. A. Kreshchuk, S. Marcugini and F. Pambianco, Tables, bounds and graphics of the smallest known sizes of complete arcs in the plane PG(2,q) for all q ≤ 160001 and sporadic q in the interval [160801 ... 430007], arXiv:1312.2155v3 (revised 2015-06-28), Table 4 / ancillary dataTable4.csv (entry '131, 36'): t_2(2, 131) ≤ 36",
+          "source": "https://arxiv.org/abs/1312.2155",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Companion FOP/lexiarc and random-arc tables: t_2(2, 131) ≤ 41 in arXiv:1404.0469v3 (ancillary dataTable3.csv, entry '131, 41') and t_2(2, 131) ≤ 41 in arXiv:1405.5862v1 (ancillary dataTable1.csv, entry '131, 41')",
+          "source": "https://arxiv.org/abs/1405.5862",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the published upper bound on t_2(2, 131) from 36 to 34 (2 fewer points); upper bound only, not claimed optimal",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/369-complete-arcs-pg2-113-size-30-pg2-131-size-34 at commit 502e6781a62be2da9bbe2b5e3609808818d2dccb (= tag v1.15.0 of finite-geometry-records): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): confirmed q = 131 is prime, all 34 points in geometry/complete_arc_pg2_131_size34.txt are nonzero and pairwise distinct in PG(2, 131), all C(34, 2) = 561 cross-product secant lines are distinct (proving no three points are collinear; equivalently all C(34, 3) = 5,984 triple determinants are nonzero mod 131), enumerating all q + 1 points on each secant covers all 131^2 + 131 + 1 = 17,293 points of PG(2, 131), and dropping any single point leaves between 28 and 34 uncovered points. Bundled verify_complete_arcs.py: verified 34 distinct points, no three collinear, all 17,293 points covered, all 34 single-point deletions break completeness, and collinearity mutation test rejected, printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25289463 verified via the Zenodo API (matching title, version 1.15.0, date 2026-12-16) and CITATION.cff at commit 502e678. Prior art checked on 2026-12-16: live ancillary CSVs arXiv:1312.2155/anc/dataTable4.csv (entry '131, 36'), arXiv:1404.0469v3/anc/dataTable3.csv (entry '131, 41'), and arXiv:1405.5862v1/anc/dataTable1.csv (entry '131, 41'), web search for complete arcs in PG(2, 131) and t_2(2, 131), and PRIOR_ART_PROOF.json sources (arXiv:1312.2155, arXiv:1404.0469, arXiv:1405.5862, Zenodo search)."
+      },
+      "doi": "10.5281/zenodo.25289463",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 36,
+        "after": 34,
         "by": "Bartoli, Davydov, Faina, Kreshchuk, Marcugini & Pambianco (arXiv:1312.2155v3)",
         "note": "Table 4 / dataTable4.csv",
         "src": "https://arxiv.org/abs/1312.2155"
