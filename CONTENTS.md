@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**295 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-16 09:04 UTC`).
+**296 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-16 09:09 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -132,6 +132,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `366` | `2026-12-16 09:06:15 UTC` | [**`proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.94.0) | [`10.5281/zenodo.25279308`](https://doi.org/10.5281/zenodo.25279308) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25/SHA256SUMS.ots) | Proper transposed sesqui arrays (20,15,16), (28,21,8) and (30,24,25) |
 | `365` | `2026-12-16 08:50:17 UTC` | [**`integer-heffter-array-sets-ihs-m-3-c`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.93.0) | [`10.5281/zenodo.25278267`](https://doi.org/10.5281/zenodo.25278267) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/365-integer-heffter-array-sets-ihs-m-3-c/SHA256SUMS.ots) | Integer Heffter array sets IHS(5,3;4) and IHS(7,3;3) |
 | `364` | `2026-12-16 06:00:16 UTC` | [**`completely-quasi-uniform-nested-steiner-quadruple-system-22`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.92.0) | [`10.5281/zenodo.25271719`](https://doi.org/10.5281/zenodo.25271719) | [`#980376`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/364-completely-quasi-uniform-nested-steiner-quadruple-system-22/SHA256SUMS.ots) | A completely quasi-uniform nested Steiner quadruple system of order 22 |
 | `363` | `2026-12-16 04:20:16 UTC` | [**`odc-k31-k43-k47-hamiltonian-paths`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.91.0) | [`10.5281/zenodo.25267562`](https://doi.org/10.5281/zenodo.25267562) | [`#980366`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/363-odc-k31-k43-k47-hamiltonian-paths/SHA256SUMS.ots), [`#980367`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/363-odc-k31-k43-k47-hamiltonian-paths/SHA256SUMS.ots) | Orthogonal double covers of K_31, K_43 and K_47 by Hamiltonian paths |

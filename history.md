@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-16
 
-**9 verified release(s) published.**
+**10 verified release(s) published.**
 
+- **[`366` — Proper transposed sesqui arrays (20,15,16), (28,21,8) and (30,24,25)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.94.0)** · `2026-12-16T09:06:15Z` — DOI [`10.5281/zenodo.25279308`](https://doi.org/10.5281/zenodo.25279308) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25/SHA256SUMS.ots)
+  - Prior best beaten: G. Jager, K. Markstrom, D. Shcherbak, and L.-D. Ohman, Enumeration of Row-Column Designs, arXiv:2406.16444v1 (2024), https://arxiv.org/abs/2406.16444 (published as Enumeration and Construction of Row-… ([arXiv:2406.16444](https://arxiv.org/abs/2406.16444), [arXiv:2406.16444v1](https://arxiv.org/html/2406.16444v1), [DOI Source](https://doi.org/10.1002/jcd.21991))
 - **[`365` — Integer Heffter array sets IHS(5,3;4) and IHS(7,3;3)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.93.0)** · `2026-12-16T08:50:17Z` — DOI [`10.5281/zenodo.25278267`](https://doi.org/10.5281/zenodo.25278267) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/365-integer-heffter-array-sets-ihs-m-3-c/SHA256SUMS.ots)
   - Prior best beaten: Morini & Pellegrini, 'An update on the existence of integer Heffter arrays' (arXiv:2510.08302v1, Oct 2025, https://arxiv.org/abs/2510.08302), building on Pellegrini & Traetta (J. Combin. Des. 33, 2025… ([arXiv:2510.08302](https://arxiv.org/abs/2510.08302), [arXiv:2510.08302v1](https://arxiv.org/html/2510.08302v1), [arXiv:2407.15183](https://arxiv.org/abs/2407.15183))
 - **[`364` — A completely quasi-uniform nested Steiner quadruple system of order 22](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.92.0)** · `2026-12-16T06:00:16Z` — DOI [`10.5281/zenodo.25271719`](https://doi.org/10.5281/zenodo.25271719) — BTC [`#980376`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/364-completely-quasi-uniform-nested-steiner-quadruple-system-22/SHA256SUMS.ots)
