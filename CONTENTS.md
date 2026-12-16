@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**302 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-16 14:32 UTC`).
+**303 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-16 14:37 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -132,6 +132,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `373` | `2026-12-16 14:34:24 UTC` | [**`complete-arc-pg2-281-size-58`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.17.0) | [`10.5281/zenodo.25295809`](https://doi.org/10.5281/zenodo.25295809) | [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/373-complete-arc-pg2-281-size-58/SHA256SUMS.ots) | A complete arc of size 58 in PG(2,281) |
 | `372` | `2026-12-16 14:10:17 UTC` | [**`honeymoon-oberwolfach-problem-solutions-n-30-32`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.97.0) | [`10.5281/zenodo.25295097`](https://doi.org/10.5281/zenodo.25295097) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/372-honeymoon-oberwolfach-problem-solutions-n-30-32/SHA256SUMS.ots) | Honeymoon Oberwolfach Problem: solutions for n = 30 and n = 32 |
 | `371` | `2026-12-16 13:50:17 UTC` | [**`honeymoon-oberwolfach-problem-solutions-n-22-24-26`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.96.0) | [`10.5281/zenodo.25294390`](https://doi.org/10.5281/zenodo.25294390) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/371-honeymoon-oberwolfach-problem-solutions-n-22-24-26/SHA256SUMS.ots) | Honeymoon Oberwolfach Problem: solutions for n = 22, 24, 26 |
 | `370` | `2026-12-16 12:34:19 UTC` | [**`smallest-complete-arc-pg2-163`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.16.0) | [`10.5281/zenodo.25291016`](https://doi.org/10.5281/zenodo.25291016) | [`#980410`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/370-smallest-complete-arc-pg2-163/SHA256SUMS.ots) | A complete 38-arc in the projective plane PG(2,163) |
