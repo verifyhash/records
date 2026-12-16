@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-16
 
-**22 verified release(s) published.**
+**23 verified release(s) published.**
 
+- **[`379` — Small (1,2)-saturating sets in PG(2,q) for q = 23, 81, 121, 125, 169](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.22.0)** · `2026-12-16T17:00:23Z` — DOI [`10.5281/zenodo.25300417`](https://doi.org/10.5281/zenodo.25300417) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/379-saturating-sets-pg2q-mu2-q23-81-121-125-169/SHA256SUMS.ots)
+  - Prior best beaten: Explicit published records in Bartoli, Davydov, Giulietti, Marcugini, Pambianco, 'Further results on multiple coverings of the farthest-off points', Adv. Math. Commun. 10(3):613-632 (2016), https://ar… ([arXiv:1506.00392](https://arxiv.org/abs/1506.00392), [arXiv:1506.00392](https://ar5iv.arxiv.org/html/1506.00392), [arXiv:1505.01426](https://arxiv.org/abs/1505.01426))
 - **[`378` — Small (1,mu)-saturating sets in PG(2,q) for mu = 3, 4 and square q = 16, 25, 49, 81, 121, 169](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.21.0)** · `2026-12-16T16:44:17Z` — DOI [`10.5281/zenodo.25299975`](https://doi.org/10.5281/zenodo.25299975) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/SHA256SUMS.ots)
   - Prior best beaten: Bartoli, Davydov, Giulietti, Marcugini, Pambianco, 'Further results on multiple coverings of the farthest-off points' (AMC 10(3):613-632, 2016; https://ar5iv.arxiv.org/html/1506.00392) tabulates mu>=3… ([arXiv:1506.00392](https://ar5iv.arxiv.org/html/1506.00392), [DOI Source](https://doi.org/10.3934/amc.2016030), [arXiv:1505.01426](https://ar5iv.arxiv.org/html/1505.01426))
 - **[`377` — Small (1,2)-saturating sets in PG(2,q) for q = 19, 25, 27, 29, 32, 37, 41, 43, 47, 49](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.20.0)** · `2026-12-16T16:20:58Z` — DOI [`10.5281/zenodo.25299369`](https://doi.org/10.5281/zenodo.25299369) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/377-small-1-2-saturating-sets-pg2q-q19-49/SHA256SUMS.ots)
