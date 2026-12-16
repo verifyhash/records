@@ -2469,6 +2469,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25295097",
       "page": null
+    },
+    {
+      "id": "complete-arc-pg2-307-size-58",
+      "title": "Complete 58-arc in PG(2, 307): t_2(2, 307) ≤ 58",
+      "kind": "geometry",
+      "intro": "In the Desarguesian projective plane PG(2, q) of order q, a k-arc is a set of k points with no three collinear, and it is complete (equivalently saturating) if every point of PG(2, q) lies on at least one secant (a line joining two arc points). The invariant t_2(2, q) denotes the smallest size of a complete arc in PG(2, q). Bartoli, Davydov, Faina, Kreshchuk, Marcugini and Pambianco (arXiv:1312.2155v3, revised 2015-06-28, Table 4 and ancillary dataTable4.csv, entry '307, 62'; journal version J. Geom. 107(1):89-117, 2016) and Bartoli's live complete-arc table (Tabella.html / 307.html, listing t_2(307) = 62) established the smallest published upper bound t_2(2, 307) ≤ 62 (with companion FOP/lexiarc and random-arc tables giving 70 in arXiv:1404.0469v3 and 70 in arXiv:1405.5862v1). An explicit complete 58-arc in PG(2, 307) (58 distinct points over F_307, no three collinear, covering all 307^2 + 307 + 1 = 94,557 points of PG(2, 307)) lowers the upper bound to t_2(2, 307) ≤ 58. The release is in releases/374-complete-arc-pg2-307-size-58 of the finite-geometry-records repository.",
+      "release": "finite-geometry-records",
+      "doi": "10.5281/zenodo.25296037",
+      "page": null
     }
   ],
   "records": [
@@ -79573,6 +79582,51 @@
         "by": "Jerade & Šajna (arXiv:2407.00204v1 / JCMCC 2026)",
         "note": "n ≤ 20 solved; no non-uniform even n = 32, t ≥ 3 solutions published",
         "src": "https://arxiv.org/abs/2407.00204v1"
+      }
+    },
+    {
+      "id": "complete-arc-pg2-307-size-58",
+      "kind": "geometry",
+      "family": "complete-arc-pg2-307-size-58",
+      "release": "finite-geometry-records",
+      "subdir": "releases/374-complete-arc-pg2-307-size-58",
+      "commit": "3e5843f3c31d0d62abc74bbd0807f2cd35c9c584",
+      "target": "Smallest complete arc in PG(2, 307) (94,557 points): upper bound on t_2(2, 307)",
+      "ours": "t_2(2, 307) ≤ 58: explicit complete 58-arc in PG(2, 307) (no three collinear, all 94,557 points covered by secants)",
+      "points": [
+        "complete 58-arc in PG(2, 307): 58 distinct points over F_307, all 30,856 triple determinants nonzero (1,653 distinct secants, no three collinear), covering all 307^2 + 307 + 1 = 94,557 points of PG(2, 307) · file releases/374-complete-arc-pg2-307-size-58/geometry/complete_arc_pg2_307_size58.txt",
+        "verifier releases/374-complete-arc-pg2-307-size-58/verify_complete_arcs_pg2q.py · prior-art record releases/374-complete-arc-pg2-307-size-58/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, G. Faina, A. A. Kreshchuk, S. Marcugini and F. Pambianco, Tables, bounds and graphics of the smallest known sizes of complete arcs in the plane PG(2,q) for all q ≤ 160001 and sporadic q in the interval [160801 ... 430007], arXiv:1312.2155v3 (revised 2015-06-28; journal version J. Geom. 107(1):89-117, 2016, doi:10.1007/s00022-015-0277-z), Table 4 / ancillary dataTable4.csv (entry '307, 62') and D. Bartoli's live complete-arc table (Tabella.html / 307.html, t_2(307) = 62): t_2(2, 307) ≤ 62",
+          "source": "https://arxiv.org/abs/1312.2155",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Companion FOP/lexiarc and random-arc tables: t_2(2, 307) ≤ 70 in arXiv:1404.0469v3 (ancillary dataTable3.csv, entry '307, 70') and t_2(2, 307) ≤ 70 in arXiv:1405.5862v1 (ancillary dataTable1.csv, entry '307, 70')",
+          "source": "https://arxiv.org/abs/1405.5862",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the published upper bound on t_2(2, 307) from 62 to 58 (4 fewer points); upper bound only, not claimed optimal",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/374-complete-arc-pg2-307-size-58 at commit 3e5843f3c31d0d62abc74bbd0807f2cd35c9c584 (= tag v1.18.0 of finite-geometry-records): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): confirmed q = 307 is prime, all 58 points in geometry/complete_arc_pg2_307_size58.txt are nonzero and pairwise distinct in PG(2, 307), all C(58, 2) = 1,653 cross-product secant lines are distinct (proving no three points are collinear; equivalently all C(58, 3) = 30,856 triple determinants are nonzero mod 307), enumerating all q + 1 = 308 points on each secant covers all 307^2 + 307 + 1 = 94,557 points of PG(2, 307), and dropping any single point leaves between 35 and 101 uncovered points. Bundled verify_complete_arcs_pg2q.py --selftest: verified 58 distinct points, no three collinear, all 94,557 points covered, and rejected fail-closed mutation tests (point deletion, duplication, substitution), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25296037 verified via the Zenodo API (matching title, version 1.18.0, date 2026-12-16) and CITATION.cff at commit 3e5843f. Prior art checked on 2026-12-16: live ancillary CSVs arXiv:1312.2155v3/anc/dataTable4.csv (entry '307, 62'), arXiv:1404.0469v3/anc/dataTable3.csv (entry '307, 70'), and arXiv:1405.5862v1/anc/dataTable1.csv (entry '307, 70'), D. Bartoli's live tables (https://cage.ugent.be/~dbartoli/Tabella.html and https://cage.ugent.be/~dbartoli/307.html, listing t_2(307) = 62), web search for complete arcs in PG(2, 307) and t_2(2, 307), and PRIOR_ART_PROOF.json sources (arXiv:1312.2155, J. Geom. 107(1):89-117, arXiv:1404.0469, arXiv:1405.5862, arXiv:1609.05657, arXiv:1702.07939)."
+      },
+      "doi": "10.5281/zenodo.25296037",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 62,
+        "after": 58,
+        "by": "Bartoli, Davydov, Faina, Kreshchuk, Marcugini & Pambianco (arXiv:1312.2155v3)",
+        "note": "Table 4 / dataTable4.csv & Bartoli live table",
+        "src": "https://arxiv.org/abs/1312.2155"
       }
     }
   ],
