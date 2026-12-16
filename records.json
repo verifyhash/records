@@ -2451,6 +2451,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25294390",
       "page": null
+    },
+    {
+      "id": "honeymoon-oberwolfach-problem-solutions-n-30-32",
+      "title": "Honeymoon Oberwolfach Problem: solutions for n = 30 and n = 32",
+      "kind": "geometry",
+      "intro": "A solution to the Honeymoon Oberwolfach Problem HOP(2m_1, ..., 2m_t) with n = m_1 + ... + m_t (every m_i ≥ 2) is a decomposition of the multigraph K_{2n} + (2n − 3)I (where I is a perfect matching of K_{2n} representing the n couples) into 2n − 2 spanning 2-factors, each a disjoint union of t I-alternating cycles of lengths 2m_1, ..., 2m_t. Prior literature settles uniform cycle lengths (m_1 = ... = m_t), all m_i ≡ 0 (mod 4), odd-n families (Lepine & Šajna, J. Combin. Des. 27 (2019), 420–447), all parameter tuples with n ≤ 20 (Jerade & Šajna, arXiv:2407.00204v1 / JCMCC 128 (2026), 97–118), generalized HOP cases with t = 1, specific t = 2 congruences, or odd n with small m (Akbari, arXiv:2603.05736 and arXiv:2607.01130), and VerifyHash’s earlier dataset for n = 22, 24, 26 (doi:10.5281/zenodo.25294390), leaving non-uniform even n ∈ {30, 32} with t ≥ 3 cycles (and not all m_i ≡ 0 mod 4) open. This dataset provides 60 explicit, independently verified solutions in that open regime: 7 distinct cycle types for n = 30 and 53 for n = 32. The release is in releases/372-honeymoon-oberwolfach-problem-solutions-n-30-32 of the combinatorial-designs repository.",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25295097",
+      "page": null
     }
   ],
   "records": [
@@ -79407,6 +79416,108 @@
         "after": 101,
         "by": "Jerade & Šajna (arXiv:2407.00204v1 / JCMCC 2026)",
         "note": "n ≤ 20 solved; no non-uniform even n = 26, t ≥ 3 solutions published",
+        "src": "https://arxiv.org/abs/2407.00204v1"
+      }
+    },
+    {
+      "id": "hop-even-n-30",
+      "kind": "geometry",
+      "family": "honeymoon-oberwolfach-problem-solutions-n-30-32",
+      "release": "combinatorial-designs",
+      "subdir": "releases/372-honeymoon-oberwolfach-problem-solutions-n-30-32",
+      "commit": "28cf30273626069021dcd1e8205cae79091736c9",
+      "target": "Honeymoon Oberwolfach Problem HOP(2m_1, ..., 2m_t) for n = 30 (non-uniform, t ≥ 3)",
+      "ours": "7 explicit solutions (7 distinct non-uniform cycle types, t ∈ {3, 4, 8, 9, 10}, 2 with ≥ 2 copies of m_i = 2, 60 vertices, 58 2-factors each)",
+      "points": [
+        "7 distinct non-uniform HOP(2m_1, ..., 2m_t) solutions for n = 30 (t ∈ [3, 10], none with all m_i ≡ 0 mod 4) · file releases/372-honeymoon-oberwolfach-problem-solutions-n-30-32/designs/hop_n30.json",
+        "verifier releases/372-honeymoon-oberwolfach-problem-solutions-n-30-32/verify_hop_n30_n32.py · prior-art record releases/372-honeymoon-oberwolfach-problem-solutions-n-30-32/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "M. R. Jerade and M. Šajna, The Honeymoon Oberwolfach Problem: small cases (arXiv:2407.00204v1; J. Combin. Math. Combin. Comput. 128 (2026), 97–118): solves all HOP(2m_1, ..., 2m_t) with n ≤ 20; no non-uniform even-n cases with n ≥ 30 and t ≥ 3",
+          "source": "https://arxiv.org/abs/2407.00204v1",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "D. Lepine and M. Šajna, On the Honeymoon Oberwolfach Problem (J. Combin. Des. 27 (2019), 420–447, DOI:10.1002/jcd.21656): solves uniform m_1 = ... = m_t, all m_i ≡ 0 (mod 4), odd-n families, and n ≤ 9",
+          "source": "https://doi.org/10.1002/jcd.21656",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "M. Akbari, On the Generalized Honeymoon Oberwolfach Problem (arXiv:2603.05736) and A complete solution to the generalized honeymoon Oberwolfach problem with one round table (arXiv:2607.01130): solves generalized HOP for t = 1, specific t = 2 congruences, and odd-n cases with m ≤ 10",
+          "source": "https://arxiv.org/abs/2603.05736",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "First published explicit non-uniform t ≥ 3 solutions of HOP(2m_1, ..., 2m_t) for even n = 30 (7 distinct cycle types beyond the n ≤ 20 bound of Jerade & Šajna)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/372-honeymoon-oberwolfach-problem-solutions-n-30-32 at commit 28cf30273626069021dcd1e8205cae79091736c9 (= annotated tag v1.97.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python directly from the HOP definition, sharing no code with the release): verified all 60 explicit solutions across designs/hop_n30.json (7 distinct non-uniform cycle types, t ∈ {3, 4, 8, 9, 10}, 2 with at least two m_i = 2) and designs/hop_n32.json (53 distinct non-uniform cycle types, t ∈ [3, 13], 17 with at least two m_i = 2), confirming for every record that couples I form a perfect matching of K_{2n}, there are 2n − 2 spanning 2-factors whose cycle-length multisets match cycle_lengths, every cycle strictly alternates I-edges and non-I-edges, the union of all factors is exactly K_{2n} + (2n − 3)I (multiplicity 2n − 2 on I-edges and 1 on all non-I-edges), and zero records have uniform cycle lengths or all m_i ≡ 0 (mod 4). Bundled verify_hop_n30_n32.py: passed on all 60 solutions and rejected all 5/5 fail-closed mutation tests, printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25295097 verified via the Zenodo API (matching title, version 1.97.0, date 2026-12-16) and CITATION.cff at commit 28cf302. Prior art checked on 2026-12-16: live arXiv API query for \"honeymoon oberwolfach\" (returning only arXiv:2407.00204v1, arXiv:2603.05736v1, and arXiv:2607.01130v1), web search, and PRIOR_ART_PROOF.json sources (arXiv:2407.00204v1, arXiv:2603.05736, arXiv:2607.01130, DOI:10.1002/jcd.21656, DOI:10.61091/jcmcc128-06, arXiv:2407.21745, and Zenodo 10.5281/zenodo.25294390 covering n = 22, 24, 26)."
+      },
+      "doi": "10.5281/zenodo.25295097",
+      "headline": {
+        "metric": "solutions",
+        "higher": true,
+        "before": null,
+        "after": 7,
+        "by": "Jerade & Šajna (arXiv:2407.00204v1 / JCMCC 2026)",
+        "note": "n ≤ 20 solved; no non-uniform even n = 30, t ≥ 3 solutions published",
+        "src": "https://arxiv.org/abs/2407.00204v1"
+      }
+    },
+    {
+      "id": "hop-even-n-32",
+      "kind": "geometry",
+      "family": "honeymoon-oberwolfach-problem-solutions-n-30-32",
+      "release": "combinatorial-designs",
+      "subdir": "releases/372-honeymoon-oberwolfach-problem-solutions-n-30-32",
+      "commit": "28cf30273626069021dcd1e8205cae79091736c9",
+      "target": "Honeymoon Oberwolfach Problem HOP(2m_1, ..., 2m_t) for n = 32 (non-uniform, t ≥ 3)",
+      "ours": "53 explicit solutions (53 distinct non-uniform cycle types, t ∈ [3, 13], 17 with ≥ 2 copies of m_i = 2, 64 vertices, 62 2-factors each)",
+      "points": [
+        "53 distinct non-uniform HOP(2m_1, ..., 2m_t) solutions for n = 32 (t ∈ [3, 13], none with all m_i ≡ 0 mod 4) · file releases/372-honeymoon-oberwolfach-problem-solutions-n-30-32/designs/hop_n32.json",
+        "verifier releases/372-honeymoon-oberwolfach-problem-solutions-n-30-32/verify_hop_n30_n32.py · prior-art record releases/372-honeymoon-oberwolfach-problem-solutions-n-30-32/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "M. R. Jerade and M. Šajna, The Honeymoon Oberwolfach Problem: small cases (arXiv:2407.00204v1; J. Combin. Math. Combin. Comput. 128 (2026), 97–118): solves all HOP(2m_1, ..., 2m_t) with n ≤ 20; no non-uniform even-n cases with n ≥ 30 and t ≥ 3",
+          "source": "https://arxiv.org/abs/2407.00204v1",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "D. Lepine and M. Šajna, On the Honeymoon Oberwolfach Problem (J. Combin. Des. 27 (2019), 420–447, DOI:10.1002/jcd.21656): solves uniform m_1 = ... = m_t, all m_i ≡ 0 (mod 4), odd-n families, and n ≤ 9",
+          "source": "https://doi.org/10.1002/jcd.21656",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "M. Akbari, On the Generalized Honeymoon Oberwolfach Problem (arXiv:2603.05736) and A complete solution to the generalized honeymoon Oberwolfach problem with one round table (arXiv:2607.01130): solves generalized HOP for t = 1, specific t = 2 congruences, and odd-n cases with m ≤ 10",
+          "source": "https://arxiv.org/abs/2603.05736",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "First published explicit non-uniform t ≥ 3 solutions of HOP(2m_1, ..., 2m_t) for even n = 32 (53 distinct cycle types beyond the n ≤ 20 bound of Jerade & Šajna)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/372-honeymoon-oberwolfach-problem-solutions-n-30-32 at commit 28cf30273626069021dcd1e8205cae79091736c9 (= annotated tag v1.97.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python directly from the HOP definition, sharing no code with the release): verified all 60 explicit solutions across designs/hop_n30.json (7 distinct non-uniform cycle types, t ∈ {3, 4, 8, 9, 10}, 2 with at least two m_i = 2) and designs/hop_n32.json (53 distinct non-uniform cycle types, t ∈ [3, 13], 17 with at least two m_i = 2), confirming for every record that couples I form a perfect matching of K_{2n}, there are 2n − 2 spanning 2-factors whose cycle-length multisets match cycle_lengths, every cycle strictly alternates I-edges and non-I-edges, the union of all factors is exactly K_{2n} + (2n − 3)I (multiplicity 2n − 2 on I-edges and 1 on all non-I-edges), and zero records have uniform cycle lengths or all m_i ≡ 0 (mod 4). Bundled verify_hop_n30_n32.py: passed on all 60 solutions and rejected all 5/5 fail-closed mutation tests, printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25295097 verified via the Zenodo API (matching title, version 1.97.0, date 2026-12-16) and CITATION.cff at commit 28cf302. Prior art checked on 2026-12-16: live arXiv API query for \"honeymoon oberwolfach\" (returning only arXiv:2407.00204v1, arXiv:2603.05736v1, and arXiv:2607.01130v1), web search, and PRIOR_ART_PROOF.json sources (arXiv:2407.00204v1, arXiv:2603.05736, arXiv:2607.01130, DOI:10.1002/jcd.21656, DOI:10.61091/jcmcc128-06, arXiv:2407.21745, and Zenodo 10.5281/zenodo.25294390 covering n = 22, 24, 26)."
+      },
+      "doi": "10.5281/zenodo.25295097",
+      "headline": {
+        "metric": "solutions",
+        "higher": true,
+        "before": null,
+        "after": 53,
+        "by": "Jerade & Šajna (arXiv:2407.00204v1 / JCMCC 2026)",
+        "note": "n ≤ 20 solved; no non-uniform even n = 32, t ≥ 3 solutions published",
         "src": "https://arxiv.org/abs/2407.00204v1"
       }
     }
