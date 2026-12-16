@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-16
 
-**18 verified release(s) published.**
+**19 verified release(s) published.**
 
+- **[`375` — Quaternary conference matrix of order 58](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.98.0)** · `2026-12-16T15:28:16Z` — DOI [`10.5281/zenodo.25297699`](https://doi.org/10.5281/zenodo.25297699) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/375-quaternary-conference-matrix-order-58/SHA256SUMS.ots)
+  - Prior best beaten: R. Egan, I. Kotsireas, S. London, and P. O Cathain, 'Recent progress in the construction of Hadamard matrices', arXiv:2610.27175v3 (revised 13 Dec 2026), https://arxiv.org/html/2610.27175v3 — Table 3 … ([arXiv:2610.27175](https://arxiv.org/abs/2610.27175), [arXiv:2610.27175v3](https://arxiv.org/html/2610.27175v3), [arXiv:2612.12658](https://arxiv.org/abs/2612.12658))
 - **[`374` — A complete arc of size 58 in PG(2,307)](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.18.0)** · `2026-12-16T14:42:17Z` — DOI [`10.5281/zenodo.25296037`](https://doi.org/10.5281/zenodo.25296037) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/374-complete-arc-pg2-307-size-58/SHA256SUMS.ots)
   - Prior best beaten: t_2(2,307) <= 62 in D. Bartoli, A.A. Davydov, G. Faina, A.A. Kreshchuk, S. Marcugini, F. Pambianco, 'Tables, bounds and graphics of the smallest known sizes of complete arcs in the plane PG(2,q) for a… ([arXiv:1312.2155](https://arxiv.org/abs/1312.2155), [arxiv.org](https://arxiv.org/e-print/1312.2155), [cage.ugent.be](https://cage.ugent.be/~dbartoli/Tabella.html))
 - **[`373` — A complete arc of size 58 in PG(2,281)](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.17.0)** · `2026-12-16T14:34:24Z` — DOI [`10.5281/zenodo.25295809`](https://doi.org/10.5281/zenodo.25295809) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/373-complete-arc-pg2-281-size-58/SHA256SUMS.ots)
