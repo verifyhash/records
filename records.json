@@ -2379,6 +2379,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25267562",
       "page": null
+    },
+    {
+      "id": "completely-quasi-uniform-nested-sqs-22",
+      "title": "A completely quasi-uniform nested Steiner quadruple system of order 22",
+      "kind": "geometry",
+      "intro": "A nested Steiner quadruple system SQS(v) partitions each 4-block into two unordered nested pairs {a, b | c, d}; it is completely quasi-uniform if every 2-subset of the v points occurs as a nested pair and pair multiplicities differ by at most 1 (without all being equal). By Theorem 2.6 of Xiao-Nan Lu (arXiv:2509.06663v3 / J. Combin. Des. 34(3):139–156, 2026, DOI:10.1002/jcd.22016), admissibility requires v ≡ 4 (mod 6) with every pair having multiplicity (v − 4)/6 or (v + 2)/6. Previously, completely quasi-uniform nested SQS(v) were known only for v = 10 (Lu Example 5.1) and Boolean orders v = 2^m with even m ≥ 4 (v = 16, 64, 256, …, Lu Theorem 3.7; v = 16 also in Chee et al., J. Combin. Des. 33(5):177–187, 2025, arXiv:2410.14417 Example 4.18), leaving v = 22 as the smallest open order. An explicit Z_11-cyclic construction on Z_11 × {0, 1} with 35 base nested blocks (385 blocks, 1,540 triples covered once, all 231 pairs occurring with multiplicity profile 154 × 3 + 77 × 4 = 770) settles v = 22. The release is in releases/364-completely-quasi-uniform-nested-steiner-quadruple-system-22 of the combinatorial-designs repository.",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25271719",
+      "page": null
     }
   ],
   "records": [
@@ -78688,6 +78697,51 @@
         "by": "M. A. Ollis (arXiv:2512.23802v1)",
         "note": "third smallest open odd order (prime ≡ 3 mod 4, 2n + 1 = 95 composite)",
         "src": "https://arxiv.org/abs/2512.23802v1"
+      }
+    },
+    {
+      "id": "completely-quasi-uniform-nested-sqs-22",
+      "kind": "geometry",
+      "family": "completely-quasi-uniform-nested-sqs-22",
+      "release": "combinatorial-designs",
+      "subdir": "releases/364-completely-quasi-uniform-nested-steiner-quadruple-system-22",
+      "commit": "ebe076b8135c5ec76ce098b669d2fbef3a4d2798",
+      "target": "Completely quasi-uniform nested SQS(22)",
+      "ours": "Exists: explicit Z_11-cyclic completely quasi-uniform nested SQS(22) (35 base nested blocks, 385 blocks, 1,540 triples covered once, all 231 nested pairs with multiplicity profile 154 × 3 + 77 × 4 = 770)",
+      "points": [
+        "Completely quasi-uniform nested SQS(22): 385 blocks (35 Z_11-orbits), 1,540 triples each covered once, 231/231 pairs with multiplicities 154 × 3 + 77 × 4 = 770 · file releases/364-completely-quasi-uniform-nested-steiner-quadruple-system-22/designs/nsqs_22_base_nested_blocks.txt",
+        "verifier releases/364-completely-quasi-uniform-nested-steiner-quadruple-system-22/verify_nsqs22.py · prior-art record releases/364-completely-quasi-uniform-nested-steiner-quadruple-system-22/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Xiao-Nan Lu, Completely (Quasi-)Uniform Nested Boolean Steiner Quadruple Systems (arXiv:2509.06663v3, revised 2025-11-09; J. Combin. Des. 34(3):139–156, 2026, DOI:10.1002/jcd.22016): known completely quasi-uniform nested SQS(v) for admissible v ≡ 4 (mod 6) are v = 10 (Example 5.1) and Boolean orders v = 2^m with even m ≥ 4 (Theorem 3.7), leaving v = 22 as the smallest open order",
+          "source": "https://arxiv.org/html/2509.06663v3",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Y. M. Chee, H. M. Kiah, H. Zhang, and X. Zhang, Pairs in Nested Steiner Quadruple Systems (J. Combin. Des. 33(5):177–187, 2025, arXiv:2410.14417): Example 4.18 constructs v = 16; v = 22 left open",
+          "source": "https://arxiv.org/abs/2410.14417",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "First published explicit completely quasi-uniform nested SQS(22), settling the smallest open admissible order v ≡ 4 (mod 6) left open by Lu (arXiv:2509.06663v3 / J. Combin. Des. 2026)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/364-completely-quasi-uniform-nested-steiner-quadruple-system-22 at commit ebe076b8135c5ec76ce098b669d2fbef3a4d2798 (= annotated tag v1.92.0 of combinatorial-designs): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python directly from the nested SQS(22) definition, sharing no code with the release): expanded all 35 base nested blocks from designs/nsqs_22_base_nested_blocks.txt under Z_11 translation on Z_11 × {0, 1}, verified 385 distinct 4-blocks covering all 1,540 3-subsets of {0, …, 21} exactly once, and verified all 231 unordered pairs appear as nested pairs with exact multiplicity profile 154 × 3 + 77 × 4 = 770. Bundled verify_nsqs22.py: passed on designs/nsqs_22_base_nested_blocks.txt, rejected all 5 fail-closed mutation tests and accepted the invariance check, printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25271719 verified via doi.org redirect, the Zenodo API (matching title and DOI), and CITATION.cff at commit ebe076b. Prior art checked on 2026-12-16: live arXiv:2509.06663v3 HTML (Xiao-Nan Lu, Theorem 2.6, Theorem 3.7, Section 5 / Example 5.1), Crossref API for DOI:10.1002/jcd.22016 (J. Combin. Des. 34(3):139–156), live arXiv API query and web search for nested Steiner quadruple systems of order 22 (no prior construction found), and PRIOR_ART_PROOF.json sources (arXiv:2509.06663, arXiv:2410.14417, arXiv:2505.23881, arXiv:2610.25951, arXiv:2612.09476, DOI:10.1002/jcd.22016)."
+      },
+      "doi": "10.5281/zenodo.25271719",
+      "headline": {
+        "metric": "blocks",
+        "higher": true,
+        "before": null,
+        "after": 385,
+        "by": "Xiao-Nan Lu (arXiv:2509.06663v3 / J. Combin. Des. 2026)",
+        "note": "smallest open admissible order v ≡ 4 (mod 6)",
+        "src": "https://arxiv.org/html/2509.06663v3"
       }
     }
   ],
