@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-16
 
-**25 verified release(s) published.**
+**26 verified release(s) published.**
 
+- **[`382` — Small (1,mu)-saturating sets in PG(2,q) for mu = 2, 3, 4](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.24.0)** · `2026-12-16T20:54:30Z` — DOI [`10.5281/zenodo.25306601`](https://doi.org/10.5281/zenodo.25306601) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/382-small-1-mu-saturating-sets-pg2q-mu-2-3-4/SHA256SUMS.ots)
+  - Prior best beaten: Bartoli, Davydov, Giulietti, Marcugini, Pambianco, 'Further results on multiple coverings of the farthest-off points', Adv. Math. Commun. 10 (2016) 613-632 (https://arxiv.org/abs/1506.00392, live HTML… ([arXiv:1506.00392](https://arxiv.org/abs/1506.00392), [arXiv:1506.00392](https://ar5iv.arxiv.org/html/1506.00392), [arXiv:1505.01426](https://ar5iv.arxiv.org/html/1505.01426))
 - **[`381` — R-harmonious sequences for all nine non-abelian groups of order 16](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.99.0)** · `2026-12-16T20:26:16Z` — DOI [`10.5281/zenodo.25305922`](https://doi.org/10.5281/zenodo.25305922) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/381-r-harmonious-groups-order-16/SHA256SUMS.ots)
   - Prior best beaten: Mohammad Javaheri, 'R-harmonious groups' / 'On groups with an adjacent product property', arXiv:2512.08830v2 (submitted Dec 2025, revised Nov 2026), https://arxiv.org/abs/2512.08830, Table 2: establis… ([arXiv:2512.08830](https://arxiv.org/abs/2512.08830), [arxiv.org](https://arxiv.org/src/2512.08830), [arXiv:2511.13430](https://arxiv.org/abs/2511.13430))
 - **[`380` — Small (1,3)- and (1,4)-saturating sets in PG(2,q) for prime q = 13..113](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.23.0)** · `2026-12-16T17:15:39Z` — DOI [`10.5281/zenodo.25300986`](https://doi.org/10.5281/zenodo.25300986) — BTC [`#980444`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/380-mu-saturating-sets-pg2q-mu3-mu4-prime-q-13-113/SHA256SUMS.ots)
