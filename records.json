@@ -2334,6 +2334,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25262045",
       "page": null
+    },
+    {
+      "id": "uniformly-resolvable-k2-k15-urd-24-3-12",
+      "title": "Uniformly resolvable (K_2, K_{1,5})-decomposition URD(K_24; 3, 12)",
+      "kind": "geometry",
+      "intro": "A (K_2, K_{1,5})-URD(K_24; r, s) partitions the 276 edges of K_24 into r 1-factors (perfect matchings) and s K_{1,5}-factors (spanning unions of 4 vertex-disjoint 5-stars). Necessary conditions for v = 24 = 6m (m = 4 even) require s = 6x and r = 23 − 10x for 0 ≤ x ≤ 2. Theorem 5.2 of J. Lee and M. Keranen (arXiv:2504.15148v1, 21 Apr 2025) settles (K_2, K_{1,n})-URD(K_v; r, s) for odd n ≥ 3 and even m ≥ 4 only for r ≥ m + 2n − 1 (giving r ≥ 13, s ≤ 6 for v = 24, n = 5, m = 4, covering only (24; 23, 0) and (24; 13, 6) and explicitly leaving r < 13 open; companion papers arXiv:2312.09371 and arXiv:2504.15142v1 settle only r = 1, which is inadmissible for v = 24 since r ≡ 3 mod 10). An explicit decomposition settles (v, r, s) = (24, 3, 12) (x = 2), the smallest order v in the unresolved small-r region for n = 5, lowering the minimum achieved number of 1-factors r from 13 → 3 and equivalently raising the maximum achieved number of K_{1,5}-factors s from 6 → 12. The release is in releases/359-urd-k2-5star-24-3-12 of the combinatorial-designs repository. 1-factors = minimum achieved number of 1-factors r (lower is better; equivalently maximum K_{1,5}-factors s).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25263607",
+      "page": null
     }
   ],
   "records": [
@@ -78141,6 +78150,51 @@
         "after": 13,
         "by": "J. Lee & M. Keranen (arXiv:2504.15148v1)",
         "note": "Theorem 5.2 settles r ≥ m + 2n − 1 = 57 (s ≤ 204); achieves minimum admissible r = 13 (s = 228)",
+        "src": "https://arxiv.org/abs/2504.15148"
+      }
+    },
+    {
+      "id": "urd-k2-k15-v24-r3-s12",
+      "kind": "geometry",
+      "family": "uniformly-resolvable-k2-k15-urd-24-3-12",
+      "release": "combinatorial-designs",
+      "subdir": "releases/359-urd-k2-5star-24-3-12",
+      "commit": "58115f3074aacded958a10febb60dddb27693ac8",
+      "target": "Minimum 1-factors r in a uniformly resolvable (K_2, K_{1,5})-decomposition URD(K_24; r, s) of K_24 (m = 4)",
+      "ours": "r = 3, s = 12 (x = 2): explicit (K_2, K_{1,5})-URD(K_24; 3, 12) attaining the minimum admissible r = 3 and maximum admissible s = 12 for K_24",
+      "points": [
+        "Explicit (K_2, K_{1,5})-URD(K_24; 3, 12): 3 1-factors and 12 K_{1,5}-factors partitioning all 276 edges of K_24 (lowers minimum r from 13 → 3 and raises maximum s from 6 → 12, attaining the extreme admissible pair x = 2) · design releases/359-urd-k2-5star-24-3-12/designs/urd_24_3_12_n5.json",
+        "verifier releases/359-urd-k2-5star-24-3-12/verify_urd_24_3_12_n5.py · prior-art record releases/359-urd-k2-5star-24-3-12/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "J. Lee and M. Keranen, Uniformly resolvable decompositions of K_v into 1-factors and odd n-star factors (arXiv:2504.15148v1, 21 Apr 2025), Theorem 5.2: settles (K_2, K_{1,n})-URD(K_v; r, s) for v = m(n + 1) with odd n ≥ 3 and even m ≥ 4 only for r ≥ m + 2n − 1 (giving r ≥ 13, s ≤ 6 for v = 24, n = 5, m = 4, covering only (24; 23, 0) and (24; 13, 6) and explicitly leaving r < 13 open)",
+          "source": "https://arxiv.org/abs/2504.15148",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "J. Lee and M. Keranen, arXiv:2504.15142v1 (2025) and arXiv:2312.09371 / Australas. J. Combin. 92(2) (2025) 116–141 (settle only r = 1, requiring v ≡ 12 mod 30 for n = 5, inadmissible for v = 24 where r ≡ 3 mod 10); J. Lee PhD dissertation (doi:10.37099/mtu.dc.etdr/1940, 2025) confirms the small-r (r ≥ 3) regime remains open",
+          "source": "https://arxiv.org/abs/2504.15142",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers minimum achieved 1-factors r from 13 to 3 (and raises maximum K_{1,5}-factors s from 6 to 12) for (K_2, K_{1,5})-URD(K_24; r, s), attaining the extreme admissible pair x = 2 below Lee & Keranen Theorem 5.2 and completely settling K_24 for n = 5",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/359-urd-k2-5star-24-3-12 at commit 58115f3074aacded958a10febb60dddb27693ac8 (= annotated tag v1.88.0 of combinatorial-designs): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python directly from the URD definition, sharing no code with the release): checked designs/urd_24_3_12_n5.json (v = 24, n = 5, m = 4, r = 3, s = 12, |E(K_24)| = 276 = 240 star edges + 36 1-factor edges); verified that all 12 star factors are spanning unions of 4 vertex-disjoint K_{1,5} stars, all 3 1-factors are perfect matchings of 12 edges, and the 15 factors partition E(K_24) with zero duplicate or missing edges. Bundled verify_urd_24_3_12_n5.py: passed on designs/urd_24_3_12_n5.json and rejected all 5 fail-closed mutation tests (duplicate leaf, loop in factor, missing class, swap leaves, duplicate factor), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25263607 verified via the Zenodo API (version 1.88.0, matching title and DOI) and CITATION.cff at commit 58115f3. Prior art checked on 2026-12-16: live arXiv:2504.15148v1 (HTML Theorem 5.2 confirmed r ≥ m + 2n − 1 for odd n ≥ 3 and even m ≥ 4, giving r ≥ 13 for v = 24, n = 5, m = 4), live arXiv API search for \"uniformly resolvable\" (no newer (K_2, K_{1,5})-URD paper), OpenAlex works API title search for \"uniformly resolvable\" (no newer construction settling r < 13 for v = 24), and PRIOR_ART_PROOF.json sources (arXiv:2504.15142, arXiv:2312.09371, AJC vols. 92 & 97, Michigan Tech etdr/1940, Zenodo)."
+      },
+      "doi": "10.5281/zenodo.25263607",
+      "headline": {
+        "metric": "1-factors",
+        "higher": false,
+        "before": 13,
+        "after": 3,
+        "by": "J. Lee & M. Keranen (arXiv:2504.15148v1)",
+        "note": "Theorem 5.2 settles r ≥ m + 2n − 1 = 13 (s ≤ 6); achieves minimum admissible r = 3 (s = 12)",
         "src": "https://arxiv.org/abs/2504.15148"
       }
     }
