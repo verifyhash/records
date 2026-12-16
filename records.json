@@ -2415,6 +2415,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25288039",
       "page": null
+    },
+    {
+      "id": "complete-arc-pg2-107-size-31",
+      "title": "Complete 31-arc in PG(2, 107): t_2(2, 107) ≤ 31",
+      "kind": "geometry",
+      "intro": "In the Desarguesian projective plane PG(2, q) of order q, a k-arc is a set of k points with no three collinear, and it is complete (equivalently saturating) if every point of PG(2, q) lies on at least one secant (a line joining two arc points). The invariant t_2(2, q) denotes the smallest size of a complete arc in PG(2, q). Bartoli, Davydov, Faina, Kreshchuk, Marcugini and Pambianco (arXiv:1312.2155v3, revised 2015-06-28, Table 4 and ancillary dataTable4.csv, entry '107, 32') established the smallest published upper bound t_2(2, 107) ≤ 32 (with companion FOP/lexiarc and random-arc tables giving 39 in arXiv:1404.0469v3 and 35 in arXiv:1405.5862v1). An explicit complete 31-arc in PG(2, 107) (31 distinct points over F_107, no three collinear, covering all 107^2 + 107 + 1 = 11,557 points of PG(2, 107)) lowers the upper bound to t_2(2, 107) ≤ 31. The release is in releases/368-complete-arc-pg2-107-size-31 of the finite-geometry-records repository.",
+      "release": "finite-geometry-records",
+      "doi": "10.5281/zenodo.25288613",
+      "page": null
     }
   ],
   "records": [
@@ -79039,6 +79048,51 @@
         "by": "Cavenagh, Mammoliti & Wanless (arXiv:2009.03475 / DCC 2021)",
         "note": "Corollary 9 upper bound μ(8) ≤ 49",
         "src": "https://arxiv.org/abs/2009.03475"
+      }
+    },
+    {
+      "id": "complete-arc-pg2-107-size-31",
+      "kind": "geometry",
+      "family": "complete-arc-pg2-107-size-31",
+      "release": "finite-geometry-records",
+      "subdir": "releases/368-complete-arc-pg2-107-size-31",
+      "commit": "544b2e1d3d4c854a3d7ad490a3942ae562d348ab",
+      "target": "Smallest complete arc in PG(2, 107) (11,557 points): upper bound on t_2(2, 107)",
+      "ours": "t_2(2, 107) ≤ 31: explicit complete 31-arc in PG(2, 107) (no three collinear, all 11,557 points covered by secants)",
+      "points": [
+        "complete 31-arc in PG(2, 107): 31 distinct points over F_107, all 4,495 triple determinants nonzero (465 distinct secants, no three collinear), covering all 107^2 + 107 + 1 = 11,557 points of PG(2, 107) · file releases/368-complete-arc-pg2-107-size-31/geometry/complete_arc_pg2_107_size31.txt",
+        "verifier releases/368-complete-arc-pg2-107-size-31/verify_complete_arc_pg2_107.py · prior-art record releases/368-complete-arc-pg2-107-size-31/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, G. Faina, A. A. Kreshchuk, S. Marcugini and F. Pambianco, Tables, bounds and graphics of the smallest known sizes of complete arcs in the plane PG(2,q) for all q ≤ 160001 and sporadic q in the interval [160801 ... 430007], arXiv:1312.2155v3 (revised 2015-06-28), Table 4 / ancillary dataTable4.csv (entry '107, 32'): t_2(2, 107) ≤ 32",
+          "source": "https://arxiv.org/abs/1312.2155",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Companion FOP/lexiarc and random-arc tables: t_2(2, 107) ≤ 39 in arXiv:1404.0469v3 (ancillary dataTable3.csv, entry '107, 39') and t_2(2, 107) ≤ 35 in arXiv:1405.5862v1 (ancillary dataTable1.csv, entry '107, 35')",
+          "source": "https://arxiv.org/abs/1405.5862",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the published upper bound on t_2(2, 107) from 32 to 31 (1 fewer point); upper bound only, not claimed optimal",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/368-complete-arc-pg2-107-size-31 at commit 544b2e1d3d4c854a3d7ad490a3942ae562d348ab (= tag v1.14.0 of finite-geometry-records): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): confirmed q = 107 is prime, all 31 points in geometry/complete_arc_pg2_107_size31.txt are nonzero and pairwise distinct in PG(2, 107), all C(31, 2) = 465 cross-product secant lines are distinct (proving no three points are collinear), enumerating all q + 1 points on each secant covers all 107^2 + 107 + 1 = 11,557 points of PG(2, 107), and dropping any single point leaves between 4 and 30 uncovered points. Bundled verify_complete_arc_pg2_107.py: verified 31 distinct points, all 4,495 triple determinants nonzero mod 107, all 11,557 points covered, and rejected all 4 fail-closed mutation tests (drop one point, inject collinear point, duplicate point, 30-point subset completeness), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25288613 verified via the Zenodo API (matching title, version 1.14.0, date 2026-12-16) and CITATION.cff at commit 544b2e1. Prior art checked on 2026-12-16: live ancillary CSVs arXiv:1312.2155v3/anc/dataTable4.csv (entry '107, 32'), arXiv:1404.0469v3/anc/dataTable3.csv (entry '107, 39'), and arXiv:1405.5862v1/anc/dataTable1.csv (entry '107, 35'), arXiv:1312.2155 abstract and authors, OEIS A365198 (exact values only through q = 32), web search, and PRIOR_ART_PROOF.json sources (arXiv:1312.2155, arXiv:1404.0469, arXiv:1405.5862, arXiv:1505.01426, DOI:10.1007/s00022-015-0277-z, OEIS A365198, Davydov arXiv author search)."
+      },
+      "doi": "10.5281/zenodo.25288613",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 32,
+        "after": 31,
+        "by": "Bartoli, Davydov, Faina, Kreshchuk, Marcugini & Pambianco (arXiv:1312.2155v3)",
+        "note": "Table 4 / dataTable4.csv",
+        "src": "https://arxiv.org/abs/1312.2155"
       }
     }
   ],
