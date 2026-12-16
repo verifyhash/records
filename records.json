@@ -2388,6 +2388,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25271719",
       "page": null
+    },
+    {
+      "id": "integer-heffter-array-sets-ihs-m-3-c",
+      "title": "Integer Heffter array sets IHS(5,3;4) and IHS(7,3;3)",
+      "kind": "geometry",
+      "intro": "An integer Heffter array set IHS(m, n; c) (Morini & Pellegrini, arXiv:2510.08302v1, Definition 1.4) is a collection of c arrays of size m × n whose entries form a set Ω ⊂ ℤ with {Ω, −Ω} partitioning {±1, …, ±mnc} (every absolute value 1, …, mnc occurring once, in a unique array) and every row sum and column sum in every array equal to 0. Necessary conditions are m, n ≥ 3 and mnc ≡ 0, 3 (mod 4). Theorem B of Morini & Pellegrini (arXiv:2510.08302v1, Oct 2025, building on Pellegrini & Traetta, J. Combin. Des. 33, 2025, DOI:10.1002/jcd.21983) proves IHS(m, n; c) exists for (1) m, n even, (2) m ≡ 0 (mod 4) and n odd, (3) m ≡ 2 (mod 4) and n ≥ 7 odd, and (4) m, n ≥ 7 odd; Problem 1 explicitly leaves open constructing IHS(m, 3; c) for odd m ≥ 3 with gcd(m, 3) = 1 and mc ≡ 0, 1 (mod 4), where only c = 1 (tight integer Heffter arrays) was previously known. Explicit constructions settle IHS(5, 3; 4) (4 arrays of 5 × 3 on support {1, …, 60}) and IHS(7, 3; 3) (3 arrays of 7 × 3 on support {1, …, 63}), the smallest open c ≥ 2 instances for m = 5 and m = 7 in Problem 1. The release is in releases/365-integer-heffter-array-sets-ihs-m-3-c of the combinatorial-designs repository.",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25278267",
+      "page": null
     }
   ],
   "records": [
@@ -78742,6 +78751,96 @@
         "by": "Xiao-Nan Lu (arXiv:2509.06663v3 / J. Combin. Des. 2026)",
         "note": "smallest open admissible order v ≡ 4 (mod 6)",
         "src": "https://arxiv.org/html/2509.06663v3"
+      }
+    },
+    {
+      "id": "ihs-5-3-4",
+      "kind": "geometry",
+      "family": "integer-heffter-array-sets-ihs-m-3-c",
+      "release": "combinatorial-designs",
+      "subdir": "releases/365-integer-heffter-array-sets-ihs-m-3-c",
+      "commit": "db18a8a7cca4cd55b0a3e89fc443a5f5d917eabf",
+      "target": "Integer Heffter array set IHS(5,3;4)",
+      "ours": "Exists: explicit IHS(5,3;4) (4 arrays of 5 × 3, support {1, …, 60}, all 20 row sums and 12 column sums equal to 0)",
+      "points": [
+        "IHS(5,3;4): 4 arrays of 5 × 3, absolute values {1, …, 60} each occurring once, all 20 row sums and 12 column sums equal to 0 · file releases/365-integer-heffter-array-sets-ihs-m-3-c/designs/ihs_5_3_4.json",
+        "verifier releases/365-integer-heffter-array-sets-ihs-m-3-c/verify_ihs_m3c.py · prior-art record releases/365-integer-heffter-array-sets-ihs-m-3-c/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "F. Morini and M. A. Pellegrini, An update on the existence of integer Heffter arrays (arXiv:2510.08302v1, 9 Oct 2025), Theorem B & Problem 1: proves IHS(m,n;c) for (1) m,n even, (2) m ≡ 0 (mod 4), n odd, (3) m ≡ 2 (mod 4), n ≥ 7 odd, (4) m,n ≥ 7 odd; Problem 1 leaves open IHS(m,3;c) for odd m with gcd(m,3) = 1 and mc ≡ 0,1 (mod 4) (only c = 1 previously known)",
+          "source": "https://arxiv.org/abs/2510.08302",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "M. A. Pellegrini and T. Traetta, Toward a Solution of Archdeacon's Conjecture on Integer Heffter Arrays (J. Combin. Des. 33, 2025, arXiv:2407.15183, DOI:10.1002/jcd.21983): no c ≥ 2 construction for IHS(m,3;c) with odd m",
+          "source": "https://doi.org/10.1002/jcd.21983",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "First published explicit integer Heffter array set IHS(5,3;4), settling the smallest open c ≥ 2 instance for m = 5 in Problem 1 of Morini & Pellegrini (arXiv:2510.08302v1)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/365-integer-heffter-array-sets-ihs-m-3-c at commit db18a8a7cca4cd55b0a3e89fc443a5f5d917eabf (= annotated tag v1.93.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python directly from Morini & Pellegrini Definition 1.4, sharing no code with the release): verified designs/ihs_5_3_4.json (4 arrays of 5 × 3, absolute values {1, …, 60} each occurring once, all 20 row sums and 12 column sums equal to 0) and designs/ihs_7_3_3.json (3 arrays of 7 × 3, absolute values {1, …, 63} each occurring once, all 21 row sums and 9 column sums equal to 0), and confirmed both satisfy the Problem 1 hypotheses (n = 3, m odd, gcd(m, 3) = 1, mc ≡ 0, 1 mod 4, c ≥ 2) and lie outside Theorem B. Bundled verify_ihs_m3c.py: passed on both designs and rejected all 4 fail-closed mutation tests (row-sum break, column swap, sign flip, duplicate value), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25278267 verified via doi.org redirect, the Zenodo API (matching title and DOI), and CITATION.cff at commit db18a8a. Prior art checked on 2026-12-16: live arXiv:2510.08302v1 HTML (Morini & Pellegrini, Definition 1.4, Theorem B, Problem 1), live arXiv API query for recent Heffter papers (no newer paper addressing IHS(m,3;c)), Crossref API query for recent Heffter titles (including DOI:10.1002/jcd.21983), web search for integer Heffter array sets IHS(m,3;c), and PRIOR_ART_PROOF.json sources (arXiv:2510.08302, arXiv:2510.08302v1 HTML, arXiv:2407.15183, DOI:10.1002/jcd.21983, arXiv API, Crossref API)."
+      },
+      "doi": "10.5281/zenodo.25278267",
+      "headline": {
+        "metric": "arrays",
+        "higher": true,
+        "before": null,
+        "after": 4,
+        "by": "Morini & Pellegrini (arXiv:2510.08302v1)",
+        "note": "Problem 1 smallest open c ≥ 2 case for m = 5 (support 60)",
+        "src": "https://arxiv.org/abs/2510.08302"
+      }
+    },
+    {
+      "id": "ihs-7-3-3",
+      "kind": "geometry",
+      "family": "integer-heffter-array-sets-ihs-m-3-c",
+      "release": "combinatorial-designs",
+      "subdir": "releases/365-integer-heffter-array-sets-ihs-m-3-c",
+      "commit": "db18a8a7cca4cd55b0a3e89fc443a5f5d917eabf",
+      "target": "Integer Heffter array set IHS(7,3;3)",
+      "ours": "Exists: explicit IHS(7,3;3) (3 arrays of 7 × 3, support {1, …, 63}, all 21 row sums and 9 column sums equal to 0)",
+      "points": [
+        "IHS(7,3;3): 3 arrays of 7 × 3, absolute values {1, …, 63} each occurring once, all 21 row sums and 9 column sums equal to 0 · file releases/365-integer-heffter-array-sets-ihs-m-3-c/designs/ihs_7_3_3.json",
+        "verifier releases/365-integer-heffter-array-sets-ihs-m-3-c/verify_ihs_m3c.py · prior-art record releases/365-integer-heffter-array-sets-ihs-m-3-c/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "F. Morini and M. A. Pellegrini, An update on the existence of integer Heffter arrays (arXiv:2510.08302v1, 9 Oct 2025), Theorem B & Problem 1: proves IHS(m,n;c) for (1) m,n even, (2) m ≡ 0 (mod 4), n odd, (3) m ≡ 2 (mod 4), n ≥ 7 odd, (4) m,n ≥ 7 odd; Problem 1 leaves open IHS(m,3;c) for odd m with gcd(m,3) = 1 and mc ≡ 0,1 (mod 4) (only c = 1 previously known)",
+          "source": "https://arxiv.org/abs/2510.08302",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "M. A. Pellegrini and T. Traetta, Toward a Solution of Archdeacon's Conjecture on Integer Heffter Arrays (J. Combin. Des. 33, 2025, arXiv:2407.15183, DOI:10.1002/jcd.21983): no c ≥ 2 construction for IHS(m,3;c) with odd m",
+          "source": "https://doi.org/10.1002/jcd.21983",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "First published explicit integer Heffter array set IHS(7,3;3), settling the smallest open c ≥ 2 instance for m = 7 in Problem 1 of Morini & Pellegrini (arXiv:2510.08302v1)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/365-integer-heffter-array-sets-ihs-m-3-c at commit db18a8a7cca4cd55b0a3e89fc443a5f5d917eabf (= annotated tag v1.93.0 of combinatorial-designs): SHA-256 of all 8 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python directly from Morini & Pellegrini Definition 1.4, sharing no code with the release): verified designs/ihs_5_3_4.json (4 arrays of 5 × 3, absolute values {1, …, 60} each occurring once, all 20 row sums and 12 column sums equal to 0) and designs/ihs_7_3_3.json (3 arrays of 7 × 3, absolute values {1, …, 63} each occurring once, all 21 row sums and 9 column sums equal to 0), and confirmed both satisfy the Problem 1 hypotheses (n = 3, m odd, gcd(m, 3) = 1, mc ≡ 0, 1 mod 4, c ≥ 2) and lie outside Theorem B. Bundled verify_ihs_m3c.py: passed on both designs and rejected all 4 fail-closed mutation tests (row-sum break, column swap, sign flip, duplicate value), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25278267 verified via doi.org redirect, the Zenodo API (matching title and DOI), and CITATION.cff at commit db18a8a. Prior art checked on 2026-12-16: live arXiv:2510.08302v1 HTML (Morini & Pellegrini, Definition 1.4, Theorem B, Problem 1), live arXiv API query for recent Heffter papers (no newer paper addressing IHS(m,3;c)), Crossref API query for recent Heffter titles (including DOI:10.1002/jcd.21983), web search for integer Heffter array sets IHS(m,3;c), and PRIOR_ART_PROOF.json sources (arXiv:2510.08302, arXiv:2510.08302v1 HTML, arXiv:2407.15183, DOI:10.1002/jcd.21983, arXiv API, Crossref API)."
+      },
+      "doi": "10.5281/zenodo.25278267",
+      "headline": {
+        "metric": "arrays",
+        "higher": true,
+        "before": null,
+        "after": 3,
+        "by": "Morini & Pellegrini (arXiv:2510.08302v1)",
+        "note": "Problem 1 smallest open c ≥ 2 case for m = 7 (support 63)",
+        "src": "https://arxiv.org/abs/2510.08302"
       }
     }
   ],
