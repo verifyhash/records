@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**293 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-16 05:59 UTC`).
+**294 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-16 06:02 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -132,6 +132,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `364` | `2026-12-16 06:00:16 UTC` | [**`completely-quasi-uniform-nested-steiner-quadruple-system-22`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.92.0) | [`10.5281/zenodo.25271719`](https://doi.org/10.5281/zenodo.25271719) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/364-completely-quasi-uniform-nested-steiner-quadruple-system-22/SHA256SUMS.ots) | A completely quasi-uniform nested Steiner quadruple system of order 22 |
 | `363` | `2026-12-16 04:20:16 UTC` | [**`odc-k31-k43-k47-hamiltonian-paths`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.91.0) | [`10.5281/zenodo.25267562`](https://doi.org/10.5281/zenodo.25267562) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/363-odc-k31-k43-k47-hamiltonian-paths/SHA256SUMS.ots) | Orthogonal double covers of K_31, K_43 and K_47 by Hamiltonian paths |
 | `362` | `2026-12-16 02:06:16 UTC` | [**`uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.90.0) | [`10.5281/zenodo.25264384`](https://doi.org/10.5281/zenodo.25264384) | [`#980354`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360/SHA256SUMS.ots) | Uniformly resolvable (K_2, K_{1,n})-URD(v; r, s) designs for (v,r) = (120,9), (240,9), (480,9), (224,13), (360,17) |
 | `361` | `2026-12-16 02:00:16 UTC` | [**`pte-11-degree-4-size-55-solution`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.89.0) | [`10.5281/zenodo.25264240`](https://doi.org/10.5281/zenodo.25264240) | [`#980354`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/361-pte-11-degree-4-size-55-solution/SHA256SUMS.ots) | A Prouhet-Tarry-Escott solution in dimension 11 of degree 4 and size 55 |
