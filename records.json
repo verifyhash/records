@@ -2361,6 +2361,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25264240",
       "page": null
+    },
+    {
+      "id": "uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360",
+      "title": "Uniformly resolvable (K_2, K_{1,n})-decompositions URD(K_v; r, s) for (v, r) = (120, 9), (240, 9), (480, 9), (224, 13), (360, 17)",
+      "kind": "geometry",
+      "intro": "A (K_2, K_{1,n})-URD(K_v; r, s) partitions the edges of K_v into r 1-factors (perfect matchings) and s K_{1,n}-factors (spanning unions of v/(n + 1) vertex-disjoint n-stars). Necessary conditions for v = m(n + 1) with odd n require s = (n + 1)x and r = v − 1 − 2nx for 0 ≤ x ≤ ⌊(v − 1)/(2n)⌋. Theorem 5.2 of J. Lee and M. Keranen (arXiv:2504.15148v1, 21 Apr 2025) settles (K_2, K_{1,n})-URD(K_v; r, s) for odd n ≥ 3 and even m ≥ 4 only for r ≥ m + 2n − 1, explicitly leaving smaller r open (companion papers arXiv:2504.15142v1 and arXiv:2312.09371 / Australas. J. Combin. 92(2) (2025) settle only r = 1, which is inadmissible whenever v ≡ 0 mod 2n). Explicit decompositions settle five previously open extremal cells across n ∈ {5, 7, 9} — (5; 120; 9, 66), (5; 240; 9, 138), (5; 480; 9, 282), (7; 224; 13, 120), and (9; 360; 17, 190) — each attaining the minimum admissible r = 2n − 1 = (v − 1) mod 2n and maximum admissible s. The release is in releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360 of the combinatorial-designs repository. 1-factors = minimum achieved number of 1-factors r (lower is better; equivalently maximum K_{1,n}-factors s).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25264384",
+      "page": null
     }
   ],
   "records": [
@@ -78310,6 +78319,231 @@
         "by": "Inagaki, Matsumura, Sawa & Uchida (arXiv:2603.11100v2)",
         "note": "Example 3.8 gives r = 23, n = 253 on S_7^22 (Witt system); ours achieves r = 11, n = 55 = C(11, 2) on S_5^10",
         "src": "https://arxiv.org/abs/2603.11100"
+      }
+    },
+    {
+      "id": "urd-k2-k15-v120-r9-s66",
+      "kind": "geometry",
+      "family": "uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360",
+      "release": "combinatorial-designs",
+      "subdir": "releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360",
+      "commit": "005471f7788fceb0c63dbd702ae59f228739e92f",
+      "target": "Minimum 1-factors r in a uniformly resolvable (K_2, K_{1,5})-decomposition URD(K_120; r, s) of K_120 (m = 20)",
+      "ours": "r = 9, s = 66 (x = 11): explicit (K_2, K_{1,5})-URD(K_120; 9, 66) attaining the minimum admissible r = 9 and maximum admissible s = 66 for K_120",
+      "points": [
+        "Explicit (K_2, K_{1,5})-URD(K_120; 9, 66): 9 1-factors and 66 K_{1,5}-factors partitioning all 7,140 edges of K_120 (lowers minimum r from 29 → 9 and raises maximum s from 54 → 66, attaining the extreme admissible pair x = 11) · design releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360/designs/urd_n5_v120_r9_s66.json",
+        "verifier releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360/verify_urd_k2_odd_star.py · prior-art record releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "J. Lee and M. Keranen, Uniformly resolvable decompositions of K_v into 1-factors and odd n-star factors (arXiv:2504.15148v1, 21 Apr 2025), Theorem 5.2: settles (K_2, K_{1,n})-URD(K_v; r, s) for v = m(n + 1) with odd n ≥ 3 and even m ≥ 4 only for r ≥ m + 2n − 1 (giving r ≥ 29, s ≤ 54 for v = 120, n = 5, m = 20; explicitly leaving r < m + 2n − 1 open)",
+          "source": "https://arxiv.org/abs/2504.15148",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "J. Lee and M. Keranen, arXiv:2504.15142v1 (2025) and arXiv:2312.09371 / Australas. J. Combin. 92(2) (2025) 116–141 (settle only r = 1, inadmissible for v = 120, n = 5 where v ≡ 0 mod 10 and r ≡ 9 mod 10)",
+          "source": "https://arxiv.org/abs/2504.15142",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers minimum achieved 1-factors r from 29 to 9 (and raises maximum K_{1,5}-factors s from 54 to 66) for (K_2, K_{1,5})-URD(K_120; r, s), attaining the extreme admissible pair x = 11 below Lee & Keranen Theorem 5.2",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360 at commit 005471f7788fceb0c63dbd702ae59f228739e92f (= annotated tag v1.90.0 of combinatorial-designs): SHA-256 of all 11 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python directly from the (K_2, K_{1,n})-URD definition, sharing no code with the release): verified all 5 JSON witnesses in designs/ — (5; 120; 9, 66) with |E(K_120)| = 7,140 = 6,600 star + 540 1-factor edges, (5; 240; 9, 138) with |E(K_240)| = 28,680 = 27,600 star + 1,080 1-factor edges, (5; 480; 9, 282) with |E(K_480)| = 114,960 = 112,800 star + 2,160 1-factor edges, (7; 224; 13, 120) with |E(K_224)| = 24,976 = 23,520 star + 1,456 1-factor edges, and (9; 360; 17, 190) with |E(K_360)| = 64,620 = 61,560 star + 3,060 1-factor edges; confirmed for every design that all s star factors are spanning unions of v/(n + 1) vertex-disjoint K_{1,n} stars, all r 1-factors are perfect matchings of v/2 edges, the r + s classes partition E(K_v) with zero duplicate or missing edges, and r = 2n − 1 = (v − 1) mod 2n is minimal. Bundled verify_urd_k2_odd_star.py: passed on all 5 designs and rejected all 5 fail-closed mutation tests (broken 1-factor, star leaf collision, dropped a class, short star, wrong r), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25264384 verified via the Zenodo API (version 1.90.0, matching title, date 2026-12-16, linked to combinatorial-designs tag v1.90.0) and CITATION.cff at commit 005471f. Prior art checked on 2026-12-16: live arXiv:2504.15148v1 HTML (Theorem 5.2 confirmed r ≥ m + 2n − 1 for odd n ≥ 3 and even m ≥ 4, leaving r < 29, 49, 89, 41, 53 open), live arXiv:2504.15142v1 (r = 1 only, inadmissible for v ≡ 0 mod 2n), live arXiv API search for \"uniformly resolvable\" (no newer (K_2, K_{1,n})-URD paper settling these cells), web search for recent (K_2, K_{1,n})-URD papers, and PRIOR_ART_PROOF.json sources (arXiv:2312.09371, doi:10.2298/FIL2505717W, Discrete Math. 339 (2016), Australas. J. Combin. 76(1) (2020))."
+      },
+      "doi": "10.5281/zenodo.25264384",
+      "headline": {
+        "metric": "1-factors",
+        "higher": false,
+        "before": 29,
+        "after": 9,
+        "by": "J. Lee & M. Keranen (arXiv:2504.15148v1)",
+        "note": "Theorem 5.2 settles r ≥ m + 2n − 1 = 29 (s ≤ 54); achieves minimum admissible r = 9 (s = 66)",
+        "src": "https://arxiv.org/abs/2504.15148"
+      }
+    },
+    {
+      "id": "urd-k2-k15-v240-r9-s138",
+      "kind": "geometry",
+      "family": "uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360",
+      "release": "combinatorial-designs",
+      "subdir": "releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360",
+      "commit": "005471f7788fceb0c63dbd702ae59f228739e92f",
+      "target": "Minimum 1-factors r in a uniformly resolvable (K_2, K_{1,5})-decomposition URD(K_240; r, s) of K_240 (m = 40)",
+      "ours": "r = 9, s = 138 (x = 23): explicit (K_2, K_{1,5})-URD(K_240; 9, 138) attaining the minimum admissible r = 9 and maximum admissible s = 138 for K_240",
+      "points": [
+        "Explicit (K_2, K_{1,5})-URD(K_240; 9, 138): 9 1-factors and 138 K_{1,5}-factors partitioning all 28,680 edges of K_240 (lowers minimum r from 49 → 9 and raises maximum s from 114 → 138, attaining the extreme admissible pair x = 23) · design releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360/designs/urd_n5_v240_r9_s138.json",
+        "verifier releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360/verify_urd_k2_odd_star.py · prior-art record releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "J. Lee and M. Keranen, Uniformly resolvable decompositions of K_v into 1-factors and odd n-star factors (arXiv:2504.15148v1, 21 Apr 2025), Theorem 5.2: settles (K_2, K_{1,n})-URD(K_v; r, s) for v = m(n + 1) with odd n ≥ 3 and even m ≥ 4 only for r ≥ m + 2n − 1 (giving r ≥ 49, s ≤ 114 for v = 240, n = 5, m = 40; explicitly leaving r < m + 2n − 1 open)",
+          "source": "https://arxiv.org/abs/2504.15148",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "J. Lee and M. Keranen, arXiv:2504.15142v1 (2025) and arXiv:2312.09371 / Australas. J. Combin. 92(2) (2025) 116–141 (settle only r = 1, inadmissible for v = 240, n = 5 where v ≡ 0 mod 10 and r ≡ 9 mod 10)",
+          "source": "https://arxiv.org/abs/2504.15142",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers minimum achieved 1-factors r from 49 to 9 (and raises maximum K_{1,5}-factors s from 114 to 138) for (K_2, K_{1,5})-URD(K_240; r, s), attaining the extreme admissible pair x = 23 below Lee & Keranen Theorem 5.2",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360 at commit 005471f7788fceb0c63dbd702ae59f228739e92f (= annotated tag v1.90.0 of combinatorial-designs): SHA-256 of all 11 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python directly from the (K_2, K_{1,n})-URD definition, sharing no code with the release): verified all 5 JSON witnesses in designs/ — (5; 120; 9, 66) with |E(K_120)| = 7,140 = 6,600 star + 540 1-factor edges, (5; 240; 9, 138) with |E(K_240)| = 28,680 = 27,600 star + 1,080 1-factor edges, (5; 480; 9, 282) with |E(K_480)| = 114,960 = 112,800 star + 2,160 1-factor edges, (7; 224; 13, 120) with |E(K_224)| = 24,976 = 23,520 star + 1,456 1-factor edges, and (9; 360; 17, 190) with |E(K_360)| = 64,620 = 61,560 star + 3,060 1-factor edges; confirmed for every design that all s star factors are spanning unions of v/(n + 1) vertex-disjoint K_{1,n} stars, all r 1-factors are perfect matchings of v/2 edges, the r + s classes partition E(K_v) with zero duplicate or missing edges, and r = 2n − 1 = (v − 1) mod 2n is minimal. Bundled verify_urd_k2_odd_star.py: passed on all 5 designs and rejected all 5 fail-closed mutation tests (broken 1-factor, star leaf collision, dropped a class, short star, wrong r), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25264384 verified via the Zenodo API (version 1.90.0, matching title, date 2026-12-16, linked to combinatorial-designs tag v1.90.0) and CITATION.cff at commit 005471f. Prior art checked on 2026-12-16: live arXiv:2504.15148v1 HTML (Theorem 5.2 confirmed r ≥ m + 2n − 1 for odd n ≥ 3 and even m ≥ 4, leaving r < 29, 49, 89, 41, 53 open), live arXiv:2504.15142v1 (r = 1 only, inadmissible for v ≡ 0 mod 2n), live arXiv API search for \"uniformly resolvable\" (no newer (K_2, K_{1,n})-URD paper settling these cells), web search for recent (K_2, K_{1,n})-URD papers, and PRIOR_ART_PROOF.json sources (arXiv:2312.09371, doi:10.2298/FIL2505717W, Discrete Math. 339 (2016), Australas. J. Combin. 76(1) (2020))."
+      },
+      "doi": "10.5281/zenodo.25264384",
+      "headline": {
+        "metric": "1-factors",
+        "higher": false,
+        "before": 49,
+        "after": 9,
+        "by": "J. Lee & M. Keranen (arXiv:2504.15148v1)",
+        "note": "Theorem 5.2 settles r ≥ m + 2n − 1 = 49 (s ≤ 114); achieves minimum admissible r = 9 (s = 138)",
+        "src": "https://arxiv.org/abs/2504.15148"
+      }
+    },
+    {
+      "id": "urd-k2-k15-v480-r9-s282",
+      "kind": "geometry",
+      "family": "uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360",
+      "release": "combinatorial-designs",
+      "subdir": "releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360",
+      "commit": "005471f7788fceb0c63dbd702ae59f228739e92f",
+      "target": "Minimum 1-factors r in a uniformly resolvable (K_2, K_{1,5})-decomposition URD(K_480; r, s) of K_480 (m = 80)",
+      "ours": "r = 9, s = 282 (x = 47): explicit (K_2, K_{1,5})-URD(K_480; 9, 282) attaining the minimum admissible r = 9 and maximum admissible s = 282 for K_480",
+      "points": [
+        "Explicit (K_2, K_{1,5})-URD(K_480; 9, 282): 9 1-factors and 282 K_{1,5}-factors partitioning all 114,960 edges of K_480 (lowers minimum r from 89 → 9 and raises maximum s from 234 → 282, attaining the extreme admissible pair x = 47) · design releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360/designs/urd_n5_v480_r9_s282.json",
+        "verifier releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360/verify_urd_k2_odd_star.py · prior-art record releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "J. Lee and M. Keranen, Uniformly resolvable decompositions of K_v into 1-factors and odd n-star factors (arXiv:2504.15148v1, 21 Apr 2025), Theorem 5.2: settles (K_2, K_{1,n})-URD(K_v; r, s) for v = m(n + 1) with odd n ≥ 3 and even m ≥ 4 only for r ≥ m + 2n − 1 (giving r ≥ 89, s ≤ 234 for v = 480, n = 5, m = 80; explicitly leaving r < m + 2n − 1 open)",
+          "source": "https://arxiv.org/abs/2504.15148",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "J. Lee and M. Keranen, arXiv:2504.15142v1 (2025) and arXiv:2312.09371 / Australas. J. Combin. 92(2) (2025) 116–141 (settle only r = 1, inadmissible for v = 480, n = 5 where v ≡ 0 mod 10 and r ≡ 9 mod 10)",
+          "source": "https://arxiv.org/abs/2504.15142",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers minimum achieved 1-factors r from 89 to 9 (and raises maximum K_{1,5}-factors s from 234 to 282) for (K_2, K_{1,5})-URD(K_480; r, s), attaining the extreme admissible pair x = 47 below Lee & Keranen Theorem 5.2",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360 at commit 005471f7788fceb0c63dbd702ae59f228739e92f (= annotated tag v1.90.0 of combinatorial-designs): SHA-256 of all 11 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python directly from the (K_2, K_{1,n})-URD definition, sharing no code with the release): verified all 5 JSON witnesses in designs/ — (5; 120; 9, 66) with |E(K_120)| = 7,140 = 6,600 star + 540 1-factor edges, (5; 240; 9, 138) with |E(K_240)| = 28,680 = 27,600 star + 1,080 1-factor edges, (5; 480; 9, 282) with |E(K_480)| = 114,960 = 112,800 star + 2,160 1-factor edges, (7; 224; 13, 120) with |E(K_224)| = 24,976 = 23,520 star + 1,456 1-factor edges, and (9; 360; 17, 190) with |E(K_360)| = 64,620 = 61,560 star + 3,060 1-factor edges; confirmed for every design that all s star factors are spanning unions of v/(n + 1) vertex-disjoint K_{1,n} stars, all r 1-factors are perfect matchings of v/2 edges, the r + s classes partition E(K_v) with zero duplicate or missing edges, and r = 2n − 1 = (v − 1) mod 2n is minimal. Bundled verify_urd_k2_odd_star.py: passed on all 5 designs and rejected all 5 fail-closed mutation tests (broken 1-factor, star leaf collision, dropped a class, short star, wrong r), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25264384 verified via the Zenodo API (version 1.90.0, matching title, date 2026-12-16, linked to combinatorial-designs tag v1.90.0) and CITATION.cff at commit 005471f. Prior art checked on 2026-12-16: live arXiv:2504.15148v1 HTML (Theorem 5.2 confirmed r ≥ m + 2n − 1 for odd n ≥ 3 and even m ≥ 4, leaving r < 29, 49, 89, 41, 53 open), live arXiv:2504.15142v1 (r = 1 only, inadmissible for v ≡ 0 mod 2n), live arXiv API search for \"uniformly resolvable\" (no newer (K_2, K_{1,n})-URD paper settling these cells), web search for recent (K_2, K_{1,n})-URD papers, and PRIOR_ART_PROOF.json sources (arXiv:2312.09371, doi:10.2298/FIL2505717W, Discrete Math. 339 (2016), Australas. J. Combin. 76(1) (2020))."
+      },
+      "doi": "10.5281/zenodo.25264384",
+      "headline": {
+        "metric": "1-factors",
+        "higher": false,
+        "before": 89,
+        "after": 9,
+        "by": "J. Lee & M. Keranen (arXiv:2504.15148v1)",
+        "note": "Theorem 5.2 settles r ≥ m + 2n − 1 = 89 (s ≤ 234); achieves minimum admissible r = 9 (s = 282)",
+        "src": "https://arxiv.org/abs/2504.15148"
+      }
+    },
+    {
+      "id": "urd-k2-k17-v224-r13-s120",
+      "kind": "geometry",
+      "family": "uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360",
+      "release": "combinatorial-designs",
+      "subdir": "releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360",
+      "commit": "005471f7788fceb0c63dbd702ae59f228739e92f",
+      "target": "Minimum 1-factors r in a uniformly resolvable (K_2, K_{1,7})-decomposition URD(K_224; r, s) of K_224 (m = 28)",
+      "ours": "r = 13, s = 120 (x = 15): explicit (K_2, K_{1,7})-URD(K_224; 13, 120) attaining the minimum admissible r = 13 and maximum admissible s = 120 for K_224",
+      "points": [
+        "Explicit (K_2, K_{1,7})-URD(K_224; 13, 120): 13 1-factors and 120 K_{1,7}-factors partitioning all 24,976 edges of K_224 (lowers minimum r from 41 → 13 and raises maximum s from 104 → 120, attaining the extreme admissible pair x = 15) · design releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360/designs/urd_n7_v224_r13_s120.json",
+        "verifier releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360/verify_urd_k2_odd_star.py · prior-art record releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "J. Lee and M. Keranen, Uniformly resolvable decompositions of K_v into 1-factors and odd n-star factors (arXiv:2504.15148v1, 21 Apr 2025), Theorem 5.2: settles (K_2, K_{1,n})-URD(K_v; r, s) for v = m(n + 1) with odd n ≥ 3 and even m ≥ 4 only for r ≥ m + 2n − 1 (giving r ≥ 41, s ≤ 104 for v = 224, n = 7, m = 28; explicitly leaving r < m + 2n − 1 open)",
+          "source": "https://arxiv.org/abs/2504.15148",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "J. Lee and M. Keranen, arXiv:2504.15142v1 (2025) and arXiv:2312.09371 / Australas. J. Combin. 92(2) (2025) 116–141 (settle only r = 1, inadmissible for v = 224, n = 7 where v ≡ 0 mod 14 and r ≡ 13 mod 14)",
+          "source": "https://arxiv.org/abs/2504.15142",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers minimum achieved 1-factors r from 41 to 13 (and raises maximum K_{1,7}-factors s from 104 to 120) for (K_2, K_{1,7})-URD(K_224; r, s), attaining the extreme admissible pair x = 15 below Lee & Keranen Theorem 5.2",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360 at commit 005471f7788fceb0c63dbd702ae59f228739e92f (= annotated tag v1.90.0 of combinatorial-designs): SHA-256 of all 11 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python directly from the (K_2, K_{1,n})-URD definition, sharing no code with the release): verified all 5 JSON witnesses in designs/ — (5; 120; 9, 66) with |E(K_120)| = 7,140 = 6,600 star + 540 1-factor edges, (5; 240; 9, 138) with |E(K_240)| = 28,680 = 27,600 star + 1,080 1-factor edges, (5; 480; 9, 282) with |E(K_480)| = 114,960 = 112,800 star + 2,160 1-factor edges, (7; 224; 13, 120) with |E(K_224)| = 24,976 = 23,520 star + 1,456 1-factor edges, and (9; 360; 17, 190) with |E(K_360)| = 64,620 = 61,560 star + 3,060 1-factor edges; confirmed for every design that all s star factors are spanning unions of v/(n + 1) vertex-disjoint K_{1,n} stars, all r 1-factors are perfect matchings of v/2 edges, the r + s classes partition E(K_v) with zero duplicate or missing edges, and r = 2n − 1 = (v − 1) mod 2n is minimal. Bundled verify_urd_k2_odd_star.py: passed on all 5 designs and rejected all 5 fail-closed mutation tests (broken 1-factor, star leaf collision, dropped a class, short star, wrong r), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25264384 verified via the Zenodo API (version 1.90.0, matching title, date 2026-12-16, linked to combinatorial-designs tag v1.90.0) and CITATION.cff at commit 005471f. Prior art checked on 2026-12-16: live arXiv:2504.15148v1 HTML (Theorem 5.2 confirmed r ≥ m + 2n − 1 for odd n ≥ 3 and even m ≥ 4, leaving r < 29, 49, 89, 41, 53 open), live arXiv:2504.15142v1 (r = 1 only, inadmissible for v ≡ 0 mod 2n), live arXiv API search for \"uniformly resolvable\" (no newer (K_2, K_{1,n})-URD paper settling these cells), web search for recent (K_2, K_{1,n})-URD papers, and PRIOR_ART_PROOF.json sources (arXiv:2312.09371, doi:10.2298/FIL2505717W, Discrete Math. 339 (2016), Australas. J. Combin. 76(1) (2020))."
+      },
+      "doi": "10.5281/zenodo.25264384",
+      "headline": {
+        "metric": "1-factors",
+        "higher": false,
+        "before": 41,
+        "after": 13,
+        "by": "J. Lee & M. Keranen (arXiv:2504.15148v1)",
+        "note": "Theorem 5.2 settles r ≥ m + 2n − 1 = 41 (s ≤ 104); achieves minimum admissible r = 13 (s = 120)",
+        "src": "https://arxiv.org/abs/2504.15148"
+      }
+    },
+    {
+      "id": "urd-k2-k19-v360-r17-s190",
+      "kind": "geometry",
+      "family": "uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360",
+      "release": "combinatorial-designs",
+      "subdir": "releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360",
+      "commit": "005471f7788fceb0c63dbd702ae59f228739e92f",
+      "target": "Minimum 1-factors r in a uniformly resolvable (K_2, K_{1,9})-decomposition URD(K_360; r, s) of K_360 (m = 36)",
+      "ours": "r = 17, s = 190 (x = 19): explicit (K_2, K_{1,9})-URD(K_360; 17, 190) attaining the minimum admissible r = 17 and maximum admissible s = 190 for K_360",
+      "points": [
+        "Explicit (K_2, K_{1,9})-URD(K_360; 17, 190): 17 1-factors and 190 K_{1,9}-factors partitioning all 64,620 edges of K_360 (lowers minimum r from 53 → 17 and raises maximum s from 170 → 190, attaining the extreme admissible pair x = 19) · design releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360/designs/urd_n9_v360_r17_s190.json",
+        "verifier releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360/verify_urd_k2_odd_star.py · prior-art record releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "J. Lee and M. Keranen, Uniformly resolvable decompositions of K_v into 1-factors and odd n-star factors (arXiv:2504.15148v1, 21 Apr 2025), Theorem 5.2: settles (K_2, K_{1,n})-URD(K_v; r, s) for v = m(n + 1) with odd n ≥ 3 and even m ≥ 4 only for r ≥ m + 2n − 1 (giving r ≥ 53, s ≤ 170 for v = 360, n = 9, m = 36; explicitly leaving r < m + 2n − 1 open)",
+          "source": "https://arxiv.org/abs/2504.15148",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "J. Lee and M. Keranen, arXiv:2504.15142v1 (2025) and arXiv:2312.09371 / Australas. J. Combin. 92(2) (2025) 116–141 (settle only r = 1, inadmissible for v = 360, n = 9 where v ≡ 0 mod 18 and r ≡ 17 mod 18)",
+          "source": "https://arxiv.org/abs/2504.15142",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers minimum achieved 1-factors r from 53 to 17 (and raises maximum K_{1,9}-factors s from 170 to 190) for (K_2, K_{1,9})-URD(K_360; r, s), attaining the extreme admissible pair x = 19 below Lee & Keranen Theorem 5.2",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360 at commit 005471f7788fceb0c63dbd702ae59f228739e92f (= annotated tag v1.90.0 of combinatorial-designs): SHA-256 of all 11 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python directly from the (K_2, K_{1,n})-URD definition, sharing no code with the release): verified all 5 JSON witnesses in designs/ — (5; 120; 9, 66) with |E(K_120)| = 7,140 = 6,600 star + 540 1-factor edges, (5; 240; 9, 138) with |E(K_240)| = 28,680 = 27,600 star + 1,080 1-factor edges, (5; 480; 9, 282) with |E(K_480)| = 114,960 = 112,800 star + 2,160 1-factor edges, (7; 224; 13, 120) with |E(K_224)| = 24,976 = 23,520 star + 1,456 1-factor edges, and (9; 360; 17, 190) with |E(K_360)| = 64,620 = 61,560 star + 3,060 1-factor edges; confirmed for every design that all s star factors are spanning unions of v/(n + 1) vertex-disjoint K_{1,n} stars, all r 1-factors are perfect matchings of v/2 edges, the r + s classes partition E(K_v) with zero duplicate or missing edges, and r = 2n − 1 = (v − 1) mod 2n is minimal. Bundled verify_urd_k2_odd_star.py: passed on all 5 designs and rejected all 5 fail-closed mutation tests (broken 1-factor, star leaf collision, dropped a class, short star, wrong r), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25264384 verified via the Zenodo API (version 1.90.0, matching title, date 2026-12-16, linked to combinatorial-designs tag v1.90.0) and CITATION.cff at commit 005471f. Prior art checked on 2026-12-16: live arXiv:2504.15148v1 HTML (Theorem 5.2 confirmed r ≥ m + 2n − 1 for odd n ≥ 3 and even m ≥ 4, leaving r < 29, 49, 89, 41, 53 open), live arXiv:2504.15142v1 (r = 1 only, inadmissible for v ≡ 0 mod 2n), live arXiv API search for \"uniformly resolvable\" (no newer (K_2, K_{1,n})-URD paper settling these cells), web search for recent (K_2, K_{1,n})-URD papers, and PRIOR_ART_PROOF.json sources (arXiv:2312.09371, doi:10.2298/FIL2505717W, Discrete Math. 339 (2016), Australas. J. Combin. 76(1) (2020))."
+      },
+      "doi": "10.5281/zenodo.25264384",
+      "headline": {
+        "metric": "1-factors",
+        "higher": false,
+        "before": 53,
+        "after": 17,
+        "by": "J. Lee & M. Keranen (arXiv:2504.15148v1)",
+        "note": "Theorem 5.2 settles r ≥ m + 2n − 1 = 53 (s ≤ 170); achieves minimum admissible r = 17 (s = 190)",
+        "src": "https://arxiv.org/abs/2504.15148"
       }
     }
   ],
