@@ -2406,6 +2406,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25279308",
       "page": null
+    },
+    {
+      "id": "smallest-maximal-binary-mofs-order-8",
+      "title": "Smallest maximal set of binary mutually orthogonal frequency squares of order 8: μ(8) ≤ 15",
+      "kind": "geometry",
+      "intro": "A binary frequency square of type (8; 4, 4) is an 8 × 8 (0, 1)-matrix with 4 zeros and 4 ones in every row and column; two such squares are orthogonal if all four ordered pairs (0,0), (0,1), (1,0), (1,1) occur 16 times when superimposed. A set of k pairwise orthogonal binary frequency squares is type-maximal (k-maxMOFS(8; 4)) if no binary frequency square of type (8; 4, 4) is orthogonal to all k squares; μ(n) denotes the smallest k for which a k-maxMOFS(n; n/2) exists. Cavenagh, Mammoliti and Wanless (arXiv:2009.03475 / Des. Codes Cryptogr. 89, 2021, 525–558, DOI:10.1007/s10623-020-00832-w) established 3 ≤ μ(8) ≤ 49 (Theorem 19: μ(n) > 2 for n ≡ 0 (mod 4); Corollary 9: μ(n) ≤ 49 for n ≡ 8 (mod 16), which for n = 8 is the complete set size (8 − 1)^2 = 49), unimproved for balanced binary MOFS(8; 4, 4) through Bodkin, Cavenagh and Wanless (arXiv:2511.00921, Nov 2025). An explicit set of 15 pairwise orthogonal binary frequency squares of type (8; 4, 4), exhaustively verified to admit no orthogonal mate among all 116,963,796,250 binary frequency squares of type (8; 4, 4), lowers the upper bound from 49 to μ(8) ≤ 15. The release is in releases/367-smallest-maximal-binary-mofs-order-8 of the combinatorial-designs repository.",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25288039",
+      "page": null
     }
   ],
   "records": [
@@ -78985,6 +78994,51 @@
         "by": "Jäger, Markström, Shcherbak & Öhman (arXiv:2406.16444v1 / JCD 2025)",
         "note": "Table 2 entry \"?\" for (30, 24, 25)",
         "src": "https://arxiv.org/abs/2406.16444"
+      }
+    },
+    {
+      "id": "smallest-maximal-binary-mofs-order-8",
+      "kind": "geometry",
+      "family": "smallest-maximal-binary-mofs-order-8",
+      "release": "combinatorial-designs",
+      "subdir": "releases/367-smallest-maximal-binary-mofs-order-8",
+      "commit": "ee3982a0dcba1d81685140975e257ec5e662655e",
+      "target": "Smallest type-maximal set of binary MOFS(8; 4, 4): upper bound on μ(8)",
+      "ours": "μ(8) ≤ 15: 15 pairwise orthogonal binary frequency squares of type (8; 4, 4) with no orthogonal mate of type (8; 4, 4)",
+      "points": [
+        "15-maxMOFS(8; 4, 4): 15 distinct 8 × 8 (0, 1)-matrices with all row and column sums equal to 4, all 105 pairs balanced-orthogonal (16 occurrences each of (0,0), (0,1), (1,0), (1,1)), exhaustively verified non-extendable over all 116,963,796,250 binary frequency squares of type (8; 4, 4) · file releases/367-smallest-maximal-binary-mofs-order-8/matrices/maxmofs8_k15.txt",
+        "verifier releases/367-smallest-maximal-binary-mofs-order-8/verify_mu8.py · prior-art record releases/367-smallest-maximal-binary-mofs-order-8/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "N. J. Cavenagh, A. Mammoliti and I. M. Wanless, Maximal sets of mutually orthogonal frequency squares, arXiv:2009.03475 / Des. Codes Cryptogr. 89 (2021), 525–558 (DOI:10.1007/s10623-020-00832-w): 3 ≤ μ(8) ≤ 49 (Theorem 19: μ(n) > 2 for n ≡ 0 (mod 4); Corollary 9: μ(n) ≤ 49 for n ≡ 8 (mod 16))",
+          "source": "https://arxiv.org/abs/2009.03475",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "C. Bodkin, N. J. Cavenagh and I. M. Wanless, Maximal sets of mutually orthogonal frequency squares and Doehlert–Klee designs, arXiv:2511.00921 (Nov 2025): no smaller type-maximal set for balanced binary MOFS(8; 4, 4) (mentions only a non-maximal 4-MOFS(8; 4, 4))",
+          "source": "https://arxiv.org/abs/2511.00921",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the published upper bound on μ(8) from 49 to 15 (3 ≤ μ(8) ≤ 15); upper bound only, not claimed optimal",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/367-smallest-maximal-binary-mofs-order-8 at commit ee3982a0dcba1d81685140975e257ec5e662655e (= annotated tag v1.95.0 of combinatorial-designs): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C++ sharing no code with the release): verified all 15 squares in matrices/maxmofs8_k15.txt are distinct 8 × 8 (0, 1)-matrices with row and column sums 4 and all 105 pairs have exact pair counts (16, 16, 16, 16) for (0,0), (0,1), (1,0), (1,1); independently proved exhaustive non-extendability via column-split meet-in-the-middle (columns 0..3 vs 4..7) with exact 128-bit packed keys (zero hashing) over all 70^4 × 70^4 candidates, finding 0 orthogonal mates for all 15 squares and 2 orthogonal mates for the 14-square control subset. Bundled verify_mu8.py (Python row-split meet-in-the-middle over all 116,963,796,250 candidates): confirmed 0 hash candidates and non-extendability, rejected both fail-closed mutation tests (two-cell toggle and 14-square subset extendable by 8ef0334d33ca35cc), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25288039 verified via the Zenodo API (matching title, version 1.95.0, date 2026-12-16) and CITATION.cff at commit ee3982a. Prior art checked on 2026-12-16: arXiv:2009.03475 and Crossref API for DOI:10.1007/s10623-020-00832-w (Des. Codes Cryptogr. 89, 2021, 525–558, confirming 3 ≤ μ(8) ≤ 49), arXiv:2511.00921v1 HTML (confirming no balanced binary MOFS(8; 4, 4) maximal set below 49), Ian Wanless’s data page, web search, and PRIOR_ART_PROOF.json sources (arXiv:2009.03475, arXiv:2511.00921, arXiv:2212.01746, arXiv:1912.08972, arXiv:2003.03920, arXiv:2212.10706, Wanless data page, Monash thesis 32631462)."
+      },
+      "doi": "10.5281/zenodo.25288039",
+      "headline": {
+        "metric": "squares",
+        "higher": false,
+        "before": 49,
+        "after": 15,
+        "by": "Cavenagh, Mammoliti & Wanless (arXiv:2009.03475 / DCC 2021)",
+        "note": "Corollary 9 upper bound μ(8) ≤ 49",
+        "src": "https://arxiv.org/abs/2009.03475"
       }
     }
   ],
