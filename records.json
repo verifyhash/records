@@ -2496,6 +2496,15 @@
       "release": "finite-geometry-records",
       "doi": "10.5281/zenodo.25298374",
       "page": null
+    },
+    {
+      "id": "small-1-2-saturating-sets-pg2q-q19-49",
+      "title": "Small minimal (1, 2)-saturating sets in PG(2, q) for q = 19, 25, 27, 29, 32, 37, 41, 43, 47, 49",
+      "kind": "geometry",
+      "intro": "In the Desarguesian projective plane PG(2, q) of order q, a point set S spanning PG(2, q) with S ≠ PG(2, q) is (1, μ)-saturating if every point Q ∈ PG(2, q) \\ S lies on secants of S of total multiplicity at least μ (counting each secant line L with multiplicity C(|L ∩ S|, 2), equivalently at least μ unordered pairs {A, B} ⊆ S with Q ∈ AB). It is minimal if no proper subset is (1, μ)-saturating. The smallest size is denoted ℓ_μ(2, 3, q), which equals the smallest length of a linear [n, n − 3, d]_q 2 (2, μ)-MCF code (multiple covering of the farthest-off points). Bartoli, Davydov, Giulietti, Marcugini and Pambianco (arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016, Table 2) established the smallest published sizes for μ = 2 across q = 19, 25, 27, 29, 32, 37, 41, 43, 47, 49 (13, 17, 17, 19, 20, 23, 25, 25, 27, 29). This release provides nine explicit minimal (1, 2)-saturating sets strictly lowering ℓ_2(2, 3, q) to 15, 16, 16, 17, 19, 20, 21, 21 and 22 for q = 25, 27, 29, 32, 37, 41, 43, 47 and 49 respectively, plus an explicit minimal 13-set for q = 19 that ties the published 13 (listed for completeness, not counted as a record). The release is in releases/377-small-1-2-saturating-sets-pg2q-q19-49 of the finite-geometry-records repository.",
+      "release": "finite-geometry-records",
+      "doi": "10.5281/zenodo.25299369",
+      "page": null
     }
   ],
   "records": [
@@ -80064,6 +80073,447 @@
         "after": 30,
         "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
         "note": "Table 3",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-19-mu2-n13",
+      "kind": "geometry",
+      "family": "small-1-2-saturating-sets-pg2q-q19-49",
+      "release": "finite-geometry-records",
+      "subdir": "releases/377-small-1-2-saturating-sets-pg2q-q19-49",
+      "commit": "a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b",
+      "target": "Smallest (1, 2)-saturating set in PG(2, 19) (381 points): upper bound on ℓ_2(2, 3, 19)",
+      "ours": "ℓ_2(2, 3, 19) ≤ 13: explicit minimal (1, 2)-saturating 13-set in PG(2, 19) (equivalently [13, 10, d]_19 2 (2, 2)-MCF code)",
+      "points": [
+        "minimal (1, 2)-saturating 13-set in PG(2, 19): 13 distinct points over F_19 spanning PG(2, 19), all 368 external points covered by secants of multiplicity ≥ 2 (78 pairs on 72 distinct secant lines), minimal under all 13 single-point deletions (8–19 points drop below multiplicity 2) · file releases/377-small-1-2-saturating-sets-pg2q-q19-49/geometry/pg2_19_mu2_n13.txt",
+        "verifier releases/377-small-1-2-saturating-sets-pg2q-q19-49/verify_saturating.py · prior-art record releases/377-small-1-2-saturating-sets-pg2q-q19-49/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Table 2: ℓ_2(2, 3, 19) ≤ 13",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Probabilistic upper bound of arXiv:1505.01426: ℓ_2(2, 3, 19) ≤ 6√((19+1) ln(19+1)) + 2 ≈ 48.4 (strictly weaker)",
+          "source": "https://arxiv.org/abs/1505.01426",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "not-a-record",
+      "holder": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+      "note": "Ties the published upper bound ℓ_2(2, 3, 19) ≤ 13 of Bartoli et al. (Table 2); listed for completeness, not counted as a record (trivial lower bound ⌈2√19⌉ = 9)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/377-small-1-2-saturating-sets-pg2q-q19-49 at commit a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b (= annotated tag v1.20.0 of finite-geometry-records): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): confirmed q = 19 is prime (field axioms verified), all 13 points in geometry/pg2_19_mu2_n13.txt are normalized nonzero and pairwise distinct in PG(2, 19), span PG(2, 19) (rank 3), strictly subset of the 381 points of PG(2, 19), parametric enumeration of all C(13, 2) = 78 unordered pairs (72 distinct secant lines) covers all 368 external points with multiplicity ≥ 2 (minimum outside weight 2), and dropping any single point leaves 8 to 19 points outside the reduced set with multiplicity < 2 (minimal). Bundled verify_saturating.py: verified all 10 (1, 2)-saturating sets (M1 and M3, min weight 2) and rejected all 3 fail-closed mutation tests (deleting one point, replacing one point, stricter mu = 3), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299369 verified via the Zenodo API (matching title, version 1.20.0, date 2026-12-16) and CITATION.cff at commit a45f18f. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Table 2 giving smallest sizes q = 19: 13, 25: 17, 27: 17, 29: 19, 32: 20, 37: 23, 41: 25, 43: 25, 47: 27, 49: 29; AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), arXiv:1505.01426 probabilistic bound (≈ 48.4 for q = 19), web search for (1, 2)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, AMC 2015, arXiv:1505.01426, 1702.07939, 1808.09301, 1909.00207, 2008.13459, 2101.12722, 2502.10223)."
+      },
+      "doi": "10.5281/zenodo.25299369"
+    },
+    {
+      "id": "mu-saturating-set-pg2-25-mu2-n15",
+      "kind": "geometry",
+      "family": "small-1-2-saturating-sets-pg2q-q19-49",
+      "release": "finite-geometry-records",
+      "subdir": "releases/377-small-1-2-saturating-sets-pg2q-q19-49",
+      "commit": "a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b",
+      "target": "Smallest (1, 2)-saturating set in PG(2, 25) (651 points): upper bound on ℓ_2(2, 3, 25)",
+      "ours": "ℓ_2(2, 3, 25) ≤ 15: explicit minimal (1, 2)-saturating 15-set in PG(2, 25) (equivalently [15, 12, d]_25 2 (2, 2)-MCF code)",
+      "points": [
+        "minimal (1, 2)-saturating 15-set in PG(2, 25): 15 distinct points over F_25 = F_5[x]/(x^2 + x + 2) spanning PG(2, 25), all 636 external points covered by secants of multiplicity ≥ 2 (105 pairs on 103 distinct secant lines), minimal under all 15 single-point deletions (12–32 points drop below multiplicity 2) · file releases/377-small-1-2-saturating-sets-pg2q-q19-49/geometry/pg2_25_mu2_n15.txt",
+        "verifier releases/377-small-1-2-saturating-sets-pg2q-q19-49/verify_saturating.py · prior-art record releases/377-small-1-2-saturating-sets-pg2q-q19-49/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Table 2: ℓ_2(2, 3, 25) ≤ 17",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Probabilistic upper bound of arXiv:1505.01426: ℓ_2(2, 3, 25) ≤ 6√((25+1) ln(25+1)) + 2 ≈ 57.2 (strictly weaker)",
+          "source": "https://arxiv.org/abs/1505.01426",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the published upper bound on ℓ_2(2, 3, 25) from 17 to 15 (2 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈2√25⌉ = 10)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/377-small-1-2-saturating-sets-pg2q-q19-49 at commit a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b (= annotated tag v1.20.0 of finite-geometry-records): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): confirmed q = 25 = 5^2 with irreducible polynomial x^2 + x + 2 over F_5 (field axioms verified), all 15 points in geometry/pg2_25_mu2_n15.txt are normalized nonzero and pairwise distinct in PG(2, 25), span PG(2, 25) (rank 3), strictly subset of the 651 points of PG(2, 25), parametric enumeration of all C(15, 2) = 105 unordered pairs (103 distinct secant lines) covers all 636 external points with multiplicity ≥ 2 (minimum outside weight 2), and dropping any single point leaves 12 to 32 points outside the reduced set with multiplicity < 2 (minimal). Bundled verify_saturating.py: verified all 10 (1, 2)-saturating sets (M1 and M3, min weight 2) and rejected all 3 fail-closed mutation tests (deleting one point, replacing one point, stricter mu = 3), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299369 verified via the Zenodo API (matching title, version 1.20.0, date 2026-12-16) and CITATION.cff at commit a45f18f. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Table 2 giving smallest sizes q = 19: 13, 25: 17, 27: 17, 29: 19, 32: 20, 37: 23, 41: 25, 43: 25, 47: 27, 49: 29; AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), arXiv:1505.01426 probabilistic bound (≈ 57.2 for q = 25), web search for (1, 2)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, AMC 2015, arXiv:1505.01426, 1702.07939, 1808.09301, 1909.00207, 2008.13459, 2101.12722, 2502.10223)."
+      },
+      "doi": "10.5281/zenodo.25299369",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 17,
+        "after": 15,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Table 2",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-27-mu2-n16",
+      "kind": "geometry",
+      "family": "small-1-2-saturating-sets-pg2q-q19-49",
+      "release": "finite-geometry-records",
+      "subdir": "releases/377-small-1-2-saturating-sets-pg2q-q19-49",
+      "commit": "a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b",
+      "target": "Smallest (1, 2)-saturating set in PG(2, 27) (757 points): upper bound on ℓ_2(2, 3, 27)",
+      "ours": "ℓ_2(2, 3, 27) ≤ 16: explicit minimal (1, 2)-saturating 16-set in PG(2, 27) (equivalently [16, 13, d]_27 2 (2, 2)-MCF code)",
+      "points": [
+        "minimal (1, 2)-saturating 16-set in PG(2, 27): 16 distinct points over F_27 = F_3[x]/(x^3 + 2x + 1) spanning PG(2, 27), all 741 external points covered by secants of multiplicity ≥ 2 (120 pairs on 106 distinct secant lines), minimal under all 16 single-point deletions (7–30 points drop below multiplicity 2) · file releases/377-small-1-2-saturating-sets-pg2q-q19-49/geometry/pg2_27_mu2_n16.txt",
+        "verifier releases/377-small-1-2-saturating-sets-pg2q-q19-49/verify_saturating.py · prior-art record releases/377-small-1-2-saturating-sets-pg2q-q19-49/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Table 2: ℓ_2(2, 3, 27) ≤ 17",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Probabilistic upper bound of arXiv:1505.01426: ℓ_2(2, 3, 27) ≤ 6√((27+1) ln(27+1)) + 2 ≈ 60.0 (strictly weaker)",
+          "source": "https://arxiv.org/abs/1505.01426",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the published upper bound on ℓ_2(2, 3, 27) from 17 to 16 (1 fewer point); upper bound only, not claimed optimal (trivial lower bound ⌈2√27⌉ = 11)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/377-small-1-2-saturating-sets-pg2q-q19-49 at commit a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b (= annotated tag v1.20.0 of finite-geometry-records): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): confirmed q = 27 = 3^3 with irreducible polynomial x^3 + 2x + 1 over F_3 (field axioms verified), all 16 points in geometry/pg2_27_mu2_n16.txt are normalized nonzero and pairwise distinct in PG(2, 27), span PG(2, 27) (rank 3), strictly subset of the 757 points of PG(2, 27), parametric enumeration of all C(16, 2) = 120 unordered pairs (106 distinct secant lines) covers all 741 external points with multiplicity ≥ 2 (minimum outside weight 2), and dropping any single point leaves 7 to 30 points outside the reduced set with multiplicity < 2 (minimal). Bundled verify_saturating.py: verified all 10 (1, 2)-saturating sets (M1 and M3, min weight 2) and rejected all 3 fail-closed mutation tests (deleting one point, replacing one point, stricter mu = 3), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299369 verified via the Zenodo API (matching title, version 1.20.0, date 2026-12-16) and CITATION.cff at commit a45f18f. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Table 2 giving smallest sizes q = 19: 13, 25: 17, 27: 17, 29: 19, 32: 20, 37: 23, 41: 25, 43: 25, 47: 27, 49: 29; AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), arXiv:1505.01426 probabilistic bound (≈ 60.0 for q = 27), web search for (1, 2)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, AMC 2015, arXiv:1505.01426, 1702.07939, 1808.09301, 1909.00207, 2008.13459, 2101.12722, 2502.10223)."
+      },
+      "doi": "10.5281/zenodo.25299369",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 17,
+        "after": 16,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Table 2",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-29-mu2-n16",
+      "kind": "geometry",
+      "family": "small-1-2-saturating-sets-pg2q-q19-49",
+      "release": "finite-geometry-records",
+      "subdir": "releases/377-small-1-2-saturating-sets-pg2q-q19-49",
+      "commit": "a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b",
+      "target": "Smallest (1, 2)-saturating set in PG(2, 29) (871 points): upper bound on ℓ_2(2, 3, 29)",
+      "ours": "ℓ_2(2, 3, 29) ≤ 16: explicit minimal (1, 2)-saturating 16-set in PG(2, 29) (equivalently [16, 13, d]_29 2 (2, 2)-MCF code)",
+      "points": [
+        "minimal (1, 2)-saturating 16-set in PG(2, 29): 16 distinct points over F_29 spanning PG(2, 29), all 855 external points covered by secants of multiplicity ≥ 2 (120 pairs on 116 distinct secant lines), minimal under all 16 single-point deletions (21–32 points drop below multiplicity 2) · file releases/377-small-1-2-saturating-sets-pg2q-q19-49/geometry/pg2_29_mu2_n16.txt",
+        "verifier releases/377-small-1-2-saturating-sets-pg2q-q19-49/verify_saturating.py · prior-art record releases/377-small-1-2-saturating-sets-pg2q-q19-49/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Table 2: ℓ_2(2, 3, 29) ≤ 19",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Probabilistic upper bound of arXiv:1505.01426: ℓ_2(2, 3, 29) ≤ 6√((29+1) ln(29+1)) + 2 ≈ 62.6 (strictly weaker)",
+          "source": "https://arxiv.org/abs/1505.01426",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the published upper bound on ℓ_2(2, 3, 29) from 19 to 16 (3 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈2√29⌉ = 11)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/377-small-1-2-saturating-sets-pg2q-q19-49 at commit a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b (= annotated tag v1.20.0 of finite-geometry-records): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): confirmed q = 29 is prime (field axioms verified), all 16 points in geometry/pg2_29_mu2_n16.txt are normalized nonzero and pairwise distinct in PG(2, 29), span PG(2, 29) (rank 3), strictly subset of the 871 points of PG(2, 29), parametric enumeration of all C(16, 2) = 120 unordered pairs (116 distinct secant lines) covers all 855 external points with multiplicity ≥ 2 (minimum outside weight 2), and dropping any single point leaves 21 to 32 points outside the reduced set with multiplicity < 2 (minimal). Bundled verify_saturating.py: verified all 10 (1, 2)-saturating sets (M1 and M3, min weight 2) and rejected all 3 fail-closed mutation tests (deleting one point, replacing one point, stricter mu = 3), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299369 verified via the Zenodo API (matching title, version 1.20.0, date 2026-12-16) and CITATION.cff at commit a45f18f. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Table 2 giving smallest sizes q = 19: 13, 25: 17, 27: 17, 29: 19, 32: 20, 37: 23, 41: 25, 43: 25, 47: 27, 49: 29; AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), arXiv:1505.01426 probabilistic bound (≈ 62.6 for q = 29), web search for (1, 2)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, AMC 2015, arXiv:1505.01426, 1702.07939, 1808.09301, 1909.00207, 2008.13459, 2101.12722, 2502.10223)."
+      },
+      "doi": "10.5281/zenodo.25299369",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 19,
+        "after": 16,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Table 2",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-32-mu2-n17",
+      "kind": "geometry",
+      "family": "small-1-2-saturating-sets-pg2q-q19-49",
+      "release": "finite-geometry-records",
+      "subdir": "releases/377-small-1-2-saturating-sets-pg2q-q19-49",
+      "commit": "a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b",
+      "target": "Smallest (1, 2)-saturating set in PG(2, 32) (1,057 points): upper bound on ℓ_2(2, 3, 32)",
+      "ours": "ℓ_2(2, 3, 32) ≤ 17: explicit minimal (1, 2)-saturating 17-set in PG(2, 32) (equivalently [17, 14, d]_32 2 (2, 2)-MCF code)",
+      "points": [
+        "minimal (1, 2)-saturating 17-set in PG(2, 32): 17 distinct points over F_32 = F_2[x]/(x^5 + x^2 + 1) spanning PG(2, 32), all 1,040 external points covered by secants of multiplicity ≥ 2 (136 pairs on 130 distinct secant lines), minimal under all 17 single-point deletions (20–41 points drop below multiplicity 2) · file releases/377-small-1-2-saturating-sets-pg2q-q19-49/geometry/pg2_32_mu2_n17.txt",
+        "verifier releases/377-small-1-2-saturating-sets-pg2q-q19-49/verify_saturating.py · prior-art record releases/377-small-1-2-saturating-sets-pg2q-q19-49/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Table 2: ℓ_2(2, 3, 32) ≤ 20",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Probabilistic upper bound of arXiv:1505.01426: ℓ_2(2, 3, 32) ≤ 6√((32+1) ln(32+1)) + 2 ≈ 66.5 (strictly weaker)",
+          "source": "https://arxiv.org/abs/1505.01426",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the published upper bound on ℓ_2(2, 3, 32) from 20 to 17 (3 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈2√32⌉ = 12)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/377-small-1-2-saturating-sets-pg2q-q19-49 at commit a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b (= annotated tag v1.20.0 of finite-geometry-records): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): confirmed q = 32 = 2^5 with irreducible polynomial x^5 + x^2 + 1 over F_2 (field axioms verified), all 17 points in geometry/pg2_32_mu2_n17.txt are normalized nonzero and pairwise distinct in PG(2, 32), span PG(2, 32) (rank 3), strictly subset of the 1,057 points of PG(2, 32), parametric enumeration of all C(17, 2) = 136 unordered pairs (130 distinct secant lines) covers all 1,040 external points with multiplicity ≥ 2 (minimum outside weight 2), and dropping any single point leaves 20 to 41 points outside the reduced set with multiplicity < 2 (minimal). Bundled verify_saturating.py: verified all 10 (1, 2)-saturating sets (M1 and M3, min weight 2) and rejected all 3 fail-closed mutation tests (deleting one point, replacing one point, stricter mu = 3), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299369 verified via the Zenodo API (matching title, version 1.20.0, date 2026-12-16) and CITATION.cff at commit a45f18f. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Table 2 giving smallest sizes q = 19: 13, 25: 17, 27: 17, 29: 19, 32: 20, 37: 23, 41: 25, 43: 25, 47: 27, 49: 29; AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), arXiv:1505.01426 probabilistic bound (≈ 66.5 for q = 32), web search for (1, 2)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, AMC 2015, arXiv:1505.01426, 1702.07939, 1808.09301, 1909.00207, 2008.13459, 2101.12722, 2502.10223)."
+      },
+      "doi": "10.5281/zenodo.25299369",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 20,
+        "after": 17,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Table 2",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-37-mu2-n19",
+      "kind": "geometry",
+      "family": "small-1-2-saturating-sets-pg2q-q19-49",
+      "release": "finite-geometry-records",
+      "subdir": "releases/377-small-1-2-saturating-sets-pg2q-q19-49",
+      "commit": "a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b",
+      "target": "Smallest (1, 2)-saturating set in PG(2, 37) (1,407 points): upper bound on ℓ_2(2, 3, 37)",
+      "ours": "ℓ_2(2, 3, 37) ≤ 19: explicit minimal (1, 2)-saturating 19-set in PG(2, 37) (equivalently [19, 16, d]_37 2 (2, 2)-MCF code)",
+      "points": [
+        "minimal (1, 2)-saturating 19-set in PG(2, 37): 19 distinct points over F_37 spanning PG(2, 37), all 1,388 external points covered by secants of multiplicity ≥ 2 (171 pairs on 160 distinct secant lines), minimal under all 19 single-point deletions (8–30 points drop below multiplicity 2) · file releases/377-small-1-2-saturating-sets-pg2q-q19-49/geometry/pg2_37_mu2_n19.txt",
+        "verifier releases/377-small-1-2-saturating-sets-pg2q-q19-49/verify_saturating.py · prior-art record releases/377-small-1-2-saturating-sets-pg2q-q19-49/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Table 2: ℓ_2(2, 3, 37) ≤ 23",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Probabilistic upper bound of arXiv:1505.01426: ℓ_2(2, 3, 37) ≤ 6√((37+1) ln(37+1)) + 2 ≈ 72.5 (strictly weaker)",
+          "source": "https://arxiv.org/abs/1505.01426",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the published upper bound on ℓ_2(2, 3, 37) from 23 to 19 (4 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈2√37⌉ = 13)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/377-small-1-2-saturating-sets-pg2q-q19-49 at commit a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b (= annotated tag v1.20.0 of finite-geometry-records): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): confirmed q = 37 is prime (field axioms verified), all 19 points in geometry/pg2_37_mu2_n19.txt are normalized nonzero and pairwise distinct in PG(2, 37), span PG(2, 37) (rank 3), strictly subset of the 1,407 points of PG(2, 37), parametric enumeration of all C(19, 2) = 171 unordered pairs (160 distinct secant lines) covers all 1,388 external points with multiplicity ≥ 2 (minimum outside weight 2), and dropping any single point leaves 8 to 30 points outside the reduced set with multiplicity < 2 (minimal). Bundled verify_saturating.py: verified all 10 (1, 2)-saturating sets (M1 and M3, min weight 2) and rejected all 3 fail-closed mutation tests (deleting one point, replacing one point, stricter mu = 3), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299369 verified via the Zenodo API (matching title, version 1.20.0, date 2026-12-16) and CITATION.cff at commit a45f18f. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Table 2 giving smallest sizes q = 19: 13, 25: 17, 27: 17, 29: 19, 32: 20, 37: 23, 41: 25, 43: 25, 47: 27, 49: 29; AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), arXiv:1505.01426 probabilistic bound (≈ 72.5 for q = 37), web search for (1, 2)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, AMC 2015, arXiv:1505.01426, 1702.07939, 1808.09301, 1909.00207, 2008.13459, 2101.12722, 2502.10223)."
+      },
+      "doi": "10.5281/zenodo.25299369",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 23,
+        "after": 19,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Table 2",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-41-mu2-n20",
+      "kind": "geometry",
+      "family": "small-1-2-saturating-sets-pg2q-q19-49",
+      "release": "finite-geometry-records",
+      "subdir": "releases/377-small-1-2-saturating-sets-pg2q-q19-49",
+      "commit": "a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b",
+      "target": "Smallest (1, 2)-saturating set in PG(2, 41) (1,723 points): upper bound on ℓ_2(2, 3, 41)",
+      "ours": "ℓ_2(2, 3, 41) ≤ 20: explicit minimal (1, 2)-saturating 20-set in PG(2, 41) (equivalently [20, 17, d]_41 2 (2, 2)-MCF code)",
+      "points": [
+        "minimal (1, 2)-saturating 20-set in PG(2, 41): 20 distinct points over F_41 spanning PG(2, 41), all 1,703 external points covered by secants of multiplicity ≥ 2 (190 pairs on 185 distinct secant lines), minimal under all 20 single-point deletions (16–22 points drop below multiplicity 2) · file releases/377-small-1-2-saturating-sets-pg2q-q19-49/geometry/pg2_41_mu2_n20.txt",
+        "verifier releases/377-small-1-2-saturating-sets-pg2q-q19-49/verify_saturating.py · prior-art record releases/377-small-1-2-saturating-sets-pg2q-q19-49/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Table 2: ℓ_2(2, 3, 41) ≤ 25",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Probabilistic upper bound of arXiv:1505.01426: ℓ_2(2, 3, 41) ≤ 6√((41+1) ln(41+1)) + 2 ≈ 77.2 (strictly weaker)",
+          "source": "https://arxiv.org/abs/1505.01426",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the published upper bound on ℓ_2(2, 3, 41) from 25 to 20 (5 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈2√41⌉ = 13)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/377-small-1-2-saturating-sets-pg2q-q19-49 at commit a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b (= annotated tag v1.20.0 of finite-geometry-records): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): confirmed q = 41 is prime (field axioms verified), all 20 points in geometry/pg2_41_mu2_n20.txt are normalized nonzero and pairwise distinct in PG(2, 41), span PG(2, 41) (rank 3), strictly subset of the 1,723 points of PG(2, 41), parametric enumeration of all C(20, 2) = 190 unordered pairs (185 distinct secant lines) covers all 1,703 external points with multiplicity ≥ 2 (minimum outside weight 2), and dropping any single point leaves 16 to 22 points outside the reduced set with multiplicity < 2 (minimal). Bundled verify_saturating.py: verified all 10 (1, 2)-saturating sets (M1 and M3, min weight 2) and rejected all 3 fail-closed mutation tests (deleting one point, replacing one point, stricter mu = 3), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299369 verified via the Zenodo API (matching title, version 1.20.0, date 2026-12-16) and CITATION.cff at commit a45f18f. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Table 2 giving smallest sizes q = 19: 13, 25: 17, 27: 17, 29: 19, 32: 20, 37: 23, 41: 25, 43: 25, 47: 27, 49: 29; AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), arXiv:1505.01426 probabilistic bound (≈ 77.2 for q = 41), web search for (1, 2)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, AMC 2015, arXiv:1505.01426, 1702.07939, 1808.09301, 1909.00207, 2008.13459, 2101.12722, 2502.10223)."
+      },
+      "doi": "10.5281/zenodo.25299369",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 25,
+        "after": 20,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Table 2",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-43-mu2-n21",
+      "kind": "geometry",
+      "family": "small-1-2-saturating-sets-pg2q-q19-49",
+      "release": "finite-geometry-records",
+      "subdir": "releases/377-small-1-2-saturating-sets-pg2q-q19-49",
+      "commit": "a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b",
+      "target": "Smallest (1, 2)-saturating set in PG(2, 43) (1,893 points): upper bound on ℓ_2(2, 3, 43)",
+      "ours": "ℓ_2(2, 3, 43) ≤ 21: explicit minimal (1, 2)-saturating 21-set in PG(2, 43) (equivalently [21, 18, d]_43 2 (2, 2)-MCF code)",
+      "points": [
+        "minimal (1, 2)-saturating 21-set in PG(2, 43): 21 distinct points over F_43 spanning PG(2, 43), all 1,872 external points covered by secants of multiplicity ≥ 2 (210 pairs on 182 distinct secant lines), minimal under all 21 single-point deletions (18–40 points drop below multiplicity 2) · file releases/377-small-1-2-saturating-sets-pg2q-q19-49/geometry/pg2_43_mu2_n21.txt",
+        "verifier releases/377-small-1-2-saturating-sets-pg2q-q19-49/verify_saturating.py · prior-art record releases/377-small-1-2-saturating-sets-pg2q-q19-49/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Table 2: ℓ_2(2, 3, 43) ≤ 25",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Probabilistic upper bound of arXiv:1505.01426: ℓ_2(2, 3, 43) ≤ 6√((43+1) ln(43+1)) + 2 ≈ 79.4 (strictly weaker)",
+          "source": "https://arxiv.org/abs/1505.01426",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the published upper bound on ℓ_2(2, 3, 43) from 25 to 21 (4 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈2√43⌉ = 14)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/377-small-1-2-saturating-sets-pg2q-q19-49 at commit a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b (= annotated tag v1.20.0 of finite-geometry-records): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): confirmed q = 43 is prime (field axioms verified), all 21 points in geometry/pg2_43_mu2_n21.txt are normalized nonzero and pairwise distinct in PG(2, 43), span PG(2, 43) (rank 3), strictly subset of the 1,893 points of PG(2, 43), parametric enumeration of all C(21, 2) = 210 unordered pairs (182 distinct secant lines) covers all 1,872 external points with multiplicity ≥ 2 (minimum outside weight 2), and dropping any single point leaves 18 to 40 points outside the reduced set with multiplicity < 2 (minimal). Bundled verify_saturating.py: verified all 10 (1, 2)-saturating sets (M1 and M3, min weight 2) and rejected all 3 fail-closed mutation tests (deleting one point, replacing one point, stricter mu = 3), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299369 verified via the Zenodo API (matching title, version 1.20.0, date 2026-12-16) and CITATION.cff at commit a45f18f. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Table 2 giving smallest sizes q = 19: 13, 25: 17, 27: 17, 29: 19, 32: 20, 37: 23, 41: 25, 43: 25, 47: 27, 49: 29; AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), arXiv:1505.01426 probabilistic bound (≈ 79.4 for q = 43), web search for (1, 2)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, AMC 2015, arXiv:1505.01426, 1702.07939, 1808.09301, 1909.00207, 2008.13459, 2101.12722, 2502.10223)."
+      },
+      "doi": "10.5281/zenodo.25299369",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 25,
+        "after": 21,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Table 2",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-47-mu2-n21",
+      "kind": "geometry",
+      "family": "small-1-2-saturating-sets-pg2q-q19-49",
+      "release": "finite-geometry-records",
+      "subdir": "releases/377-small-1-2-saturating-sets-pg2q-q19-49",
+      "commit": "a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b",
+      "target": "Smallest (1, 2)-saturating set in PG(2, 47) (2,257 points): upper bound on ℓ_2(2, 3, 47)",
+      "ours": "ℓ_2(2, 3, 47) ≤ 21: explicit minimal (1, 2)-saturating 21-set in PG(2, 47) (equivalently [21, 18, d]_47 2 (2, 2)-MCF code)",
+      "points": [
+        "minimal (1, 2)-saturating 21-set in PG(2, 47): 21 distinct points over F_47 spanning PG(2, 47), all 2,236 external points covered by secants of multiplicity ≥ 2 (210 pairs on 197 distinct secant lines), minimal under all 21 single-point deletions (4–50 points drop below multiplicity 2) · file releases/377-small-1-2-saturating-sets-pg2q-q19-49/geometry/pg2_47_mu2_n21.txt",
+        "verifier releases/377-small-1-2-saturating-sets-pg2q-q19-49/verify_saturating.py · prior-art record releases/377-small-1-2-saturating-sets-pg2q-q19-49/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Table 2: ℓ_2(2, 3, 47) ≤ 27",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Probabilistic upper bound of arXiv:1505.01426: ℓ_2(2, 3, 47) ≤ 6√((47+1) ln(47+1)) + 2 ≈ 83.8 (strictly weaker)",
+          "source": "https://arxiv.org/abs/1505.01426",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the published upper bound on ℓ_2(2, 3, 47) from 27 to 21 (6 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈2√47⌉ = 14)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/377-small-1-2-saturating-sets-pg2q-q19-49 at commit a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b (= annotated tag v1.20.0 of finite-geometry-records): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): confirmed q = 47 is prime (field axioms verified), all 21 points in geometry/pg2_47_mu2_n21.txt are normalized nonzero and pairwise distinct in PG(2, 47), span PG(2, 47) (rank 3), strictly subset of the 2,257 points of PG(2, 47), parametric enumeration of all C(21, 2) = 210 unordered pairs (197 distinct secant lines) covers all 2,236 external points with multiplicity ≥ 2 (minimum outside weight 2), and dropping any single point leaves 4 to 50 points outside the reduced set with multiplicity < 2 (minimal). Bundled verify_saturating.py: verified all 10 (1, 2)-saturating sets (M1 and M3, min weight 2) and rejected all 3 fail-closed mutation tests (deleting one point, replacing one point, stricter mu = 3), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299369 verified via the Zenodo API (matching title, version 1.20.0, date 2026-12-16) and CITATION.cff at commit a45f18f. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Table 2 giving smallest sizes q = 19: 13, 25: 17, 27: 17, 29: 19, 32: 20, 37: 23, 41: 25, 43: 25, 47: 27, 49: 29; AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), arXiv:1505.01426 probabilistic bound (≈ 83.8 for q = 47), web search for (1, 2)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, AMC 2015, arXiv:1505.01426, 1702.07939, 1808.09301, 1909.00207, 2008.13459, 2101.12722, 2502.10223)."
+      },
+      "doi": "10.5281/zenodo.25299369",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 27,
+        "after": 21,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Table 2",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-49-mu2-n22",
+      "kind": "geometry",
+      "family": "small-1-2-saturating-sets-pg2q-q19-49",
+      "release": "finite-geometry-records",
+      "subdir": "releases/377-small-1-2-saturating-sets-pg2q-q19-49",
+      "commit": "a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b",
+      "target": "Smallest (1, 2)-saturating set in PG(2, 49) (2,451 points): upper bound on ℓ_2(2, 3, 49)",
+      "ours": "ℓ_2(2, 3, 49) ≤ 22: explicit minimal (1, 2)-saturating 22-set in PG(2, 49) (equivalently [22, 19, d]_49 2 (2, 2)-MCF code)",
+      "points": [
+        "minimal (1, 2)-saturating 22-set in PG(2, 49): 22 distinct points over F_49 = F_7[x]/(x^2 + x + 3) spanning PG(2, 49), all 2,429 external points covered by secants of multiplicity ≥ 2 (231 pairs on 217 distinct secant lines), minimal under all 22 single-point deletions (8–35 points drop below multiplicity 2) · file releases/377-small-1-2-saturating-sets-pg2q-q19-49/geometry/pg2_49_mu2_n22.txt",
+        "verifier releases/377-small-1-2-saturating-sets-pg2q-q19-49/verify_saturating.py · prior-art record releases/377-small-1-2-saturating-sets-pg2q-q19-49/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Table 2: ℓ_2(2, 3, 49) ≤ 29",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Probabilistic upper bound of arXiv:1505.01426: ℓ_2(2, 3, 49) ≤ 6√((49+1) ln(49+1)) + 2 ≈ 85.9 (strictly weaker)",
+          "source": "https://arxiv.org/abs/1505.01426",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the published upper bound on ℓ_2(2, 3, 49) from 29 to 22 (7 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈2√49⌉ = 14)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/377-small-1-2-saturating-sets-pg2q-q19-49 at commit a45f18f750c6b54ecba762a2fa7e9c6e75bc0b4b (= annotated tag v1.20.0 of finite-geometry-records): SHA-256 of all 16 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): confirmed q = 49 = 7^2 with irreducible polynomial x^2 + x + 3 over F_7 (field axioms verified), all 22 points in geometry/pg2_49_mu2_n22.txt are normalized nonzero and pairwise distinct in PG(2, 49), span PG(2, 49) (rank 3), strictly subset of the 2,451 points of PG(2, 49), parametric enumeration of all C(22, 2) = 231 unordered pairs (217 distinct secant lines) covers all 2,429 external points with multiplicity ≥ 2 (minimum outside weight 2), and dropping any single point leaves 8 to 35 points outside the reduced set with multiplicity < 2 (minimal). Bundled verify_saturating.py: verified all 10 (1, 2)-saturating sets (M1 and M3, min weight 2) and rejected all 3 fail-closed mutation tests (deleting one point, replacing one point, stricter mu = 3), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299369 verified via the Zenodo API (matching title, version 1.20.0, date 2026-12-16) and CITATION.cff at commit a45f18f. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Table 2 giving smallest sizes q = 19: 13, 25: 17, 27: 17, 29: 19, 32: 20, 37: 23, 41: 25, 43: 25, 47: 27, 49: 29; AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), arXiv:1505.01426 probabilistic bound (≈ 85.9 for q = 49), web search for (1, 2)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, AMC 2015, arXiv:1505.01426, 1702.07939, 1808.09301, 1909.00207, 2008.13459, 2101.12722, 2502.10223)."
+      },
+      "doi": "10.5281/zenodo.25299369",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 29,
+        "after": 22,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Table 2",
         "src": "https://arxiv.org/abs/1506.00392"
       }
     }
