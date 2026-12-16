@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-16
 
-**6 verified release(s) published.**
+**7 verified release(s) published.**
 
+- **[`363` — Orthogonal double covers of K_31, K_43 and K_47 by Hamiltonian paths](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.91.0)** · `2026-12-16T04:20:16Z` — DOI [`10.5281/zenodo.25267562`](https://doi.org/10.5281/zenodo.25267562) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/363-odc-k31-k43-k47-hamiltonian-paths/SHA256SUMS.ots)
+  - Prior best beaten: M. A. Ollis, 'A Discrete Logarithm Construction for Orthogonal Double Covers of the Complete Graph by Hamiltonian Paths', arXiv:2512.23802v1 (submitted 2025-12-29, https://arxiv.org/abs/2512.23802v1).… ([arXiv:2512.23802v1](https://arxiv.org/abs/2512.23802v1), [arXiv:2512.23802v1](https://arxiv.org/html/2512.23802v1), [export.arxiv.org](https://export.arxiv.org/api/query?search_query=all:%22orthogonal+double+cover%22+OR+all:%22orthogonal+double+covers%22&sortBy=submittedDate&sortOrder=descending&max_results=30))
 - **[`362` — Uniformly resolvable (K_2, K_{1,n})-URD(v; r, s) designs for (v,r) = (120,9), (240,9), (480,9), (224,13), (360,17)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.90.0)** · `2026-12-16T02:06:16Z` — DOI [`10.5281/zenodo.25264384`](https://doi.org/10.5281/zenodo.25264384) — BTC [`#980354`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360/SHA256SUMS.ots)
   - Prior best beaten: J. Lee and M. Keranen, 'Uniformly resolvable decompositions of K_v into 1-factors and odd n-star factors', arXiv:2504.15148v1 (21 Apr 2025, https://arxiv.org/abs/2504.15148), Theorem 5.1 & Theorem 5.2… ([arXiv:2504.15148](https://arxiv.org/abs/2504.15148), [arXiv:2504.15148v1](https://arxiv.org/html/2504.15148v1), [arXiv:2504.15142](https://arxiv.org/abs/2504.15142))
 - **[`361` — A Prouhet-Tarry-Escott solution in dimension 11 of degree 4 and size 55](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.89.0)** · `2026-12-16T02:00:16Z` — DOI [`10.5281/zenodo.25264240`](https://doi.org/10.5281/zenodo.25264240) — BTC [`#980354`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/361-pte-11-degree-4-size-55-solution/SHA256SUMS.ots)
