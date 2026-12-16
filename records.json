@@ -2478,6 +2478,15 @@
       "release": "finite-geometry-records",
       "doi": "10.5281/zenodo.25296037",
       "page": null
+    },
+    {
+      "id": "quaternary-conference-matrix-order-58",
+      "title": "Quaternary conference matrix of order 58",
+      "kind": "geometry",
+      "intro": "A quaternary conference matrix of order n is an n × n matrix C with entries in {0, 1, −1, i, −i} having zero diagonal, unimodular off-diagonal entries, and C C^* = (n − 1) I_n over the Gaussian integers Z[i]. No real conference matrix of order 58 can exist since 57 = 3 × 19 is not a sum of two squares. In R. Egan, I. Kotsireas, S. London, and P. Ó Catháin, Recent progress in the construction of Hadamard matrices (arXiv:2610.27175v3, revised 13 Dec 2026), Table 3 ('Quaternary conference' row) and Table 7 record orders 22 and 34 (Hermitian, constructed in that paper) along with 66, 86, 118, 322, 430, 478, 526, 850 (plus classical Paley/Mathon/Seberry–Whiteman real symmetric families and H − I for skew Hadamard H), and explicitly list order 58 as the smallest open order. This dataset provides an explicit 58 × 58 quaternary conference matrix over Z[i], settling order 58 affirmatively. The release is in releases/375-quaternary-conference-matrix-order-58 of the combinatorial-designs repository.",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25297699",
+      "page": null
     }
   ],
   "records": [
@@ -79687,6 +79696,51 @@
         "by": "Bartoli, Davydov, Faina, Kreshchuk, Marcugini & Pambianco (arXiv:1312.2155v3)",
         "note": "Table 4 / dataTable4.csv & Bartoli live table",
         "src": "https://arxiv.org/abs/1312.2155"
+      }
+    },
+    {
+      "id": "quaternary-conference-matrix-order-58",
+      "kind": "geometry",
+      "family": "quaternary-conference-matrix-order-58",
+      "release": "combinatorial-designs",
+      "subdir": "releases/375-quaternary-conference-matrix-order-58",
+      "commit": "d3e0bac4a89880be6eb3ef696243e9d77e1bde48",
+      "target": "Quaternary conference matrix of order 58 (C C^* = 57 I_58 over Z[i])",
+      "ours": "Explicit 58 × 58 quaternary conference matrix C with entries in {0, 1, −1, i, −i}, zero diagonal, and C C^* = C^* C = 57 I_58",
+      "points": [
+        "58 × 58 matrix over {0, 1, −1, i, −i} with zero diagonal, unimodular off-diagonal entries, and C C^* = 57 I_58 (exact over Z[i]) · file releases/375-quaternary-conference-matrix-order-58/matrices/C58.txt",
+        "verifier releases/375-quaternary-conference-matrix-order-58/verify_quaternary_conference_58.py · prior-art record releases/375-quaternary-conference-matrix-order-58/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "R. Egan, I. Kotsireas, S. London, and P. Ó Catháin, Recent progress in the construction of Hadamard matrices (arXiv:2610.27175v3, revised 13 Dec 2026), Table 3 ('Quaternary conference' row) and Table 7: lists orders 22 and 34 (Hermitian), 66, 86, 118, 322, 430, 478, 526, 850 (plus classical real symmetric families and H − I for skew Hadamard H), with order 58 explicitly recorded as the smallest open order (no real conference matrix of order 58 exists since 57 = 3 × 19 is not a sum of two squares)",
+          "source": "https://arxiv.org/abs/2610.27175",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "K. Vats, Quaternary conference matrices and the Yamada–Kiyasu template (GitHub vatskishan03/Hadamard, complex-hadamard/CONFERENCE.md) and V. Zaitsev's quaternary Hadamard matrix table (cs.uleth.ca/~zaitsevv/quaternary.html): no quaternary conference matrix of order 58 listed",
+          "source": "https://github.com/vatskishan03/Hadamard/blob/main/complex-hadamard/CONFERENCE.md",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "first-published",
+      "holder": "VerifyHash",
+      "note": "First published explicit quaternary conference matrix of order 58, settling the smallest open order recorded in Table 3 of Egan, Kotsireas, London & Ó Catháin (arXiv:2610.27175v3)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/375-quaternary-conference-matrix-order-58 at commit d3e0bac4a89880be6eb3ef696243e9d77e1bde48 (= annotated tag v1.98.0 of combinatorial-designs): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python over exact Gaussian integers Z[i], sharing no code with the release): confirmed matrices/C58.txt is 58 × 58 with all entries in {0, 1, −1, i, −i}, all 58 diagonal entries equal to 0, all 3,306 off-diagonal entries unimodular (counts: 58 zeros, 1,073 ones, 1,305 minus-ones, 580 i, 348 −i), and both C C^* = 57 I_58 and C^* C = 57 I_58 hold identically with exact integer arithmetic. Bundled verify_quaternary_conference_58.py: verified order 58, zero diagonal, C C^* = 57 I_58 over Z[i], and rejected 5/5 fail-closed mutation tests, printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25297699 verified via the Zenodo API (matching title, version 1.98.0, publication date 2026-12-16) and CITATION.cff at commit d3e0bac. Prior art checked on 2026-12-16: live arXiv HTML of arXiv:2610.27175v3 (Table 3 explicitly listing 'Smallest open: 58' for Quaternary conference and Table 7 listing orders 22 and 34), live arXiv API query for \"quaternary conference\", live vatskishan03/Hadamard complex-hadamard/CONFERENCE.md, web search, and PRIOR_ART_PROOF.json sources (arXiv:2610.27175, arXiv:2612.12658, arXiv:2608.16116, arXiv:1409.5720, math74.com/Hadamard, cs.uleth.ca/~zaitsevv/quaternary.html, jeff-kline Hadamard repos, Zenodo 25020455 & 25022811, hexagonmath.org, and arXiv math.CO/recent)."
+      },
+      "doi": "10.5281/zenodo.25297699",
+      "headline": {
+        "metric": "matrices",
+        "higher": true,
+        "before": null,
+        "after": 1,
+        "by": "Egan, Kotsireas, London & Ó Catháin (arXiv:2610.27175v3)",
+        "note": "Table 3 lists order 58 as smallest open order for quaternary conference matrices",
+        "src": "https://arxiv.org/abs/2610.27175"
       }
     }
   ],
