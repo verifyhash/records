@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**309 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-16 17:14 UTC`).
+**310 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-16 17:16 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -132,6 +132,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `380` | `2026-12-16 17:15:39 UTC` | [**`mu-saturating-sets-pg2q-mu3-mu4-prime-q-13-113`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.23.0) | [`10.5281/zenodo.25300986`](https://doi.org/10.5281/zenodo.25300986) | [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/380-mu-saturating-sets-pg2q-mu3-mu4-prime-q-13-113/SHA256SUMS.ots) | Small (1,3)- and (1,4)-saturating sets in PG(2,q) for prime q = 13..113 |
 | `379` | `2026-12-16 17:00:23 UTC` | [**`saturating-sets-pg2q-mu2-q23-81-121-125-169`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.22.0) | [`10.5281/zenodo.25300417`](https://doi.org/10.5281/zenodo.25300417) | [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/379-saturating-sets-pg2q-mu2-q23-81-121-125-169/SHA256SUMS.ots) | Small (1,2)-saturating sets in PG(2,q) for q = 23, 81, 121, 125, 169 |
 | `378` | `2026-12-16 16:44:17 UTC` | [**`mu-saturating-sets-pg2q-mu-3-4-square-q-16-169`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.21.0) | [`10.5281/zenodo.25299975`](https://doi.org/10.5281/zenodo.25299975) | [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/SHA256SUMS.ots) | Small (1,mu)-saturating sets in PG(2,q) for mu = 3, 4 and square q = 16, 25, 49, 81, 121, 169 |
 | `377` | `2026-12-16 16:20:58 UTC` | [**`small-1-2-saturating-sets-pg2q-q19-49`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.20.0) | [`10.5281/zenodo.25299369`](https://doi.org/10.5281/zenodo.25299369) | [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/377-small-1-2-saturating-sets-pg2q-q19-49/SHA256SUMS.ots) | Small (1,2)-saturating sets in PG(2,q) for q = 19, 25, 27, 29, 32, 37, 41, 43, 47, 49 |
