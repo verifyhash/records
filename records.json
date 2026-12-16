@@ -2444,6 +2444,15 @@
       "page": null
     },
     {
+      "id": "complete-arc-pg2-281-size-58",
+      "title": "Complete 58-arc in PG(2, 281): t_2(2, 281) ≤ 58",
+      "kind": "geometry",
+      "intro": "In the Desarguesian projective plane PG(2, q) of order q, a k-arc is a set of k points with no three collinear, and it is complete (equivalently saturating) if every point of PG(2, q) lies on at least one secant (a line joining two arc points). The invariant t_2(2, q) denotes the smallest size of a complete arc in PG(2, q). Bartoli, Davydov, Faina, Kreshchuk, Marcugini and Pambianco (arXiv:1312.2155v3, revised 2015-06-28, Table 4 and ancillary dataTable4.csv, entry '281, 59'; companion to J. Geom. 107(1):89-117, 2016) established the smallest published upper bound t_2(2, 281) ≤ 59 (with companion FOP/lexiarc and random-arc tables giving 67 in arXiv:1404.0469v3 and 68 in arXiv:1405.5862v1). An explicit complete 58-arc in PG(2, 281) (58 distinct points over F_281, no three collinear, covering all 281^2 + 281 + 1 = 79,243 points of PG(2, 281)) lowers the upper bound to t_2(2, 281) ≤ 58. The release is in releases/373-complete-arc-pg2-281-size-58 of the finite-geometry-records repository.",
+      "release": "finite-geometry-records",
+      "doi": "10.5281/zenodo.25295809",
+      "page": null
+    },
+    {
       "id": "honeymoon-oberwolfach-problem-solutions-n-22-24-26",
       "title": "Honeymoon Oberwolfach Problem: solutions for n = 22, 24, 26",
       "kind": "geometry",
@@ -79261,6 +79270,51 @@
         "higher": false,
         "before": 41,
         "after": 38,
+        "by": "Bartoli, Davydov, Faina, Kreshchuk, Marcugini & Pambianco (arXiv:1312.2155v3)",
+        "note": "Table 4 / dataTable4.csv",
+        "src": "https://arxiv.org/abs/1312.2155"
+      }
+    },
+    {
+      "id": "complete-arc-pg2-281-size-58",
+      "kind": "geometry",
+      "family": "complete-arc-pg2-281-size-58",
+      "release": "finite-geometry-records",
+      "subdir": "releases/373-complete-arc-pg2-281-size-58",
+      "commit": "8edb3027c4814885f7bd8b006ec6ce2bf71be2b3",
+      "target": "Smallest complete arc in PG(2, 281) (79,243 points): upper bound on t_2(2, 281)",
+      "ours": "t_2(2, 281) ≤ 58: explicit complete 58-arc in PG(2, 281) (no three collinear, all 79,243 points covered by secants)",
+      "points": [
+        "complete 58-arc in PG(2, 281): 58 distinct points over F_281, all 30,856 triple determinants nonzero (1,653 distinct secants, no three collinear), covering all 281^2 + 281 + 1 = 79,243 points of PG(2, 281) · file releases/373-complete-arc-pg2-281-size-58/geometry/complete_arc_pg2_281_size58.txt",
+        "verifier releases/373-complete-arc-pg2-281-size-58/verify_complete_arcs_pg2q.py · prior-art record releases/373-complete-arc-pg2-281-size-58/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, G. Faina, A. A. Kreshchuk, S. Marcugini and F. Pambianco, Tables, bounds and graphics of the smallest known sizes of complete arcs in the plane PG(2,q) for all q ≤ 160001 and sporadic q in the interval [160801 ... 430007], arXiv:1312.2155v3 (revised 2015-06-28; companion to J. Geom. 107(1):89-117, 2016), Table 4 / ancillary dataTable4.csv (entry '281, 59'): t_2(2, 281) ≤ 59",
+          "source": "https://arxiv.org/abs/1312.2155",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Companion FOP/lexiarc and random-arc tables: t_2(2, 281) ≤ 67 in arXiv:1404.0469v3 (ancillary dataTable3.csv, entry '281, 67') and t_2(2, 281) ≤ 68 in arXiv:1405.5862v1 (ancillary dataTable1.csv, entry '281, 68')",
+          "source": "https://arxiv.org/abs/1405.5862",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the published upper bound on t_2(2, 281) from 59 to 58 (1 fewer point); upper bound only, not claimed optimal",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/373-complete-arc-pg2-281-size-58 at commit 8edb3027c4814885f7bd8b006ec6ce2bf71be2b3 (= tag v1.17.0 of finite-geometry-records): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): confirmed q = 281 is prime, all 58 points in geometry/complete_arc_pg2_281_size58.txt are nonzero and pairwise distinct in PG(2, 281), all C(58, 2) = 1,653 cross-product secant lines are distinct (proving no three points are collinear; equivalently all C(58, 3) = 30,856 triple determinants are nonzero mod 281), enumerating all q + 1 = 282 points on each secant covers all 281^2 + 281 + 1 = 79,243 points of PG(2, 281), and dropping any single point leaves between 9 and 29 uncovered points. Bundled verify_complete_arcs_pg2q.py --selftest geometry/*.txt: verified 58 distinct points, no three collinear, all 79,243 points covered, and rejected fail-closed mutation tests (point deletion, duplication, substitution), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25295809 verified via the Zenodo API (matching title, version 1.17.0, date 2026-12-16) and CITATION.cff at commit 8edb302. Prior art checked on 2026-12-16: live ancillary CSVs arXiv:1312.2155v3/anc/dataTable4.csv (entry '281, 59'), arXiv:1404.0469v3/anc/dataTable3.csv (entry '281, 67'), and arXiv:1405.5862v1/anc/dataTable1.csv (entry '281, 68'), web search for complete arcs in PG(2, 281) and t_2(2, 281), and PRIOR_ART_PROOF.json sources (arXiv:1312.2155, arXiv:1404.0469, arXiv:1405.5862, J. Geom. 107(1):89-117, arXiv:2007.00911, arXiv:2302.10162, arXiv API, Crossref API)."
+      },
+      "doi": "10.5281/zenodo.25295809",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 59,
+        "after": 58,
         "by": "Bartoli, Davydov, Faina, Kreshchuk, Marcugini & Pambianco (arXiv:1312.2155v3)",
         "note": "Table 4 / dataTable4.csv",
         "src": "https://arxiv.org/abs/1312.2155"
