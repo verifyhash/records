@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-16
 
-**26 verified release(s) published.**
+**27 verified release(s) published.**
 
+- **[`383` — Small (1,mu)-saturating sets in PG(2,q) for q = 211, 223, 227, 229, 233 and mu = 2 to 6](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.25.0)** · `2026-12-16T21:32:22Z` — DOI [`10.5281/zenodo.25307234`](https://doi.org/10.5281/zenodo.25307234) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/383-small-1-mu-saturating-sets-pg2q-q211-233/SHA256SUMS.ots)
+  - Prior best beaten: Bartoli, Davydov, Giulietti, Marcugini, Pambianco, 'On upper bounds on the smallest size of a saturating set in a projective plane' (arXiv:1505.01426v3, https://arxiv.org/html/1505.01426v3) Theorem 4.… ([arXiv:1506.00392](https://arxiv.org/abs/1506.00392), [arXiv:1506.00392](https://ar5iv.arxiv.org/html/1506.00392), [arXiv:1505.01426](https://arxiv.org/abs/1505.01426))
 - **[`382` — Small (1,mu)-saturating sets in PG(2,q) for mu = 2, 3, 4](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.24.0)** · `2026-12-16T20:54:30Z` — DOI [`10.5281/zenodo.25306601`](https://doi.org/10.5281/zenodo.25306601) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/382-small-1-mu-saturating-sets-pg2q-mu-2-3-4/SHA256SUMS.ots)
   - Prior best beaten: Bartoli, Davydov, Giulietti, Marcugini, Pambianco, 'Further results on multiple coverings of the farthest-off points', Adv. Math. Commun. 10 (2016) 613-632 (https://arxiv.org/abs/1506.00392, live HTML… ([arXiv:1506.00392](https://arxiv.org/abs/1506.00392), [arXiv:1506.00392](https://ar5iv.arxiv.org/html/1506.00392), [arXiv:1505.01426](https://ar5iv.arxiv.org/html/1505.01426))
 - **[`381` — R-harmonious sequences for all nine non-abelian groups of order 16](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.99.0)** · `2026-12-16T20:26:16Z` — DOI [`10.5281/zenodo.25305922`](https://doi.org/10.5281/zenodo.25305922) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/381-r-harmonious-groups-order-16/SHA256SUMS.ots)
