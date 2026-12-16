@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**298 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-16 12:09 UTC`).
+**299 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-16 12:11 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -132,6 +132,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `369` | `2026-12-16 12:10:17 UTC` | [**`complete-arcs-pg2-113-size-30-pg2-131-size-34`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.15.0) | [`10.5281/zenodo.25289463`](https://doi.org/10.5281/zenodo.25289463) | [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/369-complete-arcs-pg2-113-size-30-pg2-131-size-34/SHA256SUMS.ots) | Complete arcs of size 30 in PG(2,113) and size 34 in PG(2,131) |
 | `368` | `2026-12-16 11:54:16 UTC` | [**`complete-arc-pg2-107-size-31`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.14.0) | [`10.5281/zenodo.25288613`](https://doi.org/10.5281/zenodo.25288613) | [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/368-complete-arc-pg2-107-size-31/SHA256SUMS.ots) | A complete 31-arc in PG(2,107) |
 | `367` | `2026-12-16 11:40:59 UTC` | [**`smallest-maximal-binary-mofs-order-8`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.95.0) | [`10.5281/zenodo.25288039`](https://doi.org/10.5281/zenodo.25288039) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/367-smallest-maximal-binary-mofs-order-8/SHA256SUMS.ots) | Smallest maximal set of binary mutually orthogonal frequency squares of order 8: mu(8) <= 15 |
 | `366` | `2026-12-16 09:06:15 UTC` | [**`proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.94.0) | [`10.5281/zenodo.25279308`](https://doi.org/10.5281/zenodo.25279308) | [`#980390`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25/SHA256SUMS.ots), [`#980392`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25/SHA256SUMS.ots) | Proper transposed sesqui arrays (20,15,16), (28,21,8) and (30,24,25) |
