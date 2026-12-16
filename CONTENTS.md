@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**290 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-16 01:59 UTC`).
+**291 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-16 02:02 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -132,6 +132,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `361` | `2026-12-16 02:00:16 UTC` | [**`pte-11-degree-4-size-55-solution`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.89.0) | [`10.5281/zenodo.25264240`](https://doi.org/10.5281/zenodo.25264240) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/361-pte-11-degree-4-size-55-solution/SHA256SUMS.ots) | A Prouhet-Tarry-Escott solution in dimension 11 of degree 4 and size 55 |
 | `360` | `2026-12-16 01:40:22 UTC` | [**`eaqecc-qubit-22-6-8-c6`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.24.0) | [`10.5281/zenodo.25263764`](https://doi.org/10.5281/zenodo.25263764) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/360-eaqecc-qubit-22-6-8-c6/SHA256SUMS.ots) | A [[22, 6, 8; 6]] entanglement-assisted quantum code over GF(2) |
 | `359` | `2026-12-16 01:32:16 UTC` | [**`urd-k2-5star-24-3-12`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.88.0) | [`10.5281/zenodo.25263607`](https://doi.org/10.5281/zenodo.25263607) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/359-urd-k2-5star-24-3-12/SHA256SUMS.ots) | A (K2, K1,5)-uniformly resolvable decomposition URD(24; 3, 12) |
 | `358` | `2026-12-16 00:38:16 UTC` | [**`uniformly-resolvable-k2-k1n-urd-small-r-cells`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.87.0) | [`10.5281/zenodo.25262045`](https://doi.org/10.5281/zenodo.25262045) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/358-uniformly-resolvable-k2-k1n-urd-small-r-cells/SHA256SUMS.ots) | Uniformly resolvable (K2,K1,n)-URD(v;r,s) designs with small r for n = 5, 7, 9, 11 |
