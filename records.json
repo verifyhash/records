@@ -1,6 +1,6 @@
 {
   "schema": 3,
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "sources": {
     "additionchains": {
       "name": "additionchains.com (Neill Clift)",
@@ -2306,6 +2306,15 @@
       "intro": "A (K_2, K_{1,5})-URD(K_180; r, s) partitions the 16,110 edges of K_180 into r 1-factors (perfect matchings) and s K_{1,5}-factors (spanning unions of 30 vertex-disjoint 5-stars). Necessary conditions for v = 180 = 6m (m = 30 even) require s = 6x and r = 179 − 10x for 0 ≤ x ≤ 17. Theorem 5.2 of J. Lee and M. Keranen (arXiv:2504.15148v1, 21 Apr 2025) settles (K_2, K_{1,n})-URD(K_v; r, s) for odd n ≥ 3 and even m ≥ 4 only for r ≥ m + 2n − 1 (giving r ≥ 39, s ≤ 84 for v = 180, n = 5, m = 30), explicitly leaving r < 39 open (companion papers arXiv:2312.09371 and arXiv:2504.15142v1 settle only r = 1, which is inadmissible for v = 180 since r ≡ 9 mod 10). An explicit 3-part lifted K_60 ingredient plus 6 cross-part ⟨12⟩-orbit base solutions settles (v, r, s) = (180, 9, 102) (x = 17), lowering the minimum achieved number of 1-factors r from 39 → 9 and equivalently raising the maximum achieved number of K_{1,5}-factors s from 84 → 102. The release is in releases/355-uniformly-resolvable-k2-k15-urd-180 of the combinatorial-designs repository. 1-factors = minimum achieved number of 1-factors r (lower is better; equivalently maximum K_{1,5}-factors s).",
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25260205",
+      "page": null
+    },
+    {
+      "id": "maximal-matchings-grid-graphs",
+      "title": "Maximal matchings in the m × n rectangular grid graph, 4 ≤ m ≤ 11 (OEIS A288026)",
+      "kind": "geometry",
+      "intro": "OEIS A288026: T(m, n) is the number of maximal matchings (maximal independent edge sets) in the m × n rectangular grid graph P_m × P_n. Exact transfer-matrix dynamic programming settles 296 new exact cells with m + n ≥ 25 across 8 rows: m = 4 (n = 21..60, 40 new), m = 5 (n = 20..60, 41 new), m = 6 (n = 19..60, 42 new), m = 7 (n = 18..60, 43 new), m = 8 (n = 17..55, 39 new), m = 9 (n = 16..50, 35 new), m = 10 (n = 15..45, 31 new), and m = 11 (n = 14..38, 25 new), while reproducing all 346 reachable published OEIS b-file terms identically. Advances strictly beyond the live OEIS A288026 b-file (Andrew Howroyd, 276 terms = complete antidiagonals m + n ≤ 24, stopping at T(m, 24 − m) for each row), OEIS A287595 (main diagonal T(n, n) for n ≤ 16), and fixed-width OEIS sequences (published only for m ≤ 3: A182097/A000931, A286945 for m = 2, A288028 for m = 3). The release is in releases/356-maximal-matchings-grid-graphs of the combinatorial-designs repository. Exact terms = number of exact row terms T(m, n) known from n = 1 (higher is better).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25260393",
       "page": null
     }
   ],
@@ -77350,6 +77359,366 @@
         "by": "J. Lee & M. Keranen (arXiv:2504.15148v1)",
         "note": "Theorem 5.2 settles r ≥ m + 2n − 1 = 39 (s ≤ 84); achieves minimum admissible r = 9 (s = 102)",
         "src": "https://arxiv.org/abs/2504.15148"
+      }
+    },
+    {
+      "id": "maximal-matchings-grid-a288026-row4-n60",
+      "kind": "geometry",
+      "family": "maximal-matchings-grid-graphs",
+      "release": "combinatorial-designs",
+      "subdir": "releases/356-maximal-matchings-grid-graphs",
+      "commit": "58aa37791785cecd1bc52cb6b1ccd6851567a59a",
+      "target": "Exact number of maximal matchings T(4, n) in the rectangular grid graph P_4 × P_n (OEIS A288026, row 4)",
+      "ours": "60 exact terms (n = 1..60), 40 new beyond OEIS A288026 (n ≤ 20)",
+      "points": [
+        "T(4, n) exact for n = 21..60 (40 new terms beyond m + n ≤ 24; first new T(4, 21) = 3,127,209,411,542,650; T(4, 60) has 46 decimal digits); all 20 published terms n = 1..20 reproduced identically · file releases/356-maximal-matchings-grid-graphs/graphs/maximal_matchings_grid.csv",
+        "verifier releases/356-maximal-matchings-grid-graphs/verify_maximal_matchings_grid.py · prior-art record releases/356-maximal-matchings-grid-graphs/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A288026 / b288026.txt (Andrew Howroyd, 276 terms = complete antidiagonals m + n ≤ 24): no published exact value for 4 ≤ min(m, n) ≤ 11 and m + n ≥ 25",
+          "source": "https://oeis.org/A288026/b288026.txt",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "OEIS A287595 (main diagonal T(n, n), n ≤ 16), fixed-width OEIS rows A182097/A000931 (m = 1), A286945 (m = 2, n ≤ 500), A288028 (m = 3, n ≤ 200), S. Huntemann and N. A. McKay (arXiv:1909.12419), and MathWorld MaximalIndependentEdgeSet",
+          "source": "https://oeis.org/A287595/b287595.txt",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+40 new exact terms (n = 21..60) beyond the live OEIS A288026 b-file frontier n = 20",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/356-maximal-matchings-grid-graphs at commit 58aa37791785cecd1bc52cb6b1ccd6851567a59a (= annotated tag v1.85.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using a cell-by-cell broken-profile 3-state frontier DP with a single downward-match promise bit in exact base-10^18 6-limb integer arithmetic, sharing no code with the release): recomputed all cells for m = 1..11 up to n = 60 (m = 4..7), 55 (m = 8), 50 (m = 9), 45 (m = 10), and 38 (m = 11) in 1.5s, matching all 296 new entries in graphs/maximal_matchings_grid.csv and all selected values in README.md with 0 mismatches, confirming 121 transposition symmetry pairs T(m, n) = T(n, m), and cross-checking directly against live OEIS b288026.txt (all 275 reachable terms of 276 matched), live OEIS b287595.txt (all 11 diagonal terms n = 1..11 matched), and live OEIS b288028.txt (all 60 row-3 terms n = 1..60 matched). Bundled verify_maximal_matchings_grid.py: ran in full (49.8s; exhaustive brute-force edge-subset check on all 23 grids with m*n ≤ 9, all 346 reachable published OEIS b-file terms reproduced, all 296 new CSV values recomputed via independent column-transfer over independent-set/leftover states, and 5/5 fail-closed mutation tests) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25260393 verified via the Zenodo API (version 1.85.0, 2026-12-16, matching title and DOI). Prior art checked on 2026-12-16: live OEIS A288026 / b288026.txt (revision #7, Andrew Howroyd, 276 terms = complete antidiagonals m + n ≤ 24), live OEIS A287595 / b287595.txt (revision #34, main diagonal n ≤ 16), live OEIS A286945 / b286945.txt (m = 2, n ≤ 500), live OEIS A288028 / b288028.txt (m = 3, n ≤ 200; OEIS search confirmed no fixed-width sequence for m ≥ 4 and zero hits for T(4, 21) = 3127209411542650), S. Huntemann and N. A. McKay (arXiv:1909.12419, Domineering positions), MathWorld MaximalIndependentEdgeSet, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25260393",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 20,
+        "after": 60,
+        "by": "OEIS A288026 (Howroyd)",
+        "note": "b-file covers m + n ≤ 24, so row 4 stops at T(4, 20) = 546,135,212,070,806",
+        "src": "https://oeis.org/A288026/b288026.txt"
+      }
+    },
+    {
+      "id": "maximal-matchings-grid-a288026-row5-n60",
+      "kind": "geometry",
+      "family": "maximal-matchings-grid-graphs",
+      "release": "combinatorial-designs",
+      "subdir": "releases/356-maximal-matchings-grid-graphs",
+      "commit": "58aa37791785cecd1bc52cb6b1ccd6851567a59a",
+      "target": "Exact number of maximal matchings T(5, n) in the rectangular grid graph P_5 × P_n (OEIS A288026, row 5)",
+      "ours": "60 exact terms (n = 1..60), 41 new beyond OEIS A288026 (n ≤ 19)",
+      "points": [
+        "T(5, n) exact for n = 20..60 (41 new terms beyond m + n ≤ 24; first new T(5, 20) = 7,622,415,711,262,050,059; T(5, 60) has 58 decimal digits); all 19 published terms n = 1..19 reproduced identically · file releases/356-maximal-matchings-grid-graphs/graphs/maximal_matchings_grid.csv",
+        "verifier releases/356-maximal-matchings-grid-graphs/verify_maximal_matchings_grid.py · prior-art record releases/356-maximal-matchings-grid-graphs/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A288026 / b288026.txt (Andrew Howroyd, 276 terms = complete antidiagonals m + n ≤ 24): no published exact value for 4 ≤ min(m, n) ≤ 11 and m + n ≥ 25",
+          "source": "https://oeis.org/A288026/b288026.txt",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "OEIS A287595 (main diagonal T(n, n), n ≤ 16), fixed-width OEIS rows A182097/A000931 (m = 1), A286945 (m = 2, n ≤ 500), A288028 (m = 3, n ≤ 200), S. Huntemann and N. A. McKay (arXiv:1909.12419), and MathWorld MaximalIndependentEdgeSet",
+          "source": "https://oeis.org/A287595/b287595.txt",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+41 new exact terms (n = 20..60) beyond the live OEIS A288026 b-file frontier n = 19",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/356-maximal-matchings-grid-graphs at commit 58aa37791785cecd1bc52cb6b1ccd6851567a59a (= annotated tag v1.85.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using a cell-by-cell broken-profile 3-state frontier DP with a single downward-match promise bit in exact base-10^18 6-limb integer arithmetic, sharing no code with the release): recomputed all cells for m = 1..11 up to n = 60 (m = 4..7), 55 (m = 8), 50 (m = 9), 45 (m = 10), and 38 (m = 11) in 1.5s, matching all 296 new entries in graphs/maximal_matchings_grid.csv and all selected values in README.md with 0 mismatches, confirming 121 transposition symmetry pairs T(m, n) = T(n, m), and cross-checking directly against live OEIS b288026.txt (all 275 reachable terms of 276 matched), live OEIS b287595.txt (all 11 diagonal terms n = 1..11 matched), and live OEIS b288028.txt (all 60 row-3 terms n = 1..60 matched). Bundled verify_maximal_matchings_grid.py: ran in full (49.8s; exhaustive brute-force edge-subset check on all 23 grids with m*n ≤ 9, all 346 reachable published OEIS b-file terms reproduced, all 296 new CSV values recomputed via independent column-transfer over independent-set/leftover states, and 5/5 fail-closed mutation tests) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25260393 verified via the Zenodo API (version 1.85.0, 2026-12-16, matching title and DOI). Prior art checked on 2026-12-16: live OEIS A288026 / b288026.txt (revision #7, Andrew Howroyd, 276 terms = complete antidiagonals m + n ≤ 24), live OEIS A287595 / b287595.txt (revision #34, main diagonal n ≤ 16), live OEIS A286945 / b286945.txt (m = 2, n ≤ 500), live OEIS A288028 / b288028.txt (m = 3, n ≤ 200; OEIS search confirmed no fixed-width sequence for m ≥ 4 and zero hits for T(4, 21) = 3127209411542650), S. Huntemann and N. A. McKay (arXiv:1909.12419, Domineering positions), MathWorld MaximalIndependentEdgeSet, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25260393",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 19,
+        "after": 60,
+        "by": "OEIS A288026 (Howroyd)",
+        "note": "b-file covers m + n ≤ 24, so row 5 stops at T(5, 19) = 818,562,045,784,203,828",
+        "src": "https://oeis.org/A288026/b288026.txt"
+      }
+    },
+    {
+      "id": "maximal-matchings-grid-a288026-row6-n60",
+      "kind": "geometry",
+      "family": "maximal-matchings-grid-graphs",
+      "release": "combinatorial-designs",
+      "subdir": "releases/356-maximal-matchings-grid-graphs",
+      "commit": "58aa37791785cecd1bc52cb6b1ccd6851567a59a",
+      "target": "Exact number of maximal matchings T(6, n) in the rectangular grid graph P_6 × P_n (OEIS A288026, row 6)",
+      "ours": "60 exact terms (n = 1..60), 42 new beyond OEIS A288026 (n ≤ 18)",
+      "points": [
+        "T(6, n) exact for n = 19..60 (42 new terms beyond m + n ≤ 24; first new T(6, 19) = 6,861,478,478,552,970,447,003; T(6, 60) has 71 decimal digits); all 18 published terms n = 1..18 reproduced identically · file releases/356-maximal-matchings-grid-graphs/graphs/maximal_matchings_grid.csv",
+        "verifier releases/356-maximal-matchings-grid-graphs/verify_maximal_matchings_grid.py · prior-art record releases/356-maximal-matchings-grid-graphs/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A288026 / b288026.txt (Andrew Howroyd, 276 terms = complete antidiagonals m + n ≤ 24): no published exact value for 4 ≤ min(m, n) ≤ 11 and m + n ≥ 25",
+          "source": "https://oeis.org/A288026/b288026.txt",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "OEIS A287595 (main diagonal T(n, n), n ≤ 16), fixed-width OEIS rows A182097/A000931 (m = 1), A286945 (m = 2, n ≤ 500), A288028 (m = 3, n ≤ 200), S. Huntemann and N. A. McKay (arXiv:1909.12419), and MathWorld MaximalIndependentEdgeSet",
+          "source": "https://oeis.org/A287595/b287595.txt",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+42 new exact terms (n = 19..60) beyond the live OEIS A288026 b-file frontier n = 18",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/356-maximal-matchings-grid-graphs at commit 58aa37791785cecd1bc52cb6b1ccd6851567a59a (= annotated tag v1.85.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using a cell-by-cell broken-profile 3-state frontier DP with a single downward-match promise bit in exact base-10^18 6-limb integer arithmetic, sharing no code with the release): recomputed all cells for m = 1..11 up to n = 60 (m = 4..7), 55 (m = 8), 50 (m = 9), 45 (m = 10), and 38 (m = 11) in 1.5s, matching all 296 new entries in graphs/maximal_matchings_grid.csv and all selected values in README.md with 0 mismatches, confirming 121 transposition symmetry pairs T(m, n) = T(n, m), and cross-checking directly against live OEIS b288026.txt (all 275 reachable terms of 276 matched), live OEIS b287595.txt (all 11 diagonal terms n = 1..11 matched), and live OEIS b288028.txt (all 60 row-3 terms n = 1..60 matched). Bundled verify_maximal_matchings_grid.py: ran in full (49.8s; exhaustive brute-force edge-subset check on all 23 grids with m*n ≤ 9, all 346 reachable published OEIS b-file terms reproduced, all 296 new CSV values recomputed via independent column-transfer over independent-set/leftover states, and 5/5 fail-closed mutation tests) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25260393 verified via the Zenodo API (version 1.85.0, 2026-12-16, matching title and DOI). Prior art checked on 2026-12-16: live OEIS A288026 / b288026.txt (revision #7, Andrew Howroyd, 276 terms = complete antidiagonals m + n ≤ 24), live OEIS A287595 / b287595.txt (revision #34, main diagonal n ≤ 16), live OEIS A286945 / b286945.txt (m = 2, n ≤ 500), live OEIS A288028 / b288028.txt (m = 3, n ≤ 200; OEIS search confirmed no fixed-width sequence for m ≥ 4 and zero hits for T(4, 21) = 3127209411542650), S. Huntemann and N. A. McKay (arXiv:1909.12419, Domineering positions), MathWorld MaximalIndependentEdgeSet, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25260393",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 18,
+        "after": 60,
+        "by": "OEIS A288026 (Howroyd)",
+        "note": "b-file covers m + n ≤ 24, so row 6 stops at T(6, 18) = 453,247,462,664,248,162,998",
+        "src": "https://oeis.org/A288026/b288026.txt"
+      }
+    },
+    {
+      "id": "maximal-matchings-grid-a288026-row7-n60",
+      "kind": "geometry",
+      "family": "maximal-matchings-grid-graphs",
+      "release": "combinatorial-designs",
+      "subdir": "releases/356-maximal-matchings-grid-graphs",
+      "commit": "58aa37791785cecd1bc52cb6b1ccd6851567a59a",
+      "target": "Exact number of maximal matchings T(7, n) in the rectangular grid graph P_7 × P_n (OEIS A288026, row 7)",
+      "ours": "60 exact terms (n = 1..60), 43 new beyond OEIS A288026 (n ≤ 17)",
+      "points": [
+        "T(7, n) exact for n = 18..60 (43 new terms beyond m + n ≤ 24; first new T(7, 18) = 2,330,084,133,764,449,216,987,618; T(7, 60) has 83 decimal digits); all 17 published terms n = 1..17 reproduced identically · file releases/356-maximal-matchings-grid-graphs/graphs/maximal_matchings_grid.csv",
+        "verifier releases/356-maximal-matchings-grid-graphs/verify_maximal_matchings_grid.py · prior-art record releases/356-maximal-matchings-grid-graphs/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A288026 / b288026.txt (Andrew Howroyd, 276 terms = complete antidiagonals m + n ≤ 24): no published exact value for 4 ≤ min(m, n) ≤ 11 and m + n ≥ 25",
+          "source": "https://oeis.org/A288026/b288026.txt",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "OEIS A287595 (main diagonal T(n, n), n ≤ 16), fixed-width OEIS rows A182097/A000931 (m = 1), A286945 (m = 2, n ≤ 500), A288028 (m = 3, n ≤ 200), S. Huntemann and N. A. McKay (arXiv:1909.12419), and MathWorld MaximalIndependentEdgeSet",
+          "source": "https://oeis.org/A287595/b287595.txt",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+43 new exact terms (n = 18..60) beyond the live OEIS A288026 b-file frontier n = 17",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/356-maximal-matchings-grid-graphs at commit 58aa37791785cecd1bc52cb6b1ccd6851567a59a (= annotated tag v1.85.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using a cell-by-cell broken-profile 3-state frontier DP with a single downward-match promise bit in exact base-10^18 6-limb integer arithmetic, sharing no code with the release): recomputed all cells for m = 1..11 up to n = 60 (m = 4..7), 55 (m = 8), 50 (m = 9), 45 (m = 10), and 38 (m = 11) in 1.5s, matching all 296 new entries in graphs/maximal_matchings_grid.csv and all selected values in README.md with 0 mismatches, confirming 121 transposition symmetry pairs T(m, n) = T(n, m), and cross-checking directly against live OEIS b288026.txt (all 275 reachable terms of 276 matched), live OEIS b287595.txt (all 11 diagonal terms n = 1..11 matched), and live OEIS b288028.txt (all 60 row-3 terms n = 1..60 matched). Bundled verify_maximal_matchings_grid.py: ran in full (49.8s; exhaustive brute-force edge-subset check on all 23 grids with m*n ≤ 9, all 346 reachable published OEIS b-file terms reproduced, all 296 new CSV values recomputed via independent column-transfer over independent-set/leftover states, and 5/5 fail-closed mutation tests) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25260393 verified via the Zenodo API (version 1.85.0, 2026-12-16, matching title and DOI). Prior art checked on 2026-12-16: live OEIS A288026 / b288026.txt (revision #7, Andrew Howroyd, 276 terms = complete antidiagonals m + n ≤ 24), live OEIS A287595 / b287595.txt (revision #34, main diagonal n ≤ 16), live OEIS A286945 / b286945.txt (m = 2, n ≤ 500), live OEIS A288028 / b288028.txt (m = 3, n ≤ 200; OEIS search confirmed no fixed-width sequence for m ≥ 4 and zero hits for T(4, 21) = 3127209411542650), S. Huntemann and N. A. McKay (arXiv:1909.12419, Domineering positions), MathWorld MaximalIndependentEdgeSet, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25260393",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 17,
+        "after": 60,
+        "by": "OEIS A288026 (Howroyd)",
+        "note": "b-file covers m + n ≤ 24, so row 7 stops at T(7, 17) = 94,670,840,143,709,037,247,595",
+        "src": "https://oeis.org/A288026/b288026.txt"
+      }
+    },
+    {
+      "id": "maximal-matchings-grid-a288026-row8-n55",
+      "kind": "geometry",
+      "family": "maximal-matchings-grid-graphs",
+      "release": "combinatorial-designs",
+      "subdir": "releases/356-maximal-matchings-grid-graphs",
+      "commit": "58aa37791785cecd1bc52cb6b1ccd6851567a59a",
+      "target": "Exact number of maximal matchings T(8, n) in the rectangular grid graph P_8 × P_n (OEIS A288026, row 8)",
+      "ours": "55 exact terms (n = 1..55), 39 new beyond OEIS A288026 (n ≤ 16)",
+      "points": [
+        "T(8, n) exact for n = 17..55 (39 new terms beyond m + n ≤ 24; first new T(8, 17) = 301,516,680,684,597,430,889,502,151; T(8, 55) has 88 decimal digits); all 16 published terms n = 1..16 reproduced identically · file releases/356-maximal-matchings-grid-graphs/graphs/maximal_matchings_grid.csv",
+        "verifier releases/356-maximal-matchings-grid-graphs/verify_maximal_matchings_grid.py · prior-art record releases/356-maximal-matchings-grid-graphs/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A288026 / b288026.txt (Andrew Howroyd, 276 terms = complete antidiagonals m + n ≤ 24): no published exact value for 4 ≤ min(m, n) ≤ 11 and m + n ≥ 25",
+          "source": "https://oeis.org/A288026/b288026.txt",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "OEIS A287595 (main diagonal T(n, n), n ≤ 16), fixed-width OEIS rows A182097/A000931 (m = 1), A286945 (m = 2, n ≤ 500), A288028 (m = 3, n ≤ 200), S. Huntemann and N. A. McKay (arXiv:1909.12419), and MathWorld MaximalIndependentEdgeSet",
+          "source": "https://oeis.org/A287595/b287595.txt",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+39 new exact terms (n = 17..55) beyond the live OEIS A288026 b-file frontier n = 16",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/356-maximal-matchings-grid-graphs at commit 58aa37791785cecd1bc52cb6b1ccd6851567a59a (= annotated tag v1.85.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using a cell-by-cell broken-profile 3-state frontier DP with a single downward-match promise bit in exact base-10^18 6-limb integer arithmetic, sharing no code with the release): recomputed all cells for m = 1..11 up to n = 60 (m = 4..7), 55 (m = 8), 50 (m = 9), 45 (m = 10), and 38 (m = 11) in 1.5s, matching all 296 new entries in graphs/maximal_matchings_grid.csv and all selected values in README.md with 0 mismatches, confirming 121 transposition symmetry pairs T(m, n) = T(n, m), and cross-checking directly against live OEIS b288026.txt (all 275 reachable terms of 276 matched), live OEIS b287595.txt (all 11 diagonal terms n = 1..11 matched), and live OEIS b288028.txt (all 60 row-3 terms n = 1..60 matched). Bundled verify_maximal_matchings_grid.py: ran in full (49.8s; exhaustive brute-force edge-subset check on all 23 grids with m*n ≤ 9, all 346 reachable published OEIS b-file terms reproduced, all 296 new CSV values recomputed via independent column-transfer over independent-set/leftover states, and 5/5 fail-closed mutation tests) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25260393 verified via the Zenodo API (version 1.85.0, 2026-12-16, matching title and DOI). Prior art checked on 2026-12-16: live OEIS A288026 / b288026.txt (revision #7, Andrew Howroyd, 276 terms = complete antidiagonals m + n ≤ 24), live OEIS A287595 / b287595.txt (revision #34, main diagonal n ≤ 16), live OEIS A286945 / b286945.txt (m = 2, n ≤ 500), live OEIS A288028 / b288028.txt (m = 3, n ≤ 200; OEIS search confirmed no fixed-width sequence for m ≥ 4 and zero hits for T(4, 21) = 3127209411542650), S. Huntemann and N. A. McKay (arXiv:1909.12419, Domineering positions), MathWorld MaximalIndependentEdgeSet, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25260393",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 16,
+        "after": 55,
+        "by": "OEIS A288026 (Howroyd)",
+        "note": "b-file covers m + n ≤ 24, so row 8 stops at T(8, 16) = 7,535,026,794,572,081,835,271,214",
+        "src": "https://oeis.org/A288026/b288026.txt"
+      }
+    },
+    {
+      "id": "maximal-matchings-grid-a288026-row9-n50",
+      "kind": "geometry",
+      "family": "maximal-matchings-grid-graphs",
+      "release": "combinatorial-designs",
+      "subdir": "releases/356-maximal-matchings-grid-graphs",
+      "commit": "58aa37791785cecd1bc52cb6b1ccd6851567a59a",
+      "target": "Exact number of maximal matchings T(9, n) in the rectangular grid graph P_9 × P_n (OEIS A288026, row 9)",
+      "ours": "50 exact terms (n = 1..50), 35 new beyond OEIS A288026 (n ≤ 15)",
+      "points": [
+        "T(9, n) exact for n = 16..50 (35 new terms beyond m + n ≤ 24; first new T(9, 16) = 14,704,328,251,698,982,898,242,692,434; T(9, 50) has 90 decimal digits); all 15 published terms n = 1..15 reproduced identically · file releases/356-maximal-matchings-grid-graphs/graphs/maximal_matchings_grid.csv",
+        "verifier releases/356-maximal-matchings-grid-graphs/verify_maximal_matchings_grid.py · prior-art record releases/356-maximal-matchings-grid-graphs/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A288026 / b288026.txt (Andrew Howroyd, 276 terms = complete antidiagonals m + n ≤ 24): no published exact value for 4 ≤ min(m, n) ≤ 11 and m + n ≥ 25",
+          "source": "https://oeis.org/A288026/b288026.txt",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "OEIS A287595 (main diagonal T(n, n), n ≤ 16), fixed-width OEIS rows A182097/A000931 (m = 1), A286945 (m = 2, n ≤ 500), A288028 (m = 3, n ≤ 200), S. Huntemann and N. A. McKay (arXiv:1909.12419), and MathWorld MaximalIndependentEdgeSet",
+          "source": "https://oeis.org/A287595/b287595.txt",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+35 new exact terms (n = 16..50) beyond the live OEIS A288026 b-file frontier n = 15",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/356-maximal-matchings-grid-graphs at commit 58aa37791785cecd1bc52cb6b1ccd6851567a59a (= annotated tag v1.85.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using a cell-by-cell broken-profile 3-state frontier DP with a single downward-match promise bit in exact base-10^18 6-limb integer arithmetic, sharing no code with the release): recomputed all cells for m = 1..11 up to n = 60 (m = 4..7), 55 (m = 8), 50 (m = 9), 45 (m = 10), and 38 (m = 11) in 1.5s, matching all 296 new entries in graphs/maximal_matchings_grid.csv and all selected values in README.md with 0 mismatches, confirming 121 transposition symmetry pairs T(m, n) = T(n, m), and cross-checking directly against live OEIS b288026.txt (all 275 reachable terms of 276 matched), live OEIS b287595.txt (all 11 diagonal terms n = 1..11 matched), and live OEIS b288028.txt (all 60 row-3 terms n = 1..60 matched). Bundled verify_maximal_matchings_grid.py: ran in full (49.8s; exhaustive brute-force edge-subset check on all 23 grids with m*n ≤ 9, all 346 reachable published OEIS b-file terms reproduced, all 296 new CSV values recomputed via independent column-transfer over independent-set/leftover states, and 5/5 fail-closed mutation tests) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25260393 verified via the Zenodo API (version 1.85.0, 2026-12-16, matching title and DOI). Prior art checked on 2026-12-16: live OEIS A288026 / b288026.txt (revision #7, Andrew Howroyd, 276 terms = complete antidiagonals m + n ≤ 24), live OEIS A287595 / b287595.txt (revision #34, main diagonal n ≤ 16), live OEIS A286945 / b286945.txt (m = 2, n ≤ 500), live OEIS A288028 / b288028.txt (m = 3, n ≤ 200; OEIS search confirmed no fixed-width sequence for m ≥ 4 and zero hits for T(4, 21) = 3127209411542650), S. Huntemann and N. A. McKay (arXiv:1909.12419, Domineering positions), MathWorld MaximalIndependentEdgeSet, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25260393",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 15,
+        "after": 50,
+        "by": "OEIS A288026 (Howroyd)",
+        "note": "b-file covers m + n ≤ 24, so row 9 stops at T(9, 15) = 226,017,384,165,866,118,525,960,191",
+        "src": "https://oeis.org/A288026/b288026.txt"
+      }
+    },
+    {
+      "id": "maximal-matchings-grid-a288026-row10-n45",
+      "kind": "geometry",
+      "family": "maximal-matchings-grid-graphs",
+      "release": "combinatorial-designs",
+      "subdir": "releases/356-maximal-matchings-grid-graphs",
+      "commit": "58aa37791785cecd1bc52cb6b1ccd6851567a59a",
+      "target": "Exact number of maximal matchings T(10, n) in the rectangular grid graph P_10 × P_n (OEIS A288026, row 10)",
+      "ours": "45 exact terms (n = 1..45), 31 new beyond OEIS A288026 (n ≤ 14)",
+      "points": [
+        "T(10, n) exact for n = 15..45 (31 new terms beyond m + n ≤ 24; first new T(10, 15) = 271,608,898,952,678,513,989,851,117,148; T(10, 45) has 91 decimal digits); all 14 published terms n = 1..14 reproduced identically · file releases/356-maximal-matchings-grid-graphs/graphs/maximal_matchings_grid.csv",
+        "verifier releases/356-maximal-matchings-grid-graphs/verify_maximal_matchings_grid.py · prior-art record releases/356-maximal-matchings-grid-graphs/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A288026 / b288026.txt (Andrew Howroyd, 276 terms = complete antidiagonals m + n ≤ 24): no published exact value for 4 ≤ min(m, n) ≤ 11 and m + n ≥ 25",
+          "source": "https://oeis.org/A288026/b288026.txt",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "OEIS A287595 (main diagonal T(n, n), n ≤ 16), fixed-width OEIS rows A182097/A000931 (m = 1), A286945 (m = 2, n ≤ 500), A288028 (m = 3, n ≤ 200), S. Huntemann and N. A. McKay (arXiv:1909.12419), and MathWorld MaximalIndependentEdgeSet",
+          "source": "https://oeis.org/A287595/b287595.txt",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+31 new exact terms (n = 15..45) beyond the live OEIS A288026 b-file frontier n = 14",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/356-maximal-matchings-grid-graphs at commit 58aa37791785cecd1bc52cb6b1ccd6851567a59a (= annotated tag v1.85.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using a cell-by-cell broken-profile 3-state frontier DP with a single downward-match promise bit in exact base-10^18 6-limb integer arithmetic, sharing no code with the release): recomputed all cells for m = 1..11 up to n = 60 (m = 4..7), 55 (m = 8), 50 (m = 9), 45 (m = 10), and 38 (m = 11) in 1.5s, matching all 296 new entries in graphs/maximal_matchings_grid.csv and all selected values in README.md with 0 mismatches, confirming 121 transposition symmetry pairs T(m, n) = T(n, m), and cross-checking directly against live OEIS b288026.txt (all 275 reachable terms of 276 matched), live OEIS b287595.txt (all 11 diagonal terms n = 1..11 matched), and live OEIS b288028.txt (all 60 row-3 terms n = 1..60 matched). Bundled verify_maximal_matchings_grid.py: ran in full (49.8s; exhaustive brute-force edge-subset check on all 23 grids with m*n ≤ 9, all 346 reachable published OEIS b-file terms reproduced, all 296 new CSV values recomputed via independent column-transfer over independent-set/leftover states, and 5/5 fail-closed mutation tests) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25260393 verified via the Zenodo API (version 1.85.0, 2026-12-16, matching title and DOI). Prior art checked on 2026-12-16: live OEIS A288026 / b288026.txt (revision #7, Andrew Howroyd, 276 terms = complete antidiagonals m + n ≤ 24), live OEIS A287595 / b287595.txt (revision #34, main diagonal n ≤ 16), live OEIS A286945 / b286945.txt (m = 2, n ≤ 500), live OEIS A288028 / b288028.txt (m = 3, n ≤ 200; OEIS search confirmed no fixed-width sequence for m ≥ 4 and zero hits for T(4, 21) = 3127209411542650), S. Huntemann and N. A. McKay (arXiv:1909.12419, Domineering positions), MathWorld MaximalIndependentEdgeSet, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25260393",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 14,
+        "after": 45,
+        "by": "OEIS A288026 (Howroyd)",
+        "note": "b-file covers m + n ≤ 24, so row 10 stops at T(10, 14) = 2,567,861,416,666,484,273,515,324,568",
+        "src": "https://oeis.org/A288026/b288026.txt"
+      }
+    },
+    {
+      "id": "maximal-matchings-grid-a288026-row11-n38",
+      "kind": "geometry",
+      "family": "maximal-matchings-grid-graphs",
+      "release": "combinatorial-designs",
+      "subdir": "releases/356-maximal-matchings-grid-graphs",
+      "commit": "58aa37791785cecd1bc52cb6b1ccd6851567a59a",
+      "target": "Exact number of maximal matchings T(11, n) in the rectangular grid graph P_11 × P_n (OEIS A288026, row 11)",
+      "ours": "38 exact terms (n = 1..38), 25 new beyond OEIS A288026 (n ≤ 13)",
+      "points": [
+        "T(11, n) exact for n = 14..38 (25 new terms beyond m + n ≤ 24; first new T(11, 14) = 1,898,007,348,360,128,509,993,725,841,494; T(11, 38) has 84 decimal digits); all 13 published terms n = 1..13 reproduced identically · file releases/356-maximal-matchings-grid-graphs/graphs/maximal_matchings_grid.csv",
+        "verifier releases/356-maximal-matchings-grid-graphs/verify_maximal_matchings_grid.py · prior-art record releases/356-maximal-matchings-grid-graphs/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "OEIS A288026 / b288026.txt (Andrew Howroyd, 276 terms = complete antidiagonals m + n ≤ 24): no published exact value for 4 ≤ min(m, n) ≤ 11 and m + n ≥ 25",
+          "source": "https://oeis.org/A288026/b288026.txt",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "OEIS A287595 (main diagonal T(n, n), n ≤ 16), fixed-width OEIS rows A182097/A000931 (m = 1), A286945 (m = 2, n ≤ 500), A288028 (m = 3, n ≤ 200), S. Huntemann and N. A. McKay (arXiv:1909.12419), and MathWorld MaximalIndependentEdgeSet",
+          "source": "https://oeis.org/A287595/b287595.txt",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "+25 new exact terms (n = 14..38) beyond the live OEIS A288026 b-file frontier n = 13",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/356-maximal-matchings-grid-graphs at commit 58aa37791785cecd1bc52cb6b1ccd6851567a59a (= annotated tag v1.85.0 of combinatorial-designs): SHA-256 of all 10 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in C using a cell-by-cell broken-profile 3-state frontier DP with a single downward-match promise bit in exact base-10^18 6-limb integer arithmetic, sharing no code with the release): recomputed all cells for m = 1..11 up to n = 60 (m = 4..7), 55 (m = 8), 50 (m = 9), 45 (m = 10), and 38 (m = 11) in 1.5s, matching all 296 new entries in graphs/maximal_matchings_grid.csv and all selected values in README.md with 0 mismatches, confirming 121 transposition symmetry pairs T(m, n) = T(n, m), and cross-checking directly against live OEIS b288026.txt (all 275 reachable terms of 276 matched), live OEIS b287595.txt (all 11 diagonal terms n = 1..11 matched), and live OEIS b288028.txt (all 60 row-3 terms n = 1..60 matched). Bundled verify_maximal_matchings_grid.py: ran in full (49.8s; exhaustive brute-force edge-subset check on all 23 grids with m*n ≤ 9, all 346 reachable published OEIS b-file terms reproduced, all 296 new CSV values recomputed via independent column-transfer over independent-set/leftover states, and 5/5 fail-closed mutation tests) and printed [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25260393 verified via the Zenodo API (version 1.85.0, 2026-12-16, matching title and DOI). Prior art checked on 2026-12-16: live OEIS A288026 / b288026.txt (revision #7, Andrew Howroyd, 276 terms = complete antidiagonals m + n ≤ 24), live OEIS A287595 / b287595.txt (revision #34, main diagonal n ≤ 16), live OEIS A286945 / b286945.txt (m = 2, n ≤ 500), live OEIS A288028 / b288028.txt (m = 3, n ≤ 200; OEIS search confirmed no fixed-width sequence for m ≥ 4 and zero hits for T(4, 21) = 3127209411542650), S. Huntemann and N. A. McKay (arXiv:1909.12419, Domineering positions), MathWorld MaximalIndependentEdgeSet, web search, and PRIOR_ART_PROOF.json sources."
+      },
+      "doi": "10.5281/zenodo.25260393",
+      "headline": {
+        "metric": "exact terms",
+        "higher": true,
+        "before": 13,
+        "after": 38,
+        "by": "OEIS A288026 (Howroyd)",
+        "note": "b-file covers m + n ≤ 24, so row 11 stops at T(11, 13) = 11,037,159,070,933,829,222,476,831,421",
+        "src": "https://oeis.org/A288026/b288026.txt"
       }
     }
   ],
