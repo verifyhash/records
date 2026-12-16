@@ -2352,6 +2352,15 @@
       "release": "coding-theory-records",
       "doi": "10.5281/zenodo.25263764",
       "page": null
+    },
+    {
+      "id": "pte-11-degree-4-size-55",
+      "title": "Tight degree-4 binary-sphere Prouhet–Tarry–Escott solution PTE_11 of size 55",
+      "kind": "geometry",
+      "intro": "For integers r, m, n ≥ 1, a PTE_r solution of degree m and size n is a pair of disjoint n-element multisets A, B ⊂ Z^r whose mixed power sums Σ prod_j a_ij^{k_j} = Σ prod_j b_ij^{k_j} agree for all exponent vectors (k_1, …, k_r) with 1 ≤ k_1 + … + k_r ≤ m; it is proper if rank_Q A = rank_Q B = r. On the binary sphere Ω = S_k^{r−1} = {x ∈ {0, 1}^r : Σ x_j^2 = k} with t ≤ k ≤ r − t, any proper degree-2t solution with full degree-t moment matrix rank satisfies the combinatorial lower bound n ≥ dim_Q P_t(Ω) = C(r, t), and is called tight when n = rank_Q [N_A N_B] = C(r, t). In M. Inagaki, H. Matsumura, M. Sawa, and Y. Uchida, Combinatorial designs and the Prouhet–Tarry–Escott problem (arXiv:2603.11100v2, March 2026), the smallest recorded tight degree-4 binary-sphere PTE_r solution is Example 3.8 at r = 23, n = 253 = C(23, 2) on S_7^22 (from the 4-(23, 7, 1) Witt system and its reverse), with no tight degree-4 binary-sphere solution recorded for r < 23. An explicit proper tight degree-4 PTE_11 solution of size n = 55 = C(11, 2) on S_5^10 lowers the smallest known dimension r from 23 → 11 (and size n from 253 → 55); it is not of block-design type since no 4-(11, 5, λ) design with 55 blocks exists (72λ = 60 has no integer solution). The release is in releases/361-pte-11-degree-4-size-55-solution of the combinatorial-designs repository. dimensions = smallest achieved dimension r for a tight degree-4 binary-sphere PTE_r solution (lower is better; equivalently smaller tight size n = C(r, 2)).",
+      "release": "combinatorial-designs",
+      "doi": "10.5281/zenodo.25264240",
+      "page": null
     }
   ],
   "records": [
@@ -78256,6 +78265,51 @@
         "by": "Grassl, eaqecc.codetables.de",
         "note": "at c = 6 (upper bound 12); table reaches d = 8 from c = 9",
         "src": "https://eaqecc.codetables.de/qubit.php"
+      }
+    },
+    {
+      "id": "pte-11-degree-4-size-55",
+      "kind": "geometry",
+      "family": "pte-11-degree-4-size-55",
+      "release": "combinatorial-designs",
+      "subdir": "releases/361-pte-11-degree-4-size-55-solution",
+      "commit": "aab7a66832b9ec20e4e1a5211e8fe5e1c8c5dd60",
+      "target": "Smallest dimension r (and size n = C(r, 2)) of a tight degree-4 binary-sphere PTE_r solution",
+      "ours": "r = 11, n = 55 = C(11, 2) on S_5^10: explicit proper tight PTE_11 solution of degree 4",
+      "points": [
+        "Explicit tight degree-4 PTE_11 solution on S_5^10: disjoint 55-element sets A, B ⊂ {0, 1}^11 of weight 5 matching all 1,364 mixed power sums of degree 1..4, rank_Q A = rank_Q B = 11, rank_Q [N_A N_B] = dim_Q P_2(S_5^10) = C(11, 2) = 55 (non-block-design type; reduces smallest known r from 23 → 11 and n from 253 → 55) · data releases/361-pte-11-degree-4-size-55-solution/sequences/pte_11_degree4_size55.txt",
+        "verifier releases/361-pte-11-degree-4-size-55-solution/verify_pte_11_degree4_size55.py · prior-art record releases/361-pte-11-degree-4-size-55-solution/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "M. Inagaki, H. Matsumura, M. Sawa, and Y. Uchida, Combinatorial designs and the Prouhet–Tarry–Escott problem (arXiv:2603.11100v2, Mar 2026), Example 3.8: gives r = 23, n = 253 = C(23, 2) on S_7^22 (from the 4-(23, 7, 1) Witt system and its reverse); no tight degree-4 binary-sphere PTE_r solution is recorded for r < 23",
+          "source": "https://arxiv.org/abs/2603.11100",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "R. Misawa, M. Sawa, and F. Špiranec, Rational Designs and Prouhet–Tarry–Escott Problems (arXiv:2611.25516) and D. S. Krotov, On the gaps of the spectrum of volumes of trades (arXiv:1811.00015): neither records a tight degree-4 binary-sphere PTE_r solution for r < 23",
+          "source": "https://arxiv.org/abs/2611.25516",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the smallest known dimension r for a tight degree-4 binary-sphere PTE_r solution from 23 (n = 253 on S_7^22) to 11 (n = 55 on S_5^10); non-block-design construction (no 4-(11, 5, λ) design with 55 blocks exists since 72λ = 60 has no integer solution)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/361-pte-11-degree-4-size-55-solution at commit aab7a66832b9ec20e4e1a5211e8fe5e1c8c5dd60 (= annotated tag v1.89.0 of combinatorial-designs): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python, sharing no code with the release): parsed sequences/pte_11_degree4_size55.txt, confirmed |A| = |B| = 55 distinct vectors in {0, 1}^11 of weight 5 with A ∩ B = ∅, verified equality of all 1,364 mixed power sums of degree 1..4 (and confirmed 110 degree-5 mismatches out of C(11, 5) = 462, plus non-constant t-wise block counts for t = 2, 3, 4: 7..12, 0..5, 0..2), verified exact rational ranks rank_Q A = rank_Q B = 11 and rank_Q N_A = rank_Q N_B = rank_Q [N_A N_B] = 55 via gcd-normalized exact integer row reduction, and directly verified dim_Q P_2(S_5^10) = 55 over all 462 points of S_5^10. Bundled verify_pte_11_degree4_size55.py: confirmed all 1,364 mixed moments, properness (rank 11), tightness (rank 55 = C(11, 2)), and rejected all 4 fail-closed mutation tests, printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25264240 verified via the Zenodo API (version 1.89.0, matching title, date 2026-12-16, linked to combinatorial-designs tag v1.89.0). Prior art checked on 2026-12-16: live arXiv:2603.11100 and arXiv:2603.11100v2 HTML (confirmed Example 3.8 gives r = 23, n = 253 = C(23, 2) on S_7^22 from the 4-(23, 7, 1) Witt system and its reverse, with no tight degree-4 binary-sphere solution for r < 23), live arXiv records for 2611.25516 and 1811.00015 from PRIOR_ART_PROOF.json, and web search for tight degree-4 binary-sphere PTE_r constructions."
+      },
+      "doi": "10.5281/zenodo.25264240",
+      "headline": {
+        "metric": "dimensions",
+        "higher": false,
+        "before": 23,
+        "after": 11,
+        "by": "Inagaki, Matsumura, Sawa & Uchida (arXiv:2603.11100v2)",
+        "note": "Example 3.8 gives r = 23, n = 253 on S_7^22 (Witt system); ours achieves r = 11, n = 55 = C(11, 2) on S_5^10",
+        "src": "https://arxiv.org/abs/2603.11100"
       }
     }
   ],
