@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-16
 
-**14 verified release(s) published.**
+**15 verified release(s) published.**
 
+- **[`371` — Honeymoon Oberwolfach Problem: solutions for n = 22, 24, 26](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.96.0)** · `2026-12-16T13:50:17Z` — DOI [`10.5281/zenodo.25294390`](https://doi.org/10.5281/zenodo.25294390) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/371-honeymoon-oberwolfach-problem-solutions-n-22-24-26/SHA256SUMS.ots)
+  - Prior best beaten: M. R. Jerade & M. Sajna, 'The Honeymoon Oberwolfach Problem: small cases', arXiv:2407.00204v1 (published in J. Combin. Math. Combin. Comput. 128 (2026), 97-118, https://arxiv.org/abs/2407.00204v1), wh… ([arXiv:2407.00204v1](https://arxiv.org/abs/2407.00204v1), [arXiv:2407.00204v1](https://arxiv.org/html/2407.00204v1), [arXiv:2603.05736](https://arxiv.org/abs/2603.05736))
 - **[`370` — A complete 38-arc in the projective plane PG(2,163)](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.16.0)** · `2026-12-16T12:34:19Z` — DOI [`10.5281/zenodo.25291016`](https://doi.org/10.5281/zenodo.25291016) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/370-smallest-complete-arc-pg2-163/SHA256SUMS.ots)
   - Prior best beaten: t_2(2,163) <= 41 in Table 4 (ancillary dataTable4.csv) of Bartoli, Davydov, Faina, Kreshchuk, Marcugini, and Pambianco, 'Tables, bounds and graphics of the smallest known sizes of complete arcs in the… ([arXiv:1312.2155v3](https://arxiv.org/abs/1312.2155v3), [arxiv.org](https://arxiv.org/src/1312.2155v3/anc/dataTable4.csv), [arXiv:1404.0469v3](https://arxiv.org/abs/1404.0469v3))
 - **[`369` — Complete arcs of size 30 in PG(2,113) and size 34 in PG(2,131)](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.15.0)** · `2026-12-16T12:10:17Z` — DOI [`10.5281/zenodo.25289463`](https://doi.org/10.5281/zenodo.25289463) — BTC [`#980407`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/369-complete-arcs-pg2-113-size-30-pg2-131-size-34/SHA256SUMS.ots)
