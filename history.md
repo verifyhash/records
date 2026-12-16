@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-16
 
-**17 verified release(s) published.**
+**18 verified release(s) published.**
 
+- **[`374` — A complete arc of size 58 in PG(2,307)](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.18.0)** · `2026-12-16T14:42:17Z` — DOI [`10.5281/zenodo.25296037`](https://doi.org/10.5281/zenodo.25296037) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/374-complete-arc-pg2-307-size-58/SHA256SUMS.ots)
+  - Prior best beaten: t_2(2,307) <= 62 in D. Bartoli, A.A. Davydov, G. Faina, A.A. Kreshchuk, S. Marcugini, F. Pambianco, 'Tables, bounds and graphics of the smallest known sizes of complete arcs in the plane PG(2,q) for a… ([arXiv:1312.2155](https://arxiv.org/abs/1312.2155), [arxiv.org](https://arxiv.org/e-print/1312.2155), [cage.ugent.be](https://cage.ugent.be/~dbartoli/Tabella.html))
 - **[`373` — A complete arc of size 58 in PG(2,281)](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.17.0)** · `2026-12-16T14:34:24Z` — DOI [`10.5281/zenodo.25295809`](https://doi.org/10.5281/zenodo.25295809) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/373-complete-arc-pg2-281-size-58/SHA256SUMS.ots)
   - Prior best beaten: t_2(2,281) <= 59, Table 4 (Table4_q_2_10000.tex and anc/dataTable4.csv) of D. Bartoli, A. A. Davydov, G. Faina, A. A. Kreshchuk, S. Marcugini, F. Pambianco, 'Tables, bounds and graphics of the smalles… ([arXiv:1312.2155](https://arxiv.org/abs/1312.2155), [arxiv.org](https://arxiv.org/e-print/1312.2155), [arXiv:1404.0469](https://arxiv.org/abs/1404.0469))
 - **[`372` — Honeymoon Oberwolfach Problem: solutions for n = 30 and n = 32](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.97.0)** · `2026-12-16T14:10:17Z` — DOI [`10.5281/zenodo.25295097`](https://doi.org/10.5281/zenodo.25295097) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/372-honeymoon-oberwolfach-problem-solutions-n-30-32/SHA256SUMS.ots)

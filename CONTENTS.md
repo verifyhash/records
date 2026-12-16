@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**303 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-16 14:40 UTC`).
+**304 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-16 14:44 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -132,6 +132,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `374` | `2026-12-16 14:42:17 UTC` | [**`complete-arc-pg2-307-size-58`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.18.0) | [`10.5281/zenodo.25296037`](https://doi.org/10.5281/zenodo.25296037) | [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/374-complete-arc-pg2-307-size-58/SHA256SUMS.ots) | A complete arc of size 58 in PG(2,307) |
 | `373` | `2026-12-16 14:34:24 UTC` | [**`complete-arc-pg2-281-size-58`**](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.17.0) | [`10.5281/zenodo.25295809`](https://doi.org/10.5281/zenodo.25295809) | [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/373-complete-arc-pg2-281-size-58/SHA256SUMS.ots) | A complete arc of size 58 in PG(2,281) |
 | `372` | `2026-12-16 14:10:17 UTC` | [**`honeymoon-oberwolfach-problem-solutions-n-30-32`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.97.0) | [`10.5281/zenodo.25295097`](https://doi.org/10.5281/zenodo.25295097) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/372-honeymoon-oberwolfach-problem-solutions-n-30-32/SHA256SUMS.ots) | Honeymoon Oberwolfach Problem: solutions for n = 30 and n = 32 |
 | `371` | `2026-12-16 13:50:17 UTC` | [**`honeymoon-oberwolfach-problem-solutions-n-22-24-26`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.96.0) | [`10.5281/zenodo.25294390`](https://doi.org/10.5281/zenodo.25294390) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/371-honeymoon-oberwolfach-problem-solutions-n-22-24-26/SHA256SUMS.ots) | Honeymoon Oberwolfach Problem: solutions for n = 22, 24, 26 |
