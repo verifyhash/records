@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-16
 
-**11 verified release(s) published.**
+**12 verified release(s) published.**
 
+- **[`368` — A complete 31-arc in PG(2,107)](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.14.0)** · `2026-12-16T11:54:16Z` — DOI [`10.5281/zenodo.25288613`](https://doi.org/10.5281/zenodo.25288613) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/368-complete-arc-pg2-107-size-31/SHA256SUMS.ots)
+  - Prior best beaten: t_2(2,107) <= 32 in D. Bartoli, A. A. Davydov, G. Faina, A. A. Kreshchuk, S. Marcugini, F. Pambianco, 'Tables, bounds and graphics of the smallest known sizes of complete arcs in the plane PG(2,q) for… ([arXiv:1312.2155](https://arxiv.org/abs/1312.2155), [arxiv.org](https://arxiv.org/src/1312.2155v3/anc/dataTable4.csv), [arxiv.org](https://arxiv.org/src/1312.2155v3/anc/dataTable1.csv))
 - **[`367` — Smallest maximal set of binary mutually orthogonal frequency squares of order 8: mu(8) <= 15](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.95.0)** · `2026-12-16T11:40:59Z` — DOI [`10.5281/zenodo.25288039`](https://doi.org/10.5281/zenodo.25288039) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/367-smallest-maximal-binary-mofs-order-8/SHA256SUMS.ots)
   - Prior best beaten: 3 <= mu(8) <= 49 from Cavenagh, Mammoliti, and Wanless, 'Maximal sets of mutually orthogonal frequency squares', arXiv:2009.03475 (Des. Codes Cryptogr. 89, 2021, 525-558): lower bound mu(n) > 2 for n … ([arXiv:2009.03475](https://arxiv.org/abs/2009.03475), [arXiv:2511.00921](https://arxiv.org/abs/2511.00921), [arXiv:2212.01746](https://arxiv.org/abs/2212.01746))
 - **[`366` — Proper transposed sesqui arrays (20,15,16), (28,21,8) and (30,24,25)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.94.0)** · `2026-12-16T09:06:15Z` — DOI [`10.5281/zenodo.25279308`](https://doi.org/10.5281/zenodo.25279308) — BTC [`#980390`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25/SHA256SUMS.ots), [`#980392`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/366-proper-transposed-sesqui-arrays-20-15-16-28-21-8-30-24-25/SHA256SUMS.ots)
