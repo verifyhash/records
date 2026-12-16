@@ -2505,6 +2505,15 @@
       "release": "finite-geometry-records",
       "doi": "10.5281/zenodo.25299369",
       "page": null
+    },
+    {
+      "id": "mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "title": "Small minimal (1, μ)-saturating sets in PG(2, q) for μ = 3, 4 and square q = 16, 25, 49, 81, 121, 169",
+      "kind": "geometry",
+      "intro": "In the Desarguesian projective plane PG(2, q) of square order q, a point set S spanning PG(2, q) is (1, μ)-saturating in the strong (distinct-lines) sense if every external point P ∈ PG(2, q) \\ S lies on at least μ distinct secant lines of S (which also implies total secant multiplicity ≥ μ). The smallest size ℓ_μ(2, 3, q) equals the smallest length of a linear [n, n − 3]_q (2, μ)-MCF code (multiple covering of the farthest-off points). Bartoli, Davydov, Giulietti, Marcugini and Pambianco (arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016) tabulate μ ≥ 3 sets only for q ≤ 9 (Tables 4–5), leaving general bounds for q ≥ 16: classical hyperovals/conics (Prop. 5.1), disjoint-union bounds from Tables 2–3 (Remark 3.4), the Baer bound ℓ_μ(2, 3, q) ≤ μ(3√q − 1) (Prop. 6.2(iii)), and for (q, μ) = (169, 4) the non-constructive probabilistic bound ⌊2.8√(170 ln 170) + 2⌋ = 84 of arXiv:1505.01426 (Theorem 4.1). This release provides twelve explicit minimal (1, μ)-saturating sets strictly beating every published upper bound for μ = 3, 4 and q = 16, 25, 49, 81, 121, 169. The release is in releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169 of the finite-geometry-records repository.",
+      "release": "finite-geometry-records",
+      "doi": "10.5281/zenodo.25299975",
+      "page": null
     }
   ],
   "records": [
@@ -80515,6 +80524,546 @@
         "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
         "note": "Table 2",
         "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-16-mu3-n12",
+      "kind": "geometry",
+      "family": "mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "release": "finite-geometry-records",
+      "subdir": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "commit": "bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01",
+      "target": "Smallest (1, 3)-saturating set in PG(2, 16) (273 points): upper bound on ℓ_3(2, 3, 16)",
+      "ours": "ℓ_3(2, 3, 16) ≤ 12: explicit minimal (1, 3)-saturating 12-set in PG(2, 16) (strong distinct-secants form; equivalently [12, 9]_16 (2, 3)-MCF code)",
+      "points": [
+        "minimal (1, 3)-saturating 12-set in PG(2, 16): 12 distinct points over F_16 = F_2[x]/(x^4 + x + 1) spanning PG(2, 16), all 261 external points covered by ≥ 3 distinct secant lines (66 pairs on 66 distinct secant lines; min distinct secants = 3, min multiplicity = 3), minimal under all 12 single-point deletions (63–65 external points drop below 3 distinct secants) · file releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/geometry/sat_q16_mu3_n12.txt",
+        "verifier releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/verify_mu_saturating_pg2q.py · prior-art record releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Prop. 5.1: hyperoval in PG(2, 16) is a (1, 9)-saturating 18-set, giving ℓ_3(2, 3, 16) ≤ 18",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Same paper: Remark 3.4 + Table 2 disjoint union gives ℓ_3(2, 3, 16) ≤ 20; Prop. 5.4 Baer subplane gives 21 (multiplicity-only); Prop. 6.2(iii) Baer bound gives 3(3√16 − 1) = 33",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the tightest published upper bound on ℓ_3(2, 3, 16) from 18 to 12 (6 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈√(6·16)⌉ = 10)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169 at commit bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01 (= annotated tag v1.21.0 of finite-geometry-records): SHA-256 of all 18 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): constructed F_16 = F_2[x]/(x^4 + x + 1) (lexicographically first primitive polynomial, field axioms verified), confirmed all 12 points in geometry/sat_q16_mu3_n12.txt are nonzero and pairwise distinct in PG(2, 16), span PG(2, 16) (rank 3), strictly subset of the 273 points of PG(2, 16), parametric line enumeration across all 66 distinct secant lines (66 unordered pairs) covers every one of the 261 external points by at least 3 distinct secant lines (min distinct secants = 3, min secant multiplicity = 3), and deleting any single point leaves 63–65 external points with fewer than 3 distinct secants (minimal). Bundled verify_mu_saturating_pg2q.py: verified all 12 (1, μ)-saturating sets and passed fail-closed mutation tests (point-deletion probe and μ+40 rejection), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299975 verified via the Zenodo API (matching title, version 1.21.0, date 2026-12-16) and CITATION.cff at commit bf1a50e. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Tables 2–5, Remark 3.4, Prop. 5.1, Prop. 5.4, Prop. 6.2(iii); AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), live arXiv:1505.01426 (ar5iv HTML, Theorem 4.1; AMC 9(1):63–85, 2015, doi:10.3934/amc.2015.9.63), web search for (1, μ)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, arXiv:1505.01426, AMC 2015, arXiv:1701.01379, 1702.07939, 2101.12722, 2310.02715)."
+      },
+      "doi": "10.5281/zenodo.25299975",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 18,
+        "after": 12,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Prop. 5.1 hyperoval in PG(2, 16)",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-16-mu4-n13",
+      "kind": "geometry",
+      "family": "mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "release": "finite-geometry-records",
+      "subdir": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "commit": "bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01",
+      "target": "Smallest (1, 4)-saturating set in PG(2, 16) (273 points): upper bound on ℓ_4(2, 3, 16)",
+      "ours": "ℓ_4(2, 3, 16) ≤ 13: explicit minimal (1, 4)-saturating 13-set in PG(2, 16) (strong distinct-secants form; equivalently [13, 10]_16 (2, 4)-MCF code)",
+      "points": [
+        "minimal (1, 4)-saturating 13-set in PG(2, 16): 13 distinct points over F_16 = F_2[x]/(x^4 + x + 1) spanning PG(2, 16), all 260 external points covered by ≥ 4 distinct secant lines (78 pairs on 78 distinct secant lines; min distinct secants = 4, min multiplicity = 4), minimal under all 13 single-point deletions (121 external points drop below 4 distinct secants) · file releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/geometry/sat_q16_mu4_n13.txt",
+        "verifier releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/verify_mu_saturating_pg2q.py · prior-art record releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Prop. 5.1: hyperoval in PG(2, 16) is a (1, 9)-saturating 18-set, giving ℓ_4(2, 3, 16) ≤ 18",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Same paper: Prop. 5.4 Baer subplane gives 21 (multiplicity-only); Remark 3.4 + Table 2 disjoint union gives ℓ_4(2, 3, 16) ≤ 22; Prop. 6.2(iii) Baer bound gives 4(3√16 − 1) = 44",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the tightest published upper bound on ℓ_4(2, 3, 16) from 18 to 13 (5 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈√(8·16)⌉ = 12)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169 at commit bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01 (= annotated tag v1.21.0 of finite-geometry-records): SHA-256 of all 18 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): constructed F_16 = F_2[x]/(x^4 + x + 1) (lexicographically first primitive polynomial, field axioms verified), confirmed all 13 points in geometry/sat_q16_mu4_n13.txt are nonzero and pairwise distinct in PG(2, 16), span PG(2, 16) (rank 3), strictly subset of the 273 points of PG(2, 16), parametric line enumeration across all 78 distinct secant lines (78 unordered pairs) covers every one of the 260 external points by at least 4 distinct secant lines (min distinct secants = 4, min secant multiplicity = 4), and deleting any single point leaves 121 external points with fewer than 4 distinct secants (minimal). Bundled verify_mu_saturating_pg2q.py: verified all 12 (1, μ)-saturating sets and passed fail-closed mutation tests (point-deletion probe and μ+40 rejection), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299975 verified via the Zenodo API (matching title, version 1.21.0, date 2026-12-16) and CITATION.cff at commit bf1a50e. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Tables 2–5, Remark 3.4, Prop. 5.1, Prop. 5.4, Prop. 6.2(iii); AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), live arXiv:1505.01426 (ar5iv HTML, Theorem 4.1; AMC 9(1):63–85, 2015, doi:10.3934/amc.2015.9.63), web search for (1, μ)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, arXiv:1505.01426, AMC 2015, arXiv:1701.01379, 1702.07939, 2101.12722, 2310.02715)."
+      },
+      "doi": "10.5281/zenodo.25299975",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 18,
+        "after": 13,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Prop. 5.1 hyperoval in PG(2, 16)",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-25-mu3-n17",
+      "kind": "geometry",
+      "family": "mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "release": "finite-geometry-records",
+      "subdir": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "commit": "bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01",
+      "target": "Smallest (1, 3)-saturating set in PG(2, 25) (651 points): upper bound on ℓ_3(2, 3, 25)",
+      "ours": "ℓ_3(2, 3, 25) ≤ 17: explicit minimal (1, 3)-saturating 17-set in PG(2, 25) (strong distinct-secants form; equivalently [17, 14]_25 (2, 3)-MCF code)",
+      "points": [
+        "minimal (1, 3)-saturating 17-set in PG(2, 25): 17 distinct points over F_25 = F_5[x]/(x^2 + x + 2) spanning PG(2, 25), all 634 external points covered by ≥ 3 distinct secant lines (136 pairs on 132 distinct secant lines; min distinct secants = 3, min multiplicity = 3), minimal under all 17 single-point deletions (13–22 external points drop below 3 distinct secants) · file releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/geometry/sat_q25_mu3_n17.txt",
+        "verifier releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/verify_mu_saturating_pg2q.py · prior-art record releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Prop. 5.1: conic in PG(2, 25) is a (1, 12)-saturating 26-set, giving ℓ_3(2, 3, 25) ≤ 26",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Same paper: Remark 3.4 + Table 2 disjoint union gives ℓ_3(2, 3, 25) ≤ 29; Prop. 5.4 Baer subplane gives 31 (multiplicity-only); Prop. 6.2(iii) Baer bound gives 3(3√25 − 1) = 42",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the tightest published upper bound on ℓ_3(2, 3, 25) from 26 to 17 (9 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈√(6·25)⌉ = 13)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169 at commit bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01 (= annotated tag v1.21.0 of finite-geometry-records): SHA-256 of all 18 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): constructed F_25 = F_5[x]/(x^2 + x + 2) (lexicographically first primitive polynomial, field axioms verified), confirmed all 17 points in geometry/sat_q25_mu3_n17.txt are nonzero and pairwise distinct in PG(2, 25), span PG(2, 25) (rank 3), strictly subset of the 651 points of PG(2, 25), parametric line enumeration across all 132 distinct secant lines (136 unordered pairs) covers every one of the 634 external points by at least 3 distinct secant lines (min distinct secants = 3, min secant multiplicity = 3), and deleting any single point leaves 13–22 external points with fewer than 3 distinct secants (minimal). Bundled verify_mu_saturating_pg2q.py: verified all 12 (1, μ)-saturating sets and passed fail-closed mutation tests (point-deletion probe and μ+40 rejection), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299975 verified via the Zenodo API (matching title, version 1.21.0, date 2026-12-16) and CITATION.cff at commit bf1a50e. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Tables 2–5, Remark 3.4, Prop. 5.1, Prop. 5.4, Prop. 6.2(iii); AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), live arXiv:1505.01426 (ar5iv HTML, Theorem 4.1; AMC 9(1):63–85, 2015, doi:10.3934/amc.2015.9.63), web search for (1, μ)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, arXiv:1505.01426, AMC 2015, arXiv:1701.01379, 1702.07939, 2101.12722, 2310.02715)."
+      },
+      "doi": "10.5281/zenodo.25299975",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 26,
+        "after": 17,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Prop. 5.1 conic in PG(2, 25)",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-25-mu4-n19",
+      "kind": "geometry",
+      "family": "mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "release": "finite-geometry-records",
+      "subdir": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "commit": "bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01",
+      "target": "Smallest (1, 4)-saturating set in PG(2, 25) (651 points): upper bound on ℓ_4(2, 3, 25)",
+      "ours": "ℓ_4(2, 3, 25) ≤ 19: explicit minimal (1, 4)-saturating 19-set in PG(2, 25) (strong distinct-secants form; equivalently [19, 16]_25 (2, 4)-MCF code)",
+      "points": [
+        "minimal (1, 4)-saturating 19-set in PG(2, 25): 19 distinct points over F_25 = F_5[x]/(x^2 + x + 2) spanning PG(2, 25), all 632 external points covered by ≥ 4 distinct secant lines (171 pairs on 156 distinct secant lines; min distinct secants = 4, min multiplicity = 4), minimal under all 19 single-point deletions (13–39 external points drop below 4 distinct secants) · file releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/geometry/sat_q25_mu4_n19.txt",
+        "verifier releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/verify_mu_saturating_pg2q.py · prior-art record releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Prop. 5.1: conic in PG(2, 25) is a (1, 12)-saturating 26-set, giving ℓ_4(2, 3, 25) ≤ 26",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Same paper: Prop. 5.4 Baer subplane gives 31 (multiplicity-only); Remark 3.4 + Table 2 disjoint union gives ℓ_4(2, 3, 25) ≤ 34; Prop. 6.2(iii) Baer bound gives 4(3√25 − 1) = 56",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the tightest published upper bound on ℓ_4(2, 3, 25) from 26 to 19 (7 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈√(8·25)⌉ = 15)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169 at commit bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01 (= annotated tag v1.21.0 of finite-geometry-records): SHA-256 of all 18 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): constructed F_25 = F_5[x]/(x^2 + x + 2) (lexicographically first primitive polynomial, field axioms verified), confirmed all 19 points in geometry/sat_q25_mu4_n19.txt are nonzero and pairwise distinct in PG(2, 25), span PG(2, 25) (rank 3), strictly subset of the 651 points of PG(2, 25), parametric line enumeration across all 156 distinct secant lines (171 unordered pairs) covers every one of the 632 external points by at least 4 distinct secant lines (min distinct secants = 4, min secant multiplicity = 4), and deleting any single point leaves 13–39 external points with fewer than 4 distinct secants (minimal). Bundled verify_mu_saturating_pg2q.py: verified all 12 (1, μ)-saturating sets and passed fail-closed mutation tests (point-deletion probe and μ+40 rejection), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299975 verified via the Zenodo API (matching title, version 1.21.0, date 2026-12-16) and CITATION.cff at commit bf1a50e. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Tables 2–5, Remark 3.4, Prop. 5.1, Prop. 5.4, Prop. 6.2(iii); AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), live arXiv:1505.01426 (ar5iv HTML, Theorem 4.1; AMC 9(1):63–85, 2015, doi:10.3934/amc.2015.9.63), web search for (1, μ)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, arXiv:1505.01426, AMC 2015, arXiv:1701.01379, 1702.07939, 2101.12722, 2310.02715)."
+      },
+      "doi": "10.5281/zenodo.25299975",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 26,
+        "after": 19,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Prop. 5.1 conic in PG(2, 25)",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-49-mu3-n26",
+      "kind": "geometry",
+      "family": "mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "release": "finite-geometry-records",
+      "subdir": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "commit": "bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01",
+      "target": "Smallest (1, 3)-saturating set in PG(2, 49) (2,451 points): upper bound on ℓ_3(2, 3, 49)",
+      "ours": "ℓ_3(2, 3, 49) ≤ 26: explicit minimal (1, 3)-saturating 26-set in PG(2, 49) (strong distinct-secants form; equivalently [26, 23]_49 (2, 3)-MCF code)",
+      "points": [
+        "minimal (1, 3)-saturating 26-set in PG(2, 49): 26 distinct points over F_49 = F_7[x]/(x^2 + x + 3) spanning PG(2, 49), all 2,425 external points covered by ≥ 3 distinct secant lines (325 pairs on 307 distinct secant lines; min distinct secants = 3, min multiplicity = 3), minimal under all 26 single-point deletions (10–28 external points drop below 3 distinct secants) · file releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/geometry/sat_q49_mu3_n26.txt",
+        "verifier releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/verify_mu_saturating_pg2q.py · prior-art record releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Remark 3.4 + Table 2 disjoint union: ℓ_3(2, 3, 49) ≤ 47",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Same paper: Prop. 5.1 conic gives 50; Prop. 5.4 Baer subplane gives 57 (multiplicity-only); Prop. 6.2(iii) Baer bound gives 3(3√49 − 1) = 60",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the tightest published upper bound on ℓ_3(2, 3, 49) from 47 to 26 (21 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈√(6·49)⌉ = 18)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169 at commit bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01 (= annotated tag v1.21.0 of finite-geometry-records): SHA-256 of all 18 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): constructed F_49 = F_7[x]/(x^2 + x + 3) (lexicographically first primitive polynomial, field axioms verified), confirmed all 26 points in geometry/sat_q49_mu3_n26.txt are nonzero and pairwise distinct in PG(2, 49), span PG(2, 49) (rank 3), strictly subset of the 2,451 points of PG(2, 49), parametric line enumeration across all 307 distinct secant lines (325 unordered pairs) covers every one of the 2,425 external points by at least 3 distinct secant lines (min distinct secants = 3, min secant multiplicity = 3), and deleting any single point leaves 10–28 external points with fewer than 3 distinct secants (minimal). Bundled verify_mu_saturating_pg2q.py: verified all 12 (1, μ)-saturating sets and passed fail-closed mutation tests (point-deletion probe and μ+40 rejection), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299975 verified via the Zenodo API (matching title, version 1.21.0, date 2026-12-16) and CITATION.cff at commit bf1a50e. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Tables 2–5, Remark 3.4, Prop. 5.1, Prop. 5.4, Prop. 6.2(iii); AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), live arXiv:1505.01426 (ar5iv HTML, Theorem 4.1; AMC 9(1):63–85, 2015, doi:10.3934/amc.2015.9.63), web search for (1, μ)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, arXiv:1505.01426, AMC 2015, arXiv:1701.01379, 1702.07939, 2101.12722, 2310.02715)."
+      },
+      "doi": "10.5281/zenodo.25299975",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 47,
+        "after": 26,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Remark 3.4 + Table 2 disjoint union",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-49-mu4-n29",
+      "kind": "geometry",
+      "family": "mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "release": "finite-geometry-records",
+      "subdir": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "commit": "bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01",
+      "target": "Smallest (1, 4)-saturating set in PG(2, 49) (2,451 points): upper bound on ℓ_4(2, 3, 49)",
+      "ours": "ℓ_4(2, 3, 49) ≤ 29: explicit minimal (1, 4)-saturating 29-set in PG(2, 49) (strong distinct-secants form; equivalently [29, 26]_49 (2, 4)-MCF code)",
+      "points": [
+        "minimal (1, 4)-saturating 29-set in PG(2, 49): 29 distinct points over F_49 = F_7[x]/(x^2 + x + 3) spanning PG(2, 49), all 2,422 external points covered by ≥ 4 distinct secant lines (406 pairs on 374 distinct secant lines; min distinct secants = 4, min multiplicity = 4), minimal under all 29 single-point deletions (4–20 external points drop below 4 distinct secants) · file releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/geometry/sat_q49_mu4_n29.txt",
+        "verifier releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/verify_mu_saturating_pg2q.py · prior-art record releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Prop. 5.1: conic in PG(2, 49) is a (1, 24)-saturating 50-set, giving ℓ_4(2, 3, 49) ≤ 50",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Same paper: Prop. 5.4 Baer subplane gives 57 (multiplicity-only); Remark 3.4 + Table 2 disjoint union gives 58; Prop. 6.2(iii) Baer bound gives 4(3√49 − 1) = 80",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the tightest published upper bound on ℓ_4(2, 3, 49) from 50 to 29 (21 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈√(8·49)⌉ = 20)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169 at commit bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01 (= annotated tag v1.21.0 of finite-geometry-records): SHA-256 of all 18 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): constructed F_49 = F_7[x]/(x^2 + x + 3) (lexicographically first primitive polynomial, field axioms verified), confirmed all 29 points in geometry/sat_q49_mu4_n29.txt are nonzero and pairwise distinct in PG(2, 49), span PG(2, 49) (rank 3), strictly subset of the 2,451 points of PG(2, 49), parametric line enumeration across all 374 distinct secant lines (406 unordered pairs) covers every one of the 2,422 external points by at least 4 distinct secant lines (min distinct secants = 4, min secant multiplicity = 4), and deleting any single point leaves 4–20 external points with fewer than 4 distinct secants (minimal). Bundled verify_mu_saturating_pg2q.py: verified all 12 (1, μ)-saturating sets and passed fail-closed mutation tests (point-deletion probe and μ+40 rejection), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299975 verified via the Zenodo API (matching title, version 1.21.0, date 2026-12-16) and CITATION.cff at commit bf1a50e. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Tables 2–5, Remark 3.4, Prop. 5.1, Prop. 5.4, Prop. 6.2(iii); AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), live arXiv:1505.01426 (ar5iv HTML, Theorem 4.1; AMC 9(1):63–85, 2015, doi:10.3934/amc.2015.9.63), web search for (1, μ)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, arXiv:1505.01426, AMC 2015, arXiv:1701.01379, 1702.07939, 2101.12722, 2310.02715)."
+      },
+      "doi": "10.5281/zenodo.25299975",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 50,
+        "after": 29,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Prop. 5.1 conic in PG(2, 49)",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-81-mu3-n36",
+      "kind": "geometry",
+      "family": "mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "release": "finite-geometry-records",
+      "subdir": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "commit": "bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01",
+      "target": "Smallest (1, 3)-saturating set in PG(2, 81) (6,643 points): upper bound on ℓ_3(2, 3, 81)",
+      "ours": "ℓ_3(2, 3, 81) ≤ 36: explicit minimal (1, 3)-saturating 36-set in PG(2, 81) (strong distinct-secants form; equivalently [36, 33]_81 (2, 3)-MCF code)",
+      "points": [
+        "minimal (1, 3)-saturating 36-set in PG(2, 81): 36 distinct points over F_81 = F_3[x]/(x^4 + x + 2) spanning PG(2, 81), all 6,607 external points covered by ≥ 3 distinct secant lines (630 pairs on 582 distinct secant lines; min distinct secants = 3, min multiplicity = 3), minimal under all 36 single-point deletions (9–21 external points drop below 3 distinct secants) · file releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/geometry/sat_q81_mu3_n36.txt",
+        "verifier releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/verify_mu_saturating_pg2q.py · prior-art record releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Remark 3.4 + Table 3 disjoint union: ℓ_3(2, 3, 81) ≤ 70",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Same paper: Prop. 6.2(iii) Baer bound gives 3(3√81 − 1) = 78; Prop. 5.1 conic gives 82; Prop. 5.4 Baer subplane gives 91 (multiplicity-only)",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the tightest published upper bound on ℓ_3(2, 3, 81) from 70 to 36 (34 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈√(6·81)⌉ = 23)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169 at commit bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01 (= annotated tag v1.21.0 of finite-geometry-records): SHA-256 of all 18 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): constructed F_81 = F_3[x]/(x^4 + x + 2) (lexicographically first primitive polynomial, field axioms verified), confirmed all 36 points in geometry/sat_q81_mu3_n36.txt are nonzero and pairwise distinct in PG(2, 81), span PG(2, 81) (rank 3), strictly subset of the 6,643 points of PG(2, 81), parametric line enumeration across all 582 distinct secant lines (630 unordered pairs) covers every one of the 6,607 external points by at least 3 distinct secant lines (min distinct secants = 3, min secant multiplicity = 3), and deleting any single point leaves 9–21 external points with fewer than 3 distinct secants (minimal). Bundled verify_mu_saturating_pg2q.py: verified all 12 (1, μ)-saturating sets and passed fail-closed mutation tests (point-deletion probe and μ+40 rejection), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299975 verified via the Zenodo API (matching title, version 1.21.0, date 2026-12-16) and CITATION.cff at commit bf1a50e. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Tables 2–5, Remark 3.4, Prop. 5.1, Prop. 5.4, Prop. 6.2(iii); AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), live arXiv:1505.01426 (ar5iv HTML, Theorem 4.1; AMC 9(1):63–85, 2015, doi:10.3934/amc.2015.9.63), web search for (1, μ)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, arXiv:1505.01426, AMC 2015, arXiv:1701.01379, 1702.07939, 2101.12722, 2310.02715)."
+      },
+      "doi": "10.5281/zenodo.25299975",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 70,
+        "after": 36,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Remark 3.4 + Table 3 disjoint union",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-81-mu4-n40",
+      "kind": "geometry",
+      "family": "mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "release": "finite-geometry-records",
+      "subdir": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "commit": "bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01",
+      "target": "Smallest (1, 4)-saturating set in PG(2, 81) (6,643 points): upper bound on ℓ_4(2, 3, 81)",
+      "ours": "ℓ_4(2, 3, 81) ≤ 40: explicit minimal (1, 4)-saturating 40-set in PG(2, 81) (strong distinct-secants form; equivalently [40, 37]_81 (2, 4)-MCF code)",
+      "points": [
+        "minimal (1, 4)-saturating 40-set in PG(2, 81): 40 distinct points over F_81 = F_3[x]/(x^4 + x + 2) spanning PG(2, 81), all 6,603 external points covered by ≥ 4 distinct secant lines (780 pairs on 706 distinct secant lines; min distinct secants = 4, min multiplicity = 4), minimal under all 40 single-point deletions (6–20 external points drop below 4 distinct secants) · file releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/geometry/sat_q81_mu4_n40.txt",
+        "verifier releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/verify_mu_saturating_pg2q.py · prior-art record releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Prop. 5.1: conic in PG(2, 81) is a (1, 40)-saturating 82-set, giving ℓ_4(2, 3, 81) ≤ 82",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Same paper: Remark 3.4 + Table 3 disjoint union gives 90; Prop. 5.4 Baer subplane gives 91 (multiplicity-only); Prop. 6.2(iii) Baer bound gives 4(3√81 − 1) = 104",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the tightest published upper bound on ℓ_4(2, 3, 81) from 82 to 40 (42 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈√(8·81)⌉ = 26)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169 at commit bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01 (= annotated tag v1.21.0 of finite-geometry-records): SHA-256 of all 18 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): constructed F_81 = F_3[x]/(x^4 + x + 2) (lexicographically first primitive polynomial, field axioms verified), confirmed all 40 points in geometry/sat_q81_mu4_n40.txt are nonzero and pairwise distinct in PG(2, 81), span PG(2, 81) (rank 3), strictly subset of the 6,643 points of PG(2, 81), parametric line enumeration across all 706 distinct secant lines (780 unordered pairs) covers every one of the 6,603 external points by at least 4 distinct secant lines (min distinct secants = 4, min secant multiplicity = 4), and deleting any single point leaves 6–20 external points with fewer than 4 distinct secants (minimal). Bundled verify_mu_saturating_pg2q.py: verified all 12 (1, μ)-saturating sets and passed fail-closed mutation tests (point-deletion probe and μ+40 rejection), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299975 verified via the Zenodo API (matching title, version 1.21.0, date 2026-12-16) and CITATION.cff at commit bf1a50e. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Tables 2–5, Remark 3.4, Prop. 5.1, Prop. 5.4, Prop. 6.2(iii); AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), live arXiv:1505.01426 (ar5iv HTML, Theorem 4.1; AMC 9(1):63–85, 2015, doi:10.3934/amc.2015.9.63), web search for (1, μ)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, arXiv:1505.01426, AMC 2015, arXiv:1701.01379, 1702.07939, 2101.12722, 2310.02715)."
+      },
+      "doi": "10.5281/zenodo.25299975",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 82,
+        "after": 40,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Prop. 5.1 conic in PG(2, 81)",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-121-mu3-n47",
+      "kind": "geometry",
+      "family": "mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "release": "finite-geometry-records",
+      "subdir": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "commit": "bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01",
+      "target": "Smallest (1, 3)-saturating set in PG(2, 121) (14,763 points): upper bound on ℓ_3(2, 3, 121)",
+      "ours": "ℓ_3(2, 3, 121) ≤ 47: explicit minimal (1, 3)-saturating 47-set in PG(2, 121) (strong distinct-secants form; equivalently [47, 44]_121 (2, 3)-MCF code)",
+      "points": [
+        "minimal (1, 3)-saturating 47-set in PG(2, 121): 47 distinct points over F_121 = F_11[x]/(x^2 + x + 7) spanning PG(2, 121), all 14,716 external points covered by ≥ 3 distinct secant lines (1,081 pairs on 987 distinct secant lines; min distinct secants = 3, min multiplicity = 3), minimal under all 47 single-point deletions (5–15 external points drop below 3 distinct secants) · file releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/geometry/sat_q121_mu3_n47.txt",
+        "verifier releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/verify_mu_saturating_pg2q.py · prior-art record releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Prop. 6.2(iii) Baer bound: ℓ_3(2, 3, 121) ≤ 3(3√121 − 1) = 96",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Same paper: Prop. 5.1 conic gives 122; Prop. 5.4 Baer subplane gives 133 (multiplicity-only)",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the tightest published upper bound on ℓ_3(2, 3, 121) from 96 to 47 (49 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈√(6·121)⌉ = 27)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169 at commit bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01 (= annotated tag v1.21.0 of finite-geometry-records): SHA-256 of all 18 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): constructed F_121 = F_11[x]/(x^2 + x + 7) (lexicographically first primitive polynomial, field axioms verified), confirmed all 47 points in geometry/sat_q121_mu3_n47.txt are nonzero and pairwise distinct in PG(2, 121), span PG(2, 121) (rank 3), strictly subset of the 14,763 points of PG(2, 121), parametric line enumeration across all 987 distinct secant lines (1,081 unordered pairs) covers every one of the 14,716 external points by at least 3 distinct secant lines (min distinct secants = 3, min secant multiplicity = 3), and deleting any single point leaves 5–15 external points with fewer than 3 distinct secants (minimal). Bundled verify_mu_saturating_pg2q.py: verified all 12 (1, μ)-saturating sets and passed fail-closed mutation tests (point-deletion probe and μ+40 rejection), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299975 verified via the Zenodo API (matching title, version 1.21.0, date 2026-12-16) and CITATION.cff at commit bf1a50e. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Tables 2–5, Remark 3.4, Prop. 5.1, Prop. 5.4, Prop. 6.2(iii); AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), live arXiv:1505.01426 (ar5iv HTML, Theorem 4.1; AMC 9(1):63–85, 2015, doi:10.3934/amc.2015.9.63), web search for (1, μ)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, arXiv:1505.01426, AMC 2015, arXiv:1701.01379, 1702.07939, 2101.12722, 2310.02715)."
+      },
+      "doi": "10.5281/zenodo.25299975",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 96,
+        "after": 47,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Prop. 6.2(iii) Baer bound",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-121-mu4-n51",
+      "kind": "geometry",
+      "family": "mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "release": "finite-geometry-records",
+      "subdir": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "commit": "bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01",
+      "target": "Smallest (1, 4)-saturating set in PG(2, 121) (14,763 points): upper bound on ℓ_4(2, 3, 121)",
+      "ours": "ℓ_4(2, 3, 121) ≤ 51: explicit minimal (1, 4)-saturating 51-set in PG(2, 121) (strong distinct-secants form; equivalently [51, 48]_121 (2, 4)-MCF code)",
+      "points": [
+        "minimal (1, 4)-saturating 51-set in PG(2, 121): 51 distinct points over F_121 = F_11[x]/(x^2 + x + 7) spanning PG(2, 121), all 14,712 external points covered by ≥ 4 distinct secant lines (1,275 pairs on 1,153 distinct secant lines; min distinct secants = 4, min multiplicity = 4), minimal under all 51 single-point deletions (5–20 external points drop below 4 distinct secants) · file releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/geometry/sat_q121_mu4_n51.txt",
+        "verifier releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/verify_mu_saturating_pg2q.py · prior-art record releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Prop. 5.1: conic in PG(2, 121) is a (1, 60)-saturating 122-set, giving ℓ_4(2, 3, 121) ≤ 122",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Same paper: Prop. 6.2(iii) Baer bound gives 4(3√121 − 1) = 128; Prop. 5.4 Baer subplane gives 133 (multiplicity-only)",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the tightest published upper bound on ℓ_4(2, 3, 121) from 122 to 51 (71 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈√(8·121)⌉ = 32)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169 at commit bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01 (= annotated tag v1.21.0 of finite-geometry-records): SHA-256 of all 18 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): constructed F_121 = F_11[x]/(x^2 + x + 7) (lexicographically first primitive polynomial, field axioms verified), confirmed all 51 points in geometry/sat_q121_mu4_n51.txt are nonzero and pairwise distinct in PG(2, 121), span PG(2, 121) (rank 3), strictly subset of the 14,763 points of PG(2, 121), parametric line enumeration across all 1,153 distinct secant lines (1,275 unordered pairs) covers every one of the 14,712 external points by at least 4 distinct secant lines (min distinct secants = 4, min secant multiplicity = 4), and deleting any single point leaves 5–20 external points with fewer than 4 distinct secants (minimal). Bundled verify_mu_saturating_pg2q.py: verified all 12 (1, μ)-saturating sets and passed fail-closed mutation tests (point-deletion probe and μ+40 rejection), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299975 verified via the Zenodo API (matching title, version 1.21.0, date 2026-12-16) and CITATION.cff at commit bf1a50e. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Tables 2–5, Remark 3.4, Prop. 5.1, Prop. 5.4, Prop. 6.2(iii); AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), live arXiv:1505.01426 (ar5iv HTML, Theorem 4.1; AMC 9(1):63–85, 2015, doi:10.3934/amc.2015.9.63), web search for (1, μ)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, arXiv:1505.01426, AMC 2015, arXiv:1701.01379, 1702.07939, 2101.12722, 2310.02715)."
+      },
+      "doi": "10.5281/zenodo.25299975",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 122,
+        "after": 51,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Prop. 5.1 conic in PG(2, 121)",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-169-mu3-n57",
+      "kind": "geometry",
+      "family": "mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "release": "finite-geometry-records",
+      "subdir": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "commit": "bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01",
+      "target": "Smallest (1, 3)-saturating set in PG(2, 169) (28,731 points): upper bound on ℓ_3(2, 3, 169)",
+      "ours": "ℓ_3(2, 3, 169) ≤ 57: explicit minimal (1, 3)-saturating 57-set in PG(2, 169) (strong distinct-secants form; equivalently [57, 54]_169 (2, 3)-MCF code)",
+      "points": [
+        "minimal (1, 3)-saturating 57-set in PG(2, 169): 57 distinct points over F_169 = F_13[x]/(x^2 + x + 2) spanning PG(2, 169), all 28,674 external points covered by ≥ 3 distinct secant lines (1,596 pairs on 1,495 distinct secant lines; min distinct secants = 3, min multiplicity = 3), minimal under all 57 single-point deletions (2–16 external points drop below 3 distinct secants) · file releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/geometry/sat_q169_mu3_n57.txt",
+        "verifier releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/verify_mu_saturating_pg2q.py · prior-art record releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, Further results on multiple coverings of the farthest-off points, arXiv:1506.00392 / Adv. Math. Commun. 10(3):613–632, 2016 (doi:10.3934/amc.2016030), Prop. 6.2(iii) Baer bound: ℓ_3(2, 3, 169) ≤ 3(3√169 − 1) = 114",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Same paper: Prop. 5.1 conic gives 170; Prop. 5.4 Baer subplane gives 183 (multiplicity-only)",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the tightest published upper bound on ℓ_3(2, 3, 169) from 114 to 57 (57 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈√(6·169)⌉ = 32)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169 at commit bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01 (= annotated tag v1.21.0 of finite-geometry-records): SHA-256 of all 18 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): constructed F_169 = F_13[x]/(x^2 + x + 2) (lexicographically first primitive polynomial, field axioms verified), confirmed all 57 points in geometry/sat_q169_mu3_n57.txt are nonzero and pairwise distinct in PG(2, 169), span PG(2, 169) (rank 3), strictly subset of the 28,731 points of PG(2, 169), parametric line enumeration across all 1,495 distinct secant lines (1,596 unordered pairs) covers every one of the 28,674 external points by at least 3 distinct secant lines (min distinct secants = 3, min secant multiplicity = 3), and deleting any single point leaves 2–16 external points with fewer than 3 distinct secants (minimal). Bundled verify_mu_saturating_pg2q.py: verified all 12 (1, μ)-saturating sets and passed fail-closed mutation tests (point-deletion probe and μ+40 rejection), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299975 verified via the Zenodo API (matching title, version 1.21.0, date 2026-12-16) and CITATION.cff at commit bf1a50e. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Tables 2–5, Remark 3.4, Prop. 5.1, Prop. 5.4, Prop. 6.2(iii); AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), live arXiv:1505.01426 (ar5iv HTML, Theorem 4.1; AMC 9(1):63–85, 2015, doi:10.3934/amc.2015.9.63), web search for (1, μ)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, arXiv:1505.01426, AMC 2015, arXiv:1701.01379, 1702.07939, 2101.12722, 2310.02715)."
+      },
+      "doi": "10.5281/zenodo.25299975",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 114,
+        "after": 57,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1506.00392 / AMC 2016)",
+        "note": "Prop. 6.2(iii) Baer bound",
+        "src": "https://arxiv.org/abs/1506.00392"
+      }
+    },
+    {
+      "id": "mu-saturating-set-pg2-169-mu4-n62",
+      "kind": "geometry",
+      "family": "mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "release": "finite-geometry-records",
+      "subdir": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169",
+      "commit": "bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01",
+      "target": "Smallest (1, 4)-saturating set in PG(2, 169) (28,731 points): upper bound on ℓ_4(2, 3, 169)",
+      "ours": "ℓ_4(2, 3, 169) ≤ 62: explicit minimal (1, 4)-saturating 62-set in PG(2, 169) (strong distinct-secants form; equivalently [62, 59]_169 (2, 4)-MCF code)",
+      "points": [
+        "minimal (1, 4)-saturating 62-set in PG(2, 169): 62 distinct points over F_169 = F_13[x]/(x^2 + x + 2) spanning PG(2, 169), all 28,669 external points covered by ≥ 4 distinct secant lines (1,891 pairs on 1,731 distinct secant lines; min distinct secants = 4, min multiplicity = 4), minimal under all 62 single-point deletions (5–18 external points drop below 4 distinct secants) · file releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/geometry/sat_q169_mu4_n62.txt",
+        "verifier releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/verify_mu_saturating_pg2q.py · prior-art record releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini and F. Pambianco, On upper bounds on the smallest size of a saturating set in a projective plane, arXiv:1505.01426 / Adv. Math. Commun. 9(1):63–85, 2015 (doi:10.3934/amc.2015.9.63), Theorem 4.1: non-constructive probabilistic bound s_4(2, 169) ≤ ⌊2.8√(170 ln 170) + 2⌋ = 84",
+          "source": "https://arxiv.org/abs/1505.01426",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Bartoli et al., arXiv:1506.00392 / AMC 2016 (doi:10.3934/amc.2016030): Prop. 6.2(iii) Baer bound gives 4(3√169 − 1) = 152; Prop. 5.1 conic gives 170; Prop. 5.4 Baer subplane gives 183 (multiplicity-only)",
+          "source": "https://arxiv.org/abs/1506.00392",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the tightest published upper bound on ℓ_4(2, 3, 169) from 84 to 62 (22 fewer points); upper bound only, not claimed optimal (trivial lower bound ⌈√(8·169)⌉ = 37)",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/378-mu-saturating-sets-pg2q-mu-3-4-square-q-16-169 at commit bf1a50e007e9ecee9bcb2af65fdf3c59f90fba01 (= annotated tag v1.21.0 of finite-geometry-records): SHA-256 of all 18 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): constructed F_169 = F_13[x]/(x^2 + x + 2) (lexicographically first primitive polynomial, field axioms verified), confirmed all 62 points in geometry/sat_q169_mu4_n62.txt are nonzero and pairwise distinct in PG(2, 169), span PG(2, 169) (rank 3), strictly subset of the 28,731 points of PG(2, 169), parametric line enumeration across all 1,731 distinct secant lines (1,891 unordered pairs) covers every one of the 28,669 external points by at least 4 distinct secant lines (min distinct secants = 4, min secant multiplicity = 4), and deleting any single point leaves 5–18 external points with fewer than 4 distinct secants (minimal). Bundled verify_mu_saturating_pg2q.py: verified all 12 (1, μ)-saturating sets and passed fail-closed mutation tests (point-deletion probe and μ+40 rejection), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25299975 verified via the Zenodo API (matching title, version 1.21.0, date 2026-12-16) and CITATION.cff at commit bf1a50e. Prior art checked on 2026-12-16: live arXiv:1506.00392 (ar5iv HTML, Tables 2–5, Remark 3.4, Prop. 5.1, Prop. 5.4, Prop. 6.2(iii); AMC 10(3):613–632, 2016, doi:10.3934/amc.2016030), live arXiv:1505.01426 (ar5iv HTML, Theorem 4.1; AMC 9(1):63–85, 2015, doi:10.3934/amc.2015.9.63), web search for (1, μ)-saturating sets and MCF codes in PG(2, q) through 2026, and PRIOR_ART_PROOF.json sources (arXiv:1506.00392, AMC 2016, arXiv:1505.01426, AMC 2015, arXiv:1701.01379, 1702.07939, 2101.12722, 2310.02715)."
+      },
+      "doi": "10.5281/zenodo.25299975",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 84,
+        "after": 62,
+        "by": "Bartoli, Davydov, Giulietti, Marcugini & Pambianco (arXiv:1505.01426 / AMC 2015)",
+        "note": "Theorem 4.1 probabilistic bound",
+        "src": "https://arxiv.org/abs/1505.01426"
       }
     }
   ],
