@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-16
 
-**29 verified release(s) published.**
+**30 verified release(s) published.**
 
+- **[`386` — Matched integer pairs of length n for all odd n <= 123](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.101.0)** · `2026-12-16T23:00:16Z` — DOI [`10.5281/zenodo.25308776`](https://doi.org/10.5281/zenodo.25308776) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/386-matched-integer-pairs-odd-n-up-to-123/SHA256SUMS.ots)
+  - Prior best beaten: Mohammad Javaheri, 'R-harmonious groups' (TeX title: 'On groups with an adjacent product property'), arXiv:2512.08830v2 (revised 2026-11-10), https://arxiv.org/abs/2512.08830 and https://arxiv.org/src… ([arXiv:2512.08830](https://arxiv.org/abs/2512.08830), [arXiv:2512.08830v2](https://arxiv.org/abs/2512.08830v2), [arxiv.org](https://arxiv.org/src/2512.08830))
 - **[`385` — Matched integer pairs of lengths 51, 63, 69, 75, 87, 99 and 105](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.100.0)** · `2026-12-16T22:42:16Z` — DOI [`10.5281/zenodo.25308533`](https://doi.org/10.5281/zenodo.25308533) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/385-matched-integer-pairs-lengths-51-63-69-75-87-105/SHA256SUMS.ots)
   - Prior best beaten: Mohammad Javaheri, 'R-harmonious groups' (TeX title: 'On groups with an adjacent product property'), arXiv:2512.08830v2 (submitted 2025-12-09, v2 revised 2026-11-10), https://arxiv.org/abs/2512.08830 … ([arXiv:2512.08830](https://arxiv.org/abs/2512.08830), [arXiv:2512.08830v2](https://arxiv.org/abs/2512.08830v2), [arxiv.org](https://arxiv.org/e-print/2512.08830v2))
 - **[`384` — Small (1,mu)-saturating sets in PG(2,q) for mu = 5..10 and 127 <= q <= 233](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.26.0)** · `2026-12-16T21:45:21Z` — DOI [`10.5281/zenodo.25307505`](https://doi.org/10.5281/zenodo.25307505) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/384-small-1-mu-saturating-sets-pg2q-mu-5-10-q-127-233/SHA256SUMS.ots)
