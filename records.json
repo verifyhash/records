@@ -2433,6 +2433,15 @@
       "release": "finite-geometry-records",
       "doi": "10.5281/zenodo.25289463",
       "page": null
+    },
+    {
+      "id": "complete-arc-pg2-163-size-38",
+      "title": "Complete 38-arc in PG(2, 163): t_2(2, 163) ≤ 38",
+      "kind": "geometry",
+      "intro": "In the Desarguesian projective plane PG(2, q) of order q, a k-arc is a set of k points with no three collinear, and it is complete (equivalently saturating) if every point of PG(2, q) lies on at least one secant (a line joining two arc points). The invariant t_2(2, q) denotes the smallest size of a complete arc in PG(2, q). Bartoli, Davydov, Faina, Kreshchuk, Marcugini and Pambianco (arXiv:1312.2155v3, revised 2015-06-28, Table 4 and ancillary dataTable4.csv, entry '163, 41') established the smallest published upper bound t_2(2, 163) ≤ 41 (with companion FOP/lexiarc and random-arc tables giving 47 in arXiv:1404.0469v3 and 47 in arXiv:1405.5862v1). An explicit complete 38-arc in PG(2, 163) (38 distinct points over F_163, no three collinear, covering all 163^2 + 163 + 1 = 26,733 points of PG(2, 163)) lowers the upper bound to t_2(2, 163) ≤ 38. The release is in releases/370-smallest-complete-arc-pg2-163 of the finite-geometry-records repository.",
+      "release": "finite-geometry-records",
+      "doi": "10.5281/zenodo.25291016",
+      "page": null
     }
   ],
   "records": [
@@ -79189,6 +79198,51 @@
         "higher": false,
         "before": 36,
         "after": 34,
+        "by": "Bartoli, Davydov, Faina, Kreshchuk, Marcugini & Pambianco (arXiv:1312.2155v3)",
+        "note": "Table 4 / dataTable4.csv",
+        "src": "https://arxiv.org/abs/1312.2155"
+      }
+    },
+    {
+      "id": "complete-arc-pg2-163-size-38",
+      "kind": "geometry",
+      "family": "complete-arc-pg2-163-size-38",
+      "release": "finite-geometry-records",
+      "subdir": "releases/370-smallest-complete-arc-pg2-163",
+      "commit": "d3156c71cd30ba526b388e4fbe921346bd01efac",
+      "target": "Smallest complete arc in PG(2, 163) (26,733 points): upper bound on t_2(2, 163)",
+      "ours": "t_2(2, 163) ≤ 38: explicit complete 38-arc in PG(2, 163) (no three collinear, all 26,733 points covered by secants)",
+      "points": [
+        "complete 38-arc in PG(2, 163): 38 distinct points over F_163, all 8,436 triple determinants nonzero (703 distinct secants, no three collinear), covering all 163^2 + 163 + 1 = 26,733 points of PG(2, 163) · file releases/370-smallest-complete-arc-pg2-163/geometry/arc_pg2_163.txt",
+        "verifier releases/370-smallest-complete-arc-pg2-163/verify_complete_arc_pg2_163.py · prior-art record releases/370-smallest-complete-arc-pg2-163/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "D. Bartoli, A. A. Davydov, G. Faina, A. A. Kreshchuk, S. Marcugini and F. Pambianco, Tables, bounds and graphics of the smallest known sizes of complete arcs in the plane PG(2,q) for all q ≤ 160001 and sporadic q in the interval [160801 ... 430007], arXiv:1312.2155v3 (revised 2015-06-28), Table 4 / ancillary dataTable4.csv (entry '163, 41'): t_2(2, 163) ≤ 41",
+          "source": "https://arxiv.org/abs/1312.2155",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Companion FOP/lexiarc and random-arc tables: t_2(2, 163) ≤ 47 in arXiv:1404.0469v3 (ancillary dataTable3.csv, entry '163, 47') and t_2(2, 163) ≤ 47 in arXiv:1405.5862v1 (ancillary dataTable1.csv, entry '163, 47')",
+          "source": "https://arxiv.org/abs/1405.5862",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "Lowers the published upper bound on t_2(2, 163) from 41 to 38 (3 fewer points); upper bound only, not claimed optimal",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/370-smallest-complete-arc-pg2-163 at commit d3156c71cd30ba526b388e4fbe921346bd01efac (= tag v1.16.0 of finite-geometry-records): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python sharing no code with the release): confirmed q = 163 is prime, all 38 points in geometry/arc_pg2_163.txt are nonzero and pairwise distinct in PG(2, 163), all C(38, 2) = 703 cross-product secant lines are distinct (proving no three points are collinear; equivalently all C(38, 3) = 8,436 triple determinants are nonzero mod 163), enumerating all q + 1 = 164 points on each secant covers all 163^2 + 163 + 1 = 26,733 points of PG(2, 163), and dropping any single point leaves between 28 and 53 uncovered points. Bundled verify_complete_arc_pg2_163.py: verified 38 distinct points, all 8,436 triple determinants nonzero, all 26,733 points covered, and rejected fail-closed mutation tests (drop-point, collinear-triple, perturbed), printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25291016 verified via the Zenodo API (matching title, version 1.16.0, date 2026-12-16) and CITATION.cff at commit d3156c7. Prior art checked on 2026-12-16: live ancillary CSVs arXiv:1312.2155v3/anc/dataTable4.csv (entry '163, 41'), arXiv:1404.0469v3/anc/dataTable3.csv (entry '163, 47'), and arXiv:1405.5862v1/anc/dataTable1.csv (entry '163, 47'), web search for complete arcs in PG(2, 163) and t_2(2, 163), and PRIOR_ART_PROOF.json sources (arXiv:1312.2155v3, arXiv:1404.0469v3, arXiv:2611.20167v1, arXiv:2007.00911)."
+      },
+      "doi": "10.5281/zenodo.25291016",
+      "headline": {
+        "metric": "points",
+        "higher": false,
+        "before": 41,
+        "after": 38,
         "by": "Bartoli, Davydov, Faina, Kreshchuk, Marcugini & Pambianco (arXiv:1312.2155v3)",
         "note": "Table 4 / dataTable4.csv",
         "src": "https://arxiv.org/abs/1312.2155"
