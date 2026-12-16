@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-16
 
-**5 verified release(s) published.**
+**6 verified release(s) published.**
 
+- **[`362` — Uniformly resolvable (K_2, K_{1,n})-URD(v; r, s) designs for (v,r) = (120,9), (240,9), (480,9), (224,13), (360,17)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.90.0)** · `2026-12-16T02:06:16Z` — DOI [`10.5281/zenodo.25264384`](https://doi.org/10.5281/zenodo.25264384) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/362-uniformly-resolvable-k2-k1n-urd-v120-240-480-224-360/SHA256SUMS.ots)
+  - Prior best beaten: J. Lee and M. Keranen, 'Uniformly resolvable decompositions of K_v into 1-factors and odd n-star factors', arXiv:2504.15148v1 (21 Apr 2025, https://arxiv.org/abs/2504.15148), Theorem 5.1 & Theorem 5.2… ([arXiv:2504.15148](https://arxiv.org/abs/2504.15148), [arXiv:2504.15148v1](https://arxiv.org/html/2504.15148v1), [arXiv:2504.15142](https://arxiv.org/abs/2504.15142))
 - **[`361` — A Prouhet-Tarry-Escott solution in dimension 11 of degree 4 and size 55](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.89.0)** · `2026-12-16T02:00:16Z` — DOI [`10.5281/zenodo.25264240`](https://doi.org/10.5281/zenodo.25264240) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/361-pte-11-degree-4-size-55-solution/SHA256SUMS.ots)
   - Prior best beaten: r = 23, n = 253 = C(23,2) on S_7^22 (from the 4-(23,7,1) Witt system and its reverse), Example 3.8 in M. Inagaki, H. Matsumura, M. Sawa, and Y. Uchida, 'Combinatorial designs and the Prouhet--Tarry--E… ([arXiv:2603.11100](https://arxiv.org/abs/2603.11100), [arXiv:2603.11100v2](https://arxiv.org/html/2603.11100v2), [arXiv:2611.25516](https://arxiv.org/abs/2611.25516))
 - **[`360` — A [[22, 6, 8; 6]] entanglement-assisted quantum code over GF(2)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.24.0)** · `2026-12-16T01:40:22Z` — DOI [`10.5281/zenodo.25263764`](https://doi.org/10.5281/zenodo.25263764) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/360-eaqecc-qubit-22-6-8-c6/SHA256SUMS.ots)
