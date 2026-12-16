@@ -2343,6 +2343,15 @@
       "release": "combinatorial-designs",
       "doi": "10.5281/zenodo.25263607",
       "page": null
+    },
+    {
+      "id": "eaqecc-qubit-22-6-8-c6",
+      "title": "A [[22, 6, 8; 6]] entanglement-assisted quantum code over GF(2)",
+      "kind": "code",
+      "intro": "Entanglement-assisted qubit code [[22, 6, 8; 6]]_2 in the non-catalytic setting, given by an explicit 11 × 22 double-circulant generator matrix H = [circ(a) | circ(b)] over GF(4) with rank(H) = 11, c = rank(H·H†) = 6 (Hermitian hull dimension 5), k = n − 2r + c = 6, and exact pure minimum distance d = d(C^⊥H) = 8. Raises the lower bound in Markus Grassl’s EAQECC qubit table (eaqecc.codetables.de, last updated 2025-07-10) from 7 to 8 (upper bound 12, cell remains open); the table previously needed c = 9 ebits for d = 8 (via arXiv:2207.05647), and Y. Li et al. (arXiv:2607.02170, 2026) report [[23, 6, 8; 7]]_2, which is strictly beaten in both length and entanglement. The release is in releases/360-eaqecc-qubit-22-6-8-c6 of the coding-theory-records repository. Length n · dimension k · minimum distance d · entangled pairs c (higher d is better).",
+      "release": "coding-theory-records",
+      "doi": "10.5281/zenodo.25263764",
+      "page": null
     }
   ],
   "records": [
@@ -78196,6 +78205,57 @@
         "by": "J. Lee & M. Keranen (arXiv:2504.15148v1)",
         "note": "Theorem 5.2 settles r ≥ m + 2n − 1 = 13 (s ≤ 6); achieves minimum admissible r = 3 (s = 12)",
         "src": "https://arxiv.org/abs/2504.15148"
+      }
+    },
+    {
+      "id": "eaqecc-q2-n22-k6-c6-d8",
+      "kind": "linear-code",
+      "family": "eaqecc-qubit-22-6-8-c6",
+      "release": "coding-theory-records",
+      "subdir": "releases/360-eaqecc-qubit-22-6-8-c6",
+      "commit": "0255b5c9f56e905d918bf178f481e315467606be",
+      "target": "[[22, 6; c = 6]]_2 entanglement-assisted qubit code",
+      "ours": "[[22, 6, 8; 6]]_2",
+      "points": [
+        "[[22, 6, 8; 6]]_2 · pure · H = [circ(a) | circ(b)] is 11 × 22 over GF(4), rank(H) = 11, rank(H·H†) = 6, Hermitian hull dimension 5, d(C^⊥H) = 8 (594 minimum-weight codewords) · file releases/360-eaqecc-qubit-22-6-8-c6/codes/eaqecc_22_6_8_c6.json",
+        "verifier releases/360-eaqecc-qubit-22-6-8-c6/verify_eaqecc_22_6_8_c6.py · prior-art record releases/360-eaqecc-qubit-22-6-8-c6/PRIOR_ART_PROOF.json"
+      ],
+      "compared_with": [
+        {
+          "text": "Grassl, eaqecc.codetables.de qubit table (last updated 2025-07-10): lists [[22, 6, 7–12; 6]]_2 (length reduction of [[28, 6, 7; 0]]_2 from codetables.de) and [[22, 6, 8–15; 9]]_2 (requiring c = 9 ebits, lengthening of a subcode of [[20, 9, 8; 9]]_2 from arXiv:2207.05647)",
+          "source": "https://eaqecc.codetables.de/qubit.php",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Y. Li, M. F. Ezerman, S. Li, S. Ling and Z. Sun, arXiv:2607.02170 (Jul 2026), Table 4: lists [[23, 6, 8; 7]]_2 and [[23, 6, 8; 9]]_2 (strictly beaten in both length and entanglement by [[22, 6, 8; 6]]_2; no [[22, 6, 8; ≤6]]_2 listed)",
+          "source": "https://arxiv.org/abs/2607.02170",
+          "recounted": false,
+          "checked": "2026-12-16"
+        },
+        {
+          "text": "Recent 2026 EAQECC papers checked in PRIOR_ART_PROOF.json (K. Abdukhalikov, D. Ho and R. M. Shat, arXiv:2609.31300; J.-H. Baek, B.-S. Won and J.-L. Kim, arXiv:2610.41183; R. Zengin and M. E. Köroğlu, arXiv:2606.02137): none reports [[22, 6, 8; ≤6]]_2",
+          "source": "https://arxiv.org/abs/2609.31300",
+          "recounted": false,
+          "checked": "2026-12-16"
+        }
+      ],
+      "standing": "ahead",
+      "holder": "VerifyHash",
+      "note": "d = 8 is one above the table’s lower bound 7 at c = 6 (upper bound 12, cell remains open); the table needs c ≥ 9 for d = 8. Not claimed optimal",
+      "verified": {
+        "date": "2026-12-16",
+        "how": "releases/360-eaqecc-qubit-22-6-8-c6 at commit 0255b5c9f56e905d918bf178f481e315467606be (= annotated tag v1.24.0 of coding-theory-records): SHA-256 of all 7 files listed in SHA256SUMS matched. Both the independent check and the release’s bundled verifier passed. Independent check (written from scratch in Python using GF(4) lookup tables, sharing no code with the release): reconstructed H = [circ(a) | circ(b)] from codes/eaqecc_22_6_8_c6.json, verified rank(H) = 11, rank(H·H†) = 6 (c = 6, Hermitian hull dimension 5, k = 22 − 22 + 6 = 6), computed a basis of C^⊥H and verified Hermitian orthogonality against all rows of H, and exhaustively enumerated all 4^11 − 1 nonzero codewords of C^⊥H to confirm exact minimum weight d(C^⊥H) = 8 (594 minimum-weight codewords, witness outside rowspace(H), and d(C) = 8, so the code is pure). Bundled verify_eaqecc_22_6_8_c6.py: confirmed [[22, 6, 8; 6]]_2, passed fail-closed mutation tests and rejected an inflated d = 9 claim, printing [VERIFY PASS]. Zenodo DOI 10.5281/zenodo.25263764 verified via the Zenodo API (version 1.24.0, matching title, date 2026-12-16, linked to coding-theory-records tag v1.24.0). Prior art checked on 2026-12-16: live eaqecc.codetables.de index (last updated 2025-07-10) and qubit.php (confirmed [[22, 6, 7–12; 6]]_2 from length reduction of [[28, 6, 7; 0]]_2 and [[22, 6, 8–15; 9]]_2 from arXiv:2207.05647), live codetables.de QECC (q=4, n=28, k=6) and BKLC (q=4, n=22, k=11), live arXiv:2607.02170 HTML (Table 4 confirmed [[23, 6, 8; 7]]_2 and [[23, 6, 8; 9]]_2, no [[22, 6, 8; ≤6]]_2), and arXiv records for 2207.05647, 2609.31300, 2610.41183 and 2606.02137 from PRIOR_ART_PROOF.json."
+      },
+      "doi": "10.5281/zenodo.25263764",
+      "headline": {
+        "metric": "d",
+        "higher": true,
+        "before": 7,
+        "after": 8,
+        "by": "Grassl, eaqecc.codetables.de",
+        "note": "at c = 6 (upper bound 12); table reaches d = 8 from c = 9",
+        "src": "https://eaqecc.codetables.de/qubit.php"
       }
     }
   ],
