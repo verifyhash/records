@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-16
 
-**19 verified release(s) published.**
+**20 verified release(s) published.**
 
+- **[`376` — Small minimal (1,2)-saturating sets in PG(2,q) for q = 31, 53, 59, 61, 67, 71, 73](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.19.0)** · `2026-12-16T15:48:12Z` — DOI [`10.5281/zenodo.25298374`](https://doi.org/10.5281/zenodo.25298374) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/376-mu-saturating-sets-pg2q-mu2/SHA256SUMS.ots)
+  - Prior best beaten: D. Bartoli, A. A. Davydov, M. Giulietti, S. Marcugini, F. Pambianco, 'Further results on multiple coverings of the farthest-off points', arXiv:1506.00392 (https://ar5iv.arxiv.org/html/1506.00392) / Ad… ([arXiv:1506.00392](https://ar5iv.arxiv.org/html/1506.00392), [arXiv:1506.00392](https://arxiv.org/abs/1506.00392), [aimsciences.org](https://www.aimsciences.org/article/doi/10.3934/amc.2016030))
 - **[`375` — Quaternary conference matrix of order 58](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.98.0)** · `2026-12-16T15:28:16Z` — DOI [`10.5281/zenodo.25297699`](https://doi.org/10.5281/zenodo.25297699) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/375-quaternary-conference-matrix-order-58/SHA256SUMS.ots)
   - Prior best beaten: R. Egan, I. Kotsireas, S. London, and P. O Cathain, 'Recent progress in the construction of Hadamard matrices', arXiv:2610.27175v3 (revised 13 Dec 2026), https://arxiv.org/html/2610.27175v3 — Table 3 … ([arXiv:2610.27175](https://arxiv.org/abs/2610.27175), [arXiv:2610.27175v3](https://arxiv.org/html/2610.27175v3), [arXiv:2612.12658](https://arxiv.org/abs/2612.12658))
 - **[`374` — A complete arc of size 58 in PG(2,307)](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.18.0)** · `2026-12-16T14:42:17Z` — DOI [`10.5281/zenodo.25296037`](https://doi.org/10.5281/zenodo.25296037) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/374-complete-arc-pg2-307-size-58/SHA256SUMS.ots)
