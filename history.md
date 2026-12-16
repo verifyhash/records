@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-16
 
-**13 verified release(s) published.**
+**14 verified release(s) published.**
 
+- **[`370` — A complete 38-arc in the projective plane PG(2,163)](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.16.0)** · `2026-12-16T12:34:19Z` — DOI [`10.5281/zenodo.25291016`](https://doi.org/10.5281/zenodo.25291016) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/370-smallest-complete-arc-pg2-163/SHA256SUMS.ots)
+  - Prior best beaten: t_2(2,163) <= 41 in Table 4 (ancillary dataTable4.csv) of Bartoli, Davydov, Faina, Kreshchuk, Marcugini, and Pambianco, 'Tables, bounds and graphics of the smallest known sizes of complete arcs in the… ([arXiv:1312.2155v3](https://arxiv.org/abs/1312.2155v3), [arxiv.org](https://arxiv.org/src/1312.2155v3/anc/dataTable4.csv), [arXiv:1404.0469v3](https://arxiv.org/abs/1404.0469v3))
 - **[`369` — Complete arcs of size 30 in PG(2,113) and size 34 in PG(2,131)](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.15.0)** · `2026-12-16T12:10:17Z` — DOI [`10.5281/zenodo.25289463`](https://doi.org/10.5281/zenodo.25289463) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/369-complete-arcs-pg2-113-size-30-pg2-131-size-34/SHA256SUMS.ots)
   - Prior best beaten: t_2(2,113) <= 33 and t_2(2,131) <= 36 in D. Bartoli, A. A. Davydov, G. Faina, A. A. Kreshchuk, S. Marcugini, F. Pambianco, 'Tables, bounds and graphics of the smallest known sizes of complete arcs in … ([arXiv:1312.2155](https://arxiv.org/abs/1312.2155), [arxiv.org](https://arxiv.org/src/1312.2155/anc/dataTable4.csv), [arxiv.org](https://arxiv.org/src/1312.2155v3/anc/dataTable1.csv))
 - **[`368` — A complete 31-arc in PG(2,107)](https://github.com/verifyhash/finite-geometry-records/releases/tag/v1.14.0)** · `2026-12-16T11:54:16Z` — DOI [`10.5281/zenodo.25288613`](https://doi.org/10.5281/zenodo.25288613) — [`.ots`](https://github.com/verifyhash/finite-geometry-records/raw/main/releases/368-complete-arc-pg2-107-size-31/SHA256SUMS.ots)
