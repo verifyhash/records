@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-16
 
-**1 verified release(s) published.**
+**2 verified release(s) published.**
 
+- **[`358` — Uniformly resolvable (K2,K1,n)-URD(v;r,s) designs with small r for n = 5, 7, 9, 11](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.87.0)** · `2026-12-16T00:38:16Z` — DOI [`10.5281/zenodo.25262045`](https://doi.org/10.5281/zenodo.25262045) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/358-uniformly-resolvable-k2-k1n-urd-small-r-cells/SHA256SUMS.ots)
+  - Prior best beaten: Jehyun Lee and Melissa Keranen, 'Uniformly resolvable decompositions of K_v into 1-factors and odd n-star factors' (arXiv:2504.15148, https://arxiv.org/abs/2504.15148, Apr 2025) establishes (K2,K1,n)-… ([arXiv:2504.15148](https://arxiv.org/abs/2504.15148), [arxiv.org](https://arxiv.org/src/2504.15148), [arXiv:2504.15142](https://arxiv.org/abs/2504.15142))
 - **[`357` — Uniformly resolvable (K2, K1,5)-URD(96; 5, 54)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.86.0)** · `2026-12-16T00:20:16Z` — DOI [`10.5281/zenodo.25261371`](https://doi.org/10.5281/zenodo.25261371) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/357-uniformly-resolvable-k2-k15-urd-96-5-54/SHA256SUMS.ots)
   - Prior best beaten: Jehyun Lee and Melissa Keranen, 'Uniformly resolvable decompositions of K_v into 1-factors and odd n-star factors' (arXiv:2504.15148v1, 21 Apr 2025, https://arxiv.org/abs/2504.15148), Theorem 5.2: for… ([arXiv:2504.15148](https://arxiv.org/abs/2504.15148), [arXiv:2504.15148v1](https://arxiv.org/html/2504.15148v1), [arXiv:2504.15142](https://arxiv.org/abs/2504.15142))
 
