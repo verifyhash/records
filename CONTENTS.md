@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**334 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-19 14:50 UTC`).
+**335 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-19 15:39 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -134,6 +134,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `407` | `2026-12-19 15:34:07 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.60.0) | [`10.5281/zenodo.25421341`](https://doi.org/10.5281/zenodo.25421341) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/407-lrat-proven-optimal-sbox-b2-circuits-20261219-n8/SHA256SUMS.ots) | 8 LRAT-proven exact optimal B2 cryptographic S-box circuits |
 | `406` | `2026-12-19 14:49:05 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.103.0) | [`10.5281/zenodo.25420318`](https://doi.org/10.5281/zenodo.25420318) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/406-ljcr-covering-designs-20261219-n1/SHA256SUMS.ots) | 1 LJCR covering design upper-bound records (C(30,12,3)<=29) |
 | `405` | `2026-12-19 14:27:48 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.27.0) | [`10.5281/zenodo.25419878`](https://doi.org/10.5281/zenodo.25419878) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/405-qecc-hso-q2-q3-d7-d8-20261219/SHA256SUMS.ots) | 2 pure HSO QECC codetables.de lower-bound records ([[99, 69, 7]]_2, [[52, 28, 8]]_3) |
 | `404` | `2026-12-19 13:26:58 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.58.0) | [`10.5281/zenodo.25418539`](https://doi.org/10.5281/zenodo.25418539) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/404-cipher-linear-layer-xor-circuits/SHA256SUMS.ots) | 13 verified low-XOR SLPs across SM4 (L, L^-1, L', L'^-1), Camellia, Twofish, FOX, Whirlpool, and Grostl |

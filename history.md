@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-19
 
-**18 verified release(s) published.**
+**19 verified release(s) published.**
 
+- **[`407` — LRAT-Proven Exact Optimal B2 Boolean Circuits for 8 Cryptographic S-Boxes](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.60.0)** · `2026-12-19T15:34:07Z` — DOI [`10.5281/zenodo.25421341`](https://doi.org/10.5281/zenodo.25421341) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/407-lrat-proven-optimal-sbox-b2-circuits-20261219-n8/SHA256SUMS.ots)
+  - 8 LRAT-proven exact optimal B2 cryptographic S-box circuits
 - **[`406` — Improved Covering Design Upper Bounds: C(30,12,3)<=29](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.103.0)** · `2026-12-19T14:49:05Z` — DOI [`10.5281/zenodo.25420318`](https://doi.org/10.5281/zenodo.25420318) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/406-ljcr-covering-designs-20261219-n1/SHA256SUMS.ots)
   - 1 LJCR covering design upper-bound records (C(30,12,3)<=29)
 - **[`405` — Improved Pure HSO Quantum Error-Correcting Codes: [[99, 69, 7]]_2, [[52, 28, 8]]_3](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.27.0)** · `2026-12-19T14:27:48Z` — DOI [`10.5281/zenodo.25419878`](https://doi.org/10.5281/zenodo.25419878) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/405-qecc-hso-q2-q3-d7-d8-20261219/SHA256SUMS.ots)
