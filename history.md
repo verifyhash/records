@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-19
 
-**9 verified release(s) published.**
+**10 verified release(s) published.**
 
+- **[`398` — LRAT-Proven Exact Optimal B2 Boolean Circuits for 24 Cryptographic S-Boxes](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.53.0)** · `2026-12-19T10:55:56Z` — DOI [`10.5281/zenodo.25415632`](https://doi.org/10.5281/zenodo.25415632) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/398-lrat-proven-optimal-sbox-b2-circuits-20261219-n24/SHA256SUMS.ots)
+  - 24 LRAT-proven exact optimal B2 cryptographic S-box circuits
 - **[`397` — LRAT-Proven Exact Optimal 2-Input XOR Circuits for 15 Cryptographic 8x8 Binary Linear Layers](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.52.0)** · `2026-12-19T10:47:25Z` — DOI [`10.5281/zenodo.25415435`](https://doi.org/10.5281/zenodo.25415435) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/397-lrat-proven-optimal-xor-circuits-20261219-w15/SHA256SUMS.ots)
   - 15 LRAT-proven exact optimal 8x8 binary XOR linear layers
 - **[`396` — LRAT-Proven Exact Optimal 2-Input XOR Circuits for 28 Cryptographic 8x8 Binary Linear Layers](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.51.0)** · `2026-12-19T10:36:50Z` — DOI [`10.5281/zenodo.25415245`](https://doi.org/10.5281/zenodo.25415245) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/396-lrat-proven-optimal-xor-circuits-20261219-w28/SHA256SUMS.ots)
