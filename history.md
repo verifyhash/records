@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-19
 
-**4 verified release(s) published.**
+**5 verified release(s) published.**
 
+- **[`392` — LRAT-Proven Exact Optimal 2-Input XOR Circuits for 22 Cryptographic 8x8 Binary Linear Layers](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.48.0)** · `2026-12-19T10:15:04Z` — DOI [`10.5281/zenodo.25414411`](https://doi.org/10.5281/zenodo.25414411) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/392-lrat-proven-optimal-xor-circuits-20261219-w22/SHA256SUMS.ots)
+  - 22 LRAT-proven exact optimal 8x8 binary XOR linear layers
 - **[`391` — Permanent Optimality Closures (LB == UB) in codetables.de: [[36, 24, 6]]_5, [[75, 65, 5]]_7, [[76, 66, 5]]_7](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.26.0)** · `2026-12-19T09:42:27Z` — DOI [`10.5281/zenodo.25413094`](https://doi.org/10.5281/zenodo.25413094) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/391-record-permanent-optimality-closures-qecc-gf25-gf49-20261219-n3/SHA256SUMS.ots)
   - 3 permanent codetables.de optimality closures (LB==UB): [[36, 24, 6]]_5, [[75, 65, 5]]_7, [[76, 66, 5]]_7
 - **[`390` — LRAT-Proven Exact Optimal 2-Input XOR Circuits for 17 Cryptographic 8x8 Binary Linear Layers](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.47.0)** · `2026-12-19T09:33:43Z` — DOI [`10.5281/zenodo.25412762`](https://doi.org/10.5281/zenodo.25412762) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/390-lrat-proven-optimal-xor-circuits-20261219-w17/SHA256SUMS.ots)
