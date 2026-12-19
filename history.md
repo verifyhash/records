@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-19
 
-**43 verified release(s) published.**
+**44 verified release(s) published.**
 
+- **[`432` — Improved Pure HSO Quantum Error-Correcting Codes: [[56, 32, 8]]_3](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.28.0)** · `2026-12-19T23:14:32Z` — DOI [`10.5281/zenodo.25432412`](https://doi.org/10.5281/zenodo.25432412) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/432-qecc-hso-q2-q3-d7-d8-20261219/SHA256SUMS.ots)
+  - 1 pure HSO QECC codetables.de lower-bound records ([[56, 32, 8]]_3)
 - **[`431` — LRAT-Proven Exact Optimal 2-Input XOR Circuits for 28 Cryptographic 8x8 Binary Linear Layers](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.75.0)** · `2026-12-19T22:51:41Z` — DOI [`10.5281/zenodo.25431925`](https://doi.org/10.5281/zenodo.25431925) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/431-lrat-proven-optimal-xor-circuits-20261219-w28/SHA256SUMS.ots)
   - 28 LRAT-proven exact optimal 8x8 binary XOR linear layers
 - **[`430` — LRAT-Proven Exact Optimal 2-Input XOR Circuits for 24 Cryptographic 8x8 Binary Linear Layers](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.74.0)** · `2026-12-19T22:34:00Z` — DOI [`10.5281/zenodo.25431613`](https://doi.org/10.5281/zenodo.25431613) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/430-lrat-proven-optimal-xor-circuits-20261219-w24/SHA256SUMS.ots)
