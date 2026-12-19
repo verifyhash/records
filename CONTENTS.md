@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**319 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-19 09:35 UTC`).
+**320 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-19 09:43 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -29,6 +29,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `391` | `2026-12-19 09:42:27 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.26.0) | [`10.5281/zenodo.25413094`](https://doi.org/10.5281/zenodo.25413094) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/391-record-permanent-optimality-closures-qecc-gf25-gf49-20261219-n3/SHA256SUMS.ots) | 3 permanent codetables.de optimality closures (LB==UB): [[36, 24, 6]]_5, [[75, 65, 5]]_7, [[76, 66, 5]]_7 |
 | `388` | `2026-12-19 09:25:51 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.25.0) | [`10.5281/zenodo.25412490`](https://doi.org/10.5281/zenodo.25412490) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/388-record-permanent-optimality-closures-qecc-gf49-bklc-gf9/SHA256SUMS.ots) | 2 permanent codetables.de optimality closures (LB==UB): quantum [[73,63,5]]_7 + classical [18,12,6]_9 |
 | `241` | `2026-12-14 13:59:21 UTC` | [**`record-binary-qubit-quantum-gf4-hso-wave5`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.20.0) | [`10.5281/zenodo.25196052`](https://doi.org/10.5281/zenodo.25196052) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/241-record-binary-qubit-quantum-gf4-hso-wave5/SHA256SUMS.ots) | Record Binary Qubit Quantum Stabilizer Codes over GF(4) (Wave 5: 11 New Live Improvements on CodeTables.de) |
 | `185` | `2026-12-13 19:47:37 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.2.0) | [`10.5281/zenodo.25165278`](https://doi.org/10.5281/zenodo.25165278) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/185-record-constant-weight-code-a28-8-11-3879/SHA256SUMS.ots) | A(28, 8, 11) >= 3879 (+37 over Brouwer live table 3842; 44 orbits under \|G\|=192; exact min_d=8) |
