@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**330 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-19 13:26 UTC`).
+**331 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-19 13:30 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -134,6 +134,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `404` | `2026-12-19 13:26:58 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.58.0) | [`10.5281/zenodo.25418539`](https://doi.org/10.5281/zenodo.25418539) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/404-cipher-linear-layer-xor-circuits/SHA256SUMS.ots) | 13 verified low-XOR SLPs across SM4 (L, L^-1, L', L'^-1), Camellia, Twofish, FOX, Whirlpool, and Grostl |
 | `402` | `2026-12-19 12:15:03 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.57.0) | [`10.5281/zenodo.25417239`](https://doi.org/10.5281/zenodo.25417239) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/402-lrat-proven-optimal-sbox-b2-circuits-20261219-n36/SHA256SUMS.ots) | 36 LRAT-proven exact optimal B2 cryptographic S-box circuits |
 | `401` | `2026-12-19 11:55:32 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.56.0) | [`10.5281/zenodo.25416913`](https://doi.org/10.5281/zenodo.25416913) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/401-lrat-proven-optimal-xor-circuits-20261219-w62/SHA256SUMS.ots) | 62 LRAT-proven exact optimal 8x8 binary XOR linear layers |
 | `400` | `2026-12-19 11:28:50 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.55.0) | [`10.5281/zenodo.25416291`](https://doi.org/10.5281/zenodo.25416291) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/400-lrat-proven-optimal-xor-circuits-20261219-w57/SHA256SUMS.ots) | 57 LRAT-proven exact optimal 8x8 binary XOR linear layers |

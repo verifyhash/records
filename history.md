@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-19
 
-**14 verified release(s) published.**
+**15 verified release(s) published.**
 
+- **[`404` — Low-XOR Straight-Line Programs for SM4, Camellia, Twofish, FOX, Whirlpool, and Grostl Linear Layers](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.58.0)** · `2026-12-19T13:26:58Z` — DOI [`10.5281/zenodo.25418539`](https://doi.org/10.5281/zenodo.25418539) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/404-cipher-linear-layer-xor-circuits/SHA256SUMS.ots)
+  - 13 verified low-XOR SLPs across SM4 (L, L^-1, L', L'^-1), Camellia, Twofish, FOX, Whirlpool, and Grostl
 - **[`402` — LRAT-Proven Exact Optimal B2 Boolean Circuits for 36 Cryptographic S-Boxes](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.57.0)** · `2026-12-19T12:15:03Z` — DOI [`10.5281/zenodo.25417239`](https://doi.org/10.5281/zenodo.25417239) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/402-lrat-proven-optimal-sbox-b2-circuits-20261219-n36/SHA256SUMS.ots)
   - 36 LRAT-proven exact optimal B2 cryptographic S-box circuits
 - **[`401` — LRAT-Proven Exact Optimal 2-Input XOR Circuits for 62 Cryptographic 8x8 Binary Linear Layers](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.56.0)** · `2026-12-19T11:55:32Z` — DOI [`10.5281/zenodo.25416913`](https://doi.org/10.5281/zenodo.25416913) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/401-lrat-proven-optimal-xor-circuits-20261219-w62/SHA256SUMS.ots)
