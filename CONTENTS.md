@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**355 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-19 21:54 UTC`).
+**356 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-19 21:56 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -134,6 +134,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `428` | `2026-12-19 21:54:56 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.112.0) | [`10.5281/zenodo.25430888`](https://doi.org/10.5281/zenodo.25430888) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/428-ljcr-covering-designs-20261219-n1/SHA256SUMS.ots) | 1 LJCR covering design upper-bound records (C(39,11,3)<=76) |
 | `427` | `2026-12-19 21:45:14 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.72.0) | [`10.5281/zenodo.25430674`](https://doi.org/10.5281/zenodo.25430674) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/427-lrat-proven-optimal-xor-circuits-20261219-w29/SHA256SUMS.ots) | 29 LRAT-proven exact optimal 8x8 binary XOR linear layers |
 | `426` | `2026-12-19 21:37:45 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.111.0) | [`10.5281/zenodo.25430514`](https://doi.org/10.5281/zenodo.25430514) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/426-ljcr-covering-designs-20261219-n1/SHA256SUMS.ots) | 1 LJCR covering design upper-bound records (C(26,8,3)<=63) |
 | `425` | `2026-12-19 21:28:15 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.71.0) | [`10.5281/zenodo.25430325`](https://doi.org/10.5281/zenodo.25430325) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/425-lrat-proven-optimal-xor-circuits-20261219-w6/SHA256SUMS.ots) | 6 LRAT-proven exact optimal 8x8 binary XOR linear layers |
