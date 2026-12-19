@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-19
 
-**22 verified release(s) published.**
+**23 verified release(s) published.**
 
+- **[`411` — Improved Covering Design Upper Bounds: C(42,15,3)<=37](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.105.0)** · `2026-12-19T16:25:13Z` — DOI [`10.5281/zenodo.25422565`](https://doi.org/10.5281/zenodo.25422565) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/411-ljcr-covering-designs-20261219-n1/SHA256SUMS.ots)
+  - 1 LJCR covering design upper-bound records (C(42,15,3)<=37)
 - **[`410` — LRAT-Proven Exact Optimal B2 Boolean Circuits for 11 Cryptographic S-Boxes](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.62.0)** · `2026-12-19T16:18:27Z` — DOI [`10.5281/zenodo.25422376`](https://doi.org/10.5281/zenodo.25422376) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/410-lrat-proven-optimal-sbox-b2-circuits-20261219-n11/SHA256SUMS.ots)
   - 11 LRAT-proven exact optimal B2 cryptographic S-box circuits
 - **[`409` — LRAT-Proven Exact Optimal B2 Boolean Circuits for 5 Cryptographic S-Boxes](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.61.0)** · `2026-12-19T16:09:24Z` — DOI [`10.5281/zenodo.25422156`](https://doi.org/10.5281/zenodo.25422156) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/409-lrat-proven-optimal-sbox-b2-circuits-20261219-n5/SHA256SUMS.ots)
