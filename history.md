@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-19
 
-**2 verified release(s) published.**
+**3 verified release(s) published.**
 
+- **[`390` — LRAT-Proven Exact Optimal 2-Input XOR Circuits for 17 Cryptographic 8x8 Binary Linear Layers](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.47.0)** · `2026-12-19T09:33:43Z` — DOI [`10.5281/zenodo.25412762`](https://doi.org/10.5281/zenodo.25412762) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/390-lrat-proven-optimal-xor-circuits-20261219-w17/SHA256SUMS.ots)
+  - 17 LRAT-proven exact optimal 8x8 binary XOR linear layers
 - **[`389` — LRAT-Certified Exact Optimal 2-Input XOR Circuits for Five 8x8 Cryptographic GF(2^8) Linear Layers (AES, Grostl, Whirlpool, Twofish)](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.102.0)** · `2026-12-19T09:28:06Z` — DOI [`10.5281/zenodo.25412598`](https://doi.org/10.5281/zenodo.25412598) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/389-lrat-certified-optimal-gf256-crypto-xor-linear-layers/SHA256SUMS.ots)
   - 5 LRAT-certified exact optimal 8x8 GF(2^8) XOR linear layers: AES x0x09 (12@2, beats 13@2), Grostl x0x05 (10 unbounded), Whirlpool x0x05 (10@2), Twofish x0x5B (10@2), AES x0x03 (9 unbounded)
 - **[`388` — Permanent Optimality Closures (LB == UB) in codetables.de: Quantum [[73, 63, 5]]_7 and Classical [18, 12, 6]_9](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.25.0)** · `2026-12-19T09:25:51Z` — DOI [`10.5281/zenodo.25412490`](https://doi.org/10.5281/zenodo.25412490) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/388-record-permanent-optimality-closures-qecc-gf49-bklc-gf9/SHA256SUMS.ots)
