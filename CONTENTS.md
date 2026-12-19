@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**351 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-19 21:11 UTC`).
+**352 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-19 21:12 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -134,6 +134,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `424` | `2026-12-19 21:11:39 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.110.0) | [`10.5281/zenodo.25429975`](https://doi.org/10.5281/zenodo.25429975) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/424-ljcr-covering-designs-20261219-n1/SHA256SUMS.ots) | 1 LJCR covering design upper-bound records (C(34,11,3)<=50) |
 | `423` | `2026-12-19 21:01:29 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.70.0) | [`10.5281/zenodo.25429730`](https://doi.org/10.5281/zenodo.25429730) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/423-lrat-proven-optimal-xor-circuits-20261219-w6/SHA256SUMS.ots) | 6 LRAT-proven exact optimal 8x8 binary XOR linear layers |
 | `422` | `2026-12-19 20:44:10 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.109.0) | [`10.5281/zenodo.25429355`](https://doi.org/10.5281/zenodo.25429355) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/422-ljcr-covering-designs-20261219-n2/SHA256SUMS.ots) | 2 LJCR covering design upper-bound records (C(86,15,2)<=41, C(87,15,2)<=41) |
 | `421` | `2026-12-19 20:34:28 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.108.0) | [`10.5281/zenodo.25429140`](https://doi.org/10.5281/zenodo.25429140) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/421-ljcr-covering-designs-20261219-n1/SHA256SUMS.ots) | 1 LJCR covering design upper-bound records (C(61,11,2)<=39) |

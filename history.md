@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-19
 
-**35 verified release(s) published.**
+**36 verified release(s) published.**
 
+- **[`424` — Improved Covering Design Upper Bounds: C(34,11,3)<=50](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.110.0)** · `2026-12-19T21:11:39Z` — DOI [`10.5281/zenodo.25429975`](https://doi.org/10.5281/zenodo.25429975) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/424-ljcr-covering-designs-20261219-n1/SHA256SUMS.ots)
+  - 1 LJCR covering design upper-bound records (C(34,11,3)<=50)
 - **[`423` — LRAT-Proven Exact Optimal 2-Input XOR Circuits for 6 Cryptographic 8x8 Binary Linear Layers](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.70.0)** · `2026-12-19T21:01:29Z` — DOI [`10.5281/zenodo.25429730`](https://doi.org/10.5281/zenodo.25429730) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/423-lrat-proven-optimal-xor-circuits-20261219-w6/SHA256SUMS.ots)
   - 6 LRAT-proven exact optimal 8x8 binary XOR linear layers
 - **[`422` — Improved Covering Design Upper Bounds: C(86,15,2)<=41, C(87,15,2)<=41](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.109.0)** · `2026-12-19T20:44:10Z` — DOI [`10.5281/zenodo.25429355`](https://doi.org/10.5281/zenodo.25429355) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/422-ljcr-covering-designs-20261219-n2/SHA256SUMS.ots)
