@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-20
 
-**43 verified release(s) published.**
+**44 verified release(s) published.**
 
+- **[`478` — Improved Pure HSO Quantum Error-Correcting Code over GF(25): [[98, 74, 8]]_5](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.42.0)** · `2026-12-20T13:10:24Z` — DOI [`10.5281/zenodo.25452081`](https://doi.org/10.5281/zenodo.25452081) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/478-qecc-hso-q5-d8-20261220/SHA256SUMS.ots)
+  - 1 pure HSO GF(25) QECC codetables.de lower-bound record ([[98, 74, 8]]_5)
 - **[`477` — New Narrowest Admissible k-Tuple Records H(k) (4 MIT/Polymath8 OEIS A008407 Improvements, k=3271..3655)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.129.0)** · `2026-12-20T12:44:39Z` — DOI [`10.5281/zenodo.25451414`](https://doi.org/10.5281/zenodo.25451414) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/477-narrow-admissible-k-tuples-20261220-n4/SHA256SUMS.ots)
   - 4 MIT/Polymath8 narrow admissible k-tuple records (H(3271)<=29240, H(3633)<=32902, H(3634)<=32910, H(3655)<=33110)
 - **[`476` — New Narrowest Admissible k-Tuple Records H(k) (9 MIT/Polymath8 OEIS A008407 Improvements, k=2485..3656)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.128.0)** · `2026-12-20T12:27:34Z` — DOI [`10.5281/zenodo.25450950`](https://doi.org/10.5281/zenodo.25450950) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/476-narrow-admissible-k-tuples-20261220-n9/SHA256SUMS.ots)
