@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-20
 
-**14 verified release(s) published.**
+**15 verified release(s) published.**
 
+- **[`449` — Exact Rational Delsarte LP Upper-Bound Certificates for GF(2), GF(3), GF(4) Linear Codes (367 Root Duals, 7,334 codetables.de/MinT Reductions up to -6, 2 Permanent Closures)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.30.0)** · `2026-12-20T06:46:30Z` — DOI [`10.5281/zenodo.25441638`](https://doi.org/10.5281/zenodo.25441638) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/449-codetables-bklc-delsarte-lp-gf2-gf3-gf4-20261220-r367/SHA256SUMS.ots)
+  - 367 exact rational Delsarte LP roots (GF(2), GF(3), GF(4)) -> 7,334 UB reductions up to -6 (2 exact closures)
 - **[`448` — LRAT-Proven Exact Optimal 2-Input XOR Circuits for 11 Cryptographic 8x8 Binary Linear Layers](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.87.0)** · `2026-12-20T06:30:59Z` — DOI [`10.5281/zenodo.25441365`](https://doi.org/10.5281/zenodo.25441365) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/448-lrat-proven-optimal-xor-circuits-20261220-w11/SHA256SUMS.ots)
   - 11 LRAT-proven exact optimal 8x8 binary XOR linear layers
 - **[`447` — Exact Rational Delsarte LP Upper-Bound Certificates for Linear Codes on codetables.de/BKLC (130 Root Duals, 3,085 Upper-Bound Reductions, 4 Permanent Closures)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.29.0)** · `2026-12-20T06:18:41Z` — DOI [`10.5281/zenodo.25441085`](https://doi.org/10.5281/zenodo.25441085) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/447-codetables-bklc-delsarte-lp-upper-bounds-20261220-r130/SHA256SUMS.ots)

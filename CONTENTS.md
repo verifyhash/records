@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**376 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-20 06:45 UTC`).
+**377 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-20 06:47 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -29,6 +29,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `449` | `2026-12-20 06:46:30 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.30.0) | [`10.5281/zenodo.25441638`](https://doi.org/10.5281/zenodo.25441638) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/449-codetables-bklc-delsarte-lp-gf2-gf3-gf4-20261220-r367/SHA256SUMS.ots) | 367 exact rational Delsarte LP roots (GF(2), GF(3), GF(4)) -> 7,334 UB reductions up to -6 (2 exact closures) |
 | `447` | `2026-12-20 06:18:41 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.29.0) | [`10.5281/zenodo.25441085`](https://doi.org/10.5281/zenodo.25441085) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/447-codetables-bklc-delsarte-lp-upper-bounds-20261220-r130/SHA256SUMS.ots) | 130 exact rational Delsarte LP roots -> 3,085 codetables.de/BKLC UB reductions (4 exact closures) |
 | `391` | `2026-12-19 09:42:27 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.26.0) | [`10.5281/zenodo.25413094`](https://doi.org/10.5281/zenodo.25413094) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/391-record-permanent-optimality-closures-qecc-gf25-gf49-20261219-n3/SHA256SUMS.ots) | 3 permanent codetables.de optimality closures (LB==UB): [[36, 24, 6]]_5, [[75, 65, 5]]_7, [[76, 66, 5]]_7 |
 | `388` | `2026-12-19 09:25:51 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.25.0) | [`10.5281/zenodo.25412490`](https://doi.org/10.5281/zenodo.25412490) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/388-record-permanent-optimality-closures-qecc-gf49-bklc-gf9/SHA256SUMS.ots) | 2 permanent codetables.de optimality closures (LB==UB): quantum [[73,63,5]]_7 + classical [18,12,6]_9 |
