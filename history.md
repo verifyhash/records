@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-20
 
-**21 verified release(s) published.**
+**22 verified release(s) published.**
 
+- **[`456` — LRAT-Proven Exact Optimal 2-Input XOR Circuits for 13 Cryptographic 8x8 Binary Linear Layers](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.89.0)** · `2026-12-20T07:28:06Z` — DOI [`10.5281/zenodo.25442677`](https://doi.org/10.5281/zenodo.25442677) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/456-lrat-proven-optimal-xor-circuits-20261220-w13/SHA256SUMS.ots)
+  - 13 LRAT-proven exact optimal 8x8 binary XOR linear layers
 - **[`455` — New Narrowest Admissible k-Tuple Records H(k) (4 MIT/Polymath8 OEIS A008407 Improvements, k=3919..4163)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.117.0)** · `2026-12-20T07:18:37Z` — DOI [`10.5281/zenodo.25442417`](https://doi.org/10.5281/zenodo.25442417) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/455-narrow-admissible-k-tuples-20261220-n4/SHA256SUMS.ots)
   - 4 MIT/Polymath8 narrow admissible k-tuple records (H(3919)<=35778, H(3920)<=35784, H(4162)<=38262, H(4163)<=38266)
 - **[`454` — Exact Rational Delsarte LP Upper-Bound Certificates for GF(2), GF(3), GF(4), GF(8) Linear Codes on MinT (215 Root Duals, 1,787 Upper-Bound Reductions up to -7, 3 Permanent Closures)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.33.0)** · `2026-12-20T07:17:27Z` — DOI [`10.5281/zenodo.25442377`](https://doi.org/10.5281/zenodo.25442377) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/454-mint-linear-codes-delsarte-lp-gf2-gf3-gf4-gf8-20261220-r215/SHA256SUMS.ots)
