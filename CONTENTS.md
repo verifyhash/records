@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**381 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-20 07:17 UTC`).
+**382 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-20 07:18 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -137,6 +137,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `454` | `2026-12-20 07:17:27 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.33.0) | [`10.5281/zenodo.25442377`](https://doi.org/10.5281/zenodo.25442377) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/454-mint-linear-codes-delsarte-lp-gf2-gf3-gf4-gf8-20261220-r215/SHA256SUMS.ots) | 215 exact rational Delsarte LP roots (GF(2), GF(3), GF(4), GF(8)) -> 1,787 UB reductions up to -7 (3 exact closures) |
 | `453` | `2026-12-20 07:16:11 UTC` | [**`coding-theory-records`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.32.0) | [`10.5281/zenodo.25442330`](https://doi.org/10.5281/zenodo.25442330) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/453-mint-linear-codes-delsarte-lp-gf5-gf8-gf9-gf16-20261220-r53/SHA256SUMS.ots) | 53 exact rational Delsarte LP roots (GF(5), GF(8), GF(9), GF(16)) -> 609 UB reductions up to -3 (0 exact closures) |
 | `451` | `2026-12-20 06:59:41 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.88.0) | [`10.5281/zenodo.25441929`](https://doi.org/10.5281/zenodo.25441929) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/451-lrat-proven-optimal-xor-circuits-20261220-w7/SHA256SUMS.ots) | 7 LRAT-proven exact optimal 8x8 binary XOR linear layers |
 | `450` | `2026-12-20 06:47:47 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.116.0) | [`10.5281/zenodo.25441662`](https://doi.org/10.5281/zenodo.25441662) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/450-narrow-admissible-k-tuples-20261220-n2/SHA256SUMS.ots) | 2 MIT/Polymath8 narrow admissible k-tuple records (H(2853)<=25182, H(2965)<=26266) |

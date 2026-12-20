@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-20
 
-**19 verified release(s) published.**
+**20 verified release(s) published.**
 
+- **[`454` — Exact Rational Delsarte LP Upper-Bound Certificates for GF(2), GF(3), GF(4), GF(8) Linear Codes on MinT (215 Root Duals, 1,787 Upper-Bound Reductions up to -7, 3 Permanent Closures)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.33.0)** · `2026-12-20T07:17:27Z` — DOI [`10.5281/zenodo.25442377`](https://doi.org/10.5281/zenodo.25442377) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/454-mint-linear-codes-delsarte-lp-gf2-gf3-gf4-gf8-20261220-r215/SHA256SUMS.ots)
+  - 215 exact rational Delsarte LP roots (GF(2), GF(3), GF(4), GF(8)) -> 1,787 UB reductions up to -7 (3 exact closures)
 - **[`453` — Exact Rational Delsarte LP Upper-Bound Certificates for GF(5), GF(8), GF(9), GF(16) Linear Codes on MinT (53 Root Duals, 609 Upper-Bound Reductions up to -3)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.32.0)** · `2026-12-20T07:16:11Z` — DOI [`10.5281/zenodo.25442330`](https://doi.org/10.5281/zenodo.25442330) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/453-mint-linear-codes-delsarte-lp-gf5-gf8-gf9-gf16-20261220-r53/SHA256SUMS.ots)
   - 53 exact rational Delsarte LP roots (GF(5), GF(8), GF(9), GF(16)) -> 609 UB reductions up to -3 (0 exact closures)
 - **[`452` — Exact Rational Delsarte LP Upper-Bound Certificates for GF(2), GF(3) Linear Codes (50 Root Duals, 1,319 codetables.de/MinT Reductions up to -6)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.31.0)** · `2026-12-20T07:14:43Z` — DOI [`10.5281/zenodo.25442280`](https://doi.org/10.5281/zenodo.25442280) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/452-codetables-bklc-delsarte-lp-gf2-gf3-20261220-r50/SHA256SUMS.ots)
