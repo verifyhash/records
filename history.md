@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-20
 
-**39 verified release(s) published.**
+**40 verified release(s) published.**
 
+- **[`474` — Improved Pure HSO Quantum Error-Correcting Code over GF(25): [[96, 76, 7]]_5](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.41.0)** · `2026-12-20T11:43:07Z` — DOI [`10.5281/zenodo.25449610`](https://doi.org/10.5281/zenodo.25449610) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/474-qecc-hso-q5-d7-20261220/SHA256SUMS.ots)
+  - 1 pure HSO GF(25) QECC codetables.de lower-bound record ([[96, 76, 7]]_5)
 - **[`473` — Improved Pure HSO Quantum Error-Correcting Code over GF(16): [[68, 52, 6]]_4](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.40.0)** · `2026-12-20T10:43:33Z` — DOI [`10.5281/zenodo.25447995`](https://doi.org/10.5281/zenodo.25447995) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/473-qecc-hso-q4-d6-20261220/SHA256SUMS.ots)
   - 1 pure HSO GF(16) QECC codetables.de lower-bound record ([[68, 52, 6]]_4)
 - **[`472` — Improved Pure HSO Quantum Error-Correcting Code over GF(25): [[94, 74, 7]]_5](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.39.0)** · `2026-12-20T10:41:27Z` — DOI [`10.5281/zenodo.25447925`](https://doi.org/10.5281/zenodo.25447925) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/472-qecc-hso-q5-d7-20261220/SHA256SUMS.ots)
