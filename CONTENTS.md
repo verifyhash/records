@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**371 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-20 05:40 UTC`).
+**372 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-20 05:42 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -134,6 +134,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `444` | `2026-12-20 05:40:56 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.114.0) | [`10.5281/zenodo.25440267`](https://doi.org/10.5281/zenodo.25440267) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/444-narrow-admissible-k-tuples-20261220-n8/SHA256SUMS.ots) | 8 MIT/Polymath8 narrow admissible k-tuple records (H(1974)<=16740, H(1976)<=16760, H(3059)<=27228, H(3665)<=33204, H(3954)<=36156, H(3955)<=36162… |
 | `443` | `2026-12-20 05:26:43 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.85.0) | [`10.5281/zenodo.25439852`](https://doi.org/10.5281/zenodo.25439852) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/443-lrat-proven-optimal-xor-circuits-20261220-w32/SHA256SUMS.ots) | 32 LRAT-proven exact optimal 8x8 binary XOR linear layers |
 | `442` | `2026-12-20 04:47:34 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.113.0) | [`10.5281/zenodo.25438884`](https://doi.org/10.5281/zenodo.25438884) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/442-narrow-admissible-k-tuples-20261220-n5/SHA256SUMS.ots) | 5 MIT/Polymath8 narrow admissible k-tuple records (H(2527)<=22050, H(2528)<=22066, H(2529)<=22076, H(2530)<=22082, H(2531)<=22094) |
 | `441` | `2026-12-20 04:33:45 UTC` | [**`boolean-circuits`**](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.84.0) | [`10.5281/zenodo.25438564`](https://doi.org/10.5281/zenodo.25438564) | [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/441-lrat-proven-optimal-xor-circuits-20261220-w3/SHA256SUMS.ots) | 3 LRAT-proven exact optimal 8x8 binary XOR linear layers |
