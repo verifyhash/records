@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-20
 
-**28 verified release(s) published.**
+**29 verified release(s) published.**
 
+- **[`463` — New Narrowest Admissible k-Tuple Records H(k) (12 MIT/Polymath8 OEIS A008407 Improvements, k=3416..4112)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.121.0)** · `2026-12-20T08:56:54Z` — DOI [`10.5281/zenodo.25444987`](https://doi.org/10.5281/zenodo.25444987) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/463-narrow-admissible-k-tuples-20261220-n12/SHA256SUMS.ots)
+  - 12 MIT/Polymath8 narrow admissible k-tuple records (H(3416)<=30710, H(3417)<=30714, H(3420)<=30744, H(3421)<=30750, H(3422)<=30754, H(3423)<=30762, ... (+6 more))
 - **[`462` — New Narrowest Admissible k-Tuple Records H(k) (5 MIT/Polymath8 OEIS A008407 Improvements, k=2969..3459)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.120.0)** · `2026-12-20T08:49:04Z` — DOI [`10.5281/zenodo.25444727`](https://doi.org/10.5281/zenodo.25444727) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/462-narrow-admissible-k-tuples-20261220-n5/SHA256SUMS.ots)
   - 5 MIT/Polymath8 narrow admissible k-tuple records (H(2969)<=26312, H(2970)<=26316, H(3452)<=31062, H(3453)<=31070, H(3459)<=31160)
 - **[`459` — LRAT-Proven Exact Optimal 2-Input XOR Circuits for 10 Cryptographic 8x8 Binary Linear Layers](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.90.0)** · `2026-12-20T08:30:50Z` — DOI [`10.5281/zenodo.25444115`](https://doi.org/10.5281/zenodo.25444115) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/459-lrat-proven-optimal-xor-circuits-20261220-w10/SHA256SUMS.ots)
