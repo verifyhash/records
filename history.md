@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-20
 
-**10 verified release(s) published.**
+**11 verified release(s) published.**
 
+- **[`445` — LRAT-Proven Exact Optimal 2-Input XOR Circuits for 23 Cryptographic 8x8 Binary Linear Layers](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.86.0)** · `2026-12-20T05:51:46Z` — DOI [`10.5281/zenodo.25440523`](https://doi.org/10.5281/zenodo.25440523) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/445-lrat-proven-optimal-xor-circuits-20261220-w23/SHA256SUMS.ots)
+  - 23 LRAT-proven exact optimal 8x8 binary XOR linear layers
 - **[`444` — New Narrowest Admissible k-Tuple Records H(k) (8 MIT/Polymath8 OEIS A008407 Improvements, k=1974..3957)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.114.0)** · `2026-12-20T05:40:56Z` — DOI [`10.5281/zenodo.25440267`](https://doi.org/10.5281/zenodo.25440267) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/444-narrow-admissible-k-tuples-20261220-n8/SHA256SUMS.ots)
   - 8 MIT/Polymath8 narrow admissible k-tuple records (H(1974)<=16740, H(1976)<=16760, H(3059)<=27228, H(3665)<=33204, H(3954)<=36156, H(3955)<=36162, ... (+2 more))
 - **[`443` — LRAT-Proven Exact Optimal 2-Input XOR Circuits for 32 Cryptographic 8x8 Binary Linear Layers](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.85.0)** · `2026-12-20T05:26:43Z` — DOI [`10.5281/zenodo.25439852`](https://doi.org/10.5281/zenodo.25439852) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/443-lrat-proven-optimal-xor-circuits-20261220-w32/SHA256SUMS.ots)
