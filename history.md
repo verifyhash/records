@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-20
 
-**18 verified release(s) published.**
+**19 verified release(s) published.**
 
+- **[`453` — Exact Rational Delsarte LP Upper-Bound Certificates for GF(5), GF(8), GF(9), GF(16) Linear Codes on MinT (53 Root Duals, 609 Upper-Bound Reductions up to -3)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.32.0)** · `2026-12-20T07:16:11Z` — DOI [`10.5281/zenodo.25442330`](https://doi.org/10.5281/zenodo.25442330) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/453-mint-linear-codes-delsarte-lp-gf5-gf8-gf9-gf16-20261220-r53/SHA256SUMS.ots)
+  - 53 exact rational Delsarte LP roots (GF(5), GF(8), GF(9), GF(16)) -> 609 UB reductions up to -3 (0 exact closures)
 - **[`452` — Exact Rational Delsarte LP Upper-Bound Certificates for GF(2), GF(3) Linear Codes (50 Root Duals, 1,319 codetables.de/MinT Reductions up to -6)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.31.0)** · `2026-12-20T07:14:43Z` — DOI [`10.5281/zenodo.25442280`](https://doi.org/10.5281/zenodo.25442280) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/452-codetables-bklc-delsarte-lp-gf2-gf3-20261220-r50/SHA256SUMS.ots)
   - 50 exact rational Delsarte LP roots (GF(2), GF(3)) -> 1,319 UB reductions up to -6 (0 exact closures)
 - **[`451` — LRAT-Proven Exact Optimal 2-Input XOR Circuits for 7 Cryptographic 8x8 Binary Linear Layers](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.88.0)** · `2026-12-20T06:59:41Z` — DOI [`10.5281/zenodo.25441929`](https://doi.org/10.5281/zenodo.25441929) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/451-lrat-proven-optimal-xor-circuits-20261220-w7/SHA256SUMS.ots)
