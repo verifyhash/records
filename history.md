@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-20
 
-**57 verified release(s) published.**
+**58 verified release(s) published.**
 
+- **[`492` — New Narrowest Admissible k-Tuple Records H(k) (2 MIT/Polymath8 OEIS A008407 Improvements, k=4316..4820)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.140.0)** · `2026-12-20T19:56:50Z` — DOI [`10.5281/zenodo.25461866`](https://doi.org/10.5281/zenodo.25461866) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/492-narrow-admissible-k-tuples-20261220-n2/SHA256SUMS.ots)
+  - 2 MIT/Polymath8 narrow admissible k-tuple records (H(4316)<=39804, H(4820)<=44946)
 - **[`491` — New Narrowest Admissible k-Tuple Records H(k) (13 MIT/Polymath8 OEIS A008407 Improvements, k=3465..4642)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.139.0)** · `2026-12-20T19:27:31Z` — DOI [`10.5281/zenodo.25461119`](https://doi.org/10.5281/zenodo.25461119) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/491-narrow-admissible-k-tuples-20261220-n13/SHA256SUMS.ots)
   - 13 MIT/Polymath8 narrow admissible k-tuple records (H(3465)<=31214, H(4629)<=43024, H(4632)<=43054, H(4633)<=43062, H(4634)<=43074, H(4635)<=43080, ... (+7 more))
 - **[`490` — New Narrowest Admissible k-Tuple Records H(k) (9 MIT/Polymath8 OEIS A008407 Improvements, k=3464..4261)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.138.0)** · `2026-12-20T18:54:37Z` — DOI [`10.5281/zenodo.25460437`](https://doi.org/10.5281/zenodo.25460437) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/490-narrow-admissible-k-tuples-20261220-n9/SHA256SUMS.ots)
