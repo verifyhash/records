@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-20
 
-**26 verified release(s) published.**
+**27 verified release(s) published.**
 
+- **[`459` — LRAT-Proven Exact Optimal 2-Input XOR Circuits for 10 Cryptographic 8x8 Binary Linear Layers](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.90.0)** · `2026-12-20T08:30:50Z` — DOI [`10.5281/zenodo.25444115`](https://doi.org/10.5281/zenodo.25444115) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/459-lrat-proven-optimal-xor-circuits-20261220-w10/SHA256SUMS.ots)
+  - 10 LRAT-proven exact optimal 8x8 binary XOR linear layers
 - **[`461` — Improved Pure HSO Quantum Error-Correcting Codes: [[53, 33, 7]]_3](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.35.0)** · `2026-12-20T08:27:46Z` — DOI [`10.5281/zenodo.25444075`](https://doi.org/10.5281/zenodo.25444075) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/461-qecc-hso-q2-q3-d7-d8-20261220/SHA256SUMS.ots)
   - 1 pure HSO QECC codetables.de lower-bound records ([[53, 33, 7]]_3)
 - **[`460` — New Narrowest Admissible k-Tuple Records H(k) (22 MIT/Polymath8 OEIS A008407 Improvements, k=2912..4094)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.119.0)** · `2026-12-20T08:26:10Z` — DOI [`10.5281/zenodo.25444040`](https://doi.org/10.5281/zenodo.25444040) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/460-narrow-admissible-k-tuples-20261220-n22/SHA256SUMS.ots)
