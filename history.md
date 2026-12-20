@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-20
 
-**13 verified release(s) published.**
+**14 verified release(s) published.**
 
+- **[`448` — LRAT-Proven Exact Optimal 2-Input XOR Circuits for 11 Cryptographic 8x8 Binary Linear Layers](https://github.com/verifyhash/boolean-circuits/releases/tag/v1.87.0)** · `2026-12-20T06:30:59Z` — DOI [`10.5281/zenodo.25441365`](https://doi.org/10.5281/zenodo.25441365) — [`.ots`](https://github.com/verifyhash/boolean-circuits/raw/main/releases/448-lrat-proven-optimal-xor-circuits-20261220-w11/SHA256SUMS.ots)
+  - 11 LRAT-proven exact optimal 8x8 binary XOR linear layers
 - **[`447` — Exact Rational Delsarte LP Upper-Bound Certificates for Linear Codes on codetables.de/BKLC (130 Root Duals, 3,085 Upper-Bound Reductions, 4 Permanent Closures)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.29.0)** · `2026-12-20T06:18:41Z` — DOI [`10.5281/zenodo.25441085`](https://doi.org/10.5281/zenodo.25441085) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/447-codetables-bklc-delsarte-lp-upper-bounds-20261220-r130/SHA256SUMS.ots)
   - 130 exact rational Delsarte LP roots -> 3,085 codetables.de/BKLC UB reductions (4 exact closures)
 - **[`446` — New Narrowest Admissible k-Tuple Records H(k) (3 MIT/Polymath8 OEIS A008407 Improvements, k=2850..2964)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.115.0)** · `2026-12-20T06:17:06Z` — DOI [`10.5281/zenodo.25441058`](https://doi.org/10.5281/zenodo.25441058) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/446-narrow-admissible-k-tuples-20261220-n3/SHA256SUMS.ots)
