@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-20
 
-**20 verified release(s) published.**
+**21 verified release(s) published.**
 
+- **[`455` — New Narrowest Admissible k-Tuple Records H(k) (4 MIT/Polymath8 OEIS A008407 Improvements, k=3919..4163)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.117.0)** · `2026-12-20T07:18:37Z` — DOI [`10.5281/zenodo.25442417`](https://doi.org/10.5281/zenodo.25442417) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/455-narrow-admissible-k-tuples-20261220-n4/SHA256SUMS.ots)
+  - 4 MIT/Polymath8 narrow admissible k-tuple records (H(3919)<=35778, H(3920)<=35784, H(4162)<=38262, H(4163)<=38266)
 - **[`454` — Exact Rational Delsarte LP Upper-Bound Certificates for GF(2), GF(3), GF(4), GF(8) Linear Codes on MinT (215 Root Duals, 1,787 Upper-Bound Reductions up to -7, 3 Permanent Closures)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.33.0)** · `2026-12-20T07:17:27Z` — DOI [`10.5281/zenodo.25442377`](https://doi.org/10.5281/zenodo.25442377) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/454-mint-linear-codes-delsarte-lp-gf2-gf3-gf4-gf8-20261220-r215/SHA256SUMS.ots)
   - 215 exact rational Delsarte LP roots (GF(2), GF(3), GF(4), GF(8)) -> 1,787 UB reductions up to -7 (3 exact closures)
 - **[`453` — Exact Rational Delsarte LP Upper-Bound Certificates for GF(5), GF(8), GF(9), GF(16) Linear Codes on MinT (53 Root Duals, 609 Upper-Bound Reductions up to -3)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.32.0)** · `2026-12-20T07:16:11Z` — DOI [`10.5281/zenodo.25442330`](https://doi.org/10.5281/zenodo.25442330) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/453-mint-linear-codes-delsarte-lp-gf5-gf8-gf9-gf16-20261220-r53/SHA256SUMS.ots)
