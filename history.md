@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-20
 
-**46 verified release(s) published.**
+**47 verified release(s) published.**
 
+- **[`481` — New Narrowest Admissible k-Tuple Records H(k) (3 MIT/Polymath8 OEIS A008407 Improvements, k=3160..3665)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.130.0)** · `2026-12-20T13:33:24Z` — DOI [`10.5281/zenodo.25452917`](https://doi.org/10.5281/zenodo.25452917) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/481-narrow-admissible-k-tuples-20261220-n3/SHA256SUMS.ots)
+  - 3 MIT/Polymath8 narrow admissible k-tuple records (H(3160)<=28172, H(3663)<=33180, H(3665)<=33196)
 - **[`480` — Improved Pure HSO Quantum Error-Correcting Code over GF(16): [[70, 54, 6]]_4](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.44.0)** · `2026-12-20T13:32:09Z` — DOI [`10.5281/zenodo.25452881`](https://doi.org/10.5281/zenodo.25452881) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/480-qecc-hso-q4-d6-20261220/SHA256SUMS.ots)
   - 1 pure HSO GF(16) QECC codetables.de lower-bound record ([[70, 54, 6]]_4)
 - **[`479` — Improved Pure HSO Quantum Error-Correcting Code over GF(25): [[83, 61, 8]]_5](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.43.0)** · `2026-12-20T13:30:13Z` — DOI [`10.5281/zenodo.25452810`](https://doi.org/10.5281/zenodo.25452810) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/479-qecc-hso-q5-d8-20261220/SHA256SUMS.ots)
