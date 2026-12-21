@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-21
 
-**18 verified release(s) published.**
+**19 verified release(s) published.**
 
+- **[`523` — New Real Grassmannian Packing Lower Bounds (34 Cells, Squared Chordal Distance)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.53.0)** · `2026-12-21T21:11:50Z` — DOI [`10.5281/zenodo.25505294`](https://doi.org/10.5281/zenodo.25505294) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/523-grassmannian-packings-34cells-20261221/SHA256SUMS.ots)
+  - 34 verified real Grassmannian packing records
 - **[`522` — New Exact Covering Design Upper Bounds C(v, k, t) (6 LJCR Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.160.0)** · `2026-12-21T21:01:51Z` — DOI [`10.5281/zenodo.25504960`](https://doi.org/10.5281/zenodo.25504960) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/522-covering-designs-ljcr-6cells-20261221/SHA256SUMS.ots)
   - 6 exact covering design upper-bound records
 - **[`521` — New Real Grassmannian Packing Lower Bounds (28 Cells, Squared Chordal Distance)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.52.0)** · `2026-12-21T20:53:59Z` — DOI [`10.5281/zenodo.25504785`](https://doi.org/10.5281/zenodo.25504785) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/521-grassmannian-packings-28cells-20261221/SHA256SUMS.ots)
