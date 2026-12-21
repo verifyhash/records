@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-21
 
-**19 verified release(s) published.**
+**20 verified release(s) published.**
 
+- **[`525` — New Complex Projective Line Packing Upper Bounds (Game of Sloanes, 7 Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.161.0)** · `2026-12-21T21:49:44Z` — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/525-complex-projective-packings-gos-7cells-20261221/SHA256SUMS.ots)
+  - 7 verified Game of Sloanes complex projective packing records
 - **[`523` — New Real Grassmannian Packing Lower Bounds (34 Cells, Squared Chordal Distance)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.53.0)** · `2026-12-21T21:11:50Z` — DOI [`10.5281/zenodo.25505294`](https://doi.org/10.5281/zenodo.25505294) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/523-grassmannian-packings-34cells-20261221/SHA256SUMS.ots)
   - 34 verified real Grassmannian packing records
 - **[`522` — New Exact Covering Design Upper Bounds C(v, k, t) (6 LJCR Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.160.0)** · `2026-12-21T21:01:51Z` — DOI [`10.5281/zenodo.25504960`](https://doi.org/10.5281/zenodo.25504960) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/522-covering-designs-ljcr-6cells-20261221/SHA256SUMS.ots)
