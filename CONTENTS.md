@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**449 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-21 22:00 UTC`).
+**450 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-21 22:22 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -137,6 +137,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `526` | `2026-12-21 22:12:42 UTC` | [**`covering-designs-ljcr-2cells-20261221`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.162.0) | [`10.5281/zenodo.25506485`](https://doi.org/10.5281/zenodo.25506485) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/526-covering-designs-ljcr-2cells-20261221/SHA256SUMS.ots) | 2 exact covering design upper-bound records |
 | `525` | `2026-12-21 21:49:44 UTC` | [**`complex-projective-packings-gos-7cells-20261221`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.161.0) | — | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/525-complex-projective-packings-gos-7cells-20261221/SHA256SUMS.ots) | 7 verified Game of Sloanes complex projective packing records |
 | `523` | `2026-12-21 21:11:50 UTC` | [**`grassmannian-packings-34cells-20261221`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.53.0) | [`10.5281/zenodo.25505294`](https://doi.org/10.5281/zenodo.25505294) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/523-grassmannian-packings-34cells-20261221/SHA256SUMS.ots) | 34 verified real Grassmannian packing records |
 | `522` | `2026-12-21 21:01:51 UTC` | [**`covering-designs-ljcr-6cells-20261221`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.160.0) | [`10.5281/zenodo.25504960`](https://doi.org/10.5281/zenodo.25504960) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/522-covering-designs-ljcr-6cells-20261221/SHA256SUMS.ots) | 6 exact covering design upper-bound records |
