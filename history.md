@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-21
 
-**21 verified release(s) published.**
+**22 verified release(s) published.**
 
+- **[`527` — New Exact Rational 6D Equal-Sphere Packing Lower Bounds (8 Packomania HSP6 Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.163.0)** · `2026-12-21T22:27:30Z` — DOI [`10.5281/zenodo.25506718`](https://doi.org/10.5281/zenodo.25506718) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/527-sphere-packings-6d-hsp6-8cells-20261221/SHA256SUMS.ots)
+  - 8 exact rational 6D sphere packing records
 - **[`526` — New Exact Covering Design Upper Bounds C(v, k, t) (2 LJCR Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.162.0)** · `2026-12-21T22:12:42Z` — DOI [`10.5281/zenodo.25506485`](https://doi.org/10.5281/zenodo.25506485) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/526-covering-designs-ljcr-2cells-20261221/SHA256SUMS.ots)
   - 2 exact covering design upper-bound records
 - **[`525` — New Complex Projective Line Packing Upper Bounds (Game of Sloanes, 7 Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.161.0)** · `2026-12-21T21:49:44Z` — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/525-complex-projective-packings-gos-7cells-20261221/SHA256SUMS.ots)
