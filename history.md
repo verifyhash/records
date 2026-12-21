@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-21
 
-**1 verified release(s) published.**
+**2 verified release(s) published.**
 
+- **[`504` — New Difference Triangle Set Upper Bound: m(12, 7) <= 428](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.150.0)** · `2026-12-21T15:46:15Z` — DOI [`10.5281/zenodo.25496512`](https://doi.org/10.5281/zenodo.25496512) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/504-difference-triangle-set-n12-k7-m428-20261221/SHA256SUMS.ots)
+  - 1 Difference Triangle Set upper bound record (DTS(12, 7) <= 428)
 - **[`503` — Improved Pure HSO Quantum Error-Correcting Code over GF(25): [[95, 67, 9]]_5](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.46.0)** · `2026-12-21T14:18:22Z` — DOI [`10.5281/zenodo.25492780`](https://doi.org/10.5281/zenodo.25492780) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/503-qecc-hso-q5-d9-20261221/SHA256SUMS.ots)
   - 1 pure HSO GF(25) QECC codetables.de lower-bound record ([[95, 67, 9]]_5)
 
