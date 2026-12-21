@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-21
 
-**6 verified release(s) published.**
+**7 verified release(s) published.**
 
+- **[`510` — New Exact Rational S^2 Spherical Covering Upper Bounds (N = 63, 64, 104)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.154.0)** · `2026-12-21T17:28:39Z` — DOI [`10.5281/zenodo.25500116`](https://doi.org/10.5281/zenodo.25500116) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/510-spherical-covering-s2-n63-64-104-20261221/SHA256SUMS.ots)
+  - 3 exact rational S^2 spherical covering records (N = 63, 64, 104)
 - **[`508` — New Difference Triangle Set Upper Bound: m(12, 6) <= 295](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.153.0)** · `2026-12-21T17:25:32Z` — DOI [`10.5281/zenodo.25500006`](https://doi.org/10.5281/zenodo.25500006) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/508-difference-triangle-set-n12-k6-m295-20261221/SHA256SUMS.ots)
   - 1 Difference Triangle Set upper bound record (DTS(12, 6) <= 295)
 - **[`507` — New Difference Triangle Set Upper Bound: m(15, 6) <= 371](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.152.0)** · `2026-12-21T16:58:15Z` — DOI [`10.5281/zenodo.25498858`](https://doi.org/10.5281/zenodo.25498858) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/507-difference-triangle-set-n15-k6-m371-20261221/SHA256SUMS.ots)
