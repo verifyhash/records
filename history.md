@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-21
 
-**16 verified release(s) published.**
+**17 verified release(s) published.**
 
+- **[`521` — New Real Grassmannian Packing Lower Bounds (28 Cells, Squared Chordal Distance)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.52.0)** · `2026-12-21T20:53:59Z` — DOI [`10.5281/zenodo.25504785`](https://doi.org/10.5281/zenodo.25504785) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/521-grassmannian-packings-28cells-20261221/SHA256SUMS.ots)
+  - 28 verified real Grassmannian packing records
 - **[`520` — New Real Grassmannian Packing Lower Bounds (10 Cells, Squared Chordal Distance)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.51.0)** · `2026-12-21T20:40:41Z` — DOI [`10.5281/zenodo.25504480`](https://doi.org/10.5281/zenodo.25504480) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/520-grassmannian-packings-10cells-20261221/SHA256SUMS.ots)
   - 10 verified real Grassmannian packing records
 - **[`518` — New Exact Rational Minimal-Energy Hard-Sphere Cluster Upper Bounds (d=3, N=70)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.159.0)** · `2026-12-21T20:03:37Z` — DOI [`10.5281/zenodo.25503553`](https://doi.org/10.5281/zenodo.25503553) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/518-hard-sphere-cluster-d3n70-20261221/SHA256SUMS.ots)
