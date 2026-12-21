@@ -4,15 +4,17 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-21
 
-**5 verified release(s) published.**
+**6 verified release(s) published.**
 
+- **[`508` — New Difference Triangle Set Upper Bound: m(12, 6) <= 295](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.153.0)** · `2026-12-21T17:25:32Z` — DOI [`10.5281/zenodo.25500006`](https://doi.org/10.5281/zenodo.25500006) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/508-difference-triangle-set-n12-k6-m295-20261221/SHA256SUMS.ots)
+  - 1 Difference Triangle Set upper bound record (DTS(12, 6) <= 295)
 - **[`507` — New Difference Triangle Set Upper Bound: m(15, 6) <= 371](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.152.0)** · `2026-12-21T16:58:15Z` — DOI [`10.5281/zenodo.25498858`](https://doi.org/10.5281/zenodo.25498858) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/507-difference-triangle-set-n15-k6-m371-20261221/SHA256SUMS.ots)
   - 1 Difference Triangle Set upper bound record (DTS(15, 6) <= 371)
 - **[`506` — New Difference Triangle Set Upper Bound: m(14, 6) <= 348](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.151.0)** · `2026-12-21T16:47:17Z` — DOI [`10.5281/zenodo.25498386`](https://doi.org/10.5281/zenodo.25498386) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/506-difference-triangle-set-n14-k6-m348-20261221/SHA256SUMS.ots)
   - 1 Difference Triangle Set upper bound record (DTS(14, 6) <= 348)
-- **[`505` — Improved Pure HSO Quantum Error-Correcting Code over GF(25): [[97, 69, 9]]_5](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.47.0)** · `2026-12-21T15:58:28Z` — DOI [`10.5281/zenodo.25496910`](https://doi.org/10.5281/zenodo.25496910) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/505-qecc-hso-q5-d9-20261221/SHA256SUMS.ots)
+- **[`505` — Improved Pure HSO Quantum Error-Correcting Code over GF(25): [[97, 69, 9]]_5](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.47.0)** · `2026-12-21T15:58:28Z` — DOI [`10.5281/zenodo.25496910`](https://doi.org/10.5281/zenodo.25496910) — BTC [`#981085`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/505-qecc-hso-q5-d9-20261221/SHA256SUMS.ots)
   - 1 pure HSO GF(25) QECC codetables.de lower-bound record ([[97, 69, 9]]_5)
-- **[`504` — New Difference Triangle Set Upper Bound: m(12, 7) <= 428](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.150.0)** · `2026-12-21T15:46:15Z` — DOI [`10.5281/zenodo.25496512`](https://doi.org/10.5281/zenodo.25496512) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/504-difference-triangle-set-n12-k7-m428-20261221/SHA256SUMS.ots)
+- **[`504` — New Difference Triangle Set Upper Bound: m(12, 7) <= 428](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.150.0)** · `2026-12-21T15:46:15Z` — DOI [`10.5281/zenodo.25496512`](https://doi.org/10.5281/zenodo.25496512) — BTC [`#981082`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/504-difference-triangle-set-n12-k7-m428-20261221/SHA256SUMS.ots), [`#981085`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/504-difference-triangle-set-n12-k7-m428-20261221/SHA256SUMS.ots)
   - 1 Difference Triangle Set upper bound record (DTS(12, 7) <= 428)
 - **[`503` — Improved Pure HSO Quantum Error-Correcting Code over GF(25): [[95, 67, 9]]_5](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.46.0)** · `2026-12-21T14:18:22Z` — DOI [`10.5281/zenodo.25492780`](https://doi.org/10.5281/zenodo.25492780) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/503-qecc-hso-q5-d9-20261221/SHA256SUMS.ots)
   - 1 pure HSO GF(25) QECC codetables.de lower-bound record ([[95, 67, 9]]_5)
