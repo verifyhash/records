@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**451 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-21 22:36 UTC`).
+**452 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-21 23:16 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -137,6 +137,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `528` | `2026-12-21 23:02:26 UTC` | [**`sphere-packings-6d-hsp6-14cells-20261221`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.164.0) | [`10.5281/zenodo.25507376`](https://doi.org/10.5281/zenodo.25507376) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/528-sphere-packings-6d-hsp6-14cells-20261221/SHA256SUMS.ots) | 14 exact rational 6D sphere packing records |
 | `527` | `2026-12-21 22:27:30 UTC` | [**`sphere-packings-6d-hsp6-8cells-20261221`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.163.0) | [`10.5281/zenodo.25506718`](https://doi.org/10.5281/zenodo.25506718) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/527-sphere-packings-6d-hsp6-8cells-20261221/SHA256SUMS.ots) | 8 exact rational 6D sphere packing records |
 | `526` | `2026-12-21 22:12:42 UTC` | [**`covering-designs-ljcr-2cells-20261221`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.162.0) | [`10.5281/zenodo.25506485`](https://doi.org/10.5281/zenodo.25506485) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/526-covering-designs-ljcr-2cells-20261221/SHA256SUMS.ots) | 2 exact covering design upper-bound records |
 | `525` | `2026-12-21 21:49:44 UTC` | [**`complex-projective-packings-gos-7cells-20261221`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.161.0) | — | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/525-complex-projective-packings-gos-7cells-20261221/SHA256SUMS.ots) | 7 verified Game of Sloanes complex projective packing records |
