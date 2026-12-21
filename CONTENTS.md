@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**437 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-21 17:46 UTC`).
+**438 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-21 17:57 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -137,6 +137,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `512` | `2026-12-21 17:46:26 UTC` | [**`qecc-hso-q5-d9-20261221`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.48.0) | [`10.5281/zenodo.25500687`](https://doi.org/10.5281/zenodo.25500687) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/512-qecc-hso-q5-d9-20261221/SHA256SUMS.ots) | 1 pure HSO GF(25) QECC codetables.de lower-bound record ([[98, 70, 9]]_5) |
 | `511` | `2026-12-21 17:40:00 UTC` | [**`difference-triangle-set-n7-k7-m248-20261221`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.155.0) | [`10.5281/zenodo.25500469`](https://doi.org/10.5281/zenodo.25500469) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/511-difference-triangle-set-n7-k7-m248-20261221/SHA256SUMS.ots) | 1 Difference Triangle Set upper bound record (DTS(7, 7) <= 248) |
 | `510` | `2026-12-21 17:28:39 UTC` | [**`spherical-covering-s2-n63-64-104-20261221`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.154.0) | [`10.5281/zenodo.25500116`](https://doi.org/10.5281/zenodo.25500116) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/510-spherical-covering-s2-n63-64-104-20261221/SHA256SUMS.ots) | 3 exact rational S^2 spherical covering records (N = 63, 64, 104) |
 | `508` | `2026-12-21 17:25:32 UTC` | [**`difference-triangle-set-n12-k6-m295-20261221`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.153.0) | [`10.5281/zenodo.25500006`](https://doi.org/10.5281/zenodo.25500006) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/508-difference-triangle-set-n12-k6-m295-20261221/SHA256SUMS.ots) | 1 Difference Triangle Set upper bound record (DTS(12, 6) <= 295) |
