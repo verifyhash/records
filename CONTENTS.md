@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**429 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-20 23:43 UTC`).
+**430 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-21 14:19 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -137,6 +137,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `503` | `2026-12-21 14:18:22 UTC` | [**`qecc-hso-q5-d9-20261221`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.46.0) | [`10.5281/zenodo.25492780`](https://doi.org/10.5281/zenodo.25492780) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/503-qecc-hso-q5-d9-20261221/SHA256SUMS.ots) | 1 pure HSO GF(25) QECC codetables.de lower-bound record ([[95, 67, 9]]_5) |
 | `501` | `2026-12-20 23:41:57 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.149.0) | [`10.5281/zenodo.25466661`](https://doi.org/10.5281/zenodo.25466661) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/501-narrow-admissible-k-tuples-20261220-n5/SHA256SUMS.ots) | 5 MIT/Polymath8 narrow admissible k-tuple records (H(4188)<=38528, H(4189)<=38534, H(4191)<=38550, H(4192)<=38562, H(4194)<=38580) |
 | `500` | `2026-12-20 23:13:26 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.148.0) | [`10.5281/zenodo.25465952`](https://doi.org/10.5281/zenodo.25465952) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/500-narrow-admissible-k-tuples-20261220-n6/SHA256SUMS.ots) | 6 MIT/Polymath8 narrow admissible k-tuple records (H(2404)<=20850, H(2405)<=20864, H(2526)<=22040, H(2528)<=22064, H(2529)<=22074, H(2530)<=22080… |
 | `499` | `2026-12-20 23:09:40 UTC` | [**`combinatorial-designs`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.147.0) | [`10.5281/zenodo.25465867`](https://doi.org/10.5281/zenodo.25465867) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/499-narrow-admissible-k-tuples-20261220-n3/SHA256SUMS.ots) | 3 MIT/Polymath8 narrow admissible k-tuple records (H(4170)<=38342, H(4171)<=38352, H(4172)<=38366) |

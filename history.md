@@ -2,6 +2,13 @@
 
 Chronological log of all publicly verified VerifyHash constructive mathematical and cryptographic releases. Each release is independently audited before publication and permanently archived via GitHub immutable tags, CERN Zenodo DOIs, Software Heritage, and Bitcoin mainnet OpenTimestamps (`.ots`).
 
+## 2026-12-21
+
+**1 verified release(s) published.**
+
+- **[`503` — Improved Pure HSO Quantum Error-Correcting Code over GF(25): [[95, 67, 9]]_5](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.46.0)** · `2026-12-21T14:18:22Z` — DOI [`10.5281/zenodo.25492780`](https://doi.org/10.5281/zenodo.25492780) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/503-qecc-hso-q5-d9-20261221/SHA256SUMS.ots)
+  - 1 pure HSO GF(25) QECC codetables.de lower-bound record ([[95, 67, 9]]_5)
+
 ## 2026-12-20
 
 **67 verified release(s) published.**
