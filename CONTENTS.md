@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**432 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-21 16:00 UTC`).
+**433 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-21 16:48 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -137,6 +137,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `506` | `2026-12-21 16:47:17 UTC` | [**`difference-triangle-set-n14-k6-m348-20261221`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.151.0) | [`10.5281/zenodo.25498386`](https://doi.org/10.5281/zenodo.25498386) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/506-difference-triangle-set-n14-k6-m348-20261221/SHA256SUMS.ots) | 1 Difference Triangle Set upper bound record (DTS(14, 6) <= 348) |
 | `505` | `2026-12-21 15:58:28 UTC` | [**`qecc-hso-q5-d9-20261221`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.47.0) | [`10.5281/zenodo.25496910`](https://doi.org/10.5281/zenodo.25496910) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/505-qecc-hso-q5-d9-20261221/SHA256SUMS.ots) | 1 pure HSO GF(25) QECC codetables.de lower-bound record ([[97, 69, 9]]_5) |
 | `504` | `2026-12-21 15:46:15 UTC` | [**`difference-triangle-set-n12-k7-m428-20261221`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.150.0) | [`10.5281/zenodo.25496512`](https://doi.org/10.5281/zenodo.25496512) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/504-difference-triangle-set-n12-k7-m428-20261221/SHA256SUMS.ots) | 1 Difference Triangle Set upper bound record (DTS(12, 7) <= 428) |
 | `503` | `2026-12-21 14:18:22 UTC` | [**`qecc-hso-q5-d9-20261221`**](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.46.0) | [`10.5281/zenodo.25492780`](https://doi.org/10.5281/zenodo.25492780) | [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/503-qecc-hso-q5-d9-20261221/SHA256SUMS.ots) | 1 pure HSO GF(25) QECC codetables.de lower-bound record ([[95, 67, 9]]_5) |
