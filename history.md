@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-22
 
-**3 verified release(s) published.**
+**4 verified release(s) published.**
 
+- **[`533` — New Exact Rational 5D Equal-Sphere Packing Lower Bounds (4 Packomania HSP5 Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.169.0)** · `2026-12-22T01:05:30Z` — DOI [`10.5281/zenodo.25509210`](https://doi.org/10.5281/zenodo.25509210) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/533-sphere-packings-5d-hsp5-4cells-20261222/SHA256SUMS.ots)
+  - 4 exact rational 5D sphere packing records
 - **[`532` — New Exact Rational 5D Equal-Sphere Packing Lower Bounds (9 Packomania HSP5 Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.168.0)** · `2026-12-22T00:48:22Z` — DOI [`10.5281/zenodo.25508951`](https://doi.org/10.5281/zenodo.25508951) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/532-sphere-packings-5d-hsp5-9cells-20261222/SHA256SUMS.ots)
   - 9 exact rational 5D sphere packing records
 - **[`531` — New Exact Rational 4D Equal-Sphere Packing Lower Bounds (13 Packomania HSP4 Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.167.0)** · `2026-12-22T00:27:39Z` — DOI [`10.5281/zenodo.25508554`](https://doi.org/10.5281/zenodo.25508554) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/531-sphere-packings-4d-hsp4-13cells-20261222/SHA256SUMS.ots)
