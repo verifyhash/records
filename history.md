@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-22
 
-**9 verified release(s) published.**
+**10 verified release(s) published.**
 
+- **[`540` — New Exact Rational 3D Spheres-in-Unit-Cube Packing Lower Bounds (8 Packomania SCU Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.175.0)** · `2026-12-22T02:50:32Z` — DOI [`10.5281/zenodo.25511078`](https://doi.org/10.5281/zenodo.25511078) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/540-sphere-packings-cube-scu-8cells-20261222/SHA256SUMS.ots)
+  - 8 exact rational 3D cube sphere packing records
 - **[`539` — New Exact Rational 3D Spheres-in-Unit-Cube Packing Lower Bounds (10 Packomania SCU Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.174.0)** · `2026-12-22T02:48:26Z` — DOI [`10.5281/zenodo.25511047`](https://doi.org/10.5281/zenodo.25511047) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/539-sphere-packings-cube-scu-10cells-20261222/SHA256SUMS.ots)
   - 10 exact rational 3D cube sphere packing records
 - **[`538` — New Exact Rational 3D Spheres-in-Unit-Cube Packing Lower Bounds (17 Packomania SCU Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.173.0)** · `2026-12-22T02:29:05Z` — DOI [`10.5281/zenodo.25510712`](https://doi.org/10.5281/zenodo.25510712) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/538-sphere-packings-cube-scu-17cells-20261222/SHA256SUMS.ots)
