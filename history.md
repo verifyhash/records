@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-22
 
-**14 verified release(s) published.**
+**15 verified release(s) published.**
 
+- **[`545` — New 80-Digit Verified Power-Law Circle-in-Disk Packing Lower Bounds (24 Packomania CCIC Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.180.0)** · `2026-12-22T12:32:09Z` — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/545-circle-packings-k23-disk-ccic-24cells-20261222/SHA256SUMS.ots)
+  - 24 80-digit Decimal verified CCIC circle packing records
 - **[`544` — New Exact Rational Inv-Sqrt Circle-in-Disk Packing Lower Bounds (4 Packomania CCIS Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.179.0)** · `2026-12-22T12:22:41Z` — DOI [`10.5281/zenodo.25526189`](https://doi.org/10.5281/zenodo.25526189) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/544-circle-packings-invsqrt-disk-ccis-4cells-20261222/SHA256SUMS.ots)
   - 4 exact rational CCIS circle packing records
 - **[`543` — New Exact Rational Inv-Sqrt Circle-in-Square Packing Lower Bounds (6 Packomania CSQS Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.178.0)** · `2026-12-22T12:13:08Z` — DOI [`10.5281/zenodo.25525882`](https://doi.org/10.5281/zenodo.25525882) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/543-circle-packings-invsqrt-square-csqs-6cells-20261222/SHA256SUMS.ots)
