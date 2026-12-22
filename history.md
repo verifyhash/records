@@ -2,6 +2,13 @@
 
 Chronological log of all publicly verified VerifyHash constructive mathematical and cryptographic releases. Each release is independently audited before publication and permanently archived via GitHub immutable tags, CERN Zenodo DOIs, Software Heritage, and Bitcoin mainnet OpenTimestamps (`.ots`).
 
+## 2026-12-22
+
+**1 verified release(s) published.**
+
+- **[`530` — Exact Determination N(1, 13, 10) = 10 for Mixed Binary/Ternary Codes (Pure-RUP LRAT Proof)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.166.0)** · `2026-12-22T00:00:31Z` — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/530-exact-mixed-code-n1-13-10-eq-10-lrat-20261221/SHA256SUMS.ots)
+  - Exact closure N(1, 13, 10) = 10 (was [10, 12], 1,164/1,164 pure-RUP LRAT certified)
+
 ## 2026-12-21
 
 **24 verified release(s) published.**
