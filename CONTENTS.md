@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**470 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-22 13:06 UTC`).
+**471 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-22 13:17 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -137,6 +137,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `548` | `2026-12-22 13:07:08 UTC` | [**`sphere-packings-cube-scu-9cells-20261222`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.183.0) | [`10.5281/zenodo.25527614`](https://doi.org/10.5281/zenodo.25527614) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/548-sphere-packings-cube-scu-9cells-20261222/SHA256SUMS.ots) | 9 exact rational 3D cube sphere packing records |
 | `547` | `2026-12-22 12:54:36 UTC` | [**`sphere-packings-4d-hsp4-26cells-20261222`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.182.0) | [`10.5281/zenodo.25527150`](https://doi.org/10.5281/zenodo.25527150) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/547-sphere-packings-4d-hsp4-26cells-20261222/SHA256SUMS.ots) | 26 exact rational 4D sphere packing records |
 | `546` | `2026-12-22 12:43:06 UTC` | [**`sphere-packings-6d-hsp6-1cells-20261222`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.181.0) | — | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/546-sphere-packings-6d-hsp6-1cells-20261222/SHA256SUMS.ots) | 1 exact rational 6D sphere packing records |
 | `545` | `2026-12-22 12:32:09 UTC` | [**`circle-packings-k23-disk-ccic-24cells-20261222`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.180.0) | — | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/545-circle-packings-k23-disk-ccic-24cells-20261222/SHA256SUMS.ots) | 24 80-digit Decimal verified CCIC circle packing records |
