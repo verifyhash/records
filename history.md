@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-22
 
-**12 verified release(s) published.**
+**13 verified release(s) published.**
 
+- **[`543` — New Exact Rational Inv-Sqrt Circle-in-Square Packing Lower Bounds (6 Packomania CSQS Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.178.0)** · `2026-12-22T12:13:08Z` — DOI [`10.5281/zenodo.25525882`](https://doi.org/10.5281/zenodo.25525882) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/543-circle-packings-invsqrt-square-csqs-6cells-20261222/SHA256SUMS.ots)
+  - 6 exact rational CSQS circle packing records
 - **[`542` — New Exact Rational 3D Equal-Spheres-in-Unit-Ball Packing Lower Bounds (4 Packomania SSP Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.177.0)** · `2026-12-22T12:02:33Z` — DOI [`10.5281/zenodo.25525603`](https://doi.org/10.5281/zenodo.25525603) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/542-sphere-packings-unit-ball-ssp-4cells-20261222/SHA256SUMS.ots)
   - 4 exact rational 3D unit-ball sphere packing records
 - **[`541` — New Exact Rational 6D Equal-Sphere Packing Lower Bounds (1 Packomania HSP6 Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.176.0)** · `2026-12-22T02:52:09Z` — DOI [`10.5281/zenodo.25511112`](https://doi.org/10.5281/zenodo.25511112) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/541-sphere-packings-6d-hsp6-1cells-20261222/SHA256SUMS.ots)
