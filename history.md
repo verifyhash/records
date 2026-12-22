@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-22
 
-**1 verified release(s) published.**
+**2 verified release(s) published.**
 
+- **[`531` — New Exact Rational 4D Equal-Sphere Packing Lower Bounds (13 Packomania HSP4 Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.167.0)** · `2026-12-22T00:27:39Z` — DOI [`10.5281/zenodo.25508554`](https://doi.org/10.5281/zenodo.25508554) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/531-sphere-packings-4d-hsp4-13cells-20261222/SHA256SUMS.ots)
+  - 13 exact rational 4D sphere packing records
 - **[`530` — Exact Determination N(1, 13, 10) = 10 for Mixed Binary/Ternary Codes (Pure-RUP LRAT Proof)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.166.0)** · `2026-12-22T00:00:31Z` — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/530-exact-mixed-code-n1-13-10-eq-10-lrat-20261221/SHA256SUMS.ots)
   - Exact closure N(1, 13, 10) = 10 (was [10, 12], 1,164/1,164 pure-RUP LRAT certified)
 
@@ -23,13 +25,13 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
   - 2 exact covering design upper-bound records
 - **[`525` — New Complex Projective Line Packing Upper Bounds (Game of Sloanes, 7 Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.161.0)** · `2026-12-21T21:49:44Z` — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/525-complex-projective-packings-gos-7cells-20261221/SHA256SUMS.ots)
   - 7 verified Game of Sloanes complex projective packing records
-- **[`523` — New Real Grassmannian Packing Lower Bounds (34 Cells, Squared Chordal Distance)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.53.0)** · `2026-12-21T21:11:50Z` — DOI [`10.5281/zenodo.25505294`](https://doi.org/10.5281/zenodo.25505294) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/523-grassmannian-packings-34cells-20261221/SHA256SUMS.ots)
+- **[`523` — New Real Grassmannian Packing Lower Bounds (34 Cells, Squared Chordal Distance)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.53.0)** · `2026-12-21T21:11:50Z` — DOI [`10.5281/zenodo.25505294`](https://doi.org/10.5281/zenodo.25505294) — BTC [`#981106`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/523-grassmannian-packings-34cells-20261221/SHA256SUMS.ots)
   - 34 verified real Grassmannian packing records
-- **[`522` — New Exact Covering Design Upper Bounds C(v, k, t) (6 LJCR Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.160.0)** · `2026-12-21T21:01:51Z` — DOI [`10.5281/zenodo.25504960`](https://doi.org/10.5281/zenodo.25504960) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/522-covering-designs-ljcr-6cells-20261221/SHA256SUMS.ots)
+- **[`522` — New Exact Covering Design Upper Bounds C(v, k, t) (6 LJCR Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.160.0)** · `2026-12-21T21:01:51Z` — DOI [`10.5281/zenodo.25504960`](https://doi.org/10.5281/zenodo.25504960) — BTC [`#981106`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/522-covering-designs-ljcr-6cells-20261221/SHA256SUMS.ots)
   - 6 exact covering design upper-bound records
-- **[`521` — New Real Grassmannian Packing Lower Bounds (28 Cells, Squared Chordal Distance)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.52.0)** · `2026-12-21T20:53:59Z` — DOI [`10.5281/zenodo.25504785`](https://doi.org/10.5281/zenodo.25504785) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/521-grassmannian-packings-28cells-20261221/SHA256SUMS.ots)
+- **[`521` — New Real Grassmannian Packing Lower Bounds (28 Cells, Squared Chordal Distance)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.52.0)** · `2026-12-21T20:53:59Z` — DOI [`10.5281/zenodo.25504785`](https://doi.org/10.5281/zenodo.25504785) — BTC [`#981106`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/521-grassmannian-packings-28cells-20261221/SHA256SUMS.ots)
   - 28 verified real Grassmannian packing records
-- **[`520` — New Real Grassmannian Packing Lower Bounds (10 Cells, Squared Chordal Distance)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.51.0)** · `2026-12-21T20:40:41Z` — DOI [`10.5281/zenodo.25504480`](https://doi.org/10.5281/zenodo.25504480) — [`.ots`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/520-grassmannian-packings-10cells-20261221/SHA256SUMS.ots)
+- **[`520` — New Real Grassmannian Packing Lower Bounds (10 Cells, Squared Chordal Distance)](https://github.com/verifyhash/coding-theory-records/releases/tag/v1.51.0)** · `2026-12-21T20:40:41Z` — DOI [`10.5281/zenodo.25504480`](https://doi.org/10.5281/zenodo.25504480) — BTC [`#981106`](https://github.com/verifyhash/coding-theory-records/raw/main/releases/520-grassmannian-packings-10cells-20261221/SHA256SUMS.ots)
   - 10 verified real Grassmannian packing records
 - **[`518` — New Exact Rational Minimal-Energy Hard-Sphere Cluster Upper Bounds (d=3, N=70)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.159.0)** · `2026-12-21T20:03:37Z` — DOI [`10.5281/zenodo.25503553`](https://doi.org/10.5281/zenodo.25503553) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/518-hard-sphere-cluster-d3n70-20261221/SHA256SUMS.ots)
   - 1 exact rational hard-sphere cluster records (d=3, N=70)
