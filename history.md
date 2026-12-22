@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-22
 
-**16 verified release(s) published.**
+**17 verified release(s) published.**
 
+- **[`547` — New Exact Rational 4D Equal-Sphere Packing Lower Bounds (26 Packomania HSP4 Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.182.0)** · `2026-12-22T12:54:36Z` — DOI [`10.5281/zenodo.25527150`](https://doi.org/10.5281/zenodo.25527150) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/547-sphere-packings-4d-hsp4-26cells-20261222/SHA256SUMS.ots)
+  - 26 exact rational 4D sphere packing records
 - **[`546` — New Exact Rational 6D Equal-Sphere Packing Lower Bounds (1 Packomania HSP6 Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.181.0)** · `2026-12-22T12:43:06Z` — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/546-sphere-packings-6d-hsp6-1cells-20261222/SHA256SUMS.ots)
   - 1 exact rational 6D sphere packing records
 - **[`545` — New 80-Digit Verified Power-Law Circle-in-Disk Packing Lower Bounds (24 Packomania CCIC Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.180.0)** · `2026-12-22T12:32:09Z` — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/545-circle-packings-k23-disk-ccic-24cells-20261222/SHA256SUMS.ots)
