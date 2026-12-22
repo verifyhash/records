@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**455 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-22 00:29 UTC`).
+**456 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-22 00:50 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -137,6 +137,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `532` | `2026-12-22 00:48:22 UTC` | [**`sphere-packings-5d-hsp5-9cells-20261222`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.168.0) | [`10.5281/zenodo.25508951`](https://doi.org/10.5281/zenodo.25508951) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/532-sphere-packings-5d-hsp5-9cells-20261222/SHA256SUMS.ots) | 9 exact rational 5D sphere packing records |
 | `531` | `2026-12-22 00:27:39 UTC` | [**`sphere-packings-4d-hsp4-13cells-20261222`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.167.0) | [`10.5281/zenodo.25508554`](https://doi.org/10.5281/zenodo.25508554) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/531-sphere-packings-4d-hsp4-13cells-20261222/SHA256SUMS.ots) | 13 exact rational 4D sphere packing records |
 | `530` | `2026-12-22 00:00:31 UTC` | [**`exact-mixed-code-n1-13-10-eq-10-lrat-20261221`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.166.0) | — | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/530-exact-mixed-code-n1-13-10-eq-10-lrat-20261221/SHA256SUMS.ots) | Exact closure N(1, 13, 10) = 10 (was [10, 12], 1,164/1,164 pure-RUP LRAT certified) |
 | `529` | `2026-12-21 23:43:49 UTC` | [**`sphere-packings-5d-hsp5-15cells-20261221`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.165.0) | [`10.5281/zenodo.25508001`](https://doi.org/10.5281/zenodo.25508001) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/529-sphere-packings-5d-hsp5-15cells-20261221/SHA256SUMS.ots) | 15 exact rational 5D sphere packing records |
