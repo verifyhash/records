@@ -4,8 +4,10 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
 
 ## 2026-12-22
 
-**7 verified release(s) published.**
+**8 verified release(s) published.**
 
+- **[`538` — New Exact Rational 3D Spheres-in-Unit-Cube Packing Lower Bounds (17 Packomania SCU Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.173.0)** · `2026-12-22T02:29:05Z` — DOI [`10.5281/zenodo.25510712`](https://doi.org/10.5281/zenodo.25510712) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/538-sphere-packings-cube-scu-17cells-20261222/SHA256SUMS.ots)
+  - 17 exact rational 3D cube sphere packing records
 - **[`536` — New Exact Rational 6D Equal-Sphere Packing Lower Bounds (2 Packomania HSP6 Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.172.0)** · `2026-12-22T01:46:29Z` — DOI [`10.5281/zenodo.25509992`](https://doi.org/10.5281/zenodo.25509992) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/536-sphere-packings-6d-hsp6-2cells-20261222/SHA256SUMS.ots)
   - 2 exact rational 6D sphere packing records
 - **[`535` — New Exact Rational 4D Equal-Sphere Packing Lower Bounds (3 Packomania HSP4 Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.171.0)** · `2026-12-22T01:29:16Z` — DOI [`10.5281/zenodo.25509631`](https://doi.org/10.5281/zenodo.25509631) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/535-sphere-packings-4d-hsp4-3cells-20261222/SHA256SUMS.ots)
@@ -16,7 +18,7 @@ Chronological log of all publicly verified VerifyHash constructive mathematical 
   - 4 exact rational 5D sphere packing records
 - **[`532` — New Exact Rational 5D Equal-Sphere Packing Lower Bounds (9 Packomania HSP5 Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.168.0)** · `2026-12-22T00:48:22Z` — DOI [`10.5281/zenodo.25508951`](https://doi.org/10.5281/zenodo.25508951) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/532-sphere-packings-5d-hsp5-9cells-20261222/SHA256SUMS.ots)
   - 9 exact rational 5D sphere packing records
-- **[`531` — New Exact Rational 4D Equal-Sphere Packing Lower Bounds (13 Packomania HSP4 Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.167.0)** · `2026-12-22T00:27:39Z` — DOI [`10.5281/zenodo.25508554`](https://doi.org/10.5281/zenodo.25508554) — [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/531-sphere-packings-4d-hsp4-13cells-20261222/SHA256SUMS.ots)
+- **[`531` — New Exact Rational 4D Equal-Sphere Packing Lower Bounds (13 Packomania HSP4 Cells)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.167.0)** · `2026-12-22T00:27:39Z` — DOI [`10.5281/zenodo.25508554`](https://doi.org/10.5281/zenodo.25508554) — BTC [`#981119`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/531-sphere-packings-4d-hsp4-13cells-20261222/SHA256SUMS.ots)
   - 13 exact rational 4D sphere packing records
 - **[`530` — Exact Determination N(1, 13, 10) = 10 for Mixed Binary/Ternary Codes (Pure-RUP LRAT Proof)](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.166.0)** · `2026-12-22T00:00:31Z` — BTC [`#981116`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/530-exact-mixed-code-n1-13-10-eq-10-lrat-20261221/SHA256SUMS.ots)
   - Exact closure N(1, 13, 10) = 10 (was [10, 12], 1,164/1,164 pure-RUP LRAT certified)
