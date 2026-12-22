@@ -1,6 +1,6 @@
 # VerifyHash — Research Catalog (`CONTENTS.md`)
 
-**468 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-22 12:42 UTC`).
+**469 independently verified, constructive mathematical & cryptographic releases** across 7 research families (updated `2026-12-22 12:52 UTC`).
 
 Every entry provides explicit constructive witnesses (generator matrices, bilinear tensors, or gate-level Boolean circuits), standalone zero-dependency verifiers (Python / C++20 / SageMath / Magma), immutable GitHub release tags, CERN Zenodo DOIs, Software Heritage snapshots, and Bitcoin mainnet OpenTimestamps (`.ots`) proofs attached to each release.
 
@@ -137,6 +137,7 @@ See also: [`history.md`](history.md) (chronological release log) and [`README.md
 
 | ID | UTC Timestamp | Release | Zenodo DOI | Bitcoin OTS | Verified Result |
 | :---: | :---: | :--- | :--- | :---: | :--- |
+| `546` | `2026-12-22 12:43:06 UTC` | [**`sphere-packings-6d-hsp6-1cells-20261222`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.181.0) | — | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/546-sphere-packings-6d-hsp6-1cells-20261222/SHA256SUMS.ots) | 1 exact rational 6D sphere packing records |
 | `545` | `2026-12-22 12:32:09 UTC` | [**`circle-packings-k23-disk-ccic-24cells-20261222`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.180.0) | — | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/545-circle-packings-k23-disk-ccic-24cells-20261222/SHA256SUMS.ots) | 24 80-digit Decimal verified CCIC circle packing records |
 | `544` | `2026-12-22 12:22:41 UTC` | [**`circle-packings-invsqrt-disk-ccis-4cells-20261222`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.179.0) | [`10.5281/zenodo.25526189`](https://doi.org/10.5281/zenodo.25526189) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/544-circle-packings-invsqrt-disk-ccis-4cells-20261222/SHA256SUMS.ots) | 4 exact rational CCIS circle packing records |
 | `543` | `2026-12-22 12:13:08 UTC` | [**`circle-packings-invsqrt-square-csqs-6cells-20261222`**](https://github.com/verifyhash/combinatorial-designs/releases/tag/v1.178.0) | [`10.5281/zenodo.25525882`](https://doi.org/10.5281/zenodo.25525882) | [`.ots`](https://github.com/verifyhash/combinatorial-designs/raw/main/releases/543-circle-packings-invsqrt-square-csqs-6cells-20261222/SHA256SUMS.ots) | 6 exact rational CSQS circle packing records |
